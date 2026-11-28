@@ -102,6 +102,23 @@ describe("parseMthdsBundle — happy path", () => {
     expect(properties.notes).toMatchObject({ type: "string", description: "Free-form notes" });
   });
 
+  it("derives an enum from choice options written as tables, by their value", () => {
+    const { bundle: tabled } = parseMthdsBundle(`
+domain = "d"
+[concept.Card]
+description = "A card"
+[concept.Card.structure]
+tier = { type = "text", description = "Tier", choices = ["tactical", { value = "strategic", label = "Strategic" }] }
+only_tables = { type = "text", description = "Only tables", choices = [{ value = "a" }, { value = "b", label = "B" }] }
+`);
+    const properties = tabled.concepts.Card.json_schema?.properties as Record<
+      string,
+      Record<string, unknown>
+    >;
+    expect(properties.tier).toMatchObject({ enum: ["tactical", "strategic"] });
+    expect(properties.only_tables).toMatchObject({ enum: ["a", "b"] });
+  });
+
   it("qualifies refines refs like the runtime registry", () => {
     expect(bundle.concepts.Report.refines).toBe("native.Text");
   });
