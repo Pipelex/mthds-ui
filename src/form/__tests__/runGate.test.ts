@@ -156,7 +156,7 @@ const BOOKING_SLOT: TestSlot = {
     presence: "plain",
     gating: true,
     fields: [
-      { kind: "text", name: "starts_on", required: true, format: "date" },
+      { kind: "date", name: "starts_on", required: true, datetime: false },
       { kind: "text", name: "note", required: false },
     ],
   }),

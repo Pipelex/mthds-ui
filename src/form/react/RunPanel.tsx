@@ -26,6 +26,7 @@ import {
 import { getPaletteForTheme } from "@graph/graphConfig";
 import { GRAPH_THEME, type GraphTheme } from "@graph/types";
 import { runSubmitGate, type RunPanelTranslate } from "@form/runGate";
+import { panelReportSeam, type FieldReportSeam } from "./panelReports";
 import { runPanelUpload, type StoredFile } from "./panelUpload";
 import "./RunPanel.css";
 
@@ -113,6 +114,9 @@ export interface RunPanelProps {
    * so a file the kernel's camera is still making holds Run as an upload in
    * flight does, and calls yours beside it when you pass one: your report
    * starts with the panel's, and the release the field calls ends both.
+   * `onUnwritableInput` joins the same way: an entry a control cannot write as
+   * a value (a date-time at a local time the clocks skip) holds Run while the
+   * control shows it, an optional input's included.
    *
    * A host owning the whole loop answers the field as the panel does: its
    * `onDropFile` returns its upload, a promise of what it stored that resolves
@@ -266,6 +270,37 @@ const NO_REPORTS: ReadonlySet<number> = new Set<number>();
 const NOTHING_REVEALED: ReadonlySet<string> = new Set<string>();
 
 /**
+ * One of the panel's report seams (`panelReports.ts`) and how many of its
+ * reports stand. The host's seam is read off a ref, so the panel's keeps its
+ * identity when a host builds `env` inline.
+ */
+function usePanelReportSeam(
+  hostSeam: FieldReportSeam | undefined,
+): readonly [number, FieldReportSeam] {
+  const [reports, setReports] = React.useState<ReadonlySet<number>>(NO_REPORTS);
+  const hostRef = React.useRef(hostSeam);
+  React.useLayoutEffect(() => {
+    hostRef.current = hostSeam;
+  }, [hostSeam]);
+  const [seam] = React.useState(() =>
+    panelReportSeam(
+      {
+        open: (token) => setReports((previous) => new Set(previous).add(token)),
+        close: (token) =>
+          setReports((previous) => {
+            if (!previous.has(token)) return previous;
+            const next = new Set(previous);
+            next.delete(token);
+            return next;
+          }),
+      },
+      () => hostRef.current,
+    ),
+  );
+  return [reports.size, seam] as const;
+}
+
+/**
  * A pipe's input form: fields, readiness, and the run gate, composed.
  *
  * Every question of meaning is the form kernel's — `fieldsForContract` decides
@@ -299,9 +334,6 @@ export function RunPanel({
 }: RunPanelProps) {
   const [showOptional, setShowOptional] = React.useState(false);
   const [uploadingIds, setUploadingIds] = React.useState<ReadonlySet<string>>(EMPTY_IDS);
-  // The files the kernel's camera is still making, one entry per report
-  // (`handlePreparingFile` below).
-  const [preparing, setPreparing] = React.useState<ReadonlySet<number>>(NO_REPORTS);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   // What the person's own work is measured against, for "Fill with an example":
   // the values the form held just before their first edit in this panel, or the
@@ -495,29 +527,16 @@ export function RunPanel({
   // `uploadingIds` follows: a host that tracks the camera itself still has Run
   // held by the panel. Read off a ref so the seam keeps its identity when a
   // host builds `env` inline.
-  const hostPreparingRef = React.useRef(env?.onPreparingFile);
-  React.useLayoutEffect(() => {
-    hostPreparingRef.current = env?.onPreparingFile;
-  }, [env?.onPreparingFile]);
-  const reportCounter = React.useRef(0);
-  const handlePreparingFile = React.useCallback((id: string): (() => void) => {
-    reportCounter.current += 1;
-    const token = reportCounter.current;
-    setPreparing((previous) => new Set(previous).add(token));
-    const releaseHost = hostPreparingRef.current?.(id);
-    let released = false;
-    return () => {
-      if (released) return;
-      released = true;
-      setPreparing((previous) => {
-        if (!previous.has(token)) return previous;
-        const next = new Set(previous);
-        next.delete(token);
-        return next;
-      });
-      releaseHost?.();
-    };
-  }, []);
+  const [preparing, handlePreparingFile] = usePanelReportSeam(env?.onPreparingFile);
+
+  // The field's `onUnwritableInput`, the same seam in the same shape. Since
+  // kernel 0.44.0 a date-time typed at a local time the clocks skip that day is
+  // shown with its own problem while its value stays empty. Without this seam
+  // an optional input, which readiness does not gate on, would be omitted from
+  // the run the person sees it holding, and a required one would read as
+  // merely missing. So an entry the control cannot write holds Run, and the
+  // host's own `env.onUnwritableInput` is called beside the panel's.
+  const [unwritable, handleUnwritableInput] = usePanelReportSeam(env?.onUnwritableInput);
 
   const fieldEnv = React.useMemo<FieldEnv>(
     () => ({
@@ -541,8 +560,9 @@ export function RunPanel({
       // supplies `onDropFile` too, so our set is empty and the union is exactly
       // its set — "yours win" still holds where that clause applies.
       uploadingIds: new Set([...(env?.uploadingIds ?? EMPTY_IDS), ...uploadingIds]),
-      // Always the panel's, which calls the host's beside it (above).
+      // Always the panel's, which call the host's beside them (above).
       onPreparingFile: handlePreparingFile,
+      onUnwritableInput: handleUnwritableInput,
     }),
     [
       env,
@@ -553,6 +573,7 @@ export function RunPanel({
       loadText,
       uploadingIds,
       handlePreparingFile,
+      handleUnwritableInput,
     ],
   );
 
@@ -563,8 +584,18 @@ export function RunPanel({
   // than the raw state, so a host driving its own loop through
   // `env.uploadingIds` gets the same gate. A file the camera is still making
   // counts too: it is an upload that has not started yet.
-  const uploading = (fieldEnv.uploadingIds?.size ?? 0) > 0 || preparing.size > 0;
+  const uploading = (fieldEnv.uploadingIds?.size ?? 0) > 0 || preparing > 0;
   const notReady = readiness.missing.length > 0;
+  // A field showing an entry its value does not hold (`handleUnwritableInput`).
+  // Its own term rather than a part of `notReady`, because readiness counts
+  // such an input as filled or as missing by its EMPTY value, and the line
+  // under Run has to say which of the two holds it.
+  const unwritableEntry = unwritable > 0;
+  const readinessLine = notReady
+    ? `${readiness.ready} of ${readiness.total} ready — still needed: ${readiness.missing.join(", ")}`
+    : unwritableEntry
+      ? "An entry cannot be used as it is written — correct it to run."
+      : null;
 
   // ONE expression, read by the button and by the submit path, because they are
   // the same question asked twice and any gap between them is reachable: the
@@ -594,7 +625,10 @@ export function RunPanel({
   // cannot edit. It is read off the prop rather than off `fieldEnv.disabled`
   // because those differ exactly when the host passes `disabled: false` while
   // `running` is true, and there the button must still be held.
-  const blocked = running || notReady || uploading || (env?.disabled ?? false);
+  // `unwritableEntry`: an optional input never gates readiness, so a date-time
+  // its control cannot write would otherwise go out omitted while the person
+  // sees it filled.
+  const blocked = running || notReady || unwritableEntry || uploading || (env?.disabled ?? false);
 
   // Optional inputs that are still empty stay folded, so the form opens at its
   // simplest shape and grows on demand. Required or already-filled always show.
@@ -882,13 +916,13 @@ export function RunPanel({
             type="submit"
             className="mthds-run-panel-run"
             disabled={blocked}
-            aria-describedby={notReady ? readinessHintId : undefined}
+            aria-describedby={readinessLine ? readinessHintId : undefined}
           >
             {running ? "Running…" : "Run"}
           </button>
-          {notReady && (
+          {readinessLine && (
             <span id={readinessHintId} className="mthds-run-panel-readiness">
-              {`${readiness.ready} of ${readiness.total} ready — still needed: ${readiness.missing.join(", ")}`}
+              {readinessLine}
             </span>
           )}
         </div>

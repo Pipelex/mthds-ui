@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.44.0 (Breaking)**: the form kernel's range moves from `^0.43.0` to `^0.44.0`, the release on `mthds` ^0.38.0, so a host of this package now carries a single copy of `mthds` where the old kernel kept a nested `mthds@0.34` beside it. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves to `0.44` with it.
+- **The run form draws a method's meaning (Breaking)**: through the kernel, a bounded number is a slider, a `rating` a row of steps, an amount carries its currency symbol, a text's `format` picks the browser's email, web address, time or date-and-time input, a `max_length` draws a counter, the method's `examples` are chips that fill the field, a number input takes a decimal at any precision, and the data panel reads a number in its unit, groups and rounds it, and puts a record's verdict first. A host supplying a complete `FieldStrings` rather than a partial override adds the new keys, among them `lengthCounter`, `lengthCounterAria`, `examplesLabel`, `useExampleAria`, `sliderUnset`, `numberLocale` and the `problem*` messages; `runWaitsToFix` takes the count of other refused inputs as a third argument.
+- **A value its contract facts refuse holds Run (Breaking)**: readiness judges a filled value against the bounds, lengths and `format` a method states, so `RunPanel` counts such an input as still needed and the control names what is wrong with it; a method's `pattern` is judged when a run is attempted, by the gate. A host switching over the kernel's `gateRefusal` handles its new `invalid` arm, and one switching over `ValueProblem` codes handles `not_finite`, a number that is not finite, which JSON would otherwise have sent as `null`.
+
+### Fixed
+
+- **An entry a control cannot write holds Run**: `RunPanel` supplies the kernel's new `FieldEnv.onUnwritableInput`, so a date-time typed at a local time the clocks skip that day, which the control shows while its value stays empty, holds Run with a line saying an entry needs correcting, where an optional input would have gone out omitted while the person saw it filled. A host's own `env.onUnwritableInput` is called beside the panel's, as its `onPreparingFile` is.
+
 ## [v0.60.1] - 2026-11-28
 
 ### Changed

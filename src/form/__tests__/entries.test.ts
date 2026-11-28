@@ -22,11 +22,14 @@ import type {
   FileSourceQuery,
   FileSourceScope,
   FormExample,
+  GateRefusal,
+  PatternBreach,
   LoadText as CoreLoadText,
   RunField,
   SearchResultContentView,
   SearchSourceView,
   SourceFile,
+  ValueProblem,
 } from "@form/index";
 import * as formReact from "@form/react/index";
 import type {
@@ -128,6 +131,54 @@ describe("the ./form entry", () => {
     >();
     expectTypeOf<SearchResultContentView["sources"][number]>().toEqualTypeOf<SearchSourceView>();
   });
+
+  it("carries the checks of a value against its contract facts (kernel 0.44.0)", () => {
+    // Readiness now refuses a filled value its bounds, lengths, pattern or
+    // format refuse, and these are the checks a host's own form names it by.
+    for (const helper of [
+      form.valueProblem,
+      form.firstValueProblem,
+      form.refusedValue,
+      form.codePointLength,
+      form.patternBreaches,
+      form.standingBreaches,
+      form.breachWithin,
+    ]) {
+      expect(helper).toBeTypeOf("function");
+    }
+    // A host switching over the gate's refusal handles `invalid`.
+    expectTypeOf<GateRefusal>().toEqualTypeOf<"required" | "incomplete" | "invalid">();
+    // A host switching over a problem's code handles `not_finite`: a NaN or an
+    // infinity, which JSON would otherwise have sent as `null`.
+    expectTypeOf<Extract<ValueProblem, { code: "not_finite" }>>().toEqualTypeOf<{
+      code: "not_finite";
+    }>();
+    const amount: RunField = { kind: "number", name: "amount", required: true, integer: false };
+    expect(form.valueProblem(amount, Number.NaN)).toEqual({ code: "not_finite" });
+    expect(form.valueProblem(amount, Number.POSITIVE_INFINITY)).toEqual({ code: "not_finite" });
+    expect(form.valueProblem(amount, 2.5)).toBeUndefined();
+  });
+
+  it("carries the readers of a method's meaning (kernel 0.44.0)", () => {
+    // A number in its unit, the hints, and the role layout's order.
+    for (const helper of [
+      form.formatFieldNumber,
+      form.currencyAffix,
+      form.isCurrencyUnit,
+      form.unitSymbol,
+      form.intentOf,
+      form.roleOf,
+      form.partOf,
+      form.memberWithPart,
+      form.optionTone,
+      form.orderByRole,
+      form.formGroupOf,
+      form.effectiveRole,
+    ]) {
+      expect(helper).toBeTypeOf("function");
+    }
+    expect(form.isCurrencyUnit("EUR")).toBe(true);
+  });
 });
 
 describe("the ./form/react entry", () => {
@@ -170,6 +221,23 @@ describe("the ./form/react entry", () => {
       (id: string) => () => void
     >();
     expectTypeOf<MethodFormController["preparingIds"]>().toEqualTypeOf<ReadonlySet<string>>();
+  });
+
+  it("carries the seam by which a control reports an entry it cannot write (kernel 0.44.0)", () => {
+    // A date-time typed at a local time the clocks skip leaves its value empty
+    // while the control shows the entry. A host rendering its own fields passes
+    // the controller's `unwritableInput`, as `MethodForm` does, and starts no
+    // run while `unwritableIds` is not empty; `RunPanel` supplies its own.
+    expectTypeOf<FieldEnv["onUnwritableInput"]>().toEqualTypeOf<
+      ((id: string) => () => void) | undefined
+    >();
+    expectTypeOf<MethodFormController["unwritableInput"]>().toEqualTypeOf<
+      (id: string) => () => void
+    >();
+    expectTypeOf<MethodFormController["unwritableIds"]>().toEqualTypeOf<ReadonlySet<string>>();
+    expectTypeOf<MethodFormController["patternBreaches"]>().toEqualTypeOf<
+      readonly PatternBreach[]
+    >();
   });
 
   it("types RunPanel's two source props as the kernel's controls take them, and its fill callback", () => {
@@ -422,6 +490,63 @@ describe("the ./form/react entry", () => {
     >();
     for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
       expect(strings.runWaitsFor(["City"], 0)).toBeTypeOf("string");
+    }
+  });
+
+  it("carries the strings of the controls drawn from a method's meaning (kernel 0.44.0)", () => {
+    // A host supplying a complete `FieldStrings` rather than a partial
+    // override adds every one of them.
+    const keys = [
+      "numberLocale",
+      "problemBelowMinimum",
+      "problemAboveMaximum",
+      "problemNotAbove",
+      "problemNotBelow",
+      "problemNotInteger",
+      "problemNotFinite",
+      "problemTooShort",
+      "problemTooLong",
+      "problemPattern",
+      "problemFormat",
+      "problemNonexistentTime",
+      "problemInItem",
+      "lengthCounter",
+      "lengthCounterAria",
+      "examplesLabel",
+      "useExampleAria",
+      "formatPlaceholder",
+      "questionPlaceholder",
+      "scaleStepAria",
+      "foldedGroupShow",
+      "foldedGroupHide",
+      "pasteScreenshot",
+      "pasteNoImage",
+      "pasteUnavailable",
+      "scanPages",
+      "scanPagesAria",
+      "aggregateSum",
+      "aggregateAverage",
+      "verdictCountsAria",
+      "recordDetails",
+      "meterValueText",
+      "sliderUnset",
+      "runWaitsToFix",
+    ] as const satisfies readonly (keyof FieldStrings)[];
+    expectTypeOf<FieldStrings["lengthCounterAria"]>().toEqualTypeOf<
+      (count: number, max: number) => string
+    >();
+    expectTypeOf<FieldStrings["useExampleAria"]>().toEqualTypeOf<(example: string) => string>();
+    // The count of other refused inputs is the third argument.
+    expectTypeOf<FieldStrings["runWaitsToFix"]>().toEqualTypeOf<
+      (name: string, problem: string, more: number) => string
+    >();
+    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
+      for (const key of keys) expect(strings[key], key).toBeDefined();
+      expect(strings.lengthCounterAria(12, 10)).toBeTypeOf("string");
+      expect(strings.useExampleAria("Paris")).toBeTypeOf("string");
+      expect(strings.runWaitsToFix("Email", strings.problemFormat("email"), 2)).toBeTypeOf(
+        "string",
+      );
     }
   });
 });
