@@ -25,7 +25,7 @@ import {
 } from "@pipelex/mthds-form/react";
 import { getPaletteForTheme } from "@graph/graphConfig";
 import { GRAPH_THEME, type GraphTheme } from "@graph/types";
-import { runSubmitGate, type RunPanelTranslate } from "@form/runGate";
+import { readinessLine, runSubmitGate, type RunPanelTranslate } from "@form/runGate";
 import { panelReportSeam, type FieldReportSeam } from "./panelReports";
 import { runPanelUpload, type StoredFile } from "./panelUpload";
 import "./RunPanel.css";
@@ -591,11 +591,7 @@ export function RunPanel({
   // such an input as filled or as missing by its EMPTY value, and the line
   // under Run has to say which of the two holds it.
   const unwritableEntry = unwritable > 0;
-  const readinessLine = notReady
-    ? `${readiness.ready} of ${readiness.total} ready — still needed: ${readiness.missing.join(", ")}`
-    : unwritableEntry
-      ? "An entry cannot be used as it is written — correct it to run."
-      : null;
+  const readinessText = readinessLine(fields, values, unwritableEntry);
 
   // ONE expression, read by the button and by the submit path, because they are
   // the same question asked twice and any gap between them is reachable: the
@@ -817,16 +813,16 @@ export function RunPanel({
           .join(" ")}
         style={paletteStyle}
         // The panel's gate is the authority on whether a run may go out, and the
-        // browser's is not merely redundant beside it — it is WRONG. The kernel's
-        // number control carries `step={integer ? 1 : 0.1}`, so any float with
-        // more than one decimal is a `stepMismatch` even though `native.Number`
-        // accepts it and the kernel's own schema validation does too. Interactive
-        // validation then aborts submission before `onSubmit` runs at all: no
-        // gate, no `onRun`, no error from the panel, and a native message that is
-        // wrong about the domain ("nearest valid values are 87.2 and 87.3").
-        // Turning it off is what makes the documented `requestSubmit()` promise
-        // true, and costs nothing — every constraint that should hold is checked
-        // by `runSubmitGate`.
+        // browser's must not stand in front of it. The kernel's controls carry
+        // native constraints (a number's `min` and `max`, an `email` or `url`
+        // input's type), and interactive validation aborts submission before
+        // `onSubmit` runs at all: no gate, no `onRun`, no message from the
+        // panel, only the browser's own words. Up to kernel 0.43.0 a decimal
+        // number's `step` of 0.1 made it wrong as well as redundant (a valid
+        // 87.25 was a `stepMismatch`); since 0.44.0 that step is `"any"`, and
+        // the other constraints still need this. Turning it off is what makes
+        // the documented `requestSubmit()` promise true, and costs nothing —
+        // every constraint that should hold is checked by `runSubmitGate`.
         noValidate
         onSubmit={handleSubmit}
       >
@@ -916,13 +912,13 @@ export function RunPanel({
             type="submit"
             className="mthds-run-panel-run"
             disabled={blocked}
-            aria-describedby={readinessLine ? readinessHintId : undefined}
+            aria-describedby={readinessText ? readinessHintId : undefined}
           >
             {running ? "Running…" : "Run"}
           </button>
-          {readinessLine && (
+          {readinessText && (
             <span id={readinessHintId} className="mthds-run-panel-readiness">
-              {readinessLine}
+              {readinessText}
             </span>
           )}
         </div>

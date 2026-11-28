@@ -13,11 +13,13 @@ import type {
   PipeInputFormDescriptor,
   PipeIOContract,
   PipeInputContract,
+  RunField,
   RunInputError,
 } from "@pipelex/mthds-form";
 import { fieldsForContract } from "@pipelex/mthds-form";
 import {
   defaultValidationTranslate,
+  readinessLine,
   runSubmitGate,
   summarizeVerdict,
   type RunPanelTranslate,
@@ -485,6 +487,40 @@ describe("defaultValidationTranslate", () => {
   it("leaves a placeholder it was given no value for visible rather than blank", () => {
     expect(defaultValidationTranslate("inputPanel.pickValidDate", { label: "Due" })).toContain(
       "{value}",
+    );
+  });
+});
+
+describe("readinessLine", () => {
+  const email: RunField = { kind: "text", name: "email", required: true, format: "email" };
+  const count: RunField = { kind: "number", name: "count", required: true, integer: true, max: 10 };
+  const city: RunField = { kind: "text", name: "city", required: true };
+
+  it("says nothing when every input is ready and no entry is unwritable", () => {
+    const values = { email: "ada@example.com", count: 3, city: "Paris" };
+    expect(readinessLine([email, count, city], values, false)).toBeNull();
+  });
+
+  it("names an empty input as still needed", () => {
+    const values = { email: "ada@example.com", count: 3 };
+    expect(readinessLine([email, count, city], values, false)).toBe(
+      "2 of 3 ready — still needed: city",
+    );
+  });
+
+  it("names a filled value its contract facts refuse as one to correct, not as needed", () => {
+    // Kernel 0.44.0 counts it as missing, and the panel's controls draw no
+    // problem of their own, so the line is the one place that says why.
+    const values = { email: "not-an-email", count: 11 };
+    expect(readinessLine([email, count, city], values, false)).toBe(
+      "0 of 3 ready — still needed: city — to correct: email, count",
+    );
+  });
+
+  it("asks for the unwritable entry to be corrected when nothing else holds Run", () => {
+    const values = { email: "ada@example.com", count: 3, city: "Paris" };
+    expect(readinessLine([email, count, city], values, true)).toBe(
+      "An entry cannot be used as it is written — correct it to run.",
     );
   });
 });
