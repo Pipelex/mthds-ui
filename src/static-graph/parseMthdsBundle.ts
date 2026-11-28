@@ -54,7 +54,19 @@ function fieldSchema(spec: Record<string, unknown>): Record<string, unknown> {
     schema.items = itemType !== null ? { ...(FIELD_TYPE_TO_JSON[itemType] ?? {}) } : {};
   }
   if (Array.isArray(spec.choices)) {
-    schema.enum = spec.choices.filter((choice) => typeof choice === "string");
+    // An option is a string or a `{ value, label, description, tone }` table,
+    // whose `value` is what the field holds.
+    schema.enum = spec.choices.flatMap((choice: unknown) => {
+      if (typeof choice === "string") return [choice];
+      if (
+        typeof choice === "object" &&
+        choice !== null &&
+        typeof (choice as { value?: unknown }).value === "string"
+      ) {
+        return [(choice as { value: string }).value];
+      }
+      return [];
+    });
   }
   if (spec.default_value !== undefined && spec.default_value !== null) {
     schema.default = spec.default_value;

@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **The bundled schema accepts the MTHDS 9.2.0 keys**: `data/schema/mthds_schema.json` is copied from pipelex v0.122.0. A structure field and an expanded input slot gain the contract facts `minimum`, `maximum`, `exclusive_minimum`, `exclusive_maximum`, `min_length`, `max_length`, `pattern`, `format`, `unit`, `aggregate` and `examples`, a concept gains `unit`, an input slot gains `description` and `choices`, a `choices` option may be a `{ value, label, description, tone }` table, every pipe gains `activity`, an operator gains `output_filename`, and a `PipeCondition` outcome or `default_outcome` may be a `{ pipe, label, description, tone }` table. Nothing is removed or renamed, so a bundle the schema accepted is still accepted.
+- **The vendored MTHDS Test Corpus**: `data/mthds-corpus/` is copied from pipelex v0.122.0. It gains the entries for contract facts on fields, slots and Number concepts, choice options with words, outcome labels, `activity` and `output_filename`, the invalid entries the runtime refuses as `contract_fact_invalid` and the one naming an undeclared input in `output_filename`, and its vocabulary declares the matching tags and errors; the static sweeps parse and build each new valid entry.
+
+### Fixed
+
+- **The static graph no longer warns on the input-slot keys MTHDS 9.2.0 adds**: a slot table's `description`, `choices` and contract facts (`minimum`, `maximum`, `exclusive_minimum`, `exclusive_maximum`, `min_length`, `max_length`, `pattern`, `format`, `unit`, `examples`) drew an `unknown-input-slot-key` warning saying the runtime refuses the bundle, which pipelex v0.122.0 does not; they are now read past like `hints`. `aggregate`, which the runtime refuses on a slot, still draws the warning. A field's `choices` written as option tables reach the concept's derived `enum` by their `value`, where they were dropped, and a slot table with no `concept` whose keys are slot keys such as `unit` or `description` is no longer reported as a dotted input name.
+
 ## [v0.60.0] - 2026-11-28
 
 ### Added

@@ -216,13 +216,32 @@ export function parseConceptRef(raw: unknown): ConceptRefParts | null {
 // layer sits beside `parseConceptRef` rather than inside it.
 
 /**
- * The keys the expanded slot table defines in this version of the standard.
- * The form is deliberately closed: the spec says an unknown key MUST be
- * rejected, which pipelex implements as `extra="forbid"` on its
- * `InputSlotBlueprint`. This module renders rather than adjudicates, so it
- * reports the key and reads past it — see `parseInputSlot`.
+ * The keys the expanded slot table defines in this version of the standard:
+ * `concept`, `hints`, and from MTHDS 9.2.0 the slot's own `description`, its
+ * `choices` and the contract facts a value-valued slot may state. Only
+ * `concept` changes the graph; the others say how the slot is filled in and
+ * are read past, as `hints` is. The form is deliberately closed: the spec says
+ * an unknown key MUST be rejected, which pipelex implements as
+ * `extra="forbid"` on its `InputSlotBlueprint`. This module renders rather
+ * than adjudicates, so it reports the key and reads past it — see
+ * `parseInputSlot`.
  */
-const INPUT_SLOT_KEYS: ReadonlySet<string> = new Set(["concept", "hints"]);
+const INPUT_SLOT_KEYS: ReadonlySet<string> = new Set([
+  "concept",
+  "hints",
+  "description",
+  "choices",
+  "minimum",
+  "maximum",
+  "exclusive_minimum",
+  "exclusive_maximum",
+  "min_length",
+  "max_length",
+  "pattern",
+  "format",
+  "unit",
+  "examples",
+]);
 
 export interface InputSlotParts {
   /** The slot's concept ref parts, or null when the slot is not interpretable. */
@@ -255,8 +274,8 @@ function isConceptCodeRef(raw: unknown): boolean {
  * a slot table with an unknown key and no `concept`: two true sentences that
  * never say what is wrong, a dotted input name. A table with no `concept`
  * whose every key leads, through more such tables, to a concept ref (a string,
- * or a slot table's `concept`) can only be that, because a concept code MUST
- * be PascalCase: `{ widget = "textarea" }` is a slot with an unknown key, and
+ * or a slot table's `concept`), and none of whose keys the slot form defines,
+ * can only be that, because a concept code MUST be PascalCase: `{ widget = "textarea" }` is a slot with an unknown key, and
  * `{ page_view = "Image" }` can only be a field.
  */
 export function unquotedDottedInputNames(name: string, raw: unknown): string[] | null {
@@ -264,6 +283,9 @@ export function unquotedDottedInputNames(name: string, raw: unknown): string[] |
   const keys = Object.keys(raw);
   if (keys.length === 0) return null;
   const dottedNames: string[] = [];
+  // A key the slot form defines makes the table a slot missing its `concept`,
+  // whatever its value looks like: `{ unit = "EUR" }` is not `amount.unit`.
+  if (keys.some((key) => INPUT_SLOT_KEYS.has(key))) return null;
   for (const key of keys) {
     const value = raw[key];
     const dottedName = `${name}.${key}`;
