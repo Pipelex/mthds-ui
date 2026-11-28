@@ -936,6 +936,11 @@ export const PhotoBeingMadeHoldsRun: Story = {
  * any decimal, so the browser would be enforcing a constraint the domain does
  * not have, and saying so in its own words ("nearest valid values are ...").
  *
+ * Since kernel 0.44.0 the control itself takes a decimal at any precision
+ * (`step="any"`), so this field no longer carries the constraint, and the
+ * panel's own `noValidate` is asserted directly: it still guards every native
+ * constraint the kernel may set, a `min` or a `max` among them.
+ *
  * `recruitment.MatchScore.score` is a plain `number`, so this is reachable from
  * a contract the stories already render rather than a constructed one.
  */
@@ -959,9 +964,11 @@ export const DecimalNumberSubmits: Story = {
     await userEvent.type(score, "87.25");
     await waitFor(() => expect(score).toHaveValue(87.25));
 
-    // The native constraint really is violated — this is not a hypothetical.
+    // The control takes the decimal (kernel 0.44.0), and the panel's form
+    // would not let the browser veto it anyway.
     const form = score.closest("form") as HTMLFormElement | null;
-    await expect(score.validity.stepMismatch).toBe(true);
+    await expect(score.validity.stepMismatch).toBe(false);
+    await expect(form?.noValidate).toBe(true);
 
     const run = canvas.getByRole("button", { name: "Run" });
     await waitFor(() => expect(run).toBeEnabled());
