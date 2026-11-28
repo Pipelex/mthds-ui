@@ -10,8 +10,11 @@
  * re-tested here.
  */
 import {
+  computeReadiness,
   describeValidationError,
   gateRunInputs,
+  isFilled,
+  refusedValue,
   rjsfDataFromRunValues,
   type PipeIOContract,
   type RunField,
@@ -153,4 +156,39 @@ export function runSubmitGate(
     };
   }
   return { ok: true, apiInputs: verdict.inputs };
+}
+
+/**
+ * The line beside Run: why it is held, or `null` when nothing holds it here.
+ *
+ * Since kernel 0.44.0 readiness counts a filled value its contract facts refuse
+ * (a bound, a length, a format) as missing, and the controls draw no problem of
+ * their own: the kernel's own form words it through each field's `error`. So
+ * the line tells a refused value from an empty one, naming the first as one
+ * "to correct", and says so when the only thing holding Run is an entry a
+ * control cannot write (`unwritable`, the panel's `onUnwritableInput` reports).
+ */
+export function readinessLine(
+  fields: RunField[],
+  values: Record<string, unknown>,
+  unwritable: boolean,
+): string | null {
+  const readiness = computeReadiness(fields, values);
+  if (readiness.missing.length === 0) {
+    return unwritable ? "An entry cannot be used as it is written — correct it to run." : null;
+  }
+  const refused = new Set(
+    fields
+      .filter((field) => {
+        const value = values[field.name];
+        return isFilled(value) && refusedValue(field, value) !== undefined;
+      })
+      .map((field) => field.name),
+  );
+  const needed = readiness.missing.filter((name) => !refused.has(name));
+  const toCorrect = readiness.missing.filter((name) => refused.has(name));
+  const parts = [`${readiness.ready} of ${readiness.total} ready`];
+  if (needed.length > 0) parts.push(`still needed: ${needed.join(", ")}`);
+  if (toCorrect.length > 0) parts.push(`to correct: ${toCorrect.join(", ")}`);
+  return parts.join(" — ");
 }

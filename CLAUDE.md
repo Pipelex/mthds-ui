@@ -75,6 +75,7 @@ src/
     react/
       RunPanel.tsx                #   The panel — fields, readiness, the gate
       panelUpload.ts              #   One upload's lifecycle, React-free: the write-back and the answer the field matches
+      panelReports.ts             #   A field's reports that hold Run (a file being made, an unwritable entry), React-free
       RunPanel.css                #   Panel chrome only (this repo's tokens, no Tailwind)
       index.ts                    #   Barrel for the ./form/react entry
       __stories__/contracts/      #   Generated pipe_io_contracts + input_form + output_form fixtures
