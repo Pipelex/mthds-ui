@@ -175,6 +175,8 @@ A name a step stores a value under is held to the same grammar, because a pipe r
 
 `hints` is read as a known key and then dropped. Its shape is not checked here either, and both of those are the same decision: **intent hints do not travel on the GraphSpec.**
 
+The keys MTHDS 9.2.0 adds to the slot table are read past the same way: the slot's own `description`, its `choices`, and the contract facts a value-valued slot may state (`minimum`, `maximum`, `exclusive_minimum`, `exclusive_maximum`, `min_length`, `max_length`, `pattern`, `format`, `unit`, `aggregate`, `examples`). Each says how the slot is filled in, which is the input-form descriptor's to carry, and none changes the edge the slot draws, so the builder knows them, reports nothing for them and checks neither their shape nor whether the slot's concept admits them.
+
 ### Why hints are parsed and dropped
 
 Intent hints (`docs/spec/intent-hints.md`) are non-normative presentation intent, and they exist for renderers to honor — so a rendering library dropping them looks like a gap. It is not, and the reason is that the standard already routes them somewhere else.

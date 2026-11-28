@@ -216,13 +216,33 @@ export function parseConceptRef(raw: unknown): ConceptRefParts | null {
 // layer sits beside `parseConceptRef` rather than inside it.
 
 /**
- * The keys the expanded slot table defines in this version of the standard.
- * The form is deliberately closed: the spec says an unknown key MUST be
- * rejected, which pipelex implements as `extra="forbid"` on its
- * `InputSlotBlueprint`. This module renders rather than adjudicates, so it
- * reports the key and reads past it — see `parseInputSlot`.
+ * The keys the expanded slot table defines in this version of the standard:
+ * `concept`, `hints`, and from MTHDS 9.2.0 the slot's own `description`, its
+ * `choices` and the contract facts a value-valued slot may state. Only
+ * `concept` changes the graph; the others say how the slot is filled in and
+ * are read past, as `hints` is. The form is deliberately closed: the spec says
+ * an unknown key MUST be rejected, which pipelex implements as
+ * `extra="forbid"` on its `InputSlotBlueprint`. This module renders rather
+ * than adjudicates, so it reports the key and reads past it — see
+ * `parseInputSlot`.
  */
-const INPUT_SLOT_KEYS: ReadonlySet<string> = new Set(["concept", "hints"]);
+const INPUT_SLOT_KEYS: ReadonlySet<string> = new Set([
+  "concept",
+  "hints",
+  "description",
+  "choices",
+  "minimum",
+  "maximum",
+  "exclusive_minimum",
+  "exclusive_maximum",
+  "min_length",
+  "max_length",
+  "pattern",
+  "format",
+  "unit",
+  "aggregate",
+  "examples",
+]);
 
 export interface InputSlotParts {
   /** The slot's concept ref parts, or null when the slot is not interpretable. */

@@ -115,6 +115,26 @@ prompt = "Go"
     );
   });
 
+  it("reads past the slot description, choices and contract facts MTHDS 9.2.0 adds", () => {
+    const { bundle, diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "P"
+output = "Text"
+prompt = "Go"
+
+[pipe.p.inputs]
+budget = { concept = "Number", description = "The budget", minimum = 0, maximum = 5000, unit = "EUR", examples = [1200] }
+tone = { concept = "Text", choices = ["formal", { value = "casual", label = "Casual", tone = "neutral" }] }
+code = { concept = "Text", min_length = 3, max_length = 8, pattern = "^[A-Z]+$", format = "uuid" }
+`);
+    expect((bundle.pipes.p as PipeLLMBlueprint).inputs.budget).toMatchObject({
+      concept: { code: "Number", domain_code: "native" },
+    });
+    expect(diagnostics).toEqual([]);
+  });
+
   it("drops a slot table that carries no usable concept", () => {
     const { bundle, diagnostics } = parseMthdsBundle(`
 domain = "d"
