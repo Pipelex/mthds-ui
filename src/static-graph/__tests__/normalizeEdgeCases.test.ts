@@ -135,6 +135,37 @@ code = { concept = "Text", min_length = 3, max_length = 8, pattern = "^[A-Z]+$",
     expect(diagnostics).toEqual([]);
   });
 
+  it("still reports aggregate on a slot, which only a field may state", () => {
+    const { diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "P"
+inputs = { notes = { concept = "Text", aggregate = "join" } }
+output = "Text"
+prompt = "Go"
+`);
+    expect(diagnostics).toContainEqual(
+      expect.objectContaining({ code: "unknown-input-slot-key", path: "pipe.p.inputs.notes" }),
+    );
+  });
+
+  it("reads a table of slot keys with no concept as a slot missing its concept, not a dotted name", () => {
+    const { diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "P"
+inputs = { amount = { unit = "EUR" }, note = { description = "Budget" } }
+output = "Text"
+prompt = "Go"
+`);
+    expect(diagnostics.map((d) => d.code)).not.toContain("invalid-input-name");
+    expect(diagnostics).toContainEqual(
+      expect.objectContaining({ code: "invalid-concept-ref", path: "pipe.p.inputs.amount" }),
+    );
+  });
+
   it("drops a slot table that carries no usable concept", () => {
     const { bundle, diagnostics } = parseMthdsBundle(`
 domain = "d"
