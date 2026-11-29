@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressInvocation, ProgressSnapshot } from "@timeline/progressSnapshot";
-import type { PipeConditionBlueprint } from "@graph/types";
+import type { PipeBatchBlueprint, PipeConditionBlueprint } from "@graph/types";
 import {
   CANCELED_RUN_SNAPSHOT,
   CONDENSE_FAILED_PROBLEM,
@@ -13,6 +13,7 @@ import {
   WORKED_EXAMPLE_SNAPSHOT,
 } from "@timeline/react/__stories__/recordedRuns";
 import {
+  POST_LINES_REGISTRY,
   REVIEW_FILINGS_REGISTRY,
   REVIEW_NDA_REGISTRY,
   VET_COMPANY_REGISTRY,
@@ -1340,5 +1341,107 @@ describe("review round 2 of the method's words", () => {
   it("keeps a run whose entry pipe is itself plumbing on one line", () => {
     const snapshot = snapshotOf([invocation("d.reshape", "d.reshape", "PipeCompose", "succeeded")]);
     expect(buildSimpleProgress(snapshot).lines.map((line) => line.title)).toEqual(["Reshape"]);
+  });
+});
+
+describe("a batch whose branch is plumbing", () => {
+  const POST_ROOT = "books.post_lines";
+  const POST_BATCH = `${POST_ROOT}/step_2`;
+
+  /** The posting method, with an `activity` on the PipeCompose its batch runs when given. */
+  function postLines(composeActivity?: string): typeof POST_LINES_REGISTRY {
+    if (!composeActivity) return POST_LINES_REGISTRY;
+    const compose = POST_LINES_REGISTRY["books.check_line"];
+    return {
+      ...POST_LINES_REGISTRY,
+      "books.check_line": { ...compose, activity: composeActivity },
+    };
+  }
+
+  /** The run at its batch: the lines read, two of three checked, the ledger not written yet. */
+  function atTheBatch(item: ProgressInvocation["status"] = "succeeded"): ProgressSnapshot {
+    const failed = item === "failed";
+    return snapshotOf([
+      invocation(POST_ROOT, POST_ROOT, "PipeSequence", "running"),
+      invocation(`${POST_ROOT}/step_1`, "books.read_lines", "PipeExtract", "succeeded"),
+      invocation(POST_BATCH, "books.check_line_batch", "PipeBatch", "running", {
+        batch: { total: 3, done: failed ? 1 : 2, running: 1, failed: failed ? 1 : 0 },
+      }),
+      invocation(`${POST_BATCH}/item_1`, "books.check_line", "PipeCompose", "succeeded"),
+      invocation(`${POST_BATCH}/item_2`, "books.check_line", "PipeCompose", item),
+      invocation(`${POST_BATCH}/item_3`, "books.check_line", "PipeCompose", "running"),
+    ]);
+  }
+
+  it("draws no line for a batch whose branch and itself state no activity", () => {
+    const pipeRegistry = postLines();
+    expect(outline(buildSimpleProgress(atTheBatch(), { pipeRegistry }))).toEqual([
+      "✓ Reading the lines",
+      "○ Writing the ledger",
+    ]);
+  });
+
+  it("lists neither it before the run starts nor once the run was canceled", () => {
+    const pipeRegistry = postLines();
+    const pending = buildSimpleProgress(snapshotOf([]), { pipeRegistry, entryPipeRef: POST_ROOT });
+    expect(outline(pending)).toEqual(["○ Reading the lines", "○ Writing the ledger"]);
+    const canceled = snapshotOf(
+      [
+        invocation(POST_ROOT, POST_ROOT, "PipeSequence", "canceled"),
+        invocation(`${POST_ROOT}/step_1`, "books.read_lines", "PipeExtract", "succeeded"),
+      ],
+      { status: "canceled" },
+    );
+    expect(outline(buildSimpleProgress(canceled, { pipeRegistry }))).toEqual([
+      "✓ Reading the lines",
+      "◌ Writing the ledger",
+    ]);
+  });
+
+  it("hides it by its items' type when there is no registry", () => {
+    expect(outline(buildSimpleProgress(atTheBatch()))).toEqual(["✓ Read lines"]);
+  });
+
+  it("draws it when its branch states an activity", () => {
+    const pipeRegistry = postLines("Checking each line");
+    expect(outline(buildSimpleProgress(atTheBatch(), { pipeRegistry }))).toEqual([
+      "✓ Reading the lines",
+      "◐ Checking each line · for each coded line [2/3 done, 1 running]",
+      "○ Writing the ledger",
+    ]);
+    const pending = buildSimpleProgress(snapshotOf([]), { pipeRegistry, entryPipeRef: POST_ROOT });
+    expect(outline(pending)).toEqual([
+      "○ Reading the lines",
+      "○ Checking each line · for each coded line",
+      "○ Writing the ledger",
+    ]);
+  });
+
+  it("draws it when the batch itself states an activity", () => {
+    const registry = postLines();
+    const batch = registry["books.check_line_batch"] as PipeBatchBlueprint;
+    expect(batch?.type).toBe("PipeBatch");
+    const pipeRegistry = {
+      ...registry,
+      "books.check_line_batch": { ...batch, activity: "Checking every line" },
+    };
+    expect(outline(buildSimpleProgress(atTheBatch(), { pipeRegistry }))).toEqual([
+      "✓ Reading the lines",
+      "◐ Checking every line · for each coded line [2/3 done, 1 running]",
+      "○ Writing the ledger",
+    ]);
+  });
+
+  it("draws it when one of its items failed, so the run shows where it stopped", () => {
+    const progress = buildSimpleProgress(atTheBatch("failed"), { pipeRegistry: postLines() });
+    expect(lineAt(progress.lines, POST_BATCH).kind).toBe("forEach");
+  });
+
+  it("draws it when asked for the plumbing", () => {
+    const progress = buildSimpleProgress(atTheBatch(), {
+      pipeRegistry: postLines(),
+      showPlumbing: true,
+    });
+    expect(lineAt(progress.lines, POST_BATCH).kind).toBe("forEach");
   });
 });

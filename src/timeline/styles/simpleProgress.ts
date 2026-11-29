@@ -42,6 +42,8 @@ import {
   type InvocationTreeNode,
 } from "../invocationTree";
 import {
+  isPlumbingBatch,
+  isPlumbingBranch,
   isPlumbingPipe,
   isPlumbingRef,
   joinBatch,
@@ -468,31 +470,57 @@ interface Context {
   showPlumbing: boolean;
 }
 
-/**
- * Whether an invocation is a plumbing step the checklist leaves out: one that
- * only reshapes data, unless it is in trouble, since a failure, a retry or a
- * stuck run must show where it is.
- */
-function hidesAsPlumbing(ctx: Context, invocation: ProgressInvocation): boolean {
-  if (ctx.showPlumbing) return false;
-  if (!isPlumbingRef(ctx.registry, invocation.pipe_ref, invocation.pipe_type)) return false;
-  return !(
+/** Whether an invocation failed, is being tried again or is where the run is stuck. */
+function inTrouble(invocation: ProgressInvocation): boolean {
+  return (
     invocation.status === INVOCATION_STATUS.FAILED ||
     isRetrying(invocation) ||
     invocation.degradation !== undefined
   );
 }
 
-/** Whether a step the run has not reached is plumbing, by the pipe the registry declares there. */
+/** Whether a node or anything beneath it is in trouble (`inTrouble`). */
+function troubleAtOrBeneath(node: InvocationTreeNode): boolean {
+  return inTrouble(node.invocation) || node.children.some(troubleAtOrBeneath);
+}
+
+/**
+ * Whether an invocation is plumbing the checklist leaves out: a step that only
+ * reshapes data, or a batch over such a step that neither it nor its branch
+ * gives an `activity` (`isPlumbingBatch`), read against the sequence `parent`
+ * stands for. It is drawn when it is in trouble, a batch when any of its items
+ * is, since a failure, a retry or a stuck run must show where it is.
+ */
+function hidesAsPlumbing(
+  ctx: Context,
+  node: InvocationTreeNode,
+  parent: InvocationTreeNode | null,
+): boolean {
+  if (ctx.showPlumbing) return false;
+  const invocation = node.invocation;
+  if (isBatchNode(node)) {
+    const parentSequence =
+      parent?.invocation.pipe_type === "PipeSequence" ? joinedSequence(ctx.registry, parent) : null;
+    return isPlumbingBatch(ctx.registry, node, parentSequence) && !troubleAtOrBeneath(node);
+  }
+  if (!isPlumbingRef(ctx.registry, invocation.pipe_ref, invocation.pipe_type)) return false;
+  return !inTrouble(invocation);
+}
+
+/**
+ * Whether a step the run has not reached is plumbing, by the pipe the registry
+ * declares there; a batching step by the pipe it batches (`isPlumbingBranch`).
+ */
 function isPlumbingUpcoming(ctx: Context, step: NumberedStep): boolean {
-  if (ctx.showPlumbing || step.spec.batch_params) return false;
+  if (ctx.showPlumbing) return false;
+  if (step.spec.batch_params) return isPlumbingBranch(ctx.registry, step.pipeRef);
   const pipe = pipeOf(ctx.registry, step.pipeRef);
   return pipe !== null && isPlumbingPipe(ctx.registry, pipe.type, pipe);
 }
 
 /** The children of a node the checklist draws a line for: every one but the plumbing it leaves out. */
 function shownChildren(ctx: Context, node: InvocationTreeNode): InvocationTreeNode[] {
-  return node.children.filter((child) => !hidesAsPlumbing(ctx, child.invocation));
+  return node.children.filter((child) => !hidesAsPlumbing(ctx, child, node));
 }
 
 /**
@@ -606,7 +634,7 @@ function deepestBeneath(
   let foundDepth = -1;
   const visit = (current: InvocationTreeNode) => {
     for (const child of current.children) {
-      if (stateOf(child.invocation) === state && !hidesAsPlumbing(ctx, child.invocation)) {
+      if (stateOf(child.invocation) === state && !hidesAsPlumbing(ctx, child, current)) {
         const depth = invocationPathDepth(child.invocation.path);
         if (depth > foundDepth) {
           found = child;
@@ -689,6 +717,7 @@ function branchStepLines(
   batchState: SimpleLineState,
 ): SimpleProgressLine[] {
   const items = batchNode.children.filter(isItemNode);
+  const itemsByPath = new Map(items.map((item) => [item.invocation.path, item]));
   // A step expects the items that reached it, and the ones that still may: the
   // items going on or not started, those the snapshot does not hold yet
   // included. An item that ended before it, skipped whole or failed at an
@@ -715,7 +744,12 @@ function branchStepLines(
   // A branch step that is plumbing is left out, unless one of its items is in trouble there.
   const groups = (
     nested ? [items] : [...bySegment.values()].sort((a, b) => compareSiblings(a[0], b[0]))
-  ).filter((group) => !group.every((node) => hidesAsPlumbing(ctx, node.invocation)));
+  ).filter(
+    (group) =>
+      !group.every((node) =>
+        hidesAsPlumbing(ctx, node, itemsByPath.get(node.parentPath ?? "") ?? null),
+      ),
+  );
 
   const lines = groups.map((group) => {
     const first = group[0].invocation;

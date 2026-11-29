@@ -1,0 +1,55 @@
+domain      = "books"
+description = "Post an invoice's lines to the ledger, checking each line's sum on the way"
+main_pipe   = "post_lines"
+
+[concept.CodedLine]
+description = "One coded invoice line"
+refines     = "Text"
+
+[concept.LineItem]
+description = "One row the ledger takes"
+refines     = "Text"
+
+[concept.Ledger]
+description = "The ledger with the invoice's rows"
+refines     = "Text"
+
+[pipe.post_lines]
+type        = "PipeSequence"
+description = "Post the invoice's lines to the ledger"
+activity    = "Posting your lines"
+inputs      = { invoice = "Document" }
+output      = "Ledger"
+steps = [
+  { pipe = "read_lines", result = "coded_lines" },
+  { pipe = "check_line", batch_over = "coded_lines", batch_as = "coded_line", result = "line_items" },
+  { pipe = "write_ledger", result = "ledger" },
+]
+
+[pipe.read_lines]
+type        = "PipeExtract"
+description = "Read and code the invoice's lines"
+activity    = "Reading the lines"
+inputs      = { invoice = "Document" }
+output      = "CodedLine[]"
+
+[pipe.check_line]
+type        = "PipeCompose"
+description = "Check one coded line's quantity times unit price against its amount, within a cent, and write the row the ledger takes, flagging the line when they differ"
+inputs      = { coded_line = "CodedLine" }
+output      = "LineItem"
+template    = """
+@coded_line
+"""
+
+[pipe.write_ledger]
+type        = "PipeLLM"
+description = "Write the ledger rows from the checked lines"
+activity    = "Writing the ledger"
+inputs      = { line_items = "LineItem[]" }
+output      = "Ledger"
+prompt      = """
+Write the ledger rows from these lines:
+
+@line_items
+"""

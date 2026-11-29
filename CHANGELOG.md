@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.45.2**: the form kernel's range moves from `^0.45.1` to `^0.45.2`, which writes a yes or no as a word, Yes or No in the form's language, in a designed page's `SummaryRow`, `Metric` and `DataTable` cell, where a `SummaryRow` or a `Metric` wrote `false` or `true` and a table cell an English `yes` or `no`, so an unpaid invoice's page no longer reads "Paid false". `./form/layout-design.mthds` and `./form/layout-sample.mthds` are copied from that release.
+
+### Fixed
+
+- **A batch over plumbing has no line in the simple timeline**: a batch whose branch is plumbing, such as a PipeCompose run for each item, is left out of the simple style's checklist like its branch when neither the batch nor its branch states an `activity`, where it was drawn as a line of its own worded by the compose's description, a sentence written for the method's builder. A batch that states an activity, on itself or on its branch, keeps its line; one with an item in trouble comes back as a line; and a sequence's batching step over plumbing is left out of the steps a run has not reached. `isPlumbingPipe` judges a batch the registry declares by its branch, and `./timeline` exports `isPlumbingBatch` for a batch invocation and `isPlumbingBranch` for a batching step. See [docs/timeline-styles.md](docs/timeline-styles.md).
+
 ## [v0.62.1] - 2026-11-29
 
 ### Fixed

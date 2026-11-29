@@ -18,7 +18,8 @@
  * company: a sequence whose first step is a binding, a parallel of eight
  * sources, a batch over a dotted `batch_over`, and a chain of sequences four
  * levels deep. `REVIEW_NDA_RUN` reviews an NDA with a method that words each
- * step by its `activity` and labels its condition's outcomes.
+ * step by its `activity` and labels its condition's outcomes. `POST_LINES_RUN`
+ * posts an invoice's lines to a ledger through a batch over a PipeCompose.
  *
  * The methods they ran are written beside them, in `methods/`, and
  * `methodRegistries.ts` builds their pipe registries with the static builder.
@@ -1149,3 +1150,66 @@ export const REVIEW_NDA_CANCELED_SNAPSHOT: ProgressSnapshot = snapshotAt(
   },
   "15:00:30.000",
 );
+
+// ─── A batch over plumbing ────────────────────────────────────────────────────
+
+const books = (code: string, type: string): RecordedPipe => ({ code, ref: `books.${code}`, type });
+
+const POST_LINES = books("post_lines", "PipeSequence");
+const READ_LINES = books("read_lines", "PipeExtract");
+const CHECK_LINE_BATCH = books("check_line_batch", "PipeBatch");
+const CHECK_LINE = books("check_line", "PipeCompose");
+const WRITE_LEDGER = books("write_ledger", "PipeLLM");
+
+const POST_ROOT = "books.post_lines";
+const POST_BATCH = `${POST_ROOT}/step_2`;
+
+/**
+ * `books.post_lines`: it reads an invoice's lines, checks each line's sum in a
+ * batch over a PipeCompose that states no `activity`, so the batch is plumbing
+ * like its branch and the simple style leaves it out, and writes the ledger.
+ */
+export const POST_LINES_RUN: RecordedRun = {
+  pipelineRunId: "run_Po5tL1",
+  mode: "live",
+  day: "2026-11-29",
+  invocations: [
+    {
+      path: POST_ROOT,
+      pipe: POST_LINES,
+      stepCount: 3,
+      startedAt: "10:00:00.100",
+      endedAt: "10:00:21.400",
+    },
+    {
+      path: `${POST_ROOT}/step_1`,
+      pipe: READ_LINES,
+      startedAt: "10:00:00.120",
+      endedAt: "10:00:08.800",
+    },
+    {
+      path: POST_BATCH,
+      pipe: CHECK_LINE_BATCH,
+      startedAt: "10:00:08.820",
+      endedAt: "10:00:09.310",
+      fanOut: { at: "10:00:08.830", itemCount: 3 },
+    },
+    ...[1, 2, 3].map((n) => ({
+      path: `${POST_BATCH}/item_${n}`,
+      pipe: CHECK_LINE,
+      startedAt: `10:00:08.8${4 + n}0`,
+      endedAt: `10:00:09.${n}00`,
+    })),
+    {
+      path: `${POST_ROOT}/step_3`,
+      pipe: WRITE_LEDGER,
+      startedAt: "10:00:09.320",
+      endedAt: "10:00:21.380",
+    },
+  ],
+};
+
+/** The posting run's successive snapshots, from before it starts to its end. */
+export const POST_LINES_SNAPSHOTS: ProgressSnapshot[] = recordedSnapshots(POST_LINES_RUN, [
+  "09:59:59.900",
+]);
