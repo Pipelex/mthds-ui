@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The written-sample method keeps the host's shell**: `@pipelex/mthds-ui/form/layout-sample.mthds` is copied from `@pipelex/mthds-form` `0.45.1`, whose written-sample entry copies the brief's `shell` into the brief it designs from. The copy shipped with `v0.62.0` still copied `style`, the member's name before `0.45.0`, so a producer that named a shell and had no run to read lost it, and the designer drew the page's look itself. The kernel's range moves to `^0.45.1`, which also brings its fixes for a toned choice in a fitted table, a yes or no written as a word in a `Fact` or a `Detail`, and the checks that refuse a literal stating a value the layout never reads.
+
 ## [v0.62.0] - 2026-11-29
 
 ### Changed
