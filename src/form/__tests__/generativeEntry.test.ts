@@ -15,8 +15,16 @@
  * The method files shipped beside the entry, `./form/layout-design.mthds` and
  * `./form/layout-sample.mthds`, are copies the build takes, so only the packed
  * tarball holds them: `make smoke-pack` is where they are checked against the
- * kernel a consumer installs.
+ * kernel a consumer installs. What can be checked here is the kernel file the
+ * build copies, resolved the way `tsup.config.ts` resolves it: the
+ * written-sample entry rebuilds the designer's brief member by member, and
+ * every member it copies has to be one the brief declares, or a producer's
+ * value for it is lost on that entry.
  */
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import * as kernelGenerative from "@pipelex/mthds-form/generative";
 import type {
@@ -252,5 +260,51 @@ describe("one layout through the checks a host runs before it renders it", () =>
     expect(verdict.problems).toEqual([
       { elementKey: "text", message: 'Textarea is missing required prop "name"' },
     ]);
+  });
+});
+
+/**
+ * The kernel's method files as the build copies them: resolved from this
+ * package's root, as `tsup.config.ts`'s `onSuccess` does, so the lock decides
+ * which kernel's files they are.
+ */
+const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const resolveFromThisPackage = createRequire(path.join(PACKAGE_ROOT, "package.json")).resolve;
+
+function kernelMethodFile(methodFile: string): string {
+  return readFileSync(resolveFromThisPackage(`@pipelex/mthds-form/${methodFile}`), "utf8");
+}
+
+/** The `key = ...` lines of one TOML table, up to the next table header. */
+function tableEntries(source: string, header: string): Map<string, string> {
+  const lines = source.split("\n");
+  const start = lines.findIndex((line) => line.trim() === `[${header}]`);
+  if (start === -1) throw new Error(`the kernel's method no longer has a [${header}] table`);
+  const entries = new Map<string, string>();
+  for (const line of lines.slice(start + 1)) {
+    if (line.trim().startsWith("[")) break;
+    const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(line);
+    if (match) entries.set(match[1], match[2].trim());
+  }
+  return entries;
+}
+
+describe("the written-sample method the build copies", () => {
+  const briefMembers = [
+    ...tableEntries(kernelMethodFile("layout-design.mthds"), "concept.Brief.structure").keys(),
+  ];
+  const rebuiltBrief = tableEntries(
+    kernelMethodFile("layout-sample.mthds"),
+    "pipe.brief_with_sample.construct",
+  );
+
+  it("copies the host's shell into the brief it designs from, and no style", () => {
+    expect(rebuiltBrief.get("shell")).toBe('{ from = "brief.shell" }');
+    expect(rebuiltBrief.has("style")).toBe(false);
+    expect([...rebuiltBrief.values()].some((value) => value.includes("brief.style"))).toBe(false);
+  });
+
+  it("copies only members the designer's brief declares", () => {
+    expect([...rebuiltBrief.keys()].filter((key) => !briefMembers.includes(key))).toEqual([]);
   });
 });
