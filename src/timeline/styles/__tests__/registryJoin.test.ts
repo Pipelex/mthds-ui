@@ -340,9 +340,9 @@ describe("a batch over plumbing", () => {
     expect(isPlumbingRef(registry, "books.check_batch", "PipeBatch")).toBe(true);
   });
 
-  it("is a step when the batch or its branch states an activity", () => {
+  it("is a step when the batch states an activity, and not for its branch's", () => {
     expect(isPlumbingBatch(registry, batchNode("books.named_batch"), null)).toBe(false);
-    expect(isPlumbingRef(registry, "books.word_batch", "PipeBatch")).toBe(false);
+    expect(isPlumbingRef(registry, "books.word_batch", "PipeBatch")).toBe(true);
   });
 
   it("follows a batch whose branch is a batch, and ends on one that names itself", () => {
@@ -350,7 +350,8 @@ describe("a batch over plumbing", () => {
     expect(isPlumbingRef(registry, "books.self_batch", "PipeBatch")).toBe(false);
   });
 
-  it("reads the branch's type off its items when the registry lacks it", () => {
+  it("reads the branch's type off its items, over the registry's", () => {
+    expect(isPlumbingBatch(registry, batchNode("books.check_batch", "PipeLLM"), null)).toBe(false);
     expect(isPlumbingBatch(undefined, batchNode("books.check_batch"), null)).toBe(true);
     expect(isPlumbingBatch(undefined, batchNode("books.check_batch", "PipeLLM"), null)).toBe(false);
     const unfanned = { ...batchNode("books.check_batch"), children: [] };
@@ -359,7 +360,7 @@ describe("a batch over plumbing", () => {
 
   it("judges a batching step by the pipe it batches, and shows one the registry lacks", () => {
     expect(isPlumbingBranch(registry, "books.check_line")).toBe(true);
-    expect(isPlumbingBranch(registry, "books.word_line")).toBe(false);
+    expect(isPlumbingBranch(registry, "books.word_line")).toBe(true);
     expect(isPlumbingBranch(registry, "books.missing")).toBe(false);
     expect(isPlumbingBranch(undefined, "books.check_line")).toBe(false);
   });

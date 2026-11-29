@@ -231,8 +231,8 @@ function conceptLookupOf(registry: TimelinePipeRegistry | undefined): ConceptLoo
  * (`isPlumbingStep`): a PipeCompose or a binding step always is, a PipeFunc
  * when its output's refinements, followed through the concepts the registry
  * declares, reach no file. A PipeFunc the registry cannot describe is shown.
- * A batch the registry declares is plumbing when its branch is and neither of
- * them states an `activity` (`isPlumbingBranch`).
+ * A batch the registry declares is plumbing when its branch is and it states
+ * no `activity` of its own (`isPlumbingBranch`).
  */
 export function isPlumbingPipe(
   registry: TimelinePipeRegistry | undefined,
@@ -257,11 +257,13 @@ function plumbing(
 }
 
 /**
- * Whether a batch is plumbing by its branch: the branch is plumbing, by the
- * pipe the registry declares or else by `branchType`, the type the run reports
- * for it, and neither the batch nor the branch states an `activity`, words the
- * author wrote for the person watching the run. A branch nothing names, or
- * whose type nothing tells, is shown, never hidden on a guess.
+ * Whether a batch is plumbing by its branch: the branch is plumbing, by
+ * `branchType`, the type the run reports for it, or else by the pipe the
+ * registry declares, and the batch states no `activity`. The MTHDS standard
+ * ("What a Run Shows") words a batch by its own `activity` and never shows the
+ * `activity` of a plumbing pipe, so the branch's does not keep the batch drawn.
+ * A branch nothing names, or whose type nothing tells, is shown, never hidden
+ * on a guess.
  */
 function branchIsPlumbing(
   registry: TimelinePipeRegistry | undefined,
@@ -273,16 +275,14 @@ function branchIsPlumbing(
   if (activityTitle(batch) || branchRef === null || followed.has(branchRef)) return false;
   followed.add(branchRef);
   const branch = pipeOf(registry, branchRef);
-  if (activityTitle(branch)) return false;
-  const type = branch?.type ?? branchType;
+  const type = branchType ?? branch?.type ?? null;
   return type !== null && plumbing(registry, type, branch, followed);
 }
 
 /**
- * Whether a sequence's batching step is plumbing: the batch the runtime makes
- * for it states no `activity` of its own, so it is plumbing when the pipe it
- * batches is and states none either (`isPlumbingPipe`). A pipe the registry
- * lacks is shown.
+ * Whether a sequence's or a parallel's batching step is plumbing: the batch the
+ * runtime makes for it states no `activity` of its own, so it is plumbing when
+ * the pipe it batches is (`isPlumbingPipe`). A pipe the registry lacks is shown.
  */
 export function isPlumbingBranch(
   registry: TimelinePipeRegistry | undefined,
@@ -295,9 +295,10 @@ export function isPlumbingBranch(
 }
 
 /**
- * Whether a batch invocation is plumbing: its branch is plumbing, and neither
- * the batch nor the branch states an `activity`. Its branch is the one
- * `joinBatch` names, its type the registry's, else the type its items report.
+ * Whether a batch invocation is plumbing: its branch is plumbing, and the batch
+ * states no `activity`. Its branch is the one `joinBatch` names, its type the
+ * one its items report, else the registry's, as a plain step is judged by the
+ * type the run reports.
  */
 export function isPlumbingBatch(
   registry: TimelinePipeRegistry | undefined,

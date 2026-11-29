@@ -486,8 +486,8 @@ function troubleAtOrBeneath(node: InvocationTreeNode): boolean {
 
 /**
  * Whether an invocation is plumbing the checklist leaves out: a step that only
- * reshapes data, or a batch over such a step that neither it nor its branch
- * gives an `activity` (`isPlumbingBatch`), read against the sequence `parent`
+ * reshapes data, or a batch over such a step that states no `activity` of its
+ * own (`isPlumbingBatch`), read against the sequence `parent`
  * stands for. It is drawn when it is in trouble, a batch when any of its items
  * is, since a failure, a retry or a stuck run must show where it is.
  */
@@ -969,7 +969,9 @@ function shownBranchCount(ctx: Context, node: InvocationTreeNode): number {
     !Array.isArray(parallel.parallel_sub_pipes)
       ? 0
       : parallel.parallel_sub_pipes.filter((sub) => {
-          const pipe = pipeOf(ctx.registry, qualifyPipeCode(sub.pipe_code, parallel.domain_code));
+          const ref = qualifyPipeCode(sub.pipe_code, parallel.domain_code);
+          if (sub.batch_params) return isPlumbingBranch(ctx.registry, ref);
+          const pipe = pipeOf(ctx.registry, ref);
           return pipe !== null && isPlumbingPipe(ctx.registry, pipe.type, pipe);
         }).length;
   const hidden = Math.max(node.children.length - shown, declaredPlumbing);

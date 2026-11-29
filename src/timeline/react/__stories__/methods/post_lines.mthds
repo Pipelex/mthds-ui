@@ -27,11 +27,16 @@ steps = [
 ]
 
 [pipe.read_lines]
-type        = "PipeExtract"
+type        = "PipeLLM"
 description = "Read and code the invoice's lines"
 activity    = "Reading the lines"
 inputs      = { invoice = "Document" }
 output      = "CodedLine[]"
+prompt      = """
+Read the lines of this invoice and code each one:
+
+@invoice
+"""
 
 [pipe.check_line]
 type        = "PipeCompose"

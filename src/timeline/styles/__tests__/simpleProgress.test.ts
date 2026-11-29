@@ -1363,7 +1363,7 @@ describe("a batch whose branch is plumbing", () => {
     const failed = item === "failed";
     return snapshotOf([
       invocation(POST_ROOT, POST_ROOT, "PipeSequence", "running"),
-      invocation(`${POST_ROOT}/step_1`, "books.read_lines", "PipeExtract", "succeeded"),
+      invocation(`${POST_ROOT}/step_1`, "books.read_lines", "PipeLLM", "succeeded"),
       invocation(POST_BATCH, "books.check_line_batch", "PipeBatch", "running", {
         batch: { total: 3, done: failed ? 1 : 2, running: 1, failed: failed ? 1 : 0 },
       }),
@@ -1388,7 +1388,7 @@ describe("a batch whose branch is plumbing", () => {
     const canceled = snapshotOf(
       [
         invocation(POST_ROOT, POST_ROOT, "PipeSequence", "canceled"),
-        invocation(`${POST_ROOT}/step_1`, "books.read_lines", "PipeExtract", "succeeded"),
+        invocation(`${POST_ROOT}/step_1`, "books.read_lines", "PipeLLM", "succeeded"),
       ],
       { status: "canceled" },
     );
@@ -1402,19 +1402,27 @@ describe("a batch whose branch is plumbing", () => {
     expect(outline(buildSimpleProgress(atTheBatch()))).toEqual(["✓ Read lines"]);
   });
 
-  it("draws it when its branch states an activity", () => {
+  it("draws no line for it when only its branch states an activity", () => {
+    // The standard never shows a plumbing pipe's activity: only the batch's own words it.
     const pipeRegistry = postLines("Checking each line");
     expect(outline(buildSimpleProgress(atTheBatch(), { pipeRegistry }))).toEqual([
       "✓ Reading the lines",
-      "◐ Checking each line · for each coded line [2/3 done, 1 running]",
       "○ Writing the ledger",
     ]);
     const pending = buildSimpleProgress(snapshotOf([]), { pipeRegistry, entryPipeRef: POST_ROOT });
-    expect(outline(pending)).toEqual([
-      "○ Reading the lines",
-      "○ Checking each line · for each coded line",
-      "○ Writing the ledger",
-    ]);
+    expect(outline(pending)).toEqual(["○ Reading the lines", "○ Writing the ledger"]);
+  });
+
+  it("judges its branch by the type its items report over the registry's", () => {
+    const ran = atTheBatch();
+    const asLlm: ProgressSnapshot = {
+      ...ran,
+      invocations: ran.invocations.map((each) =>
+        each.pipe_ref === "books.check_line" ? { ...each, pipe_type: "PipeLLM" } : each,
+      ),
+    };
+    const progress = buildSimpleProgress(asLlm, { pipeRegistry: postLines() });
+    expect(lineAt(progress.lines, POST_BATCH).kind).toBe("forEach");
   });
 
   it("draws it when the batch itself states an activity", () => {

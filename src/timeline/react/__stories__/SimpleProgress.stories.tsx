@@ -299,14 +299,18 @@ export const BatchedPlumbing: Story = {
   },
 };
 
-/** The same run once the batched compose states an `activity`: the batch is drawn, in those words. */
+/**
+ * The same run once the batch states an `activity` of its own: the batch is
+ * drawn, in those words. An `activity` on the compose alone would not draw it,
+ * since the standard never shows a plumbing pipe's activity.
+ */
 export const BatchedPlumbingWithActivity: Story = {
   args: {
     ...BatchedPlumbing.args,
     pipeRegistry: {
       ...POST_LINES_REGISTRY,
-      "books.check_line": {
-        ...POST_LINES_REGISTRY["books.check_line"],
+      "books.check_line_batch": {
+        ...POST_LINES_REGISTRY["books.check_line_batch"],
         activity: "Checking each line",
       },
     },
