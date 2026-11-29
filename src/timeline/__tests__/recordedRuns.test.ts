@@ -16,6 +16,7 @@ import {
   HUNDREDS_OF_ITEMS_MID_RUN_SNAPSHOT,
   OUTAGE_END_SNAPSHOT,
   OUTAGE_FIRST_FAILED_ITEM,
+  POST_LINES_SNAPSHOTS,
   REVIEW_FILINGS_RUN,
   REVIEW_FILINGS_SNAPSHOTS,
   VET_COMPANY_SNAPSHOTS,
@@ -24,6 +25,7 @@ import {
   WORKED_EXAMPLE_SNAPSHOT,
 } from "@timeline/react/__stories__/recordedRuns";
 import {
+  POST_LINES_REGISTRY,
   REVIEW_FILINGS_REGISTRY,
   VET_COMPANY_REGISTRY,
 } from "@timeline/react/__stories__/methodRegistries";
@@ -55,6 +57,7 @@ describe("the recorded runs", () => {
     ["the wide batch's run", WIDE_BATCH_SNAPSHOTS],
     ["the vetting run", VET_COMPANY_SNAPSHOTS],
     ["the dry run", DRY_RUN_SNAPSHOTS],
+    ["the posting run", POST_LINES_SNAPSHOTS],
   ])("give each snapshot of %s as fresher than the one before", (_name, snapshots) => {
     for (let index = 1; index < snapshots.length; index += 1) {
       expect(fresherSnapshot(snapshots[index - 1], snapshots[index])).toBe(snapshots[index]);
@@ -192,6 +195,7 @@ describe("the recorded runs", () => {
       REVIEW_FILINGS_REGISTRY,
     ],
     ["the outage run", [OUTAGE_END_SNAPSHOT], REVIEW_FILINGS_REGISTRY],
+    ["the posting run", POST_LINES_SNAPSHOTS, POST_LINES_REGISTRY],
   ])("run only pipes the method of %s declares", (_name, snapshots, registry) => {
     for (const snapshot of snapshots) {
       for (const invocation of snapshot.invocations) {

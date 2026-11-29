@@ -4,6 +4,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { RunTimeline } from "../RunTimeline";
 import { SnapshotReplay } from "./SnapshotReplay";
 import {
+  POST_LINES_REGISTRY,
   REVIEW_FILINGS_REGISTRY,
   REVIEW_NDA_REGISTRY,
   VET_COMPANY_REGISTRY,
@@ -12,6 +13,7 @@ import type { ProgressSnapshot } from "@timeline/progressSnapshot";
 import {
   CANCELED_RUN_SNAPSHOT,
   DRY_RUN_SNAPSHOTS,
+  POST_LINES_SNAPSHOTS,
   REVIEW_FILINGS_SNAPSHOTS,
   REVIEW_NDA_CANCELED_SNAPSHOT,
   REVIEW_NDA_SNAPSHOTS,
@@ -270,6 +272,53 @@ export const InTheMethodsWords: Story = {
     // The plumbing step has no line, its activity notwithstanding.
     expect(lineAt(canvasElement, `${NDA_ROOT}/step_2`)).toBeNull();
     expect(canvas.queryByText("Gathering the clauses")).toBeNull();
+  },
+};
+
+const POST_ROOT = "books.post_lines";
+
+/**
+ * A batch over a PipeCompose, which only reshapes data, where neither the batch
+ * nor the compose states an `activity`: the batch is plumbing like its branch,
+ * so it has no line, and the compose's technical description is never shown.
+ */
+export const BatchedPlumbing: Story = {
+  args: {
+    snapshot: POST_LINES_SNAPSHOTS[POST_LINES_SNAPSHOTS.length - 1],
+    live: false,
+    pipeRegistry: POST_LINES_REGISTRY,
+    entryPipeRef: POST_ROOT,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done/));
+    await expect(canvas.getByText("Reading the lines")).toBeInTheDocument();
+    expect(canvas.getByText("Writing the ledger")).toBeInTheDocument();
+    expect(lineAt(canvasElement, `${POST_ROOT}/step_2`)).toBeNull();
+    expect(canvas.queryByText(/quantity times unit price/)).toBeNull();
+  },
+};
+
+/**
+ * The same run once the batch states an `activity` of its own: the batch is
+ * drawn, in those words. An `activity` on the compose alone would not draw it,
+ * since the standard never shows a plumbing pipe's activity.
+ */
+export const BatchedPlumbingWithActivity: Story = {
+  args: {
+    ...BatchedPlumbing.args,
+    pipeRegistry: {
+      ...POST_LINES_REGISTRY,
+      "books.check_line_batch": {
+        ...POST_LINES_REGISTRY["books.check_line_batch"],
+        activity: "Checking each line",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done/));
+    const batch = lineAt(canvasElement, `${POST_ROOT}/step_2`);
+    await expect(batch?.textContent).toContain("Checking each line");
   },
 };
 
