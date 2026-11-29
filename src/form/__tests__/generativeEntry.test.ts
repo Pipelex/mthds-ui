@@ -20,12 +20,12 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import * as kernelGenerative from "@pipelex/mthds-form/generative";
 import type {
-  BrandBarProps as KernelBrandBarProps,
   CheckedField as KernelCheckedField,
   DesignerBrief as KernelDesignerBrief,
   DesignerCatalog as KernelDesignerCatalog,
   ElementErrorHandler as KernelElementErrorHandler,
   ElementErrorInfo as KernelElementErrorInfo,
+  FrameHost as KernelFrameHost,
   GenerativePageProps as KernelGenerativePageProps,
   LayoutDescriptor as KernelLayoutDescriptor,
   SpecVerdict as KernelSpecVerdict,
@@ -44,12 +44,12 @@ import {
   specFromJsonl,
   specToJsonl,
   validateAgainstCatalog,
-  type BrandBarProps,
   type CheckedField,
   type DesignerBrief,
   type DesignerCatalog,
   type ElementErrorHandler,
   type ElementErrorInfo,
+  type FrameHost,
   type GenerativePageProps,
   type LayoutDescriptor,
   type SpecVerdict,
@@ -113,10 +113,21 @@ describe("the ./form/generative entry", () => {
     expect(generative.resultBrief).toBe(kernelGenerative.resultBrief);
   });
 
-  it("carries the brand's bar a host draws as its own chrome (kernel 0.32.0)", () => {
-    expect(generative.BrandBar).toBe(kernelGenerative.BrandBar);
-    expect(generative.BrandProvider).toBe(kernelGenerative.BrandProvider);
-    expectTypeOf<BrandBarProps>().toEqualTypeOf<KernelBrandBarProps>();
+  it("carries no page chrome and no brand: the host's shell draws them (kernel 0.45.0)", () => {
+    // The bar, the footer and the brand left the generative layer, so a host
+    // draws its own chrome around the page and a page takes no `brand`.
+    for (const name of ["BrandBar", "BrandProvider", "useBrand", "brandManifestSchema"]) {
+      expect(Object.keys(generative), name).not.toContain(name);
+    }
+    expectTypeOf<GenerativePageProps>().not.toHaveProperty("brand");
+  });
+
+  it("carries the host's answer a reference picker offers, the value given last (kernel 0.45.0)", () => {
+    expect(generative.FrameHostProvider).toBe(kernelGenerative.FrameHostProvider);
+    expectTypeOf<FrameHost>().toEqualTypeOf<KernelFrameHost>();
+    expectTypeOf<FrameHost["lastValue"]>().toEqualTypeOf<
+      ((path: string) => { value: unknown; label: string } | undefined) | undefined
+    >();
   });
 
   it("carries the page's element-error seam a host falls back to its plain view on (kernel 0.32.0)", () => {
@@ -178,6 +189,26 @@ describe("what a producer hands the designer method, through the entry", () => {
     const components = data.components.map((component) => component.name);
     expect(components).toEqual(expect.arrayContaining(["Stack", "Heading", "Textarea", "Cta"]));
     expect(data.actions.map((action) => action.name)).toContain("run");
+  });
+
+  it("offers the blocks that draw the method's meaning, and no page chrome (kernel 0.45.0)", () => {
+    const page = designerCatalog().components.map((component) => component.name);
+    expect(page).toEqual(
+      expect.arrayContaining([
+        "Amount",
+        "Meter",
+        "ToneBadge",
+        "ExampleChips",
+        "ReferencePicker",
+        "SettingsFold",
+      ]),
+    );
+    expect(page).not.toContain("AppBar");
+    expect(page).not.toContain("Footer");
+    const result = designerCatalog({ frame: "result" }).components.map((c) => c.name);
+    expect(result).toEqual(
+      expect.arrayContaining(["Amount", "Meter", "ToneBadge", "VerdictHeader"]),
+    );
   });
 
   it("projects the brief from the descriptor, one path per input", () => {
