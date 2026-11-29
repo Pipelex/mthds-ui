@@ -15,9 +15,18 @@
  * The method files shipped beside the entry, `./form/layout-design.mthds` and
  * `./form/layout-sample.mthds`, are copies the build takes, so only the packed
  * tarball holds them: `make smoke-pack` is where they are checked against the
- * kernel a consumer installs.
+ * kernel a consumer installs. What can be checked here is the kernel file the
+ * build copies, resolved the way `tsup.config.ts` resolves it: the
+ * written-sample entry rebuilds the designer's brief member by member, so it
+ * has to copy every member the brief declares, each from the member of the
+ * same name, or a producer's value for one is lost on that entry.
  */
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, expectTypeOf, it } from "vitest";
+import { parse as parseToml } from "smol-toml";
 import * as kernelGenerative from "@pipelex/mthds-form/generative";
 import type {
   CheckedField as KernelCheckedField,
@@ -252,5 +261,60 @@ describe("one layout through the checks a host runs before it renders it", () =>
     expect(verdict.problems).toEqual([
       { elementKey: "text", message: 'Textarea is missing required prop "name"' },
     ]);
+  });
+});
+
+/**
+ * The kernel's method files as the build copies them: resolved from this
+ * package's root, as `tsup.config.ts`'s `onSuccess` does, so the lock decides
+ * which kernel's files they are.
+ */
+const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const resolveFromThisPackage = createRequire(path.join(PACKAGE_ROOT, "package.json")).resolve;
+
+type TomlTable = Record<string, unknown>;
+
+function kernelMethodFile(methodFile: string): TomlTable {
+  return parseToml(
+    readFileSync(resolveFromThisPackage(`@pipelex/mthds-form/${methodFile}`), "utf8"),
+  ) as TomlTable;
+}
+
+/** The table at a dotted path of a parsed method, `concept.Brief.structure` say. */
+function tableAt(method: TomlTable, dottedPath: string): TomlTable {
+  let table: unknown = method;
+  for (const key of dottedPath.split(".")) {
+    table = (table as TomlTable | undefined)?.[key];
+  }
+  if (typeof table !== "object" || table === null) {
+    throw new Error(`the kernel's method no longer has a [${dottedPath}] table`);
+  }
+  return table as TomlTable;
+}
+
+describe("the written-sample method the build copies", () => {
+  const declared = Object.keys(
+    tableAt(kernelMethodFile("layout-design.mthds"), "concept.Brief.structure"),
+  );
+  const rebuilt = tableAt(
+    kernelMethodFile("layout-sample.mthds"),
+    "pipe.brief_with_sample.construct",
+  );
+
+  it("copies the host's shell into the brief it designs from, and no style", () => {
+    expect(rebuilt.shell).toEqual({ from: "brief.shell" });
+    expect(rebuilt).not.toHaveProperty("style");
+  });
+
+  it("builds the brief again with every member the designer's Brief declares, and only those", () => {
+    expect(Object.keys(rebuilt).sort()).toEqual([...declared].sort());
+  });
+
+  it("copies each member from the brief's member of the same name, but the sample it wrote", () => {
+    for (const [member, source] of Object.entries(rebuilt)) {
+      expect(source).toEqual({
+        from: member === "sample_state" ? "written_sample" : `brief.${member}`,
+      });
+    }
   });
 });
