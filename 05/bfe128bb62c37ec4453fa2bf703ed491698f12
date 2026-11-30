@@ -1,0 +1,377 @@
+CHANGELOG.md
+  s_956c4adbd2c714::t_511169ac48193a 9-104
+CLAUDE.md
+  s_956c4adbd2c714::t_2a74fa03e167ed 78,168,180
+README.md
+  s_956c4adbd2c714::t_47a442332b3e03 405,407
+data/mthds-corpus/entries/feature_activity_on_compose/bundle.mthds
+  s_956c4adbd2c714::t_5a119b38078c7c 1-11
+data/mthds-corpus/entries/feature_activity_on_compose/entry.toml
+  s_956c4adbd2c714::t_6a02526a687eaf 1-10
+data/mthds-corpus/entries/feature_activity_on_extract/bundle.mthds
+  s_956c4adbd2c714::t_1c64541be33272 1-10
+data/mthds-corpus/entries/feature_activity_on_extract/entry.toml
+  s_956c4adbd2c714::t_9bd7b3621cdc85 1-10
+data/mthds-corpus/entries/feature_choice_options_duplicate_strings/bundle.mthds
+  s_956c4adbd2c714::t_4abf7d585cf33c 1-19
+data/mthds-corpus/entries/feature_choice_options_duplicate_strings/entry.toml
+  s_956c4adbd2c714::t_e6b8c994228490 1-10
+data/mthds-corpus/entries/feature_choice_options_empty_string/bundle.mthds
+  s_956c4adbd2c714::t_6c1dc6c0f02f73 1-16
+data/mthds-corpus/entries/feature_choice_options_empty_string/entry.toml
+  s_956c4adbd2c714::t_9649ef6716d861 1-10
+data/mthds-corpus/entries/feature_choice_options_labelled_table/bundle.mthds
+  s_956c4adbd2c714::t_050e1dce4b9f0d 1-19
+data/mthds-corpus/entries/feature_choice_options_labelled_table/entry.toml
+  s_956c4adbd2c714::t_835e02910e2af3 1-10
+data/mthds-corpus/entries/feature_choice_options_plain_strings/bundle.mthds
+  s_956c4adbd2c714::t_2944306c850265 1-16
+data/mthds-corpus/entries/feature_choice_options_plain_strings/entry.toml
+  s_956c4adbd2c714::t_b70dd68a734749 1-10
+data/mthds-corpus/entries/feature_contract_facts_concept_unit/bundle.mthds
+  s_956c4adbd2c714::t_b6cc9aac569248 1-15
+data/mthds-corpus/entries/feature_contract_facts_concept_unit/entry.toml
+  s_956c4adbd2c714::t_bda3be1864b8a2 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_currency_unit/bundle.mthds
+  s_956c4adbd2c714::t_cde70f92ddd2e8 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_currency_unit/entry.toml
+  s_956c4adbd2c714::t_1638e8e09aeb81 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_date_example/bundle.mthds
+  s_956c4adbd2c714::t_317ec6f330f6b9 1-18
+data/mthds-corpus/entries/feature_contract_facts_field_date_example/entry.toml
+  s_956c4adbd2c714::t_cd2ea4e04e573f 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_email_format/bundle.mthds
+  s_956c4adbd2c714::t_f0a94e98a0f109 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_email_format/entry.toml
+  s_956c4adbd2c714::t_ade5ad425cb9b1 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_headline_lengths/bundle.mthds
+  s_956c4adbd2c714::t_5e4b4471bc77c3 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_headline_lengths/entry.toml
+  s_956c4adbd2c714::t_0b89562278dc95 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_percent_unit/bundle.mthds
+  s_956c4adbd2c714::t_ab451271e7fcd2 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_percent_unit/entry.toml
+  s_956c4adbd2c714::t_22b932a31c9d7d 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_ratio_open_bound/bundle.mthds
+  s_956c4adbd2c714::t_c0bf6dc2b7958a 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_ratio_open_bound/entry.toml
+  s_956c4adbd2c714::t_c2c2326366a765 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_reference_pattern/bundle.mthds
+  s_956c4adbd2c714::t_6501c354e3cd72 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_reference_pattern/entry.toml
+  s_956c4adbd2c714::t_4f55d565beece3 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_score_range/bundle.mthds
+  s_956c4adbd2c714::t_d8d8177bc018bd 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_score_range/entry.toml
+  s_956c4adbd2c714::t_44bc3876d7d250 1-10
+data/mthds-corpus/entries/feature_contract_facts_field_summed_amount/bundle.mthds
+  s_956c4adbd2c714::t_665e43031b0e07 1-16
+data/mthds-corpus/entries/feature_contract_facts_field_summed_amount/entry.toml
+  s_956c4adbd2c714::t_0d44d226c895ad 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_bounded_budget/bundle.mthds
+  s_956c4adbd2c714::t_3b24646e406cd3 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_bounded_budget/entry.toml
+  s_956c4adbd2c714::t_ad01ab7cfa235b 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_described_concept/bundle.mthds
+  s_956c4adbd2c714::t_092f07ead91351 1-16
+data/mthds-corpus/entries/feature_contract_facts_slot_described_concept/entry.toml
+  s_956c4adbd2c714::t_4fa5fa28ef0527 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_names_lengths/bundle.mthds
+  s_956c4adbd2c714::t_ea031a0c9d37d6 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_names_lengths/entry.toml
+  s_956c4adbd2c714::t_f6dd8b1cfd3db6 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_text_options/bundle.mthds
+  s_956c4adbd2c714::t_d77af57a2894c1 1-10
+data/mthds-corpus/entries/feature_contract_facts_slot_text_options/entry.toml
+  s_956c4adbd2c714::t_371125b5509633 1-11
+data/mthds-corpus/entries/feature_intent_hints_roles_and_parts/bundle.mthds
+  s_956c4adbd2c714::t_d42a4260923be7 1-33
+data/mthds-corpus/entries/feature_intent_hints_roles_and_parts/entry.toml
+  s_956c4adbd2c714::t_ebfc13df98ffbd 1-10
+data/mthds-corpus/entries/feature_outcome_labels_labelled_default/bundle.mthds
+  s_956c4adbd2c714::t_9a33263c63a5ba 1-35
+data/mthds-corpus/entries/feature_outcome_labels_labelled_default/entry.toml
+  s_956c4adbd2c714::t_f0b7502ad1cf00 1-10
+data/mthds-corpus/entries/feature_outcome_labels_labelled_outcome/bundle.mthds
+  s_956c4adbd2c714::t_aa163891896ccd 1-35
+data/mthds-corpus/entries/feature_outcome_labels_labelled_outcome/entry.toml
+  s_956c4adbd2c714::t_ba82adadb977af 1-10
+data/mthds-corpus/entries/feature_output_filename_on_img_gen/bundle.mthds
+  s_956c4adbd2c714::t_c6f6e1b1d2c2a3 1-11
+data/mthds-corpus/entries/feature_output_filename_on_img_gen/entry.toml
+  s_956c4adbd2c714::t_57bb00bcb078fb 1-10
+data/mthds-corpus/entries/feature_output_filename_optional_guarded/bundle.mthds
+  s_956c4adbd2c714::t_f0090eb05813b0 1-11
+data/mthds-corpus/entries/feature_output_filename_optional_guarded/entry.toml
+  s_956c4adbd2c714::t_ae534ef6ff8afd 1-11
+data/mthds-corpus/entries/invalid_choice_options_empty_table_value/bundle.mthds
+  s_956c4adbd2c714::t_2ab64b2d1084c5 1-16
+data/mthds-corpus/entries/invalid_choice_options_empty_table_value/entry.toml
+  s_956c4adbd2c714::t_48d255e004001e 1-12
+data/mthds-corpus/entries/invalid_choice_options_no_option/bundle.mthds
+  s_956c4adbd2c714::t_d2a47b5441ca6a 1-16
+data/mthds-corpus/entries/invalid_choice_options_no_option/entry.toml
+  s_956c4adbd2c714::t_ff5bdc25b50e69 1-12
+data/mthds-corpus/entries/invalid_choice_options_shared_label/bundle.mthds
+  s_956c4adbd2c714::t_4766dbfab8715f 1-19
+data/mthds-corpus/entries/invalid_choice_options_shared_label/entry.toml
+  s_956c4adbd2c714::t_885cc3f5ef895c 1-12
+data/mthds-corpus/entries/invalid_choice_options_table_shares_value/bundle.mthds
+  s_956c4adbd2c714::t_00658284f2dcb4 1-19
+data/mthds-corpus/entries/invalid_choice_options_table_shares_value/entry.toml
+  s_956c4adbd2c714::t_3b71ee5fc664d9 1-12
+data/mthds-corpus/entries/invalid_contract_fact_concept_unit_on_structure/bundle.mthds
+  s_956c4adbd2c714::t_794114d75c91de 1-17
+data/mthds-corpus/entries/invalid_contract_fact_concept_unit_on_structure/entry.toml
+  s_956c4adbd2c714::t_d352dda4a761ae 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_aggregate_on_text/bundle.mthds
+  s_956c4adbd2c714::t_e197a7fe5c82a6 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_aggregate_on_text/entry.toml
+  s_956c4adbd2c714::t_50e1b4e116c138 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_both_lower_bounds/bundle.mthds
+  s_956c4adbd2c714::t_09784efcbf3baa 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_both_lower_bounds/entry.toml
+  s_956c4adbd2c714::t_17d62d480b53ed 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_broken_pattern/bundle.mthds
+  s_956c4adbd2c714::t_5460952f2b85d3 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_broken_pattern/entry.toml
+  s_956c4adbd2c714::t_17628d213634fe 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_crossed_lengths/bundle.mthds
+  s_956c4adbd2c714::t_8003b963a88ec8 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_crossed_lengths/entry.toml
+  s_956c4adbd2c714::t_d00746bb703212 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_default_above_maximum/bundle.mthds
+  s_956c4adbd2c714::t_7a5c987f163832 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_default_above_maximum/entry.toml
+  s_956c4adbd2c714::t_2bb4ef80a49237 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_empty_range/bundle.mthds
+  s_956c4adbd2c714::t_1b9f314c11e93a 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_empty_range/entry.toml
+  s_956c4adbd2c714::t_4231c6d095c31a 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_example_too_long/bundle.mthds
+  s_956c4adbd2c714::t_668850a0689380 1-18
+data/mthds-corpus/entries/invalid_contract_fact_field_example_too_long/entry.toml
+  s_956c4adbd2c714::t_2edde783d18ec0 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_examples_on_enumeration/bundle.mthds
+  s_956c4adbd2c714::t_02e07632878222 1-21
+data/mthds-corpus/entries/invalid_contract_fact_field_examples_on_enumeration/entry.toml
+  s_956c4adbd2c714::t_7ccde9cca3c4d4 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_format_on_number/bundle.mthds
+  s_956c4adbd2c714::t_f01c94a011986f 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_format_on_number/entry.toml
+  s_956c4adbd2c714::t_1a925e66d5a893 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_fractional_integer_bound/bundle.mthds
+  s_956c4adbd2c714::t_eb8c3617d3c2be 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_fractional_integer_bound/entry.toml
+  s_956c4adbd2c714::t_01a5c13e25a482 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_length_on_list/bundle.mthds
+  s_956c4adbd2c714::t_2ce9b1fd4bc9d0 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_length_on_list/entry.toml
+  s_956c4adbd2c714::t_b340e343aad125 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_length_on_number/bundle.mthds
+  s_956c4adbd2c714::t_22cf932a8b99c9 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_length_on_number/entry.toml
+  s_956c4adbd2c714::t_77ed46790c4bae 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_lowercase_currency/bundle.mthds
+  s_956c4adbd2c714::t_0663010bf6a241 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_lowercase_currency/entry.toml
+  s_956c4adbd2c714::t_a4650d8126c3de 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_minimum_on_text/bundle.mthds
+  s_956c4adbd2c714::t_c06d1b73dd45e5 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_minimum_on_text/entry.toml
+  s_956c4adbd2c714::t_9e64a7c21d645e 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_unit_on_text/bundle.mthds
+  s_956c4adbd2c714::t_ee3199447a44ed 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_unit_on_text/entry.toml
+  s_956c4adbd2c714::t_b1c65b76ffc85e 1-12
+data/mthds-corpus/entries/invalid_contract_fact_field_unknown_unit/bundle.mthds
+  s_956c4adbd2c714::t_ec7acfd8f81d49 1-16
+data/mthds-corpus/entries/invalid_contract_fact_field_unknown_unit/entry.toml
+  s_956c4adbd2c714::t_a0fecf97f1efc1 1-12
+data/mthds-corpus/entries/invalid_contract_fact_slot_aggregate_on_slot/bundle.mthds
+  s_956c4adbd2c714::t_618848a9a280e4 1-10
+data/mthds-corpus/entries/invalid_contract_fact_slot_aggregate_on_slot/entry.toml
+  s_956c4adbd2c714::t_9492f4f03bc067 1-12
+data/mthds-corpus/entries/invalid_contract_fact_slot_examples_on_structured/bundle.mthds
+  s_956c4adbd2c714::t_a77e98e6981d6b 1-16
+data/mthds-corpus/entries/invalid_contract_fact_slot_examples_on_structured/entry.toml
+  s_956c4adbd2c714::t_f057dcb2bbdd3b 1-12
+data/mthds-corpus/entries/invalid_contract_fact_slot_length_beside_options/bundle.mthds
+  s_956c4adbd2c714::t_38e3369cc0ec99 1-13
+data/mthds-corpus/entries/invalid_contract_fact_slot_length_beside_options/entry.toml
+  s_956c4adbd2c714::t_bf84a489080ccd 1-12
+data/mthds-corpus/entries/invalid_contract_fact_slot_length_on_structured/bundle.mthds
+  s_956c4adbd2c714::t_65479b8346de0b 1-16
+data/mthds-corpus/entries/invalid_contract_fact_slot_length_on_structured/entry.toml
+  s_956c4adbd2c714::t_9751839fe8a291 1-12
+data/mthds-corpus/entries/invalid_contract_fact_slot_options_on_number/bundle.mthds
+  s_956c4adbd2c714::t_1001003eec5202 1-10
+data/mthds-corpus/entries/invalid_contract_fact_slot_options_on_number/entry.toml
+  s_956c4adbd2c714::t_1a74e8e6833268 1-12
+data/mthds-corpus/entries/invalid_output_filename_optional_unguarded/bundle.mthds
+  s_956c4adbd2c714::t_0cdc8c123c9142 1-11
+data/mthds-corpus/entries/invalid_output_filename_optional_unguarded/entry.toml
+  s_956c4adbd2c714::t_0f4ba2102dba04 1-12
+data/mthds-corpus/entries/invalid_output_filename_undeclared_input/bundle.mthds
+  s_956c4adbd2c714::t_e0438c3dd8edb9 1-11
+data/mthds-corpus/entries/invalid_output_filename_undeclared_input/entry.toml
+  s_956c4adbd2c714::t_093d3aef484e11 1-12
+data/mthds-corpus/vocabulary.toml
+  s_956c4adbd2c714::t_f90c371d6643df 227-234,263-282,287-289,293-298,300,311-316
+data/schema/mthds_schema.json
+  s_956c4adbd2c714::t_1d88ec79536ade 129-137,199-248,307-318,329,331-475,581-588,1047,1049-1193,1198-1209,1224-1245,1558-1607,1652-1663,1734-1757,1837-1848,1875-1909,1921-1923,1953,1996-2019,2077-2089,2216-2239,2383-2406,2467-2490,2662-2685,2920-2943,3083-3094,3161-3184,3339-3350,3476-3499,3912-3936,4020
+docs/generative-layout.md
+  s_956c4adbd2c714::t_de1fe8d3adbaf1 7,22,29,50,75,79,89-90,120,152,155-156
+docs/graph-styles.md
+  s_956c4adbd2c714::t_f35dacdb69d7a5 48,55-56,72,96
+docs/run-form-panel.md
+  s_956c4adbd2c714::t_878bde4eeb1b3a 15,17,55-73,150-155,263,265,269,271,273
+docs/run-timeline.md
+  s_956c4adbd2c714::t_fd07880940acfd 43
+docs/static-graph.md
+  s_956c4adbd2c714::t_7b62d59129fd5c 178-179,235-240,296,298
+docs/theming.md
+  s_956c4adbd2c714::t_8ca7e76cba2f0e 88-104,131,133
+docs/timeline-styles.md
+  s_956c4adbd2c714::t_ad9d6e19bc3cd1 31,40,42,57,61,69
+package-lock.json
+  s_956c4adbd2c714::t_ab66a53a1f4526 3,9,12,15,1485-1487,1507,7311-7313
+package.json
+  s_956c4adbd2c714::t_ea861bd8c5e10c 3,105,108
+scripts/smoke-pack.mjs
+  s_956c4adbd2c714::t_dc4b509301aef8 39,50,472-473
+src/form/__tests__/entries.test.ts
+  s_956c4adbd2c714::t_b2e4dc23a1caab 25-26,32,134-181,226-242,495-551
+src/form/__tests__/generativeEntry.test.ts
+  s_956c4adbd2c714::t_374ce7e8336bda 18-22,24-27,29,37,61,125-139,203-222,266-320
+src/form/__tests__/generativeHeadlessEntry.test.ts
+  s_956c4adbd2c714::t_471943859292c0 27,57,170-171,181-182,206,209-211
+src/form/__tests__/panelReports.test.ts
+  s_956c4adbd2c714::t_7e2e7989fd2e2b 1-110
+src/form/__tests__/runGate.test.ts
+  s_956c4adbd2c714::t_8b6ee7acc5e73d 16,22,161,493-526
+src/form/react/RunPanel.tsx
+  s_956c4adbd2c714::t_171e97a476f2c1 28-29,117-119,272-302,530-539,563,565,576,587,589-594,624-627,816-825,915,919,921
+src/form/react/__stories__/RunPanel.stories.tsx
+  s_956c4adbd2c714::t_663c2c1a4f9638 939-943,967-968,970-971
+src/form/react/panelReports.ts
+  s_956c4adbd2c714::t_db6155de7284ea 1-61
+src/form/runGate.ts
+  s_956c4adbd2c714::t_2b1fd844ede51c 13,16-17,160-194
+src/graph/__tests__/graphConfig.test.ts
+  s_956c4adbd2c714::t_9b4d49e597e069 1,8,96-139
+src/graph/__tests__/validateGraphSpec.test.ts
+  s_956c4adbd2c714::t_795a7e1906a975 292-303
+src/graph/graphConfig.ts
+  s_956c4adbd2c714::t_50740f77e950c2 27-32,200-227
+src/graph/react/__tests__/simpleFrameTitle.test.ts
+  s_956c4adbd2c714::t_a069a4b4d10f9f 1-81
+src/graph/react/detail/DetailPanel.css
+  s_956c4adbd2c714::t_ca0c0c76f83a51 331-339,350-389
+src/graph/react/detail/PipeDetailPanel.tsx
+  s_956c4adbd2c714::t_19d08e65b211ed 18,101-102,152-156
+src/graph/react/detail/__stories__/_shared.tsx
+  s_956c4adbd2c714::t_d0dc6f75c070f1 15,41-42
+src/graph/react/detail/__tests__/PipeDetailPanel.test.ts
+  s_956c4adbd2c714::t_cc6f70fc932292 447,470,562-704,717-852
+src/graph/react/detail/sections/PipeConditionDetail.tsx
+  s_956c4adbd2c714::t_14dd7c15a0d8b3 3-9,13-59,69-73,79-89,92-100,102-120
+src/graph/react/detail/sections/PipeDocGenDetail.tsx
+  s_956c4adbd2c714::t_e08d62ef5bfe3a 40-101,104-105,134,136-141,156-170
+src/graph/react/graph-core.css
+  s_956c4adbd2c714::t_fdc6387f43d775 108-127
+src/graph/react/styles/simple/SimpleDetailPanel.css
+  s_956c4adbd2c714::t_3d746b22e056ed 289-308
+src/graph/react/styles/simple/SimpleDetailPanel.tsx
+  s_956c4adbd2c714::t_f3ec09243b4d24 181,184-188,206-208
+src/graph/react/styles/simple/SimpleNodes.tsx
+  s_956c4adbd2c714::t_777e6960a42210 229,236,238
+src/graph/react/styles/simple/SimpleStyle.css
+  s_956c4adbd2c714::t_9715a936b23fe5 420-432
+src/graph/react/viewer/__stories__/SimpleDetailPanel.stories.tsx
+  s_956c4adbd2c714::t_9fa292110cbeb4 17-18,220-253
+src/graph/react/viewer/__stories__/StaticDocGen.stories.tsx
+  s_956c4adbd2c714::t_e9b4d1c4ea58ac 84-136
+src/graph/styles/__tests__/humanize.test.ts
+  s_956c4adbd2c714::t_9e97b17ab04daf 6,8,105-109,111,113-117
+src/graph/styles/__tests__/methodWords.test.ts
+  s_956c4adbd2c714::t_7729d4b01834e7 1-570
+src/graph/styles/__tests__/simpleDetail.test.ts
+  s_956c4adbd2c714::t_080477a14276d7 307-313
+src/graph/styles/humanize.ts
+  s_956c4adbd2c714::t_bbebb33074dc92 191-199,206-207,213-216,218-219
+src/graph/styles/index.ts
+  s_956c4adbd2c714::t_f5af22c5f8be98 7
+src/graph/styles/methodWords.ts
+  s_956c4adbd2c714::t_7d1a659d68fd8f 1-474
+src/graph/styles/simpleDetail.ts
+  s_956c4adbd2c714::t_16447954427efd 19-20,37-44,120-132,134-137,241,515,574,598-604,606-607,609-610,612-614,617,622-639
+src/graph/styles/simpleStyle.ts
+  s_956c4adbd2c714::t_4b45aaf3ff266b 5-6,10-11,13-14,64-71,460-498,737-751,754-775,777-781,808,811-812,998-1004,1010-1012,1014,1018,1068,1124-1125
+src/graph/types.ts
+  s_956c4adbd2c714::t_dfbfebf87b4629 289-295,477-512,521-522,712-717,766,769-776,1338-1343
+src/graph/validateGraphSpec.ts
+  s_956c4adbd2c714::t_910adb927fb26b 352-358
+src/static-graph/__tests__/normalizeEdgeCases.test.ts
+  s_956c4adbd2c714::t_79a5abe9e1f656 118-168
+src/static-graph/__tests__/parseConceptRef.test.ts
+  s_956c4adbd2c714::t_b8c68e41397400 163-168,170
+src/static-graph/__tests__/parseMthdsBundle.test.ts
+  s_956c4adbd2c714::t_96c513a422b195 105-121,688-716
+src/static-graph/buildStaticGraphSpec.ts
+  s_956c4adbd2c714::t_4de8b69eb9f6d5 453-454,468,540,1113
+src/static-graph/conceptRefs.ts
+  s_956c4adbd2c714::t_90cf601b7a7fa6 219-227,229-244,277-278,286-288
+src/static-graph/normalizePipe.ts
+  s_956c4adbd2c714::t_49946be30426af 14,779-801,821,850,852-856,867,874-876,1058
+src/static-graph/parseMthdsBundle.ts
+  s_956c4adbd2c714::t_2d08852180d0c7 57-69
+src/timeline/__tests__/recordedRuns.test.ts
+  s_956c4adbd2c714::t_03cabf978c46bd 19,28,60,198
+src/timeline/__tests__/simpleOutline.ts
+  s_956c4adbd2c714::t_3080743b674638 7
+src/timeline/react/RunTimeline.css
+  s_956c4adbd2c714::t_7cd425f940733d 12-29
+src/timeline/react/__stories__/SimpleProgress.screenshot.tsx
+  s_956c4adbd2c714::t_05041e70059c00 18-19,63,81,89-93
+src/timeline/react/__stories__/SimpleProgress.stories.tsx
+  s_956c4adbd2c714::t_124f1deaa1e4f1 6-11,16,18-19,105-106,176-177,186,190,196,234,242-357
+src/timeline/react/__stories__/methodRegistries.ts
+  s_956c4adbd2c714::t_16c1af7ea1f765 9,11,24-29
+src/timeline/react/__stories__/methods/post_lines.mthds
+  s_956c4adbd2c714::t_829c444a5c3780 1-60
+src/timeline/react/__stories__/methods/review_nda.mthds
+  s_956c4adbd2c714::t_3ad420e57c091b 1-123
+src/timeline/react/__stories__/recordedRuns.ts
+  s_956c4adbd2c714::t_270ebd2c65e4b2 20-22,1057-1215
+src/timeline/react/styles/simple/SimpleProgress.css
+  s_956c4adbd2c714::t_202bb0f089e88d 161-185
+src/timeline/react/styles/simple/SimpleProgressView.tsx
+  s_956c4adbd2c714::t_70bc171bfa8fc2 19,318-327,361,363-364,393-395
+src/timeline/react/styles/simple/simpleProgressStrings.ts
+  s_956c4adbd2c714::t_a5c6655f7c36f4 9,32-38,124-128
+src/timeline/styles/__tests__/registryJoin.test.ts
+  s_956c4adbd2c714::t_1921c4ab9d47db 2-7,16-18,154,158,171,180,188,194,203,227,232-367
+src/timeline/styles/__tests__/simpleProgress.test.ts
+  s_956c4adbd2c714::t_6e391b037a5fb2 3,9-10,16,18,23,126-127,169,245-250,343-344,424-430,1087-1455
+src/timeline/styles/registryJoin.ts
+  s_956c4adbd2c714::t_7651d95f8b5f8d 19-28,40-41,203-205,212-325,332,370-375
+src/timeline/styles/simpleProgress.ts
+  s_956c4adbd2c714::t_208e33a0ff81c6 6,13,15-22,45-48,52,58,125-130,136-150,205,207-208,288-294,332,342-343,470-558,565,572,604,615-620,629,637,665,720,744-752,817,923-924,938-940,948,955-980,993,1013,1016,1030-1031,1058,1074-1076,1172-1177,1188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "05bfe128bb62c37ec4453fa2bf703ed491698f12",
+  "prompts": {},
+  "sessions": {
+    "s_956c4adbd2c714": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1eb91be-dac9-416b-93e9-391a3d67fc1d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Thomas Hebrard <thomas@pipelex.com>"
+    }
+  }
+}
