@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_956c4adbd2c714::t_a26c34109b6177 8
+docs/run-form-panel.md
+  s_956c4adbd2c714::t_c47937744c8653 64,115,126,134
+package-lock.json
+  s_956c4adbd2c714::t_ab0b087e7beb50 12,1485-1487
+package.json
+  s_956c4adbd2c714::t_0a07abc766402c 105
+src/form/__tests__/entries.test.ts
+  s_956c4adbd2c714::t_4c936f93b6fd64 42,197-198,200-203,238,241-242
+src/form/react/RunPanel.tsx
+  s_956c4adbd2c714::t_1f4c219020dfc0 144-148
+src/form/react/__stories__/RunPanel.stories.tsx
+  s_956c4adbd2c714::t_4a3b8abee8c5f8 18,1950-1979,1984-1988,1996,2001-2002,2006,2008-2010,2012,2035-2036,2041,2043-2046
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f43768eb30ae1c1a1e7d989742dcef8ded99344e",
+  "prompts": {},
+  "sessions": {
+    "s_956c4adbd2c714": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1eb91be-dac9-416b-93e9-391a3d67fc1d",
+        "model": "unknown"
+      },
+      "human_author": "Thomas Hebrard <thomas@pipelex.com>"
+    }
+  }
+}
