@@ -596,6 +596,20 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
     expect(html).toContain(kvRow("Template Role", "letterhead"));
     expect(html).toContain(kvRow("Source", "the template bound to its role, else auto-layout"));
     expect(html).not.toContain("Printed On");
+
+    // A dry run checks the run's bindings and may print on a fitting one, which
+    // its source records; the fallback stays the step's own.
+    const bound = renderDocGen("dry", LETTERHEAD_BLUEPRINT, {
+      source: "template_file",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        bound_sha256: LETTERHEAD_SHA,
+        offered_sha256: LETTERHEAD_SHA,
+      },
+    });
+    expect(bound).toContain(kvRow("Source", "the template bound to its role, else auto-layout"));
+    expect(bound).not.toContain("Printed On");
   });
 
   it("says a run printed on the template bound to the role", () => {

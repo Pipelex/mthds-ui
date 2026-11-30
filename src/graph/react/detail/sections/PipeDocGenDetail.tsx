@@ -135,6 +135,10 @@ export function PipeDocGenSection({
   const renderedFilename = nonEmpty(executionData?.filename);
   const templateRole = nonEmpty(blueprint.template_role);
   const roleOutcome = readTemplateRoleOutcome(executionData?.template_role);
+  // The fallback is the step's own source, as the runtime declares it: a dry run
+  // may already have printed on a bound template, which its `source` records.
+  const declared = declaredSource(blueprint);
+  const fallbackWords = DOC_GEN_SOURCE_LABELS[declared] ?? declared;
 
   return (
     <>
@@ -157,7 +161,7 @@ export function PipeDocGenSection({
         label="Source"
         value={
           templateRole && !roleOutcome
-            ? `the template bound to its role, else ${sourceWords}`
+            ? `the template bound to its role, else ${fallbackWords}`
             : sourceWords
         }
       />
