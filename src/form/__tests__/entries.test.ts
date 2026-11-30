@@ -17,10 +17,6 @@ import type {
   ExampleSource as CoreExampleSource,
   ExampleSourcePage,
   ExampleSourceQuery,
-  FileSource as CoreFileSource,
-  FileSourcePage,
-  FileSourceQuery,
-  FileSourceScope,
   FormExample,
   GateRefusal,
   PatternBreach,
@@ -41,9 +37,9 @@ import type {
   ExampleSource,
   FieldEnv,
   FieldStrings,
-  FileSource,
   FillWithExampleProps,
   FilePickerProps,
+  FilePickerRequest,
   FilePickerSource,
   FormResolveUrl,
   LoadBytes,
@@ -79,13 +75,7 @@ describe("the ./form entry", () => {
   });
 
   it("carries the sources' shapes, the same ones the react entry carries", () => {
-    expectTypeOf<CoreFileSource>().toEqualTypeOf<FileSource>();
     expectTypeOf<CoreExampleSource>().toEqualTypeOf<ExampleSource>();
-    expectTypeOf<CoreFileSource["list"]>().toEqualTypeOf<
-      (query: FileSourceQuery) => Promise<FileSourcePage>
-    >();
-    expectTypeOf<CoreFileSource["initialScope"]>().toEqualTypeOf<FileSourceScope>();
-    expectTypeOf<FileSourcePage["files"]>().toEqualTypeOf<readonly SourceFile[]>();
     expectTypeOf<CoreExampleSource["list"]>().toEqualTypeOf<
       (query: ExampleSourceQuery) => Promise<ExampleSourcePage>
     >();
@@ -204,10 +194,13 @@ describe("the ./form/react entry", () => {
   });
 
   it("carries the field environment that hands a file source to every control", () => {
-    // A `FilePickerSource` is a `FileSource` with an optional `renderGlyph`
-    // (kernel 0.23.2), so every `FileSource` a host already passes is one.
+    // A `FilePickerSource` is the host's own picker, drawn by `renderPicker`
+    // (kernel 0.46.0), which hands back the `SourceFile`s it chose.
     expectTypeOf<FieldEnv["fileSource"]>().toEqualTypeOf<FilePickerSource | undefined>();
-    expectTypeOf<FileSource>().toExtend<FilePickerSource>();
+    expectTypeOf<FilePickerSource["renderPicker"]>().toEqualTypeOf<
+      (request: FilePickerRequest) => ReactNode
+    >();
+    expectTypeOf<Parameters<FilePickerRequest["onUse"]>[0]>().toEqualTypeOf<SourceFile[]>();
   });
 
   it("carries the seam by which a field reports a file its camera is still making", () => {
@@ -242,16 +235,13 @@ describe("the ./form/react entry", () => {
 
   it("types RunPanel's two source props as the kernel's controls take them, and its fill callback", () => {
     // The panel hands both sources to the kernel's controls as they are, so it
-    // takes what they take: a row's glyph and a row's second line reach them.
+    // takes what they take: the host's picker and a row's second line reach them.
     expectTypeOf<RunPanelProps["fileSource"]>().toEqualTypeOf<FilePickerSource | undefined>();
     expectTypeOf<RunPanelProps["exampleSource"]>().toEqualTypeOf<ExamplePickerSource | undefined>();
-    // Every core source still fits, and so does a host's source typed over its
-    // own rows, whose handlers the kernel declares as methods.
-    expectTypeOf<FileSource>().toExtend<NonNullable<RunPanelProps["fileSource"]>>();
+    // Every core example source still fits, and so does a host's source typed
+    // over its own rows, whose handlers the kernel declares as methods.
     expectTypeOf<ExampleSource>().toExtend<NonNullable<RunPanelProps["exampleSource"]>>();
-    type HostFile = SourceFile & { readonly folder: string };
     type HostExample = FormExample & { readonly savedBy: string };
-    expectTypeOf<FilePickerSource<HostFile>>().toExtend<NonNullable<RunPanelProps["fileSource"]>>();
     expectTypeOf<{
       list: ExampleSource["list"];
       open(example: HostExample, fill: () => void): void;
