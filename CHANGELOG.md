@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.63.0] - 2026-11-30
+
+### Changed
+
+- **`RunTimeline`'s style switch (Breaking)**: `styleMenu` now shows two icon buttons side by side in the header, one per style, the current one pressed, instead of a button opening a drop-down menu; a host that drove the menu in a test finds a `group` named "Timeline style" holding a `button` per style, named `"<Style>: <what it draws>"` with `aria-pressed`. See [docs/timeline-styles.md](docs/timeline-styles.md).
+- **`@pipelex/mthds-form` ^0.46.0 (Breaking)**: the form kernel's range moves from `^0.45.2` to `^0.46.0`, whose inputs in `app` are drawn as the Pipelex Studio canvas draws them and whose file source is now the host's own picker: `RunPanel`'s `fileSource` is a `FilePickerSource` with `renderPicker(request)`, and the kernel's team files sheet, `FileSource`, `FileSourceQuery`, `FileSourcePage`, `FileSourceScope`, `initialScope` and `renderGlyph` are gone. A host passing a listing source passes its own picker instead. `./form/layout-design.mthds` and `./form/layout-sample.mthds` are copied from that release. See [docs/run-form-panel.md](docs/run-form-panel.md#the-teams-files-and-the-methods-examples).
+
 ## [v0.62.3] - 2026-11-30
 
 ### Added

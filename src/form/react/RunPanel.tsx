@@ -141,12 +141,11 @@ export interface RunPanelProps {
   /**
    * Where a file field can take a file the host already stores: the first of
    * the kernel's two host seams beside the upload, its shape the one the
-   * kernel's controls take, `FilePickerSource`: a `FileSource`, so every file
-   * source is one, with an optional `renderGlyph` drawing a row's glyph in
-   * place of the kernel's outline. Given one, every empty file field offers
-   * "Choose from your team's files", and a list of files offers it for several
-   * at once; the host lists the files, one page per query, and the kernel's
-   * sheet does the rest. A chosen file is written as `{ url, filename }`
+   * kernel's controls take, `FilePickerSource`: the host's own picker, drawn
+   * by its `renderPicker` while the kernel has it open. Given one, every empty
+   * file field offers "Choose from your team's files", and a list of files
+   * offers it for several at once; the host's picker shows its files and hands
+   * the choice back through the request's `onUse`. A chosen file is written as `{ url, filename }`
    * through the field's own change, exactly as an upload's result is, so it is
    * the person's own work like anything else they enter.
    *
