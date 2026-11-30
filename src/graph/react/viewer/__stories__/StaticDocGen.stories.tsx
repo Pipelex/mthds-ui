@@ -81,3 +81,56 @@ export const DoorNoticeTopToBottom: Story = {
   args: { graph: GRAPH, initialDirection: "TB", initialShowControllers: true },
   play: playDocGenStep,
 };
+
+// A step naming a template role: the host running the method binds a docx to
+// "letterhead" for each run, and the step keeps its own template file as the
+// fallback. Authored here, as no corpus entry names a role yet.
+const LETTERHEAD_BUNDLE = `
+domain = "letters"
+main_pipe = "print_letter"
+
+[pipe.print_letter]
+type = "PipeDocGen"
+description = "Print the letter on the team's letterhead"
+inputs = { letter = "Text" }
+output = "Document"
+format = "docx"
+template_role = "letterhead"
+template_file = "templates/letter.docx"
+`;
+
+const LETTERHEAD_GRAPH = { graphSpec: buildStaticGraphSpecFromToml(LETTERHEAD_BUNDLE).spec };
+
+/**
+ * The detail panel names the role beside the template file, and says the step
+ * prints on the template bound to that role, its own file being the fallback.
+ */
+async function playLetterheadStep({ canvasElement }: { canvasElement: HTMLElement }) {
+  const card = await waitFor(
+    () => {
+      const el = canvasElement.querySelector<HTMLElement>(".pipe-card");
+      if (!el?.textContent?.includes("print_letter")) throw new Error("no print_letter card");
+      return el;
+    },
+    { timeout: 10000 },
+  );
+  await expect(within(card).getByText("DOCX")).toHaveClass("pipe-card-format");
+
+  await userEvent.click(card);
+  await waitFor(async () => {
+    const rows = await detailRows(canvasElement);
+    await expect(rows).toContainEqual(["Format", "DOCX"]);
+    await expect(rows).toContainEqual([
+      "Source",
+      "the template bound to its role, else template file",
+    ]);
+    await expect(rows).toContainEqual(["Template Role", "letterhead"]);
+    await expect(rows).toContainEqual(["Template File", "templates/letter.docx"]);
+  });
+}
+
+/** A step naming the `letterhead` role, with its own template file as the fallback. */
+export const LetterheadRole: Story = {
+  args: { graph: LETTERHEAD_GRAPH, initialDirection: "LR", initialShowControllers: true },
+  play: playLetterheadStep,
+};

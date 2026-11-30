@@ -709,6 +709,12 @@ export interface PipeDocGenBlueprint extends PipeBlueprintBase {
   template_file?: string | null;
   /** The input whose file the step fills as its template, a workbook the run is given. */
   template_input?: string | null;
+  /**
+   * A template role, such as `letterhead`: the step prints on the office template
+   * the host running the method binds to that role, when it fits, and on its
+   * `template_file` or its auto-layout otherwise.
+   */
+  template_role?: string | null;
   /** How the step fills its workbook's Tables: `replace`, `append` or `update`. */
   table_fill?: string | null;
   /** The file name the document is stored under, a template. */

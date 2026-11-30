@@ -1055,6 +1055,7 @@ export function normalizePipe(
         template: strOrNull(raw.template),
         template_file: strOrNull(raw.template_file),
         template_input: strOrNull(raw.template_input),
+        template_role: strOrNull(raw.template_role),
         table_fill: strOrNull(raw.table_fill),
         filename: strOrNull(raw.filename),
       };
