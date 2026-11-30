@@ -444,6 +444,7 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
   function renderDocGen(
     mode: "static" | "dry" | "live",
     blueprint: Extract<PipeBlueprintUnion, { type: "PipeDocGen" }> | null = DOC_GEN_BLUEPRINT,
+    executionOverrides: Record<string, unknown> = {},
   ): string {
     const node: GraphSpecNode = {
       id: "print",
@@ -466,6 +467,7 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
               resolved_model: "reportlab-pdf",
               filename: "notice-corner-shop.pdf",
               url: INLINE_PDF,
+              ...executionOverrides,
             },
           }),
     };
@@ -555,6 +557,149 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
     expect(html).toContain(kvRow("Stored As", "notice-corner-shop.pdf"));
     // Merged into the section, so no raw dump repeats it.
     expect(html).not.toContain("Execution");
+  });
+
+  const LETTERHEAD_BLUEPRINT: Extract<PipeBlueprintUnion, { type: "PipeDocGen" }> = {
+    ...DOC_GEN_BLUEPRINT,
+    doc_gen_format: "docx",
+    template_role: "letterhead",
+  };
+  const LETTERHEAD_SHA = "a".repeat(64);
+
+  it("shows the role a static step names, and its own source as the fallback", () => {
+    const withFile = renderDocGen("static", {
+      ...LETTERHEAD_BLUEPRINT,
+      template_file: "templates/notice.docx",
+    });
+    expect(withFile).toContain(kvRow("Template Role", "letterhead"));
+    expect(withFile).toContain(
+      kvRow("Source", "the template bound to its role, else template file"),
+    );
+    expect(withFile).toContain(kvRow("Template File", "templates/notice.docx"));
+    expect(withFile).not.toContain("Printed On");
+
+    const withLayout = renderDocGen("static", LETTERHEAD_BLUEPRINT);
+    expect(withLayout).toContain(
+      kvRow("Source", "the template bound to its role, else auto-layout"),
+    );
+  });
+
+  it("keeps a dry step's role and fallback, since a mock run says nothing of what it printed on", () => {
+    const html = renderDocGen("dry", LETTERHEAD_BLUEPRINT, {
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        fallback: "auto_layout",
+        reason: "no_binding",
+      },
+    });
+    expect(html).toContain(kvRow("Template Role", "letterhead"));
+    expect(html).toContain(kvRow("Source", "the template bound to its role, else auto-layout"));
+    expect(html).not.toContain("Printed On");
+
+    // A dry run checks the run's bindings and may print on a fitting one, which
+    // its source records; the fallback stays the step's own.
+    const bound = renderDocGen("dry", LETTERHEAD_BLUEPRINT, {
+      source: "template_file",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        bound_sha256: LETTERHEAD_SHA,
+        offered_sha256: LETTERHEAD_SHA,
+      },
+    });
+    expect(bound).toContain(kvRow("Source", "the template bound to its role, else auto-layout"));
+    expect(bound).not.toContain("Printed On");
+  });
+
+  it("says a run printed on the template bound to the role", () => {
+    const html = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      format: "docx",
+      source: "template_file",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        bound_sha256: LETTERHEAD_SHA,
+        offered_sha256: LETTERHEAD_SHA,
+        fallback: null,
+        reason: null,
+        finding: null,
+      },
+    });
+    expect(html).toContain(kvRow("Source", "template file"));
+    expect(html).toContain(kvRow("Template Role", "letterhead"));
+    expect(html).toContain(kvRow("Printed On", "the template bound to letterhead"));
+    expect(html).not.toContain("Template Finding");
+    // The file's hash is the run's bookkeeping, not something a reader acts on.
+    expect(html).not.toContain(LETTERHEAD_SHA);
+  });
+
+  it("says why a run fell back, with what setup found in the bound template", () => {
+    const unbound = renderDocGen(
+      "live",
+      { ...LETTERHEAD_BLUEPRINT, template_file: "templates/notice.docx" },
+      {
+        source: "template_file",
+        template_role: {
+          role: "letterhead",
+          role_key: "letterhead",
+          fallback: "template_file",
+          reason: "no_binding",
+        },
+      },
+    );
+    expect(unbound).toContain(
+      kvRow("Printed On", "its template file, as the run bound no template to letterhead"),
+    );
+
+    const unfit = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      source: "layout",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        offered_sha256: LETTERHEAD_SHA,
+        fallback: "auto_layout",
+        reason: "unfit",
+        finding: "The template has no field named notice.",
+      },
+    });
+    expect(unfit).toContain(kvRow("Source", "auto-layout"));
+    expect(unfit).toContain(
+      kvRow(
+        "Printed On",
+        "the auto-layout, as the template bound to letterhead does not fit the step",
+      ),
+    );
+    expect(unfit).toContain(kvRow("Template Finding", "The template has no field named notice."));
+
+    const unread = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      template_role: { role: "letterhead", fallback: "auto_layout", reason: "unavailable" },
+    });
+    expect(unread).toContain(
+      kvRow("Printed On", "the auto-layout, as the template bound to letterhead could not be read"),
+    );
+
+    const unchecked = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      template_role: { role: "letterhead", fallback: "auto_layout", reason: "unchecked" },
+    });
+    expect(unchecked).toContain(
+      kvRow("Printed On", "the auto-layout, as the template bound to letterhead was not checked"),
+    );
+  });
+
+  it("prints a fallback or reason token it does not know as itself, and reads a malformed entry as nothing", () => {
+    const unknown = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      template_role: { role: "letterhead", fallback: "sketch", reason: "expired" },
+    });
+    expect(unknown).toContain(
+      kvRow("Printed On", "sketch, as the template bound to letterhead was set aside (expired)"),
+    );
+
+    for (const malformed of ["letterhead", ["letterhead"], { role: "  " }, null]) {
+      const html = renderDocGen("live", LETTERHEAD_BLUEPRINT, { template_role: malformed });
+      expect(html).not.toContain("Printed On");
+      expect(html).toContain(kvRow("Template Role", "letterhead"));
+    }
   });
 
   it("never shows the stored document's url, with or without a blueprint", () => {
