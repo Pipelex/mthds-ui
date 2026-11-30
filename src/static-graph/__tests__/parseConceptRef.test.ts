@@ -160,9 +160,14 @@ describe("parseInputSlot", () => {
   });
 
   it("names keys the slot form does not define, and still reads the concept", () => {
-    const slot = parseInputSlot({ concept: "Text", description: "why", widget: "textarea" });
+    const slot = parseInputSlot({
+      concept: "Text",
+      description: "why",
+      placeholder: "…",
+      widget: "textarea",
+    });
     expect(slot.ref).toEqual(parseConceptRef("Text"));
-    expect(slot.unknownKeys).toEqual(["description", "widget"]);
+    expect(slot.unknownKeys).toEqual(["placeholder", "widget"]);
   });
 
   it("returns a null ref for a slot table with no usable concept", () => {

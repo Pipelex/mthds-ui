@@ -115,6 +115,57 @@ prompt = "Go"
     );
   });
 
+  it("reads past the slot description, choices and contract facts MTHDS 9.2.0 adds", () => {
+    const { bundle, diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "P"
+output = "Text"
+prompt = "Go"
+
+[pipe.p.inputs]
+budget = { concept = "Number", description = "The budget", minimum = 0, maximum = 5000, unit = "EUR", examples = [1200] }
+tone = { concept = "Text", choices = ["formal", { value = "casual", label = "Casual", tone = "neutral" }] }
+code = { concept = "Text", min_length = 3, max_length = 8, pattern = "^[A-Z]+$", format = "uuid" }
+`);
+    expect((bundle.pipes.p as PipeLLMBlueprint).inputs.budget).toMatchObject({
+      concept: { code: "Number", domain_code: "native" },
+    });
+    expect(diagnostics).toEqual([]);
+  });
+
+  it("still reports aggregate on a slot, which only a field may state", () => {
+    const { diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "P"
+inputs = { notes = { concept = "Text", aggregate = "join" } }
+output = "Text"
+prompt = "Go"
+`);
+    expect(diagnostics).toContainEqual(
+      expect.objectContaining({ code: "unknown-input-slot-key", path: "pipe.p.inputs.notes" }),
+    );
+  });
+
+  it("reads a table of slot keys with no concept as a slot missing its concept, not a dotted name", () => {
+    const { diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "P"
+inputs = { amount = { unit = "EUR" }, note = { description = "Budget" } }
+output = "Text"
+prompt = "Go"
+`);
+    expect(diagnostics.map((d) => d.code)).not.toContain("invalid-input-name");
+    expect(diagnostics).toContainEqual(
+      expect.objectContaining({ code: "invalid-concept-ref", path: "pipe.p.inputs.amount" }),
+    );
+  });
+
   it("drops a slot table that carries no usable concept", () => {
     const { bundle, diagnostics } = parseMthdsBundle(`
 domain = "d"

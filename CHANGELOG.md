@@ -6,6 +6,102 @@
 
 - **`RunTimeline`'s style switch (Breaking)**: `styleMenu` now shows two icon buttons side by side in the header, one per style, the current one pressed, instead of a button opening a drop-down menu; a host that drove the menu in a test finds a `group` named "Timeline style" holding a `button` per style, named `"<Style>: <what it draws>"` with `aria-pressed`. See [docs/timeline-styles.md](docs/timeline-styles.md).
 
+## [v0.62.3] - 2026-11-30
+
+### Added
+
+- **PipeDocGen's `template_role` in the graph**: a document step naming a template role, such as `letterhead`, keeps it in its registry blueprint, static or from a run, and its detail panel shows the role beside the template file, says the step prints on the template the run binds to that role and else on its own source, and, for a run, which template it printed on and why it fell back, with what the run found in the bound template. `data/schema/mthds_schema.json` is refreshed from the runtime that added the field. See [docs/static-graph.md](docs/static-graph.md).
+
+## [v0.62.2] - 2026-11-29
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.45.2**: the form kernel's range moves from `^0.45.1` to `^0.45.2`, which writes a yes or no as a word, Yes or No in the form's language, in a designed page's `SummaryRow`, `Metric` and `DataTable` cell, where a `SummaryRow` or a `Metric` wrote `false` or `true` and a table cell an English `yes` or `no`, so an unpaid invoice's page no longer reads "Paid false". `./form/layout-design.mthds` and `./form/layout-sample.mthds` are copied from that release.
+
+### Fixed
+
+- **A batch over plumbing has no line in the simple timeline**: a batch whose branch is plumbing, such as a PipeCompose run for each item, is left out of the simple style's checklist like its branch unless the batch states an `activity` of its own, where it was drawn as a line of its own worded by the compose's description, a sentence written for the method's builder. A batch's own activity keeps its line, an activity on its branch does not, as the MTHDS standard never shows a plumbing pipe's activity; a batch with an item in trouble comes back as a line; the branch's type is read off its items before the registry; and a batching step over plumbing is left out of the steps a run has not reached and of a wide parallel's count. `isPlumbingPipe` judges a batch the registry declares by its branch, and `./timeline` exports `isPlumbingBatch` for a batch invocation and `isPlumbingBranch` for a batching step. See [docs/timeline-styles.md](docs/timeline-styles.md).
+
+## [v0.62.1] - 2026-11-29
+
+### Fixed
+
+- **The written-sample method keeps the host's shell**: `@pipelex/mthds-ui/form/layout-sample.mthds` is copied from `@pipelex/mthds-form` `0.45.1`, whose written-sample entry copies the brief's `shell` into the brief it designs from. The copy shipped with `v0.62.0` still copied `style`, the member's name before `0.45.0`, so a producer that named a shell and had no run to read lost it, and the designer drew the page's look itself. The kernel's range moves to `^0.45.1`, which also brings its fixes for a toned choice in a fitted table, a yes or no written as a word in a `Fact` or a `Detail`, and the checks that refuse a literal stating a value the layout never reads.
+
+## [v0.62.0] - 2026-11-29
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.45.0 (Breaking)**: the form kernel's range moves from `^0.44.0` to `^0.45.0`, so `./form/generative` and `./form/generative/headless` carry its generative layer at that release. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves to `0.45` with it.
+- **A designed page draws the method's meaning (Breaking)**: through the kernel, the designer's catalog gains `Amount`, `Meter`, `ToneBadge`, `VerdictHeader`, `ExampleChips`, `ReferencePicker` and `SettingsFold`, which read a number's unit and bounds, a choice's words and tone, a verdict and an input's examples from the method, and `FrameHost.lastValue(path)` lets a host offer a reference input the value it was given last. The brief carries the method's meaning, so `PROMPT_HASH` moves and every stored layout is designed again; `inputBrief` and `resultBrief` take `shell`, the name of the host's page shell, in place of `style`, and `SpecFixture` records `shell` in place of `style`, so `fixtureId` and `fixtureLabel` name a fixture by its shell, `DataTable` names its list with `path` in place of `rows`, and a stored layout naming `rows`, an `AppBar` or a `Footer` is refused. See [docs/generative-layout.md](docs/generative-layout.md).
+
+### Removed
+
+- **The page's chrome and the brand leave `./form/generative` (Breaking)**: `BrandProvider`, `useBrand`, `BrandBar`, `BrandBarProps`, `brandManifestSchema`, `BrandManifest` and `GenerativePage`'s `brand` prop are gone, as are `AppStyleId`, `APP_STYLE_IDS` and `DesignerStyle` from both generative entries, since the host's shell draws the bar, the footer and the brand around the page. A host that drew `BrandBar` draws its own chrome.
+
+## [v0.61.0] - 2026-11-28
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.44.0 (Breaking)**: the form kernel's range moves from `^0.43.0` to `^0.44.0`, the release on `mthds` ^0.38.0, so a host of this package now carries a single copy of `mthds` where the old kernel kept a nested `mthds@0.34` beside it. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves to `0.44` with it.
+- **The run form draws a method's meaning (Breaking)**: through the kernel, a bounded number is a slider, a `rating` a row of steps, an amount carries its currency symbol, a text's `format` picks the browser's email, web address, time or date-and-time input, a `max_length` draws a counter, the method's `examples` are chips that fill the field, a number input takes a decimal at any precision, and the data panel reads a number in its unit, groups and rounds it, and puts a record's verdict first. A host supplying a complete `FieldStrings` rather than a partial override adds the new keys, among them `lengthCounter`, `lengthCounterAria`, `examplesLabel`, `useExampleAria`, `sliderUnset`, `numberLocale` and the `problem*` messages; `runWaitsToFix` takes the count of other refused inputs as a third argument.
+- **A value its contract facts refuse holds Run (Breaking)**: readiness judges a filled value against the bounds, lengths and `format` a method states, so `RunPanel` holds Run over such an input and names it as one to correct, beside the empty inputs still needed; a method's `pattern` is judged when a run is attempted, by the gate. A host switching over the kernel's `gateRefusal` handles its new `invalid` arm, and one switching over `ValueProblem` codes handles `not_finite`, a number that is not finite, which JSON would otherwise have sent as `null`.
+
+### Fixed
+
+- **An entry a control cannot write holds Run**: `RunPanel` supplies the kernel's new `FieldEnv.onUnwritableInput`, so a date-time typed at a local time the clocks skip that day, which the control shows while its value stays empty, holds Run with a line saying an entry needs correcting, where an optional input would have gone out omitted while the person saw it filled. A host's own `env.onUnwritableInput` is called beside the panel's, as its `onPreparingFile` is.
+
+## [v0.60.1] - 2026-11-28
+
+### Changed
+
+- **The bundled schema accepts the MTHDS 9.2.0 keys**: `data/schema/mthds_schema.json` is copied from pipelex v0.122.0. A structure field and an expanded input slot gain the contract facts `minimum`, `maximum`, `exclusive_minimum`, `exclusive_maximum`, `min_length`, `max_length`, `pattern`, `format`, `unit`, `aggregate` and `examples`, a concept gains `unit`, an input slot gains `description` and `choices`, a `choices` option may be a `{ value, label, description, tone }` table, every pipe gains `activity`, an operator gains `output_filename`, and a `PipeCondition` outcome or `default_outcome` may be a `{ pipe, label, description, tone }` table. Nothing is removed or renamed, so a bundle the schema accepted is still accepted.
+- **The vendored MTHDS Test Corpus**: `data/mthds-corpus/` is copied from pipelex v0.122.0. It gains the entries for contract facts on fields, slots and Number concepts, choice options with words, outcome labels, `activity` and `output_filename`, the invalid entries the runtime refuses as `contract_fact_invalid` and the one naming an undeclared input in `output_filename`, and its vocabulary declares the matching tags and errors; the static sweeps parse and build each new valid entry.
+
+### Fixed
+
+- **The static graph no longer warns on the input-slot keys MTHDS 9.2.0 adds**: a slot table's `description`, `choices` and contract facts (`minimum`, `maximum`, `exclusive_minimum`, `exclusive_maximum`, `min_length`, `max_length`, `pattern`, `format`, `unit`, `examples`) drew an `unknown-input-slot-key` warning saying the runtime refuses the bundle, which pipelex v0.122.0 does not; they are now read past like `hints`. `aggregate`, which the runtime refuses on a slot, still draws the warning. A field's `choices` written as option tables reach the concept's derived `enum` by their `value`, where they were dropped, and a slot table with no `concept` whose keys are slot keys such as `unit` or `description` is no longer reported as a dotted input name.
+
+## [v0.60.0] - 2026-11-28
+
+### Added
+
+- **A step is titled by its `activity`**: a pipe's `activity`, the present-tense phrase a method writes for the person waiting on a run, titles its step in the simple graph style, its decision diamond and detail panel, and its line in the simple timeline, ahead of its description, which remains the fallback; a batch that states one is titled by it in both, on the one step its branch is drawn as and on its "For each" frame. `GraphSpecNode` and `PipeBlueprintBase` take `activity`, the static builder carries it from a `.mthds` file, the validator drops one that is `null`, empty or not a string rather than refusing the spec, and the detailed style's panel shows it under the description. See [docs/graph-styles.md](docs/graph-styles.md) and [docs/timeline-styles.md](docs/timeline-styles.md).
+- **A condition's outcomes in the method's words**: `PipeConditionBlueprint` takes `outcome_words` and `default_outcome_words` (`OutcomeWords`: `label`, `description`, `tone`), which the static builder reads from an outcome written as a table (`high = { pipe = "…", label = "…", tone = "caution" }`). The simple graph style labels a decision's arrows by them, its panel shows each outcome's label in its tone with its description, the detailed style's condition panel shows each outcome's label and the outcome a live run took from the condition's `selected_outcome_label`, `selected_outcome_description` and `selected_outcome_tone`, and the simple timeline's decision line shows the label in its tone with the description under it. Every view tones an outcome by one rule, `outcomeTone`: the tone the method states, else neutral for a labelled outcome, else none, never inferred, and a row standing for several outcomes, or a dry run's timeline branch several outcomes share, which reads as the whole branch ("if Approve or Standard check"), takes a tone only when all of them have one and agree (`sharedOutcomeTone`); the timeline's `SimpleOutcome.tone` holds the tone the outcome reads in by that rule. `OUTCOME_TONE`, `isOutcomeTone`, `stepWording`, `outcomeWordsOf`, `outcomeTone`, `sharedOutcomeTone`, `branchOutcomeWords`, `selectedOutcomeWords`, `conditionBranches`, `outcomeArrowLabel`, `outcomeKeysFromTag`, `sameOutcomes`, `outcomeKeyLabel`, `wordsInSentence`, `isFileValuedOutput`, `isPlumbingStep` and `registryConceptLookup` are exported from `./graph`.
+- **Tone tokens**: `--positive`, `--caution`, `--negative` and `--neutral`, the names and values the form kernel's `theme.css` uses, colour an outcome's label wherever it is drawn. Their defaults, `OUTCOME_TONE_COLORS`, are declared per theme at zero specificity on the graph's and the timeline's containers rather than in the inline palette, so a host's stylesheet rule on a container wins over them and `paletteColors` wins over both. See [docs/theming.md](docs/theming.md#the-tone-tokens).
+
+### Changed
+
+- **The simple timeline leaves out plumbing (Breaking)**: a PipeCompose, a binding step and a PipeFunc whose output is not a file (`native.Image`, `native.Document` or a concept refining one, followed through the concepts the registry's pipes declare) have no line, unless they failed, are being tried again or are stuck, and are not listed among the steps a run has not reached; a PipeFunc whose output the registry cannot follow keeps its line, as does one whose concept arrives without its `refines` and that no fuller entry of the registry completes, and the entry pipe keeps its line even when it is itself plumbing. A wide parallel counts only the branches it shows, and a pipe whose only children are plumbing is a step. `buildSimpleProgress` takes `showPlumbing: true` to keep every step, and the detailed style still draws every invocation.
+- **A simple line says where its title came from (Breaking)**: `SimpleProgressLine.titleFromDescription` is replaced by `titleSource`, a `WordingSource` (`activity`, `description` or `code`), `JoinedTitle` is `{ title, source }`, and `SimpleOutcome` carries `label`, `description` and `tone`, `null` when the outcome table gives none.
+- **A decision's rows are identified by their branch (Breaking)**: the simple graph style's `SimpleOutcome` carries `target`, the pipe its outcomes lead to or `fail` or `continue`, and `outcomes`, the keys it stands for with `null` for the default outcome, and a decision's arrow carries the same `outcomes` as `GraphEdge.outcomes`. Two branches whose labels read alike are each followed by their outcome keys ("Check (high)", "Check (low)"). An arrow is matched to its branch by the fully resolved reference of its pipe, a dependency's included, and read off its static graph's outcome tag when no single branch answers.
+- **`mthds` ^0.38.0 (Breaking)**: the dependency's range moves from `^0.34.0` to `^0.38.0`, the release carrying the MTHDS 9.2.0 standard, whose types are tighter (`choices` a list of strings, `examples` a non-empty tuple, a closed `ContractFormat`). A caret below 1.0 does not bridge a minor, so a host still on `mthds` 0.34 gets a second copy nested under this package, as `@pipelex/mthds-form`, which still takes `^0.34.0`, keeps one for itself until it moves; this package reads only the `Problem` type from `mthds/errors`, which did not change.
+
+### Fixed
+
+- **A decision's row leads to its own branch**: the simple graph style's decision panel found the arrow a row leads to by its label, so two outcomes sharing a label, or a label that read like two outcomes joined, linked a row to another branch's step and gave two rows one React key; a row now finds its arrow by the outcomes it is taken on and is keyed by its branch.
+- **An outcome named `default` is the method's own**: a condition whose outcome map has a key `default` had that outcome read as its default outcome, labelled "Otherwise" and given the default outcome's words; it now reads as itself ("Default", or its own label).
+- **The detailed condition panel highlights the outcome taken, the default included**: the row of the outcome a live run took is picked by the value its expression rendered and the pipe it ran, so the default outcome's row is highlighted when the default was taken, and an outcome sharing that pipe is not.
+
+### Removed
+
+- **`outcomeLabel` (Breaking)**: the helper is gone from `./graph`; `outcomeKeysFromTag` reads a static graph's outcome tag and `outcomeArrowLabel` words the outcomes, in the labels the condition gives them where it has a blueprint.
+- **`pipeTitle` (Breaking)**: the helper is gone from `./graph`; `stepWording` titles a step by its `activity`, else its description, else its humanized code, and says which in `source`.
+
+## [v0.59.0] - 2026-11-28
+
+### Added
+
+- **`AppStyleId` and `APP_STYLE_IDS` from `./form/generative/headless` and `./form/generative`**: the style ids `inputBrief` and `resultBrief` take (`quiet`, `soft`, `editorial` and `bold`), which a host imported from `./form/brand` before, now come through the kernel's generative entries this package re-exports.
+
+### Changed
+
+- **The form kernel moves to `@pipelex/mthds-form` ^0.43.0 (Breaking)**: the dependency range moves from `^0.42.3`, which a caret below 1.0 does not bridge, so a host resolves the 0.43 kernel through this package and a host that also names the kernel itself moves to `^0.43.0` to keep one copy. The kernel's `theme.css`, which a host resolves through this package, now defines the status colour tokens `--positive`, `--caution`, `--negative` and `--neutral`, each with a light and a dark default a host overrides like any token; no control reads them yet.
+
+### Removed
+
+- **The `./form/brand` entry (Breaking)**: `@pipelex/mthds-ui/form/brand`, which re-exported the form kernel's `./brand` entry (`deriveBrandRoles`, `deriveStyleRoles`, `APP_STYLES`, `TYPEFACES`, the brand contract and its compiler), is gone, as is the kernel entry it re-exported; producing and checking a brand, and deriving roles from a team's colours or style, are the host's, which writes the results onto the tokens the controls read (docs/run-form-panel.md, "Brand ink, and a team's own colours").
+
 ## [v0.58.3] - 2026-11-26
 
 ### Added

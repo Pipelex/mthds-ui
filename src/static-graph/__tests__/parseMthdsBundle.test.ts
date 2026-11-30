@@ -102,6 +102,23 @@ describe("parseMthdsBundle — happy path", () => {
     expect(properties.notes).toMatchObject({ type: "string", description: "Free-form notes" });
   });
 
+  it("derives an enum from choice options written as tables, by their value", () => {
+    const { bundle: tabled } = parseMthdsBundle(`
+domain = "d"
+[concept.Card]
+description = "A card"
+[concept.Card.structure]
+tier = { type = "text", description = "Tier", choices = ["tactical", { value = "strategic", label = "Strategic" }] }
+only_tables = { type = "text", description = "Only tables", choices = [{ value = "a" }, { value = "b", label = "B" }] }
+`);
+    const properties = tabled.concepts.Card.json_schema?.properties as Record<
+      string,
+      Record<string, unknown>
+    >;
+    expect(properties.tier).toMatchObject({ enum: ["tactical", "strategic"] });
+    expect(properties.only_tables).toMatchObject({ enum: ["a", "b"] });
+  });
+
   it("qualifies refines refs like the runtime registry", () => {
     expect(bundle.concepts.Report.refines).toBe("native.Text");
   });
@@ -667,5 +684,34 @@ match_row = "row"
       template_input: "workbook",
       table_fill: "update",
     });
+  });
+
+  it("reads the template role a document generation step names, and none when it names none", () => {
+    const { bundle, diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.print_letter]
+type = "PipeDocGen"
+description = "Prints the letter"
+inputs = { letter = "Text" }
+output = "Document"
+format = "docx"
+template_role = "letterhead"
+template_file = "templates/letter.docx"
+
+[pipe.print_plain]
+type = "PipeDocGen"
+description = "Prints the letter plainly"
+inputs = { letter = "Text" }
+output = "Document"
+format = "docx"
+`);
+    expect(diagnostics).toEqual([]);
+    expect(bundle.pipes.print_letter as PipeDocGenBlueprint).toMatchObject({
+      doc_gen_format: "docx",
+      template_role: "letterhead",
+      template_file: "templates/letter.docx",
+      template_input: null,
+    });
+    expect((bundle.pipes.print_plain as PipeDocGenBlueprint).template_role).toBeNull();
   });
 });

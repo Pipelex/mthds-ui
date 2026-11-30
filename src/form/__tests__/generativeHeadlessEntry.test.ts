@@ -24,6 +24,7 @@ import * as kernelHeadless from "@pipelex/mthds-form/generative/headless";
 import type {
   DesignerBrief as KernelDesignerBrief,
   DesignerCatalog as KernelDesignerCatalog,
+  DesignerOptionEntry as KernelDesignerOptionEntry,
   Frame as KernelFrame,
   LayoutCheck as KernelLayoutCheck,
   LayoutDescriptor as KernelLayoutDescriptor,
@@ -53,6 +54,7 @@ import {
   writtenSampleOf,
   type DesignerBrief,
   type DesignerCatalog,
+  type DesignerOptionEntry,
   type Frame,
   type LayoutCheck,
   type LayoutDescriptor,
@@ -165,7 +167,8 @@ describe("the ./form/generative/headless entry", () => {
     expect(PROMPT_HASH).toBe(generative.PROMPT_HASH);
     expect(PROMPT_HASH).toMatch(/^[0-9a-f]{12}$/);
     expect(Object.keys(headless)).not.toContain("GenerativePage");
-    expect(Object.keys(headless)).not.toContain("BrandBar");
+    // Kernel 0.45.0: the brief carries no app style, so its list left the layer.
+    expect(Object.keys(headless)).not.toContain("APP_STYLE_IDS");
     // What a host's own checked control and hidden panel call, and client-only
     // with it: `./form/generative` carries them and this entry must not.
     expect(Object.keys(headless)).not.toContain("useCheckedField");
@@ -175,6 +178,8 @@ describe("the ./form/generative/headless entry", () => {
   it("carries the producer's types, the same ones the kernel declares", () => {
     expectTypeOf<DesignerCatalog>().toEqualTypeOf<KernelDesignerCatalog>();
     expectTypeOf<DesignerBrief>().toEqualTypeOf<KernelDesignerBrief>();
+    // Kernel 0.45.0: a choice's option as the brief carries it, words and tone.
+    expectTypeOf<DesignerOptionEntry>().toEqualTypeOf<KernelDesignerOptionEntry>();
     expectTypeOf<Frame>().toEqualTypeOf<KernelFrame>();
     expectTypeOf<LayoutCheck>().toEqualTypeOf<KernelLayoutCheck>();
     expectTypeOf<LayoutDescriptor>().toEqualTypeOf<KernelLayoutDescriptor>();
@@ -192,16 +197,18 @@ describe("what a producer runs on its server, through the entry", () => {
     expect([...FRAMES].sort()).toEqual(["composer", "page", "result"]);
     const names = designerCatalog({ frame: "composer" }).components.map((c) => c.name);
     expect(names).toEqual(expect.arrayContaining(["Composer", "Textarea"]));
-    expect(names).not.toContain("AppBar");
     expect(names).not.toContain("Cta");
   });
 
   it("projects a composer's brief from the descriptor", () => {
     const brief = inputBrief({ pipeRef: `${DOMAIN}.${PIPE_CODE}` }, summarizeFields(), {
       frame: "composer",
-      style: "quiet",
+      shell: "Workspace",
     });
     expect(brief.side).toBe("input");
+    // Kernel 0.45.0: the brief names the host's page shell, and carries no style.
+    expect(brief.shell).toBe("Workspace");
+    expect(brief).not.toHaveProperty("style");
     expect(brief.paths.map((entry) => entry.path)).toEqual(["/inputs/text"]);
   });
 

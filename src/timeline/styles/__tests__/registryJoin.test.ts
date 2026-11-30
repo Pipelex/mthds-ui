@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { PipeBatchBlueprint, PipeSequenceBlueprint } from "@graph/types";
+import type {
+  ConceptInfo,
+  PipeBatchBlueprint,
+  PipeBlueprintUnion,
+  PipeSequenceBlueprint,
+} from "@graph/types";
 import { DRY_SIMPLE_BATCH } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_08";
 import {
   REVIEW_FILINGS_REGISTRY,
@@ -8,6 +13,9 @@ import {
 import { WORKED_EXAMPLE_SNAPSHOT } from "@timeline/react/__stories__/recordedRuns";
 import { buildInvocationTree, type InvocationTreeNode } from "@timeline/invocationTree";
 import {
+  isPlumbingBatch,
+  isPlumbingBranch,
+  isPlumbingRef,
   joinBatch,
   joinedSequence,
   pipeOf,
@@ -143,11 +151,11 @@ describe("titleOf", () => {
   it("titles by the description, else by the humanized code", () => {
     expect(titleOf(REVIEW_FILINGS_REGISTRY, "filings.extract_filings", "extract_filings")).toEqual({
       title: "Extract the filings from the document",
-      fromDescription: true,
+      source: "description",
     });
     expect(titleOf(undefined, "filings.extract_filings", "extract_filings")).toEqual({
       title: "Extract filings",
-      fromDescription: false,
+      source: "code",
     });
   });
 });
@@ -160,7 +168,7 @@ describe("joinBatch", () => {
   it("names a batch after its branch and item, from the batch the registry holds", () => {
     expect(joinBatch(REVIEW_FILINGS_REGISTRY, batchNode(), null)).toEqual({
       branchRef: "filings.summarize_filing",
-      title: { title: "Summarize a filing", fromDescription: true },
+      title: { title: "Summarize a filing", source: "description" },
       itemName: "filing",
     });
   });
@@ -169,7 +177,7 @@ describe("joinBatch", () => {
     const withoutBatch = without(REVIEW_FILINGS_REGISTRY, "filings.summarize_filing_batch");
     expect(joinBatch(withoutBatch, batchNode(), reviewFilings())).toEqual({
       branchRef: "filings.summarize_filing",
-      title: { title: "Summarize a filing", fromDescription: true },
+      title: { title: "Summarize a filing", source: "description" },
       itemName: "filing",
     });
   });
@@ -177,13 +185,13 @@ describe("joinBatch", () => {
   it("falls back to the pipe its items run, then to the batch's own code, never its description", () => {
     expect(joinBatch(undefined, batchNode(), null)).toEqual({
       branchRef: "filings.summarize_filing",
-      title: { title: "Summarize filing", fromDescription: false },
+      title: { title: "Summarize filing", source: "code" },
       itemName: null,
     });
     const unfanned: InvocationTreeNode = { ...batchNode(), children: [] };
     expect(joinBatch(undefined, unfanned, null)).toEqual({
       branchRef: null,
-      title: { title: "Summarize filing batch", fromDescription: false },
+      title: { title: "Summarize filing batch", source: "code" },
       itemName: null,
     });
   });
@@ -192,7 +200,7 @@ describe("joinBatch", () => {
     const withoutBranch = without(REVIEW_FILINGS_REGISTRY, "filings.summarize_filing");
     expect(joinBatch(withoutBranch, batchNode(), null).title).toEqual({
       title: "Summarize filing",
-      fromDescription: false,
+      source: "code",
     });
   });
 
@@ -216,8 +224,144 @@ describe("joinBatch", () => {
     };
     expect(joinBatch(RUN_GRAPH_REGISTRY, node, null)).toEqual({
       branchRef: "document_batch.summarize_page",
-      title: { title: "Summarize a single page", fromDescription: true },
+      title: { title: "Summarize a single page", source: "description" },
       itemName: "page",
     });
+  });
+});
+
+describe("isPlumbingRef", () => {
+  const concept = (code: string, refines: string | null): ConceptInfo => ({
+    code,
+    domain_code: "legal",
+    description: code,
+    structure_class_name: code,
+    refines,
+  });
+  const func = (code: string, output: ConceptInfo, input?: ConceptInfo): PipeBlueprintUnion => ({
+    type: "PipeFunc",
+    pipe_category: "PipeOperator",
+    code,
+    domain_code: "legal",
+    description: code,
+    inputs: input ? { source: { concept: input } } : {},
+    output: { concept: output },
+  });
+
+  it("follows a bare refinement through the concepts the registry's pipes declare", () => {
+    const scan = concept("Scan", "native.Image");
+    const notes = concept("Notes", "native.Text");
+    const registry: TimelinePipeRegistry = {
+      "legal.sign": func("sign", concept("Signed", "Scan"), scan),
+      "legal.tidy": func("tidy", concept("Tidy", "Notes"), notes),
+      "legal.guess": func("guess", concept("Guess", "Unknown")),
+    };
+    // Refines Scan, which refines native.Image: it writes a file, so it is a step.
+    expect(isPlumbingRef(registry, "legal.sign", "PipeFunc")).toBe(false);
+    // Refines Notes, which refines native.Text: plumbing.
+    expect(isPlumbingRef(registry, "legal.tidy", "PipeFunc")).toBe(true);
+    // A refinement the registry cannot follow is shown, never hidden on a guess.
+    expect(isPlumbingRef(registry, "legal.guess", "PipeFunc")).toBe(false);
+    expect(isPlumbingRef(registry, "legal.missing", "PipeFunc")).toBe(false);
+    expect(isPlumbingRef(registry, "legal.any", "PipeCompose")).toBe(true);
+  });
+});
+
+describe("a batch over plumbing", () => {
+  const LINE: ConceptInfo = {
+    code: "Line",
+    domain_code: "books",
+    description: "A line",
+    structure_class_name: "Line",
+    refines: "native.Text",
+  };
+  const compose = (code: string, activity?: string): PipeBlueprintUnion => ({
+    type: "PipeCompose",
+    pipe_category: "PipeOperator",
+    category: "text",
+    code,
+    domain_code: "books",
+    description: `Compose ${code}`,
+    ...(activity ? { activity } : {}),
+    inputs: {},
+    output: { concept: LINE },
+  });
+  const batch = (code: string, branch: string, activity?: string): PipeBlueprintUnion => ({
+    type: "PipeBatch",
+    pipe_category: "PipeController",
+    code,
+    domain_code: "books",
+    description: `Batch processing for ${branch}`,
+    ...(activity ? { activity } : {}),
+    inputs: {},
+    output: { concept: LINE },
+    branch_pipe_code: branch,
+    batch_params: { input_list_stuff_name: "lines", input_item_stuff_name: "line" },
+  });
+  const registry: TimelinePipeRegistry = {
+    "books.check_line": compose("check_line"),
+    "books.word_line": compose("word_line", "Wording each line"),
+    "books.check_batch": batch("check_batch", "check_line"),
+    "books.named_batch": batch("named_batch", "check_line", "Checking every line"),
+    "books.word_batch": batch("word_batch", "word_line"),
+    "books.outer_batch": batch("outer_batch", "check_batch"),
+    "books.self_batch": batch("self_batch", "self_batch"),
+  };
+
+  function batchNode(pipeRef: string, itemType = "PipeCompose"): InvocationTreeNode {
+    const at = (path: string, ref: string, type: string) => ({
+      path,
+      pipe_code: ref.split(".").pop() ?? ref,
+      pipe_ref: ref,
+      pipe_type: type,
+      status: "succeeded" as const,
+      started_at: "2026-10-12T09:30:00Z",
+      ended_at: "2026-10-12T09:30:05Z",
+    });
+    return {
+      invocation: at("books.post/step_2", pipeRef, "PipeBatch"),
+      order: 0,
+      segment: { kind: "step", ordinal: 2, raw: "step_2" },
+      parentPath: "books.post",
+      children: [
+        {
+          invocation: at("books.post/step_2/item_1", "books.check_line", itemType),
+          order: 1,
+          segment: { kind: "item", ordinal: 1, raw: "item_1" },
+          parentPath: "books.post/step_2",
+          children: [],
+        },
+      ],
+    };
+  }
+
+  it("is plumbing when its branch is and neither states an activity", () => {
+    expect(isPlumbingBatch(registry, batchNode("books.check_batch"), null)).toBe(true);
+    expect(isPlumbingRef(registry, "books.check_batch", "PipeBatch")).toBe(true);
+  });
+
+  it("is a step when the batch states an activity, and not for its branch's", () => {
+    expect(isPlumbingBatch(registry, batchNode("books.named_batch"), null)).toBe(false);
+    expect(isPlumbingRef(registry, "books.word_batch", "PipeBatch")).toBe(true);
+  });
+
+  it("follows a batch whose branch is a batch, and ends on one that names itself", () => {
+    expect(isPlumbingRef(registry, "books.outer_batch", "PipeBatch")).toBe(true);
+    expect(isPlumbingRef(registry, "books.self_batch", "PipeBatch")).toBe(false);
+  });
+
+  it("reads the branch's type off its items, over the registry's", () => {
+    expect(isPlumbingBatch(registry, batchNode("books.check_batch", "PipeLLM"), null)).toBe(false);
+    expect(isPlumbingBatch(undefined, batchNode("books.check_batch"), null)).toBe(true);
+    expect(isPlumbingBatch(undefined, batchNode("books.check_batch", "PipeLLM"), null)).toBe(false);
+    const unfanned = { ...batchNode("books.check_batch"), children: [] };
+    expect(isPlumbingBatch(undefined, unfanned, null)).toBe(false);
+  });
+
+  it("judges a batching step by the pipe it batches, and shows one the registry lacks", () => {
+    expect(isPlumbingBranch(registry, "books.check_line")).toBe(true);
+    expect(isPlumbingBranch(registry, "books.word_line")).toBe(true);
+    expect(isPlumbingBranch(registry, "books.missing")).toBe(false);
+    expect(isPlumbingBranch(undefined, "books.check_line")).toBe(false);
   });
 });

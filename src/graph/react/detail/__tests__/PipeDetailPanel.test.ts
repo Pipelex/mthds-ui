@@ -444,6 +444,7 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
   function renderDocGen(
     mode: "static" | "dry" | "live",
     blueprint: Extract<PipeBlueprintUnion, { type: "PipeDocGen" }> | null = DOC_GEN_BLUEPRINT,
+    executionOverrides: Record<string, unknown> = {},
   ): string {
     const node: GraphSpecNode = {
       id: "print",
@@ -466,6 +467,7 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
               resolved_model: "reportlab-pdf",
               filename: "notice-corner-shop.pdf",
               url: INLINE_PDF,
+              ...executionOverrides,
             },
           }),
     };
@@ -557,6 +559,149 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
     expect(html).not.toContain("Execution");
   });
 
+  const LETTERHEAD_BLUEPRINT: Extract<PipeBlueprintUnion, { type: "PipeDocGen" }> = {
+    ...DOC_GEN_BLUEPRINT,
+    doc_gen_format: "docx",
+    template_role: "letterhead",
+  };
+  const LETTERHEAD_SHA = "a".repeat(64);
+
+  it("shows the role a static step names, and its own source as the fallback", () => {
+    const withFile = renderDocGen("static", {
+      ...LETTERHEAD_BLUEPRINT,
+      template_file: "templates/notice.docx",
+    });
+    expect(withFile).toContain(kvRow("Template Role", "letterhead"));
+    expect(withFile).toContain(
+      kvRow("Source", "the template bound to its role, else template file"),
+    );
+    expect(withFile).toContain(kvRow("Template File", "templates/notice.docx"));
+    expect(withFile).not.toContain("Printed On");
+
+    const withLayout = renderDocGen("static", LETTERHEAD_BLUEPRINT);
+    expect(withLayout).toContain(
+      kvRow("Source", "the template bound to its role, else auto-layout"),
+    );
+  });
+
+  it("keeps a dry step's role and fallback, since a mock run says nothing of what it printed on", () => {
+    const html = renderDocGen("dry", LETTERHEAD_BLUEPRINT, {
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        fallback: "auto_layout",
+        reason: "no_binding",
+      },
+    });
+    expect(html).toContain(kvRow("Template Role", "letterhead"));
+    expect(html).toContain(kvRow("Source", "the template bound to its role, else auto-layout"));
+    expect(html).not.toContain("Printed On");
+
+    // A dry run checks the run's bindings and may print on a fitting one, which
+    // its source records; the fallback stays the step's own.
+    const bound = renderDocGen("dry", LETTERHEAD_BLUEPRINT, {
+      source: "template_file",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        bound_sha256: LETTERHEAD_SHA,
+        offered_sha256: LETTERHEAD_SHA,
+      },
+    });
+    expect(bound).toContain(kvRow("Source", "the template bound to its role, else auto-layout"));
+    expect(bound).not.toContain("Printed On");
+  });
+
+  it("says a run printed on the template bound to the role", () => {
+    const html = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      format: "docx",
+      source: "template_file",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        bound_sha256: LETTERHEAD_SHA,
+        offered_sha256: LETTERHEAD_SHA,
+        fallback: null,
+        reason: null,
+        finding: null,
+      },
+    });
+    expect(html).toContain(kvRow("Source", "template file"));
+    expect(html).toContain(kvRow("Template Role", "letterhead"));
+    expect(html).toContain(kvRow("Printed On", "the template bound to letterhead"));
+    expect(html).not.toContain("Template Finding");
+    // The file's hash is the run's bookkeeping, not something a reader acts on.
+    expect(html).not.toContain(LETTERHEAD_SHA);
+  });
+
+  it("says why a run fell back, with what setup found in the bound template", () => {
+    const unbound = renderDocGen(
+      "live",
+      { ...LETTERHEAD_BLUEPRINT, template_file: "templates/notice.docx" },
+      {
+        source: "template_file",
+        template_role: {
+          role: "letterhead",
+          role_key: "letterhead",
+          fallback: "template_file",
+          reason: "no_binding",
+        },
+      },
+    );
+    expect(unbound).toContain(
+      kvRow("Printed On", "its template file, as the run bound no template to letterhead"),
+    );
+
+    const unfit = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      source: "layout",
+      template_role: {
+        role: "letterhead",
+        role_key: "letterhead",
+        offered_sha256: LETTERHEAD_SHA,
+        fallback: "auto_layout",
+        reason: "unfit",
+        finding: "The template has no field named notice.",
+      },
+    });
+    expect(unfit).toContain(kvRow("Source", "auto-layout"));
+    expect(unfit).toContain(
+      kvRow(
+        "Printed On",
+        "the auto-layout, as the template bound to letterhead does not fit the step",
+      ),
+    );
+    expect(unfit).toContain(kvRow("Template Finding", "The template has no field named notice."));
+
+    const unread = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      template_role: { role: "letterhead", fallback: "auto_layout", reason: "unavailable" },
+    });
+    expect(unread).toContain(
+      kvRow("Printed On", "the auto-layout, as the template bound to letterhead could not be read"),
+    );
+
+    const unchecked = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      template_role: { role: "letterhead", fallback: "auto_layout", reason: "unchecked" },
+    });
+    expect(unchecked).toContain(
+      kvRow("Printed On", "the auto-layout, as the template bound to letterhead was not checked"),
+    );
+  });
+
+  it("prints a fallback or reason token it does not know as itself, and reads a malformed entry as nothing", () => {
+    const unknown = renderDocGen("live", LETTERHEAD_BLUEPRINT, {
+      template_role: { role: "letterhead", fallback: "sketch", reason: "expired" },
+    });
+    expect(unknown).toContain(
+      kvRow("Printed On", "sketch, as the template bound to letterhead was set aside (expired)"),
+    );
+
+    for (const malformed of ["letterhead", ["letterhead"], { role: "  " }, null]) {
+      const html = renderDocGen("live", LETTERHEAD_BLUEPRINT, { template_role: malformed });
+      expect(html).not.toContain("Printed On");
+      expect(html).toContain(kvRow("Template Role", "letterhead"));
+    }
+  });
+
   it("never shows the stored document's url, with or without a blueprint", () => {
     expect(renderDocGen("live")).not.toContain("data:");
 
@@ -567,5 +712,141 @@ describe("PipeDetailPanel on a PipeDocGen step", () => {
     expect(unresolved).toContain("reportlab-pdf");
     expect(unresolved).not.toContain("data:");
     expect(unresolved).not.toContain(">url<");
+  });
+});
+
+describe("PipeDetailPanel in the method's words", () => {
+  const condition: PipeBlueprintUnion = {
+    type: "PipeCondition",
+    pipe_category: "PipeController",
+    code: "route_by_risk",
+    domain_code: "legal",
+    description: "Pick how closely to check",
+    activity: "Deciding how closely to check",
+    inputs: {},
+    output: {
+      concept: {
+        code: "Text",
+        domain_code: "native",
+        description: "A text",
+        structure_class_name: "TextContent",
+      },
+    },
+    expression: "risk.text",
+    outcome_map: { high: "detailed_check" },
+    default_outcome: "standard_check",
+    outcome_words: {
+      high: { label: "Detailed check", description: "A lawyer-grade review", tone: "caution" },
+    },
+    default_outcome_words: { label: "Standard check", description: null, tone: null },
+  };
+
+  function renderCondition(
+    blueprint: PipeBlueprintUnion = condition,
+    executionData: Record<string, unknown> = {
+      evaluated_expression: "high",
+      selected_outcome: "detailed_check",
+      selected_outcome_label: "Detailed check",
+      selected_outcome_description: "A lawyer-grade review",
+      selected_outcome_tone: "caution",
+    },
+    activity = "Deciding how closely to check",
+  ): string {
+    const node: GraphSpecNode = {
+      id: "cond1",
+      kind: "controller",
+      pipe_code: "route_by_risk",
+      pipe_type: "PipeCondition",
+      description: "Pick how closely to check",
+      activity,
+      domain_code: "legal",
+      status: "succeeded",
+      io: { inputs: [], outputs: [] },
+      execution_data: executionData,
+    };
+    const spec: GraphSpec = {
+      meta: { format: "mthds", mode: "live" },
+      nodes: [node],
+      edges: [],
+      pipe_registry: { "legal.route_by_risk": blueprint },
+    };
+    return renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec }));
+  }
+
+  it("shows the step's activity beside its description", () => {
+    const html = renderCondition();
+    expect(html).toContain("Pick how closely to check");
+    expect(html).toContain("Deciding how closely to check");
+  });
+
+  it("shows the outcome taken by its label in its tone, and each outcome's label", () => {
+    const html = renderCondition();
+    expect(html).toContain("Outcome Taken");
+    expect(html).toContain('detail-outcome-label detail-outcome-label--caution">Detailed check');
+    expect(html).toContain("A lawyer-grade review");
+    // A label with no tone reads as neutral.
+    expect(html).toContain('detail-outcome-label detail-outcome-label--neutral">Standard check');
+  });
+
+  it("shows the activity as a title, as every other view does", () => {
+    const html = renderCondition(condition, {}, "  deciding how closely\n to check. ");
+    expect(html).toContain("Deciding how closely to check</div>");
+  });
+
+  it("never names an outcome by its tone: a key, in its tone, stands where there is no label", () => {
+    const toneOnly: PipeBlueprintUnion = {
+      ...condition,
+      outcome_words: { high: { tone: "caution", description: "A lawyer-grade review" } },
+      default_outcome_words: { description: "The usual pass" },
+    };
+    const html = renderCondition(toneOnly, {
+      selected_outcome: "detailed_check",
+      selected_outcome_tone: "caution",
+      selected_outcome_description: "A lawyer-grade review",
+    });
+    for (const tone of ["caution", "neutral"]) expect(html).not.toContain(`>${tone}<`);
+    expect(html).toContain('detail-outcome-label detail-outcome-label--caution">high<');
+    // The outcome taken, with no label, is named by the pipe it ran, in its tone.
+    expect(html).toContain('detail-outcome-label detail-outcome-label--caution">detailed_check<');
+    expect(html).toContain("A lawyer-grade review");
+    // A description alone gives no tone: the default's key stays plain.
+    expect(html).toContain('detail-kv-key detail-kv-key--outcome">default<');
+    expect(html).toContain('title="The usual pass"');
+  });
+
+  it("highlights the row of the outcome taken, the default outcome's included", () => {
+    /** The rows drawn as taken, by their text: the ones on the taken background. */
+    const takenRows = (html: string): string[] =>
+      [
+        ...html.matchAll(/<div class="detail-kv-row" style="background:[^"]*"[^>]*>(.*?)<\/div>/g),
+      ].map((match) =>
+        match[1]
+          .replace(/<[^>]+>/g, "")
+          .replace(/\s+/g, " ")
+          .trim(),
+      );
+    // The runtime records the pipe the outcome map names, and the value the expression rendered.
+    expect(takenRows(renderCondition())).toEqual(["high Detailed checkdetailed_check"]);
+    expect(
+      takenRows(
+        renderCondition(condition, {
+          evaluated_expression: "low",
+          selected_outcome: "standard_check",
+        }),
+      ),
+    ).toEqual(["default Standard checkstandard_check"]);
+    // A dry run took none.
+    expect(
+      takenRows(
+        renderCondition(condition, {
+          evaluated_expression: "dry_run",
+          selected_outcome: "all_outcomes",
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("lets an outcome's key column wrap, beside the pipe it names", () => {
+    expect(renderCondition()).toContain('class="detail-kv-key detail-kv-key--outcome"');
   });
 });

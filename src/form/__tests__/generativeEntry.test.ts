@@ -15,17 +15,26 @@
  * The method files shipped beside the entry, `./form/layout-design.mthds` and
  * `./form/layout-sample.mthds`, are copies the build takes, so only the packed
  * tarball holds them: `make smoke-pack` is where they are checked against the
- * kernel a consumer installs.
+ * kernel a consumer installs. What can be checked here is the kernel file the
+ * build copies, resolved the way `tsup.config.ts` resolves it: the
+ * written-sample entry rebuilds the designer's brief member by member, so it
+ * has to copy every member the brief declares, each from the member of the
+ * same name, or a producer's value for one is lost on that entry.
  */
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, expectTypeOf, it } from "vitest";
+import { parse as parseToml } from "smol-toml";
 import * as kernelGenerative from "@pipelex/mthds-form/generative";
 import type {
-  BrandBarProps as KernelBrandBarProps,
   CheckedField as KernelCheckedField,
   DesignerBrief as KernelDesignerBrief,
   DesignerCatalog as KernelDesignerCatalog,
   ElementErrorHandler as KernelElementErrorHandler,
   ElementErrorInfo as KernelElementErrorInfo,
+  FrameHost as KernelFrameHost,
   GenerativePageProps as KernelGenerativePageProps,
   LayoutDescriptor as KernelLayoutDescriptor,
   SpecVerdict as KernelSpecVerdict,
@@ -44,12 +53,12 @@ import {
   specFromJsonl,
   specToJsonl,
   validateAgainstCatalog,
-  type BrandBarProps,
   type CheckedField,
   type DesignerBrief,
   type DesignerCatalog,
   type ElementErrorHandler,
   type ElementErrorInfo,
+  type FrameHost,
   type GenerativePageProps,
   type LayoutDescriptor,
   type SpecVerdict,
@@ -113,10 +122,21 @@ describe("the ./form/generative entry", () => {
     expect(generative.resultBrief).toBe(kernelGenerative.resultBrief);
   });
 
-  it("carries the brand's bar a host draws as its own chrome (kernel 0.32.0)", () => {
-    expect(generative.BrandBar).toBe(kernelGenerative.BrandBar);
-    expect(generative.BrandProvider).toBe(kernelGenerative.BrandProvider);
-    expectTypeOf<BrandBarProps>().toEqualTypeOf<KernelBrandBarProps>();
+  it("carries no page chrome and no brand: the host's shell draws them (kernel 0.45.0)", () => {
+    // The bar, the footer and the brand left the generative layer, so a host
+    // draws its own chrome around the page and a page takes no `brand`.
+    for (const name of ["BrandBar", "BrandProvider", "useBrand", "brandManifestSchema"]) {
+      expect(Object.keys(generative), name).not.toContain(name);
+    }
+    expectTypeOf<GenerativePageProps>().not.toHaveProperty("brand");
+  });
+
+  it("carries the host's answer a reference picker offers, the value given last (kernel 0.45.0)", () => {
+    expect(generative.FrameHostProvider).toBe(kernelGenerative.FrameHostProvider);
+    expectTypeOf<FrameHost>().toEqualTypeOf<KernelFrameHost>();
+    expectTypeOf<FrameHost["lastValue"]>().toEqualTypeOf<
+      ((path: string) => { value: unknown; label: string } | undefined) | undefined
+    >();
   });
 
   it("carries the page's element-error seam a host falls back to its plain view on (kernel 0.32.0)", () => {
@@ -180,6 +200,26 @@ describe("what a producer hands the designer method, through the entry", () => {
     expect(data.actions.map((action) => action.name)).toContain("run");
   });
 
+  it("offers the blocks that draw the method's meaning, and no page chrome (kernel 0.45.0)", () => {
+    const page = designerCatalog().components.map((component) => component.name);
+    expect(page).toEqual(
+      expect.arrayContaining([
+        "Amount",
+        "Meter",
+        "ToneBadge",
+        "ExampleChips",
+        "ReferencePicker",
+        "SettingsFold",
+      ]),
+    );
+    expect(page).not.toContain("AppBar");
+    expect(page).not.toContain("Footer");
+    const result = designerCatalog({ frame: "result" }).components.map((c) => c.name);
+    expect(result).toEqual(
+      expect.arrayContaining(["Amount", "Meter", "ToneBadge", "VerdictHeader"]),
+    );
+  });
+
   it("projects the brief from the descriptor, one path per input", () => {
     const brief = inputBrief({ pipeRef: `${DOMAIN}.${PIPE_CODE}` }, summarizeFields());
     expect(brief.side).toBe("input");
@@ -221,5 +261,60 @@ describe("one layout through the checks a host runs before it renders it", () =>
     expect(verdict.problems).toEqual([
       { elementKey: "text", message: 'Textarea is missing required prop "name"' },
     ]);
+  });
+});
+
+/**
+ * The kernel's method files as the build copies them: resolved from this
+ * package's root, as `tsup.config.ts`'s `onSuccess` does, so the lock decides
+ * which kernel's files they are.
+ */
+const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const resolveFromThisPackage = createRequire(path.join(PACKAGE_ROOT, "package.json")).resolve;
+
+type TomlTable = Record<string, unknown>;
+
+function kernelMethodFile(methodFile: string): TomlTable {
+  return parseToml(
+    readFileSync(resolveFromThisPackage(`@pipelex/mthds-form/${methodFile}`), "utf8"),
+  ) as TomlTable;
+}
+
+/** The table at a dotted path of a parsed method, `concept.Brief.structure` say. */
+function tableAt(method: TomlTable, dottedPath: string): TomlTable {
+  let table: unknown = method;
+  for (const key of dottedPath.split(".")) {
+    table = (table as TomlTable | undefined)?.[key];
+  }
+  if (typeof table !== "object" || table === null) {
+    throw new Error(`the kernel's method no longer has a [${dottedPath}] table`);
+  }
+  return table as TomlTable;
+}
+
+describe("the written-sample method the build copies", () => {
+  const declared = Object.keys(
+    tableAt(kernelMethodFile("layout-design.mthds"), "concept.Brief.structure"),
+  );
+  const rebuilt = tableAt(
+    kernelMethodFile("layout-sample.mthds"),
+    "pipe.brief_with_sample.construct",
+  );
+
+  it("copies the host's shell into the brief it designs from, and no style", () => {
+    expect(rebuilt.shell).toEqual({ from: "brief.shell" });
+    expect(rebuilt).not.toHaveProperty("style");
+  });
+
+  it("builds the brief again with every member the designer's Brief declares, and only those", () => {
+    expect(Object.keys(rebuilt).sort()).toEqual([...declared].sort());
+  });
+
+  it("copies each member from the brief's member of the same name, but the sample it wrote", () => {
+    for (const [member, source] of Object.entries(rebuilt)) {
+      expect(source).toEqual({
+        from: member === "sample_state" ? "written_sample" : `brief.${member}`,
+      });
+    }
   });
 });
