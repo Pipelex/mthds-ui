@@ -6,8 +6,6 @@ import {
   getPipeInputForm,
   getPipeIOContract,
   type ExampleSource,
-  type FileSourcePage,
-  type FileSourceQuery,
   type FormExample,
   type LoadText,
   type PipeInputFormDescriptor,
@@ -17,6 +15,7 @@ import {
 import type {
   ExamplePickerSource,
   FieldEnv,
+  FilePickerRequest,
   FilePickerSource,
   UploadedFile,
 } from "@pipelex/mthds-form/react";
@@ -1939,36 +1938,54 @@ const TEAM_FILES: readonly SourceFile[] = [
     url: "https://files.test/INV-2291.pdf",
     name: "INV-2291.pdf",
     mediaType: "application/pdf",
-    size: 348_160,
-    kind: "uploaded",
-    createdAt: "2026-10-20T09:12:00Z",
-    origin: "Uploaded by Ana",
   },
   {
     id: "file_2288",
     url: "https://files.test/INV-2288.pdf",
     name: "INV-2288.pdf",
     mediaType: "application/pdf",
-    size: 201_728,
-    kind: "test",
-    createdAt: "2026-10-18T16:40:00Z",
-    origin: "Uploaded by Ana",
   },
 ];
 
-/** The host's file listing, observed so a story can read the query it was asked. */
-const teamFilesSpy = fn((_query: FileSourceQuery) =>
-  Promise.resolve<FileSourcePage>({ files: TEAM_FILES }),
-);
+/**
+ * A host's own picker, drawn by `renderPicker` while the kernel has it open: a
+ * dialog named after the host, listing its files, each a button that uses it.
+ */
+function hostPicker(
+  name: string,
+  files: readonly SourceFile[],
+  onRequest?: (request: FilePickerRequest) => void,
+): FilePickerSource {
+  return {
+    renderPicker: (request) => {
+      onRequest?.(request);
+      return (
+        <div role="dialog" aria-label={name}>
+          {files.map((file) => (
+            <button key={file.id} type="button" onClick={() => request.onUse([file])}>
+              Use {file.name}
+            </button>
+          ))}
+          <button type="button" onClick={request.onClose}>
+            Close
+          </button>
+        </div>
+      );
+    },
+  };
+}
+
+/** What the kernel asked the host's picker to show, observed by a story. */
+const pickerRequestSpy = fn((_request: FilePickerRequest) => undefined);
 
 /**
  * A file source given to the panel reaches the file field.
  *
- * The field offers "Choose from your team's files", the sheet asks the host for
- * the field's own formats on the side the host chose, and the file chosen is
- * written as an upload's result is: the field shows it, readiness counts it, and
- * the payload carries it. All of that is the kernel's; the panel's part is that
- * the source arrives at all.
+ * The field offers "Choose from your team's files", the kernel opens the host's
+ * picker with the field's own formats, and the file chosen is written as an
+ * upload's result is: the field shows it, readiness counts it, and the payload
+ * carries it. All of that is the kernel's; the panel's part is that the source
+ * arrives at all.
  */
 export const FileSourceChoosesATeamFile: Story = {
   args: {
@@ -1976,25 +1993,23 @@ export const FileSourceChoosesATeamFile: Story = {
     title: "extract_and_analyze",
     uploadFile: (file) =>
       Promise.resolve({ url: `https://files.test/${file.name}`, filename: file.name }),
-    fileSource: { initialScope: "mine", list: teamFilesSpy },
+    fileSource: hostPicker("Your team's files", TEAM_FILES, pickerRequestSpy),
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Module-level, so a second run against the same module would read the
-    // first run's queries.
-    teamFilesSpy.mockClear();
+    // first run's requests.
+    pickerRequestSpy.mockClear();
     await expect(canvas.getByRole("button", { name: "Run" })).toBeDisabled();
 
     await userEvent.click(canvas.getByRole("button", { name: /choose from your team's files/i }));
-    const sheet = await within(canvasElement).findByRole("dialog", { name: "Your team's files" });
+    const picker = await within(canvasElement).findByRole("dialog", { name: "Your team's files" });
 
-    await waitFor(() => expect(teamFilesSpy).toHaveBeenCalled());
-    const [query] = teamFilesSpy.mock.calls[0];
-    await expect(query.scope).toBe("mine");
-    await expect(query.mediaTypes).toContain("application/pdf");
+    await waitFor(() => expect(pickerRequestSpy).toHaveBeenCalled());
+    const [request] = pickerRequestSpy.mock.calls[0];
+    await expect(request.mediaTypes).toContain("application/pdf");
 
-    await userEvent.click(await within(sheet).findByRole("radio", { name: /INV-2291\.pdf/ }));
-    await userEvent.click(within(sheet).getByRole("button", { name: "Use INV-2291.pdf" }));
+    await userEvent.click(within(picker).getByRole("button", { name: "Use INV-2291.pdf" }));
 
     await waitFor(() => expect(canvas.getByText("INV-2291.pdf")).toBeInTheDocument());
     const run = canvas.getByRole("button", { name: "Run" });
@@ -2017,54 +2032,18 @@ export const HostEnvFileSourceWins: Story = {
   args: {
     ...EXTRACT,
     title: "extract_and_analyze",
-    fileSource: {
-      initialScope: "mine",
-      list: () => Promise.resolve({ files: [TEAM_FILES[1]] }),
-    },
-    env: {
-      fileSource: {
-        initialScope: "everyone",
-        list: () => Promise.resolve({ files: [TEAM_FILES[0]] }),
-      },
-    },
+    fileSource: hostPicker("The prop's files", [TEAM_FILES[1]]),
+    env: { fileSource: hostPicker("The env's files", [TEAM_FILES[0]]) },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /choose from your team's files/i }));
-    const sheet = await within(canvasElement).findByRole("dialog", { name: "Your team's files" });
+    const picker = await within(canvasElement).findByRole("dialog", { name: "The env's files" });
 
-    await expect(await within(sheet).findByRole("radio", { name: /INV-2291\.pdf/ })).toBeVisible();
-    await expect(within(sheet).queryByRole("radio", { name: /INV-2288\.pdf/ })).toBeNull();
-  },
-};
-
-/**
- * A file source's `renderGlyph` reaches the sheet's rows through the panel.
- *
- * The panel hands its `fileSource` to every file field as it is, so a host
- * drawing its own glyph for a row, a thumbnail say, sees it in place of the
- * kernel's outline, and a row the host draws nothing for keeps the outline.
- */
-export const FileSourceDrawsTheHostsGlyph: Story = {
-  args: {
-    ...EXTRACT,
-    title: "extract_and_analyze",
-    fileSource: {
-      initialScope: "mine",
-      list: () => Promise.resolve({ files: TEAM_FILES }),
-      renderGlyph: (file) =>
-        file.kind === "test" ? null : <span data-testid={`host-glyph-${file.id}`}>PDF</span>,
-    },
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /choose from your team's files/i }));
-    const sheet = await within(canvasElement).findByRole("dialog", { name: "Your team's files" });
-
-    const drawn = await within(sheet).findByRole("radio", { name: /INV-2291\.pdf/ });
-    await expect(within(drawn).getByTestId("host-glyph-file_2291")).toBeInTheDocument();
-    const kept = within(sheet).getByRole("radio", { name: /INV-2288\.pdf/ });
-    await expect(within(kept).queryByTestId(/^host-glyph-/)).toBeNull();
+    await expect(within(picker).getByRole("button", { name: "Use INV-2291.pdf" })).toBeVisible();
+    await expect(
+      within(canvasElement).queryByRole("dialog", { name: "The prop's files" }),
+    ).toBeNull();
   },
 };
 
