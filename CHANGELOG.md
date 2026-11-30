@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **PipeDocGen's `template_role` in the graph**: a document step naming a template role, such as `letterhead`, keeps it in its registry blueprint, static or from a run, and its detail panel shows the role beside the template file, says the step prints on the template the run binds to that role and else on its own source, and, for a run, which template it printed on and why it fell back, with what the run found in the bound template. `data/schema/mthds_schema.json` is refreshed from the runtime that added the field. See [docs/static-graph.md](docs/static-graph.md).
+
 ## [v0.62.2] - 2026-11-29
 
 ### Changed

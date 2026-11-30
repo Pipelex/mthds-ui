@@ -685,4 +685,33 @@ match_row = "row"
       table_fill: "update",
     });
   });
+
+  it("reads the template role a document generation step names, and none when it names none", () => {
+    const { bundle, diagnostics } = parseMthdsBundle(`
+domain = "d"
+[pipe.print_letter]
+type = "PipeDocGen"
+description = "Prints the letter"
+inputs = { letter = "Text" }
+output = "Document"
+format = "docx"
+template_role = "letterhead"
+template_file = "templates/letter.docx"
+
+[pipe.print_plain]
+type = "PipeDocGen"
+description = "Prints the letter plainly"
+inputs = { letter = "Text" }
+output = "Document"
+format = "docx"
+`);
+    expect(diagnostics).toEqual([]);
+    expect(bundle.pipes.print_letter as PipeDocGenBlueprint).toMatchObject({
+      doc_gen_format: "docx",
+      template_role: "letterhead",
+      template_file: "templates/letter.docx",
+      template_input: null,
+    });
+    expect((bundle.pipes.print_plain as PipeDocGenBlueprint).template_role).toBeNull();
+  });
 });
