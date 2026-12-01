@@ -292,9 +292,18 @@ Already-dated changelog entries are the one exception, and they are left alone: 
 | Command           | Purpose                                                             |
 | ----------------- | ------------------------------------------------------------------- |
 | `make check`      | **Always run after modifying code.** Runs lint + format + typecheck |
-| `make test`       | Vitest only (unit tests, single pass)                               |
+| `make test`       | Vitest, the whole suite (single pass); CI runs it on every pull request |
 | `make test-watch` | Vitest watch mode                                                   |
 | `make storybook`  | Storybook dev server on port 6006                                   |
+
+### The full suite runs in CI, not on the laptop
+
+In this public repository an agent does not run the whole suite locally: not `make test`, not `make all`, not `npm run check` (whose script includes the tests), and not `make smoke-pack`. GitHub's runners cost nothing for a public repository, while a local full run slows every session on the machine.
+
+- **Locally**, run `make check` before every push, and a focused run of what you are writing or debugging: one file (`npx vitest run src/graph/__tests__/graphLayout.test.ts`), one test (`-t "<name>"`), or the few tests in play.
+- **Then push and open the pull request as a draft.** `quality-checks.yml` runs on every pull request, drafts included: `make check`, `make test` (both vitest projects, the Storybook one in Chromium) and `make smoke-pack`. The draft's green run is the validation for the landing.
+- **A release follows the same rule**: the release pull request's green CI is the gate before its merge (`.claude/skills/release/SKILL.md`).
+- **What CI never runs stays a focused local run** for whoever changes the code it covers: `make test-screenshots` (its references are one platform's rendering), `make style-review`, and the fixture generators (`make fixtures-live-test` and the live passes need provider keys).
 
 ### Test Philosophy
 
@@ -369,7 +378,7 @@ Coverage is configured at the top level of `vitest.config.mts` (not per-project)
 | `make fixtures`           | Regenerate DRY pipeline fixtures                                |
 | `make fixtures-contracts` | Regenerate the `pipe_io_contracts` + `input_form` fixtures (offline, fast) |
 | `make fixtures-live`      | Regenerate LIVE fixtures (real inference) — always with `ONLY=` |
-| `make smoke-pack`         | Pack the tarball and check it from a bare consumer              |
+| `make smoke-pack`         | Pack the tarball and check it from a bare consumer (CI runs it on every pull request; needs `pnpm`) |
 | `make use-local` (`ul`)   | Swap `@pipelex/mthds-form` to a build of `../mthds-form`        |
 | `make use-npm` (`un`)     | Swap it back to the published version `package.json` pins       |
 | `make clean`              | Remove dist/ and node_modules/                                  |
@@ -378,7 +387,7 @@ Coverage is configured at the top level of `vitest.config.mts` (not per-project)
 
 ## Workflow Rules
 
-1. **Always run `make check && make test` after modifying code** — before considering work done.
+1. **Always run `make check` and a focused run of the tests you touched after modifying code, then let the draft pull request's CI run the whole suite** — before considering work done. In this public repository the full suite is CI's, never the laptop's (see "The full suite runs in CI, not on the laptop").
 2. **Always visually verify Storybook after graph/layout changes** — `make check` only validates logic; graph rendering changes (layout, spacing, node sizing, edge routing) MUST be verified visually in Storybook (`make storybook`, port 6006) using the `/browse` skill before considering work done. Check multiple pipeline stories (especially complex ones like CV screening, nested controllers, wide parallels). Do NOT claim a visual fix works based on tests alone.
 3. **Use the `@graph/*` path alias** for cross-module imports within `src/graph/`.
 4. **Use typed constants** — never hardcode pipe types, statuses, or node type strings.

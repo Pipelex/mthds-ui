@@ -62,7 +62,8 @@ all: check test build
 # Pack the tarball and inspect it from a bare consumer that deliberately does
 # NOT have @pipelex/mthds-form installed — the only place the export map, the
 # externals and the "use client" directives are observable. Slow (it builds and
-# installs), so it is not part of `check`.
+# installs), so it is not part of `check`; `quality-checks.yml` runs it on every
+# pull request. Needs pnpm on the path (`corepack enable`) and the network.
 smoke-pack:
 	node scripts/smoke-pack.mjs
 

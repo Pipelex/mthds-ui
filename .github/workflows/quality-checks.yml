@@ -32,3 +32,24 @@ jobs:
 
       - name: Run tests
         run: make test
+
+      # `make smoke-pack` installs a throwaway consumer under pnpm as well as
+      # npm, so pnpm must be on the path. Corepack ships with Node 22; the
+      # prompt is switched off because no one is there to answer it, and
+      # `pnpm --version` fetches pnpm here rather than inside the smoke test.
+      - name: Enable pnpm
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          corepack enable
+          pnpm --version
+
+      # The packaging smoke test: packs the tarball (`npm pack` rebuilds
+      # `dist/` through the `prepare` script), installs it into bare consumers
+      # from the registry and checks it from outside. It is the gate on the
+      # tarball, the whole product of a release, so it runs on every pull
+      # request, the release pull request included.
+      - name: Run the packaging smoke test
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: make smoke-pack
