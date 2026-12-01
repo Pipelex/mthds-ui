@@ -298,7 +298,7 @@ Already-dated changelog entries are the one exception, and they are left alone: 
 
 ### The full suite runs in CI, not on the laptop
 
-In this public repository an agent does not run the whole suite locally: not `make test`, not `make all`, not `npm run check` (whose script includes the tests), and not `make smoke-pack`. GitHub's runners cost nothing for a public repository, while a local full run slows every session on the machine.
+In this public repository an agent does not run the whole suite locally: not `make test` (or its alias `make t`), not `npm test`, not `make test-coverage`, not `make all`, not `npm run check` (whose script includes the tests), and not `make smoke-pack`. GitHub's runners cost nothing for a public repository, while a local full run slows every session on the machine.
 
 - **Locally**, run `make check` before every push, and a focused run of what you are writing or debugging: one file (`npx vitest run src/graph/__tests__/graphLayout.test.ts`), one test (`-t "<name>"`), or the few tests in play.
 - **Then push and open the pull request as a draft.** `quality-checks.yml` runs on every pull request, drafts included: `make check`, `make test` (both vitest projects, the Storybook one in Chromium) and `make smoke-pack`. The draft's green run is the validation for the landing.
@@ -359,20 +359,20 @@ make fixtures-live-test            # smoke-test the live path on 3 small bundles
 
 ### Coverage
 
-Coverage is configured at the top level of `vitest.config.mts` (not per-project). It targets core graph logic files only. Thresholds: 90% statements, 85% branches, 90% functions, 90% lines. Run with `make test-coverage`.
+Coverage is configured at the top level of `vitest.config.mts` (not per-project). It targets core graph logic files only. Thresholds: 90% statements, 85% branches, 90% functions, 90% lines. `make test-coverage` runs the whole suite to measure them, so in this public repository it is not run locally; a focused `npx vitest run --coverage <files>` reads the coverage of the files in play.
 
 ## Scripts
 
 | Command                   | Purpose                                                         |
 | ------------------------- | --------------------------------------------------------------- |
 | `make check`              | Lint + format + typecheck                                       |
-| `make test`               | Vitest unit tests (single pass)                                 |
-| `make all`                | Full validation + tests + build                                 |
+| `make test`               | Vitest, the whole suite (single pass); CI's, not run locally    |
+| `make all`                | Full validation + tests + build; not run locally (CI runs the suite) |
 | `make build`              | Build with tsup                                                 |
 | `make lint`               | ESLint check                                                    |
 | `make format`             | Prettier write                                                  |
 | `make storybook`          | Storybook dev server                                            |
-| `make test-coverage`      | Vitest with coverage report                                     |
+| `make test-coverage`      | Vitest with coverage report (the whole suite; not run locally)  |
 | `make test-screenshots`   | Compare `*.screenshot.tsx` renders with their committed references (not in `test`) |
 | `make update-screenshots` | Rewrite those references after an intended change               |
 | `make fixtures`           | Regenerate DRY pipeline fixtures                                |

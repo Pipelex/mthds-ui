@@ -101,7 +101,7 @@ The workspace principle applies here — flag and fix pre-existing bugs you find
 2. `npm install` — not `--package-lock-only`. Storybook's prebuilt CSS lane and the smoke test read the installed `dist/`, not the manifest.
 3. Confirm: `node -p "require('./node_modules/@pipelex/mthds-form/package.json').version"` reads `TARGET_VERSION`.
 4. Run `make use-npm`, which clears Vite's pre-bundle cache (`node_modules/.vite`, `node_modules/.cache/storybook`) and reinstalls the kernel at the range `package.json` now declares. Without it the first browser run after the install can serve a stale pre-bundle of the kernel: on the `0.25.0 → 0.26.0` bump, every test passed but many story files failed to import, all with one `SyntaxError` in `@storybook/addon-vitest`'s `setup-file-with-project-annotations.js`, and the same run passed once the cache was cleared. Read that error as the cache, not the kernel.
-5. Run `make check`, then the focused run of the seams a kernel bump moves: `npx vitest run src/form`, which takes the node tests of the gate, the uploads and the entries, and, through the Storybook project, the form stories against the kernel's real controls. In this public repository the whole suite is not run locally (`CLAUDE.md`, "The full suite runs in CI, not on the laptop"): the draft pull request's CI runs `make test` and `make smoke-pack` once the bump is pushed, and a red there comes back to this step's checklist.
+5. Run `make check`, then the focused run of the seams a kernel bump moves: `npx vitest run src/form src/graph/react src/styles src/standalone`. `src/form` takes the node tests of the gate, the uploads and the entries, and, through the Storybook project, the form stories against the kernel's real controls; `src/graph/react` takes the result panel's tests and the graph stories that render the kernel's results and import the contracts fixtures; `src/styles` and `src/standalone` take the tests that read the installed kernel and its stylesheet. In this public repository the whole suite is not run locally (`CLAUDE.md`, "The full suite runs in CI, not on the laptop"): the draft pull request's CI runs `make test` and `make smoke-pack` once the bump is pushed, and a red there comes back to this step's checklist.
 
 On failure, show the errors and connect them to the Step 4 checklist rather than dumping output. Ask how to proceed — fix, skip, abort.
 
@@ -123,7 +123,7 @@ So:
 
    `optional !== true` still present and no `presence` means the kernel is **pre-S2**, whatever the changelog says or omits. (Measured at `0.3.0`: four occurrences of `optional !== true`, no `presence` — pre-S2, so the obligation was still owed and the fixtures were left alone.)
 
-2. **If it does**: regenerate in this same change. `make fixtures-contracts` is offline and fast. Then re-run `make check` and `npx vitest run src/form` — expect the OPTIONAL-input stories to be where breakage shows (`village_noticeboard.draft_notice` is the fold case, and the two vendored corpus entries are in the sweep precisely because the pipeline corpus has no OPTIONAL input anywhere).
+2. **If it does**: regenerate in this same change. `make fixtures-contracts` is offline and fast. Then re-run `make check` and `npx vitest run src/form src/graph/react src/styles src/standalone` — expect the OPTIONAL-input stories to be where breakage shows (`village_noticeboard.draft_notice` is the fold case, and the two vendored corpus entries are in the sweep precisely because the pipeline corpus has no OPTIONAL input anywhere).
 3. **If it does not**: **do not regenerate.** Say so explicitly in your summary, so the next person doesn't read the silence as "already handled". If you need the fixture modules rebuilt for an unrelated reason, `--from-disk` is the one contracts invocation that re-sources nothing and therefore cannot trip this.
 
 Before trusting any regeneration, the doc's own check tells you what the interpreter will emit — a version number will not:
@@ -176,7 +176,7 @@ Ask the user to confirm. On confirmation:
 2. Commit: `Bump @pipelex/mthds-form to {TARGET_VERSION}`, with a short body naming any migrations applied or fixtures regenerated.
 3. Show the result.
 
-Then **offer** pushing and opening a PR — target branch `dev` per the workspace's git conventions. Wait for explicit approval before either.
+Then **offer** pushing and opening a PR — target branch `dev` per the workspace's git conventions. Wait for explicit approval before either. Once approved, open it **as a draft** and wait for its CI with `gh pr checks <n> --watch`: `quality-checks.yml` runs the whole suite and `make smoke-pack` there, which this skill left to it. A red check goes back to Step 4's checklist and Step 5's failure handling, and the fix is pushed to the same branch, whose push runs CI again.
 
 ## Rules
 
