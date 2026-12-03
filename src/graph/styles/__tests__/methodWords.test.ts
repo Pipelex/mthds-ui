@@ -261,6 +261,9 @@ describe("outcome words", () => {
 describe("plumbing", () => {
   it("tells a file-valued output, through a refinement when it can follow one", () => {
     expect(isFileValuedOutput(output("Document", "native"))).toBe(true);
+    expect(isFileValuedOutput(output("Audio", "native"))).toBe(true);
+    expect(isFileValuedOutput(output("Notice", "ferry", "native.Audio"))).toBe(true);
+    expect(isFileValuedOutput(output("Transcript", "native"))).toBe(false);
     expect(isFileValuedOutput(output("Report", "legal", "native.Document"))).toBe(true);
     expect(isFileValuedOutput(output("Text", "native"))).toBe(false);
     expect(isFileValuedOutput(output("Review", "legal", "native.Text"))).toBe(false);

@@ -16,6 +16,8 @@ const PIPE_TYPE_BADGES: Record<NodePipeType, string> = {
   PipeStructure: "Structure",
   PipeJudge: "Judge",
   PipeDocGen: "DocGen",
+  PipeTranscribe: "Transcribe",
+  PipeSpeechGen: "SpeechGen",
   PipeSignature: "Signature",
   PipeSequence: "Sequence",
   PipeParallel: "Parallel",
