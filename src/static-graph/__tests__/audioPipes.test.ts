@@ -12,6 +12,7 @@ import { describe, expect, it } from "vitest";
 import { buildGraph } from "@graph/graphBuilders";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { isPlumbingStep } from "@graph/styles/methodWords";
+import { buildSimpleNodeDetail } from "@graph/styles/simpleDetail";
 import { STEP_CATEGORY_BY_PIPE_TYPE } from "@graph/styles/simpleStyle";
 import { projectStyle } from "@graph/styles/__tests__/styleTestUtils";
 import type { GraphSpec, GraphSpecNode, PipeBlueprintUnion } from "@graph/types";
@@ -60,7 +61,8 @@ type        = "PipeTranscribe"
 description = "Transcribes the spoken notice"
 inputs      = { notice = "Audio" }
 output      = "Transcript"
-model       = { model = "transcriber", speakers = false }
+model       = { model = "transcriber" }
+speakers    = true
 `;
 
 /** Build a static spec, asserting it holds no error, and return it with its graph. */
@@ -161,7 +163,8 @@ describe("a static graph holding both audio pipes in a sequence", () => {
     expect(pipeTypes).toEqual(expect.arrayContaining(["PipeSpeechGen", "PipeTranscribe"]));
     expect(blueprintOf(spec, "speak_notice")).toMatchObject({ voice: "harbour" });
     expect(blueprintOf(spec, "hear_notice")).toMatchObject({
-      transcription_choice: { model: "transcriber", speakers: false },
+      transcription_choice: { model: "transcriber" },
+      speakers: true,
     });
   });
 
@@ -175,6 +178,27 @@ describe("a static graph holding both audio pipes in a sequence", () => {
       const node = spec.nodes.find((candidate) => candidate.pipe_code === pipeCode);
       expect(stepIds).toContain(node?.id);
     }
+  });
+
+  it("shows the text a speech step speaks in its simple detail, and nothing for a transcription", () => {
+    const { spec } = buildStatic(ROUND_TRIP_BUNDLE);
+    const projection = projectStyle(spec, "simple");
+    const input = {
+      graphspec: spec,
+      nodes: projection.nodes,
+      edges: projection.edges,
+      valueFlows: projection.valueFlows ?? new Map(),
+      runs: projection.runs ?? new Map(),
+      frameContents: projection.analysis?.containmentTree ?? {},
+    };
+    const detailFor = (pipeCode: string) => {
+      const id = spec.nodes.find((candidate) => candidate.pipe_code === pipeCode)?.id ?? "";
+      const detail = buildSimpleNodeDetail(input, { kind: "node", id });
+      if (detail?.kind !== "step") throw new Error(`expected a step for ${pipeCode}`);
+      return detail;
+    };
+    expect(detailFor("speak_notice").instructions?.text).toBe("The $ferry_name ferry is boarding.");
+    expect(detailFor("hear_notice").instructions).toBeUndefined();
   });
 });
 

@@ -546,6 +546,9 @@ function instructionsOf(
     case "PipeSearch":
       text = blueprint.prompt_blueprint.template;
       break;
+    case "PipeSpeechGen":
+      text = blueprint.text;
+      break;
     default:
       return undefined;
   }
