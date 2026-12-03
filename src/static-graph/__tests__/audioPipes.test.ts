@@ -1,8 +1,8 @@
 // The two audio pipes, PipeTranscribe and PipeSpeechGen, and the natives they
 // read and write, Audio, Transcript and TranscriptSegment. A viewer that does
 // not know a pipe type refuses the whole graph, so these pin that a static
-// graph built from a method holding either pipe, and a live graph a run
-// reports, both validate and draw.
+// graph built from a method holding either pipe, and a live-shaped graph, both
+// validate and draw.
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -213,7 +213,11 @@ describe("the TranscriptSegment native", () => {
   });
 });
 
-// ─── A live graph, as a run reports it ──────────────────────────────────────
+// ─── A live-shaped graph, built by hand ─────────────────────────────────────
+// No released runtime can run these pipes yet, so `make fixtures` cannot
+// generate a run's graph. The registry entries below follow the runtime's
+// serialization of both blueprints field for field; replace them with a
+// generated pipeline fixture once the runtime is released.
 
 function liveNode(
   id: string,
@@ -304,7 +308,7 @@ function makeLiveSpec(): GraphSpec {
   };
 }
 
-describe("a live graph holding both audio pipes", () => {
+describe("a live-shaped graph holding both audio pipes", () => {
   it("validates instead of refusing the graph", () => {
     expect(() => validateGraphSpec(makeLiveSpec())).not.toThrow();
   });
