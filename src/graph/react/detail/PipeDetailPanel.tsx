@@ -50,6 +50,8 @@ const PIPE_TYPE_BADGES: Record<NodePipeType, string> = {
   PipeStructure: "Structure",
   PipeJudge: "Judge",
   PipeDocGen: "DocGen",
+  PipeTranscribe: "Transcribe",
+  PipeSpeechGen: "SpeechGen",
   PipeSignature: "Signature",
   PipeSequence: "Seq",
   PipeParallel: "Par",
@@ -363,6 +365,11 @@ function BlueprintSection({
       return null;
     case "PipeJudge":
       // No section yet: L-261004-baa62a adds one, with the verdict it answers.
+      return null;
+    case "PipeTranscribe":
+    case "PipeSpeechGen":
+      // No section yet: the audio steps keep the base panel until their designed
+      // look is settled, and their runtime data shows in the raw dump.
       return null;
     case "PipeSignature":
       return (

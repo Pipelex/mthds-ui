@@ -20,6 +20,8 @@ const PIPE_CARD_REGISTRY: Record<NodePipeType, ComponentType<PipeCardBaseProps>>
   PipeStructure: PipeCardBase,
   PipeJudge: PipeCardBase,
   PipeDocGen: PipeCardBase,
+  PipeTranscribe: PipeCardBase,
+  PipeSpeechGen: PipeCardBase,
   PipeSignature: PipeCardBase,
   PipeSequence: PipeCardBase,
   PipeParallel: PipeCardBase,

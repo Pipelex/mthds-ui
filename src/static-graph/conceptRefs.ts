@@ -94,6 +94,36 @@ const NATIVE_CONCEPTS = {
       snippet: field("text"),
     },
   },
+  Audio: {
+    description: "An audio recording",
+    fields: {
+      url: field("text"),
+      public_url: field("text"),
+      mime_type: field("text"),
+      filename: field("text"),
+      title: field("text"),
+      duration_seconds: field("number"),
+      source_text: field("text"),
+    },
+  },
+  Transcript: {
+    description: "The text of a recording, in segments",
+    fields: {
+      text: field("text"),
+      segments: conceptListField("native.TranscriptSegment"),
+      language: field("text"),
+      duration_seconds: field("number"),
+    },
+  },
+  TranscriptSegment: {
+    description: "A stretch of a transcript",
+    fields: {
+      text: field("text"),
+      speaker: field("text"),
+      start_seconds: field("number"),
+      end_seconds: field("number"),
+    },
+  },
   Html: {
     description: "HTML content",
     fields: { inner_html: field("text"), css_class: field("text") },
