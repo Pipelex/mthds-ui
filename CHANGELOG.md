@@ -9,7 +9,8 @@
 
 ### Changed
 
-- **`@pipelex/mthds-form` knows the `audio` kind**: the form kernel this package depends on and re-exports takes and shows a recording as a file input and result, so `./form`, `./form/react` and the graph's data panel carry it.
+- **`@pipelex/mthds-form` ^0.47.0 knows the `audio` kind**: the form kernel's range moves from `^0.46.0` to `^0.47.0`, whose kernel takes and shows a recording as a file input and result, so `./form`, `./form/react` and the graph's data panel carry it. `./form/layout-design.mthds` and `./form/layout-sample.mthds` are copied from that release.
+- **`mthds` ^0.39.0**: the range of the MTHDS library moves from `^0.38.0` to `^0.39.0`, the release the form kernel above depends on, so a host resolves one copy of it.
 
 ## [v0.63.0] - 2026-11-30
 
