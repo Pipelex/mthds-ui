@@ -94,6 +94,29 @@ export const BadgeStructure: Story = {
   },
 };
 
+// ─── Audio steps — drawn on the base card, not refused ──────────────────────
+// A viewer that does not know a pipe type draws its error state in place of the
+// whole graph, so these guard that a transcription step and a speech step are
+// validated and drawn as ordinary operator cards.
+
+async function expectOperatorBadge(canvasElement: HTMLElement, text: string) {
+  const canvas = within(canvasElement);
+  const badge = await canvas.findByText(text);
+  await expect(badge.classList.contains("pipe-card-badge")).toBe(true);
+  await expect(badge.classList.contains("pipe-card-badge--controller")).toBe(false);
+  await expect(badge.classList.contains("pipe-card-badge--signature")).toBe(false);
+}
+
+export const BadgeTranscribe: Story = {
+  args: { graph: { graphSpec: toGraphSpec(MOCK_PIPES.PipeTranscribe) }, ...D },
+  play: async ({ canvasElement }) => expectOperatorBadge(canvasElement, "Transcribe"),
+};
+
+export const BadgeSpeechGen: Story = {
+  args: { graph: { graphSpec: toGraphSpec(MOCK_PIPES.PipeSpeechGen) }, ...D },
+  play: async ({ canvasElement }) => expectOperatorBadge(canvasElement, "SpeechGen"),
+};
+
 // ─── Document step — its format beside the badge, in both directions ────────
 // The format is read from the step's blueprint in the registry, so the chip is
 // the proof the card and its registry entry were joined.

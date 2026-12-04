@@ -127,6 +127,27 @@ export const MOCK_PIPES: Record<PipeOperatorType, PipeCardData> = {
     docGenFormat: "pdf",
   },
 
+  PipeTranscribe: {
+    pipeCode: "transcribe_call",
+    pipeType: "PipeTranscribe",
+    description: "Transcribes a call, telling the harbour master and the caller apart",
+    status: "succeeded",
+    inputs: [{ name: "call", concept: "Audio" }],
+    outputs: [{ name: "transcript", concept: "Transcript" }],
+  },
+
+  PipeSpeechGen: {
+    pipeCode: "announce_departure",
+    pipeType: "PipeSpeechGen",
+    description: "Speaks the notice of a ferry's new departure time",
+    status: "succeeded",
+    inputs: [
+      { name: "ferry_name", concept: "Text" },
+      { name: "departure_time", concept: "Text" },
+    ],
+    outputs: [{ name: "notice", concept: "Audio" }],
+  },
+
   PipeSignature: {
     pipeCode: "build_scorecard",
     pipeType: "PipeSignature",

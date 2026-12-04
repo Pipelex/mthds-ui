@@ -60,6 +60,14 @@ export const DocGen: Story = {
   args: { graph: { graphSpec: toGraphSpec(MOCK_PIPES.PipeDocGen) }, ...D },
 };
 
+export const Transcribe: Story = {
+  args: { graph: { graphSpec: toGraphSpec(MOCK_PIPES.PipeTranscribe) }, ...D },
+};
+
+export const SpeechGen: Story = {
+  args: { graph: { graphSpec: toGraphSpec(MOCK_PIPES.PipeSpeechGen) }, ...D },
+};
+
 export const Signature: Story = {
   args: { graph: { graphSpec: toGraphSpec(MOCK_PIPES.PipeSignature) }, ...D },
 };

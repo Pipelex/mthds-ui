@@ -1059,6 +1059,27 @@ export function normalizePipe(
         table_fill: strOrNull(raw.table_fill),
         filename: strOrNull(raw.filename),
       };
+    case "PipeTranscribe":
+      return {
+        ...base,
+        type,
+        pipe_category: "PipeOperator",
+        transcription_choice: isPlainObject(raw.model) ? raw.model : strOrNull(raw.model),
+        language: strOrNull(raw.language),
+        vocabulary: stringArrayOrNull(raw.vocabulary),
+        speakers: raw.speakers === true,
+      };
+    case "PipeSpeechGen":
+      return {
+        ...base,
+        type,
+        pipe_category: "PipeOperator",
+        text: strOrNull(raw.text) ?? "",
+        speech_gen_choice: isPlainObject(raw.model) ? raw.model : strOrNull(raw.model),
+        voice: strOrNull(raw.voice),
+        speed: typeof raw.speed === "number" && Number.isFinite(raw.speed) ? raw.speed : null,
+        output_format: strOrNull(raw.output_format),
+      };
     case "PipeSignature": {
       const signatureFor = strOrNull(raw.signature_for);
       // `PipeSignature` itself is excluded: it is no longer a member of pipelex's

@@ -330,21 +330,21 @@ export function conditionBranches(condition: PipeConditionBlueprint): ConditionB
 // ─── Plumbing ────────────────────────────────────────────────────────────────
 
 /** The natives whose values are files: an output reaching one of them is file-valued. */
-const FILE_NATIVE_CODES: ReadonlySet<string> = new Set(["Image", "Document"]);
+const FILE_NATIVE_CODES: ReadonlySet<string> = new Set(["Image", "Document", "Audio"]);
 
 /** Looks a concept up by its full reference (`legal.Scan`), as a registry knows it. */
 export type ConceptLookup = (conceptRef: string) => ConceptInfo | null | undefined;
 
 /**
  * Whether a pipe's output is file-valued (MTHDS, "Naming Produced Files"): its
- * concept is `native.Image` or `native.Document`, or refines one of them,
+ * concept is `native.Image`, `native.Document` or `native.Audio`, or refines one of them,
  * directly or through the method's own concepts, single or plural. `true` or
  * `false` when the chain of refinements says so, `null` when it cannot be
  * followed: a refinement `lookupConcept` does not know, or a cycle.
  *
  * A refinement written bare (`refines = "Scan"`) names a concept in the
  * refining concept's own domain, which `lookupConcept` is asked for first; a
- * bare `Image` or `Document` the domain does not declare is the native. A
+ * bare `Image`, `Document` or `Audio` the domain does not declare is the native. A
  * bare name that resolves to neither is unknown, never taken for a native
  * that writes no file.
  *
@@ -415,6 +415,8 @@ const RUN_VIEW_ROLE: Record<NodePipeType, "step" | "plumbing" | "plumbing-unless
   PipeStructure: "step",
   PipeJudge: "step",
   PipeDocGen: "step",
+  PipeTranscribe: "step",
+  PipeSpeechGen: "step",
   PipeSignature: "step",
   PipeSequence: "step",
   PipeParallel: "step",

@@ -39,8 +39,9 @@ const PIPELINES_DIR = path.resolve(__dirname, "../../../data/pipelines");
  * shrinking the oracle's coverage to nothing.
  *
  * Every catalog code except `Dynamic`, which has no authorable output position,
- * and `Markdown`, `Choice` and `Rating`, which no fixture here uses yet: the
- * vendored MTHDS Test Corpus reaches them, but carries no dry spec to compare with.
+ * and `Markdown`, `Choice`, `Rating`, `Audio`, `Transcript` and
+ * `TranscriptSegment`, which no fixture here uses yet: the vendored MTHDS Test
+ * Corpus reaches them, but carries no dry spec to compare with.
  */
 const CORPUS_NATIVE_CODES = [
   "Anything",

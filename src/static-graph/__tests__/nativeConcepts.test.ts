@@ -25,6 +25,9 @@ const SPEC_NATIVE_CODES = [
   "Markdown",
   "Image",
   "Document",
+  "Audio",
+  "Transcript",
+  "TranscriptSegment",
   "Html",
   "TextAndImages",
   "Number",
@@ -53,18 +56,25 @@ describe("native concept catalog", () => {
 });
 
 describe("resolveConceptInfo — bare native refs", () => {
-  it.each(["YesNo", "Date", "Time", "Choice", "Rating", "Markdown"])(
-    "resolves %s into the native domain",
-    (code) => {
-      const info = resolve(code);
-      expect(info).toMatchObject({
-        code,
-        domain_code: "native",
-        structure_class_name: `${code}Content`,
-      });
-      expect(info.description).not.toBe("");
-    },
-  );
+  it.each([
+    "YesNo",
+    "Date",
+    "Time",
+    "Choice",
+    "Rating",
+    "Markdown",
+    "Audio",
+    "Transcript",
+    "TranscriptSegment",
+  ])("resolves %s into the native domain", (code) => {
+    const info = resolve(code);
+    expect(info).toMatchObject({
+      code,
+      domain_code: "native",
+      structure_class_name: `${code}Content`,
+    });
+    expect(info.description).not.toBe("");
+  });
 
   it("records Markdown as refining Text, as the runtime does", () => {
     expect(resolve("Markdown")).toMatchObject({

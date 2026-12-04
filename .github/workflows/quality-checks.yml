@@ -21,8 +21,12 @@ jobs:
         with:
           node-version: "22"
 
+      # `npm ci`, not `npm install`: it refuses a package-lock.json that
+      # disagrees with package.json instead of repairing it on the runner, as
+      # `release.yml`'s `npm ci` would after the merge. It runs the `prepare`
+      # script, so the build is exercised here too.
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Install Playwright browsers
         run: npx playwright install chromium
@@ -32,3 +36,26 @@ jobs:
 
       - name: Run tests
         run: make test
+
+      # `make smoke-pack` installs a throwaway consumer under pnpm as well as
+      # npm, so pnpm must be on the path. Corepack ships with Node 22; the
+      # version is pinned so a new pnpm release cannot turn this required
+      # check red with no change here, and the prompt is switched off because
+      # no one is there to answer it.
+      - name: Enable pnpm
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.18.1 --activate
+          pnpm --version
+
+      # The packaging smoke test: packs the tarball (`npm pack` rebuilds
+      # `dist/` through the `prepare` script), installs it into bare consumers
+      # from the registry and checks it from outside. It is the gate on the
+      # tarball, the whole product of a release, so it runs on every pull
+      # request, the release pull request included.
+      - name: Run the packaging smoke test
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: make smoke-pack

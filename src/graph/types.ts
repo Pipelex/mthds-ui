@@ -16,6 +16,8 @@ export type PipeOperatorType =
   | "PipeStructure" // turns Text into a structured concept via an LLM
   | "PipeJudge" // asks a judging model one closed question, answered as a verdict native
   | "PipeDocGen" // lays its inputs out as a stored document file, calling no AI model
+  | "PipeTranscribe" // turns one recording into its text, a Transcript or a plain Text
+  | "PipeSpeechGen" // speaks a text, rendered from its inputs, as an Audio recording
   | "PipeSignature"; // contract-only stub — emitted under `--allow-signatures`
 
 export type PipeControllerType = "PipeSequence" | "PipeParallel" | "PipeCondition" | "PipeBatch";
@@ -36,6 +38,8 @@ const PIPE_TYPE_PRESENCE: Record<PipeType, true> = {
   PipeStructure: true,
   PipeJudge: true,
   PipeDocGen: true,
+  PipeTranscribe: true,
+  PipeSpeechGen: true,
   PipeSignature: true,
   PipeSequence: true,
   PipeParallel: true,
@@ -722,6 +726,45 @@ export interface PipeDocGenBlueprint extends PipeBlueprintBase {
 }
 
 /**
+ * A PipeTranscribe: turns its one `Audio` input into its text with a
+ * transcription model, as a `Transcript` (segments, speakers when asked) or a
+ * plain `Text`. Serialized from the runtime `PipeTranscribe`.
+ */
+export interface PipeTranscribeBlueprint extends PipeBlueprintBase {
+  type: "PipeTranscribe";
+  /** The transcription model, a handle or an inline setting, or null for the deck's default. */
+  transcription_choice?: string | Record<string, unknown> | null;
+  /** The language spoken, as a BCP 47 tag, or null to let the model detect it. */
+  language?: string | null;
+  /** Words the recording is expected to hold, written in the method, or null. */
+  vocabulary?: string[] | null;
+  /** Whether the step requires the model to tell speakers apart. */
+  speakers: boolean;
+}
+
+/**
+ * A PipeSpeechGen: speaks a text, a template over its inputs, as an `Audio`
+ * recording with a speech generation model. Serialized from the runtime
+ * `PipeSpeechGen`.
+ */
+export interface PipeSpeechGenBlueprint extends PipeBlueprintBase {
+  type: "PipeSpeechGen";
+  /** The text spoken, a template over the step's inputs. */
+  text: string;
+  /** The speech generation model, a handle or an inline setting, or null for the deck's default. */
+  speech_gen_choice?: string | Record<string, unknown> | null;
+  /** The voice, overriding the model reference's, or null. */
+  voice?: string | null;
+  /** The speaking speed, overriding the model reference's, or null. */
+  speed?: number | null;
+  /**
+   * The audio file format asked for (`mp3`, `wav`, `ogg_opus`), or null. Kept a
+   * string: the viewer displays the token and never branches on it.
+   */
+  output_format?: string | null;
+}
+
+/**
  * A contract-only pipe: declares inputs + output but has no implementation.
  * Emitted under `--allow-signatures` so an in-progress bundle still validates
  * (dry-run mocks the declared output) before every referenced pipe is built.
@@ -798,6 +841,8 @@ export type PipeBlueprintUnion =
   | PipeStructureBlueprint
   | PipeJudgeBlueprint
   | PipeDocGenBlueprint
+  | PipeTranscribeBlueprint
+  | PipeSpeechGenBlueprint
   | PipeSignatureBlueprint
   | PipeSequenceBlueprint
   | PipeParallelBlueprint

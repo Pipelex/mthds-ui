@@ -533,6 +533,8 @@ describe("validateGraphSpec — unknown PipeType", () => {
       "PipeStructure",
       "PipeJudge",
       "PipeDocGen",
+      "PipeTranscribe",
+      "PipeSpeechGen",
       "PipeSignature",
       "PipeSequence",
       "PipeParallel",

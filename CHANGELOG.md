@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.64.0] - 2026-12-04
+
+### Added
+
+- **PipeTranscribe and PipeSpeechGen in the graph (Breaking)**: a static or run graph holding a transcription step or a speech step validates and draws it on the base operator card, badged `Transcribe` and `SpeechGen`, where the viewer drew its error state in place of the whole graph. `PipeTranscribeBlueprint` and `PipeSpeechGenBlueprint` join `PipeBlueprintUnion` in the runtime's shape, a run view shows both as steps, and the simple style reads both as `AI` steps until their own look is designed. `PipeOperatorType` gains both members, so a table keyed by it must place them. See [docs/static-graph.md](docs/static-graph.md#pipetranscribe-and-pipespeechgen).
+- **The `Audio`, `Transcript` and `TranscriptSegment` natives**: the static builder resolves them as natives with their pinned fields, so a binding step can walk a transcript's segments, and an output of `native.Audio` or a concept refining it is file-valued. `data/schema/mthds_schema.json` and the vendored corpus copy are synced from the runtime that adds the audio operators, ahead of its release, and the corpus copy gains the `operator.transcribe`, `operator.speech_gen` and `native.transcript_segment` entries.
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.47.0 knows the `audio` kind**: the form kernel's range moves from `^0.46.0` to `^0.47.0`, whose kernel takes and shows a recording as a file input and result, so `./form`, `./form/react` and the graph's data panel carry it. `./form/layout-design.mthds` and `./form/layout-sample.mthds` are copied from that release.
+- **`mthds` ^0.39.0**: the range of the MTHDS library moves from `^0.38.0` to `^0.39.0`, the release the form kernel above depends on, so a host resolves one copy of it.
+
 ## [v0.63.0] - 2026-11-30
 
 ### Changed

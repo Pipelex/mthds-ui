@@ -1,6 +1,6 @@
 ---
 name: bump-mthds-form
-description: Bump the @pipelex/mthds-form dependency in mthds-ui to a newer published version. Reads the form kernel's CHANGELOG.md for the versions in between, checks each change against the seams this library consumes (the gate in src/form/runGate.ts, the controls in RunPanel.tsx, the tsup externals, the Storybook styling lane, the generated contracts fixtures), moves the single dependencies range, runs check/test/smoke-pack, and prepares a reviewable commit. Use whenever the user says "bump mthds-form", "bump the form kernel", "update @pipelex/mthds-form", "upgrade the form package", "is there a new mthds-form version", "pull in the new kernel", or asks to move this repo onto a newer form-kernel release — and reach for it too when someone asks whether RunPanel is on the latest kernel.
+description: Bump the @pipelex/mthds-form dependency in mthds-ui to a newer published version. Reads the form kernel's CHANGELOG.md for the versions in between, checks each change against the seams this library consumes (the gate in src/form/runGate.ts, the controls in RunPanel.tsx, the tsup externals, the Storybook styling lane, the generated contracts fixtures), moves the single dependencies range, runs make check and the form's focused tests, and prepares a reviewable commit whose draft pull request's CI runs the whole suite and the packaging smoke test. Use whenever the user says "bump mthds-form", "bump the form kernel", "update @pipelex/mthds-form", "upgrade the form package", "is there a new mthds-form version", "pull in the new kernel", or asks to move this repo onto a newer form-kernel release — and reach for it too when someone asks whether RunPanel is on the latest kernel.
 ---
 
 # Bump `@pipelex/mthds-form`
@@ -77,7 +77,7 @@ For each bullet renaming an identifier written as `` `oldName` `` → `` `newNam
 3. **If not found**: say so and move on. This library consumes a deliberately narrow slice of the kernel, so "we never used that surface" is the common and correct answer.
 4. **Run `make format` right after any rename.** A literal find-and-replace changes string lengths, and Prettier re-flows what it touches — a raw rename inside a Markdown table fails `make format-check` purely on column padding, which reads as a baffling false alarm if you hit it without knowing the rename caused it.
 
-Most of this kernel's changelog is not renames — it's behaviour: a gate that prunes differently, a value bridge that wraps a scalar it didn't before, a control that renders as a switch instead of a card. **Never guess at those.** List them as a "needs manual review" checklist and let the user decide how (or whether) this repo adapts. Say explicitly which ones you expect to turn `make test` red, so Step 5's failures read as predicted rather than mysterious.
+Most of this kernel's changelog is not renames — it's behaviour: a gate that prunes differently, a value bridge that wraps a scalar it didn't before, a control that renders as a switch instead of a card. **Never guess at those.** List them as a "needs manual review" checklist and let the user decide how (or whether) this repo adapts. Say explicitly which ones you expect to turn the tests red, so Step 5's failures, or the draft's CI's, read as predicted rather than mysterious.
 
 ### Reading a red test
 
@@ -101,7 +101,7 @@ The workspace principle applies here — flag and fix pre-existing bugs you find
 2. `npm install` — not `--package-lock-only`. Storybook's prebuilt CSS lane and the smoke test read the installed `dist/`, not the manifest.
 3. Confirm: `node -p "require('./node_modules/@pipelex/mthds-form/package.json').version"` reads `TARGET_VERSION`.
 4. Run `make use-npm`, which clears Vite's pre-bundle cache (`node_modules/.vite`, `node_modules/.cache/storybook`) and reinstalls the kernel at the range `package.json` now declares. Without it the first browser run after the install can serve a stale pre-bundle of the kernel: on the `0.25.0 → 0.26.0` bump, every test passed but many story files failed to import, all with one `SyntaxError` in `@storybook/addon-vitest`'s `setup-file-with-project-annotations.js`, and the same run passed once the cache was cleared. Read that error as the cache, not the kernel.
-5. Run `make check && make test`. The node project runs the real gate over real contracts; the browser project runs the form stories against the kernel's real controls.
+5. Run `make check`, then the focused run of the seams a kernel bump moves: `npx vitest run src/form src/graph/react src/styles src/standalone`. `src/form` takes the node tests of the gate, the uploads and the entries, and, through the Storybook project, the form stories against the kernel's real controls; `src/graph/react` takes the result panel's tests and the graph stories that render the kernel's results and import the contracts fixtures; `src/styles` and `src/standalone` take the tests that read the installed kernel and its stylesheet. The Storybook project needs the Playwright browser, which `wt add`'s provisioning does not install: in a fresh worktree, run `npx playwright install chromium` once before this run, as CI does before its own. In this public repository the whole suite is not run locally (`CLAUDE.md`, "The full suite runs in CI, not on the laptop"): the draft pull request's CI runs `make test` and `make smoke-pack` once the bump is pushed, and a red there comes back to this step's checklist.
 
 On failure, show the errors and connect them to the Step 4 checklist rather than dumping output. Ask how to proceed — fix, skip, abort.
 
@@ -123,7 +123,7 @@ So:
 
    `optional !== true` still present and no `presence` means the kernel is **pre-S2**, whatever the changelog says or omits. (Measured at `0.3.0`: four occurrences of `optional !== true`, no `presence` — pre-S2, so the obligation was still owed and the fixtures were left alone.)
 
-2. **If it does**: regenerate in this same change. `make fixtures-contracts` is offline and fast. Then re-run `make check && make test` — expect the OPTIONAL-input stories to be where breakage shows (`village_noticeboard.draft_notice` is the fold case, and the two vendored corpus entries are in the sweep precisely because the pipeline corpus has no OPTIONAL input anywhere).
+2. **If it does**: regenerate in this same change. `make fixtures-contracts` is offline and fast. Then re-run `make check` and `npx vitest run src/form src/graph/react src/styles src/standalone` — expect the OPTIONAL-input stories to be where breakage shows (`village_noticeboard.draft_notice` is the fold case, and the two vendored corpus entries are in the sweep precisely because the pipeline corpus has no OPTIONAL input anywhere).
 3. **If it does not**: **do not regenerate.** Say so explicitly in your summary, so the next person doesn't read the silence as "already handled". If you need the fixture modules rebuilt for an unrelated reason, `--from-disk` is the one contracts invocation that re-sources nothing and therefore cannot trip this.
 
 Before trusting any regeneration, the doc's own check tells you what the interpreter will emit — a version number will not:
@@ -136,9 +136,9 @@ If `presence` is in that list and the kernel is still pre-S2, do not refresh.
 
 ## Step 7 — Prove the packaging contract, and look at the form
 
-Two checks `make check` cannot perform, both worth their minutes on a kernel bump:
+Two checks `make check` cannot perform, both owed on a kernel bump:
 
-**`make smoke-pack`** — always. It packs the tarball and installs it into a consumer that deliberately has **no** kernel installed, which is the only vantage point from which the export map, the externals and the `"use client"` directives are observable at all. Run it whenever the kernel's entry points, exports, or peer metadata are in play — which a version bump puts in play by definition. If the kernel added an entry point you forgot to mark external in `tsup.config.ts`, this is what catches it.
+**`make smoke-pack`** — always, on the draft pull request's CI, which runs it on every push. It packs the tarball and installs it into a consumer that deliberately has **no** kernel installed, which is the only vantage point from which the export map, the externals and the `"use client"` directives are observable at all, and a version bump puts the kernel's entry points, exports and peer metadata in play by definition. If the kernel added an entry point you forgot to mark external in `tsup.config.ts`, this is what catches it. Run it locally only as a focused check while you fix what it caught, such as a new external (it needs `pnpm` on the path and the network).
 
 **A visual pass in Storybook** — whenever a changelog bullet touches the controls, the CSS entries, or Tailwind classes. This repo's Workflow Rule 2 already demands visual verification for rendering changes, and a form-styling regression is the silent kind: the panel still renders, just subtly unstyled, and it reads like someone broke the design system rather than like a missing stylesheet. `make storybook` (port 6006), then the `RunPanel` and `GraphWithRunPanel` stories, in both themes. Use the `/browse` skill rather than claiming it from tests.
 
@@ -167,7 +167,7 @@ Present a full summary:
 - `@pipelex/mthds-form`: `{OLD_VERSION} → {TARGET_VERSION}`, both ranges
 - Files changed: `package.json`, `package-lock.json`, `CHANGELOG.md`, plus Step 4's migrations, plus any regenerated contracts fixtures, plus any docs
 - Whether the contracts obligation was discharged, deferred, or not applicable — and why
-- Whether `make smoke-pack` passed, and whether Storybook was looked at
+- Whether the focused run passed, that `make test` and `make smoke-pack` are left to the draft pull request's CI, and whether Storybook was looked at
 - Any unresolved "needs manual review" items
 
 Ask the user to confirm. On confirmation:
@@ -176,7 +176,7 @@ Ask the user to confirm. On confirmation:
 2. Commit: `Bump @pipelex/mthds-form to {TARGET_VERSION}`, with a short body naming any migrations applied or fixtures regenerated.
 3. Show the result.
 
-Then **offer** pushing and opening a PR — target branch `dev` per the workspace's git conventions. Wait for explicit approval before either.
+Then **offer** pushing and opening a PR — target branch `dev` per the workspace's git conventions. Wait for explicit approval before either. Once approved, open it **as a draft** and wait for its CI with `gh pr checks <n> --watch`: `quality-checks.yml` runs the whole suite and `make smoke-pack` there, which this skill left to it. A red check goes back to Step 4's checklist and Step 5's failure handling, and the fix is pushed to the same branch, whose push runs CI again.
 
 ## Rules
 
