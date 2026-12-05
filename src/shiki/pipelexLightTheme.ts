@@ -4,7 +4,7 @@ import type { ThemeRegistrationRaw } from "@shikijs/core";
  * Light counterpart of `pipelexDarkTheme` — same scopes, one-for-one.
  * Surfaces and neutrals match a consuming application's light theme (warm cream
  * `--card` background, warm near-black `--foreground` text, warm muted
- * grays) so the editor sits naturally inside the app instead of reading
+ * grays) so the editor sits naturally inside that application instead of reading
  * as a stark-white third-party widget. The Pipelex brand accents (coral,
  * teal, green, magenta, orange) keep their dark-theme hues, darkened so
  * they hold contrast on the cream background.
@@ -227,7 +227,7 @@ export const pipelexLightTheme: ThemeRegistrationRaw = {
     },
 
     // ── Warm muted #6A6158 (namespace/package address) ──────
-    // Matches the app's light --muted-foreground.
+    // Matches the consuming application's light --muted-foreground.
     {
       scope: ["punctuation.separator.namespace.mthds"],
       settings: {
