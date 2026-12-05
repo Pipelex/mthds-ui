@@ -159,7 +159,7 @@ use-local:
 	@# skipLibCheck, and `tsc` stayed green while eslint complained about unsafe
 	@# `any` in files nobody had touched.
 	@#
-	@# Both siblings are reverted first: the Pipelex Studio checkout's `use-local` rewrites
+	@# Both siblings are reverted first: a consuming application's own `use-local` rewrites
 	@# their manifests to point at each other, and packing one in that state bakes
 	@# `file:../mthds-js` into the tarball, which then refuses to install here.
 	@cd ../mthds-form && git checkout -- package.json
