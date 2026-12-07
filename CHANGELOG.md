@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **The bundled MTHDS schema follows the runtime's release that bounds `page_views_dpi`**: `data/schema/mthds_schema.json` is refreshed from pipelex v0.132.0, which holds a PipeExtract's `page_views_dpi` to at least 1, as MTHDS 11.0.0 states. The graph reads the field as before.
+
 ## [v0.65.1] - 2026-12-07
 
 ### Added
