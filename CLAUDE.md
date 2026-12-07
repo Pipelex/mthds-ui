@@ -29,6 +29,7 @@ src/
     graphControllers.ts           # Controller group node generation + collapse
     graphConfig.ts                # Default visual configuration + palette
     stuffLookup.ts                # Digest → data item + the pipe that produced it
+    audioSteps.ts                 # What matters about an audio step (voice, speakers, language), for its card and panel
     edgeRoutes.ts                 # Drawing an edge along the route ELK computed for it
     index.ts                      # Barrel export for pure-TS graph logic
     styles/                       # Graph styles (docs/graph-styles.md), pure and React-free:
@@ -66,6 +67,7 @@ src/
         pipe/
           PipeCardNode.tsx        # ReactFlow node wrapper with handles
           PipeCardBase.tsx        # Shared card rendering (header, IO, status)
+          PipeAudioCards.tsx      # The transcription and speech steps' own cards
           pipeCardTypes.ts        # PipeCardData interface (imports from types.ts)
           pipeCardRegistry.ts     # Pipe type → component registry
   form/                           # Run form panel over @pipelex/mthds-form (separate entry point):

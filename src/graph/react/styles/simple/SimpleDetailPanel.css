@@ -370,6 +370,24 @@
   color: var(--text-secondary);
 }
 
+/* ─── What matters about an audio step: its voice, speakers, language ───── */
+
+.simple-detail-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.simple-detail-facts dt {
+  color: var(--text-muted);
+}
+.simple-detail-facts dd {
+  margin: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
 /* ─── Folds: the prompt, a value, the technical details ────────────────── */
 
 .simple-detail-fold {

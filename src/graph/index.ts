@@ -3,6 +3,7 @@ export * from "./validateGraphSpec";
 export * from "./graphAnalysis";
 export * from "./graphBuilders";
 export * from "./pipeCardPayload";
+export * from "./audioSteps";
 export * from "./graphFolds";
 export * from "./graphValidation";
 export * from "./pipeRefs";

@@ -13,6 +13,8 @@ const MERGED = [
   "PipeStructure",
   "PipeCompose",
   "PipeDocGen",
+  "PipeTranscribe",
+  "PipeSpeechGen",
   "PipeSequence",
   "PipeParallel",
   "PipeCondition",
