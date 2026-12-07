@@ -155,7 +155,11 @@ export interface StuffResultRendererOptions {
 }
 
 export interface StuffResultPanelProps extends StuffResultRendererOptions {
-  /** The data item as the spec holds it. */
+  /**
+   * The data item with its `data` set to the stuff's value: `findStuffByDigest(spec, digest).item`,
+   * or the spec's item with `data: stuffValueOf(spec, item)`. On a graph that records its values
+   * in `stuff_data`, the spec's own item carries none.
+   */
   stuff: GraphSpecNodeIoItem;
   /** Its concept, resolved against the spec's concept table, when it has one. */
   concept?: ConceptInfo;
