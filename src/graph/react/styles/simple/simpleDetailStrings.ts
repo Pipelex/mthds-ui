@@ -110,7 +110,7 @@ export const SIMPLE_DETAIL_STRINGS = {
   deckVoice: "Set by the model setting",
   speakers: "Speakers",
   speakersToldApart: (asked: boolean) =>
-    asked ? "Told apart: each part of the transcript says who spoke" : "Not told apart",
+    asked ? "Told apart: each part of the transcript says who spoke" : "Not requested",
   language: "Language",
   /** A language tag in words, "French (fr)", or the tag alone when it names no language. */
   languageName: (tag: string): string => {
