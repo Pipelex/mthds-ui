@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Transcription and speech steps with a look of their own (Breaking)**: in the detailed style, `PipeTranscribe` and `PipeSpeechGen` draw on cards of their own, a waveform or a speaker on the badge and a row of chips naming the voice, the speakers and the language the method states, and the detail panel has a section for each, merging a run's execution data rather than dumping it. In the simple style each has a category of its own, `transcription` and `speech`, in place of `AI`, with its voice, speakers and language under "How it works" and a speech step's text under "What is spoken". `StepCategory` gains both members, so a table keyed by it must place them. `./graph` adds `audioStepFacts`, `audioStepChips` and the `AudioStepFacts`, `AudioStepChip` and `SpeechVoiceSource` types, and `PipeCardPayload` gains `audio`. See [docs/static-graph.md](docs/static-graph.md#pipetranscribe-and-pipespeechgen).
+
 ## [v0.64.0] - 2026-12-04
 
 ### Added
