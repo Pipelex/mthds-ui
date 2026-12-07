@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findStuffByDigest, pipeRefOf } from "@graph/stuffLookup";
+import { findStuffByDigest, pipeRefOf, stuffValueOf } from "@graph/stuffLookup";
 import type { GraphSpec, GraphSpecNode } from "@graph/types";
 import { LIVE_CV_SCREENING } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/live/pipeline_09";
 import { LIVE_ALL_NATIVE_CONCEPTS } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/live/pipeline_34";
@@ -165,6 +165,79 @@ describe("findStuffByDigest", () => {
 
   it("returns null for a digest no node carries", () => {
     expect(findStuffByDigest(spec([node({})]), "nope")).toBeNull();
+  });
+});
+
+describe("stuffValueOf", () => {
+  it("reads the value from stuff_data under the item's digest", () => {
+    // A graph records each value once, in stuff_data, and its items carry none.
+    const graph = { stuff_data: { d1: { total: 3 } } };
+    expect(stuffValueOf(graph, { digest: "d1" })).toEqual({ total: 3 });
+  });
+
+  it("prefers the table's entry over a value the item carries", () => {
+    const graph = { stuff_data: { d1: "recorded" } };
+    expect(stuffValueOf(graph, { digest: "d1", data: "on the item" })).toBe("recorded");
+  });
+
+  it("falls back to the item's own data on a graph with no stuff_data", () => {
+    // A graph recorded before the table existed keeps showing its values.
+    expect(stuffValueOf({}, { digest: "d1", data: [1, 2] })).toEqual([1, 2]);
+  });
+
+  it("falls back to the item's own data when the table has no entry for its digest", () => {
+    const graph = { stuff_data: { other: "x" } };
+    expect(stuffValueOf(graph, { digest: "d1", data: "own" })).toBe("own");
+  });
+
+  it("reads the item's own data for an item with no digest", () => {
+    const graph = { stuff_data: { d1: "x" } };
+    expect(stuffValueOf(graph, { data: "own" })).toBe("own");
+  });
+
+  it("reports no value when neither the table nor the item holds one", () => {
+    expect(stuffValueOf({ stuff_data: {} }, { digest: "d1" })).toBeUndefined();
+  });
+
+  it("does not read a property the table inherits as an entry", () => {
+    expect(stuffValueOf({ stuff_data: {} }, { digest: "toString" })).toBeUndefined();
+  });
+});
+
+describe("findStuffByDigest on a graph recording its values in stuff_data", () => {
+  const producer = node({
+    id: "producer",
+    domain_code: "d",
+    pipe_code: "make",
+    io: { inputs: [], outputs: [{ name: "profile", digest: "abc" }] },
+  });
+  const consumer = node({
+    id: "consumer",
+    domain_code: "d",
+    pipe_code: "read",
+    io: { inputs: [{ name: "cv", digest: "in1" }], outputs: [] },
+  });
+  const graph = {
+    ...spec([consumer, producer]),
+    stuff_data: { abc: { real: true }, in1: "the cv" },
+  } as GraphSpec;
+
+  it("hands back the producer's item carrying the table's value", () => {
+    const found = findStuffByDigest(graph, "abc");
+    expect(found?.producerPipeRef).toBe("d.make");
+    expect(found?.item.name).toBe("profile");
+    expect(found?.item.data).toEqual({ real: true });
+  });
+
+  it("hands back a method input carrying the table's value", () => {
+    const found = findStuffByDigest(graph, "in1");
+    expect(found?.item.name).toBe("cv");
+    expect(found?.item.data).toBe("the cv");
+  });
+
+  it("leaves the spec's own item without data", () => {
+    findStuffByDigest(graph, "abc");
+    expect(producer.io?.outputs[0]?.data).toBeUndefined();
   });
 });
 

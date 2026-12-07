@@ -14,7 +14,10 @@ import { isBindingNode } from "./types";
  * re-derived by every consumer.
  */
 export interface StuffLocation {
-  /** The item as the spec holds it, richest copy first (see below). */
+  /**
+   * The item as the spec holds it, the producer's copy first (see below), with
+   * its `data` set to the stuff's value as `stuffValueOf` reads it.
+   */
   item: GraphSpecNodeIoItem;
   /**
    * `domain.code` of the pipe whose OUTPUT this is, when the spec names one.
@@ -58,14 +61,46 @@ export function pipeRefOf(node: GraphSpecNode): string | undefined {
 }
 
 /**
+ * The value of the stuff an io item names.
+ *
+ * A graph records each value once, in `spec.stuff_data` under the digest of the
+ * stuff holding it, and its io items carry none. A graph recorded before that
+ * table existed carries each value on the item itself, so the item's own `data`
+ * is the fallback when the table, or its entry for the digest, is absent.
+ */
+export function stuffValueOf(
+  spec: Pick<GraphSpec, "stuff_data">,
+  item: Pick<GraphSpecNodeIoItem, "digest" | "data">,
+): unknown {
+  const table = spec.stuff_data;
+  if (
+    item.digest !== undefined &&
+    table !== null &&
+    typeof table === "object" &&
+    Object.prototype.hasOwnProperty.call(table, item.digest)
+  ) {
+    return table[item.digest];
+  }
+  return item.data;
+}
+
+/** The item with its `data` set to the value `stuffValueOf` reads, the item itself when that is already its data. */
+function withStuffValue(spec: GraphSpec, item: GraphSpecNodeIoItem): GraphSpecNodeIoItem {
+  const data = stuffValueOf(spec, item);
+  return data === item.data ? item : { ...item, data };
+}
+
+/**
  * Find a data item by digest, preferring the pipe that PRODUCED it.
  *
  * Two passes, and the order is the point rather than an optimization. The same
  * digest appears on the producer's `outputs` and again on every consumer's
- * `inputs`, and only the producer's copy is guaranteed to carry the payload —
- * a consumer's may be a reference with `data` elided. Taking the first match in
- * spec order would therefore hand back an emptier copy of the same stuff
- * depending on how the nodes happened to be sorted.
+ * `inputs`. On a graph recorded before `stuff_data` existed, only the
+ * producer's copy is guaranteed to carry the payload — a consumer's may be a
+ * reference with `data` elided — so taking the first match in spec order would
+ * hand back an emptier copy of the same stuff depending on how the nodes
+ * happened to be sorted. The item returned carries the stuff's value in its
+ * `data` either way (`stuffValueOf`), so every panel reads it from one place.
  *
  * The second pass exists for the items no pipe produced: a method's declared
  * inputs appear only as some pipe's `inputs`, so a digest-first walk that
@@ -77,14 +112,16 @@ export function findStuffByDigest(spec: GraphSpec, digest: string): StuffLocatio
   if (produced) {
     const producerPipeRef = pipeRefOf(produced.node);
     return {
-      item: produced.item,
+      item: withStuffValue(spec, produced.item),
       ...(producerPipeRef ? { producerPipeRef } : {}),
       ...(consumer ? { consumer } : {}),
     };
   }
   for (const node of spec.nodes) {
     for (const input of node.io?.inputs ?? []) {
-      if (input.digest === digest) return { item: input, ...(consumer ? { consumer } : {}) };
+      if (input.digest === digest) {
+        return { item: withStuffValue(spec, input), ...(consumer ? { consumer } : {}) };
+      }
     }
   }
   return null;

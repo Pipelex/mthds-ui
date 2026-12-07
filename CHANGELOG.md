@@ -1,5 +1,15 @@
 # Changelog
 
+## [v0.65.1] - 2026-12-07
+
+### Added
+
+- **`stuffValueOf` and `GraphSpec.stuff_data`**: `./graph` exports `stuffValueOf(spec, item)`, which reads a stuff's value from the graph's top-level `stuff_data` under the item's digest and falls back to the item's own `data` when the table or its entry is absent, and `GraphSpec` declares `stuff_data`. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md#where-a-stuffs-value-is-read).
+
+### Fixed
+
+- **Graph values recorded once in `stuff_data`**: a run graph that records each value once in `stuff_data`, its io items carrying none, shows each stuff's value in the data panel, the simple style's values and the item `onStuffNodeClick` hands a host, where it showed none; `findStuffByDigest` hands back the item with its `data` set to the value. A graph whose items carry their values themselves shows them as before.
+
 ## [v0.65.0] - 2026-12-07
 
 ### Added
