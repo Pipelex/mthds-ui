@@ -12,25 +12,29 @@ function nonEmpty(value: unknown): string | null {
 
 /**
  * Whether a speech step's model choice leaves its voice to the model deck: a
- * preset (`$name` or `preset:name`), which may pair its model with a voice, a
- * waterfall, or no choice at all, the deck's default. An inline setting, an
- * alias and a handle name a model and no voice, so they speak with the model's
- * own default.
+ * preset (`$name` or `preset:name`), which may pair its model with a voice, or
+ * no choice at all, the deck's default. An inline setting, an alias, a waterfall
+ * and a handle name a model and no voice, as the runtime resolves them, so they
+ * speak with the model's own default.
  */
 function deckMayNameVoice(choice: string | Record<string, unknown> | null | undefined): boolean {
   if (choice === null || choice === undefined) return true;
   if (typeof choice !== "string") return false;
   const ref = choice.trim();
-  return (
-    ref === "" || ref.startsWith("$") || ref.startsWith("~") || /^(preset|waterfall):/.test(ref)
-  );
+  return ref === "" || ref.startsWith("$") || ref.startsWith("preset:");
 }
 
-/** The voice a run spoke with, as its execution data records it under `job_params`. */
-function voiceRan(executionData: Record<string, unknown> | undefined): string | null {
+/**
+ * The settings a run spoke with, as its execution data records them under
+ * `job_params`, or `null` when it records none. The runtime leaves an unset
+ * field out, so settings without a `voice` mean the model's own default spoke.
+ */
+function jobParamsRan(
+  executionData: Record<string, unknown> | undefined,
+): Record<string, unknown> | null {
   const params = executionData?.job_params;
-  if (params === null || typeof params !== "object") return null;
-  return nonEmpty((params as Record<string, unknown>).voice);
+  if (params === null || typeof params !== "object" || Array.isArray(params)) return null;
+  return params as Record<string, unknown>;
 }
 
 /**
@@ -44,7 +48,8 @@ function voiceRan(executionData: Record<string, unknown> | undefined): string | 
  * deck's (a preset, or the deck's default), the model's own default otherwise.
  *
  * `executionData` is a run's, passed only where the view shows a run's data: the
- * voice the run recorded speaking with wins over the method's.
+ * voice the run recorded speaking with wins over the method's, and a run that
+ * recorded its settings without one spoke with the model's own default.
  */
 export function audioStepFacts(
   blueprint: PipeBlueprintUnion | null | undefined,
@@ -52,18 +57,18 @@ export function audioStepFacts(
 ): AudioStepFacts | undefined {
   switch (blueprint?.type) {
     case "PipeSpeechGen": {
-      const ran = voiceRan(executionData);
+      const ranParams = jobParamsRan(executionData);
+      const ran = ranParams ? nonEmpty(ranParams.voice) : null;
       if (ran) return { kind: "speech", voice: ran, voiceFrom: "run" };
       const choice = blueprint.speech_gen_choice;
       const settingVoice =
         choice !== null && typeof choice === "object" ? nonEmpty(choice.voice) : null;
       const voice = nonEmpty(blueprint.voice) ?? settingVoice;
       if (voice) return { kind: "speech", voice, voiceFrom: "method" };
-      return {
-        kind: "speech",
-        voice: null,
-        voiceFrom: deckMayNameVoice(choice) ? "deck" : "model",
-      };
+      // A run that recorded its settings without a voice spoke with the model's
+      // own default, whatever the deck might have named.
+      const fromDeck = !ranParams && deckMayNameVoice(choice);
+      return { kind: "speech", voice: null, voiceFrom: fromDeck ? "deck" : "model" };
     }
     case "PipeTranscribe":
       return {

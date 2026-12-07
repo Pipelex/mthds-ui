@@ -81,11 +81,10 @@ describe("audioStepFacts", () => {
     });
   });
 
-  it("leaves the voice to the deck for a preset, a waterfall or no model, a blank voice naming none", () => {
+  it("leaves the voice to the deck for a preset or no model, a blank voice naming none", () => {
     for (const speech_gen_choice of [
       "$speech-narration",
       "preset:speech-narration",
-      "~speech-waterfall",
       null,
       undefined,
     ]) {
@@ -97,8 +96,14 @@ describe("audioStepFacts", () => {
     }
   });
 
-  it("speaks with the model's own default for a handle, an alias or an inline setting naming no voice", () => {
-    for (const speech_gen_choice of ["speech-model", "@speech-neural", { model: "narrator" }]) {
+  it("speaks with the model's own default for a handle, an alias, a waterfall or an inline setting naming no voice", () => {
+    for (const speech_gen_choice of [
+      "speech-model",
+      "@speech-neural",
+      "~speech-waterfall",
+      "waterfall:speech-waterfall",
+      { model: "narrator" },
+    ]) {
       expect(audioStepFacts(speech({ speech_gen_choice }))).toEqual({
         kind: "speech",
         voice: null,
@@ -118,6 +123,22 @@ describe("audioStepFacts", () => {
       kind: "speech",
       voice: "Emma",
       voiceFrom: "method",
+    });
+  });
+
+  it("says a run that recorded its settings without a voice spoke with the model's default", () => {
+    const ran = { job_params: { model: "speech-model" } };
+    for (const speech_gen_choice of ["$speech-narration", null]) {
+      expect(audioStepFacts(speech({ speech_gen_choice }), ran)).toEqual({
+        kind: "speech",
+        voice: null,
+        voiceFrom: "model",
+      });
+    }
+    expect(audioStepFacts(speech({ speech_gen_choice: "$speech-narration" }), {})).toEqual({
+      kind: "speech",
+      voice: null,
+      voiceFrom: "deck",
     });
   });
 
