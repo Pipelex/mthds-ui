@@ -48,7 +48,7 @@ function AudioChips({ audio }: { audio: AudioStepFacts | undefined }) {
           className={`pipe-card-annotation pipe-card-annotation--audio pipe-card-annotation--${chip.key}`}
           title={chip.text}
         >
-          {chip.text}
+          <span className="pipe-card-annotation-text">{chip.text}</span>
         </span>
       ))}
     </div>

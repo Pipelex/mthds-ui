@@ -512,6 +512,14 @@
 
 /* Folded-controller card variant — slightly tinted badge to differentiate
    from operator cards. */
+.pipe-card-badge--controller {
+  background: var(--ctrl-folded-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--ctrl-folded-border);
+}
+.pipe-card--controller {
+  --pipe-card-accent: var(--text-muted);
+}
 /* An audio step's badge carries an icon before its word: a waveform for a
    transcription, a speaker for a speech. */
 .pipe-card-badge--audio {
@@ -521,14 +529,6 @@
 }
 .pipe-card-badge-icon {
   flex-shrink: 0;
-}
-.pipe-card-badge--controller {
-  background: var(--ctrl-folded-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--ctrl-folded-border);
-}
-.pipe-card--controller {
-  --pipe-card-accent: var(--text-muted);
 }
 .pipe-card--static {
   background: var(--surface-sunken);
@@ -555,6 +555,25 @@
   font-size: 10px;
   line-height: 1.4;
   padding: 1px 6px;
+}
+/* An audio step's chips keep to the one row the layout sizes the card for
+   (elkGraphBuilder): they shrink rather than wrap, and each one's words end in
+   an ellipsis, held by a child because an inline-flex box cuts its bare text
+   without one. Its speakers chip is short and keeps its width. */
+.pipe-card-audio-facts {
+  flex-wrap: nowrap;
+}
+.pipe-card-annotation--audio {
+  min-width: 0;
+}
+.pipe-card-annotation--speakers {
+  flex-shrink: 0;
+}
+.pipe-card-annotation-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .pipe-card-annotation--outcome {
   color: var(--color-warning);
