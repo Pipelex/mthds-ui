@@ -161,6 +161,11 @@ export interface GraphSpecNodeIoItem {
   content_type?: string;
   preview?: string;
   size?: number;
+  /**
+   * The stuff's value, on a graph recorded before values moved to `GraphSpec.stuff_data`.
+   * A graph that records each value once in that table carries none here; read a value
+   * with `stuffValueOf`, which looks in the table first and falls back to this field.
+   */
   data?: unknown;
   data_text?: string;
   data_html?: string;
@@ -861,6 +866,13 @@ export interface GraphSpec {
   meta?: GraphSpecMeta;
   pipe_registry?: Record<string, PipeBlueprintUnion>;
   concept_registry?: Record<string, ConceptInfo>;
+  /**
+   * Each distinct value the run recorded, once, keyed by the digest of the stuff holding it.
+   * A node's io item refers to its value through its `digest` and carries no `data` of its own.
+   * Absent on a static graph and on a graph recorded before the table existed, whose items
+   * carry their values themselves; `stuffValueOf` reads both.
+   */
+  stuff_data?: Record<string, unknown>;
 }
 
 export function graphSpecMode(
