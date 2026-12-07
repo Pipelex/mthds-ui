@@ -1195,6 +1195,13 @@ export interface PipeCardPayload {
    */
   docGenFormat?: string;
   /**
+   * What an audio step's card says of it beyond its node: a speech step's
+   * voice, a transcription step's speakers and language, read from its
+   * blueprint (`audioStepFacts`); absent for any other step, and when the graph
+   * carries no registry to read it from.
+   */
+  audio?: AudioStepFacts;
+  /**
    * Set when the card's node is the pipe its run failed in (`isFailingPipeNode`):
    * the card wears the failing-pipe ring. Absent on every other card, a failed
    * controller above the failing pipe included.
@@ -1209,6 +1216,33 @@ export interface PipeCardPayload {
   /** Badge click handler (opens the validation panel), stamped alongside `validation`. */
   onValidationBadgeClick?: () => void;
 }
+
+/**
+ * Where a speech step's voice comes from, as `audioStepFacts` reads it:
+ *
+ * - `run`: the voice a run recorded speaking with.
+ * - `method`: the step's own voice, or the one its inline model setting names.
+ * - `deck`: none is named, and the step's model is a preset or the deck's
+ *   default, whose setting may pair the model with a voice the viewer cannot read.
+ * - `model`: none is named, and the step's model (an inline setting, an alias, a
+ *   waterfall or a handle) carries none, or a run recorded its settings without
+ *   one while the step names none, so the model's own default voice is used.
+ */
+export type SpeechVoiceSource = "run" | "method" | "deck" | "model";
+
+/**
+ * What matters about an audio step, read from its blueprint by
+ * `audioStepFacts` and shown by the detailed style's card and the simple
+ * style's detail panel alike.
+ *
+ * - `speech`: the voice it speaks with, `null` when the viewer cannot name it,
+ *   and where it comes from (`SpeechVoiceSource`).
+ * - `transcription`: whether it asks the model to tell speakers apart, and the
+ *   language it states, `null` when the model detects it.
+ */
+export type AudioStepFacts =
+  | { kind: "speech"; voice: string | null; voiceFrom: SpeechVoiceSource }
+  | { kind: "transcription"; speakers: boolean; language: string | null };
 
 // ─── Simple style payload ───────────────────────────────────────────────────
 // Built by the simple style's projection (`styles/simpleStyle.ts`), consumed by
@@ -1229,6 +1263,8 @@ export const STEP_CATEGORY = {
   TEMPLATE: "template",
   DOCUMENT: "document",
   JUDGE: "judge",
+  TRANSCRIPTION: "transcription",
+  SPEECH: "speech",
   PLANNED: "planned",
   STEPS: "steps",
   PARALLEL: "parallel",

@@ -13,7 +13,7 @@ import { buildGraph } from "@graph/graphBuilders";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { isPlumbingStep } from "@graph/styles/methodWords";
 import { buildSimpleNodeDetail } from "@graph/styles/simpleDetail";
-import { STEP_CATEGORY_BY_PIPE_TYPE } from "@graph/styles/simpleStyle";
+import { STEP_CATEGORY_BY_PIPE_TYPE, STEP_CATEGORY_WORDS } from "@graph/styles/simpleStyle";
 import { projectStyle } from "@graph/styles/__tests__/styleTestUtils";
 import type { GraphSpec, GraphSpecNode, PipeBlueprintUnion } from "@graph/types";
 import { STEP_CATEGORY } from "@graph/types";
@@ -81,7 +81,7 @@ function blueprintOf(spec: GraphSpec, pipeCode: string): PipeBlueprintUnion | un
 }
 
 describe("a static graph holding a PipeTranscribe", () => {
-  it("validates and draws the step as a card", () => {
+  it("validates and draws the step as a card, with its speakers and language", () => {
     const { graphData } = buildStatic(TRANSCRIBE_BUNDLE);
     const cards = graphData.nodes.filter((node) => node.data.pipeType === "PipeTranscribe");
     expect(cards).toHaveLength(1);
@@ -89,6 +89,7 @@ describe("a static graph holding a PipeTranscribe", () => {
       pipeCode: "transcribe_call",
       inputs: [{ name: "call", concept: "Audio" }],
       outputs: [{ concept: "Transcript" }],
+      audio: { kind: "transcription", speakers: true, language: "fr" },
     });
   });
 
@@ -180,7 +181,7 @@ describe("a static graph holding both audio pipes in a sequence", () => {
     }
   });
 
-  it("shows the text a speech step speaks in its simple detail, and nothing for a transcription", () => {
+  it("shows a speech step's text and voice in its simple detail, and a transcription's speakers", () => {
     const { spec } = buildStatic(ROUND_TRIP_BUNDLE);
     const projection = projectStyle(spec, "simple");
     const input = {
@@ -197,8 +198,32 @@ describe("a static graph holding both audio pipes in a sequence", () => {
       if (detail?.kind !== "step") throw new Error(`expected a step for ${pipeCode}`);
       return detail;
     };
-    expect(detailFor("speak_notice").instructions?.text).toBe("The $ferry_name ferry is boarding.");
-    expect(detailFor("hear_notice").instructions).toBeUndefined();
+    const speak = detailFor("speak_notice");
+    expect(speak.category).toBe(STEP_CATEGORY.SPEECH);
+    expect(speak.instructions).toEqual({
+      category: STEP_CATEGORY.SPEECH,
+      text: "The $ferry_name ferry is boarding.",
+    });
+    expect(speak.audio).toEqual({ kind: "speech", voice: "harbour", voiceFrom: "method" });
+    const hear = detailFor("hear_notice");
+    expect(hear.category).toBe(STEP_CATEGORY.TRANSCRIPTION);
+    expect(hear.instructions).toBeUndefined();
+    expect(hear.audio).toEqual({ kind: "transcription", speakers: true, language: null });
+  });
+
+  it("puts each step's facts on its card", () => {
+    const { graphData } = buildStatic(ROUND_TRIP_BUNDLE);
+    const byType = new Map(graphData.nodes.map((node) => [node.data.pipeType, node]));
+    expect(byType.get("PipeSpeechGen")?.data.pipeCardData?.audio).toEqual({
+      kind: "speech",
+      voice: "harbour",
+      voiceFrom: "method",
+    });
+    expect(byType.get("PipeTranscribe")?.data.pipeCardData?.audio).toEqual({
+      kind: "transcription",
+      speakers: true,
+      language: null,
+    });
   });
 });
 
@@ -313,7 +338,7 @@ describe("a live-shaped graph holding both audio pipes", () => {
     expect(() => validateGraphSpec(makeLiveSpec())).not.toThrow();
   });
 
-  it("draws each step as a card on the base card, joined by the recording", () => {
+  it("draws each step as a card of its own, joined by the recording", () => {
     const spec = makeLiveSpec();
     const { graphData } = buildGraph(spec, "bezier");
     const byType = new Map(graphData.nodes.map((node) => [node.data.pipeType, node]));
@@ -335,6 +360,33 @@ describe("a live-shaped graph holding both audio pipes", () => {
     expect(resolveNodeBlueprint(spec, speak)?.type).toBe("PipeSpeechGen");
     expect(resolveNodeBlueprint(spec, hear)?.type).toBe("PipeTranscribe");
   });
+
+  it("names in the simple detail the voice a run spoke with, which its preset chose", () => {
+    const spec = makeLiveSpec();
+    const [speak] = spec.nodes;
+    const registry = spec.pipe_registry ?? {};
+    const blueprint = registry["ferry_checks.speak_notice"];
+    if (blueprint?.type !== "PipeSpeechGen") throw new Error("expected the speech blueprint");
+    registry["ferry_checks.speak_notice"] = {
+      ...blueprint,
+      speech_gen_choice: "$speech-narration",
+    };
+    speak.execution_data = { job_params: { voice: "en-US-AvaNeural", output_format: "mp3" } };
+    const projection = projectStyle(spec, "simple");
+    const detail = buildSimpleNodeDetail(
+      {
+        graphspec: spec,
+        nodes: projection.nodes,
+        edges: projection.edges,
+        valueFlows: projection.valueFlows ?? new Map(),
+        runs: projection.runs ?? new Map(),
+        frameContents: projection.analysis?.containmentTree ?? {},
+      },
+      { kind: "node", id: speak.id },
+    );
+    if (detail?.kind !== "step") throw new Error("expected a step");
+    expect(detail.audio).toEqual({ kind: "speech", voice: "en-US-AvaNeural", voiceFrom: "run" });
+  });
 });
 
 describe("the words for the audio steps", () => {
@@ -343,8 +395,10 @@ describe("the words for the audio steps", () => {
     expect(isPlumbingStep("PipeSpeechGen")).toBe(false);
   });
 
-  it("reads both as AI steps in the simple style until their own category is designed", () => {
-    expect(STEP_CATEGORY_BY_PIPE_TYPE.PipeTranscribe).toBe(STEP_CATEGORY.AI);
-    expect(STEP_CATEGORY_BY_PIPE_TYPE.PipeSpeechGen).toBe(STEP_CATEGORY.AI);
+  it("gives each its own category in the simple style, as an image step has", () => {
+    expect(STEP_CATEGORY_BY_PIPE_TYPE.PipeTranscribe).toBe(STEP_CATEGORY.TRANSCRIPTION);
+    expect(STEP_CATEGORY_BY_PIPE_TYPE.PipeSpeechGen).toBe(STEP_CATEGORY.SPEECH);
+    expect(STEP_CATEGORY_WORDS.transcription).toBe("Transcription");
+    expect(STEP_CATEGORY_WORDS.speech).toBe("Speech");
   });
 });

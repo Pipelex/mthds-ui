@@ -71,7 +71,7 @@ describe("highlightMthds", () => {
     expect(html).toMatch(/color:#D32F2F/i);
   });
 
-  it("uses the app's warm cream background in pipelex-light", async () => {
+  it("uses the consuming application's warm cream background in pipelex-light", async () => {
     const html = await highlightMthds("x = 1", "pipelex-light");
     expect(html).toMatch(/background-color:#F6F3EF/i);
   });

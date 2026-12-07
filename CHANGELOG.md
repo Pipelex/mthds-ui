@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.65.0] - 2026-12-07
+
+### Added
+
+- **Transcription and speech steps with a look of their own (Breaking)**: in the detailed style, `PipeTranscribe` and `PipeSpeechGen` draw on cards of their own, a waveform or a speaker on the badge and a row of chips naming the voice, the speakers and the language the method states, and the detail panel has a section for each, merging a run's execution data rather than dumping it. In the simple style each has a category of its own, `transcription` and `speech`, in place of `AI`, with its voice, speakers and language under "How it works" and a speech step's text under "What is spoken". `StepCategory` gains both members, so a table keyed by it must place them. `./graph` adds `audioStepFacts`, `audioStepChips` and the `AudioStepFacts`, `AudioStepChip` and `SpeechVoiceSource` types, and `PipeCardPayload` gains `audio`. See [docs/static-graph.md](docs/static-graph.md#pipetranscribe-and-pipespeechgen).
+- **The kernel's audio player, transcript view and spoken result through the form entries**: `./form/react` carries the kernel's `AudioPlayer` (`AudioPlayerProps`, `AudioPlayerHandle`), `TranscriptView` (`TranscriptViewProps`) and `ResultEnvProvider`'s `transcriptRecording` (`TranscriptRecording`, `TranscriptRecordingFor`), and `./form` the transcript readers such as `readTranscriptContent`, so a host draws a recording or a transcript outside a result view without naming the kernel; a spoken result is drawn by `StuffViewer`. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md#a-recording-a-transcript-and-a-spoken-result).
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.48.0 (Breaking)**: the form kernel's range moves from `^0.47.0` to `^0.48.0`, whose result view plays every recording, draws a transcript beside its recording's player and says a generated speech's voice is AI, and whose audio input shows a recording's length and plays it. Its `FieldStrings` gains the keys of the audio input, the player, the transcript and a spoken result, so a host that supplies a complete `FieldStrings` rather than a partial override adds them, and its `SaveFileKind` gains `transcript`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves to `0.48` with it. `./form/layout-design.mthds` and `./form/layout-sample.mthds` are copied from that release.
+
 ## [v0.64.0] - 2026-12-04
 
 ### Added

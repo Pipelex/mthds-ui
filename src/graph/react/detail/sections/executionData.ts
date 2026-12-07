@@ -15,6 +15,8 @@ export const MERGED_EXECUTION_DATA_TYPES: ReadonlySet<string> = new Set<PipeType
   "PipeStructure",
   "PipeCompose",
   "PipeDocGen",
+  "PipeTranscribe",
+  "PipeSpeechGen",
   "PipeSequence",
   "PipeParallel",
   "PipeCondition",

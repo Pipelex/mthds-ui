@@ -1,6 +1,6 @@
 # Shiki module — MTHDS syntax highlighting
 
-`src/shiki/` ships the MTHDS TextMate grammar (`mthds.tmLanguage.json`) plus the two Pipelex themes, consumed by the webapp's Monaco editor, the playroom highlight API, and anyone calling `highlightMthds()`.
+`src/shiki/` ships the MTHDS TextMate grammar (`mthds.tmLanguage.json`) plus the two Pipelex themes, consumed by the Pipelex Studio's Monaco editor, the playroom highlight API, and anyone calling `highlightMthds()`.
 
 ## Themes
 

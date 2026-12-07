@@ -2,13 +2,14 @@ import type { ComponentType } from "react";
 import type { NodePipeType } from "./pipeCardTypes";
 import type { PipeCardBaseProps } from "./PipeCardBase";
 import { PipeCardBase } from "./PipeCardBase";
+import { PipeSpeechGenCard, PipeTranscribeCard } from "./PipeAudioCards";
 
 /**
  * Registry mapping pipe type → card component, the binding step included.
  *
- * All types use PipeCardBase for now. To customize a specific type later,
- * create a wrapper component (e.g. PipeLLMCard) that composes PipeCardBase
- * with extra sections, then register it here.
+ * Most types use PipeCardBase. A type with a card of its own wraps it, composing
+ * PipeCardBase with extra sections, as the audio steps' cards do
+ * (`PipeAudioCards.tsx`), and is registered here.
  */
 const PIPE_CARD_REGISTRY: Record<NodePipeType, ComponentType<PipeCardBaseProps>> = {
   PipeLLM: PipeCardBase,
@@ -20,8 +21,8 @@ const PIPE_CARD_REGISTRY: Record<NodePipeType, ComponentType<PipeCardBaseProps>>
   PipeStructure: PipeCardBase,
   PipeJudge: PipeCardBase,
   PipeDocGen: PipeCardBase,
-  PipeTranscribe: PipeCardBase,
-  PipeSpeechGen: PipeCardBase,
+  PipeTranscribe: PipeTranscribeCard,
+  PipeSpeechGen: PipeSpeechGenCard,
   PipeSignature: PipeCardBase,
   PipeSequence: PipeCardBase,
   PipeParallel: PipeCardBase,

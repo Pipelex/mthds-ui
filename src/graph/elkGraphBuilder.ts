@@ -15,6 +15,7 @@ import {
   CONTROLLER_PADDING_TOP,
   CONTROLLER_PADDING_BOTTOM,
 } from "./types";
+import { audioStepChips } from "./audioSteps";
 import { buildChildToControllerMap } from "./graphAnalysis";
 
 // ─── Direction mapping ──────────────────────────────────────────────────────
@@ -117,6 +118,9 @@ const PIPE_CARD_DESC_MAX_LINES_LR = 3;
 const PIPE_CARD_IO_SECTION_HEIGHT_LR = 38; // stacked: label on top, pills below
 const PIPE_CARD_IO_SECTION_HEIGHT_TB = 30; // inline: label on left, pills on right
 const PIPE_CARD_IO_EXTRA_ROW_HEIGHT = 22; // each additional wrapping row of pills
+
+// A row of annotation chips: 10px × 1.4 line-height + 1px padding and 1px border, each side
+const PIPE_CARD_CHIP_ROW_HEIGHT = 18;
 
 // Pill dimension caps (keep in sync with .pipe-card--tb .pipe-card-io-pill-name/concept max-width)
 const PIPE_CARD_PILL_NAME_MAX_WIDTH = 140;
@@ -255,6 +259,12 @@ export function estimateNodeDimensions(node: GraphNode, isHorizontal: boolean): 
         const rows = countTbPillRows(outputs, width);
         total += PIPE_CARD_IO_SECTION_HEIGHT_TB + (rows - 1) * PIPE_CARD_IO_EXTRA_ROW_HEIGHT;
       }
+    }
+
+    // An audio step's row of chips (its voice, speakers or language), one row:
+    // each chip is cut to the card's width rather than wrapping.
+    if (audioStepChips(pcd.audio).length > 0) {
+      total += PIPE_CARD_GAP + PIPE_CARD_CHIP_ROW_HEIGHT;
     }
 
     height = Math.min(PIPE_CARD_HEIGHT_CAP, total);
