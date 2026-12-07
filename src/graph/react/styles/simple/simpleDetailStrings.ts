@@ -48,6 +48,8 @@ export const SIMPLE_DETAIL_STRINGS = {
         return "What to draw";
       case "search":
         return "What to search for";
+      case "speech":
+        return "What is spoken";
       default:
         return "What the AI is asked";
     }
@@ -100,6 +102,23 @@ export const SIMPLE_DETAIL_STRINGS = {
   frameKind: "For each",
   decisionKind: "Decision",
   technicalDetails: "Technical details",
+  /** What heads an audio step's voice, speakers and language. */
+  howItWorks: "How it works",
+  voice: "Voice",
+  defaultVoice: "The model's default voice",
+  speakers: "Speakers",
+  speakersToldApart: (asked: boolean) =>
+    asked ? "Told apart: each part of the transcript says who spoke" : "Not told apart",
+  language: "Language",
+  /** A language tag in words, "French (fr)", or the tag alone when it names no language. */
+  languageName: (tag: string): string => {
+    try {
+      const name = new Intl.DisplayNames(["en"], { type: "language" }).of(tag);
+      return name && name !== tag ? `${name} (${tag})` : tag;
+    } catch {
+      return tag;
+    }
+  },
   whatToDoNext: "What to do next",
   // The concept's own name, never pluralized: a plural would be a guess ("Data", "Feedback").
   listOf: (plain: string) => `${plain} (list)`,

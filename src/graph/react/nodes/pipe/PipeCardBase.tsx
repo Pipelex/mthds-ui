@@ -60,9 +60,13 @@ export interface PipeCardBaseProps {
   data: PipeCardData;
   /** Extra content rendered below the I/O section (for per-type customization) */
   children?: React.ReactNode;
+  /** An icon drawn inside the badge, before its word, by a card of its own (the audio steps'). */
+  badgeIcon?: React.ReactNode;
+  /** A class a card of its own adds to the card and its badge, `pipe-card--<variant>` and `pipe-card-badge--<variant>`. */
+  variant?: string;
 }
 
-export function PipeCardBase({ data, children }: PipeCardBaseProps) {
+export function PipeCardBase({ data, children, badgeIcon, variant }: PipeCardBaseProps) {
   const badge = getBadge(data.pipeType);
   const statusConfig = STATUS_CONFIG[data.status];
   const isRunning = data.status === "running";
@@ -86,23 +90,29 @@ export function PipeCardBase({ data, children }: PipeCardBaseProps) {
   const bindingClass = isBinding ? " pipe-card--binding" : "";
   const staticClass = isStatic ? " pipe-card--static" : "";
   const failingClass = data.failingPipe ? " pipe-card--failing-pipe" : "";
+  const variantClass = variant ? ` pipe-card--${variant}` : "";
   const badgeClass = isController
     ? "pipe-card-badge pipe-card-badge--controller"
     : isSignature
       ? "pipe-card-badge pipe-card-badge--signature"
       : isBinding
         ? "pipe-card-badge pipe-card-badge--binding"
-        : "pipe-card-badge";
+        : variant
+          ? `pipe-card-badge pipe-card-badge--${variant}`
+          : "pipe-card-badge";
 
   const ringClass = validationRingClass(data.validation);
 
   return (
     <div
-      className={`pipe-card ${dirClass}${controllerClass}${signatureClass}${bindingClass}${staticClass}${failingClass}${ringClass}`}
+      className={`pipe-card ${dirClass}${controllerClass}${signatureClass}${bindingClass}${variantClass}${staticClass}${failingClass}${ringClass}`}
     >
       {/* Header: badge + (document format) + pipe code + status + (optional) expand + validation */}
       <div className="pipe-card-header">
-        <span className={badgeClass}>{badge}</span>
+        <span className={badgeClass}>
+          {badgeIcon}
+          {badge}
+        </span>
         {/* A document step's format is part of what the step is, so it sits with
             its type rather than in the annotation row, and in every mode. */}
         {data.docGenFormat && (

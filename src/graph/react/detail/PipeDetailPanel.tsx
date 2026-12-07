@@ -27,6 +27,8 @@ import {
   PipeStructureSection,
   PipeComposeSection,
   PipeDocGenSection,
+  PipeTranscribeSection,
+  PipeSpeechGenSection,
   PipeConditionSection,
   PipeSequenceSection,
   PipeParallelSection,
@@ -367,10 +369,23 @@ function BlueprintSection({
       // No section yet: L-261004-baa62a adds one, with the verdict it answers.
       return null;
     case "PipeTranscribe":
+      return (
+        <PipeTranscribeSection
+          blueprint={blueprint}
+          executionData={executionData}
+          modelsRan={modelsRan}
+          modelHandles={modelHandles}
+        />
+      );
     case "PipeSpeechGen":
-      // No section yet: the audio steps keep the base panel until their designed
-      // look is settled, and their runtime data shows in the raw dump.
-      return null;
+      return (
+        <PipeSpeechGenSection
+          blueprint={blueprint}
+          executionData={executionData}
+          modelsRan={modelsRan}
+          modelHandles={modelHandles}
+        />
+      );
     case "PipeSignature":
       return (
         <div className="detail-not-available">

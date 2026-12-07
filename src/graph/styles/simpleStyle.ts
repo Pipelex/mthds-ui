@@ -186,10 +186,8 @@ export const STEP_CATEGORY_BY_PIPE_TYPE: Record<NodePipeType, StepCategory> = {
   PipeFunc: STEP_CATEGORY.CODE,
   PipeCompose: STEP_CATEGORY.TEMPLATE,
   PipeDocGen: STEP_CATEGORY.DOCUMENT,
-  // The audio steps call a model and read as AI until their own category and
-  // icon are designed.
-  PipeTranscribe: STEP_CATEGORY.AI,
-  PipeSpeechGen: STEP_CATEGORY.AI,
+  PipeTranscribe: STEP_CATEGORY.TRANSCRIPTION,
+  PipeSpeechGen: STEP_CATEGORY.SPEECH,
   PipeSignature: STEP_CATEGORY.PLANNED,
   PipeSequence: STEP_CATEGORY.STEPS,
   PipeParallel: STEP_CATEGORY.PARALLEL,
@@ -208,6 +206,8 @@ export const STEP_CATEGORY_WORDS: Record<StepCategory, string> = {
   template: "Template",
   document: "Document",
   judge: "Judge",
+  transcription: "Transcription",
+  speech: "Speech",
   planned: "To build",
   steps: "Steps",
   parallel: "Side by side",

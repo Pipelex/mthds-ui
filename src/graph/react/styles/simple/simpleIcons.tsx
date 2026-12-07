@@ -88,6 +88,15 @@ export const CATEGORY_ICONS: Record<StepCategory, React.ReactNode> = {
       <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
     </>
   ),
+  // A waveform: what a transcription step listens to.
+  transcription: <path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" />,
+  // A speaker sending sound out: what a speech step makes.
+  speech: (
+    <>
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+      <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+    </>
+  ),
   planned: <circle cx="12" cy="12" r="9" strokeDasharray="3 3" />,
   steps: (
     <>

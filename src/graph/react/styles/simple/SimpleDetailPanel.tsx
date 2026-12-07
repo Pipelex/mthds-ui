@@ -1,6 +1,6 @@
 import React from "react";
 import type { Problem } from "mthds/errors";
-import type { GraphSpecMode, StepCategory } from "@graph/types";
+import type { AudioStepFacts, GraphSpecMode, StepCategory } from "@graph/types";
 import { GRAPH_SPEC_MODE } from "@graph/types";
 import { STEP_CATEGORY_WORDS } from "@graph/styles/simpleStyle";
 import type {
@@ -131,6 +131,7 @@ function StepView({
           )}
         </Section>
       )}
+      {detail.audio && <AudioFacts audio={detail.audio} />}
       {detail.instructions && (
         <Fold
           title={S.instructions(detail.instructions.category)}
@@ -356,6 +357,33 @@ function ArrowView({ detail, mode, renderValue, onOpenNode }: ViewProps<SimpleAr
 }
 
 // ─── Pieces ─────────────────────────────────────────────────────────────────
+
+/** What matters about an audio step: a speech step's voice, a transcription step's speakers and language. */
+function AudioFacts({ audio }: { audio: AudioStepFacts }) {
+  return (
+    <Section title={S.howItWorks}>
+      <dl className="simple-detail-facts">
+        {audio.kind === "speech" ? (
+          <>
+            <dt>{S.voice}</dt>
+            <dd>{audio.voice ?? S.defaultVoice}</dd>
+          </>
+        ) : (
+          <>
+            <dt>{S.speakers}</dt>
+            <dd>{S.speakersToldApart(audio.speakers)}</dd>
+            {audio.language && (
+              <>
+                <dt>{S.language}</dt>
+                <dd>{S.languageName(audio.language)}</dd>
+              </>
+            )}
+          </>
+        )}
+      </dl>
+    </Section>
+  );
+}
 
 function Header({
   category,

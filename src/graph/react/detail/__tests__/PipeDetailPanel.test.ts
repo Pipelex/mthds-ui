@@ -850,3 +850,129 @@ describe("PipeDetailPanel in the method's words", () => {
     expect(renderCondition()).toContain('class="detail-kv-key detail-kv-key--outcome"');
   });
 });
+
+describe("PipeDetailPanel on the audio steps", () => {
+  const AUDIO_CONCEPT: ConceptInfo = {
+    code: "Audio",
+    domain_code: "native",
+    description: "An audio recording",
+    structure_class_name: "AudioContent",
+    refines: null,
+  };
+
+  const SPEECH_BLUEPRINT: Extract<PipeBlueprintUnion, { type: "PipeSpeechGen" }> = {
+    type: "PipeSpeechGen",
+    pipe_category: "PipeOperator",
+    code: "read_aloud",
+    domain_code: "demo",
+    description: "Reads the summary aloud",
+    inputs: { summary: { concept: TEXT_CONCEPT, multiplicity: null } },
+    output: { concept: AUDIO_CONCEPT, multiplicity: null },
+    text: "$summary",
+    speech_gen_choice: "$speech-narration",
+    voice: "Emma",
+    speed: 0.9,
+    output_format: "mp3",
+  };
+
+  const TRANSCRIBE_BLUEPRINT: Extract<PipeBlueprintUnion, { type: "PipeTranscribe" }> = {
+    type: "PipeTranscribe",
+    pipe_category: "PipeOperator",
+    code: "transcribe_call",
+    domain_code: "demo",
+    description: "Transcribes the call",
+    inputs: { call: { concept: AUDIO_CONCEPT, multiplicity: null } },
+    output: { concept: TEXT_CONCEPT, multiplicity: null },
+    transcription_choice: { model: "transcriber" },
+    language: "fr",
+    vocabulary: ["Saint-Malo", "capitainerie"],
+    speakers: true,
+  };
+
+  function renderAudio(
+    mode: "static" | "live",
+    blueprint: PipeBlueprintUnion,
+    executionData?: Record<string, unknown>,
+  ): string {
+    const node: GraphSpecNode = {
+      id: "audio",
+      kind: "operator",
+      pipe_code: blueprint.code,
+      pipe_type: blueprint.type as GraphSpecNode["pipe_type"],
+      description: blueprint.description,
+      domain_code: "demo",
+      status: mode === "static" ? "scheduled" : "succeeded",
+      io: { inputs: [], outputs: [] },
+      ...(executionData ? { execution_data: executionData } : {}),
+    };
+    const spec: GraphSpec = {
+      meta: { format: "mthds", mode },
+      nodes: [node],
+      edges: [],
+      pipe_registry: { [`demo.${blueprint.code}`]: blueprint },
+    };
+    return renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec }));
+  }
+
+  it("shows a static speech step's model, text, voice, speed and format", () => {
+    const html = renderAudio("static", SPEECH_BLUEPRINT);
+    expect(html).toContain("$speech-narration");
+    expect(html).toContain("$summary");
+    expect(html).toContain(kvRow("Voice", "Emma"));
+    expect(html).toContain(kvRow("Speed", "0.9"));
+    expect(html).toContain(kvRow("Output Format", "mp3"));
+  });
+
+  it("says a speech step naming no voice speaks with the model's default", () => {
+    const html = renderAudio("static", { ...SPEECH_BLUEPRINT, voice: null });
+    expect(html).toContain(kvRow("Voice", "model default"));
+  });
+
+  it("shows what a run spoke with, merged into the section rather than dumped", () => {
+    const html = renderAudio("live", SPEECH_BLUEPRINT, {
+      rendered_text: "Our travel policy in a minute.",
+      resolved_model: "azure-neural-voices",
+      job_params: { voice: "Ryan", output_format: "wav" },
+    });
+    expect(html).toContain("Our travel policy in a minute.");
+    expect(html).toContain("azure-neural-voices");
+    expect(html).toContain(kvRow("Voice", "Ryan"));
+    expect(html).toContain(kvRow("Output Format", "wav"));
+    expect(html).toContain(kvRow("Speed", "0.9"));
+    expect(html).not.toContain("Execution");
+  });
+
+  it("shows a static transcription step's model, speakers, language and vocabulary", () => {
+    const html = renderAudio("static", TRANSCRIBE_BLUEPRINT);
+    expect(html).toContain("transcriber");
+    expect(html).toContain(kvRow("Speakers", "told apart"));
+    expect(html).toContain(kvRow("Language", "fr"));
+    expect(html).toContain(kvRow("Vocabulary", "Saint-Malo, capitainerie"));
+  });
+
+  it("says a transcription step stating no language lets the model detect it", () => {
+    const html = renderAudio("static", {
+      ...TRANSCRIBE_BLUEPRINT,
+      language: null,
+      vocabulary: null,
+      speakers: false,
+    });
+    expect(html).toContain(kvRow("Speakers", "not asked"));
+    expect(html).toContain(kvRow("Language", "detected by the model"));
+    expect(html).not.toContain("Vocabulary");
+  });
+
+  it("shows the language a run's transcript came back in and its segments", () => {
+    const html = renderAudio("live", TRANSCRIBE_BLUEPRINT, {
+      resolved_model: "mai-transcribe-2",
+      language: "fr",
+      vocabulary: ["Saint-Malo", "capitainerie"],
+      speakers: true,
+      transcript_language: "fr-FR",
+      nb_segments: 42,
+    });
+    expect(html).toContain(kvRow("Transcript Language", "fr-FR"));
+    expect(html).toContain(kvRow("Segments", "42"));
+    expect(html).not.toContain("Execution");
+  });
+});

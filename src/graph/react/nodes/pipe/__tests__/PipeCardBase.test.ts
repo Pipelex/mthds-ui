@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { PipeCardBase } from "../PipeCardBase";
+import { PipeSpeechGenCard, PipeTranscribeCard } from "../PipeAudioCards";
+import { getPipeCardComponent } from "../pipeCardRegistry";
 import type { PipeCardData } from "../pipeCardTypes";
 
 function renderCard(data: PipeCardData): string {
@@ -82,5 +84,71 @@ describe("PipeCardBase document format chip", () => {
 
   it("shows no chip without a format", () => {
     expect(renderCard(DOC_GEN_CARD)).not.toContain("pipe-card-format");
+  });
+});
+
+describe("the audio steps' cards", () => {
+  const SPEECH_CARD: PipeCardData = {
+    ...BASE_CARD,
+    pipeCode: "read_aloud",
+    pipeType: "PipeSpeechGen",
+    inputs: [{ name: "summary", concept: "Text" }],
+    outputs: [{ name: "spoken", concept: "Audio" }],
+    audio: { kind: "speech", voice: "Emma" },
+  };
+  const TRANSCRIBE_CARD: PipeCardData = {
+    ...BASE_CARD,
+    pipeCode: "transcribe_call",
+    pipeType: "PipeTranscribe",
+    inputs: [{ name: "call", concept: "Audio" }],
+    outputs: [{ name: "transcript", concept: "Transcript" }],
+    audio: { kind: "transcription", speakers: true, language: "fr" },
+  };
+
+  function render(component: typeof PipeSpeechGenCard, data: PipeCardData): string {
+    return renderToStaticMarkup(React.createElement(component, { data }));
+  }
+
+  it("are registered for their pipe types in place of the base card", () => {
+    expect(getPipeCardComponent("PipeSpeechGen")).toBe(PipeSpeechGenCard);
+    expect(getPipeCardComponent("PipeTranscribe")).toBe(PipeTranscribeCard);
+    expect(getPipeCardComponent("PipeLLM")).toBe(PipeCardBase);
+  });
+
+  it("mark the badge with an icon and the card as an audio step", () => {
+    for (const [component, data, word] of [
+      [PipeSpeechGenCard, SPEECH_CARD, "SpeechGen"],
+      [PipeTranscribeCard, TRANSCRIBE_CARD, "Transcribe"],
+    ] as const) {
+      const html = render(component, data);
+      expect(html).toContain("pipe-card--audio");
+      expect(html).toMatch(
+        new RegExp(
+          `class="pipe-card-badge pipe-card-badge--audio"><svg class="pipe-card-badge-icon"[^]*</svg>${word}</span>`,
+        ),
+      );
+    }
+  });
+
+  it("name a speech step's voice, and add no row when it uses the model's default", () => {
+    expect(render(PipeSpeechGenCard, SPEECH_CARD)).toContain(">voice: Emma<");
+    const unvoiced = render(PipeSpeechGenCard, {
+      ...SPEECH_CARD,
+      audio: { kind: "speech", voice: null },
+    });
+    expect(unvoiced).not.toContain("pipe-card-audio-facts");
+  });
+
+  it("name a transcription step's speakers and language", () => {
+    const html = render(PipeTranscribeCard, TRANSCRIBE_CARD);
+    expect(html).toContain(">speakers<");
+    expect(html).toContain(">language: fr<");
+  });
+
+  it("leave the base card unchanged for any other step", () => {
+    const html = renderCard(BASE_CARD);
+    expect(html).not.toContain("pipe-card--audio");
+    expect(html).not.toContain("pipe-card-badge-icon");
+    expect(html).toContain('<span class="pipe-card-badge">LLM</span>');
   });
 });

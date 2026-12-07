@@ -9,6 +9,7 @@
 
 import type { Problem } from "mthds/errors";
 import type {
+  AudioStepFacts,
   ConceptInfo,
   FoldToggleOptions,
   GraphEdge,
@@ -30,6 +31,7 @@ import {
   isPluralMultiplicity,
   isStaticGraphSpec,
 } from "@graph/types";
+import { audioStepFacts } from "@graph/audioSteps";
 import { getPipeBlueprint, resolveConceptRef, resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { makePipeRef, parsePipeRef } from "@graph/pipeRefs";
 import { findStuffByDigest } from "@graph/stuffLookup";
@@ -101,8 +103,8 @@ export interface SimpleRunSummary {
 
 /**
  * What a step is asked to do, in its author's words: an AI step's prompt, a
- * judge's question, an image step's description, a search's query. The view
- * heads it by `category`.
+ * judge's question, an image step's description, a search's query, the text a
+ * speech step speaks. The view heads it by `category`.
  */
 export interface SimpleInstructions {
   category: StepCategory;
@@ -168,6 +170,11 @@ export interface SimpleStepDetail extends SimpleNodeDetailBase {
   uses: SimpleValue[];
   produces: SimpleValue[];
   instructions?: SimpleInstructions;
+  /**
+   * What matters about an audio step beyond what it is asked: a speech step's
+   * voice, a transcription step's speakers and language (`audioStepFacts`).
+   */
+  audio?: AudioStepFacts;
   /** "For each page", when a batch runs the step once per item. */
   forEach?: string;
   /** For a folded sub-method: the titles of the steps it holds, and how to unfold it. */
@@ -408,6 +415,8 @@ export function buildSimpleNodeDetail(
     } else {
       const instructions = instructionsOf(graphspec, spec, simple.category);
       if (instructions) detail.instructions = instructions;
+      const audio = audioStepFacts(resolveNodeBlueprint(graphspec, spec));
+      if (audio) detail.audio = audio;
     }
     if (simple.forEach) detail.forEach = simple.forEach;
     return detail;

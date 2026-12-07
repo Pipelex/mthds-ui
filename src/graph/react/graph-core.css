@@ -512,6 +512,16 @@
 
 /* Folded-controller card variant — slightly tinted badge to differentiate
    from operator cards. */
+/* An audio step's badge carries an icon before its word: a waveform for a
+   transcription, a speaker for a speech. */
+.pipe-card-badge--audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pipe-card-badge-icon {
+  flex-shrink: 0;
+}
 .pipe-card-badge--controller {
   background: var(--ctrl-folded-bg);
   color: var(--text-primary);

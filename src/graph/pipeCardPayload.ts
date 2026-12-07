@@ -6,6 +6,7 @@ import type {
   PipeCardPayload,
 } from "./types";
 import { isFailingPipeNode, multiplicitySuffix } from "./types";
+import { audioStepFacts } from "./audioSteps";
 
 /** An io item as a card pill: its name, and its concept with the multiplicity marker (`Document[]`). */
 function ioPill(item: GraphSpecNodeIoItem): { name: string; concept: string } {
@@ -25,7 +26,8 @@ function ioPill(item: GraphSpecNodeIoItem): { name: string; concept: string } {
  *
  * `blueprint` is the node's pipe as the registry holds it (`resolveNodeBlueprint`),
  * the source of what the card says about the step beyond its node: a
- * `PipeDocGen`'s declared format. Without one, the card draws the node alone.
+ * `PipeDocGen`'s declared format, an audio step's voice, speakers and language.
+ * Without one, the card draws the node alone.
  */
 export function buildPipeCardPayload(
   node: CardNode,
@@ -48,6 +50,8 @@ export function buildPipeCardPayload(
   if (typeof docGenFormat === "string" && docGenFormat.trim() !== "") {
     payload.docGenFormat = docGenFormat.trim();
   }
+  const audio = audioStepFacts(blueprint);
+  if (audio) payload.audio = audio;
   if (isFailingPipeNode(node)) payload.failingPipe = true;
   return payload;
 }

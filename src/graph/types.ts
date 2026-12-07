@@ -1195,6 +1195,13 @@ export interface PipeCardPayload {
    */
   docGenFormat?: string;
   /**
+   * What an audio step's card says of it beyond its node: a speech step's
+   * voice, a transcription step's speakers and language, read from its
+   * blueprint (`audioStepFacts`); absent for any other step, and when the graph
+   * carries no registry to read it from.
+   */
+  audio?: AudioStepFacts;
+  /**
    * Set when the card's node is the pipe its run failed in (`isFailingPipeNode`):
    * the card wears the failing-pipe ring. Absent on every other card, a failed
    * controller above the failing pipe included.
@@ -1209,6 +1216,21 @@ export interface PipeCardPayload {
   /** Badge click handler (opens the validation panel), stamped alongside `validation`. */
   onValidationBadgeClick?: () => void;
 }
+
+/**
+ * What matters about an audio step, read from its blueprint by
+ * `audioStepFacts` and shown by the detailed style's card and the simple
+ * style's detail panel alike.
+ *
+ * - `speech`: the voice it speaks with, the step's own or the one its inline
+ *   model setting names, `null` when neither names one and the model's default
+ *   voice is used.
+ * - `transcription`: whether it asks the model to tell speakers apart, and the
+ *   language it states, `null` when the model detects it.
+ */
+export type AudioStepFacts =
+  | { kind: "speech"; voice: string | null }
+  | { kind: "transcription"; speakers: boolean; language: string | null };
 
 // ─── Simple style payload ───────────────────────────────────────────────────
 // Built by the simple style's projection (`styles/simpleStyle.ts`), consumed by
@@ -1229,6 +1251,8 @@ export const STEP_CATEGORY = {
   TEMPLATE: "template",
   DOCUMENT: "document",
   JUDGE: "judge",
+  TRANSCRIPTION: "transcription",
+  SPEECH: "speech",
   PLANNED: "planned",
   STEPS: "steps",
   PARALLEL: "parallel",
