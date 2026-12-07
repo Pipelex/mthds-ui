@@ -366,7 +366,7 @@ function AudioFacts({ audio }: { audio: AudioStepFacts }) {
         {audio.kind === "speech" ? (
           <>
             <dt>{S.voice}</dt>
-            <dd>{audio.voice ?? S.defaultVoice}</dd>
+            <dd>{audio.voice ?? (audio.voiceFrom === "deck" ? S.deckVoice : S.defaultVoice)}</dd>
           </>
         ) : (
           <>

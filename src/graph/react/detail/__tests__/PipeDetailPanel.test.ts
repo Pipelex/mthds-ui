@@ -923,9 +923,21 @@ describe("PipeDetailPanel on the audio steps", () => {
     expect(html).toContain(kvRow("Output Format", "mp3"));
   });
 
-  it("says a speech step naming no voice speaks with the model's default", () => {
-    const html = renderAudio("static", { ...SPEECH_BLUEPRINT, voice: null });
-    expect(html).toContain(kvRow("Voice", "model default"));
+  it("says a speech step naming no voice speaks with its preset's voice, or the model's default", () => {
+    const preset = renderAudio("static", { ...SPEECH_BLUEPRINT, voice: null });
+    expect(preset).toContain(kvRow("Voice", "set by the model setting"));
+    const handle = renderAudio("static", {
+      ...SPEECH_BLUEPRINT,
+      speech_gen_choice: "azure-neural-voices",
+      voice: null,
+    });
+    expect(handle).toContain(kvRow("Voice", "model default"));
+  });
+
+  it("falls back to the speed an inline model setting names, the step's own winning", () => {
+    const inline = { ...SPEECH_BLUEPRINT, speech_gen_choice: { model: "narrator", speed: 0.8 } };
+    expect(renderAudio("static", { ...inline, speed: null })).toContain(kvRow("Speed", "0.8"));
+    expect(renderAudio("static", inline)).toContain(kvRow("Speed", "0.9"));
   });
 
   it("shows what a run spoke with, merged into the section rather than dumped", () => {

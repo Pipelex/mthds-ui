@@ -94,7 +94,7 @@ describe("the audio steps' cards", () => {
     pipeType: "PipeSpeechGen",
     inputs: [{ name: "summary", concept: "Text" }],
     outputs: [{ name: "spoken", concept: "Audio" }],
-    audio: { kind: "speech", voice: "Emma" },
+    audio: { kind: "speech", voice: "Emma", voiceFrom: "method" },
   };
   const TRANSCRIBE_CARD: PipeCardData = {
     ...BASE_CARD,
@@ -134,7 +134,7 @@ describe("the audio steps' cards", () => {
     expect(render(PipeSpeechGenCard, SPEECH_CARD)).toContain(">voice: Emma<");
     const unvoiced = render(PipeSpeechGenCard, {
       ...SPEECH_CARD,
-      audio: { kind: "speech", voice: null },
+      audio: { kind: "speech", voice: null, voiceFrom: "model" },
     });
     expect(unvoiced).not.toContain("pipe-card-audio-facts");
   });

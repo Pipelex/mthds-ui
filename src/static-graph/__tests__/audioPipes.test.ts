@@ -204,7 +204,7 @@ describe("a static graph holding both audio pipes in a sequence", () => {
       category: STEP_CATEGORY.SPEECH,
       text: "The $ferry_name ferry is boarding.",
     });
-    expect(speak.audio).toEqual({ kind: "speech", voice: "harbour" });
+    expect(speak.audio).toEqual({ kind: "speech", voice: "harbour", voiceFrom: "method" });
     const hear = detailFor("hear_notice");
     expect(hear.category).toBe(STEP_CATEGORY.TRANSCRIPTION);
     expect(hear.instructions).toBeUndefined();
@@ -217,6 +217,7 @@ describe("a static graph holding both audio pipes in a sequence", () => {
     expect(byType.get("PipeSpeechGen")?.data.pipeCardData?.audio).toEqual({
       kind: "speech",
       voice: "harbour",
+      voiceFrom: "method",
     });
     expect(byType.get("PipeTranscribe")?.data.pipeCardData?.audio).toEqual({
       kind: "transcription",
@@ -358,6 +359,33 @@ describe("a live-shaped graph holding both audio pipes", () => {
     const [speak, hear] = spec.nodes;
     expect(resolveNodeBlueprint(spec, speak)?.type).toBe("PipeSpeechGen");
     expect(resolveNodeBlueprint(spec, hear)?.type).toBe("PipeTranscribe");
+  });
+
+  it("names in the simple detail the voice a run spoke with, which its preset chose", () => {
+    const spec = makeLiveSpec();
+    const [speak] = spec.nodes;
+    const registry = spec.pipe_registry ?? {};
+    const blueprint = registry["ferry_checks.speak_notice"];
+    if (blueprint?.type !== "PipeSpeechGen") throw new Error("expected the speech blueprint");
+    registry["ferry_checks.speak_notice"] = {
+      ...blueprint,
+      speech_gen_choice: "$speech-narration",
+    };
+    speak.execution_data = { job_params: { voice: "en-US-AvaNeural", output_format: "mp3" } };
+    const projection = projectStyle(spec, "simple");
+    const detail = buildSimpleNodeDetail(
+      {
+        graphspec: spec,
+        nodes: projection.nodes,
+        edges: projection.edges,
+        valueFlows: projection.valueFlows ?? new Map(),
+        runs: projection.runs ?? new Map(),
+        frameContents: projection.analysis?.containmentTree ?? {},
+      },
+      { kind: "node", id: speak.id },
+    );
+    if (detail?.kind !== "step") throw new Error("expected a step");
+    expect(detail.audio).toEqual({ kind: "speech", voice: "en-US-AvaNeural", voiceFrom: "run" });
   });
 });
 

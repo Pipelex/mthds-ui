@@ -1218,18 +1218,29 @@ export interface PipeCardPayload {
 }
 
 /**
+ * Where a speech step's voice comes from, as `audioStepFacts` reads it:
+ *
+ * - `run`: the voice a run recorded speaking with.
+ * - `method`: the step's own voice, or the one its inline model setting names.
+ * - `deck`: none is named, and the step's model is a preset or the deck's
+ *   default, whose setting may pair the model with a voice the viewer cannot read.
+ * - `model`: none is named, and the step's model (an inline setting, an alias or
+ *   a handle) carries none, so the model's own default voice is used.
+ */
+export type SpeechVoiceSource = "run" | "method" | "deck" | "model";
+
+/**
  * What matters about an audio step, read from its blueprint by
  * `audioStepFacts` and shown by the detailed style's card and the simple
  * style's detail panel alike.
  *
- * - `speech`: the voice it speaks with, the step's own or the one its inline
- *   model setting names, `null` when neither names one and the model's default
- *   voice is used.
+ * - `speech`: the voice it speaks with, `null` when the viewer cannot name it,
+ *   and where it comes from (`SpeechVoiceSource`).
  * - `transcription`: whether it asks the model to tell speakers apart, and the
  *   language it states, `null` when the model detects it.
  */
 export type AudioStepFacts =
-  | { kind: "speech"; voice: string | null }
+  | { kind: "speech"; voice: string | null; voiceFrom: SpeechVoiceSource }
   | { kind: "transcription"; speakers: boolean; language: string | null };
 
 // ─── Simple style payload ───────────────────────────────────────────────────

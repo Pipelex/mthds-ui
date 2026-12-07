@@ -172,7 +172,8 @@ export interface SimpleStepDetail extends SimpleNodeDetailBase {
   instructions?: SimpleInstructions;
   /**
    * What matters about an audio step beyond what it is asked: a speech step's
-   * voice, a transcription step's speakers and language (`audioStepFacts`).
+   * voice, the one a run spoke with when it records one, a transcription step's
+   * speakers and language (`audioStepFacts`).
    */
   audio?: AudioStepFacts;
   /** "For each page", when a batch runs the step once per item. */
@@ -415,7 +416,10 @@ export function buildSimpleNodeDetail(
     } else {
       const instructions = instructionsOf(graphspec, spec, simple.category);
       if (instructions) detail.instructions = instructions;
-      const audio = audioStepFacts(resolveNodeBlueprint(graphspec, spec));
+      // A run's recorded voice wins over the method's; a static or dry graph's
+      // execution data is no run's, as the detailed panel holds too.
+      const runData = isStatic || isDry ? undefined : spec.execution_data;
+      const audio = audioStepFacts(resolveNodeBlueprint(graphspec, spec), runData);
       if (audio) detail.audio = audio;
     }
     if (simple.forEach) detail.forEach = simple.forEach;

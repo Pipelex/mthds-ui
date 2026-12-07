@@ -60,7 +60,11 @@ function transcribe(overrides: Partial<TranscribeBlueprint> = {}): TranscribeBlu
 
 describe("audioStepFacts", () => {
   it("reads a speech step's own voice", () => {
-    expect(audioStepFacts(speech({ voice: "Emma" }))).toEqual({ kind: "speech", voice: "Emma" });
+    expect(audioStepFacts(speech({ voice: "Emma" }))).toEqual({
+      kind: "speech",
+      voice: "Emma",
+      voiceFrom: "method",
+    });
   });
 
   it("falls back to the voice an inline model setting names, the step's own winning", () => {
@@ -68,16 +72,53 @@ describe("audioStepFacts", () => {
     expect(audioStepFacts(speech({ speech_gen_choice: choice }))).toEqual({
       kind: "speech",
       voice: "Ryan",
+      voiceFrom: "method",
     });
     expect(audioStepFacts(speech({ speech_gen_choice: choice, voice: "Emma" }))).toEqual({
       kind: "speech",
       voice: "Emma",
+      voiceFrom: "method",
     });
   });
 
-  it("names no voice when neither the step nor a handle does, or when one is blank", () => {
-    expect(audioStepFacts(speech())).toEqual({ kind: "speech", voice: null });
-    expect(audioStepFacts(speech({ voice: "  " }))).toEqual({ kind: "speech", voice: null });
+  it("leaves the voice to the deck for a preset, a waterfall or no model, a blank voice naming none", () => {
+    for (const speech_gen_choice of [
+      "$speech-narration",
+      "preset:speech-narration",
+      "~speech-waterfall",
+      null,
+      undefined,
+    ]) {
+      expect(audioStepFacts(speech({ speech_gen_choice, voice: "  " }))).toEqual({
+        kind: "speech",
+        voice: null,
+        voiceFrom: "deck",
+      });
+    }
+  });
+
+  it("speaks with the model's own default for a handle, an alias or an inline setting naming no voice", () => {
+    for (const speech_gen_choice of ["speech-model", "@speech-neural", { model: "narrator" }]) {
+      expect(audioStepFacts(speech({ speech_gen_choice }))).toEqual({
+        kind: "speech",
+        voice: null,
+        voiceFrom: "model",
+      });
+    }
+  });
+
+  it("takes the voice a run recorded speaking with over the method's", () => {
+    const ran = { job_params: { voice: "en-US-AvaNeural" } };
+    expect(audioStepFacts(speech({ speech_gen_choice: "$speech-narration" }), ran)).toEqual({
+      kind: "speech",
+      voice: "en-US-AvaNeural",
+      voiceFrom: "run",
+    });
+    expect(audioStepFacts(speech({ voice: "Emma" }), { job_params: {} })).toEqual({
+      kind: "speech",
+      voice: "Emma",
+      voiceFrom: "method",
+    });
   });
 
   it("reads a transcription step's speakers and language", () => {
@@ -113,10 +154,11 @@ describe("audioStepFacts", () => {
 
 describe("audioStepChips", () => {
   it("names a speech step's voice, and nothing when the model's default is used", () => {
-    expect(audioStepChips({ kind: "speech", voice: "Emma" })).toEqual([
+    expect(audioStepChips({ kind: "speech", voice: "Emma", voiceFrom: "method" })).toEqual([
       { key: "voice", text: "voice: Emma" },
     ]);
-    expect(audioStepChips({ kind: "speech", voice: null })).toEqual([]);
+    expect(audioStepChips({ kind: "speech", voice: null, voiceFrom: "model" })).toEqual([]);
+    expect(audioStepChips({ kind: "speech", voice: null, voiceFrom: "deck" })).toEqual([]);
   });
 
   it("names a transcription step's speakers when asked and its language when stated", () => {
@@ -154,11 +196,11 @@ describe("the layout's size for an audio step's card", () => {
     for (const horizontal of [true, false]) {
       const bare = estimateNodeDimensions(cardNode(CARD), horizontal).height;
       const noChip = estimateNodeDimensions(
-        cardNode({ ...CARD, audio: { kind: "speech", voice: null } }),
+        cardNode({ ...CARD, audio: { kind: "speech", voice: null, voiceFrom: "deck" } }),
         horizontal,
       ).height;
       const voiced = estimateNodeDimensions(
-        cardNode({ ...CARD, audio: { kind: "speech", voice: "Emma" } }),
+        cardNode({ ...CARD, audio: { kind: "speech", voice: "Emma", voiceFrom: "method" } }),
         horizontal,
       ).height;
       expect(noChip).toBe(bare);

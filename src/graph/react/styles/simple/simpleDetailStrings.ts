@@ -106,6 +106,8 @@ export const SIMPLE_DETAIL_STRINGS = {
   howItWorks: "How it works",
   voice: "Voice",
   defaultVoice: "The model's default voice",
+  /** A voice a preset or the deck's default may set, which the method does not say. */
+  deckVoice: "Set by the model setting",
   speakers: "Speakers",
   speakersToldApart: (asked: boolean) =>
     asked ? "Told apart: each part of the transcript says who spoke" : "Not told apart",
