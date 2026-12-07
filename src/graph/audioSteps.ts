@@ -27,7 +27,8 @@ function deckMayNameVoice(choice: string | Record<string, unknown> | null | unde
 /**
  * The settings a run spoke with, as its execution data records them under
  * `job_params`, or `null` when it records none. The runtime leaves an unset
- * field out, so settings without a `voice` mean the model's own default spoke.
+ * field out, so settings without a `voice`, for a step naming none, mean the
+ * model's own default spoke.
  */
 function jobParamsRan(
   executionData: Record<string, unknown> | undefined,
@@ -49,7 +50,8 @@ function jobParamsRan(
  *
  * `executionData` is a run's, passed only where the view shows a run's data: the
  * voice the run recorded speaking with wins over the method's, and a run that
- * recorded its settings without one spoke with the model's own default.
+ * recorded its settings without one, for a step naming none, spoke with the
+ * model's own default rather than one the deck might name.
  */
 export function audioStepFacts(
   blueprint: PipeBlueprintUnion | null | undefined,
@@ -65,8 +67,8 @@ export function audioStepFacts(
         choice !== null && typeof choice === "object" ? nonEmpty(choice.voice) : null;
       const voice = nonEmpty(blueprint.voice) ?? settingVoice;
       if (voice) return { kind: "speech", voice, voiceFrom: "method" };
-      // A run that recorded its settings without a voice spoke with the model's
-      // own default, whatever the deck might have named.
+      // Naming none, a run that recorded its settings without a voice spoke with
+      // the model's own default, whatever the deck might have named.
       const fromDeck = !ranParams && deckMayNameVoice(choice);
       return { kind: "speech", voice: null, voiceFrom: fromDeck ? "deck" : "model" };
     }

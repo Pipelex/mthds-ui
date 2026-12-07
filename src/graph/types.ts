@@ -1226,7 +1226,7 @@ export interface PipeCardPayload {
  *   default, whose setting may pair the model with a voice the viewer cannot read.
  * - `model`: none is named, and the step's model (an inline setting, an alias, a
  *   waterfall or a handle) carries none, or a run recorded its settings without
- *   one, so the model's own default voice is used.
+ *   one while the step names none, so the model's own default voice is used.
  */
 export type SpeechVoiceSource = "run" | "method" | "deck" | "model";
 
