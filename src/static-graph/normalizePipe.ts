@@ -31,7 +31,7 @@ import {
   resolveStuffSpec,
   unquotedDottedInputNames,
 } from "./conceptRefs";
-import { readPipeHints, spikeWordMessage } from "./spikeKeys";
+import { readPipeHints, spikeKeysFor, spikeWordMessage } from "./spikeKeys";
 import type { Diagnostic } from "./types";
 import { authoredRecord, boolOrNull, intOrNull, isPlainObject, strOrNull } from "./types";
 
@@ -741,6 +741,8 @@ const SIGNATURE_ONLY_KEYS: ReadonlySet<string> = new Set([
   "inputs",
   "output",
   "signature_for",
+  // Spike: the meaning keys a signature may carry before its type is named.
+  ...spikeKeysFor("pipe"),
 ]);
 
 /**

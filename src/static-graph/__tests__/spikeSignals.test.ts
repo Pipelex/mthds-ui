@@ -132,9 +132,45 @@ describe("spike words are checked", () => {
     expect(diagnostics.map((d) => d.code)).toEqual(["unknown-input-slot-key"]);
   });
 
+  it("warns rather than throws on a table where a word belongs", () => {
+    const { diagnostics } = build(
+      BUNDLE.replace('stage = "judgment"', "stage = { toString = 1 }").replace(
+        'file_formats = ["docx"]',
+        "file_formats = { toString = 1 }",
+      ),
+    );
+    expect(diagnostics.map((d) => d.code)).toEqual(["unknown-spike-word", "unknown-spike-word"]);
+    expect(diagnostics.every((d) => d.message.includes("a table"))).toBe(true);
+  });
+
   it("drops an empty action from the node", () => {
     const { spec } = build(BUNDLE.replace('action = "Review the contract"', 'action = ""'));
     const node = spec.nodes.find((candidate) => candidate.pipe_code === "review");
     expect(node?.action).toBeUndefined();
+  });
+});
+
+describe("a signature with spike keys", () => {
+  it("keeps a typeless signature that carries an action and hints", () => {
+    const { spec, diagnostics } = build(`
+domain = "sig"
+main_pipe = "run"
+
+[pipe.run]
+type = "PipeSequence"
+description = "Run"
+inputs = { text = "Text" }
+output = "Text"
+steps = [{ pipe = "later", result = "out" }]
+
+[pipe.later]
+description = "Not written yet"
+action = "Tidy the text"
+hints = { stage = "act" }
+inputs = { text = "Text" }
+output = "Text"
+`);
+    expect(diagnostics.map((d) => d.code)).not.toContain("unknown-pipe-type");
+    expect(spec.nodes.some((node) => node.pipe_code === "later")).toBe(true);
   });
 });

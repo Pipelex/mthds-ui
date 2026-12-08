@@ -129,7 +129,7 @@ export function readPipeHints(raw: unknown): {
     }
     const vocabulary = SPIKE_KEYS.find((entry) => entry.key === key)?.words ?? [];
     if (!inVocabulary(vocabulary, value)) {
-      problems.push({ key, word: String(value), words: vocabulary });
+      problems.push({ key, word: describeWord(value), words: vocabulary });
       continue;
     }
     (hints as Record<string, string>)[key] = value;
@@ -148,9 +148,20 @@ export function readFileFormats(raw: unknown): {
   const problems: SpikeWordProblem[] = [];
   for (const token of list) {
     if (inVocabulary(FILE_FORMATS, token)) formats.push(token);
-    else problems.push({ key: "file_formats", word: String(token), words: FILE_FORMATS });
+    else problems.push({ key: "file_formats", word: describeWord(token), words: FILE_FORMATS });
   }
   return { formats: formats.length > 0 ? formats : null, problems };
+}
+
+/**
+ * A value as a diagnostic quotes it, never by coercion: a TOML table such as
+ * `{ toString = 1 }` would make `String()` throw, and the reader never throws.
+ */
+function describeWord(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") return `${value}`;
+  if (Array.isArray(value)) return "a list";
+  return value === null ? "null" : "a table";
 }
 
 /** The sentence a diagnostic says about a word problem. */

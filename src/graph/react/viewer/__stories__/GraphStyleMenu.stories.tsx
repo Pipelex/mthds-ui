@@ -54,12 +54,13 @@ export const ChooseAStyle: Story = {
 
     // Every style, by name and description, the current one checked.
     const items = within(menu).getAllByRole("menuitemradio");
-    expect(items).toHaveLength(2);
+    expect(items).toHaveLength(3);
     expect(items[0]).toHaveTextContent("Detailed");
     expect(items[0]).toHaveTextContent("Every pipe with its inputs, outputs and settings");
     expect(items[0]).toHaveAttribute("aria-checked", "true");
     expect(items[1]).toHaveTextContent("Simple");
     expect(items[1]).toHaveAttribute("aria-checked", "false");
+    expect(items[2]).toHaveTextContent("Experimental");
     // Focus lands on the checked item.
     await waitFor(() => expect(items[0]).toHaveFocus());
 
@@ -175,8 +176,12 @@ export const KeyboardOnly: Story = {
     await userEvent.keyboard("{ArrowDown}");
     expect(items[1]).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
+    expect(items[2]).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}");
     expect(items[0]).toHaveFocus();
     await userEvent.keyboard("{End}");
+    expect(items[2]).toHaveFocus();
+    await userEvent.keyboard("{ArrowUp}");
     expect(items[1]).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     expect(args.onGraphStyleChange).toHaveBeenCalledWith("simple");
