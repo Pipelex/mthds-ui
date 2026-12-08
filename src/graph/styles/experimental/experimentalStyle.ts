@@ -77,6 +77,8 @@ import {
 } from "@graph/styles/methodWords";
 import { estimateWrap, textWidthPx, type WrapEstimate } from "@graph/styles/textMetrics";
 import { NATIVE_DOMAIN } from "@graph/styles/nativeConcepts";
+import { applyExperimentalMarks } from "./experimentalMarks";
+import { buildMethodMeaning } from "./meaning";
 
 // ─── Metrics (keep in sync with SimpleStyle.css) ────────────────────────────
 // The layout sizes every node before the DOM exists, so these mirror the
@@ -1255,9 +1257,17 @@ export function projectExperimentalGraph(input: SimpleProjectionInput): SimplePr
   const runs = new Map<string, readonly string[]>();
   for (const id of drawnIds) runs.set(id, runIds.get(id) ?? [id]);
 
-  return {
+  // Spike: the meaning model's marks, laid onto what the projection drew.
+  const marked = applyExperimentalMarks({
+    graphspec,
+    meaning: buildMethodMeaning(graphspec),
     nodes: simpleNodes,
     edges: [...edges.values()],
+  });
+
+  return {
+    nodes: marked.nodes,
+    edges: marked.edges,
     standIns,
     valueFlows,
     runs,
@@ -1331,19 +1341,14 @@ export function experimentalDefaultFolds(
   graphspec: GraphSpec,
   rawAnalysis: DataflowAnalysis,
 ): Set<string> {
-  const parentOf = parentMap(rawAnalysis.containmentTree);
-  const sequenceIds = new Set(
-    graphspec.nodes.filter((n) => n.pipe_type === "PipeSequence").map((n) => n.id),
-  );
+  // Spike: fold what the meaning model leaves closed, unfold where the interest is.
+  const meaning = buildMethodMeaning(graphspec);
+  const foldable = new Set(["PipeSequence", "PipeParallel", "PipeBatch"]);
   const folded = new Set<string>();
   for (const ctrlId of rawAnalysis.controllerNodeIds) {
-    let depth = 0;
-    let current = parentOf[ctrlId];
-    while (current) {
-      depth += 1;
-      current = parentOf[current];
-    }
-    if (depth >= SIMPLE_FOLD_DEPTH && sequenceIds.has(ctrlId)) folded.add(ctrlId);
+    const group = meaning.groups[ctrlId];
+    const step = meaning.steps[ctrlId];
+    if (group && step && foldable.has(step.pipeType) && !group.open.value) folded.add(ctrlId);
   }
   return folded;
 }

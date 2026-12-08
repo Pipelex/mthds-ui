@@ -15,6 +15,22 @@ import {
 } from "@graph/types";
 import { STEP_CATEGORY_WORDS } from "@graph/styles/experimental/experimentalStyle";
 import { CATEGORY_ICONS, Icon, STATUS_ICONS, STATUS_LABELS } from "./experimentalIcons";
+import { marksOf } from "@graph/styles/experimental/experimentalMarks";
+import type {
+  ExperimentalStepMarks,
+  ExperimentalTerminalMarks,
+} from "@graph/styles/experimental/experimentalMarks";
+import {
+  EvidenceIcon,
+  FileBadge,
+  FileBadges,
+  IntentIcon,
+  MetricIcon,
+  StakesMark,
+  TASK_WORDS,
+  TaskIcon,
+  VerdictChips,
+} from "./experimentalMarkIcons";
 import { NodeValidationBadge, validationRingClass } from "../../nodes/NodeValidationBadge";
 
 const EXPAND_ICON = (
@@ -103,16 +119,51 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
   const step = payloadOf(data, ["step"] as const);
   if (!step) return null;
   const statusClass = step.graphMode !== "static" ? ` experimental-step--${step.status}` : "";
+  const found = marksOf(data);
+  const marks: ExperimentalStepMarks | undefined = found?.kind === "step" ? found : undefined;
+  if (marks?.dot) {
+    return (
+      <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
+        <div
+          className={`experimental-dot${marks.onThread ? " experimental-dot--thread" : ""}${validationRingClass(data.validation)}`}
+          title={step.title}
+        >
+          <span className="experimental-dot-mark" aria-hidden="true" />
+          <span className="experimental-dot-label">{step.title}</span>
+        </div>
+      </Handles>
+    );
+  }
+  const markClasses = marks
+    ? `${marks.onThread ? " experimental-step--thread" : ""} experimental-step--focus-${marks.focus}${marks.stakes === "high" ? " experimental-step--stakes" : ""}${marks.verdict ? " experimental-step--verdict" : ""}`
+    : "";
+  const hasFootRow =
+    marks !== undefined && (marks.metrics.length > 0 || marks.evidence.length > 0 || marks.fileOut);
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
       <div
-        className={`experimental-step experimental-step--${step.category}${statusClass}${validationRingClass(data.validation)}`}
+        className={`experimental-step experimental-step--${step.category}${statusClass}${markClasses}${validationRingClass(data.validation)}`}
       >
         <div className="experimental-step-header">
           <span className="experimental-step-category">
-            <Icon>{CATEGORY_ICONS[step.category]}</Icon>
-            {STEP_CATEGORY_WORDS[step.category]}
+            {marks?.task ? (
+              <>
+                <TaskIcon task={marks.task} size={12} />
+                {TASK_WORDS[marks.task]}
+              </>
+            ) : (
+              <>
+                <Icon>{CATEGORY_ICONS[step.category]}</Icon>
+                {STEP_CATEGORY_WORDS[step.category]}
+              </>
+            )}
           </span>
+          {marks?.task && marks.callsModel && (
+            <span className="experimental-ai-mark" title="Calls an AI model">
+              <Icon size={11}>{CATEGORY_ICONS.ai}</Icon>
+            </span>
+          )}
+          {marks?.stakes === "high" && <StakesMark />}
           <StatusMark status={step.status} graphMode={step.graphMode} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
@@ -127,6 +178,38 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
         >
           {step.title}
         </div>
+        {marks?.verdict && marks.verdict.options.length > 0 && (
+          <VerdictChips options={marks.verdict.options} />
+        )}
+        {hasFootRow && marks && (
+          <div className="experimental-step-foot">
+            {marks.metrics.length > 0 && (
+              <span
+                className="experimental-foot-mark"
+                title={`Measures: ${marks.metrics.join(", ")}`}
+              >
+                <MetricIcon />
+                {marks.metrics.length === 1
+                  ? humanWords(marks.metrics[0])
+                  : `${marks.metrics.length} metrics`}
+              </span>
+            )}
+            {marks.evidence.length > 0 && (
+              <span
+                className="experimental-foot-mark"
+                title={`Backed by: ${marks.evidence.join(", ")}`}
+              >
+                <EvidenceIcon />
+                evidence
+              </span>
+            )}
+            {marks.fileOut && (
+              <span className="experimental-foot-file">
+                <FileBadge format={marks.fileOut} size={18} />
+              </span>
+            )}
+          </div>
+        )}
         {step.forEach && (
           <span className="experimental-step-foreach">
             <Icon size={11}>{CATEGORY_ICONS.repeat}</Icon>
@@ -170,10 +253,16 @@ function DocumentShape({ className }: { className: string }) {
 export function SimpleTerminalNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
   const terminal = payloadOf(data, ["input", "output"] as const);
   if (!terminal) return null;
+  const found = marksOf(data);
+  const marks: ExperimentalTerminalMarks | undefined =
+    found?.kind === "terminal" ? found : undefined;
+  const markClasses = marks
+    ? `${marks.weight ? ` experimental-terminal--${marks.weight}` : ""}${marks.onThread ? " experimental-terminal--thread" : ""}${marks.role ? ` experimental-terminal--role-${marks.role}` : ""}`
+    : "";
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
       <div
-        className={`experimental-terminal experimental-terminal--${terminal.kind}${terminal.isList ? " experimental-terminal--list" : ""}`}
+        className={`experimental-terminal experimental-terminal--${terminal.kind}${terminal.isList ? " experimental-terminal--list" : ""}${markClasses}`}
       >
         {terminal.isList && (
           <>
@@ -183,6 +272,19 @@ export function SimpleTerminalNode({ data, sourcePosition, targetPosition }: Sim
         )}
         <DocumentShape className="experimental-terminal-shape" />
         <div className="experimental-terminal-text">
+          {marks && (marks.fileFormats || marks.intent) && (
+            <span className="experimental-terminal-icons">
+              {marks.intent && (
+                <IntentIcon intent={marks.intent} size={marks.weight === "primary" ? 16 : 13} />
+              )}
+              {marks.fileFormats && (
+                <FileBadges
+                  formats={marks.fileFormats}
+                  size={marks.weight === "primary" ? 22 : 16}
+                />
+              )}
+            </span>
+          )}
           <span className="experimental-terminal-title" title={terminal.title}>
             {terminal.title}
           </span>
@@ -205,7 +307,9 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
     decision.graphMode !== "static" ? ` experimental-decision--${decision.status}` : "";
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
-      <div className={`experimental-decision${statusClass}${validationRingClass(data.validation)}`}>
+      <div
+        className={`experimental-decision${statusClass}${marksOf(data)?.onThread ? " experimental-decision--thread" : ""}${validationRingClass(data.validation)}`}
+      >
         <svg
           className="experimental-decision-shape"
           viewBox="0 0 100 100"
@@ -267,3 +371,8 @@ export const experimentalNodeTypes = {
   [NODE_TYPE_EXPERIMENTAL_DECISION]: SimpleDecisionNode,
   [NODE_TYPE_EXPERIMENTAL_FRAME]: SimpleFrameNode,
 };
+
+/** A field name in words: `fit_score` → "fit score". */
+function humanWords(field: string): string {
+  return field.replaceAll("_", " ");
+}

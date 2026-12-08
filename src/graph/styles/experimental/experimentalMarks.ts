@@ -1,0 +1,260 @@
+// ─── The experimental style's marks: meaning laid onto the projected graph ───
+// Experimental flowchart branch only. The projection (`experimentalStyle.ts`,
+// forked from the simple style's) decides what is drawn; this pass reads the
+// meaning model (`meaning.ts`) and says how: each node's marks under
+// `data.experimental`, its title in the infinitive and the size that follows,
+// the subject's thread on the arrows, tones on a decision's arrows, plumbing
+// shrunk to a dot. Pure and React-free, like every style pass.
+
+import type { GraphEdge, GraphNode, GraphSpec, OutcomeTone } from "@graph/types";
+import {
+  isOutcomeTone,
+  NODE_TYPE_EXPERIMENTAL_DECISION,
+  NODE_TYPE_EXPERIMENTAL_STEP,
+  NODE_TYPE_EXPERIMENTAL_TERMINAL,
+  isStuffNodeId,
+  stuffDigestFromId,
+} from "@graph/types";
+
+import type {
+  InputRole,
+  InputWeight,
+  MethodMeaning,
+  StepMeaning,
+  ValueStanding,
+  VerdictMeaning,
+} from "./meaning";
+import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabulary";
+import { simpleStepSize, simpleTerminalSize, simpleTitleFit } from "./experimentalStyle";
+
+/** What the experimental node components draw on a step, beyond the simple payload. */
+export interface ExperimentalStepMarks {
+  kind: "step";
+  stage: PipeStage | null;
+  task: PipeTask | null;
+  focus: PipeFocus;
+  stakes: PipeStakes | null;
+  callsModel: boolean;
+  onThread: boolean;
+  verdict: VerdictMeaning | null;
+  metrics: string[];
+  evidence: string[];
+  fileOut: FileFormat | null;
+  /** Plumbing, drawn as a small dot on the arrow (`support` steps). */
+  dot: boolean;
+}
+
+export interface ExperimentalTerminalMarks {
+  kind: "terminal";
+  role: InputRole | null;
+  weight: InputWeight | null;
+  intent: string | null;
+  fileFormats: FileFormat[] | null;
+  isFile: boolean;
+  onThread: boolean;
+  standing: ValueStanding | null;
+}
+
+export interface ExperimentalDecisionMarks {
+  kind: "decision";
+  onThread: boolean;
+  routesOnVerdict: boolean;
+}
+
+export type ExperimentalMarks =
+  | ExperimentalStepMarks
+  | ExperimentalTerminalMarks
+  | ExperimentalDecisionMarks;
+
+/** A node's marks, when the experimental style laid them. */
+export function marksOf(data: Record<string, unknown>): ExperimentalMarks | undefined {
+  return data.experimental as ExperimentalMarks | undefined;
+}
+
+/** The size of a plumbing dot with its short label. */
+export const DOT_SIZE = { width: 196, height: 30 };
+
+const THREAD_STROKE = "var(--experimental-thread, var(--color-accent-strong))";
+
+const TONE_STROKE: Record<OutcomeTone, string> = {
+  positive: "var(--positive)",
+  caution: "var(--caution)",
+  negative: "var(--negative)",
+  neutral: "var(--neutral)",
+};
+
+function stepMarks(step: StepMeaning): ExperimentalStepMarks {
+  return {
+    kind: "step",
+    stage: step.stage.value,
+    task: step.task.value,
+    focus: step.focus.value,
+    stakes: step.stakes.value,
+    callsModel: step.callsModel,
+    onThread: step.onThread,
+    verdict: step.verdict,
+    metrics: step.metrics,
+    evidence: step.evidence,
+    fileOut: step.fileOut,
+    dot: step.stage.value === "support" && !step.isGroup,
+  };
+}
+
+/** The step a folded batch is drawn as speaks for its branch's single step. */
+function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
+  const step = meaning.steps[id];
+  if (!step) return null;
+  if (step.pipeType !== "PipeBatch") return step;
+  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
+  const inner = branch ? meaning.steps[branch] : undefined;
+  return inner && !inner.isGroup ? { ...inner, nodeId: id, title: step.title } : step;
+}
+
+/**
+ * Lay the meaning onto a projection. Mutates nothing it receives: returns new
+ * nodes and edges.
+ */
+export function applyExperimentalMarks(args: {
+  graphspec: GraphSpec;
+  meaning: MethodMeaning;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}): { nodes: GraphNode[]; edges: GraphEdge[] } {
+  const { graphspec, meaning } = args;
+  const inputByDigest = new Map(meaning.inputs.map((input) => [input.digest, input]));
+  const onThreadById = new Map<string, boolean>();
+
+  const nodes = args.nodes.map((node): GraphNode => {
+    const data = { ...node.data };
+    const simple = data.simple;
+    if (node.type === NODE_TYPE_EXPERIMENTAL_STEP && simple?.kind === "step") {
+      const step = speakingStep(meaning, graphspec, node.id);
+      if (!step) return node;
+      const marks = stepMarks(step);
+      const title = step.title.text;
+      data.experimental = marks;
+      data.labelText = title;
+      data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
+      data.layoutSize = marks.dot
+        ? { ...DOT_SIZE }
+        : stepLayoutSize(title, marks, simple.forEach !== undefined, simple.innerStepCount);
+      onThreadById.set(node.id, marks.onThread);
+      return { ...node, data };
+    }
+    if (node.type === NODE_TYPE_EXPERIMENTAL_DECISION) {
+      const step = meaning.steps[node.id];
+      if (!step) return node;
+      data.experimental = {
+        kind: "decision",
+        onThread: step.onThread,
+        routesOnVerdict: step.routesOnVerdict !== null,
+      } satisfies ExperimentalDecisionMarks;
+      if (simple?.kind === "decision") {
+        data.simple = { ...simple, title: step.title.text };
+        data.labelText = step.title.text;
+      }
+      onThreadById.set(node.id, step.onThread);
+      return { ...node, data };
+    }
+    if (node.type === NODE_TYPE_EXPERIMENTAL_TERMINAL && isStuffNodeId(node.id)) {
+      const digest = stuffDigestFromId(node.id);
+      const value = meaning.values[digest];
+      const input = inputByDigest.get(digest);
+      const marks: ExperimentalTerminalMarks = {
+        kind: "terminal",
+        role: input?.role.value ?? null,
+        weight: input?.weight ?? null,
+        intent: value?.intent ?? input?.intent ?? null,
+        fileFormats: value?.fileFormats ?? input?.fileFormats ?? null,
+        isFile: value?.isFile ?? false,
+        onThread: meaning.thread.has(digest),
+        standing: value?.standing.value ?? null,
+      };
+      data.experimental = marks;
+      if (simple && (simple.kind === "input" || simple.kind === "output")) {
+        data.layoutSize = terminalLayoutSize(simple.title, simple.subtitle !== undefined, marks);
+      }
+      onThreadById.set(node.id, marks.onThread);
+      return { ...node, data };
+    }
+    return node;
+  });
+
+  const decisionIds = new Set(
+    nodes.filter((node) => node.type === NODE_TYPE_EXPERIMENTAL_DECISION).map((node) => node.id),
+  );
+  const edges = args.edges.map((edge): GraphEdge => {
+    const next: GraphEdge = { ...edge };
+    const tone = decisionIds.has(edge.source) ? arrowTone(meaning, edge) : null;
+    if (tone) {
+      const stroke = TONE_STROKE[tone];
+      next.style = { ...edge.style, stroke, strokeWidth: 2 };
+      next.markerEnd =
+        typeof edge.markerEnd === "object" ? { ...edge.markerEnd, color: stroke } : edge.markerEnd;
+      if (edge.labelStyle) next.labelStyle = { ...edge.labelStyle, fill: stroke };
+      return next;
+    }
+    if (onThreadById.get(edge.source) && onThreadById.get(edge.target)) {
+      next.style = { ...edge.style, stroke: THREAD_STROKE, strokeWidth: 2.25 };
+      next.markerEnd =
+        typeof edge.markerEnd === "object"
+          ? { ...edge.markerEnd, color: THREAD_STROKE }
+          : edge.markerEnd;
+    }
+    return next;
+  });
+  return { nodes, edges };
+}
+
+/** The tone a decision's arrow is taken in, when all its outcomes share one. */
+function arrowTone(meaning: MethodMeaning, edge: GraphEdge): OutcomeTone | null {
+  const decision = meaning.steps[edge.source];
+  const keys = edge.outcomes ?? [];
+  if (!decision || keys.length === 0) return null;
+  const tones = keys.map((key) => (key === null ? null : (decision.outcomes[key]?.tone ?? null)));
+  const first = tones[0];
+  return isOutcomeTone(first) && tones.every((tone) => tone === first) ? first : null;
+}
+
+/** Extra height a step's marks take below its title. */
+const MARK_ROW_PX = 22;
+
+function stepLayoutSize(
+  title: string,
+  marks: ExperimentalStepMarks,
+  forEach: boolean,
+  innerStepCount: number | undefined,
+): { width: number; height: number } {
+  const key = marks.focus === "key";
+  // A key step's title is bold and its box wider; the fit is the simple one's, so
+  // the width grows rather than the title shrinking.
+  const base = simpleStepSize(title, { forEach, innerSteps: innerStepCount !== undefined });
+  let height = base.height + (key ? 8 : 0);
+  const options = marks.verdict?.options.length ?? 0;
+  if (options > 0) height += (options > 2 ? 2 : 1) * (MARK_ROW_PX + 2);
+  if (marks.metrics.length > 0 || marks.evidence.length > 0 || marks.fileOut) height += MARK_ROW_PX;
+  const width = key ? base.width + 40 : base.width;
+  return { width, height };
+}
+
+/** The height of a terminal's icon row. */
+const ICON_ROW_PX = 18;
+
+function terminalLayoutSize(
+  title: string,
+  hasSubtitle: boolean,
+  marks: ExperimentalTerminalMarks,
+): { width: number; height: number } {
+  const base = simpleTerminalSize(title, hasSubtitle);
+  const icons = marks.fileFormats || marks.intent ? ICON_ROW_PX : 0;
+  if (marks.weight === "primary") {
+    return { width: base.width + 40, height: base.height + 18 + icons };
+  }
+  if (marks.weight === "secondary") {
+    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
+  }
+  if (marks.weight === "background") {
+    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
+  }
+  return { width: base.width + (marks.isFile ? 20 : 0), height: base.height + icons };
+}
