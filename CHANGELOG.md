@@ -2,8 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- **`RunPanel`'s `env.allowUrl` takes the file kinds it offers the link on**: besides `true` and `false`, it is a list of file kinds, so `env={{ allowUrl: ["document"] }}` keeps "Paste a link instead" on document inputs and leaves image and audio inputs upload-only, a kind left out reading as `false`. The types `AllowUrl` and `FileKind` come from `@pipelex/mthds-ui/form/react`. See [docs/run-form-panel.md](docs/run-form-panel.md).
+- **A web page input asks for its address first**: a document input the method marks `intent = "webpage"` opens on its link input wherever a document's link is offered, with the upload folded behind "Upload a file instead", and in the `app` presentation a list of them is drawn as rows that each lead with an address input. A typed link is now written trimmed with its scheme in lower case, and a typed picture address is previewed once the typing pauses rather than on every keystroke. A host supplying a complete `FieldStrings` adds `uploadFileInstead` and `webpageUrlAria`.
+
 ### Changed
 
+- **`@pipelex/mthds-form` ^0.50.0 and `mthds` ^0.40.0 (Breaking)**: the form kernel's range moves from `^0.48.0` to `^0.50.0` and the `mthds` client's from `^0.39.0` to `^0.40.0`, so the classes a Tailwind 4 host compiles through `@pipelex/mthds-ui/tailwind.css`, and the sheet a host without Tailwind loads through `@pipelex/mthds-ui/form-kernel.css`, are now the new kernel's. A caret below 1.0 does not bridge a minor, so a host that also names the kernel or the `mthds` client itself moves them to `0.50` and `0.40` with it, or it ends up with a second copy of each. The range also brings the kernel's 0.48.1 and 0.48.2 to a host whose lockfile held 0.48.0: a spoken result's file line in the graph's data panel reads "name · length · size", with no link and no copy of the address, and a host's own styles can set `--mthds-audio-sticky-top`, how far below a sticky header of its own the audio player sticks, and `--mthds-audio-band-bg`, the fill of the band behind the player.
+- **`IntentWord` names `webpage` (Breaking)**: the intent word `intentOf` returns, re-exported from `@pipelex/mthds-ui/form`, gains `webpage`, so a host switching over it exhaustively adds a `webpage` arm.
 - **The bundled MTHDS schema follows the runtime's release that bounds `page_views_dpi`**: `data/schema/mthds_schema.json` is refreshed from pipelex v0.132.0, which holds a PipeExtract's `page_views_dpi` to at least 1, as MTHDS 11.0.0 states. The graph reads the field as before.
 
 ## [v0.65.1] - 2026-12-07
