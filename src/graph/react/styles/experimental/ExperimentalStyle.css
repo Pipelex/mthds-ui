@@ -1,0 +1,456 @@
+/* Experimental flowchart branch only: a fork of the simple style's stylesheet. */
+/* ─── Simple style — a flowchart of the method's steps in plain words ───── */
+/* Token-only, like every component sheet here: the palette tokens on         */
+/* `.react-flow-container` theme it. The box metrics mirror the constants in  */
+/* `src/graph/styles/simpleStyle.ts`, which size the nodes for the layout     */
+/* before the DOM exists: change them together.                               */
+
+/* ReactFlow wrappers: the shapes draw themselves, selection included. */
+.react-flow__node-experimentalStep,
+.react-flow__node-experimentalTerminal,
+.react-flow__node-experimentalDecision,
+.react-flow__node-experimentalFrame {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.react-flow__node-experimentalStep.selected,
+.react-flow__node-experimentalTerminal.selected,
+.react-flow__node-experimentalDecision.selected,
+.react-flow__node-experimentalFrame.selected {
+  box-shadow: none !important;
+}
+.react-flow__node-experimentalFrame {
+  cursor: default !important;
+}
+
+/* An edge label's backing (`simpleStyle.ts`), dropped in the still
+   presentation so the host's surface shows through: the layout reserves each
+   label's box beside its arrow, so no line runs under the text. The detailed
+   style keeps its backing, which is what hides a dashed batch edge behind its
+   label. */
+.react-flow-container--still {
+  --experimental-edge-label-bg: transparent;
+}
+.experimental-handle.react-flow__handle {
+  opacity: 0;
+  border: none;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ─── Step ──────────────────────────────────────────────────────────────── */
+
+.experimental-step {
+  --experimental-step-accent: var(--text-muted);
+  --experimental-step-border: var(--border-strong);
+  --experimental-step-bg: var(--surface-panel);
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--experimental-step-border);
+  background: var(--experimental-step-bg);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.experimental-step:hover {
+  box-shadow: var(--shadow-md);
+}
+.react-flow__node-experimentalStep.selected .experimental-step {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    var(--shadow-md);
+}
+
+/* The steps that carry the method's judgement stand out; plumbing recedes. */
+.experimental-step--ai,
+.experimental-step--judge {
+  --experimental-step-accent: var(--color-accent);
+  --experimental-step-border: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --experimental-step-bg: color-mix(in srgb, var(--color-accent) 7%, var(--surface-panel));
+}
+.experimental-step--template,
+.experimental-step--code {
+  --experimental-step-bg: var(--surface-sunken);
+  --experimental-step-border: var(--border-default);
+}
+.experimental-step--planned {
+  border-style: dashed;
+  opacity: 0.85;
+}
+/* A folded sub-method: a step that holds others, drawn as a small stack. */
+.experimental-step--steps,
+.experimental-step--parallel,
+.experimental-step--decision,
+.experimental-step--repeat {
+  --experimental-step-border: var(--border-strong);
+  box-shadow:
+    3px 3px 0 -1px var(--experimental-step-bg),
+    3px 3px 0 0 var(--border-default),
+    var(--shadow-sm);
+}
+.experimental-step--failed {
+  --experimental-step-border: var(--color-error);
+}
+
+.experimental-step-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.experimental-step-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--experimental-step-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.experimental-step-category svg {
+  flex-shrink: 0;
+}
+.experimental-step-header .experimental-status {
+  margin-left: auto;
+}
+.experimental-step-header .node-validation-badge {
+  margin-left: auto;
+}
+.experimental-step-header .experimental-status + .node-validation-badge {
+  margin-left: 0;
+}
+
+/* Its size, line height and line count are set inline, from the fit the */
+/* projection chose for it (`SIMPLE_STEP_TITLE_FITS`).                    */
+.experimental-step-title {
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+.experimental-step--template .experimental-step-title,
+.experimental-step--code .experimental-step-title {
+  color: var(--text-secondary);
+}
+
+.experimental-step-foreach {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid var(--ctrl-batch-border);
+  background: var(--ctrl-batch-bg);
+  color: var(--ctrl-batch-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.experimental-step-open {
+  all: unset;
+  box-sizing: border-box;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.experimental-step-open:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--surface-elevated-hover);
+}
+.experimental-step-open:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.experimental-step-open:disabled {
+  cursor: default;
+}
+
+/* ─── Run status mark ───────────────────────────────────────────────────── */
+
+.experimental-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  border: 1.5px solid currentColor;
+  box-sizing: border-box;
+}
+.experimental-status--succeeded {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+.experimental-status--failed {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+}
+.experimental-status--running {
+  color: var(--color-accent);
+  border-color: transparent;
+}
+.experimental-status--running svg {
+  animation: experimental-status-spin 1s linear infinite;
+}
+@keyframes experimental-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Input and output ──────────────────────────────────────────────────── */
+
+.experimental-terminal {
+  --experimental-terminal-stroke: var(--color-stuff-border);
+  --experimental-terminal-fill: var(--surface-panel);
+  --experimental-terminal-tint: var(--color-stuff-bg);
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+}
+.experimental-terminal--output {
+  --experimental-terminal-stroke: var(--color-success);
+  --experimental-terminal-tint: var(--color-success-bg);
+}
+.experimental-terminal-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.experimental-terminal-shape path {
+  fill: var(--experimental-terminal-fill);
+  stroke: var(--experimental-terminal-stroke);
+  stroke-width: 1.5px;
+}
+/* The tint goes over the opaque fill so stacked pages hide what is behind them. */
+.experimental-terminal > .experimental-terminal-shape:not([class*="--back"]) path {
+  fill: color-mix(in srgb, var(--experimental-terminal-stroke) 9%, var(--experimental-terminal-fill));
+}
+.experimental-terminal--output > .experimental-terminal-shape:not([class*="--back"]) path {
+  stroke-width: 2px;
+}
+/* A list: the same page twice more, offset behind. */
+.experimental-terminal-shape--back1 {
+  transform: translate(4px, -4px);
+}
+.experimental-terminal-shape--back2 {
+  transform: translate(8px, -8px);
+}
+.react-flow__node-experimentalTerminal.selected .experimental-terminal-shape path {
+  stroke: var(--color-accent);
+  stroke-width: 2.5px;
+}
+.experimental-terminal-text {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 10px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+}
+.experimental-terminal-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--text-primary);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.experimental-terminal-subtitle {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Decision ──────────────────────────────────────────────────────────── */
+
+.experimental-decision {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+}
+.experimental-decision-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.experimental-decision-shape path {
+  fill: color-mix(in srgb, var(--ctrl-condition-text) 10%, var(--surface-panel));
+  stroke: var(--ctrl-condition-text);
+  stroke-width: 1.5px;
+}
+.experimental-decision--failed .experimental-decision-shape path {
+  stroke: var(--color-error);
+}
+.react-flow__node-experimentalDecision.selected .experimental-decision-shape path {
+  stroke: var(--color-accent);
+  stroke-width: 2.5px;
+}
+.experimental-decision-text {
+  position: relative;
+  width: 56%;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  color: var(--text-primary);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.experimental-decision-marks {
+  position: absolute;
+  top: 6px;
+  right: 18%;
+  display: flex;
+  gap: 4px;
+}
+
+/* ─── "For each" frame ──────────────────────────────────────────────────── */
+
+.experimental-frame {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  border: 1.5px solid var(--ctrl-batch-border);
+  background: var(--ctrl-batch-bg);
+  font-family: var(--font-sans);
+}
+/* The stacked-card edge: the same frame, offset behind — "again, for each". */
+.experimental-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(6px, 6px);
+  border-radius: 14px;
+  border: 1.5px solid var(--ctrl-batch-border);
+  opacity: 0.55;
+  z-index: -1;
+  pointer-events: none;
+}
+.react-flow__node-experimentalFrame.selected .experimental-frame {
+  border-color: var(--color-accent);
+}
+.experimental-frame-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  pointer-events: none;
+}
+.experimental-frame-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ctrl-batch-text);
+  white-space: nowrap;
+  min-width: 0;
+}
+/* A batch's own activity can outrun its frame's width, which its steps set:
+   it is cut with an ellipsis, the whole of it in the title's tooltip. A
+   tooltip shows only for the element under the pointer, so the title takes
+   the pointer back from the header that lets it through; a press on it still
+   reaches the frame's node, which selects and drags the frame. */
+.experimental-frame-header .experimental-frame-title {
+  pointer-events: auto;
+}
+.experimental-frame-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.experimental-frame-header .experimental-status,
+.experimental-frame-header .node-validation-badge {
+  pointer-events: auto;
+}
+.experimental-frame-fold {
+  all: unset;
+  margin-left: auto;
+  display: inline-flex;
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: var(--ctrl-batch-text);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.experimental-frame-fold:hover {
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+}
+.experimental-frame-fold:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}

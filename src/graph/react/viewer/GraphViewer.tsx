@@ -90,6 +90,7 @@ import { STILL_PLACEHOLDER_HEIGHT_PX } from "./stillViewport";
 import { controllerNodeTypes } from "../nodes/controller/ControllerGroupNode";
 import { PipeCardRFNode } from "../nodes/pipe/PipeCardNode";
 import { simpleNodeTypes } from "../styles/simple/SimpleNodes";
+import { experimentalNodeTypes } from "../styles/experimental/ExperimentalNodes";
 import { RoutedEdge } from "../edges/RoutedEdge";
 
 // Stable reference — must be declared outside the component to avoid ReactFlow
@@ -98,6 +99,7 @@ const nodeTypes = {
   ...controllerNodeTypes,
   pipeCard: PipeCardRFNode,
   ...simpleNodeTypes,
+  ...experimentalNodeTypes,
 };
 
 // Likewise for edge components: the built-in curves, plus the edge drawn along

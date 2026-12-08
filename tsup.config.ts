@@ -66,6 +66,7 @@ export default defineConfig({
     /viewer\/StyleMenu\.css$/,
     /styles\/simple\/SimpleStyle\.css$/,
     /styles\/simple\/SimpleDetailPanel\.css$/,
+    /styles\/experimental\/ExperimentalStyle\.css$/,
     /RunPanel\.css$/,
     /RunTimeline\.css$/,
     /styles\/simple\/SimpleProgress\.css$/,
@@ -96,6 +97,12 @@ export default defineConfig({
     cpSync(
       "src/graph/react/styles/simple/SimpleDetailPanel.css",
       "dist/graph/react/styles/simple/SimpleDetailPanel.css",
+    );
+    // Spike (experimental branch only): the experimental style's stylesheet.
+    mkdirSync("dist/graph/react/styles/experimental", { recursive: true });
+    cpSync(
+      "src/graph/react/styles/experimental/ExperimentalStyle.css",
+      "dist/graph/react/styles/experimental/ExperimentalStyle.css",
     );
     mkdirSync("dist/form/react", { recursive: true });
     cpSync("src/form/react/RunPanel.css", "dist/form/react/RunPanel.css");

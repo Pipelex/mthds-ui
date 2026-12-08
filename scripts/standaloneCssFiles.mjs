@@ -34,5 +34,7 @@ export const STANDALONE_CSS_FILES = [
   // ship with the viewer.
   "src/graph/react/styles/simple/SimpleStyle.css",
   "src/graph/react/styles/simple/SimpleDetailPanel.css",
+  // Spike (experimental branch only): the standalone viewer offers every style.
+  "src/graph/react/styles/experimental/ExperimentalStyle.css",
   "src/standalone/standalone.css",
 ];

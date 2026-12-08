@@ -1,0 +1,269 @@
+// Experimental flowchart branch only: a fork of the simple style's node components.
+import React from "react";
+import { Handle, Position } from "@xyflow/react";
+import type {
+  GraphNodeData,
+  NodeValidationSummary,
+  PipeStatus,
+  SimpleNodePayload,
+} from "@graph/types";
+import {
+  NODE_TYPE_EXPERIMENTAL_DECISION,
+  NODE_TYPE_EXPERIMENTAL_FRAME,
+  NODE_TYPE_EXPERIMENTAL_STEP,
+  NODE_TYPE_EXPERIMENTAL_TERMINAL,
+} from "@graph/types";
+import { STEP_CATEGORY_WORDS } from "@graph/styles/experimental/experimentalStyle";
+import { CATEGORY_ICONS, Icon, STATUS_ICONS, STATUS_LABELS } from "./experimentalIcons";
+import { NodeValidationBadge, validationRingClass } from "../../nodes/NodeValidationBadge";
+
+const EXPAND_ICON = (
+  <Icon size={12}>
+    <polyline points="15 3 21 3 21 9" />
+    <polyline points="9 21 3 21 3 15" />
+    <line x1="21" y1="3" x2="14" y2="10" />
+    <line x1="3" y1="21" x2="10" y2="14" />
+  </Icon>
+);
+
+const COLLAPSE_ICON = (
+  <Icon size={12}>
+    <polyline points="4 14 10 14 10 20" />
+    <polyline points="20 10 14 10 14 4" />
+    <line x1="14" y1="10" x2="21" y2="3" />
+    <line x1="3" y1="21" x2="10" y2="14" />
+  </Icon>
+);
+
+// ─── Run status ─────────────────────────────────────────────────────────────
+
+/** The run status mark a step shows once the method has run; nothing in a static graph. */
+function StatusMark({ status, graphMode }: { status: PipeStatus; graphMode?: string }) {
+  if (graphMode === "static") return null;
+  return (
+    <span
+      className={`experimental-status experimental-status--${status}`}
+      title={STATUS_LABELS[status]}
+      aria-label={STATUS_LABELS[status]}
+    >
+      <Icon size={11}>{STATUS_ICONS[status]}</Icon>
+    </span>
+  );
+}
+
+// ─── Shared wrapper pieces ──────────────────────────────────────────────────
+
+interface SimpleRFNodeProps {
+  data: GraphNodeData;
+  sourcePosition?: Position;
+  targetPosition?: Position;
+}
+
+function Handles({
+  sourcePosition = Position.Right,
+  targetPosition = Position.Left,
+  children,
+}: {
+  sourcePosition?: Position;
+  targetPosition?: Position;
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <Handle type="target" position={targetPosition} className="experimental-handle" />
+      {children}
+      <Handle type="source" position={sourcePosition} className="experimental-handle" />
+    </>
+  );
+}
+
+function ValidationMark({
+  validation,
+  onClick,
+}: {
+  validation?: NodeValidationSummary;
+  onClick?: () => void;
+}) {
+  return validation ? <NodeValidationBadge validation={validation} onClick={onClick} /> : null;
+}
+
+function payloadOf<K extends SimpleNodePayload["kind"]>(
+  data: GraphNodeData,
+  kinds: readonly K[],
+): Extract<SimpleNodePayload, { kind: K }> | null {
+  const simple = data.simple;
+  if (!simple || !(kinds as readonly string[]).includes(simple.kind)) return null;
+  return simple as Extract<SimpleNodePayload, { kind: K }>;
+}
+
+// ─── Step ───────────────────────────────────────────────────────────────────
+
+/** A step: what the pipe does, in its author's words, with a plain category word. */
+export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
+  const step = payloadOf(data, ["step"] as const);
+  if (!step) return null;
+  const statusClass = step.graphMode !== "static" ? ` experimental-step--${step.status}` : "";
+  return (
+    <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
+      <div
+        className={`experimental-step experimental-step--${step.category}${statusClass}${validationRingClass(data.validation)}`}
+      >
+        <div className="experimental-step-header">
+          <span className="experimental-step-category">
+            <Icon>{CATEGORY_ICONS[step.category]}</Icon>
+            {STEP_CATEGORY_WORDS[step.category]}
+          </span>
+          <StatusMark status={step.status} graphMode={step.graphMode} />
+          <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
+        </div>
+        <div
+          className="experimental-step-title"
+          title={step.title}
+          style={{
+            fontSize: step.titleFit.fontPx,
+            lineHeight: `${step.titleFit.lineHeightPx}px`,
+            WebkitLineClamp: step.titleFit.maxLines,
+          }}
+        >
+          {step.title}
+        </div>
+        {step.forEach && (
+          <span className="experimental-step-foreach">
+            <Icon size={11}>{CATEGORY_ICONS.repeat}</Icon>
+            {step.forEach}
+          </span>
+        )}
+        {step.innerStepCount !== undefined && (
+          <button
+            type="button"
+            className="experimental-step-open"
+            title="Show the steps inside (alt/option: only this one)"
+            onClick={(event) => {
+              event.stopPropagation();
+              step.onExpand?.({ soloMode: event.altKey });
+            }}
+            disabled={!step.onExpand}
+          >
+            {EXPAND_ICON}
+            {step.innerStepCount === 1 ? "1 step inside" : `${step.innerStepCount} steps inside`}
+          </button>
+        )}
+      </div>
+    </Handles>
+  );
+}
+
+// ─── Input and output ───────────────────────────────────────────────────────
+
+/** The document shape's outline: a page whose foot is a wave. Stretched to the node. */
+const DOCUMENT_PATH = "M1 1 H99 V84 C80 98 62 74 44 86 C28 96 14 96 1 88 Z";
+
+function DocumentShape({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d={DOCUMENT_PATH} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/** A method input or final output: a document, stacked when it is a list. */
+export function SimpleTerminalNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
+  const terminal = payloadOf(data, ["input", "output"] as const);
+  if (!terminal) return null;
+  return (
+    <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
+      <div
+        className={`experimental-terminal experimental-terminal--${terminal.kind}${terminal.isList ? " experimental-terminal--list" : ""}`}
+      >
+        {terminal.isList && (
+          <>
+            <DocumentShape className="experimental-terminal-shape experimental-terminal-shape--back2" />
+            <DocumentShape className="experimental-terminal-shape experimental-terminal-shape--back1" />
+          </>
+        )}
+        <DocumentShape className="experimental-terminal-shape" />
+        <div className="experimental-terminal-text">
+          <span className="experimental-terminal-title" title={terminal.title}>
+            {terminal.title}
+          </span>
+          {terminal.subtitle && (
+            <span className="experimental-terminal-subtitle">{terminal.subtitle}</span>
+          )}
+        </div>
+      </div>
+    </Handles>
+  );
+}
+
+// ─── Decision ───────────────────────────────────────────────────────────────
+
+/** A decision: a diamond carrying what the condition decides; its arrows carry the outcomes. */
+export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
+  const decision = payloadOf(data, ["decision"] as const);
+  if (!decision) return null;
+  const statusClass =
+    decision.graphMode !== "static" ? ` experimental-decision--${decision.status}` : "";
+  return (
+    <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
+      <div className={`experimental-decision${statusClass}${validationRingClass(data.validation)}`}>
+        <svg
+          className="experimental-decision-shape"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M50 1 L99 50 L50 99 L1 50 Z" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className="experimental-decision-text" title={decision.title}>
+          {decision.title}
+        </div>
+        <div className="experimental-decision-marks">
+          <StatusMark status={decision.status} graphMode={decision.graphMode} />
+          <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
+        </div>
+      </div>
+    </Handles>
+  );
+}
+
+// ─── "For each" frame ───────────────────────────────────────────────────────
+
+/** A batch whose branch has several steps: a light frame titled by the batch's activity, else "for each", with a stack behind it. */
+export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
+  const frame = payloadOf(data, ["frame"] as const);
+  if (!frame) return null;
+  return (
+    <div className={`experimental-frame${validationRingClass(data.validation)}`}>
+      <div className="experimental-frame-header">
+        <span className="experimental-frame-title" title={frame.title}>
+          <Icon size={12}>{CATEGORY_ICONS.repeat}</Icon>
+          <span className="experimental-frame-title-text">{frame.title}</span>
+        </span>
+        <StatusMark status={frame.status} graphMode={frame.graphMode} />
+        <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
+        {frame.onFold && (
+          <button
+            type="button"
+            className="experimental-frame-fold"
+            title="Fold into one step (alt/option: only this one)"
+            aria-label="Fold into one step"
+            onClick={(event) => {
+              event.stopPropagation();
+              frame.onFold?.({ soloMode: event.altKey });
+            }}
+          >
+            {COLLAPSE_ICON}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Stable reference — registered once in GraphViewer's module-level node types.
+export const experimentalNodeTypes = {
+  [NODE_TYPE_EXPERIMENTAL_STEP]: SimpleStepNode,
+  [NODE_TYPE_EXPERIMENTAL_TERMINAL]: SimpleTerminalNode,
+  [NODE_TYPE_EXPERIMENTAL_DECISION]: SimpleDecisionNode,
+  [NODE_TYPE_EXPERIMENTAL_FRAME]: SimpleFrameNode,
+};

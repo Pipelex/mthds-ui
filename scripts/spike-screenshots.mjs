@@ -7,6 +7,10 @@
 //
 //   node scripts/spike-screenshots.mjs --out <dir> [--url <storybook>]
 //     [--directions TB,LR] [--themes light,dark] [--stories <id>,<id>]
+//     [--style <name>]
+//
+// `--style` picks a graph style by its name in the style menu ("Simple",
+// "Experimental"), as a reader picks it; without it, the story's own style.
 //
 // The direction and the theme are set with the graph toolbar's own buttons,
 // as a reader sets them.
@@ -45,6 +49,7 @@ function parseArgs(argv) {
     else if (key === "--directions") args.directions = value.split(",");
     else if (key === "--themes") args.themes = value.split(",");
     else if (key === "--stories") args.stories = value.split(",");
+    else if (key === "--style") args.style = value;
     else throw new Error(`unknown option ${key}`);
   }
   if (!args.out) throw new Error("--out <dir> is required");
@@ -71,6 +76,11 @@ try {
         await page.waitForSelector(".react-flow__node", { timeout: 20000 });
         // The first layout is asynchronous: a toggle pressed before it lands is lost.
         await page.waitForTimeout(1500);
+        if (args.style) {
+          await page.locator(".graph-toolbar-style > button").click();
+          await page.getByRole("menuitemradio", { name: new RegExp(`^${args.style}`) }).click();
+          await page.waitForTimeout(1500);
+        }
         // The direction is set the way a reader sets it, with the toolbar's
         // toggle, whose label names the direction it switches to.
         const toHorizontal = page.getByRole("button", { name: "Switch to horizontal layout" });

@@ -98,6 +98,11 @@ export const NODE_TYPE_SIMPLE_STEP = "simpleStep" as const;
 export const NODE_TYPE_SIMPLE_TERMINAL = "simpleTerminal" as const;
 export const NODE_TYPE_SIMPLE_DECISION = "simpleDecision" as const;
 export const NODE_TYPE_SIMPLE_FRAME = "simpleFrame" as const;
+/** Spike (experimental branch only): the experimental style's node types, forked from the simple style's. */
+export const NODE_TYPE_EXPERIMENTAL_STEP = "experimentalStep" as const;
+export const NODE_TYPE_EXPERIMENTAL_TERMINAL = "experimentalTerminal" as const;
+export const NODE_TYPE_EXPERIMENTAL_DECISION = "experimentalDecision" as const;
+export const NODE_TYPE_EXPERIMENTAL_FRAME = "experimentalFrame" as const;
 
 /**
  * The edge type that draws an edge along the route the layout computed for it

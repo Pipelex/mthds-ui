@@ -11,6 +11,11 @@ import { applyControllers } from "@graph/graphControllers";
 import type { ControllerRect } from "@graph/graphControllers";
 import { applySimpleFrames, projectSimpleGraph, simpleDefaultFolds } from "./simpleStyle";
 import type { SimpleValueFlow } from "./simpleStyle";
+import {
+  applyExperimentalFrames,
+  experimentalDefaultFolds,
+  projectExperimentalGraph,
+} from "./experimental/experimentalStyle";
 
 /** What a style's projection receives: the dataflow graph after the folds, for one spec. */
 export interface StyleProjectionArgs {
@@ -70,8 +75,7 @@ export interface GraphStylePipeline {
   frame(args: StyleFrameArgs): { nodes: GraphNode[]; edges: GraphEdge[] };
 }
 
-// The simple style's pipeline, shared with the experimental style until an
-// experiment forks a piece of it.
+// The simple style's pipeline.
 const SIMPLE_PIPELINE: GraphStylePipeline = {
   defaultFolds: simpleDefaultFolds,
   project: ({ graphspec, nodes, analysis, rawAnalysis }) =>
@@ -113,5 +117,24 @@ export const GRAPH_STYLE_PIPELINES: Record<GraphStyleId, GraphStylePipeline> = {
   },
   [GRAPH_STYLE.SIMPLE]: SIMPLE_PIPELINE,
   // Starts as the simple style's; an experiment replaces whichever piece it changes.
-  [GRAPH_STYLE.EXPERIMENTAL]: { ...SIMPLE_PIPELINE },
+  // Spike (experimental branch only): the experimental style's own fork of
+  // the simple style's pipeline.
+  [GRAPH_STYLE.EXPERIMENTAL]: {
+    defaultFolds: experimentalDefaultFolds,
+    project: ({ graphspec, nodes, analysis, rawAnalysis }) =>
+      analysis && rawAnalysis
+        ? projectExperimentalGraph({ graphspec, nodes, analysis, rawAnalysis })
+        : { nodes: [], edges: [], analysis: null },
+    frame: (args) =>
+      args.graphspec && args.analysis
+        ? applyExperimentalFrames({
+            nodes: args.nodes,
+            edges: args.edges,
+            graphspec: args.graphspec,
+            analysis: args.analysis,
+            controllerPositions: args.controllerPositions,
+            onToggleFold: args.onToggleFold,
+          })
+        : { nodes: args.nodes, edges: args.edges },
+  },
 };

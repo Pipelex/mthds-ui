@@ -27,6 +27,10 @@ import {
   NODE_TYPE_SIMPLE_FRAME,
   NODE_TYPE_SIMPLE_STEP,
   NODE_TYPE_SIMPLE_TERMINAL,
+  NODE_TYPE_EXPERIMENTAL_DECISION,
+  NODE_TYPE_EXPERIMENTAL_FRAME,
+  NODE_TYPE_EXPERIMENTAL_STEP,
+  NODE_TYPE_EXPERIMENTAL_TERMINAL,
   isDryGraphSpec,
   isPluralMultiplicity,
   isStaticGraphSpec,
@@ -264,6 +268,23 @@ export interface SimpleDetailInput {
  * What the panel says about a node or an arrow of the simple style, or null
  * when the target is not one the style drew.
  */
+
+/**
+ * Spike (experimental branch only): the simple node type a node stands for.
+ * The experimental style draws its own node types and, until it needs a panel
+ * of its own, shares this one, so its nodes read as the simple ones they fork.
+ */
+const SIMPLE_TYPE_OF_EXPERIMENTAL: Record<string, string> = {
+  [NODE_TYPE_EXPERIMENTAL_STEP]: NODE_TYPE_SIMPLE_STEP,
+  [NODE_TYPE_EXPERIMENTAL_TERMINAL]: NODE_TYPE_SIMPLE_TERMINAL,
+  [NODE_TYPE_EXPERIMENTAL_DECISION]: NODE_TYPE_SIMPLE_DECISION,
+  [NODE_TYPE_EXPERIMENTAL_FRAME]: NODE_TYPE_SIMPLE_FRAME,
+};
+
+function simpleTypeOf(node: { type?: string }): string | undefined {
+  return (node.type && SIMPLE_TYPE_OF_EXPERIMENTAL[node.type]) || node.type;
+}
+
 export function buildSimpleNodeDetail(
   input: SimpleDetailInput,
   target: SimpleDetailTarget,
@@ -276,7 +297,7 @@ export function buildSimpleNodeDetail(
   const isDry = isDryGraphSpec(graphspec);
   const finalOutputs = new Set(
     nodes
-      .filter((n) => n.type === NODE_TYPE_SIMPLE_TERMINAL && n.data.stuffRole === "output")
+      .filter((n) => simpleTypeOf(n) === NODE_TYPE_SIMPLE_TERMINAL && n.data.stuffRole === "output")
       .map((n) => n.data.stuffDigest)
       .filter((digest): digest is string => digest !== undefined),
   );
@@ -379,7 +400,7 @@ export function buildSimpleNodeDetail(
   if (!node) return null;
   const simple = node.data.simple;
 
-  if (node.type === NODE_TYPE_SIMPLE_TERMINAL) {
+  if (simpleTypeOf(node) === NODE_TYPE_SIMPLE_TERMINAL) {
     const digest = node.data.stuffDigest;
     const located = digest ? valueOfDigest(digest, node.id) : null;
     if (!located) return null;
@@ -398,7 +419,7 @@ export function buildSimpleNodeDetail(
   const spec = specById.get(node.id);
   if (!spec) return null;
 
-  if (node.type === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
+  if (simpleTypeOf(node) === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
     const detail: SimpleStepDetail = {
       ...base(node, spec, simple.title),
       kind: "step",
@@ -426,7 +447,7 @@ export function buildSimpleNodeDetail(
     return detail;
   }
 
-  if (node.type === NODE_TYPE_SIMPLE_DECISION && simple?.kind === "decision") {
+  if (simpleTypeOf(node) === NODE_TYPE_SIMPLE_DECISION && simple?.kind === "decision") {
     const decisionRuns = runSpecs(node.id);
     return {
       ...base(node, spec, simple.title),
@@ -443,7 +464,7 @@ export function buildSimpleNodeDetail(
     };
   }
 
-  if (node.type === NODE_TYPE_SIMPLE_FRAME && simple?.kind === "frame") {
+  if (simpleTypeOf(node) === NODE_TYPE_SIMPLE_FRAME && simple?.kind === "frame") {
     const detail: SimpleFrameDetail = {
       ...base(node, spec, simple.title),
       kind: "frame",
@@ -467,7 +488,7 @@ export function buildSimpleNodeDetail(
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 function linkKind(node: Pick<GraphNode, "type" | "data">): SimpleLinkKind {
-  switch (node.type) {
+  switch (simpleTypeOf(node)) {
     case NODE_TYPE_SIMPLE_TERMINAL:
       return node.data.stuffRole === "output" ? "output" : "input";
     case NODE_TYPE_SIMPLE_DECISION:
