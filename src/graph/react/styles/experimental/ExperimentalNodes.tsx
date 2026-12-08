@@ -31,7 +31,7 @@ import {
   TaskIcon,
   VerdictChips,
 } from "./experimentalMarkIcons";
-import { NodeValidationBadge, validationRingClass } from "../../nodes/NodeValidationBadge";
+import { NodeValidationBadge, validationRingClass } from "@graph/react/nodes/NodeValidationBadge";
 
 const EXPAND_ICON = (
   <Icon size={12}>
@@ -130,6 +130,8 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
         >
           <span className="experimental-dot-mark" aria-hidden="true" />
           <span className="experimental-dot-label">{step.title}</span>
+          <StatusMark status={step.status} graphMode={step.graphMode} />
+          <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
       </Handles>
     );

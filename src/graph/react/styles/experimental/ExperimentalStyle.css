@@ -272,7 +272,11 @@
 }
 /* The tint goes over the opaque fill so stacked pages hide what is behind them. */
 .experimental-terminal > .experimental-terminal-shape:not([class*="--back"]) path {
-  fill: color-mix(in srgb, var(--experimental-terminal-stroke) 9%, var(--experimental-terminal-fill));
+  fill: color-mix(
+    in srgb,
+    var(--experimental-terminal-stroke) 9%,
+    var(--experimental-terminal-fill)
+  );
 }
 .experimental-terminal--output > .experimental-terminal-shape:not([class*="--back"]) path {
   stroke-width: 2px;
@@ -467,13 +471,16 @@
 }
 
 /* The subject's thread: the subject's colour on every value and step derived from it. */
-.experimental-step--thread {
+/* Never over a failure: a failed step or decision keeps its failed colour on the thread. */
+.experimental-step--thread:not(.experimental-step--failed) {
   --experimental-step-border: var(--experimental-thread);
 }
 .experimental-terminal--thread {
   --experimental-terminal-stroke: var(--experimental-thread);
 }
-.experimental-decision--thread .experimental-decision-shape path {
+.experimental-decision--thread:not(.experimental-decision--failed)
+  .experimental-decision-shape
+  path {
   stroke: var(--experimental-thread);
 }
 

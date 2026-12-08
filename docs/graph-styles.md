@@ -2,11 +2,11 @@
 
 `GraphViewer` draws a method in one of several styles, picked from a typed registry. The same `GraphSpec` feeds every style; a style only decides how it is drawn.
 
-| Style        | Id             | What it draws                                                                                                                                                                                                                 |
-| ------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Detailed     | `detailed`     | Every pipe with its inputs, outputs and settings: pipe cards, a node for every value, controller groups. The default, and what the viewer drew before styles existed.                                                         |
-| Simple       | `simple`       | The method's steps in plain words: a flowchart for a reader who does not write methods.                                                                                                                                       |
-| Experimental | `experimental` | A working copy of the simple style for trying out changes to the flowchart, on its experimentation branch only. It shares the simple style's projection, frames, node components and panel until an experiment forks a piece. |
+| Style        | Id             | What it draws                                                                                                                                                                                                                      |
+| ------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Detailed     | `detailed`     | Every pipe with its inputs, outputs and settings: pipe cards, a node for every value, controller groups. The default, and what the viewer drew before styles existed.                                                              |
+| Simple       | `simple`       | The method's steps in plain words: a flowchart for a reader who does not write methods.                                                                                                                                            |
+| Experimental | `experimental` | A working copy of the simple style for trying out changes to the flowchart, on its experimentation branch only. It forks the simple style's projection, frames, node components and stylesheet, and still shares its detail panel. |
 
 ## Choosing a style
 

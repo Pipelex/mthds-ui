@@ -8,6 +8,7 @@
 
 import type { GraphEdge, GraphNode, GraphSpec, OutcomeTone } from "@graph/types";
 import {
+  BINDING_STEP_TYPE,
   isOutcomeTone,
   NODE_TYPE_EXPERIMENTAL_DECISION,
   NODE_TYPE_EXPERIMENTAL_STEP,
@@ -25,7 +26,12 @@ import type {
   VerdictMeaning,
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabulary";
-import { simpleStepSize, simpleTerminalSize, simpleTitleFit } from "./experimentalStyle";
+import {
+  simpleDecisionSize,
+  simpleStepSize,
+  simpleTerminalSize,
+  simpleTitleFit,
+} from "./experimentalStyle";
 
 /** What the experimental node components draw on a step, beyond the simple payload. */
 export interface ExperimentalStepMarks {
@@ -130,8 +136,19 @@ export function applyExperimentalMarks(args: {
     if (node.type === NODE_TYPE_EXPERIMENTAL_STEP && simple?.kind === "step") {
       const step = speakingStep(meaning, graphspec, node.id);
       if (!step) return node;
-      const marks = stepMarks(step);
-      const title = step.title.text;
+      // A dot is plumbing only: a step that failed, repeats or holds steps keeps its card,
+      // since the card is what carries the status, the "for each" and the open button.
+      const plumbing =
+        simple.status !== "failed" &&
+        simple.forEach === undefined &&
+        simple.innerStepCount === undefined;
+      const marks = { ...stepMarks(step), dot: stepMarks(step).dot && plumbing };
+      // A binding step is named after its field, and a step with no words of its
+      // own after its code, both by the projection; the meaning model has nothing better.
+      const title =
+        step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
+          ? simple.title
+          : step.title.text;
       data.experimental = marks;
       data.labelText = title;
       data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
@@ -152,6 +169,7 @@ export function applyExperimentalMarks(args: {
       if (simple?.kind === "decision") {
         data.simple = { ...simple, title: step.title.text };
         data.labelText = step.title.text;
+        data.layoutSize = simpleDecisionSize(step.title.text);
       }
       onThreadById.set(node.id, step.onThread);
       return { ...node, data };

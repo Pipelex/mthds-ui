@@ -24,6 +24,9 @@ import type {
   ValueHints,
 } from "@graph/types";
 import { BINDING_STEP_TYPE } from "@graph/types";
+import type { PipeControllerType, PipeOperatorType } from "@graph/types";
+import { resolveNodeBlueprint } from "@graph/graphAnalysis";
+import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import { isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
@@ -155,14 +158,15 @@ export interface MethodMeaning {
 
 // ─── Spec helpers ────────────────────────────────────────────────────────────
 
-const CONTROLLER_TYPES: ReadonlySet<string> = new Set([
+// Typed on construction so a misspelled pipe type fails to compile; read as strings.
+const CONTROLLER_TYPES: ReadonlySet<string> = new Set<PipeControllerType>([
   "PipeSequence",
   "PipeParallel",
   "PipeCondition",
   "PipeBatch",
 ]);
 
-const MODEL_TYPES: ReadonlySet<string> = new Set([
+const MODEL_TYPES: ReadonlySet<string> = new Set<PipeOperatorType>([
   "PipeLLM",
   "PipeExtract",
   "PipeImgGen",
@@ -178,8 +182,7 @@ function inVocabulary<T extends string>(words: readonly T[], value: unknown): va
 }
 
 function blueprintOf(spec: GraphSpec, node: GraphSpecNode): PipeBlueprintUnion | null {
-  if (!node.pipe_code || !node.domain_code) return null;
-  return spec.pipe_registry?.[`${node.domain_code}.${node.pipe_code}`] ?? null;
+  return resolveNodeBlueprint(spec, node) ?? null;
 }
 
 interface Ctx {
@@ -277,6 +280,8 @@ const PROGRESSIVE_EXCEPTIONS: Record<string, string> = {
   making: "make",
   taking: "take",
   writing: "write",
+  creating: "create",
+  recreating: "recreate",
   using: "use",
   choosing: "choose",
   closing: "close",
@@ -348,12 +353,64 @@ const PROGRESSIVE_EXCEPTIONS: Record<string, string> = {
   fulfilling: "fulfil",
   sizing: "size",
   serving: "serve",
+  completing: "complete",
+  deleting: "delete",
+  competing: "compete",
+  inviting: "invite",
+  uniting: "unite",
+  exciting: "excite",
+  rewriting: "rewrite",
+  citing: "cite",
+  pivoting: "pivot",
+  monitoring: "monitor",
 };
 
 /** The doubled final consonants a progressive adds, as in running, planning, setting. */
 const DOUBLED = /([bdgmnprt])\1$/;
-/** Stems that take back their silent e: creat(e), summariz(e), analys(e), solv(e), produc(e). */
-const SILENT_E = /(at|iz|ys|is|v|c|dg|ur|ut|ud|id|ib|uc|ok|in)$/;
+const VOWEL = /[aeiou]/;
+
+/**
+ * Whether a progressive's stem takes back its silent e ("creat" → "create",
+ * "read" → "read"). English does not settle it by rule, so these rules follow
+ * the commonest endings and the exceptions table carries the rest; a word
+ * they cannot place keeps no e, which reads as a typo less often than a
+ * stray e does.
+ */
+function takesSilentE(stem: string): boolean {
+  // A consonant then l, and the clusters that end on a soft sound: handle, judge, merge, force, parse, serve, solve.
+  if (/[bcdfgkpstz]l$/.test(stem)) return true;
+  if (/(dg|rg|rc|rs|ns|ls|lv|rv|nc|ps|[ae]ng)$/.test(stem)) return true;
+  if (/[^aeiouy][^aeiouy]$/.test(stem)) return false;
+  const last = stem[stem.length - 1];
+  const twoVowels = /[aeiou][aeiou][^aeiou]$/.test(stem);
+  switch (last) {
+    case "c":
+    case "v":
+    case "z":
+    case "g":
+      return true;
+    case "s":
+      return !/[^aeiou]us$/.test(stem); // focus, but use, diagnose, increase
+    case "b":
+      return !twoVowels;
+    case "d":
+    case "k":
+    case "m":
+      return !twoVowels; // decide, make, name; read, look, claim
+    case "t":
+      return /[^aeiou][aou]t$/.test(stem); // rate, vote, compute; edit, treat, visit
+    case "n":
+      return /[^aeiou]in$/.test(stem); // define, examine; open, listen, join
+    case "r":
+      return /[^aeiou][aiu]r$/.test(stem) || (/[^aeiou]or$/.test(stem) && stem.length <= 6);
+    case "l":
+      return /[^aeiou][iu]l$/.test(stem) || (/[^aeiou]al$/.test(stem) && stem.length <= 5);
+    case "p":
+      return !twoVowels && stem.length <= 4; // type, shape; develop
+    default:
+      return false;
+  }
+}
 
 /** The infinitive of an English verb in the progressive ("reading" → "read"), or null. */
 export function infinitiveOf(progressive: string): string | null {
@@ -361,15 +418,59 @@ export function infinitiveOf(progressive: string): string | null {
   if (!word.endsWith("ing") || word.length < 5) return null;
   if (Object.hasOwn(PROGRESSIVE_EXCEPTIONS, word)) return PROGRESSIVE_EXCEPTIONS[word];
   const stem = word.slice(0, -3);
-  if (DOUBLED.test(stem)) return stem.slice(0, -1);
+  // "Bring", "string": an -ing word whose stem has no vowel is not a progressive.
+  if (!VOWEL.test(stem.replace(/y$/, ""))) return null;
+  // Running, planning; but add, err and odd keep their double.
+  if (DOUBLED.test(stem)) return stem.length <= 3 ? stem : stem.slice(0, -1);
   if (stem.endsWith("y") || /[aeiouw]$/.test(stem)) return stem;
-  // "-ating", "-izing" and their kin restore their e; "-ain", "-ein" and "-oin"
-  // (explain, rein, join) do not.
-  if (SILENT_E.test(stem) && !/(ai|ei|oi|ee)n$/.test(stem) && !/oo[kc]$/.test(stem)) {
-    return `${stem}e`;
-  }
-  return stem;
+  return takesSilentE(stem) ? `${stem}e` : stem;
 }
+
+/**
+ * The words that may follow a verb opening a description ("Reads the NDA"):
+ * only then is the first word taken as a verb, so "This pipe…", "Analysis
+ * of…" and "Status…" keep their first word.
+ */
+const AFTER_VERB = new Set([
+  "a",
+  "an",
+  "the",
+  "each",
+  "every",
+  "all",
+  "its",
+  "their",
+  "his",
+  "her",
+  "this",
+  "that",
+  "these",
+  "those",
+  "one",
+  "two",
+  "some",
+  "any",
+  "both",
+  "what",
+  "whether",
+  "how",
+  "which",
+  "who",
+  "out",
+  "up",
+  "down",
+  "off",
+  "into",
+  "through",
+  "over",
+  "back",
+  "together",
+  "it",
+  "them",
+  "whatever",
+  "every",
+  "and",
+]);
 
 /** The infinitive of an English verb in the third person ("reads" → "read"), or null. */
 export function infinitiveOfThirdPerson(word: string): string | null {
@@ -377,6 +478,7 @@ export function infinitiveOfThirdPerson(word: string): string | null {
   if (lower.length < 4 || !lower.endsWith("s") || lower.endsWith("ss")) return null;
   const irregular: Record<string, string> = { does: "do", goes: "go", has: "have", is: "be" };
   if (Object.hasOwn(irregular, lower)) return irregular[lower];
+  if (/(us|is)$/.test(lower)) return null; // analysis, status, focus, this
   if (/[^aeiou]ies$/.test(lower)) return `${lower.slice(0, -3)}y`;
   if (/(sses|shes|ches|xes|zzes|oes)$/.test(lower)) return lower.slice(0, -2);
   return lower.slice(0, -1);
@@ -408,12 +510,15 @@ export function stepTitle(
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
     const firstSentence = description.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, "");
+    const second = /^[A-Za-z]+\s+([A-Za-z]+)/.exec(firstSentence)?.[1]?.toLowerCase();
+    const opensWithVerb = second !== undefined && AFTER_VERB.has(second);
     return {
-      text: withInfinitive(firstSentence, infinitiveOfThirdPerson) ?? firstSentence,
+      text:
+        (opensWithVerb && withInfinitive(firstSentence, infinitiveOfThirdPerson)) || firstSentence,
       source: "description",
     };
   }
-  return { text: node.pipe_code ?? node.id, source: "code" };
+  return { text: sentenceCase(humanizeIdentifier(node.pipe_code ?? node.id)), source: "code" };
 }
 
 // ─── Guesses ─────────────────────────────────────────────────────────────────
@@ -558,6 +663,12 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   for (let changed = true; changed; ) {
     changed = false;
     for (const node of spec.nodes) {
+      // Only a step that does the work derives its outputs from its inputs: a
+      // controller's inputs and outputs summarise its steps', so reading the
+      // subject says nothing of what each of its results was made from. Its
+      // results reach the thread through the step that produced them, or the
+      // combine and batch edges below.
+      if (node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) continue;
       if (!node.io.inputs.some((item) => item.digest && thread.has(item.digest))) continue;
       for (const item of node.io.outputs) {
         if (item.digest && !thread.has(item.digest)) {
@@ -737,7 +848,10 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     if (step.isGroup && id !== root?.id) {
       groups[id] = scoreGroup(ctx, steps, id, parentOpen);
     }
-    const open = id === root?.id || (groups[id]?.open.value ?? true);
+    // A condition is always drawn open (the default folds never fold one), so
+    // its branches sit under an open parent whatever it scored.
+    const open =
+      id === root?.id || step.pipeType === "PipeCondition" || (groups[id]?.open.value ?? true);
     for (const child of ctx.children.get(id) ?? []) visit(child, open);
   };
   if (root) visit(root.id, true);

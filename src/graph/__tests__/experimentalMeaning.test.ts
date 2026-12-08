@@ -58,6 +58,22 @@ describe("titles", () => {
     ["Ranking", "rank"],
     ["Looking", "look"],
     ["Searching", "search"],
+    ["Analyzing", "analyze"],
+    ["Adding", "add"],
+    ["Encoding", "encode"],
+    ["Grading", "grade"],
+    ["Completing", "complete"],
+    ["Treating", "treat"],
+    ["Diagnosing", "diagnose"],
+    ["Voting", "vote"],
+    ["Increasing", "increase"],
+    ["Reading", "read"],
+    ["Comparing", "compare"],
+    ["Computing", "compute"],
+    ["Focusing", "focus"],
+    ["Ordering", "order"],
+    ["Opening", "open"],
+    ["Running", "run"],
   ])("turns %s into %s", (progressive, infinitive) => {
     expect(infinitiveOf(progressive)).toBe(infinitive);
   });
@@ -72,6 +88,14 @@ describe("titles", () => {
     ["Fixes", "fix"],
   ])("turns %s into %s", (thirdPerson, infinitive) => {
     expect(infinitiveOfThirdPerson(thirdPerson)).toBe(infinitive);
+  });
+
+  it.each(["Bring", "String"])("leaves %s, which is no progressive", (word) => {
+    expect(infinitiveOf(word)).toBeNull();
+  });
+
+  it.each(["This", "Analysis", "Status", "Focus"])("leaves %s, which is no verb", (word) => {
+    expect(infinitiveOfThirdPerson(word)).toBeNull();
   });
 
   it("titles by action, else the activity in the infinitive, else the description", () => {
@@ -235,6 +259,135 @@ format = "docx"
     expect(standing("file")).toBe("deliverable");
     expect(standing("verdict")).toBe("finding");
     expect(standing("pages")).toBe("working");
+  });
+});
+
+describe("review regressions", () => {
+  it("keeps off the thread a result a sub-method makes from context alone", () => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "lin"
+main_pipe = "run"
+
+[pipe.run]
+type = "PipeSequence"
+description = "Run"
+inputs = { cv = "Document", offer = "Text" }
+output = "Text"
+hints = { stage = "understand" }
+steps = [{ pipe = "inner", result = "criteria" }, { pipe = "use", result = "out" }]
+
+[pipe.inner]
+type = "PipeSequence"
+description = "Inner"
+inputs = { cv = "Document", offer = "Text" }
+output = "Text"
+steps = [{ pipe = "peek", result = "glance" }, { pipe = "list", result = "criteria" }]
+
+[pipe.peek]
+type = "PipeLLM"
+description = "Peek at the CV"
+inputs = { cv = "Document" }
+output = "Text"
+prompt = "Peek at @cv"
+
+[pipe.list]
+type = "PipeLLM"
+description = "List the criteria"
+inputs = { offer = "Text" }
+output = "Text"
+prompt = "List from @offer"
+
+[pipe.use]
+type = "PipeLLM"
+description = "Use the criteria"
+inputs = { criteria = "Text" }
+output = "Text"
+prompt = "Use @criteria"
+`),
+    );
+    expect(step(meaning, "peek").onThread).toBe(true);
+    expect(step(meaning, "list").onThread).toBe(false);
+    expect(step(meaning, "use").onThread).toBe(false);
+  });
+
+  it("lets a small interesting branch open under a condition that scored closed", () => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "cond"
+main_pipe = "main"
+
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { ticket = "Ticket" }
+output = "Text"
+steps = [{ pipe = "route", result = "answer" }]
+
+[concept.Ticket]
+description = "A ticket"
+
+[pipe.route]
+type = "PipeCondition"
+description = "Route the ticket"
+inputs = { ticket = "Ticket" }
+output = "Text"
+expression = "ticket.kind"
+outcomes = { a = "branch_a", b = "branch_b" }
+default_outcome = "fail"
+
+[pipe.branch_a]
+type = "PipeSequence"
+description = "Branch A"
+inputs = { ticket = "Ticket" }
+output = "Text"
+steps = [{ pipe = "a1", result = "x" }, { pipe = "a2", result = "y" }]
+
+[pipe.branch_b]
+type = "PipeSequence"
+description = "Branch B"
+inputs = { ticket = "Ticket" }
+output = "Text"
+steps = [{ pipe = "b1", result = "x" }, { pipe = "b2", result = "y" }]
+
+[pipe.a1]
+type = "PipeLLM"
+description = "Draft A"
+inputs = { ticket = "Ticket" }
+output = "Text"
+prompt = "@ticket"
+hints = { stakes = "high" }
+
+[pipe.a2]
+type = "PipeLLM"
+description = "Finish A"
+inputs = { x = "Text" }
+output = "Text"
+prompt = "@x"
+
+[pipe.b1]
+type = "PipeLLM"
+description = "Draft B"
+inputs = { ticket = "Ticket" }
+output = "Text"
+prompt = "@ticket"
+
+[pipe.b2]
+type = "PipeLLM"
+description = "Finish B"
+inputs = { x = "Text" }
+output = "Text"
+prompt = "@x"
+`),
+    );
+    const branchA = Object.entries(meaning.groups).find(
+      ([id]) => meaning.steps[id]?.pipe?.code === "branch_a",
+    )?.[1];
+    const route = Object.entries(meaning.groups).find(
+      ([id]) => meaning.steps[id]?.pipe?.code === "route",
+    )?.[1];
+    expect(route?.open.value).toBe(false);
+    expect(branchA?.open.value).toBe(true);
   });
 });
 

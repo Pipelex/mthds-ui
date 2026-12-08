@@ -38,6 +38,7 @@ import type {
   GraphSpecNode,
   GraphSpecNodeIoItem,
   NodePipeType,
+  PipeControllerType,
   PipeStatus,
   SimpleNodePayload,
   SimpleTitleFit,
@@ -1333,9 +1334,10 @@ function simpleEdge(
 }
 
 /**
- * The controllers the simple style folds when a graph is first drawn: every
- * sub-method (a sequence) from `SIMPLE_FOLD_DEPTH` levels down. The host's own fold mode
- * still applies on top.
+ * Spike: the controllers the experimental style folds when a graph is first
+ * drawn: every sequence, parallel and batch the meaning model leaves closed
+ * (`meaning.ts`, "Unfolding by interest"), at any depth. A condition is never
+ * folded. The host's own fold mode still applies on top.
  */
 export function experimentalDefaultFolds(
   graphspec: GraphSpec,
@@ -1343,7 +1345,11 @@ export function experimentalDefaultFolds(
 ): Set<string> {
   // Spike: fold what the meaning model leaves closed, unfold where the interest is.
   const meaning = buildMethodMeaning(graphspec);
-  const foldable = new Set(["PipeSequence", "PipeParallel", "PipeBatch"]);
+  const foldable: ReadonlySet<string> = new Set<PipeControllerType>([
+    "PipeSequence",
+    "PipeParallel",
+    "PipeBatch",
+  ]);
   const folded = new Set<string>();
   for (const ctrlId of rawAnalysis.controllerNodeIds) {
     const group = meaning.groups[ctrlId];

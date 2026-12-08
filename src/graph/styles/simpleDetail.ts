@@ -265,11 +265,6 @@ export interface SimpleDetailInput {
 // ─── Building it ────────────────────────────────────────────────────────────
 
 /**
- * What the panel says about a node or an arrow of the simple style, or null
- * when the target is not one the style drew.
- */
-
-/**
  * Spike (experimental branch only): the simple node type a node stands for.
  * The experimental style draws its own node types and, until it needs a panel
  * of its own, shares this one, so its nodes read as the simple ones they fork.
@@ -285,6 +280,10 @@ function simpleTypeOf(node: { type?: string }): string | undefined {
   return (node.type && SIMPLE_TYPE_OF_EXPERIMENTAL[node.type]) || node.type;
 }
 
+/**
+ * What the panel says about a node or an arrow of the simple style, or null
+ * when the target is not one the style drew.
+ */
 export function buildSimpleNodeDetail(
   input: SimpleDetailInput,
   target: SimpleDetailTarget,

@@ -140,7 +140,11 @@ function overlapCount(target: HTMLElement): number {
 function clippedTexts(target: HTMLElement): { text: string; shown: number; needed: number }[] {
   return Array.from(
     target.querySelectorAll<HTMLElement>(
-      ".simple-step-title, .simple-terminal-title, .simple-decision-text",
+      [
+        ".simple-step-title, .simple-terminal-title, .simple-decision-text",
+        // Spike: the experimental style's fork of the same three texts.
+        ".experimental-step-title, .experimental-terminal-title, .experimental-decision-text",
+      ].join(", "),
     ),
   )
     .filter((el) => el.scrollHeight > el.clientHeight + 1)
@@ -157,7 +161,12 @@ function clippedTexts(target: HTMLElement): { text: string; shown: number; neede
 /** What the picture shows, measured from the DOM: the rubric's numbers for this capture. */
 function measure(target: HTMLElement, c: Capture) {
   const zoom = viewportZoom(target);
-  const titleSelector = c.graphStyle === "detailed" ? ".pipe-card-code" : ".simple-step-title";
+  const titleSelector =
+    c.graphStyle === "detailed"
+      ? ".pipe-card-code"
+      : c.graphStyle === "experimental"
+        ? ".experimental-step-title"
+        : ".simple-step-title";
   // A long title is set smaller than the others, so report the full size and the smallest.
   const titleSizes = Array.from(target.querySelectorAll<HTMLElement>(titleSelector)).map((el) =>
     parseFloat(getComputedStyle(el).fontSize),
