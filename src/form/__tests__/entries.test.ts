@@ -19,6 +19,7 @@ import type {
   ExampleSourceQuery,
   FormExample,
   GateRefusal,
+  IntentWord,
   PatternBreach,
   LoadText as CoreLoadText,
   RunField,
@@ -30,6 +31,7 @@ import type {
 } from "@form/index";
 import * as formReact from "@form/react/index";
 import type {
+  AllowUrl,
   AskDocumentPdf,
   AudioPlayerHandle,
   AudioPlayerProps,
@@ -40,6 +42,7 @@ import type {
   ExampleSource,
   FieldEnv,
   FieldStrings,
+  FileKind,
   FillWithExampleProps,
   FilePickerProps,
   FilePickerRequest,
@@ -195,6 +198,15 @@ describe("the ./form entry", () => {
       expect(helper).toBeTypeOf("function");
     }
     expect(form.isCurrencyUnit("EUR")).toBe(true);
+  });
+
+  it("types a field's intent as the client's own word, `webpage` included (kernel 0.50.0)", () => {
+    // `intentOf` returns the `mthds` client's `IntentWord`, which this entry
+    // re-exports, and since `mthds` 0.40.0 that word names `webpage`, so a host
+    // switching over it exhaustively adds the arm.
+    expectTypeOf(form.intentOf).returns.toEqualTypeOf<IntentWord | undefined>();
+    expectTypeOf<"webpage">().toExtend<IntentWord>();
+    expect(form.INTENT_WORDS).toContain("webpage");
   });
 });
 
@@ -409,6 +421,22 @@ describe("the ./form/react entry", () => {
     >();
     for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
       expect(strings.pageLeftFrame).toBeTypeOf("string");
+    }
+  });
+
+  it("carries the file kinds a host offers the link on, and the web page input's strings", () => {
+    // Kernel 0.50.0. `allowUrl` is `true`, `false` or the file kinds the link
+    // is offered on, on `FieldEnv`, which `RunPanel`'s `env` passes through to
+    // every control, and on `MethodForm`. A host supplying a complete
+    // `FieldStrings` adds the two strings of the link-first web page input
+    // (kernel 0.49.0).
+    expectTypeOf<FileKind>().toEqualTypeOf<"image" | "document" | "audio">();
+    expectTypeOf<AllowUrl>().toEqualTypeOf<boolean | readonly FileKind[]>();
+    expectTypeOf<FieldEnv["allowUrl"]>().toEqualTypeOf<AllowUrl | undefined>();
+    expectTypeOf<MethodFormProps["allowUrl"]>().toEqualTypeOf<AllowUrl | undefined>();
+    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
+      expect(strings.uploadFileInstead).toBeTypeOf("string");
+      expect(strings.webpageUrlAria("Source")).toBeTypeOf("string");
     }
   });
 
