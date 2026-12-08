@@ -1,0 +1,200 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import type { GraphNode, GraphSpec } from "@graph/types";
+import {
+  NODE_TYPE_EXPERIMENTAL_BAND,
+  NODE_TYPE_EXPERIMENTAL_JUNCTION,
+  NODE_TYPE_EXPERIMENTAL_STEP,
+} from "@graph/types";
+import { marksOf } from "@graph/styles/experimental/experimentalMarks";
+import { stageBands, type StageBandMarks } from "@graph/styles/experimental/stageBands";
+import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
+import { projectStyle } from "./styleTestUtils";
+
+// Spike (experimental branch only): what the experimental projection draws
+// of the spike methods once the meaning is laid on: a layout step folded into
+// its writer, a combined value's junction, the pulse, and the stage bands.
+
+const ROOT = join(__dirname, "../../../../data/experimental");
+
+function method(name: string): GraphSpec {
+  return buildStaticGraphSpecFromToml(readFileSync(join(ROOT, name, "bundle.mthds"), "utf8")).spec;
+}
+
+function idOf(spec: GraphSpec, pipeCode: string): string {
+  const node = spec.nodes.find((candidate) => candidate.pipe_code === pipeCode);
+  if (!node) throw new Error(`no node for ${pipeCode}`);
+  return node.id;
+}
+
+describe("a layout step drawn as part of its writer", () => {
+  const spec = method("candidate_shortlist");
+  const projected = projectStyle(spec, "experimental");
+  const rank = idOf(spec, "rank_candidates");
+  const print = idOf(spec, "print_shortlist");
+
+  it("drops the layout step and shows its file on the writer", () => {
+    expect(projected.nodes.some((node) => node.id === print)).toBe(false);
+    const writer = projected.nodes.find((node) => node.id === rank) as GraphNode;
+    expect(marksOf(writer.data)).toMatchObject({ kind: "step", fileOut: "xlsx" });
+  });
+
+  it("hands the layout step's arrows and stand-ins to the writer", () => {
+    expect(projected.edges.some((edge) => edge.source === print || edge.target === print)).toBe(
+      false,
+    );
+    expect(
+      projected.edges.some((edge) => edge.source === rank && edge.target.startsWith("stuff_")),
+    ).toBe(true);
+    expect(projected.standIns?.get(print)).toBe(rank);
+  });
+
+  it("leaves a layout step with inputs from elsewhere alone", () => {
+    const deck = method("quarterly_review_deck");
+    const drawn = projectStyle(deck, "experimental").nodes.map((node) => node.id);
+    expect(drawn).toContain(idOf(deck, "print_deck"));
+    expect(drawn).toContain(idOf(deck, "print_appendix"));
+  });
+});
+
+describe("a combined value's junction", () => {
+  const spec = method("quarterly_review_deck");
+  const projected = projectStyle(spec, "experimental");
+  const junctions = projected.nodes.filter((node) => node.type === NODE_TYPE_EXPERIMENTAL_JUNCTION);
+
+  it("routes the three analyses through one junction to the judgement and the deck", () => {
+    expect(junctions).toHaveLength(1);
+    const [junction] = junctions;
+    const into = projected.edges.filter((edge) => edge.target === junction.id);
+    const out = projected.edges.filter((edge) => edge.source === junction.id);
+    expect(into.map((edge) => edge.source).sort()).toEqual(
+      [
+        idOf(spec, "analyse_revenue"),
+        idOf(spec, "analyse_churn"),
+        idOf(spec, "draft_outlook"),
+      ].sort(),
+    );
+    expect(out.map((edge) => edge.target).sort()).toEqual(
+      [idOf(spec, "judge_quarter"), idOf(spec, "print_deck")].sort(),
+    );
+    expect(into.every((edge) => edge.markerEnd === undefined)).toBe(true);
+  });
+
+  it("draws no junction where no combined value fans out", () => {
+    const claim = projectStyle(method("claim_triage"), "experimental");
+    expect(claim.nodes.some((node) => node.type === NODE_TYPE_EXPERIMENTAL_JUNCTION)).toBe(false);
+  });
+});
+
+describe("the pulse", () => {
+  const spec = method("claim_triage");
+  const projected = projectStyle(spec, "experimental");
+
+  it("runs on a decision's branches and the subject's thread only", () => {
+    const decision = idOf(spec, "answer_claim");
+    const branches = projected.edges.filter((edge) => edge.source === decision);
+    expect(branches.length).toBeGreaterThan(0);
+    expect(branches.every((edge) => edge.flowPulse)).toBe(true);
+    const policy = projected.edges.filter((edge) => edge.source === "stuff_input:policy");
+    expect(policy.length).toBeGreaterThan(0);
+    expect(policy.some((edge) => edge.flowPulse)).toBe(false);
+  });
+
+  it("folds each write-and-lay-out branch into one step showing its file", () => {
+    for (const [code, format] of [
+      ["pay_out", "docx"],
+      ["send_adjuster", "pdf"],
+      ["decline_claim", "pdf"],
+    ] as const) {
+      const node = projected.nodes.find((candidate) => candidate.id === idOf(spec, code));
+      expect(node?.type).toBe(NODE_TYPE_EXPERIMENTAL_STEP);
+      expect(marksOf(node?.data ?? {})).toMatchObject({ fileOut: format, stage: "delivery" });
+    }
+  });
+});
+
+describe("the author's spelling", () => {
+  it("writes the NDA as the author does", () => {
+    const projected = projectStyle(method("nda_redline"), "experimental");
+    const titles = projected.nodes.map((node) => node.data.labelText);
+    expect(titles).toContain("NDA");
+    expect(titles).toContain("Read the NDA");
+    expect(titles.some((title) => /\bNda\b/.test(title))).toBe(false);
+  });
+});
+
+/** A laid-out step at a flow position, for the band tests (top to bottom). */
+function laidStep(id: string, y: number, stage: string, onThread = false): GraphNode {
+  return {
+    id,
+    type: NODE_TYPE_EXPERIMENTAL_STEP,
+    position: { x: 0, y },
+    data: {
+      isPipe: true,
+      isStuff: false,
+      labelText: id,
+      _estimatedWidth: 160,
+      _estimatedHeight: 60,
+      experimental: { kind: "step", stage, dot: false, onThread },
+    },
+  };
+}
+
+function bandsOf(nodes: GraphNode[]): StageBandMarks[] {
+  return stageBands(nodes, "y").map((node) => node.data.band as StageBandMarks);
+}
+
+describe("stage bands", () => {
+  it("makes one band per run of rows in one stage, labelled with the stage", () => {
+    const bands = stageBands(
+      [
+        laidStep("a", 0, "intake"),
+        laidStep("b", 100, "analysis"),
+        laidStep("c", 200, "analysis"),
+        laidStep("d", 300, "delivery"),
+      ],
+      "y",
+    );
+    expect(bands.map((band) => (band.data.band as StageBandMarks).label)).toEqual([
+      "Intake",
+      "Analysis",
+      "Delivery",
+    ]);
+    expect(bands.every((band) => band.type === NODE_TYPE_EXPERIMENTAL_BAND)).toBe(true);
+    // Neighbours meet halfway across the gap: 60 is where "a" ends, 100 where "b" starts.
+    expect(bands[1].position.y).toBe(80);
+  });
+
+  it("labels a mixed row by its majority, a thread step counting double", () => {
+    const shifted = (node: GraphNode, x: number) => ({
+      ...node,
+      position: { ...node.position, x },
+    });
+    const bands = bandsOf([
+      laidStep("a", 0, "intake"),
+      laidStep("b", 100, "analysis", true),
+      shifted(laidStep("c", 100, "research"), 200),
+      laidStep("d", 200, "delivery"),
+    ]);
+    expect(bands.map((band) => band.stage)).toEqual(["intake", "analysis", "delivery"]);
+  });
+
+  it("only moves forward along the arc", () => {
+    const bands = bandsOf([
+      laidStep("a", 0, "analysis"),
+      laidStep("b", 100, "judgment"),
+      laidStep("c", 200, "analysis"),
+      laidStep("d", 300, "drafting"),
+    ]);
+    expect(bands.map((band) => band.stage)).toEqual(["analysis", "judgment", "drafting"]);
+  });
+
+  it("draws nothing for a single stage or no staged step", () => {
+    expect(stageBands([laidStep("a", 0, "analysis"), laidStep("b", 100, "analysis")], "y")).toEqual(
+      [],
+    );
+    expect(stageBands([], "y")).toEqual([]);
+  });
+});

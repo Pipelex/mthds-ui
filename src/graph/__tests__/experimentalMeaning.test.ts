@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 
 import type { GraphSpec } from "@graph/types";
 import {
+  authorSpellings,
   buildMethodMeaning,
+  spellAsAuthor,
   infinitiveOf,
   infinitiveOfThirdPerson,
   questionOf,
@@ -495,5 +497,61 @@ describe("one subject leads (drawing v02)", () => {
       ...subjects.slice(1).map(() => "secondary"),
     ]);
     for (const input of subjects) expect(meaning.thread.has(input.digest)).toBe(true);
+  });
+});
+
+describe("write-and-lay-out pairs", () => {
+  it("pairs a layout step with the one step that wrote all it lays out", () => {
+    const claim = methodMeaning("claim_triage");
+    const write = step(claim, "write_payout_letter");
+    const print = step(claim, "print_payout_letter");
+    expect(write.laidOutBy).toBe(print.nodeId);
+    expect(print.laysOut).toBe(write.nodeId);
+    expect(write.fileOut).toBe("docx");
+  });
+
+  it("folds a group that is nothing but the pair, speaking with its file", () => {
+    const claim = methodMeaning("claim_triage");
+    expect(groupOf(claim, "pay_out").open).toMatchObject({ value: false });
+    expect(step(claim, "pay_out")).toMatchObject({ fileOut: "docx", callsModel: true });
+    expect(step(claim, "decline_claim").fileOut).toBe("pdf");
+  });
+
+  it("leaves a layout step reading several steps' results unpaired", () => {
+    const deck = methodMeaning("quarterly_review_deck");
+    expect(step(deck, "print_deck").laysOut).toBeNull();
+    // The figures feed the analyses too, so the appendix is not one gesture with them.
+    expect(step(deck, "print_appendix").laysOut).toBeNull();
+    const nda = methodMeaning("nda_redline");
+    expect(step(nda, "print_redline").laysOut).toBeNull();
+  });
+});
+
+describe("the author's spelling", () => {
+  it("keeps the words the author writes only in capitals", () => {
+    const spellings = authorSpellings(
+      specOf(readFileSync(join(ROOT, "nda_redline", "bundle.mthds"), "utf8")),
+    );
+    expect(spellings.get("nda")).toBe("NDA");
+    expect(spellAsAuthor("Read the nda", spellings)).toBe("Read the NDA");
+    expect(spellAsAuthor("Ndas", spellings)).toBe("NDAs");
+  });
+
+  it("ignores a word the author also writes otherwise", () => {
+    const spec = specOf(`
+domain = "spelling"
+main_pipe = "say"
+
+[pipe.say]
+type = "PipeLLM"
+description = "Says IT twice, then it again, and asks the CV"
+inputs = { cv = "Text" }
+output = "Text"
+prompt = "Say $cv"
+`);
+    const spellings = authorSpellings(spec);
+    expect(spellings.has("it")).toBe(false);
+    expect(spellAsAuthor("Read the cv", spellings)).toBe("Read the CV");
+    expect(spellAsAuthor("Anything", new Map())).toBe("Anything");
   });
 });

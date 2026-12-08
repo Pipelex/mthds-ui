@@ -8,7 +8,8 @@ import { flowingRoutePath } from "@graph/styles/experimental/flowPath";
  * Spike (experimental branch only): the experimental style's arrow. It follows
  * the route the layout computed, as the routed edge does, but draws each
  * sideways jog as an S-curve (`flowingRoutePath`), so branches fan out and
- * merge rather than turning square corners. A pulse travels along it in the
+ * merge rather than turning square corners. On the subject's thread and a
+ * decision's branches (`flowPulse`), a pulse travels along it in the
  * direction of the flow, in the arrow's own colour; the stylesheet stops it
  * under `prefers-reduced-motion` and in the still presentation. Once a node
  * is dragged off its route, the arrow falls back to a free curve.
@@ -75,13 +76,15 @@ export function ExperimentalFlowEdge({
         markerStart={markerStart}
         interactionWidth={interactionWidth}
       />
-      <path
-        className="experimental-flow-pulse"
-        d={path}
-        pathLength={100}
-        style={{ stroke: style?.stroke }}
-        aria-hidden="true"
-      />
+      {data?.flowPulse && (
+        <path
+          className="experimental-flow-pulse"
+          d={path}
+          pathLength={100}
+          style={{ stroke: style?.stroke }}
+          aria-hidden="true"
+        />
+      )}
     </>
   );
 }

@@ -128,6 +128,13 @@ export interface StepMeaning {
   answers: Record<string, ChoiceOptionWords>;
   /** For a step reaching a verdict: whether a condition routes on it, so the condition shows its options. */
   verdictRouted: boolean;
+  /**
+   * For a step that writes what one layout step only lays out as a file: that
+   * layout step's node id. The pair is drawn as one step showing the file.
+   */
+  laidOutBy: string | null;
+  /** For a layout step that only lays out what one step wrote: that step's node id. */
+  laysOut: string | null;
 }
 
 export interface InputMeaning {
@@ -860,6 +867,8 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
             )
           : {},
       verdictRouted: false,
+      laidOutBy: null,
+      laysOut: null,
     };
     if (routed) routedInputs.push({ node, inputName: routed.inputName });
   }
@@ -876,6 +885,9 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     const step = producer ? steps[producer.id] : undefined;
     if (step?.verdict) step.verdictRouted = true;
   }
+
+  // ── A layout step that only lays out what one step wrote is drawn as part of it ──
+  pairWritingWithLayout(ctx, steps, mainOutputDigests);
 
   // ── A batch with no words of its own is titled by the step it runs for each item ──
   for (const step of Object.values(steps)) {
@@ -901,7 +913,68 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   };
   if (root) visit(root.id, true);
 
+  // ── A folded pair speaks as its writing step, with the layout step's file ──
+  for (const group of Object.values(groups)) {
+    if (group.open.value) continue;
+    const direct = (ctx.children.get(group.nodeId) ?? []).map((id) => steps[id]).filter(Boolean);
+    const writer = direct.find((step) => step.laidOutBy !== null);
+    const layout = writer?.laidOutBy ? steps[writer.laidOutBy] : undefined;
+    if (direct.length !== 2 || !writer || !layout || !direct.includes(layout)) continue;
+    const step = steps[group.nodeId];
+    step.fileOut = layout.fileOut;
+    step.callsModel = writer.callsModel;
+    if (step.task.source.from !== "hint") step.task = writer.task;
+    if (step.stage.source.from !== "hint") step.stage = layout.stage;
+  }
+
   return { rootId: root?.id ?? null, steps, inputs, values, groups, thread };
+}
+
+/**
+ * Pair each layout step (`PipeDocGen`) with the step that wrote what it lays
+ * out, when the two are one gesture: every input of the layout step comes from
+ * that one writing step, which calls a model, and nothing else reads what it
+ * wrote. The writing step then shows the layout step's file.
+ */
+function pairWritingWithLayout(
+  ctx: Ctx,
+  steps: Record<string, StepMeaning>,
+  mainOutputDigests: ReadonlySet<string>,
+): void {
+  const isOperator = (node: GraphSpecNode) =>
+    !(node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type));
+  for (const node of ctx.spec.nodes) {
+    if (node.pipe_type !== "PipeDocGen") continue;
+    const layout = steps[node.id];
+    const digests = node.io.inputs.map((item) => item.digest);
+    if (!layout?.fileOut || digests.length === 0 || digests.some((d) => d === undefined)) continue;
+    // Every input comes from one step's outputs: none is a method input or a
+    // controller's combined result.
+    const producerOf = (digest: string | undefined) =>
+      ctx.spec.nodes.find(
+        (candidate) =>
+          isOperator(candidate) && candidate.io.outputs.some((item) => item.digest === digest),
+      )?.id;
+    const producers = new Set(digests.map(producerOf));
+    if (producers.size !== 1 || producers.has(undefined)) continue;
+    const [writerId] = producers as Set<string>;
+    const writer = steps[writerId];
+    const writerNode = ctx.byId.get(writerId);
+    if (!writer?.callsModel || !writerNode) continue;
+    // What the writer wrote is read by the layout step alone: a condition
+    // routing on it, or any other step reading it, keeps the two apart.
+    const written = writerNode.io.outputs.flatMap((item) => (item.digest ? [item.digest] : []));
+    const readByOthers = ctx.spec.nodes.some(
+      (reader) =>
+        reader.id !== node.id &&
+        (isOperator(reader) || reader.pipe_type === "PipeCondition") &&
+        reader.io.inputs.some((item) => item.digest && written.includes(item.digest)),
+    );
+    if (readByOthers || written.some((digest) => mainOutputDigests.has(digest))) continue;
+    writer.laidOutBy = node.id;
+    writer.fileOut = layout.fileOut;
+    layout.laysOut = writerId;
+  }
 }
 
 interface RoutedVerdict {
@@ -1016,12 +1089,67 @@ function scoreGroup(
     add(-2, "only minor steps");
   }
   const focus = group.focus;
+  // A group that is nothing but one step writing and another laying it out is
+  // one gesture: drawn folded, as one step showing the file.
+  const direct = (ctx.children.get(id) ?? []).map((child) => steps[child]).filter(Boolean);
+  const pair =
+    direct.length === 2 &&
+    direct.some((step) => step.laidOutBy !== null && direct.includes(steps[step.laidOutBy]));
   let open: Sourced<boolean>;
   if (focus.source.from === "hint" && focus.value === "key") open = hinted(true);
-  else if (focus.source.from === "hint" && focus.value === "minor") open = hinted(false);
+  else if (pair && focus.source.from !== "hint") {
+    open = guessed(false, "it writes one thing and lays it out as a file");
+  } else if (focus.source.from === "hint" && focus.value === "minor") open = hinted(false);
   else if (interest >= OPEN_THRESHOLD) open = guessed(true, `interest ${interest}`);
   else if (parentOpen && operators.length <= SMALL_GROUP_STEPS && interest >= 1) {
     open = guessed(true, `a small group of interest ${interest} inside an open one`);
   } else open = guessed(false, `interest ${interest}`);
   return { nodeId: id, interest, reasons, open };
+}
+
+// ─── The author's spelling ───────────────────────────────────────────────────
+
+const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity", "action"]);
+
+function proseOf(value: unknown, out: string[], depth = 0): void {
+  if (depth > 8 || value === null || typeof value !== "object") return;
+  for (const [key, child] of Object.entries(value)) {
+    if (typeof child === "string" && PROSE_KEYS.has(key)) out.push(child);
+    else proseOf(child, out, depth + 1);
+  }
+}
+
+/**
+ * The words the author writes in capitals and never otherwise ("NDA", "PDF",
+ * "CV"), read from the method's own prose: its pipes' descriptions, activities
+ * and actions, and its concepts' and fields' descriptions. Keyed by the word in
+ * lower case, so a title made from an identifier ("Nda") can be spelled back.
+ */
+export function authorSpellings(spec: GraphSpec): ReadonlyMap<string, string> {
+  const prose: string[] = [];
+  proseOf(spec.pipe_registry, prose);
+  proseOf(spec.concept_registry, prose);
+  const capitals = new Map<string, string>();
+  const otherwise = new Set<string>();
+  for (const text of prose) {
+    for (const [word] of text.matchAll(/[A-Za-z]+/g)) {
+      const lower = word.toLowerCase();
+      if (word.length >= 2 && word === word.toUpperCase()) capitals.set(lower, word);
+      // A plural in capitals ("CVs") spells its singular.
+      else if (/^[A-Z]{2,}s$/.test(word)) capitals.set(lower.slice(0, -1), word.slice(0, -1));
+      else otherwise.add(lower);
+    }
+  }
+  for (const lower of otherwise) capitals.delete(lower);
+  return capitals;
+}
+
+/** A title with each word the author writes in capitals spelled their way. */
+export function spellAsAuthor(text: string, spellings: ReadonlyMap<string, string>): string {
+  if (spellings.size === 0) return text;
+  return text.replace(/[A-Za-z]+/g, (word) => {
+    const lower = word.toLowerCase();
+    const plural = lower.endsWith("s") ? spellings.get(lower.slice(0, -1)) : undefined;
+    return spellings.get(lower) ?? (plural ? `${plural}s` : word);
+  });
 }

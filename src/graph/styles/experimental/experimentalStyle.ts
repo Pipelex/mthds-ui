@@ -79,6 +79,8 @@ import {
 import { estimateWrap, textWidthPx, type WrapEstimate } from "@graph/styles/textMetrics";
 import { NATIVE_DOMAIN } from "@graph/styles/nativeConcepts";
 import { applyExperimentalMarks } from "./experimentalMarks";
+import { bundleCombinedValues } from "./junctions";
+import { stageBands } from "./stageBands";
 import { buildMethodMeaning } from "./meaning";
 
 // ─── Metrics (keep in sync with SimpleStyle.css) ────────────────────────────
@@ -1265,10 +1267,54 @@ export function projectExperimentalGraph(input: SimpleProjectionInput): SimplePr
     nodes: simpleNodes,
     edges: [...edges.values()],
   });
-
-  return {
+  // A layout step drawn as part of its writer: whatever pointed at it points at the writer.
+  const absorbedInto = (id: string) => marked.absorbed.get(id) ?? id;
+  if (marked.absorbed.size > 0) {
+    for (const [id, standIn] of standIns) standIns.set(id, absorbedInto(standIn));
+    for (const [digest, flow] of valueFlows) {
+      valueFlows.set(digest, {
+        from: unique(flow.from.map(absorbedInto)),
+        to: unique(flow.to.map(absorbedInto)).filter(
+          (id) => !flow.from.map(absorbedInto).includes(id),
+        ),
+      });
+    }
+    for (const [layout, writer] of marked.absorbed) {
+      standIns.set(layout, writer);
+      runs.set(writer, [...(runs.get(writer) ?? [writer]), ...(runs.get(layout) ?? [layout])]);
+      runs.delete(layout);
+    }
+    for (const children of Object.values(containmentTree)) {
+      const kept = children.filter((id) => !marked.absorbed.has(id));
+      children.splice(0, children.length, ...kept);
+    }
+    for (const id of marked.absorbed.keys()) childNodeIds.delete(id);
+  }
+  // A value combined from several branches and read by several steps meets at a junction.
+  const onThread = new Map(
+    marked.nodes.map((node) => [
+      node.id,
+      (node.data.experimental as { onThread?: boolean } | undefined)?.onThread === true,
+    ]),
+  );
+  const bundled = bundleCombinedValues({
+    graphspec,
     nodes: marked.nodes,
     edges: marked.edges,
+    onThread: (id) => onThread.get(id) ?? false,
+  });
+  for (const junction of bundled.junctions) {
+    // Beside the controller combining the value: in the frame that holds it, if any.
+    const frameId = nearestFrame(junction.combinedBy);
+    if (frameId) {
+      containmentTree[frameId].push(junction.id);
+      childNodeIds.add(junction.id);
+    }
+  }
+
+  return {
+    nodes: bundled.nodes,
+    edges: bundled.edges,
     standIns,
     valueFlows,
     runs,
@@ -1384,7 +1430,10 @@ export function applyExperimentalFrames(args: {
     if (node.type === NODE_TYPE_EXPERIMENTAL_FRAME) placeholders.set(node.id, node);
     else content.push(node);
   }
-  if (analysis.controllerNodeIds.size === 0) return { nodes: content, edges };
+  // Spike: the stage bands, read off the laid-out steps before the frames make their positions relative.
+  const side = content[0]?.sourcePosition;
+  const bands = stageBands(content, side === "left" || side === "right" ? "x" : "y");
+  if (analysis.controllerNodeIds.size === 0) return { nodes: [...bands, ...content], edges };
   const groups = buildControllerNodes(graphspec, analysis, content, controllerPositions);
   const frames = groups.map((group): GraphNode => {
     const placeholder = placeholders.get(group.id);
@@ -1400,5 +1449,5 @@ export function applyExperimentalFrames(args: {
       data: { ...(placeholder?.data ?? group.data), simple: withFold },
     };
   });
-  return { nodes: sortParentsFirst([...frames, ...content]), edges };
+  return { nodes: [...bands, ...sortParentsFirst([...frames, ...content])], edges };
 }

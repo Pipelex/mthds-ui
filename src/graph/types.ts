@@ -103,6 +103,10 @@ export const NODE_TYPE_EXPERIMENTAL_STEP = "experimentalStep" as const;
 export const NODE_TYPE_EXPERIMENTAL_TERMINAL = "experimentalTerminal" as const;
 export const NODE_TYPE_EXPERIMENTAL_DECISION = "experimentalDecision" as const;
 export const NODE_TYPE_EXPERIMENTAL_FRAME = "experimentalFrame" as const;
+/** Spike: where the arrows of a value combined from several branches meet before they part again. */
+export const NODE_TYPE_EXPERIMENTAL_JUNCTION = "experimentalJunction" as const;
+/** Spike: a stage band, drawn under the steps of one stage. */
+export const NODE_TYPE_EXPERIMENTAL_BAND = "experimentalBand" as const;
 
 /**
  * The edge type that draws an edge along the route the layout computed for it
@@ -1460,6 +1464,10 @@ export interface GraphNode {
   parentId?: string;
   extent?: "parent";
   selected?: boolean;
+  /** Spike (experimental branch only): a node drawn under the others and never picked, such as a stage band. */
+  zIndex?: number;
+  selectable?: boolean;
+  draggable?: boolean;
 }
 
 export interface GraphEdge {
@@ -1499,6 +1507,11 @@ export interface GraphEdge {
    * outcome. It identifies the branch, where `label` only says it.
    */
   outcomes?: (string | null)[];
+  /**
+   * Spike (experimental branch only): whether the arrow is drawn with a pulse
+   * travelling along it, the subject's thread and a decision's branches.
+   */
+  flowPulse?: boolean;
 }
 
 /** A point in flow coordinates. */

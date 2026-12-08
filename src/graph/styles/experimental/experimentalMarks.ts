@@ -26,6 +26,7 @@ import type {
   VerdictMeaning,
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabulary";
+import { authorSpellings, spellAsAuthor } from "./meaning";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import {
   simpleDecisionSize,
@@ -65,6 +66,7 @@ export interface ExperimentalTerminalMarks {
 
 export interface ExperimentalDecisionMarks {
   kind: "decision";
+  stage: PipeStage | null;
   onThread: boolean;
   routesOnVerdict: boolean;
   /** Whether the diamond holds the question the condition asks, rather than its title. */
@@ -131,8 +133,10 @@ export function applyExperimentalMarks(args: {
   meaning: MethodMeaning;
   nodes: GraphNode[];
   edges: GraphEdge[];
-}): { nodes: GraphNode[]; edges: GraphEdge[] } {
+}): { nodes: GraphNode[]; edges: GraphEdge[]; absorbed: ReadonlyMap<string, string> } {
   const { graphspec, meaning } = args;
+  const spellings = authorSpellings(graphspec);
+  const spell = (text: string) => spellAsAuthor(text, spellings);
   const inputByDigest = new Map(meaning.inputs.map((input) => [input.digest, input]));
   const onThreadById = new Map<string, boolean>();
   const drawnSteps = args.nodes
@@ -159,10 +163,11 @@ export function applyExperimentalMarks(args: {
       const marks = { ...stepped, dot: stepped.dot && plumbing };
       // A binding step is named after its field, and a step with no words of its
       // own after its code, both by the projection; the meaning model has nothing better.
-      const title =
+      const title = spell(
         step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
           ? simple.title
-          : step.title.text;
+          : step.title.text,
+      );
       data.experimental = marks;
       data.labelText = title;
       data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
@@ -177,6 +182,7 @@ export function applyExperimentalMarks(args: {
       if (!step) return node;
       data.experimental = {
         kind: "decision",
+        stage: step.stage.value,
         onThread: step.onThread,
         routesOnVerdict: step.routesOnVerdict !== null,
         asks: step.question !== null,
@@ -184,7 +190,7 @@ export function applyExperimentalMarks(args: {
       if (simple?.kind === "decision") {
         // The diamond asks the condition's question; its title, which names
         // what the branches do as a whole, stays in the detail panel.
-        const text = step.question ?? step.title.text;
+        const text = spell(step.question ?? step.title.text);
         data.simple = { ...simple, title: text };
         data.labelText = text;
         data.layoutSize = simpleDecisionSize(text);
@@ -208,13 +214,36 @@ export function applyExperimentalMarks(args: {
       };
       data.experimental = marks;
       if (simple && (simple.kind === "input" || simple.kind === "output")) {
-        data.layoutSize = terminalLayoutSize(simple.title, simple.subtitle !== undefined, marks);
+        const title = spell(simple.title);
+        data.simple = { ...simple, title };
+        data.labelText = title;
+        data.layoutSize = terminalLayoutSize(title, simple.subtitle !== undefined, marks);
       }
       onThreadById.set(node.id, marks.onThread);
       return { ...node, data };
     }
+    if (simple?.kind === "frame") {
+      const title = spell(simple.title);
+      data.simple = { ...simple, title };
+      data.labelText = title;
+      return { ...node, data };
+    }
     return node;
   });
+
+  // A layout step that only lays out what the step before it wrote is drawn
+  // as part of that step, which shows the file (`laidOutBy` in the meaning model).
+  const drawnIds = new Set(nodes.map((node) => node.id));
+  const absorbed = new Map<string, string>();
+  for (const node of nodes) {
+    const writer =
+      node.type === NODE_TYPE_EXPERIMENTAL_STEP ? meaning.steps[node.id]?.laysOut : null;
+    // Only when every arrow into the layout step comes from its writer.
+    const fed = args.edges.filter((edge) => edge.target === node.id);
+    if (writer && drawnIds.has(writer) && fed.every((edge) => edge.source === writer)) {
+      absorbed.set(node.id, writer);
+    }
+  }
 
   const decisionIds = new Set(
     nodes.filter((node) => node.type === NODE_TYPE_EXPERIMENTAL_DECISION).map((node) => node.id),
@@ -222,7 +251,12 @@ export function applyExperimentalMarks(args: {
   // A decision's arrow answers its question, labelled with the verdict's
   // option, once: a branch with several first steps gets one label, on its first arrow.
   const labelled = new Set<string>();
-  const edges = args.edges.map((edge): GraphEdge => {
+  const kept = args.edges.flatMap((edge): GraphEdge[] => {
+    if (absorbed.get(edge.target) === edge.source) return [];
+    const source = absorbed.get(edge.source);
+    return [source ? { ...edge, source } : edge];
+  });
+  const edges = kept.map((edge): GraphEdge => {
     const next: GraphEdge = { ...edge };
     if (decisionIds.has(edge.source)) {
       const answer = answerLabel(meaning, edge);
@@ -242,6 +276,8 @@ export function applyExperimentalMarks(args: {
         labelled.add(key);
       }
     }
+    // The pulse runs where the eye should follow: a decision's branches and the subject's thread.
+    if (decisionIds.has(edge.source)) next.flowPulse = true;
     const tone = decisionIds.has(edge.source) ? arrowTone(meaning, edge) : null;
     if (tone) {
       const stroke = TONE_STROKE[tone];
@@ -257,10 +293,11 @@ export function applyExperimentalMarks(args: {
         typeof edge.markerEnd === "object"
           ? { ...edge.markerEnd, color: THREAD_STROKE }
           : edge.markerEnd;
+      next.flowPulse = true;
     }
     return next;
   });
-  return { nodes, edges };
+  return { nodes: nodes.filter((node) => !absorbed.has(node.id)), edges, absorbed };
 }
 
 /**

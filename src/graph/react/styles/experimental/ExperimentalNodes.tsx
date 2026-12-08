@@ -8,8 +8,10 @@ import type {
   SimpleNodePayload,
 } from "@graph/types";
 import {
+  NODE_TYPE_EXPERIMENTAL_BAND,
   NODE_TYPE_EXPERIMENTAL_DECISION,
   NODE_TYPE_EXPERIMENTAL_FRAME,
+  NODE_TYPE_EXPERIMENTAL_JUNCTION,
   NODE_TYPE_EXPERIMENTAL_STEP,
   NODE_TYPE_EXPERIMENTAL_TERMINAL,
 } from "@graph/types";
@@ -32,6 +34,8 @@ import {
   VerdictChips,
 } from "./experimentalMarkIcons";
 import { NodeValidationBadge, validationRingClass } from "@graph/react/nodes/NodeValidationBadge";
+import type { JunctionMarks } from "@graph/styles/experimental/junctions";
+import type { StageBandMarks } from "@graph/styles/experimental/stageBands";
 
 const EXPAND_ICON = (
   <Icon size={12}>
@@ -366,8 +370,39 @@ export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
   );
 }
 
+/** Where a combined value's arrows meet before they part (`junctions.ts`). */
+function JunctionNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
+  const marks = data.junction as JunctionMarks | undefined;
+  return (
+    <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
+      <div
+        className={`experimental-junction${marks?.onThread ? " experimental-junction--thread" : ""}`}
+        aria-hidden="true"
+      />
+    </Handles>
+  );
+}
+
+/** A stage band, under the steps of one stage (`stageBands.ts`). */
+function StageBandNode({ data }: SimpleRFNodeProps) {
+  const band = data.band as StageBandMarks | undefined;
+  if (!band) return null;
+  return (
+    <div
+      className={`experimental-band experimental-band--${band.axis === "y" ? "rows" : "columns"}${
+        band.index % 2 === 1 ? " experimental-band--alt" : ""
+      }`}
+      aria-hidden="true"
+    >
+      <span className="experimental-band-label">{band.label}</span>
+    </div>
+  );
+}
+
 // Stable reference — registered once in GraphViewer's module-level node types.
 export const experimentalNodeTypes = {
+  [NODE_TYPE_EXPERIMENTAL_JUNCTION]: JunctionNode,
+  [NODE_TYPE_EXPERIMENTAL_BAND]: StageBandNode,
   [NODE_TYPE_EXPERIMENTAL_STEP]: SimpleStepNode,
   [NODE_TYPE_EXPERIMENTAL_TERMINAL]: SimpleTerminalNode,
   [NODE_TYPE_EXPERIMENTAL_DECISION]: SimpleDecisionNode,
