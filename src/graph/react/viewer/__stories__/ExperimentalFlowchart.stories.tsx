@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { waitFor } from "storybook/test";
 
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
-import { GRAPH_STYLE } from "@graph/types";
+import { GRAPH_STYLE, type GraphSpec } from "@graph/types";
 import { GraphViewer } from "../GraphViewer";
+import { STATIC_CV_SCREENING, STATIC_DEEP_NESTING, STATIC_WIDE_PARALLEL } from "./staticGraphSpec";
 
 // The methods the experimental style is tried on: each written to carry the
 // meaning a flowchart could draw (input roles, value intents, record parts,
@@ -35,6 +36,18 @@ type Story = StoryObj<typeof GraphViewer>;
 
 function graphOf(toml: string) {
   return { graphSpec: buildStaticGraphSpecFromToml(toml).spec };
+}
+
+/**
+ * The same method with its pipe hints removed, so the drawing shows what the
+ * guesses give on their own (D6, D7 of the campaign design).
+ */
+function guessedGraphOf(toml: string) {
+  const spec: GraphSpec = buildStaticGraphSpecFromToml(toml).spec;
+  const registry = Object.fromEntries(
+    Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [ref, { ...pipe, hints: null }]),
+  );
+  return { graphSpec: { ...spec, pipe_registry: registry } as GraphSpec };
 }
 
 /** The graph has drawn at least one node. */
@@ -101,5 +114,49 @@ export const QuarterlyReviewDeck: Story = {
  */
 export const BugReportTriage: Story = {
   args: { ...BASE_ARGS, graph: graphOf(bugReportTriage) },
+  play: playDrawn,
+};
+
+// ─── The same methods, guessed: pipe hints removed ──────────────────────────
+
+export const ClaimTriageGuessed: Story = {
+  args: { ...BASE_ARGS, graph: guessedGraphOf(claimTriage) },
+  play: playDrawn,
+};
+
+export const CandidateShortlistGuessed: Story = {
+  args: { ...BASE_ARGS, graph: guessedGraphOf(candidateShortlist) },
+  play: playDrawn,
+};
+
+export const NdaRedlineGuessed: Story = {
+  args: { ...BASE_ARGS, graph: guessedGraphOf(ndaRedline) },
+  play: playDrawn,
+};
+
+export const QuarterlyReviewDeckGuessed: Story = {
+  args: { ...BASE_ARGS, graph: guessedGraphOf(quarterlyReviewDeck) },
+  play: playDrawn,
+};
+
+export const BugReportTriageGuessed: Story = {
+  args: { ...BASE_ARGS, graph: guessedGraphOf(bugReportTriage) },
+  play: playDrawn,
+};
+
+// ─── Existing fixtures that state no meaning: what the guesses alone give ───
+
+export const FixtureCvScreening: Story = {
+  args: { ...BASE_ARGS, graph: { graphSpec: STATIC_CV_SCREENING } },
+  play: playDrawn,
+};
+
+export const FixtureDeepNesting: Story = {
+  args: { ...BASE_ARGS, graph: { graphSpec: STATIC_DEEP_NESTING } },
+  play: playDrawn,
+};
+
+export const FixtureWideParallel: Story = {
+  args: { ...BASE_ARGS, graph: { graphSpec: STATIC_WIDE_PARALLEL } },
   play: playDrawn,
 };

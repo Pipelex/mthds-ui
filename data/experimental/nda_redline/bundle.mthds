@@ -7,10 +7,12 @@ main_pipe   = "redline_nda"
 [concept.Nda]
 description = "The non-disclosure agreement the counterparty sent"
 refines     = "Document"
+file_formats = ["docx", "pdf"]
 
 [concept.Playbook]
 description = "The legal team's playbook: the positions the company takes on each kind of clause"
 refines     = "Document"
+file_formats = ["pdf", "docx"]
 
 # ─── What the method works out ──────────────────────────────────────────────
 
@@ -56,6 +58,7 @@ unacceptable_count  = { type = "integer", description = "How many clauses are un
 [concept.Redline]
 description = "The NDA with each clause's proposed wording, ready to send back"
 refines     = "Document"
+file_formats = ["docx"]
 
 # ─── The method ─────────────────────────────────────────────────────────────
 
@@ -63,6 +66,7 @@ refines     = "Document"
 type        = "PipeSequence"
 description = "Reads the NDA and the playbook, reviews each clause, decides, and lays the redline out"
 activity    = "Redlining the NDA"
+action      = "Redline the NDA"
 output      = "Redline"
 steps = [
   { pipe = "read_nda", result = "nda_pages" },
@@ -88,6 +92,7 @@ playbook     = { concept = "Playbook", hints = { role = "reference" } }
 type        = "PipeExtract"
 description = "Reads the pages of the NDA"
 activity    = "Reading the NDA"
+action      = "Read the NDA"
 inputs      = { nda = "Nda" }
 output      = "Page[]"
 
@@ -95,12 +100,15 @@ output      = "Page[]"
 type        = "PipeExtract"
 description = "Reads the pages of the playbook"
 activity    = "Reading the playbook"
+action      = "Read the playbook"
 inputs      = { playbook = "Playbook" }
 output      = "Page[]"
 
 [pipe.compose_brief]
 type        = "PipeCompose"
 description = "Puts the deal's facts and the reviewer's request into one brief"
+activity    = "Putting the brief together"
+action      = "Put the brief together"
 inputs      = { counterparty = "Text", deal_value = "Number", request = "Text" }
 output      = "ReviewBrief"
 template    = """
@@ -113,6 +121,8 @@ Reviewer's request: $request
 type        = "PipeLLM"
 description = "Splits the NDA into its clauses, keeping each one's wording"
 activity    = "Finding the clauses"
+action      = "Find the clauses"
+hints       = { stage = "intake", task = "extraction" }
 inputs      = { nda_pages = "Page[]" }
 output      = "Clause[]"
 prompt      = """
@@ -125,6 +135,8 @@ Split this agreement into its clauses, keeping each clause's number, heading and
 type        = "PipeLLM"
 description = "Compares one clause with the playbook's position and proposes better wording when it strays"
 activity    = "Checking a clause against the playbook"
+action      = "Check a clause against the playbook"
+hints       = { task = "comparison" }
 inputs      = { clause = "Clause", playbook_pages = "Page[]", brief = "ReviewBrief" }
 output      = "ClauseFinding"
 prompt      = """
@@ -144,6 +156,8 @@ The playbook:
 type        = "PipeLLM"
 description = "Weighs every clause's finding and decides whether to sign"
 activity    = "Deciding whether to sign"
+action      = "Decide whether to sign"
+hints       = { task = "decision", focus = "key", stakes = "high" }
 inputs      = { findings = "ClauseFinding[]", brief = "ReviewBrief" }
 output      = "NdaReview"
 prompt      = """
@@ -157,6 +171,8 @@ Given these clause findings, decide whether to sign the NDA, negotiate, or refus
 [pipe.compose_cover_note]
 type        = "PipeCompose"
 description = "Writes the one-paragraph note that goes on top of the redline"
+activity    = "Putting the cover note together"
+action      = "Put the cover note together"
 inputs      = { headline = "Text", decision = "Text", counterparty = "Text" }
 output      = "Text"
 template    = """
@@ -167,6 +183,7 @@ To $counterparty — $headline. Our position: $decision. Our proposed wording fo
 type        = "PipeDocGen"
 description = "Lays the cover note, the verdict and every clause's proposed wording out as a Word document"
 activity    = "Laying out the redline"
+action      = "Lay out the redline"
 inputs      = { cover_note = "Text", review = "NdaReview", findings = "ClauseFinding[]" }
 output      = "Redline"
 format      = "docx"

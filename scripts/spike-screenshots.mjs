@@ -25,6 +25,14 @@ const DEFAULT_STORIES = [
   "nda-redline",
   "quarterly-review-deck",
   "bug-report-triage",
+  "claim-triage-guessed",
+  "candidate-shortlist-guessed",
+  "nda-redline-guessed",
+  "quarterly-review-deck-guessed",
+  "bug-report-triage-guessed",
+  "fixture-cv-screening",
+  "fixture-deep-nesting",
+  "fixture-wide-parallel",
 ];
 
 function parseArgs(argv) {
