@@ -70,6 +70,28 @@ export interface GraphStylePipeline {
   frame(args: StyleFrameArgs): { nodes: GraphNode[]; edges: GraphEdge[] };
 }
 
+// The simple style's pipeline, shared with the experimental style until an
+// experiment forks a piece of it.
+const SIMPLE_PIPELINE: GraphStylePipeline = {
+  defaultFolds: simpleDefaultFolds,
+  project: ({ graphspec, nodes, analysis, rawAnalysis }) =>
+    analysis && rawAnalysis
+      ? projectSimpleGraph({ graphspec, nodes, analysis, rawAnalysis })
+      : { nodes: [], edges: [], analysis: null },
+  // Its frames are its own decision, whatever the controllers toggle says.
+  frame: (args) =>
+    args.graphspec && args.analysis
+      ? applySimpleFrames({
+          nodes: args.nodes,
+          edges: args.edges,
+          graphspec: args.graphspec,
+          analysis: args.analysis,
+          controllerPositions: args.controllerPositions,
+          onToggleFold: args.onToggleFold,
+        })
+      : { nodes: args.nodes, edges: args.edges },
+};
+
 export const GRAPH_STYLE_PIPELINES: Record<GraphStyleId, GraphStylePipeline> = {
   // Today's drawing: the dataflow graph as built, framed by controller groups
   // when the viewer shows them.
@@ -89,23 +111,7 @@ export const GRAPH_STYLE_PIPELINES: Record<GraphStyleId, GraphStylePipeline> = {
         args.onToggleFold,
       ),
   },
-  [GRAPH_STYLE.SIMPLE]: {
-    defaultFolds: simpleDefaultFolds,
-    project: ({ graphspec, nodes, analysis, rawAnalysis }) =>
-      analysis && rawAnalysis
-        ? projectSimpleGraph({ graphspec, nodes, analysis, rawAnalysis })
-        : { nodes: [], edges: [], analysis: null },
-    // Its frames are its own decision, whatever the controllers toggle says.
-    frame: (args) =>
-      args.graphspec && args.analysis
-        ? applySimpleFrames({
-            nodes: args.nodes,
-            edges: args.edges,
-            graphspec: args.graphspec,
-            analysis: args.analysis,
-            controllerPositions: args.controllerPositions,
-            onToggleFold: args.onToggleFold,
-          })
-        : { nodes: args.nodes, edges: args.edges },
-  },
+  [GRAPH_STYLE.SIMPLE]: SIMPLE_PIPELINE,
+  // Starts as the simple style's; an experiment replaces whichever piece it changes.
+  [GRAPH_STYLE.EXPERIMENTAL]: { ...SIMPLE_PIPELINE },
 };

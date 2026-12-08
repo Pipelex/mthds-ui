@@ -1025,6 +1025,12 @@ export type ToolbarSide = "left" | "center" | "right";
 export const GRAPH_STYLE = {
   DETAILED: "detailed",
   SIMPLE: "simple",
+  /**
+   * A working copy of `simple` for trying out changes to the flowchart, which
+   * lives on its experimentation branch only. It starts as `simple` and forks
+   * each piece the moment an experiment needs to change it.
+   */
+  EXPERIMENTAL: "experimental",
 } as const;
 
 export type GraphStyleId = (typeof GRAPH_STYLE)[keyof typeof GRAPH_STYLE];

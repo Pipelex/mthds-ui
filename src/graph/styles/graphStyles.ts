@@ -65,10 +65,26 @@ export const GRAPH_STYLES: Record<GraphStyleId, GraphStyleDescriptor> = {
       groupPadding: { x: 20, top: 40, bottom: 16 },
     },
   },
+  [GRAPH_STYLE.EXPERIMENTAL]: {
+    id: GRAPH_STYLE.EXPERIMENTAL,
+    name: "Experimental",
+    description: "A working copy of the simple flowchart, for trying out changes",
+    capabilities: { controllerFrameToggle: false, foldAll: true, valueArrows: true },
+    layout: {
+      nodesep: 28,
+      ranksep: 44,
+      routeEdges: true,
+      groupPadding: { x: 20, top: 40, bottom: 16 },
+    },
+  },
 };
 
 /** Every registered style, in the order the menu lists them. */
-export const GRAPH_STYLE_IDS: readonly GraphStyleId[] = [GRAPH_STYLE.DETAILED, GRAPH_STYLE.SIMPLE];
+export const GRAPH_STYLE_IDS: readonly GraphStyleId[] = [
+  GRAPH_STYLE.DETAILED,
+  GRAPH_STYLE.SIMPLE,
+  GRAPH_STYLE.EXPERIMENTAL,
+];
 
 /**
  * Whether a value names a registered style. For values that cross an untyped

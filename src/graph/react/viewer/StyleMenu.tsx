@@ -39,6 +39,14 @@ const STYLE_ICONS: Record<GraphStyleId, React.ReactElement> = {
       <rect x="13" y="13" width="8" height="8" rx="2" />
     </svg>
   ),
+  // A flask: the flowchart under experiment.
+  [GRAPH_STYLE.EXPERIMENTAL]: (
+    <svg {...ICON_PROPS}>
+      <path d="M9 3h6" />
+      <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />
+      <line x1="7.5" y1="15" x2="16.5" y2="15" />
+    </svg>
+  ),
 };
 
 const CHECK_ICON = (
@@ -63,6 +71,10 @@ export interface StyleMenuEntry {
 export const GRAPH_STYLE_MENU_ENTRIES: Record<GraphStyleId, StyleMenuEntry> = {
   [GRAPH_STYLE.DETAILED]: { ...GRAPH_STYLES[GRAPH_STYLE.DETAILED], icon: STYLE_ICONS.detailed },
   [GRAPH_STYLE.SIMPLE]: { ...GRAPH_STYLES[GRAPH_STYLE.SIMPLE], icon: STYLE_ICONS.simple },
+  [GRAPH_STYLE.EXPERIMENTAL]: {
+    ...GRAPH_STYLES[GRAPH_STYLE.EXPERIMENTAL],
+    icon: STYLE_ICONS.experimental,
+  },
 };
 
 export interface StyleMenuProps<Id extends string> {

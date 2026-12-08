@@ -116,6 +116,8 @@ export const STYLE_DETAIL_PANELS: Record<
 > = {
   [GRAPH_STYLE.DETAILED]: DetailedStylePanel,
   [GRAPH_STYLE.SIMPLE]: SimpleStylePanel,
+  // The experimental style opens the simple style's panel until an experiment forks it.
+  [GRAPH_STYLE.EXPERIMENTAL]: SimpleStylePanel,
 };
 
 // ─── The detailed style's panel ─────────────────────────────────────────────

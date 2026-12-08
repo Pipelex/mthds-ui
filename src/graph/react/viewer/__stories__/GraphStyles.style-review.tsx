@@ -157,7 +157,7 @@ function clippedTexts(target: HTMLElement): { text: string; shown: number; neede
 /** What the picture shows, measured from the DOM: the rubric's numbers for this capture. */
 function measure(target: HTMLElement, c: Capture) {
   const zoom = viewportZoom(target);
-  const titleSelector = c.graphStyle === "simple" ? ".simple-step-title" : ".pipe-card-code";
+  const titleSelector = c.graphStyle === "detailed" ? ".pipe-card-code" : ".simple-step-title";
   // A long title is set smaller than the others, so report the full size and the smallest.
   const titleSizes = Array.from(target.querySelectorAll<HTMLElement>(titleSelector)).map((el) =>
     parseFloat(getComputedStyle(el).fontSize),
