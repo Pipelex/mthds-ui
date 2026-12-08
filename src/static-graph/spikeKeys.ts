@@ -20,64 +20,21 @@ export interface SpikeKey {
   meaning: string;
 }
 
-/** The step stages, in the order a method's arc runs through them. */
-export const PIPE_STAGES = [
-  "intake",
-  "research",
-  "analysis",
-  "judgment",
-  "drafting",
-  "delivery",
-  "review",
-  "support",
-] as const;
-export type PipeStage = (typeof PIPE_STAGES)[number];
+import {
+  FILE_FORMATS,
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
+  type FileFormat,
+  type PipeFocus,
+  type PipeStage,
+  type PipeStakes,
+  type PipeTask,
+} from "@graph/styles/experimental/vocabulary";
 
-export const PIPE_TASKS = [
-  "extraction",
-  "classification",
-  "scoring",
-  "comparison",
-  "decision",
-  "summarization",
-  "writing",
-  "translation",
-  "transformation",
-  "planning",
-  "verification",
-  "ranking",
-  "calculation",
-  "inspection",
-] as const;
-export type PipeTask = (typeof PIPE_TASKS)[number];
-
-export const PIPE_FOCUSES = ["key", "standard", "minor"] as const;
-export type PipeFocus = (typeof PIPE_FOCUSES)[number];
-
-export const PIPE_STAKES = ["high"] as const;
-export type PipeStakes = (typeof PIPE_STAKES)[number];
-
-/** The file format tokens, each standing for its MIME types. */
-export const FILE_FORMATS = [
-  "pdf",
-  "docx",
-  "xlsx",
-  "pptx",
-  "csv",
-  "txt",
-  "md",
-  "html",
-  "png",
-  "jpeg",
-  "webp",
-  "gif",
-  "svg",
-  "mp3",
-  "wav",
-  "m4a",
-  "ogg",
-] as const;
-export type FileFormat = (typeof FILE_FORMATS)[number];
+export { FILE_FORMATS, PIPE_FOCUSES, PIPE_STAGES, PIPE_STAKES, PIPE_TASKS };
+export type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask };
 
 export const SPIKE_KEYS: readonly SpikeKey[] = [
   {

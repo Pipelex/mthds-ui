@@ -1,0 +1,809 @@
+// ─── The experimental style's meaning model ─────────────────────────────────
+// Experimental flowchart branch only. One pure, React-free pass over a
+// GraphSpec that says what each piece of the method is, so the drawing code
+// only maps facts to visuals. Every answer carries its source: the method's
+// own hint, or the guess and the rule that made it (D7 of the campaign design:
+// guessing comes first, the hint corrects it).
+//
+// For each step: its stage, task, focus and stakes; its title; whether it calls
+// an AI model; whether it lies on the subject's thread; what it produces (a
+// verdict, metrics, evidence, a file). For each input of the method: its role
+// and weight. For each value: its intent, its file formats, and whether it is
+// the deliverable, a finding or working material. For each group: an interest
+// score from what it contains, and whether it opens on a fresh graph.
+
+import type {
+  ChoiceOptionWords,
+  ConceptInfo,
+  GraphSpec,
+  GraphSpecNode,
+  NodePipeType,
+  OutcomeWords,
+  PipeBlueprintUnion,
+  StuffSpecInfo,
+  ValueHints,
+} from "@graph/types";
+import { BINDING_STEP_TYPE } from "@graph/types";
+import { isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
+import type { ConceptLookup } from "@graph/styles/methodWords";
+
+import {
+  FILE_FORMATS,
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
+  type FileFormat,
+  type PipeFocus,
+  type PipeStage,
+  type PipeStakes,
+  type PipeTask,
+} from "./vocabulary";
+
+// ─── Answers and their sources ───────────────────────────────────────────────
+
+/** Where an answer comes from: the method's hint, or a guess and the rule that made it. */
+export type MeaningSource = { from: "hint" } | { from: "guess"; rule: string };
+
+export interface Sourced<T> {
+  value: T;
+  source: MeaningSource;
+}
+
+const hinted = <T>(value: T): Sourced<T> => ({ value, source: { from: "hint" } });
+const guessed = <T>(value: T, rule: string): Sourced<T> => ({
+  value,
+  source: { from: "guess", rule },
+});
+
+// ─── The vocabularies the model answers in ───────────────────────────────────
+
+export const INPUT_ROLES = ["subject", "context", "guidance", "reference", "setting"] as const;
+export type InputRole = (typeof INPUT_ROLES)[number];
+
+/** How much room an input takes on the chart, from its role. */
+export type InputWeight = "primary" | "secondary" | "background";
+
+const WEIGHT_OF_ROLE: Record<InputRole, InputWeight> = {
+  subject: "primary",
+  context: "secondary",
+  guidance: "secondary",
+  reference: "background",
+  setting: "background",
+};
+
+/** What a value is to the reader. */
+export type ValueStanding = "deliverable" | "finding" | "working";
+
+/** Where a step's title comes from. */
+export type TitleSource = "action" | "activity" | "description" | "code";
+
+// ─── What the model says ─────────────────────────────────────────────────────
+
+export interface VerdictMeaning {
+  /** The verdict field of the step's output. */
+  field: string;
+  /** Its options, in their words and tones; empty for a verdict that is not a choice. */
+  options: ChoiceOptionWords[];
+}
+
+export interface StepMeaning {
+  nodeId: string;
+  pipeType: NodePipeType;
+  /** The registry entry, when the spec carries one. */
+  pipe: PipeBlueprintUnion | null;
+  isGroup: boolean;
+  stage: Sourced<PipeStage | null>;
+  task: Sourced<PipeTask | null>;
+  focus: Sourced<PipeFocus>;
+  stakes: Sourced<PipeStakes | null>;
+  title: { text: string; source: TitleSource };
+  /** Whether the step calls an AI model, from its pipe type. */
+  callsModel: boolean;
+  /** Whether it reads a subject input or a value derived from one. */
+  onThread: boolean;
+  verdict: VerdictMeaning | null;
+  /** The fields of its output a reader measures by. */
+  metrics: string[];
+  /** The fields of its output that back its answer up. */
+  evidence: string[];
+  /** The file it produces, by format, when it produces one. */
+  fileOut: FileFormat | null;
+  /** For a condition: the verdict field it routes on, when it routes on one. */
+  routesOnVerdict: string | null;
+  /** For a condition: each outcome's words, by outcome key. */
+  outcomes: Record<string, OutcomeWords>;
+}
+
+export interface InputMeaning {
+  name: string;
+  digest: string;
+  concept: ConceptInfo | null;
+  role: Sourced<InputRole>;
+  weight: InputWeight;
+  intent: string | null;
+  fileFormats: FileFormat[] | null;
+}
+
+export interface ValueMeaning {
+  digest: string;
+  concept: ConceptInfo | null;
+  intent: string | null;
+  fileFormats: FileFormat[] | null;
+  isFile: boolean;
+  standing: Sourced<ValueStanding>;
+  onThread: boolean;
+}
+
+export interface GroupMeaning {
+  nodeId: string;
+  interest: number;
+  /** What made the score, in a few words each, for the detail panel and the tests. */
+  reasons: string[];
+  open: Sourced<boolean>;
+}
+
+export interface MethodMeaning {
+  rootId: string | null;
+  steps: Record<string, StepMeaning>;
+  inputs: InputMeaning[];
+  values: Record<string, ValueMeaning>;
+  groups: Record<string, GroupMeaning>;
+  /** The digests on the subject's thread. */
+  thread: ReadonlySet<string>;
+}
+
+// ─── Spec helpers ────────────────────────────────────────────────────────────
+
+const CONTROLLER_TYPES: ReadonlySet<string> = new Set([
+  "PipeSequence",
+  "PipeParallel",
+  "PipeCondition",
+  "PipeBatch",
+]);
+
+const MODEL_TYPES: ReadonlySet<string> = new Set([
+  "PipeLLM",
+  "PipeExtract",
+  "PipeImgGen",
+  "PipeSearch",
+  "PipeStructure",
+  "PipeJudge",
+  "PipeTranscribe",
+  "PipeSpeechGen",
+]);
+
+function inVocabulary<T extends string>(words: readonly T[], value: unknown): value is T {
+  return typeof value === "string" && (words as readonly string[]).includes(value);
+}
+
+function blueprintOf(spec: GraphSpec, node: GraphSpecNode): PipeBlueprintUnion | null {
+  if (!node.pipe_code || !node.domain_code) return null;
+  return spec.pipe_registry?.[`${node.domain_code}.${node.pipe_code}`] ?? null;
+}
+
+interface Ctx {
+  spec: GraphSpec;
+  lookup: ConceptLookup;
+  byId: Map<string, GraphSpecNode>;
+  children: Map<string, string[]>;
+  parent: Map<string, string>;
+}
+
+/** A concept at its fullest: the registry's entry when it has one. */
+function fullConcept(ctx: Ctx, concept: ConceptInfo | null | undefined): ConceptInfo | null {
+  if (!concept) return null;
+  const ref = `${concept.domain_code}.${concept.code}`;
+  return ctx.spec.concept_registry?.[ref] ?? ctx.lookup(ref) ?? concept;
+}
+
+/** The concepts a concept refines, itself first, as far as the method declares them. */
+function refinementChain(ctx: Ctx, concept: ConceptInfo | null): ConceptInfo[] {
+  const chain: ConceptInfo[] = [];
+  const seen = new Set<string>();
+  let current = concept;
+  while (current && !seen.has(`${current.domain_code}.${current.code}`)) {
+    seen.add(`${current.domain_code}.${current.code}`);
+    chain.push(current);
+    const refines = current.refines;
+    if (!refines) break;
+    const ref = refines.includes(".") ? refines : `${current.domain_code}.${refines}`;
+    const found = ctx.lookup(ref);
+    if (!found && ref.startsWith("native.")) {
+      // A native the method only refines, which no pipe reads or writes.
+      chain.push(nativeStub(ref.slice("native.".length)));
+      break;
+    }
+    current = fullConcept(ctx, found ?? null);
+  }
+  return chain;
+}
+
+/** A concept's intent and file formats, inherited along its refinements. */
+function conceptFacts(
+  ctx: Ctx,
+  concept: ConceptInfo | null,
+): { intent: string | null; fileFormats: FileFormat[] | null } {
+  let intent: string | null = null;
+  let fileFormats: FileFormat[] | null = null;
+  for (const link of refinementChain(ctx, concept)) {
+    intent ??= link.hints?.intent ?? null;
+    fileFormats ??= narrowFormats(link.file_formats);
+  }
+  return { intent, fileFormats };
+}
+
+function nativeStub(code: string): ConceptInfo {
+  return { code, domain_code: "native", description: "", structure_class_name: `${code}Content` };
+}
+
+function narrowFormats(raw: readonly string[] | null | undefined): FileFormat[] | null {
+  const formats = (raw ?? []).filter((token): token is FileFormat =>
+    inVocabulary(FILE_FORMATS, token),
+  );
+  return formats.length > 0 ? formats : null;
+}
+
+/** The fields of a concept whose `part` hint is one of `parts`. */
+function fieldsWithPart(concept: ConceptInfo | null, ...parts: string[]): string[] {
+  return Object.entries(concept?.field_hints ?? {})
+    .filter(([, hints]) => hints.part !== undefined && parts.includes(hints.part))
+    .map(([field]) => field);
+}
+
+function fieldsWithIntent(concept: ConceptInfo | null, ...intents: string[]): string[] {
+  return Object.entries(concept?.field_hints ?? {})
+    .filter(([, hints]) => hints.intent !== undefined && intents.includes(hints.intent))
+    .map(([field]) => field);
+}
+
+function isNative(concept: ConceptInfo | null, ...codes: string[]): boolean {
+  return concept?.domain_code === "native" && codes.includes(concept.code);
+}
+
+/** Working-material natives: what a step reads off a file on the way to the content. */
+const WORKING_NATIVES = ["Page", "TextAndImages", "SearchResult", "Html", "JSON"];
+
+// ─── Titles ──────────────────────────────────────────────────────────────────
+
+/** Infinitives whose progressive the general rules get wrong. */
+const PROGRESSIVE_EXCEPTIONS: Record<string, string> = {
+  being: "be",
+  doing: "do",
+  dying: "die",
+  lying: "lie",
+  seeing: "see",
+  having: "have",
+  making: "make",
+  taking: "take",
+  writing: "write",
+  using: "use",
+  choosing: "choose",
+  closing: "close",
+  giving: "give",
+  coming: "come",
+  scoring: "score",
+  storing: "store",
+  sharing: "share",
+  comparing: "compare",
+  preparing: "prepare",
+  profiling: "profile",
+  describing: "describe",
+  providing: "provide",
+  deciding: "decide",
+  naming: "name",
+  typing: "type",
+  combining: "combine",
+  defining: "define",
+  determining: "determine",
+  examining: "examine",
+  outlining: "outline",
+  refining: "refine",
+  parsing: "parse",
+  phrasing: "phrase",
+  rephrasing: "rephrase",
+  proposing: "propose",
+  composing: "compose",
+  merging: "merge",
+  saving: "save",
+  moving: "move",
+  quoting: "quote",
+  noting: "note",
+  timing: "time",
+  scaling: "scale",
+  titling: "title",
+  styling: "style",
+  handling: "handle",
+  settling: "settle",
+  bundling: "bundle",
+  assembling: "assemble",
+  compiling: "compile",
+  ranking: "rank",
+  triaging: "triage",
+  judging: "judge",
+  arranging: "arrange",
+  changing: "change",
+  charging: "charge",
+  challenging: "challenge",
+  exchanging: "exchange",
+  managing: "manage",
+  staging: "stage",
+  engaging: "engage",
+  imaging: "image",
+  shaping: "shape",
+  reshaping: "reshape",
+  scraping: "scrape",
+  capturing: "capture",
+  structuring: "structure",
+  measuring: "measure",
+  featuring: "feature",
+  picturing: "picture",
+  ensuring: "ensure",
+  securing: "secure",
+  distilling: "distil",
+  labelling: "label",
+  modelling: "model",
+  travelling: "travel",
+  cancelling: "cancel",
+  fulfilling: "fulfil",
+  sizing: "size",
+  serving: "serve",
+};
+
+/** The doubled final consonants a progressive adds, as in running, planning, setting. */
+const DOUBLED = /([bdgmnprt])\1$/;
+/** Stems that take back their silent e: creat(e), summariz(e), analys(e), solv(e), produc(e). */
+const SILENT_E = /(at|iz|ys|is|v|c|dg|ur|ut|ud|id|ib|uc|ok|in)$/;
+
+/** The infinitive of an English verb in the progressive ("reading" → "read"), or null. */
+export function infinitiveOf(progressive: string): string | null {
+  const word = progressive.toLowerCase();
+  if (!word.endsWith("ing") || word.length < 5) return null;
+  if (Object.hasOwn(PROGRESSIVE_EXCEPTIONS, word)) return PROGRESSIVE_EXCEPTIONS[word];
+  const stem = word.slice(0, -3);
+  if (DOUBLED.test(stem)) return stem.slice(0, -1);
+  if (stem.endsWith("y") || /[aeiouw]$/.test(stem)) return stem;
+  // "-ating", "-izing" and their kin restore their e; "-ain", "-ein" and "-oin"
+  // (explain, rein, join) do not.
+  if (SILENT_E.test(stem) && !/(ai|ei|oi|ee)n$/.test(stem) && !/oo[kc]$/.test(stem)) {
+    return `${stem}e`;
+  }
+  return stem;
+}
+
+/** The infinitive of an English verb in the third person ("reads" → "read"), or null. */
+export function infinitiveOfThirdPerson(word: string): string | null {
+  const lower = word.toLowerCase();
+  if (lower.length < 4 || !lower.endsWith("s") || lower.endsWith("ss")) return null;
+  const irregular: Record<string, string> = { does: "do", goes: "go", has: "have", is: "be" };
+  if (Object.hasOwn(irregular, lower)) return irregular[lower];
+  if (/[^aeiou]ies$/.test(lower)) return `${lower.slice(0, -3)}y`;
+  if (/(sses|shes|ches|xes|zzes|oes)$/.test(lower)) return lower.slice(0, -2);
+  return lower.slice(0, -1);
+}
+
+function capitalize(text: string): string {
+  return text.length > 0 ? text[0].toUpperCase() + text.slice(1) : text;
+}
+
+/** Swap the first word of a phrase for its infinitive, or null when it is not a verb form we know. */
+function withInfinitive(phrase: string, convert: (word: string) => string | null): string | null {
+  const match = /^([A-Za-z]+)([^]*)$/.exec(phrase.trim());
+  if (!match) return null;
+  const infinitive = convert(match[1]);
+  return infinitive === null ? null : capitalize(infinitive) + match[2];
+}
+
+/** A step's title: its `action`, else its `activity` in the infinitive (D8), else its description. */
+export function stepTitle(
+  node: GraphSpecNode,
+  pipe: PipeBlueprintUnion | null,
+): { text: string; source: TitleSource } {
+  const action = pipe?.action ?? node.action;
+  if (action) return { text: capitalize(action.trim()), source: "action" };
+  const activity = pipe?.activity ?? node.activity;
+  if (activity) {
+    return { text: withInfinitive(activity, infinitiveOf) ?? activity, source: "activity" };
+  }
+  const description = pipe?.description || node.description;
+  if (description && description !== node.pipe_code) {
+    const firstSentence = description.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, "");
+    return {
+      text: withInfinitive(firstSentence, infinitiveOfThirdPerson) ?? firstSentence,
+      source: "description",
+    };
+  }
+  return { text: node.pipe_code ?? node.id, source: "code" };
+}
+
+// ─── Guesses ─────────────────────────────────────────────────────────────────
+
+interface StepFacts {
+  node: GraphSpecNode;
+  pipe: PipeBlueprintUnion | null;
+  output: ConceptInfo | null;
+  readsReference: boolean;
+  readsImage: boolean;
+  verdictField: string | null;
+  isMainOutput: boolean;
+  /** Whether its output reaches a deliverable: a PipeDocGen step, or the main output. */
+  feedsDelivery: boolean;
+  routesOnVerdict: string | null;
+}
+
+function guessStage(facts: StepFacts): Sourced<PipeStage | null> {
+  const type = facts.node.pipe_type;
+  if (type === BINDING_STEP_TYPE) return guessed("support", "a binding step");
+  if (type === "PipeCompose") return guessed("support", "a PipeCompose step");
+  if (type === "PipeCondition") {
+    return facts.routesOnVerdict
+      ? guessed("judgment", "a condition routing on a verdict")
+      : guessed(null, "a condition routing on no verdict");
+  }
+  if (CONTROLLER_TYPES.has(type)) return guessed(null, "a group");
+  if (facts.verdictField) return guessed("judgment", "its output holds a verdict field");
+  if (type === "PipeDocGen") return guessed("delivery", "a PipeDocGen step");
+  if (type === "PipeSpeechGen") return guessed("delivery", "a PipeSpeechGen step");
+  if (type === "PipeSearch") return guessed("research", "a PipeSearch step");
+  if (type === "PipeJudge") return guessed("judgment", "a PipeJudge step");
+  if (type === "PipeExtract" || type === "PipeTranscribe") {
+    return facts.readsReference
+      ? guessed("support", "it reads a reference input")
+      : guessed("intake", `a ${type} step`);
+  }
+  if (type === "PipeLLM" || type === "PipeImgGen" || type === "PipeStructure") {
+    const prose =
+      fieldsWithPart(facts.output, "body").length > 0 ||
+      fieldsWithIntent(facts.output, "prose").length > 0;
+    if (facts.isMainOutput) return guessed("drafting", "it writes the main output");
+    if (prose && facts.feedsDelivery) {
+      return guessed("drafting", "it writes prose on the way to a deliverable");
+    }
+    return guessed("analysis", "an AI step with no verdict or deliverable in its output");
+  }
+  return guessed("analysis", `a ${type} step`);
+}
+
+function guessTask(facts: StepFacts): Sourced<PipeTask | null> {
+  const type = facts.node.pipe_type;
+  if (type !== "PipeLLM" && type !== "PipeStructure") {
+    return guessed(null, "the pipe type says what it does");
+  }
+  const output = facts.output;
+  if (facts.verdictField) return guessed("decision", "its output holds a verdict");
+  if (isNative(output, "Choice", "YesNo"))
+    return guessed("classification", "a Choice or YesNo out");
+  if (facts.readsImage) return guessed("inspection", "it reads an image");
+  if (fieldsWithPart(output, "body").length > 0 || fieldsWithIntent(output, "prose").length > 0) {
+    return guessed("writing", "its output holds a body or prose field");
+  }
+  if (isNative(output, "Rating") || fieldsWithIntent(output, "rating").length > 0) {
+    return guessed("scoring", "its output holds a rating");
+  }
+  if (fieldsWithPart(output, "summary").length > 0) {
+    return guessed("summarization", "its output holds a summary field");
+  }
+  if (isNative(output, "Text", "Markdown")) return guessed("writing", "it writes a text");
+  return guessed(null, "nothing in the semantics says which");
+}
+
+function guessFocus(stage: PipeStage | null): Sourced<PipeFocus> {
+  if (stage === "support") return guessed("minor", "a support step");
+  if (stage === "judgment") return guessed("key", "a judgment step");
+  return guessed("standard", "the default");
+}
+
+// ─── The model ───────────────────────────────────────────────────────────────
+
+/** The role a slot's hint gives, narrowed to the vocabulary. */
+function hintedRole(hints: ValueHints | null | undefined): InputRole | null {
+  return inVocabulary(INPUT_ROLES, hints?.role) ? hints.role : null;
+}
+
+/** Compute what each piece of the method is. */
+export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
+  const ctx: Ctx = {
+    spec,
+    lookup: registryConceptLookup(spec.pipe_registry, spec.concept_registry),
+    byId: new Map(spec.nodes.map((node) => [node.id, node])),
+    children: new Map(),
+    parent: new Map(),
+  };
+  for (const edge of spec.edges) {
+    if (edge.kind !== "contains") continue;
+    ctx.parent.set(edge.target, edge.source);
+    ctx.children.set(edge.source, [...(ctx.children.get(edge.source) ?? []), edge.target]);
+  }
+  const root = spec.nodes.find((node) => !ctx.parent.has(node.id)) ?? null;
+  const rootPipe = root ? blueprintOf(spec, root) : null;
+
+  // ── The method's inputs and their roles ──
+  const inputs: InputMeaning[] = [];
+  const rootInputs = root?.io.inputs ?? [];
+  const fileInputNames = rootInputs
+    .filter((item) => isFileValuedOutput(rootPipe?.inputs[item.name] ?? null, ctx.lookup) === true)
+    .map((item) => item.name);
+  for (const [index, item] of rootInputs.entries()) {
+    const slot: StuffSpecInfo | undefined = rootPipe?.inputs[item.name];
+    const concept = fullConcept(ctx, slot?.concept);
+    const facts = conceptFacts(ctx, concept);
+    const role: Sourced<InputRole> = hintedRole(slot?.hints)
+      ? hinted(hintedRole(slot?.hints) as InputRole)
+      : fileInputNames.length > 0
+        ? item.name === fileInputNames[0]
+          ? guessed("subject", "the method's first file input")
+          : guessed(
+              fileInputNames.includes(item.name) ? "reference" : "context",
+              "not the first file input",
+            )
+        : index === 0
+          ? guessed("subject", "the method's first input")
+          : guessed("context", "not the first input");
+    inputs.push({
+      name: item.name,
+      digest: item.digest ?? `input:${item.name}`,
+      concept,
+      role,
+      weight: WEIGHT_OF_ROLE[role.value],
+      intent: slot?.hints?.intent ?? facts.intent,
+      fileFormats: narrowFormats(slot?.file_formats) ?? facts.fileFormats,
+    });
+  }
+  const roleOfDigest = new Map(inputs.map((input) => [input.digest, input.role.value]));
+
+  // ── The subject's thread: every value derived from a subject input ──
+  const thread = new Set(
+    inputs.filter((input) => input.role.value === "subject").map((input) => input.digest),
+  );
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const node of spec.nodes) {
+      if (!node.io.inputs.some((item) => item.digest && thread.has(item.digest))) continue;
+      for (const item of node.io.outputs) {
+        if (item.digest && !thread.has(item.digest)) {
+          thread.add(item.digest);
+          changed = true;
+        }
+      }
+    }
+    for (const edge of spec.edges) {
+      const from = edge.source_stuff_digest;
+      const to = edge.target_stuff_digest;
+      if (from && to && thread.has(from) && !thread.has(to)) {
+        thread.add(to);
+        changed = true;
+      }
+    }
+  }
+
+  // ── The values ──
+  const mainOutputDigests = new Set(
+    (root?.io.outputs ?? []).flatMap((item) => (item.digest ? [item.digest] : [])),
+  );
+  const values: Record<string, ValueMeaning> = {};
+  const outputSpecOf = new Map<string, StuffSpecInfo | null>();
+  for (const node of spec.nodes) {
+    const pipe = blueprintOf(spec, node);
+    for (const item of node.io.outputs) {
+      if (item.digest && !outputSpecOf.has(item.digest))
+        outputSpecOf.set(item.digest, pipe?.output ?? null);
+    }
+  }
+  for (const input of inputs) {
+    values[input.digest] = {
+      digest: input.digest,
+      concept: input.concept,
+      intent: input.intent,
+      fileFormats: input.fileFormats,
+      isFile: fileInputNames.includes(input.name),
+      standing: guessed("working", "a method input"),
+      onThread: thread.has(input.digest),
+    };
+  }
+  for (const [digest, outputSpec] of outputSpecOf) {
+    if (values[digest]) continue;
+    const concept = fullConcept(ctx, outputSpec?.concept);
+    const facts = conceptFacts(ctx, concept);
+    const isFile = isFileValuedOutput(outputSpec, ctx.lookup) === true;
+    const standing: Sourced<ValueStanding> = mainOutputDigests.has(digest)
+      ? guessed("deliverable", "the method's main output")
+      : isNative(concept, ...WORKING_NATIVES)
+        ? guessed("working", "a working-material native")
+        : fieldsWithPart(concept, "verdict", "metric", "evidence", "summary").length > 0
+          ? guessed("finding", "it holds a verdict, metric, evidence or summary field")
+          : isFile
+            ? guessed("deliverable", "a file the method produces")
+            : guessed("working", "the default");
+    values[digest] = {
+      digest,
+      concept,
+      intent: facts.intent,
+      fileFormats: facts.fileFormats,
+      isFile,
+      standing,
+      onThread: thread.has(digest),
+    };
+  }
+
+  // ── The values that reach a deliverable, walked back from the delivery steps ──
+  const toDelivery = new Set(mainOutputDigests);
+  for (const node of spec.nodes) {
+    if (node.pipe_type !== "PipeDocGen") continue;
+    for (const item of node.io.inputs) if (item.digest) toDelivery.add(item.digest);
+  }
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const edge of spec.edges) {
+      const from = edge.source_stuff_digest;
+      const to = edge.target_stuff_digest;
+      if (from && to && toDelivery.has(to) && !toDelivery.has(from)) {
+        toDelivery.add(from);
+        changed = true;
+      }
+    }
+  }
+
+  // ── The steps ──
+  const steps: Record<string, StepMeaning> = {};
+  for (const node of spec.nodes) {
+    const pipe = blueprintOf(spec, node);
+    const output = fullConcept(ctx, pipe?.output?.concept);
+    const verdictField = fieldsWithPart(output, "verdict")[0] ?? null;
+    const readsReference = node.io.inputs.some((item) => {
+      const role = item.digest ? roleOfDigest.get(item.digest) : undefined;
+      return role === "reference" || role === "setting";
+    });
+    const readsImage = Object.values(pipe?.inputs ?? {}).some((slot) =>
+      refinementChain(ctx, fullConcept(ctx, slot.concept)).some((link) => isNative(link, "Image")),
+    );
+    const routesOnVerdict =
+      pipe?.type === "PipeCondition" ? verdictRoutedOn(ctx, pipe.expression, pipe) : null;
+    const facts: StepFacts = {
+      node,
+      pipe,
+      output,
+      readsReference,
+      readsImage,
+      verdictField,
+      isMainOutput: node.io.outputs.some(
+        (item) => item.digest !== undefined && mainOutputDigests.has(item.digest),
+      ),
+      feedsDelivery: node.io.outputs.some(
+        (item) => item.digest !== undefined && toDelivery.has(item.digest),
+      ),
+      routesOnVerdict,
+    };
+    const hints = pipe?.hints ?? null;
+    const stage = inVocabulary(PIPE_STAGES, hints?.stage)
+      ? hinted<PipeStage | null>(hints.stage)
+      : guessStage(facts);
+    const task = inVocabulary(PIPE_TASKS, hints?.task)
+      ? hinted<PipeTask | null>(hints.task)
+      : guessTask(facts);
+    const focus = inVocabulary(PIPE_FOCUSES, hints?.focus)
+      ? hinted(hints.focus)
+      : guessFocus(stage.value);
+    const stakes = inVocabulary(PIPE_STAKES, hints?.stakes)
+      ? hinted<PipeStakes | null>(hints.stakes)
+      : guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it");
+    const docFormat =
+      pipe?.type === "PipeDocGen" && inVocabulary(FILE_FORMATS, pipe.doc_gen_format)
+        ? pipe.doc_gen_format
+        : null;
+    const outputFacts = conceptFacts(ctx, output);
+    steps[node.id] = {
+      nodeId: node.id,
+      pipeType: node.pipe_type,
+      pipe,
+      isGroup: CONTROLLER_TYPES.has(node.pipe_type),
+      stage,
+      task,
+      focus,
+      stakes,
+      title: stepTitle(node, pipe),
+      callsModel: MODEL_TYPES.has(node.pipe_type),
+      onThread: node.io.inputs.some((item) => item.digest !== undefined && thread.has(item.digest)),
+      verdict: verdictField
+        ? { field: verdictField, options: output?.field_choices?.[verdictField] ?? [] }
+        : null,
+      metrics: fieldsWithPart(output, "metric"),
+      evidence: fieldsWithPart(output, "evidence"),
+      fileOut:
+        docFormat ??
+        (CONTROLLER_TYPES.has(node.pipe_type) ? null : (outputFacts.fileFormats?.[0] ?? null)),
+      routesOnVerdict,
+      outcomes:
+        pipe?.type === "PipeCondition"
+          ? Object.fromEntries(
+              Object.keys(pipe.outcome_map).map((key) => [key, pipe.outcome_words?.[key] ?? {}]),
+            )
+          : {},
+    };
+  }
+
+  // ── A batch with no words of its own is titled by the step it runs for each item ──
+  for (const step of Object.values(steps)) {
+    if (step.pipeType !== "PipeBatch") continue;
+    if (step.title.source === "action" || step.title.source === "activity") continue;
+    const branch = (ctx.children.get(step.nodeId) ?? []).map((id) => steps[id]).find(Boolean);
+    if (branch) step.title = { ...branch.title };
+  }
+
+  // ── The groups, top down, so a group knows whether its parent opens ──
+  const groups: Record<string, GroupMeaning> = {};
+  const visit = (id: string, parentOpen: boolean) => {
+    const step = steps[id];
+    if (!step) return;
+    if (step.isGroup && id !== root?.id) {
+      groups[id] = scoreGroup(ctx, steps, id, parentOpen);
+    }
+    const open = id === root?.id || (groups[id]?.open.value ?? true);
+    for (const child of ctx.children.get(id) ?? []) visit(child, open);
+  };
+  if (root) visit(root.id, true);
+
+  return { rootId: root?.id ?? null, steps, inputs, values, groups, thread };
+}
+
+/** The verdict field a condition's expression routes on (`assessment.decision`), or null. */
+function verdictRoutedOn(ctx: Ctx, expression: string, pipe: PipeBlueprintUnion): string | null {
+  const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(expression);
+  if (!match) return null;
+  const [, inputName, field] = match;
+  const concept = fullConcept(ctx, pipe.inputs[inputName]?.concept);
+  return concept?.field_hints?.[field]?.part === "verdict" ? field : null;
+}
+
+/** The operator steps a group holds, at any depth, with its nested groups. */
+function descendants(ctx: Ctx, id: string): string[] {
+  const out: string[] = [];
+  for (const child of ctx.children.get(id) ?? []) {
+    out.push(child, ...descendants(ctx, child));
+  }
+  return out;
+}
+
+/** A group's interest score must reach this for the group to open on a fresh graph. */
+export const OPEN_THRESHOLD = 3;
+/** A group this small opens inside an open parent once anything at all makes it interesting. */
+export const SMALL_GROUP_STEPS = 3;
+
+function scoreGroup(
+  ctx: Ctx,
+  steps: Record<string, StepMeaning>,
+  id: string,
+  parentOpen: boolean,
+): GroupMeaning {
+  const group = steps[id];
+  const inside = descendants(ctx, id)
+    .map((child) => steps[child])
+    .filter(Boolean);
+  const operators = inside.filter((step) => !step.isGroup);
+  const reasons: string[] = [];
+  let interest = 0;
+  const add = (points: number, reason: string) => {
+    interest += points;
+    reasons.push(`${points > 0 ? "+" : ""}${points} ${reason}`);
+  };
+  if (operators.some((step) => step.verdict)) add(3, "reaches a verdict");
+  if (group.routesOnVerdict) add(2, "routes on a verdict");
+  if (inside.some((step) => step.pipeType === "PipeCondition")) add(2, "holds a decision");
+  if (inside.some((step) => step.focus.value === "key" && step.focus.source.from === "hint")) {
+    add(2, "holds a key step");
+  }
+  if (operators.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
+  if (operators.some((step) => step.fileOut)) add(1, "produces a file");
+  if (group.onThread) add(1, "on the subject's thread");
+  if (operators.length > 0 && operators.every((step) => step.focus.value === "minor")) {
+    add(-2, "only minor steps");
+  }
+  const focus = group.focus;
+  let open: Sourced<boolean>;
+  if (focus.source.from === "hint" && focus.value === "key") open = hinted(true);
+  else if (focus.source.from === "hint" && focus.value === "minor") open = hinted(false);
+  else if (interest >= OPEN_THRESHOLD) open = guessed(true, `interest ${interest}`);
+  else if (parentOpen && operators.length <= SMALL_GROUP_STEPS && interest >= 1) {
+    open = guessed(true, `a small group of interest ${interest} inside an open one`);
+  } else open = guessed(false, `interest ${interest}`);
+  return { nodeId: id, interest, reasons, open };
+}

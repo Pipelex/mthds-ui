@@ -1,0 +1,289 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import type { GraphSpec } from "@graph/types";
+import {
+  buildMethodMeaning,
+  infinitiveOf,
+  infinitiveOfThirdPerson,
+  type MethodMeaning,
+  type StepMeaning,
+} from "@graph/styles/experimental/meaning";
+import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
+
+// Spike (experimental branch only): the experimental style's meaning model,
+// rule by rule on small specs, then each spike method against what the
+// campaign design says it stresses.
+
+const ROOT = join(__dirname, "../../../data/experimental");
+
+function specOf(toml: string): GraphSpec {
+  return buildStaticGraphSpecFromToml(toml).spec;
+}
+
+function methodMeaning(name: string): MethodMeaning {
+  return buildMethodMeaning(specOf(readFileSync(join(ROOT, name, "bundle.mthds"), "utf8")));
+}
+
+/** The step of a pipe code (the first one, for a pipe called in several places). */
+function step(meaning: MethodMeaning, pipeCode: string): StepMeaning {
+  const found = Object.values(meaning.steps).find((s) => s.pipe?.code === pipeCode);
+  if (!found) throw new Error(`no step for ${pipeCode}`);
+  return found;
+}
+
+function groupOf(meaning: MethodMeaning, pipeCode: string) {
+  const group = meaning.groups[step(meaning, pipeCode).nodeId];
+  if (!group) throw new Error(`no group for ${pipeCode}`);
+  return group;
+}
+
+describe("titles", () => {
+  it.each([
+    ["Reading", "read"],
+    ["Writing", "write"],
+    ["Running", "run"],
+    ["Planning", "plan"],
+    ["Creating", "create"],
+    ["Summarizing", "summarize"],
+    ["Analysing", "analyse"],
+    ["Solving", "solve"],
+    ["Producing", "produce"],
+    ["Judging", "judge"],
+    ["Explaining", "explain"],
+    ["Following", "follow"],
+    ["Replying", "reply"],
+    ["Scoring", "score"],
+    ["Ranking", "rank"],
+    ["Looking", "look"],
+    ["Searching", "search"],
+  ])("turns %s into %s", (progressive, infinitive) => {
+    expect(infinitiveOf(progressive)).toBe(infinitive);
+  });
+
+  it.each([
+    ["Reads", "read"],
+    ["Checks", "check"],
+    ["Searches", "search"],
+    ["Applies", "apply"],
+    ["Uses", "use"],
+    ["Does", "do"],
+    ["Fixes", "fix"],
+  ])("turns %s into %s", (thirdPerson, infinitive) => {
+    expect(infinitiveOfThirdPerson(thirdPerson)).toBe(infinitive);
+  });
+
+  it("titles by action, else the activity in the infinitive, else the description", () => {
+    const spec = specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+output = "Text"
+steps = [{ pipe = "a", result = "x" }, { pipe = "b", result = "y" }, { pipe = "c", result = "z" }]
+[pipe.a]
+type = "PipeLLM"
+description = "Writes an x"
+activity = "Writing an x"
+action = "Draft an x"
+output = "Text"
+prompt = "x"
+[pipe.b]
+type = "PipeLLM"
+description = "Writes a y"
+activity = "Writing a y"
+inputs = { x = "Text" }
+output = "Text"
+prompt = "@x"
+[pipe.c]
+type = "PipeLLM"
+description = "Checks the y. Then more."
+inputs = { y = "Text" }
+output = "Text"
+prompt = "@y"
+`);
+    const meaning = buildMethodMeaning(spec);
+    expect(step(meaning, "a").title).toEqual({ text: "Draft an x", source: "action" });
+    expect(step(meaning, "b").title).toEqual({ text: "Write a y", source: "activity" });
+    expect(step(meaning, "c").title).toEqual({ text: "Check the y", source: "description" });
+  });
+});
+
+describe("rules on a small spec", () => {
+  const meaning = buildMethodMeaning(
+    specOf(`
+domain = "t"
+main_pipe = "main"
+[concept.Doc]
+description = "A doc"
+refines = "Document"
+[concept.Shot]
+description = "A screenshot"
+refines = "Image"
+[concept.Verdict]
+description = "A verdict"
+[concept.Verdict.structure]
+call = { description = "The call", hints = { part = "verdict" }, choices = [{ value = "go", tone = "positive" }, { value = "stop", tone = "negative" }] }
+[concept.Letter]
+description = "A letter"
+[concept.Letter.structure]
+body = { type = "text", description = "Body", hints = { part = "body" } }
+
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+output = "Doc"
+steps = [
+  { pipe = "read", result = "pages" },
+  { pipe = "look", result = "seen" },
+  { pipe = "judge", result = "verdict" },
+  { pipe = "write", result = "letter", },
+  { pipe = "print", result = "file" },
+]
+[pipe.main.inputs]
+doc = { concept = "Doc", hints = { role = "subject" } }
+shot = "Shot"
+manual = { concept = "Doc", hints = { role = "reference" } }
+[pipe.read]
+type = "PipeExtract"
+description = "Reads"
+inputs = { doc = "Doc" }
+output = "Page[]"
+[pipe.look]
+type = "PipeLLM"
+description = "Looks"
+inputs = { shot = "Shot", manual = "Doc" }
+output = "Text"
+prompt = "$shot @manual"
+[pipe.judge]
+type = "PipeLLM"
+description = "Judges"
+hints = { stakes = "high" }
+inputs = { pages = "Page[]", seen = "Text" }
+output = "Verdict"
+prompt = "@pages @seen"
+[pipe.write]
+type = "PipeLLM"
+description = "Writes"
+inputs = { verdict = "Verdict" }
+output = "Letter"
+prompt = "@verdict"
+[pipe.print]
+type = "PipeDocGen"
+description = "Prints"
+inputs = { letter = "Letter" }
+output = "Doc"
+format = "docx"
+`),
+  );
+
+  it("reads the hinted role and guesses the rest", () => {
+    const roles = Object.fromEntries(meaning.inputs.map((i) => [i.name, i.role]));
+    expect(roles.doc).toEqual({ value: "subject", source: { from: "hint" } });
+    expect(roles.manual.value).toBe("reference");
+    expect(roles.shot.source.from).toBe("guess");
+    expect(meaning.inputs.find((i) => i.name === "doc")?.weight).toBe("primary");
+    expect(meaning.inputs.find((i) => i.name === "manual")?.weight).toBe("background");
+  });
+
+  it("guesses each stage from the semantics", () => {
+    expect(step(meaning, "read").stage.value).toBe("intake");
+    expect(step(meaning, "judge").stage.value).toBe("judgment");
+    expect(step(meaning, "write").stage.value).toBe("drafting");
+    expect(step(meaning, "print").stage.value).toBe("delivery");
+  });
+
+  it("guesses the task of an AI step", () => {
+    expect(step(meaning, "look").task.value).toBe("inspection");
+    expect(step(meaning, "judge").task.value).toBe("decision");
+    expect(step(meaning, "write").task.value).toBe("writing");
+    expect(step(meaning, "read").task.value).toBeNull();
+  });
+
+  it("takes a hint over the guess and says so", () => {
+    expect(step(meaning, "judge").stakes).toEqual({ value: "high", source: { from: "hint" } });
+    expect(step(meaning, "write").stakes.value).toBeNull();
+  });
+
+  it("finds the verdict with its tones and the file out", () => {
+    expect(step(meaning, "judge").verdict).toEqual({
+      field: "call",
+      options: [
+        { value: "go", tone: "positive" },
+        { value: "stop", tone: "negative" },
+      ],
+    });
+    expect(step(meaning, "print").fileOut).toBe("docx");
+  });
+
+  it("follows the subject's thread, and not the reference", () => {
+    expect(step(meaning, "read").onThread).toBe(true);
+    expect(step(meaning, "judge").onThread).toBe(true);
+    expect(step(meaning, "look").onThread).toBe(false);
+  });
+
+  it("says whether a step calls an AI model", () => {
+    expect(step(meaning, "judge").callsModel).toBe(true);
+    expect(step(meaning, "print").callsModel).toBe(false);
+  });
+
+  it("tells the deliverable from findings and working material", () => {
+    const standing = (name: string) =>
+      Object.values(meaning.values).find((v) => v.digest.endsWith(`:${name}`))?.standing.value;
+    expect(standing("file")).toBe("deliverable");
+    expect(standing("verdict")).toBe("finding");
+    expect(standing("pages")).toBe("working");
+  });
+});
+
+describe("the spike methods", () => {
+  it("claim_triage: the verdict is assess_coverage's, and the decision opens", () => {
+    const meaning = methodMeaning("claim_triage");
+    expect(step(meaning, "assess_coverage").verdict?.field).toBe("decision");
+    const verdicts = Object.values(meaning.steps).filter((s) => s.verdict && !s.isGroup);
+    expect(verdicts.map((s) => s.pipe?.code)).toEqual(["assess_coverage"]);
+    expect(step(meaning, "answer_claim").routesOnVerdict).toBe("decision");
+    expect(groupOf(meaning, "answer_claim").open.value).toBe(true);
+    expect(step(meaning, "read_policy").stage.value).toBe("support");
+  });
+
+  it("nda_redline: the composes and binding steps are support", () => {
+    const meaning = methodMeaning("nda_redline");
+    const support = Object.values(meaning.steps).filter((s) => s.stage.value === "support");
+    expect(support.map((s) => s.pipeType).sort()).toEqual([
+      "BindingStep",
+      "BindingStep",
+      "PipeCompose",
+      "PipeCompose",
+      "PipeExtract",
+    ]);
+    expect(step(meaning, "decide_on_nda").focus.value).toBe("key");
+  });
+
+  it("bug_report_triage: the crash branch opens and the how-to branch is one step", () => {
+    const meaning = methodMeaning("bug_report_triage");
+    expect(groupOf(meaning, "investigate_crash").open.value).toBe(true);
+    expect(step(meaning, "answer_from_docs").isGroup).toBe(false);
+    expect(step(meaning, "read_screenshot").task.value).toBe("inspection");
+  });
+
+  it("quarterly_review_deck: two files out, the parallel opens by its hint", () => {
+    const meaning = methodMeaning("quarterly_review_deck");
+    expect(step(meaning, "print_deck").fileOut).toBe("pptx");
+    expect(step(meaning, "print_appendix").fileOut).toBe("xlsx");
+    expect(groupOf(meaning, "analyse_quarter").open).toEqual({
+      value: true,
+      source: { from: "hint" },
+    });
+  });
+
+  it("candidate_shortlist: with no pipe hint, the screening batch opens on its verdict", () => {
+    const meaning = methodMeaning("candidate_shortlist");
+    const batch = Object.values(meaning.steps).find((s) => s.pipeType === "PipeBatch");
+    expect(batch?.title.text).toBe("Screen a candidate");
+    expect(meaning.groups[batch?.nodeId ?? ""].open.value).toBe(true);
+    expect(Object.values(meaning.steps).every((s) => s.stage.source.from === "guess")).toBe(true);
+  });
+});
