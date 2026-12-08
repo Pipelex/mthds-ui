@@ -201,9 +201,9 @@ describe("the ./form entry", () => {
   });
 
   it("types a field's intent as the client's own word, `webpage` included (kernel 0.50.0)", () => {
-    // The kernel's `KnownIntentWord` is gone: `intentOf` returns the `mthds`
-    // client's `IntentWord`, which this entry re-exports, and that word now
-    // names `webpage`, so a host switching over it exhaustively adds the arm.
+    // `intentOf` returns the `mthds` client's `IntentWord`, which this entry
+    // re-exports, and since `mthds` 0.40.0 that word names `webpage`, so a host
+    // switching over it exhaustively adds the arm.
     expectTypeOf(form.intentOf).returns.toEqualTypeOf<IntentWord | undefined>();
     expectTypeOf<"webpage">().toExtend<IntentWord>();
     expect(form.INTENT_WORDS).toContain("webpage");
