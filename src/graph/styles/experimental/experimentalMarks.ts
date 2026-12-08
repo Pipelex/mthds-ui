@@ -6,7 +6,7 @@
 // the subject's thread on the arrows, tones on a decision's arrows, plumbing
 // shrunk to a dot. Pure and React-free, like every style pass.
 
-import type { GraphEdge, GraphNode, GraphSpec, OutcomeTone } from "@graph/types";
+import type { ChoiceOptionWords, GraphEdge, GraphNode, GraphSpec, OutcomeTone } from "@graph/types";
 import {
   BINDING_STEP_TYPE,
   isOutcomeTone,
@@ -28,6 +28,7 @@ import type {
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabulary";
 import { authorSpellings, spellAsAuthor } from "./meaning";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
+import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
 import {
   simpleDecisionSize,
   simpleEdgeLabelSize,
@@ -328,8 +329,63 @@ function arrowTone(meaning: MethodMeaning, edge: GraphEdge): OutcomeTone | null 
   return isOutcomeTone(first) && tones.every((tone) => tone === first) ? first : null;
 }
 
-/** Extra height a step's marks take below its title. */
+// ─── Icon sizes ─────────────────────────────────────────────────────────────
+
+/**
+ * Every icon's size on the cards, in pixels, in one place, read by `ExperimentalNodes.tsx`. The layout reserves
+ * the rows they sit in (`stepLayoutSize` and `terminalLayoutSize` below, `STEP_HEADER_HEIGHT` in
+ * `experimentalStyle.ts`), so a
+ * size changed here changes there too.
+ */
+export const ICON_PX = {
+  /** A step's task or category icon, and the marks beside it in the header. */
+  header: 16,
+  /** The run status mark's glyph, inside its ring. */
+  status: 11,
+  /** The metric and evidence icons along a step's foot. */
+  foot: 14,
+  /** The file a step produces, at the foot's right. */
+  stepFile: 26,
+  /** An input or output's file badges, and its intent icon. */
+  terminalFile: 24,
+  terminalIntent: 18,
+  /** The same on the method's subject and its final output. */
+  primaryFile: 30,
+  primaryIntent: 22,
+} as const;
+
+/** A row of measures below a step's title: the gap above it and its line. */
 const MARK_ROW_PX = 22;
+/** The gap above a foot row, which `MARK_ROW_PX` includes. */
+const ROW_GAP_PX = 6;
+/** The open button's row, which `simpleStepSize` reserves for a folded step. */
+const OPEN_ROW_PX = 22;
+/** How much wider a key step's box is than its title's fit. */
+const KEY_EXTRA_WIDTH = 40;
+/** A step's padding across, and the widest border it may take (a key step's). */
+const STEP_INSET_PX = 12;
+const KEY_BORDER_PX = 2.5;
+/** How much wider bold type runs than the regular weight the glyph table measures. */
+const BOLD_WIDTH_FACTOR = 1.08;
+/** A verdict chip: its font size, its padding and border across, and the gap between chips. */
+const CHIP_FONT_PX = 10.5;
+const CHIP_INSET_PX = 16;
+const CHIP_GAP_PX = 4;
+
+/** The rows a verdict's chips wrap to in a width, as the browser's flex wrap lays them. */
+function chipRows(options: readonly ChoiceOptionWords[], innerWidth: number): number {
+  let rows = 1;
+  let used = 0;
+  for (const option of options) {
+    const words = option.label ?? option.value.replaceAll("_", " ");
+    const chip = textWidthPx(words, CHIP_FONT_PX) * BOLD_WIDTH_FACTOR + CHIP_INSET_PX;
+    if (used > 0 && used + CHIP_GAP_PX + chip > innerWidth) {
+      rows += 1;
+      used = chip;
+    } else used += (used > 0 ? CHIP_GAP_PX : 0) + chip;
+  }
+  return rows;
+}
 
 function stepLayoutSize(
   title: string,
@@ -341,16 +397,39 @@ function stepLayoutSize(
   // A key step's title is bold and its box wider; the fit is the simple one's, so
   // the width grows rather than the title shrinking.
   const base = simpleStepSize(title, { forEach, innerSteps: innerStepCount !== undefined });
+  const width = key ? base.width + KEY_EXTRA_WIDTH : base.width;
   let height = base.height + (key ? 8 : 0);
-  const options = marks.verdict?.options.length ?? 0;
-  if (options > 0) height += (options > 2 ? 2 : 1) * (MARK_ROW_PX + 2);
-  if (marks.metrics.length > 0 || marks.evidence.length > 0 || marks.fileOut) height += MARK_ROW_PX;
-  const width = key ? base.width + 40 : base.width;
+  if (key) {
+    // The wider box takes the title on fewer lines, even in bold: the height
+    // the narrow box's lines reserved and the wide one does not need goes.
+    const { fit, wrap } = simpleTitleFit(title);
+    const wide = estimateWrap(
+      title,
+      (width - 2 * (STEP_INSET_PX + KEY_BORDER_PX)) / BOLD_WIDTH_FACTOR,
+      fit.fontPx,
+      fit.maxLines,
+    );
+    height -= Math.max(0, wrap.drawnLines - Math.max(1, wide.drawnLines)) * fit.lineHeightPx;
+  }
+  const options = marks.verdict?.options ?? [];
+  if (options.length > 0) {
+    const inner = width - 2 * (STEP_INSET_PX + KEY_BORDER_PX) - (marks.stakes === "high" ? 5 : 0);
+    height += chipRows(options, inner) * (MARK_ROW_PX + 2);
+  }
+  const measures = marks.metrics.length > 0 || marks.evidence.length > 0;
+  if (measures) height += MARK_ROW_PX;
+  if (marks.fileOut) {
+    // The file sits on the open button's row when the step holds others, and
+    // on the measures' row otherwise: the row grows to the badge's height.
+    if (innerStepCount !== undefined) height += Math.max(0, ICON_PX.stepFile - OPEN_ROW_PX);
+    else if (measures) height += ICON_PX.stepFile - (MARK_ROW_PX - ROW_GAP_PX);
+    else height += ROW_GAP_PX + ICON_PX.stepFile;
+  }
   return { width, height };
 }
 
-/** The height of a terminal's icon row. */
-const ICON_ROW_PX = 18;
+/** The gap under a terminal's icon row. */
+const ICON_ROW_GAP_PX = 4;
 
 function terminalLayoutSize(
   title: string,
@@ -358,7 +437,8 @@ function terminalLayoutSize(
   marks: ExperimentalTerminalMarks,
 ): { width: number; height: number } {
   const base = simpleTerminalSize(title, hasSubtitle);
-  const icons = marks.fileFormats || marks.intent ? ICON_ROW_PX : 0;
+  const iconPx = marks.weight === "primary" ? ICON_PX.primaryFile : ICON_PX.terminalFile;
+  const icons = marks.fileFormats || marks.intent ? iconPx + ICON_ROW_GAP_PX : 0;
   if (marks.weight === "primary") {
     return { width: base.width + 40, height: base.height + 18 + icons };
   }

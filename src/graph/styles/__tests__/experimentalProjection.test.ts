@@ -82,9 +82,37 @@ describe("a combined value's junction", () => {
     expect(into.every((edge) => edge.markerEnd === undefined)).toBe(true);
   });
 
+  it("names the junction after the combined value", () => {
+    expect(junctions[0].data.junction).toMatchObject({ label: "Analyses" });
+  });
+
   it("draws no junction where no combined value fans out", () => {
     const claim = projectStyle(method("claim_triage"), "experimental");
     expect(claim.nodes.some((node) => node.type === NODE_TYPE_EXPERIMENTAL_JUNCTION)).toBe(false);
+  });
+});
+
+describe("a junction for values that travel together", () => {
+  const spec = method("bug_report_triage");
+  const projected = projectStyle(spec, "experimental");
+  const shared = projected.nodes.filter((node) => node.id.startsWith("junction:shared:"));
+
+  it("joins the nodes that feed exactly the same readers", () => {
+    expect(shared).toHaveLength(1);
+    const [junction] = shared;
+    const into = projected.edges.filter((edge) => edge.target === junction.id);
+    const out = projected.edges.filter((edge) => edge.source === junction.id);
+    expect(into).toHaveLength(3);
+    expect(into.map((edge) => edge.source)).toContain(idOf(spec, "read_screenshot"));
+    expect(out).toHaveLength(2);
+    expect(out.map((edge) => edge.target)).toContain(idOf(spec, "classify_report"));
+    // No reader is left with a direct arrow from a joined node.
+    const joined = new Set(into.map((edge) => edge.source));
+    const readers = new Set(out.map((edge) => edge.target));
+    expect(
+      projected.edges.some((edge) => joined.has(edge.source) && readers.has(edge.target)),
+    ).toBe(false);
+    expect(junction.data.junction).not.toHaveProperty("label");
   });
 });
 
@@ -143,12 +171,12 @@ function laidStep(id: string, y: number, stage: string, onThread = false): Graph
 }
 
 function bandsOf(nodes: GraphNode[]): StageBandMarks[] {
-  return stageBands(nodes, "y").map((node) => node.data.band as StageBandMarks);
+  return stageBands(nodes, "y").bands.map((node) => node.data.band as StageBandMarks);
 }
 
 describe("stage bands", () => {
   it("makes one band per run of rows in one stage, labelled with the stage", () => {
-    const bands = stageBands(
+    const { bands } = stageBands(
       [
         laidStep("a", 0, "intake"),
         laidStep("b", 100, "analysis"),
@@ -181,6 +209,25 @@ describe("stage bands", () => {
     expect(bands.map((band) => band.stage)).toEqual(["intake", "analysis", "delivery"]);
   });
 
+  it("names the steps that sit in a band of another stage", () => {
+    const shifted = (node: GraphNode, x: number) => ({
+      ...node,
+      position: { ...node.position, x },
+    });
+    const { strays } = stageBands(
+      [
+        laidStep("a", 0, "intake"),
+        laidStep("b", 100, "analysis", true),
+        shifted(laidStep("c", 100, "research"), 200),
+        laidStep("d", 200, "analysis"),
+        laidStep("e", 300, "delivery"),
+      ],
+      "y",
+    );
+    // "c" is outvoted in its row; "d" is in the Analysis band its row joins.
+    expect([...strays]).toEqual([["c", "Research"]]);
+  });
+
   it("only moves forward along the arc", () => {
     const bands = bandsOf([
       laidStep("a", 0, "analysis"),
@@ -192,9 +239,9 @@ describe("stage bands", () => {
   });
 
   it("draws nothing for a single stage or no staged step", () => {
-    expect(stageBands([laidStep("a", 0, "analysis"), laidStep("b", 100, "analysis")], "y")).toEqual(
-      [],
-    );
-    expect(stageBands([], "y")).toEqual([]);
+    const single = stageBands([laidStep("a", 0, "analysis"), laidStep("b", 100, "analysis")], "y");
+    expect(single.bands).toEqual([]);
+    expect(single.strays.size).toBe(0);
+    expect(stageBands([], "y").bands).toEqual([]);
   });
 });

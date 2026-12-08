@@ -108,16 +108,16 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 16px;
+  height: 20px;
   flex-shrink: 0;
 }
 .experimental-step-category {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 20px;
   color: var(--experimental-step-accent);
   white-space: nowrap;
   overflow: hidden;
@@ -212,8 +212,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   flex-shrink: 0;
   color: var(--text-dim);
@@ -502,6 +502,7 @@
 /* High stakes: a red mark in the header, a red edge on the left. */
 .experimental-stakes {
   display: inline-flex;
+  align-items: center;
   color: var(--negative);
 }
 .experimental-step--stakes {
@@ -509,6 +510,7 @@
 }
 .experimental-ai-mark {
   display: inline-flex;
+  align-items: center;
   margin-left: auto;
   color: var(--text-muted);
 }
@@ -547,37 +549,59 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  min-height: 16px;
+  font-size: 11px;
+  line-height: 16px;
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 .experimental-foot-mark {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   white-space: nowrap;
 }
+/* The file a step produces: at the foot's right, centred on its row. */
 .experimental-foot-file {
   margin-left: auto;
   display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+/* The foot rows sit at the card's foot: any height the layout reserved and the
+   text did not use opens between the title and the foot, not under the foot. */
+.experimental-step > .experimental-step-foot {
+  margin-top: auto;
+}
+.experimental-step > .experimental-step-foot ~ .experimental-step-foot {
+  margin-top: 0;
+}
+.experimental-step-foot--open .experimental-step-open {
+  align-self: center;
 }
 
 /* File badges and intent icons on the inputs and outputs. */
 .experimental-file-badges {
   display: inline-flex;
-  gap: 2px;
+  align-items: center;
+  gap: 3px;
 }
 .experimental-file-badge {
   flex: none;
+  display: block;
 }
+/* An input or output's icons: one row centred over its centred title. */
 .experimental-terminal-icons {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 2px;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
   color: var(--text-muted);
 }
 .experimental-line-icon {
   flex: none;
+  display: block;
 }
 
 /* Inputs by role: the subject large, context and guidance as chips, reference and settings faded. */
@@ -691,8 +715,32 @@
   border-radius: 50%;
   background: var(--experimental-edge);
 }
+.experimental-junction {
+  position: relative;
+}
 .experimental-junction--thread {
   background: var(--experimental-thread);
+}
+/* The combined value's name, beside the dot: to its right when the flow runs
+   down, above it when the flow runs right, where no arrow passes. */
+.experimental-junction-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.experimental-junction--lr .experimental-junction-label {
+  top: auto;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* ── Stage bands (stageBands.ts): the method's arc, under its steps ── */
@@ -726,4 +774,24 @@
   text-transform: uppercase;
   color: var(--text-muted);
   opacity: 0.8;
+}
+
+/* A step in another stage's band: its own stage, on a tab over its top edge. */
+.experimental-stage-tab {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-panel);
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
 }

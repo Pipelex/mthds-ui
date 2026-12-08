@@ -42,6 +42,10 @@ export interface GraphToolbarProps {
    * is set: a style that decides its own frames leaves it unset.
    */
   onShowControllersChange?: (showControllers: boolean) => void;
+  /** Experimental flowchart branch only: whether the stage bands are drawn. */
+  showStageBands?: boolean;
+  /** Experimental flowchart branch only: the stage bands' toggle renders when this is set. */
+  onShowStageBandsChange?: (showStageBands: boolean) => void;
   /** The active graph style, shown on the style menu's button. */
   graphStyle?: GraphStyleId;
   /**
@@ -172,6 +176,24 @@ const FIT_VIEW_ICON = (
     <polyline points="9 21 3 21 3 15" />
     <line x1="21" y1="3" x2="14" y2="10" />
     <line x1="3" y1="21" x2="10" y2="14" />
+  </svg>
+);
+
+// Experimental flowchart branch only: the stage bands' toggle, three stacked strips.
+const BANDS_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="3" y="3" width="18" height="5" rx="1.5" />
+    <rect x="3" y="10" width="18" height="5" rx="1.5" />
+    <rect x="3" y="17" width="18" height="4" rx="1.5" />
   </svg>
 );
 
@@ -438,6 +460,8 @@ export function GraphToolbar({
   onDirectionChange,
   showControllers,
   onShowControllersChange,
+  showStageBands = true,
+  onShowStageBandsChange,
   graphStyle,
   styleMenuOptions = [],
   onGraphStyleChange,
@@ -603,6 +627,19 @@ export function GraphToolbar({
             aria-label={controllersLabel}
           >
             {BOXES_ICON}
+          </button>
+        )}
+
+        {onShowStageBandsChange && (
+          <button
+            type="button"
+            className={`graph-toolbar-btn${showStageBands ? " graph-toolbar-btn--active" : ""}`}
+            onClick={() => onShowStageBandsChange(!showStageBands)}
+            title={showStageBands ? "Hide the stage bands" : "Show the stage bands"}
+            aria-label={showStageBands ? "Hide the stage bands" : "Show the stage bands"}
+            aria-pressed={showStageBands}
+          >
+            {BANDS_ICON}
           </button>
         )}
 

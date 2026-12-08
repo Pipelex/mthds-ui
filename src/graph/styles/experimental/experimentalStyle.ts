@@ -56,6 +56,7 @@ import {
   STEP_CATEGORY,
   graphSpecMode,
   isPluralMultiplicity,
+  isStuffNodeId,
   stuffNodeId,
 } from "@graph/types";
 import { getPipeBlueprint, resolveConceptRef } from "@graph/graphAnalysis";
@@ -79,7 +80,7 @@ import {
 import { estimateWrap, textWidthPx, type WrapEstimate } from "@graph/styles/textMetrics";
 import { NATIVE_DOMAIN } from "@graph/styles/nativeConcepts";
 import { applyExperimentalMarks } from "./experimentalMarks";
-import { bundleCombinedValues } from "./junctions";
+import { bundleCombinedValues, bundleSharedReaders } from "./junctions";
 import { stageBands } from "./stageBands";
 import { buildMethodMeaning } from "./meaning";
 
@@ -97,7 +98,8 @@ export const SIMPLE_STEP_WIDE_WIDTH = 200;
 const STEP_PADDING_X = 12;
 const STEP_PADDING_Y = 10;
 const STEP_BORDER = 1.5;
-const STEP_HEADER_HEIGHT = 16;
+/** The header row: its icons are `ICON_PX.header` (`experimentalMarks.ts`). */
+const STEP_HEADER_HEIGHT = 20;
 const STEP_GAP = 6;
 /**
  * The ways a step title may be set, in order of preference: a title takes the
@@ -1303,9 +1305,31 @@ export function projectExperimentalGraph(input: SimpleProjectionInput): SimplePr
     edges: marked.edges,
     onThread: (id) => onThread.get(id) ?? false,
   });
-  for (const junction of bundled.junctions) {
-    // Beside the controller combining the value: in the frame that holds it, if any.
-    const frameId = nearestFrame(junction.combinedBy);
+  const shared = bundleSharedReaders({
+    nodes: bundled.nodes,
+    edges: bundled.edges,
+    onThread: (id) => onThread.get(id) ?? false,
+  });
+  // The frames around a drawn node, innermost first; a value sits in none.
+  const framesAround = (id: string): string[] => {
+    if (isStuffNodeId(id)) return [];
+    const frames: string[] = [];
+    let frame = frameSet.has(id) ? id : nearestFrame(id);
+    while (frame) {
+      frames.push(frame);
+      frame = nearestFrame(frame);
+    }
+    return frames;
+  };
+  for (const junction of [...bundled.junctions, ...shared.junctions]) {
+    // Beside the controller combining the value, in the frame that holds it;
+    // else in the innermost frame holding every node its arrows join.
+    let frameId: string | undefined;
+    if (junction.combinedBy) frameId = nearestFrame(junction.combinedBy);
+    else if (junction.joins && junction.joins.length > 0) {
+      const [first, ...rest] = junction.joins.map(framesAround);
+      frameId = first.find((frame) => rest.every((frames) => frames.includes(frame)));
+    }
     if (frameId) {
       containmentTree[frameId].push(junction.id);
       childNodeIds.add(junction.id);
@@ -1313,8 +1337,8 @@ export function projectExperimentalGraph(input: SimpleProjectionInput): SimplePr
   }
 
   return {
-    nodes: bundled.nodes,
-    edges: bundled.edges,
+    nodes: shared.nodes,
+    edges: shared.edges,
     standIns,
     valueFlows,
     runs,
@@ -1432,7 +1456,13 @@ export function applyExperimentalFrames(args: {
   }
   // Spike: the stage bands, read off the laid-out steps before the frames make their positions relative.
   const side = content[0]?.sourcePosition;
-  const bands = stageBands(content, side === "left" || side === "right" ? "x" : "y");
+  const banded = stageBands(content, side === "left" || side === "right" ? "x" : "y");
+  const bands = banded.bands;
+  // A step in a band of another stage says its own stage on its card.
+  for (const [index, node] of content.entries()) {
+    const stray = banded.strays.get(node.id);
+    if (stray) content[index] = { ...node, data: { ...node.data, stageStray: stray } };
+  }
   if (analysis.controllerNodeIds.size === 0) return { nodes: [...bands, ...content], edges };
   const groups = buildControllerNodes(graphspec, analysis, content, controllerPositions);
   const frames = groups.map((group): GraphNode => {

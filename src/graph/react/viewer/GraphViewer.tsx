@@ -35,6 +35,7 @@ import {
   EDGE_TYPE_ROUTED,
   EDGE_TYPE_EXPERIMENTAL_FLOW,
   FOLD_MODE,
+  NODE_TYPE_EXPERIMENTAL_BAND,
   GRAPH_DIRECTION,
   GRAPH_THEME_MODE,
 } from "@graph/types";
@@ -795,6 +796,9 @@ function GraphViewerCanvas(
       false
     );
   });
+  // Experimental flowchart branch only: the stage bands are drawn after the
+  // layout, so hiding them filters their nodes out and lays nothing out again.
+  const [showStageBands, setShowStageBands] = React.useState(true);
   const foldModeRef = React.useRef(effectiveFoldMode);
   foldModeRef.current = effectiveFoldMode;
 
@@ -842,6 +846,20 @@ function GraphViewerCanvas(
   const [stillHeight, setStillHeight] = React.useState<number>(STILL_PLACEHOLDER_HEIGHT_PX);
 
   const [nodes, setNodes, onNodesChange] = useNodesState<AppNode>([]);
+  const shownNodes = React.useMemo(
+    () =>
+      showStageBands
+        ? nodes
+        : nodes
+            .filter((node) => node.type !== NODE_TYPE_EXPERIMENTAL_BAND)
+            // A step's stage tab speaks of its band, so it goes with the bands.
+            .map((node) =>
+              node.data.stageStray === undefined
+                ? node
+                : { ...node, data: { ...node.data, stageStray: undefined } },
+            ),
+    [nodes, showStageBands],
+  );
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>([]);
   const reactFlowRef = React.useRef<AppRFInstance | null>(null);
   const initialDataRef = React.useRef<{
@@ -1817,7 +1835,7 @@ function GraphViewerCanvas(
       ) : (
         <>
           <ReactFlow
-            nodes={nodes}
+            nodes={shownNodes}
             edges={edges}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
@@ -1867,6 +1885,10 @@ function GraphViewerCanvas(
                 showControllers={showControllers}
                 onShowControllersChange={
                   styleCapabilities.controllerFrameToggle ? setShowControllers : undefined
+                }
+                showStageBands={showStageBands}
+                onShowStageBandsChange={
+                  styleCapabilities.stageBandToggle ? setShowStageBands : undefined
                 }
                 graphStyle={graphStyle}
                 styleMenuOptions={styleMenuOptions}

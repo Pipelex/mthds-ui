@@ -17,7 +17,7 @@ import {
 } from "@graph/types";
 import { STEP_CATEGORY_WORDS } from "@graph/styles/experimental/experimentalStyle";
 import { CATEGORY_ICONS, Icon, STATUS_ICONS, STATUS_LABELS } from "./experimentalIcons";
-import { marksOf } from "@graph/styles/experimental/experimentalMarks";
+import { ICON_PX, marksOf } from "@graph/styles/experimental/experimentalMarks";
 import type {
   ExperimentalStepMarks,
   ExperimentalTerminalMarks,
@@ -66,7 +66,7 @@ function StatusMark({ status, graphMode }: { status: PipeStatus; graphMode?: str
       title={STATUS_LABELS[status]}
       aria-label={STATUS_LABELS[status]}
     >
-      <Icon size={11}>{STATUS_ICONS[status]}</Icon>
+      <Icon size={ICON_PX.status}>{STATUS_ICONS[status]}</Icon>
     </span>
   );
 }
@@ -143,10 +143,27 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
   const markClasses = marks
     ? `${marks.onThread ? " experimental-step--thread" : ""} experimental-step--focus-${marks.focus}${marks.stakes === "high" ? " experimental-step--stakes" : ""}${marks.verdict ? " experimental-step--verdict" : ""}`
     : "";
-  const hasFootRow =
-    marks !== undefined && (marks.metrics.length > 0 || marks.evidence.length > 0 || marks.fileOut);
+  const hasMeasures =
+    marks !== undefined && (marks.metrics.length > 0 || marks.evidence.length > 0);
+  const folded = step.innerStepCount !== undefined;
+  // The file a step produces sits at its foot's right: on the open button's row
+  // when the step holds others, else on the measures' row, alone if need be.
+  const fileMark = marks?.fileOut ? (
+    <span className="experimental-foot-file">
+      <FileBadge format={marks.fileOut} size={ICON_PX.stepFile} />
+    </span>
+  ) : null;
+  const hasFootRow = hasMeasures || (fileMark !== null && !folded);
+  // A step sitting in another stage's band says its own stage, on a tab over
+  // its top edge, outside the card so the card's clipping leaves it whole.
+  const stray = typeof data.stageStray === "string" ? data.stageStray : null;
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
+      {stray && (
+        <span className="experimental-stage-tab" title={`A ${stray.toLowerCase()} step`}>
+          {stray}
+        </span>
+      )}
       <div
         className={`experimental-step experimental-step--${step.category}${statusClass}${markClasses}${validationRingClass(data.validation)}`}
       >
@@ -154,19 +171,19 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
           <span className="experimental-step-category">
             {marks?.task ? (
               <>
-                <TaskIcon task={marks.task} size={12} />
+                <TaskIcon task={marks.task} size={ICON_PX.header} />
                 {TASK_WORDS[marks.task]}
               </>
             ) : (
               <>
-                <Icon>{CATEGORY_ICONS[step.category]}</Icon>
+                <Icon size={ICON_PX.header}>{CATEGORY_ICONS[step.category]}</Icon>
                 {STEP_CATEGORY_WORDS[step.category]}
               </>
             )}
           </span>
           {marks?.task && marks.callsModel && (
             <span className="experimental-ai-mark" title="Calls an AI model">
-              <Icon size={11}>{CATEGORY_ICONS.ai}</Icon>
+              <Icon size={ICON_PX.header - 1}>{CATEGORY_ICONS.ai}</Icon>
             </span>
           )}
           {marks?.stakes === "high" && <StakesMark />}
@@ -209,33 +226,32 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
                 evidence
               </span>
             )}
-            {marks.fileOut && (
-              <span className="experimental-foot-file">
-                <FileBadge format={marks.fileOut} size={18} />
-              </span>
-            )}
+            {!folded && fileMark}
           </div>
         )}
         {step.forEach && (
           <span className="experimental-step-foreach">
-            <Icon size={11}>{CATEGORY_ICONS.repeat}</Icon>
+            <Icon size={12}>{CATEGORY_ICONS.repeat}</Icon>
             {step.forEach}
           </span>
         )}
         {step.innerStepCount !== undefined && (
-          <button
-            type="button"
-            className="experimental-step-open"
-            title="Show the steps inside (alt/option: only this one)"
-            onClick={(event) => {
-              event.stopPropagation();
-              step.onExpand?.({ soloMode: event.altKey });
-            }}
-            disabled={!step.onExpand}
-          >
-            {EXPAND_ICON}
-            {step.innerStepCount === 1 ? "1 step inside" : `${step.innerStepCount} steps inside`}
-          </button>
+          <div className="experimental-step-foot experimental-step-foot--open">
+            <button
+              type="button"
+              className="experimental-step-open"
+              title="Show the steps inside (alt/option: only this one)"
+              onClick={(event) => {
+                event.stopPropagation();
+                step.onExpand?.({ soloMode: event.altKey });
+              }}
+              disabled={!step.onExpand}
+            >
+              {EXPAND_ICON}
+              {step.innerStepCount === 1 ? "1 step inside" : `${step.innerStepCount} steps inside`}
+            </button>
+            {fileMark}
+          </div>
         )}
       </div>
     </Handles>
@@ -281,12 +297,15 @@ export function SimpleTerminalNode({ data, sourcePosition, targetPosition }: Sim
           {marks && (marks.fileFormats || marks.intent) && (
             <span className="experimental-terminal-icons">
               {marks.intent && (
-                <IntentIcon intent={marks.intent} size={marks.weight === "primary" ? 16 : 13} />
+                <IntentIcon
+                  intent={marks.intent}
+                  size={marks.weight === "primary" ? ICON_PX.primaryIntent : ICON_PX.terminalIntent}
+                />
               )}
               {marks.fileFormats && (
                 <FileBadges
                   formats={marks.fileFormats}
-                  size={marks.weight === "primary" ? 22 : 16}
+                  size={marks.weight === "primary" ? ICON_PX.primaryFile : ICON_PX.terminalFile}
                 />
               )}
             </span>
@@ -346,7 +365,7 @@ export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
     <div className={`experimental-frame${validationRingClass(data.validation)}`}>
       <div className="experimental-frame-header">
         <span className="experimental-frame-title" title={frame.title}>
-          <Icon size={12}>{CATEGORY_ICONS.repeat}</Icon>
+          <Icon size={ICON_PX.header - 1}>{CATEGORY_ICONS.repeat}</Icon>
           <span className="experimental-frame-title-text">{frame.title}</span>
         </span>
         <StatusMark status={frame.status} graphMode={frame.graphMode} />
@@ -376,9 +395,13 @@ function JunctionNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProp
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
       <div
-        className={`experimental-junction${marks?.onThread ? " experimental-junction--thread" : ""}`}
-        aria-hidden="true"
-      />
+        className={`experimental-junction${marks?.onThread ? " experimental-junction--thread" : ""}${
+          sourcePosition === Position.Right ? " experimental-junction--lr" : ""
+        }`}
+        title={marks?.label}
+      >
+        {marks?.label && <span className="experimental-junction-label">{marks.label}</span>}
+      </div>
     </Handles>
   );
 }

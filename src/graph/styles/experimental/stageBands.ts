@@ -6,7 +6,9 @@
 // under everything else. The layout knows nothing of stages, so a row that
 // mixes stages is labelled by its majority, a step on the subject's thread
 // counting double, and the bands only move forward along the arc: they say
-// where the method's arc runs, not where each step sits. Pure and React-free.
+// where the method's arc runs, not where each step sits. A step that sits in a
+// band of another stage is named a stray, so its card can say its own stage.
+// Pure and React-free.
 
 import type { GraphNode } from "@graph/types";
 import { NODE_TYPE_EXPERIMENTAL_BAND } from "@graph/types";
@@ -67,11 +69,19 @@ function stageOf(node: GraphNode): { stage: PipeStage; weight: number } | null {
   return { stage, weight: marks.onThread ? 2 : 1 };
 }
 
+/** The bands, and each step whose stage is not its band's, with its own stage's word. */
+export interface StageBandResult {
+  bands: GraphNode[];
+  strays: ReadonlyMap<string, string>;
+}
+
+const NO_BANDS: StageBandResult = { bands: [], strays: new Map() };
+
 /**
  * The band nodes for laid-out content nodes, in absolute positions. Returns no
  * band when fewer than two stages are drawn, since one band says nothing.
  */
-export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): GraphNode[] {
+export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBandResult {
   const along = (box: Box) =>
     axis === "y" ? [box.y, box.y + box.height] : [box.x, box.x + box.width];
   const across = (box: Box) =>
@@ -80,21 +90,29 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): GraphNo
   const items = nodes
     .flatMap((node) => {
       const box = boxOf(node);
-      return box ? [{ box, stage: stageOf(node) }] : [];
+      return box ? [{ id: node.id, box, stage: stageOf(node) }] : [];
     })
     .sort((a, b) => along(a.box)[0] - along(b.box)[0]);
-  if (items.length === 0) return [];
+  if (items.length === 0) return NO_BANDS;
 
   // Rows: the nodes whose extents along the flow overlap.
-  const rows: { start: number; end: number; stages: { stage: PipeStage; weight: number }[] }[] = [];
+  const rows: {
+    start: number;
+    end: number;
+    stages: { stage: PipeStage; weight: number }[];
+    staged: { id: string; stage: PipeStage }[];
+  }[] = [];
   for (const item of items) {
     const [start, end] = along(item.box);
-    const row = rows[rows.length - 1];
-    if (row && start < row.end) {
-      row.end = Math.max(row.end, end);
-      if (item.stage) row.stages.push(item.stage);
-    } else {
-      rows.push({ start, end, stages: item.stage ? [item.stage] : [] });
+    let row = rows[rows.length - 1];
+    if (row && start < row.end) row.end = Math.max(row.end, end);
+    else {
+      row = { start, end, stages: [], staged: [] };
+      rows.push(row);
+    }
+    if (item.stage) {
+      row.stages.push(item.stage);
+      row.staged.push({ id: item.id, stage: item.stage.stage });
     }
   }
 
@@ -115,7 +133,7 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): GraphNo
   // stage comes earlier than the band it follows (a branch that analyses after
   // the decision) joins that band, so the bands read as one arc.
   const firstStage = rowStage.find((stage) => stage !== null);
-  if (!firstStage) return [];
+  if (!firstStage) return NO_BANDS;
   let carried: PipeStage = firstStage;
   const filled = rowStage.map((stage) => {
     if (stage && PIPE_STAGES.indexOf(stage) > PIPE_STAGES.indexOf(carried)) carried = stage;
@@ -128,13 +146,19 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): GraphNo
     if (last && last.stage === filled[index]) last.end = Math.max(last.end, row.end);
     else bands.push({ stage: filled[index], start: row.start, end: row.end });
   });
-  if (bands.length < 2) return [];
+  if (bands.length < 2) return NO_BANDS;
+  const strays = new Map<string, string>();
+  rows.forEach((row, index) => {
+    for (const step of row.staged) {
+      if (step.stage !== filled[index]) strays.set(step.id, STAGE_WORDS[step.stage]);
+    }
+  });
 
   const crossStart = Math.min(...items.map((item) => across(item.box)[0]));
   const crossEnd = Math.max(...items.map((item) => across(item.box)[1]));
   const bandCrossStart = crossStart - BAND_LABEL_ROOM[axis];
   const bandCrossEnd = crossEnd + BAND_MARGIN;
-  return bands.map((band, index): GraphNode => {
+  const bandNodes = bands.map((band, index): GraphNode => {
     // Neighbouring bands meet halfway across the gap between them.
     const from = index === 0 ? band.start - BAND_MARGIN : (bands[index - 1].end + band.start) / 2;
     const to =
@@ -162,4 +186,5 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): GraphNo
       draggable: false,
     };
   });
+  return { bands: bandNodes, strays };
 }

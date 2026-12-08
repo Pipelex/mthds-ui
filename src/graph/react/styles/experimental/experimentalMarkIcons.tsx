@@ -7,6 +7,7 @@ import React from "react";
 import type { ChoiceOptionWords } from "@graph/types";
 import { isOutcomeTone } from "@graph/types";
 import type { FileFormat, PipeTask } from "@graph/styles/experimental/vocabulary";
+import { ICON_PX } from "@graph/styles/experimental/experimentalMarks";
 
 // ─── File badges ────────────────────────────────────────────────────────────
 
@@ -293,7 +294,7 @@ export const TASK_WORDS: Record<PipeTask, string> = {
 export function StakesMark() {
   return (
     <span className="experimental-stakes" title="High stakes: a mistake here costs most">
-      <Line label="high stakes" size={13}>
+      <Line label="high stakes" size={ICON_PX.header}>
         <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
       </Line>
     </span>
@@ -302,7 +303,7 @@ export function StakesMark() {
 
 export function MetricIcon() {
   return (
-    <Line label="metrics" size={12}>
+    <Line label="metrics" size={ICON_PX.foot}>
       <path d="M4 17a8 8 0 1 1 16 0" />
       <path d="m12 17 4-5" />
     </Line>
@@ -311,7 +312,7 @@ export function MetricIcon() {
 
 export function EvidenceIcon() {
   return (
-    <Line label="evidence" size={12}>
+    <Line label="evidence" size={ICON_PX.foot}>
       <path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L16 7.5" />
     </Line>
   );
