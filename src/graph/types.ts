@@ -110,6 +110,11 @@ export const NODE_TYPE_EXPERIMENTAL_FRAME = "experimentalFrame" as const;
  * between its two ends. Used by the styles that lay out with `routeEdges`.
  */
 export const EDGE_TYPE_ROUTED = "routed" as const;
+/**
+ * Spike (experimental branch only): the experimental style's arrow, drawn
+ * along its route with each sideways jog as an S-curve and a pulse along it.
+ */
+export const EDGE_TYPE_EXPERIMENTAL_FLOW = "experimentalFlow" as const;
 
 // ─── Stuff node ID helpers ──────────────────────────────────────────────────
 // Stuff (data) nodes use a "stuff_<digest>" convention throughout the graph.

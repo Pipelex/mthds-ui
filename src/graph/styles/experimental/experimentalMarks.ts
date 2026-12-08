@@ -26,8 +26,10 @@ import type {
   VerdictMeaning,
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabulary";
+import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import {
   simpleDecisionSize,
+  simpleEdgeLabelSize,
   simpleStepSize,
   simpleTerminalSize,
   simpleTitleFit,
@@ -65,6 +67,8 @@ export interface ExperimentalDecisionMarks {
   kind: "decision";
   onThread: boolean;
   routesOnVerdict: boolean;
+  /** Whether the diamond holds the question the condition asks, rather than its title. */
+  asks: boolean;
 }
 
 export type ExperimentalMarks =
@@ -89,16 +93,18 @@ const TONE_STROKE: Record<OutcomeTone, string> = {
   neutral: "var(--neutral)",
 };
 
-function stepMarks(step: StepMeaning): ExperimentalStepMarks {
+function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): ExperimentalStepMarks {
   return {
     kind: "step",
     stage: step.stage.value,
     task: step.task.value,
     focus: step.focus.value,
     stakes: step.stakes.value,
-    callsModel: step.callsModel,
+    // The AI mark tells something only where some steps call a model and others do not.
+    callsModel: step.callsModel && !everyStepCallsModel,
     onThread: step.onThread,
-    verdict: step.verdict,
+    // A verdict a condition routes on is drawn by the condition, as its answers.
+    verdict: step.verdictRouted ? null : step.verdict,
     metrics: step.metrics,
     evidence: step.evidence,
     fileOut: step.fileOut,
@@ -129,6 +135,13 @@ export function applyExperimentalMarks(args: {
   const { graphspec, meaning } = args;
   const inputByDigest = new Map(meaning.inputs.map((input) => [input.digest, input]));
   const onThreadById = new Map<string, boolean>();
+  const drawnSteps = args.nodes
+    .filter((node) => node.type === NODE_TYPE_EXPERIMENTAL_STEP)
+    .flatMap((node) => {
+      const step = speakingStep(meaning, graphspec, node.id);
+      return step && !step.isGroup && step.stage.value !== "support" ? [step] : [];
+    });
+  const everyStepCallsModel = drawnSteps.length > 1 && drawnSteps.every((step) => step.callsModel);
 
   const nodes = args.nodes.map((node): GraphNode => {
     const data = { ...node.data };
@@ -142,7 +155,8 @@ export function applyExperimentalMarks(args: {
         simple.status !== "failed" &&
         simple.forEach === undefined &&
         simple.innerStepCount === undefined;
-      const marks = { ...stepMarks(step), dot: stepMarks(step).dot && plumbing };
+      const stepped = stepMarks(step, everyStepCallsModel);
+      const marks = { ...stepped, dot: stepped.dot && plumbing };
       // A binding step is named after its field, and a step with no words of its
       // own after its code, both by the projection; the meaning model has nothing better.
       const title =
@@ -165,11 +179,15 @@ export function applyExperimentalMarks(args: {
         kind: "decision",
         onThread: step.onThread,
         routesOnVerdict: step.routesOnVerdict !== null,
+        asks: step.question !== null,
       } satisfies ExperimentalDecisionMarks;
       if (simple?.kind === "decision") {
-        data.simple = { ...simple, title: step.title.text };
-        data.labelText = step.title.text;
-        data.layoutSize = simpleDecisionSize(step.title.text);
+        // The diamond asks the condition's question; its title, which names
+        // what the branches do as a whole, stays in the detail panel.
+        const text = step.question ?? step.title.text;
+        data.simple = { ...simple, title: text };
+        data.labelText = text;
+        data.layoutSize = simpleDecisionSize(text);
       }
       onThreadById.set(node.id, step.onThread);
       return { ...node, data };
@@ -201,15 +219,36 @@ export function applyExperimentalMarks(args: {
   const decisionIds = new Set(
     nodes.filter((node) => node.type === NODE_TYPE_EXPERIMENTAL_DECISION).map((node) => node.id),
   );
+  // A decision's arrow answers its question, labelled with the verdict's
+  // option, once: a branch with several first steps gets one label, on its first arrow.
+  const labelled = new Set<string>();
   const edges = args.edges.map((edge): GraphEdge => {
     const next: GraphEdge = { ...edge };
+    if (decisionIds.has(edge.source)) {
+      const answer = answerLabel(meaning, edge);
+      if (answer !== null && edge.label !== undefined) {
+        next.label = answer;
+        next.labelSize = simpleEdgeLabelSize(answer);
+      }
+      const key = `${edge.source}\u0000${String(next.label)}`;
+      if (next.label !== undefined && labelled.has(key)) {
+        delete next.label;
+        delete next.labelSize;
+        delete next.labelStyle;
+        delete next.labelBgStyle;
+        delete next.labelBgPadding;
+        delete next.labelBgBorderRadius;
+      } else if (next.label !== undefined) {
+        labelled.add(key);
+      }
+    }
     const tone = decisionIds.has(edge.source) ? arrowTone(meaning, edge) : null;
     if (tone) {
       const stroke = TONE_STROKE[tone];
       next.style = { ...edge.style, stroke, strokeWidth: 2 };
       next.markerEnd =
         typeof edge.markerEnd === "object" ? { ...edge.markerEnd, color: stroke } : edge.markerEnd;
-      if (edge.labelStyle) next.labelStyle = { ...edge.labelStyle, fill: stroke };
+      if (next.labelStyle) next.labelStyle = { ...next.labelStyle, fill: stroke };
       return next;
     }
     if (onThreadById.get(edge.source) && onThreadById.get(edge.target)) {
@@ -224,12 +263,30 @@ export function applyExperimentalMarks(args: {
   return { nodes, edges };
 }
 
+/**
+ * The words a decision's arrow answers its question with: the verdict
+ * option it is taken on, when the condition routes on a verdict and every
+ * outcome the arrow carries is one option; null otherwise.
+ */
+function answerLabel(meaning: MethodMeaning, edge: GraphEdge): string | null {
+  const decision = meaning.steps[edge.source];
+  const keys = edge.outcomes ?? [];
+  if (!decision?.question || keys.length === 0) return null;
+  const labels = keys.map((key) => {
+    const option = key === null ? undefined : decision.answers[key];
+    return option ? (option.label ?? sentenceCase(humanizeIdentifier(option.value))) : null;
+  });
+  return labels.every((label) => label !== null) ? [...new Set(labels)].join(" or ") : null;
+}
+
 /** The tone a decision's arrow is taken in, when all its outcomes share one. */
 function arrowTone(meaning: MethodMeaning, edge: GraphEdge): OutcomeTone | null {
   const decision = meaning.steps[edge.source];
   const keys = edge.outcomes ?? [];
   if (!decision || keys.length === 0) return null;
-  const tones = keys.map((key) => (key === null ? null : (decision.outcomes[key]?.tone ?? null)));
+  const tones = keys.map((key) =>
+    key === null ? null : (decision.outcomes[key]?.tone ?? decision.answers[key]?.tone ?? null),
+  );
   const first = tones[0];
   return isOutcomeTone(first) && tones.every((tone) => tone === first) ? first : null;
 }

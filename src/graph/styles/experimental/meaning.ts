@@ -116,6 +116,18 @@ export interface StepMeaning {
   routesOnVerdict: string | null;
   /** For a condition: each outcome's words, by outcome key. */
   outcomes: Record<string, OutcomeWords>;
+  /**
+   * For a condition routing on a verdict: the question it asks, from the
+   * verdict field's description ("What to do with the claim?"); null otherwise.
+   */
+  question: string | null;
+  /**
+   * For a condition routing on a verdict: the verdict option each outcome is
+   * taken on, by outcome key, when the outcome key names one of the options.
+   */
+  answers: Record<string, ChoiceOptionWords>;
+  /** For a step reaching a verdict: whether a condition routes on it, so the condition shows its options. */
+  verdictRouted: boolean;
 }
 
 export interface InputMeaning {
@@ -654,6 +666,13 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       fileFormats: narrowFormats(slot?.file_formats) ?? facts.fileFormats,
     });
   }
+  // One subject leads: when several inputs are subjects, the first the method
+  // lists is drawn as the subject and the others at a context's weight, so
+  // the eye has one place to start. They stay on the thread.
+  const leadSubject = inputs.find((input) => input.role.value === "subject");
+  for (const input of inputs) {
+    if (input.role.value === "subject" && input !== leadSubject) input.weight = "secondary";
+  }
   const roleOfDigest = new Map(inputs.map((input) => [input.digest, input.role.value]));
 
   // ── The subject's thread: every value derived from a subject input ──
@@ -756,6 +775,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
 
   // ── The steps ──
   const steps: Record<string, StepMeaning> = {};
+  const routedInputs: { node: GraphSpecNode; inputName: string }[] = [];
   for (const node of spec.nodes) {
     const pipe = blueprintOf(spec, node);
     const output = fullConcept(ctx, pipe?.output?.concept);
@@ -767,8 +787,8 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     const readsImage = Object.values(pipe?.inputs ?? {}).some((slot) =>
       refinementChain(ctx, fullConcept(ctx, slot.concept)).some((link) => isNative(link, "Image")),
     );
-    const routesOnVerdict =
-      pipe?.type === "PipeCondition" ? verdictRoutedOn(ctx, pipe.expression, pipe) : null;
+    const routed = pipe?.type === "PipeCondition" ? routedVerdict(ctx, pipe) : null;
+    const routesOnVerdict = routed?.field ?? null;
     const facts: StepFacts = {
       node,
       pipe,
@@ -829,7 +849,32 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
               Object.keys(pipe.outcome_map).map((key) => [key, pipe.outcome_words?.[key] ?? {}]),
             )
           : {},
+      question: routed ? questionOf(routed.description) : null,
+      answers:
+        routed && pipe?.type === "PipeCondition"
+          ? Object.fromEntries(
+              Object.keys(pipe.outcome_map).flatMap((key) => {
+                const option = routed.options.find((candidate) => candidate.value === key);
+                return option ? [[key, option]] : [];
+              }),
+            )
+          : {},
+      verdictRouted: false,
     };
+    if (routed) routedInputs.push({ node, inputName: routed.inputName });
+  }
+
+  // ── A verdict a condition routes on is shown by the condition, not its producer ──
+  for (const { node, inputName } of routedInputs) {
+    const digest = node.io.inputs.find((item) => item.name === inputName)?.digest;
+    if (!digest) continue;
+    const producer = spec.nodes.find(
+      (candidate) =>
+        !(candidate.pipe_type && CONTROLLER_TYPES.has(candidate.pipe_type)) &&
+        candidate.io.outputs.some((item) => item.digest === digest),
+    );
+    const step = producer ? steps[producer.id] : undefined;
+    if (step?.verdict) step.verdictRouted = true;
   }
 
   // ── A batch with no words of its own is titled by the step it runs for each item ──
@@ -859,13 +904,72 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   return { rootId: root?.id ?? null, steps, inputs, values, groups, thread };
 }
 
+interface RoutedVerdict {
+  /** The condition's input holding the verdict (`assessment`). */
+  inputName: string;
+  /** The verdict field (`decision`). */
+  field: string;
+  /** The field's description, which the condition's question is made from. */
+  description: string | null;
+  options: ChoiceOptionWords[];
+}
+
 /** The verdict field a condition's expression routes on (`assessment.decision`), or null. */
-function verdictRoutedOn(ctx: Ctx, expression: string, pipe: PipeBlueprintUnion): string | null {
-  const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(expression);
+function routedVerdict(
+  ctx: Ctx,
+  pipe: Extract<PipeBlueprintUnion, { type: "PipeCondition" }>,
+): RoutedVerdict | null {
+  const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(pipe.expression);
   if (!match) return null;
   const [, inputName, field] = match;
   const concept = fullConcept(ctx, pipe.inputs[inputName]?.concept);
-  return concept?.field_hints?.[field]?.part === "verdict" ? field : null;
+  if (concept?.field_hints?.[field]?.part !== "verdict") return null;
+  const properties = concept.json_schema?.properties as
+    | Record<string, { description?: unknown }>
+    | undefined;
+  const description = properties?.[field]?.description;
+  return {
+    inputName,
+    field,
+    description: typeof description === "string" ? description : null,
+    options: concept.field_choices?.[field] ?? [],
+  };
+}
+
+const QUESTION_WORDS = /^(what|which|who|whom|whose|where|when|why|how)\b/i;
+
+/**
+ * The question a verdict field's description asks, or null when it has none.
+ * A description is written as an indirect question or a noun phrase ("What
+ * kind of report it is", "Whether to sign", "What to do with the claim"); the
+ * question puts it back in the direct form: the subject and its "is" or
+ * "are" are inverted, "whether to" is dropped, and a question mark ends it.
+ */
+export function questionOf(description: string | null): string | null {
+  const text = description?.trim().replace(/[.?!]+$/, "");
+  if (!text) return null;
+  const whether = /^whether\s+(.+)$/i.exec(text);
+  if (whether) {
+    const rest = whether[1];
+    const toDo = /^to\s+(.+)$/i.exec(rest);
+    if (toDo) return `${capitalize(toDo[1])}?`;
+    // "whether the clause is acceptable": "Is the clause acceptable?"
+    const statement = /^(.+?)\s(is|are|was|were)\s(.+)$/i.exec(rest);
+    if (statement)
+      return `${capitalize(statement[2].toLowerCase())} ${statement[1]} ${statement[3]}?`;
+    return `${capitalize(rest)}?`;
+  }
+  if (QUESTION_WORDS.test(text)) {
+    // "What kind of report it is": "What kind of report is it?"
+    let inverted = text.replace(/\s(it|they|this|that)\s(is|are|was|were)$/i, " $2 $1");
+    // "How the region is doing against plan": "How is the region doing against plan?"
+    inverted = inverted.replace(
+      /^(how|what|why|where|when)\s+(the\s+[a-z]+|it|they)\s+(is|are|was|were)\s/i,
+      "$1 $3 $2 ",
+    );
+    return `${capitalize(inverted)}?`;
+  }
+  return `${capitalize(text)}?`;
 }
 
 /** The operator steps a group holds, at any depth, with its nested groups. */

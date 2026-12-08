@@ -2,10 +2,17 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import type { GraphNode } from "@graph/types";
-import { NODE_TYPE_EXPERIMENTAL_DECISION, NODE_TYPE_EXPERIMENTAL_STEP } from "@graph/types";
+import type { GraphEdge, GraphNode } from "@graph/types";
+import {
+  EDGE_TYPE_EXPERIMENTAL_FLOW,
+  NODE_TYPE_EXPERIMENTAL_DECISION,
+  NODE_TYPE_EXPERIMENTAL_STEP,
+} from "@graph/types";
 import { applyExperimentalMarks, marksOf } from "@graph/styles/experimental/experimentalMarks";
-import { simpleDecisionSize } from "@graph/styles/experimental/experimentalStyle";
+import {
+  simpleDecisionSize,
+  simpleEdgeLabelSize,
+} from "@graph/styles/experimental/experimentalStyle";
 import { buildMethodMeaning } from "@graph/styles/experimental/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 
@@ -68,7 +75,78 @@ describe("the experimental marks", () => {
       data: { simple: { kind: "decision", title: "x", status: "succeeded", graphMode: "static" } },
     } as unknown as GraphNode);
     const title = (node.data.simple as { title: string }).title;
-    expect(title).toBe(meaning.steps[id].title.text);
+    expect(title).toBe("What to do with the claim?");
+    expect(marksOf(node.data)).toMatchObject({ kind: "decision", asks: true });
     expect(node.data.layoutSize).toEqual(simpleDecisionSize(title));
+  });
+
+  it("leaves a routed verdict's options to the decision", () => {
+    const node = marked(stepNode(idOf("assess_coverage")));
+    expect(marksOf(node.data)).toMatchObject({ kind: "step", verdict: null });
+  });
+
+  it("labels a decision's arrows with the verdict's options, once per branch", () => {
+    const decision = idOf("answer_claim");
+    const decisionNode = {
+      id: decision,
+      type: NODE_TYPE_EXPERIMENTAL_DECISION,
+      position: { x: 0, y: 0 },
+      data: { simple: { kind: "decision", title: "x", status: "succeeded", graphMode: "static" } },
+    } as unknown as GraphNode;
+    const arrow = (id: string, target: string, outcome: string): GraphEdge => ({
+      id,
+      type: EDGE_TYPE_EXPERIMENTAL_FLOW,
+      source: decision,
+      target,
+      label: "Projected label",
+      labelSize: { width: 1, height: 1 },
+      labelStyle: { fill: "x" },
+      outcomes: [outcome],
+    });
+    const { edges } = applyExperimentalMarks({
+      graphspec: spec,
+      meaning,
+      nodes: [decisionNode],
+      edges: [arrow("a", "t1", "approve"), arrow("b", "t2", "approve"), arrow("c", "t3", "deny")],
+    });
+    expect(edges.map((edge) => edge.label)).toEqual(["Approve", undefined, "Deny"]);
+    expect(edges[0].labelSize).toEqual(simpleEdgeLabelSize("Approve"));
+    expect(edges[1].labelSize).toBeUndefined();
+    expect(edges.map((edge) => edge.style?.stroke)).toEqual([
+      "var(--positive)",
+      "var(--positive)",
+      "var(--negative)",
+    ]);
+  });
+});
+
+describe("the AI mark", () => {
+  it("is dropped when every drawn step calls a model", () => {
+    const bug = buildStaticGraphSpecFromToml(
+      readFileSync(
+        join(__dirname, "../../../data/experimental/bug_report_triage/bundle.mthds"),
+        "utf8",
+      ),
+    ).spec;
+    const bugMeaning = buildMethodMeaning(bug);
+    const operators = Object.values(bugMeaning.steps).filter(
+      (s) => !s.isGroup && s.stage.value !== "support",
+    );
+    expect(operators.every((s) => s.callsModel)).toBe(true);
+    const { nodes } = applyExperimentalMarks({
+      graphspec: bug,
+      meaning: bugMeaning,
+      nodes: operators.map((s) => stepNode(s.nodeId)),
+      edges: [],
+    });
+    expect(nodes.every((node) => marksOf(node.data)?.kind === "step")).toBe(true);
+    expect(nodes.some((node) => (marksOf(node.data) as { callsModel: boolean }).callsModel)).toBe(
+      false,
+    );
+  });
+
+  it("stays where some steps call a model and others do not", () => {
+    const node = marked(stepNode(idOf("assess_coverage")));
+    expect(marksOf(node.data)).toMatchObject({ kind: "step", callsModel: true });
   });
 });

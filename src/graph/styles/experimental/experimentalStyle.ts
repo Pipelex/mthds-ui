@@ -47,7 +47,7 @@ import type {
 import {
   ARROW_CLOSED_MARKER,
   BINDING_STEP_TYPE,
-  EDGE_TYPE_ROUTED,
+  EDGE_TYPE_EXPERIMENTAL_FLOW,
   NODE_TYPE_PIPE_CARD,
   NODE_TYPE_EXPERIMENTAL_DECISION,
   NODE_TYPE_EXPERIMENTAL_FRAME,
@@ -1296,9 +1296,12 @@ export function simpleEdgeLabelSize(label: string): { width: number; height: num
   };
 }
 
-// The simple style draws every arrow along the layout's route (`EDGE_TYPE_ROUTED`),
-// whatever curve the host picked for the detailed style: a flowchart's arrows
-// go around the steps between their ends, never through them.
+// The experimental style draws every arrow along the layout's route, as the
+// simple style does, but with its jogs curved (`EDGE_TYPE_EXPERIMENTAL_FLOW`):
+// a flowchart's arrows go around the steps between their ends, never through them.
+/** A plain arrow's colour: the style's own neutral, falling back to the host's edge colour. */
+const EXPERIMENTAL_EDGE_STROKE = "var(--experimental-edge, var(--color-edge))";
+
 function simpleEdge(
   id: string,
   source: string,
@@ -1309,10 +1312,10 @@ function simpleEdge(
     id,
     source,
     target,
-    type: EDGE_TYPE_ROUTED,
+    type: EDGE_TYPE_EXPERIMENTAL_FLOW,
     animated: false,
-    style: { stroke: "var(--color-edge)", strokeWidth: 1.5 },
-    markerEnd: { type: ARROW_CLOSED_MARKER, color: "var(--color-edge)" },
+    style: { stroke: EXPERIMENTAL_EDGE_STROKE, strokeWidth: 1.5 },
+    markerEnd: { type: ARROW_CLOSED_MARKER, color: EXPERIMENTAL_EDGE_STROKE },
   };
   if (label) {
     edge.label = label;

@@ -465,9 +465,12 @@
 
 :where(.react-flow-container) {
   --experimental-thread: hsl(213 94% 68%);
+  /* A plain arrow is a quiet grey in both themes, so a coloured one reads as meaning. */
+  --experimental-edge: hsl(220 9% 52%);
 }
 :where(.react-flow-container--theme-light) {
   --experimental-thread: hsl(221 83% 53%);
+  --experimental-edge: hsl(220 9% 62%);
 }
 
 /* The subject's thread: the subject's colour on every value and step derived from it. */
@@ -644,4 +647,38 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* ── Flowing arrows (ExperimentalFlowEdge.tsx) ──
+   A short pulse travels each arrow in the direction of the flow, in the
+   arrow's own colour. The path's length is normalised to 100, so every arrow
+   carries one pulse per cycle whatever its length. */
+.experimental-flow-pulse {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 96;
+  stroke-dashoffset: 100;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: experimental-flow 2.6s linear infinite;
+}
+
+@keyframes experimental-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.react-flow-container--still .experimental-flow-pulse {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experimental-flow-pulse {
+    display: none;
+  }
 }

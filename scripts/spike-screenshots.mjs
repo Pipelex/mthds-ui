@@ -64,6 +64,9 @@ const browser = await chromium.launch();
 const page = await browser.newPage({
   viewport: { width: 1600, height: 1100 },
   deviceScaleFactor: 2,
+  // A still shows the drawing, not a frame of its motion: the flowing arrows'
+  // pulse stops under reduced motion.
+  reducedMotion: "reduce",
 });
 const written = [];
 try {

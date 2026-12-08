@@ -33,6 +33,7 @@ import {
   stuffDigestFromId,
   EDGE_TYPE,
   EDGE_TYPE_ROUTED,
+  EDGE_TYPE_EXPERIMENTAL_FLOW,
   FOLD_MODE,
   GRAPH_DIRECTION,
   GRAPH_THEME_MODE,
@@ -92,6 +93,7 @@ import { PipeCardRFNode } from "../nodes/pipe/PipeCardNode";
 import { simpleNodeTypes } from "../styles/simple/SimpleNodes";
 import { experimentalNodeTypes } from "../styles/experimental/ExperimentalNodes";
 import { RoutedEdge } from "../edges/RoutedEdge";
+import { ExperimentalFlowEdge } from "../styles/experimental/ExperimentalFlowEdge";
 
 // Stable reference — must be declared outside the component to avoid ReactFlow
 // re-mounts. Every style's node components are registered once, here.
@@ -104,7 +106,10 @@ const nodeTypes = {
 
 // Likewise for edge components: the built-in curves, plus the edge drawn along
 // the layout's route, for the styles that ask the layout to route edges.
-const edgeTypes = { [EDGE_TYPE_ROUTED]: RoutedEdge };
+const edgeTypes = {
+  [EDGE_TYPE_ROUTED]: RoutedEdge,
+  [EDGE_TYPE_EXPERIMENTAL_FLOW]: ExperimentalFlowEdge,
+};
 
 // The still presentation's flow settings: nothing pans, zooms, drags, connects,
 // selects or takes focus, and the wheel scrolls the page the drawing sits in.

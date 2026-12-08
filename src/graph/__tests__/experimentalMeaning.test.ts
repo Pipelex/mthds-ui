@@ -7,6 +7,7 @@ import {
   buildMethodMeaning,
   infinitiveOf,
   infinitiveOfThirdPerson,
+  questionOf,
   type MethodMeaning,
   type StepMeaning,
 } from "@graph/styles/experimental/meaning";
@@ -438,5 +439,61 @@ describe("the spike methods", () => {
     expect(batch?.title.text).toBe("Screen a candidate");
     expect(meaning.groups[batch?.nodeId ?? ""].open.value).toBe(true);
     expect(Object.values(meaning.steps).every((s) => s.stage.source.from === "guess")).toBe(true);
+  });
+});
+
+describe("conditions ask a question (drawing v02)", () => {
+  it.each([
+    ["What to do with the claim", "What to do with the claim?"],
+    ["What kind of report it is", "What kind of report is it?"],
+    ["Whether to sign", "Sign?"],
+    ["Whether the clause is acceptable", "Is the clause acceptable?"],
+    ["How the region is doing against plan.", "How is the region doing against plan?"],
+    ["How far the clause strays from the playbook", "How far the clause strays from the playbook?"],
+    ["the level the job is for", "The level the job is for?"],
+  ])("questionOf(%j) is %j", (description, question) => {
+    expect(questionOf(description)).toBe(question);
+  });
+
+  it.each([null, "", "   ", "?"])("questionOf(%j) is null", (description) => {
+    expect(questionOf(description)).toBeNull();
+  });
+
+  it("claim_triage: the condition asks its verdict's question, each outcome answered by an option", () => {
+    const meaning = methodMeaning("claim_triage");
+    const condition = step(meaning, "answer_claim");
+    expect(condition.question).toBe("What to do with the claim?");
+    expect(
+      Object.fromEntries(Object.entries(condition.answers).map(([key, o]) => [key, o.label])),
+    ).toEqual({ approve: "Approve", investigate: "Investigate", deny: "Deny" });
+    expect(step(meaning, "assess_coverage").verdictRouted).toBe(true);
+  });
+
+  it("nda_redline: a verdict no condition routes on stays its producer's", () => {
+    const meaning = methodMeaning("nda_redline");
+    expect(step(meaning, "decide_on_nda").verdictRouted).toBe(false);
+    expect(Object.values(meaning.steps).every((s) => s.question === null)).toBe(true);
+  });
+
+  it("a condition routing on no verdict asks nothing", () => {
+    const meaning = methodMeaning("candidate_shortlist");
+    for (const s of Object.values(meaning.steps)) {
+      if (s.pipeType === "PipeCondition" && s.routesOnVerdict === null) {
+        expect(s.question).toBeNull();
+      }
+    }
+  });
+});
+
+describe("one subject leads (drawing v02)", () => {
+  it("claim_triage: the claim form leads, the photos stay on the thread at a context's weight", () => {
+    const meaning = methodMeaning("claim_triage");
+    const subjects = meaning.inputs.filter((input) => input.role.value === "subject");
+    expect(subjects.length).toBeGreaterThan(1);
+    expect(subjects.map((input) => input.weight)).toEqual([
+      "primary",
+      ...subjects.slice(1).map(() => "secondary"),
+    ]);
+    for (const input of subjects) expect(meaning.thread.has(input.digest)).toBe(true);
   });
 });
