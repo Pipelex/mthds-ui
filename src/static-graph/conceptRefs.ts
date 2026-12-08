@@ -9,8 +9,9 @@
 // domain explicitly. Anything unresolved becomes a best-effort stub — this
 // module never throws on content.
 
-import type { ConceptInfo, PresenceMarker, StuffSpecInfo } from "@graph/types";
+import type { ConceptInfo, PresenceMarker, StuffSpecInfo, ValueHints } from "@graph/types";
 
+import { readFileFormats, spikeKeysFor, type SpikeWordProblem } from "./spikeKeys";
 import type { StructureField } from "./types";
 import { isPlainObject } from "./types";
 
@@ -271,7 +272,19 @@ const INPUT_SLOT_KEYS: ReadonlySet<string> = new Set([
   "format",
   "unit",
   "examples",
+  // The spike keys an input slot may carry (`spikeKeys.ts`, experimental branch only).
+  ...spikeKeysFor("input_slot"),
 ]);
+
+/** Read a hints table's string entries, the shape `ValueHints` carries. Spike reader. */
+export function readValueHints(raw: unknown): ValueHints | null {
+  if (!isPlainObject(raw)) return null;
+  const hints: ValueHints = {};
+  for (const key of ["role", "intent", "part"] as const) {
+    if (typeof raw[key] === "string") hints[key] = raw[key];
+  }
+  return Object.keys(hints).length > 0 ? hints : null;
+}
 
 export interface InputSlotParts {
   /** The slot's concept ref parts, or null when the slot is not interpretable. */
@@ -284,6 +297,12 @@ export interface InputSlotParts {
   missingConcept: boolean;
   /** Keys of an expanded slot table this version of the standard does not define. */
   unknownKeys: string[];
+  /** Spike: the slot's hints table, carried into the spec. */
+  hints: ValueHints | null;
+  /** Spike: the slot's `file_formats`. */
+  fileFormats: string[] | null;
+  /** Spike: words outside a spike vocabulary. */
+  spikeProblems: SpikeWordProblem[];
 }
 
 /** A concept code as the standard pins it: `[A-Z][a-zA-Z0-9]*`. */
@@ -344,12 +363,23 @@ export function unquotedDottedInputNames(name: string, raw: unknown): string[] |
  */
 export function parseInputSlot(raw: unknown): InputSlotParts {
   if (!isPlainObject(raw)) {
-    return { ref: parseConceptRef(raw), missingConcept: false, unknownKeys: [] };
+    return {
+      ref: parseConceptRef(raw),
+      missingConcept: false,
+      unknownKeys: [],
+      hints: null,
+      fileFormats: null,
+      spikeProblems: [],
+    };
   }
+  const { formats, problems } = readFileFormats(raw.file_formats);
   return {
     ref: parseConceptRef(raw.concept),
     missingConcept: raw.concept === undefined,
     unknownKeys: Object.keys(raw).filter((key) => !INPUT_SLOT_KEYS.has(key)),
+    hints: readValueHints(raw.hints),
+    fileFormats: formats,
+    spikeProblems: problems,
   };
 }
 
@@ -452,6 +482,8 @@ export interface ResolvedInputSlot {
   missingConcept: boolean;
   /** Keys of an expanded slot table this version of the standard does not define. */
   unknownKeys: string[];
+  /** Spike: words outside a spike vocabulary. */
+  spikeProblems: SpikeWordProblem[];
 }
 
 /**
@@ -465,10 +497,10 @@ export function resolveInputSlot(
   currentDomain: string,
   localConcepts: Record<string, ConceptInfo>,
 ): ResolvedInputSlot {
-  const { ref, missingConcept, unknownKeys } = parseInputSlot(raw);
-  return {
-    spec: ref === null ? null : stuffSpecFromParts(ref, currentDomain, localConcepts),
-    missingConcept,
-    unknownKeys,
-  };
+  const { ref, missingConcept, unknownKeys, hints, fileFormats, spikeProblems } =
+    parseInputSlot(raw);
+  const spec = ref === null ? null : stuffSpecFromParts(ref, currentDomain, localConcepts);
+  if (spec !== null && hints !== null) spec.hints = hints;
+  if (spec !== null && fileFormats !== null) spec.file_formats = fileFormats;
+  return { spec, missingConcept, unknownKeys, spikeProblems };
 }

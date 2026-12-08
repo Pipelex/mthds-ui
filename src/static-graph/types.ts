@@ -34,7 +34,9 @@ export type DiagnosticCode =
   | "cyclic-pipe-ref"
   | "missing-main-pipe"
   | "no-entry-pipe"
-  | "conflicting-input-concept";
+  | "conflicting-input-concept"
+  // Spike (experimental branch only): a word outside a spike key's vocabulary.
+  | "unknown-spike-word";
 
 /**
  * A non-fatal note collected while parsing or merging. `error` means a whole

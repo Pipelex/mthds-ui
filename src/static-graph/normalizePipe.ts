@@ -15,6 +15,7 @@ import type {
   PipeBlueprintUnion,
   PipeComposeConstructBlueprint,
   PipeComposeConstructField,
+  PipeHintsInfo,
   PipeType,
   SequenceStepSpec,
   StuffSpecInfo,
@@ -30,6 +31,7 @@ import {
   resolveStuffSpec,
   unquotedDottedInputNames,
 } from "./conceptRefs";
+import { readPipeHints, spikeWordMessage } from "./spikeKeys";
 import type { Diagnostic } from "./types";
 import { authoredRecord, boolOrNull, intOrNull, isPlainObject, strOrNull } from "./types";
 
@@ -275,7 +277,19 @@ function normalizeInputs(
       });
       continue;
     }
-    const { spec, missingConcept, unknownKeys } = resolveInputSlot(slot, ctx.domain, ctx.concepts);
+    const { spec, missingConcept, unknownKeys, spikeProblems } = resolveInputSlot(
+      slot,
+      ctx.domain,
+      ctx.concepts,
+    );
+    for (const problem of spikeProblems) {
+      ctx.diagnostics.push({
+        severity: "warning",
+        code: "unknown-spike-word",
+        message: spikeWordMessage(`pipe "${pipeCode}": input "${name}"`, problem),
+        path,
+      });
+    }
     if (unknownKeys.length > 0) {
       ctx.diagnostics.push({
         severity: "warning",
@@ -799,6 +813,27 @@ function readOutcome(value: unknown): { pipe: string; words: OutcomeWords | null
   return { pipe, words: Object.keys(words).length > 0 ? words : null };
 }
 
+// ─── Spike: pipe hints ───────────────────────────────────────────────────────
+
+/** A pipe's spike `hints` table, as `{ hints }` to spread into the blueprint, or `{}`. */
+function normalizePipeHints(
+  code: string,
+  raw: unknown,
+  ctx: NormalizePipeContext,
+): { hints?: PipeHintsInfo } {
+  if (raw === undefined) return {};
+  const { hints, problems } = readPipeHints(raw);
+  for (const problem of problems) {
+    ctx.diagnostics.push({
+      severity: "warning",
+      code: "unknown-spike-word",
+      message: spikeWordMessage(`pipe "${code}"`, problem),
+      path: `pipe.${code}.hints`,
+    });
+  }
+  return hints === null ? {} : { hints };
+}
+
 // ─── Per-type normalization ──────────────────────────────────────────────────
 
 /**
@@ -819,6 +854,8 @@ export function normalizePipe(
     domain_code: ctx.domain,
     description: strOrNull(raw.description) ?? "",
     ...(strOrNull(raw.activity) ? { activity: strOrNull(raw.activity) } : {}),
+    ...(strOrNull(raw.action) ? { action: strOrNull(raw.action) } : {}),
+    ...normalizePipeHints(code, raw.hints, ctx),
     inputs: normalizeInputs(raw.inputs, code, ctx),
     output: normalizeOutput(raw.output, code, ctx),
   };

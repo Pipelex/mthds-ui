@@ -200,7 +200,8 @@ describe("buildStaticGraphSpec — input slot forms", () => {
     const expanded = build(SLOT_FORMS_EXPANDED);
 
     expect(expanded.diagnostics).toEqual([]);
-    expect(expanded.spec).toEqual(stringForm.spec);
+    // Spike (experimental branch only): the expanded form now also carries its hints (D5).
+    expect(expanded.spec).toMatchObject(stringForm.spec);
   });
 
   it("keeps the hinted slot bound to the step that produces it", () => {

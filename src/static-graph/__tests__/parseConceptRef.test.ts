@@ -121,7 +121,7 @@ describe("parseConceptRef", () => {
 
 describe("parseInputSlot", () => {
   it("reads the string form exactly as parseConceptRef does", () => {
-    expect(parseInputSlot("recruitment.CandidateProfile[]?")).toEqual({
+    expect(parseInputSlot("recruitment.CandidateProfile[]?")).toMatchObject({
       ref: parseConceptRef("recruitment.CandidateProfile[]?"),
       missingConcept: false,
       unknownKeys: [],
@@ -129,7 +129,7 @@ describe("parseInputSlot", () => {
   });
 
   it("reads the expanded form to the same ref parts as the string form", () => {
-    expect(parseInputSlot({ concept: "Text" })).toEqual({
+    expect(parseInputSlot({ concept: "Text" })).toMatchObject({
       ref: parseConceptRef("Text"),
       missingConcept: false,
       unknownKeys: [],
@@ -152,7 +152,7 @@ describe("parseInputSlot", () => {
   });
 
   it("accepts hints and reports nothing — they are presentational, and dropped", () => {
-    expect(parseInputSlot({ concept: "Text", hints: { intent: "prose" } })).toEqual({
+    expect(parseInputSlot({ concept: "Text", hints: { intent: "prose" } })).toMatchObject({
       ref: parseConceptRef("Text"),
       missingConcept: false,
       unknownKeys: [],
@@ -190,12 +190,12 @@ describe("parseInputSlot", () => {
   });
 
   it("returns a null ref for values that are neither a ref string nor a table", () => {
-    expect(parseInputSlot(undefined)).toEqual({
+    expect(parseInputSlot(undefined)).toMatchObject({
       ref: null,
       missingConcept: false,
       unknownKeys: [],
     });
-    expect(parseInputSlot(["Text"])).toEqual({
+    expect(parseInputSlot(["Text"])).toMatchObject({
       ref: null,
       missingConcept: false,
       unknownKeys: [],

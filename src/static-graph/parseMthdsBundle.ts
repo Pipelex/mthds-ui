@@ -9,15 +9,17 @@
 
 import { parse as parseToml } from "smol-toml";
 
-import type { ConceptInfo, PipeBlueprintUnion } from "@graph/types";
+import type { ChoiceOptionWords, ConceptInfo, PipeBlueprintUnion, ValueHints } from "@graph/types";
 
 import {
   isNativeConceptCode,
   NATIVE_DOMAIN,
   parseConceptRef,
   qualifiedStructureClassName,
+  readValueHints,
 } from "./conceptRefs";
 import { normalizePipe } from "./normalizePipe";
+import { readFileFormats, spikeWordMessage } from "./spikeKeys";
 import type {
   ConceptStructure,
   Diagnostic,
@@ -166,6 +168,74 @@ function parseStructureFields(structure: Record<string, unknown>): Record<string
   return fields;
 }
 
+// ─── Spike: what a concept and its fields say about meaning ──────────────────
+
+/** A choice option's words, from a string or a `{ value, label, description, tone }` table. */
+function readChoiceOption(raw: unknown): ChoiceOptionWords | null {
+  if (typeof raw === "string") return { value: raw };
+  if (!isPlainObject(raw) || typeof raw.value !== "string") return null;
+  const option: ChoiceOptionWords = { value: raw.value };
+  for (const key of ["label", "description", "tone"] as const) {
+    if (typeof raw[key] === "string") option[key] = raw[key];
+  }
+  return option;
+}
+
+/**
+ * The meaning signals of a concept table, the spike's `ConceptInfo` members:
+ * its hints and `file_formats`, and its structure fields' hints, choices,
+ * formats and units. Spike reader (experimental branch only).
+ */
+function conceptMeaning(
+  code: string,
+  entry: Record<string, unknown>,
+  diagnostics: Diagnostic[],
+): Partial<ConceptInfo> {
+  const meaning: Partial<ConceptInfo> = {};
+  const hints = readValueHints(entry.hints);
+  if (hints !== null) meaning.hints = hints;
+  const reportFormats = (raw: unknown, where: string, path: string): string[] | null => {
+    const { formats, problems } = readFileFormats(raw);
+    for (const problem of problems) {
+      diagnostics.push({
+        severity: "warning",
+        code: "unknown-spike-word",
+        message: spikeWordMessage(where, problem),
+        path,
+      });
+    }
+    return formats;
+  };
+  const formats = reportFormats(entry.file_formats, `concept "${code}"`, `concept.${code}`);
+  if (formats !== null) meaning.file_formats = formats;
+  if (!isPlainObject(entry.structure)) return meaning;
+  const fieldHints = authoredRecord<ValueHints>();
+  const fieldChoices = authoredRecord<ChoiceOptionWords[]>();
+  const fieldFormats = authoredRecord<string[]>();
+  const fieldUnits = authoredRecord<string>();
+  for (const [name, spec] of Object.entries(entry.structure)) {
+    if (!isPlainObject(spec)) continue;
+    const hintsOfField = readValueHints(spec.hints);
+    if (hintsOfField !== null) fieldHints[name] = hintsOfField;
+    if (Array.isArray(spec.choices)) {
+      const options = spec.choices.flatMap((choice) => readChoiceOption(choice) ?? []);
+      if (options.length > 0) fieldChoices[name] = options;
+    }
+    const formatsOfField = reportFormats(
+      spec.file_formats,
+      `concept "${code}": field "${name}"`,
+      `concept.${code}.structure.${name}`,
+    );
+    if (formatsOfField !== null) fieldFormats[name] = formatsOfField;
+    if (typeof spec.unit === "string") fieldUnits[name] = spec.unit;
+  }
+  if (Object.keys(fieldHints).length > 0) meaning.field_hints = fieldHints;
+  if (Object.keys(fieldChoices).length > 0) meaning.field_choices = fieldChoices;
+  if (Object.keys(fieldFormats).length > 0) meaning.field_file_formats = fieldFormats;
+  if (Object.keys(fieldUnits).length > 0) meaning.field_units = fieldUnits;
+  return meaning;
+}
+
 interface ParsedConcepts {
   concepts: Record<string, ConceptInfo>;
   structures: Record<string, ConceptStructure>;
@@ -218,6 +288,7 @@ function parseConcepts(raw: unknown, domain: string, diagnostics: Diagnostic[]):
       structure_class_name: structureClassName,
       refines: qualifyRefines(entry.refines, domain, declaredCodes, code, diagnostics),
       json_schema: deriveJsonSchema(entry.structure, structureClassName, description),
+      ...conceptMeaning(code, entry, diagnostics),
     };
     if (isPlainObject(entry.structure)) {
       structures[code] = parseStructureFields(entry.structure);

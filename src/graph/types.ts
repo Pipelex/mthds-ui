@@ -302,6 +302,8 @@ export interface GraphSpecNode {
    * `validateGraphSpec` drops a `null` one.
    */
   activity?: string;
+  /** Spike field (experimental branch only): the pipe's `action`, its title in the infinitive. */
+  action?: string;
   domain_code?: string;
   status: PipeStatus;
   timing?: GraphSpecNodeTiming;
@@ -427,6 +429,45 @@ export interface ConceptInfo {
   structure_class_name: string;
   refines?: string | null;
   json_schema?: Record<string, unknown>;
+  /** Spike field (experimental branch only): the concept's own hints table, such as `{ intent = "scan" }`. */
+  hints?: ValueHints | null;
+  /** Spike field: the file formats a file-valued concept accepts, inherited by its refinements. */
+  file_formats?: string[] | null;
+  /** Spike field: each structure field's hints (`part`, `intent`), keyed by field name. */
+  field_hints?: Record<string, ValueHints> | null;
+  /** Spike field: each choice field's options with their words, keyed by field name. */
+  field_choices?: Record<string, ChoiceOptionWords[]> | null;
+  /** Spike field: each file-valued field's formats, keyed by field name. */
+  field_file_formats?: Record<string, string[]> | null;
+  /** Spike field: each structure field's `unit`, keyed by field name. */
+  field_units?: Record<string, string> | null;
+}
+
+/**
+ * Spike type (experimental branch only): a value's or a slot's hints as the
+ * method writes them. Kept as strings, since the registry crosses the boundary
+ * unvalidated; the experimental style's meaning model narrows them.
+ */
+export interface ValueHints {
+  role?: string;
+  intent?: string;
+  part?: string;
+}
+
+/** Spike type: one option of a choice field, with the words the method gives people. */
+export interface ChoiceOptionWords {
+  value: string;
+  label?: string | null;
+  description?: string | null;
+  tone?: string | null;
+}
+
+/** Spike type: a pipe's hints (`stage`, `task`, `focus`, `stakes`), as `spikeKeys.ts` declares them. */
+export interface PipeHintsInfo {
+  stage?: string;
+  task?: string;
+  focus?: string;
+  stakes?: string;
 }
 
 /**
@@ -442,6 +483,10 @@ export interface StuffSpecInfo {
   concept: ConceptInfo;
   multiplicity?: StuffMultiplicity;
   presence?: PresenceMarker;
+  /** Spike field (experimental branch only): an input slot's hints (`role`, `intent`). */
+  hints?: ValueHints | null;
+  /** Spike field: the file formats an input slot accepts, replacing its concept's. */
+  file_formats?: string[] | null;
 }
 
 // ─── Template blueprint (shared by LLM prompts, Search, Compose, ImgGen) ───
@@ -529,6 +574,10 @@ export interface PipeBlueprintBase {
   description: string;
   /** The pipe's `activity`, the words a run view shows for it in place of its description; absent or null when it has none. */
   activity?: string | null;
+  /** Spike field (experimental branch only): the step's title in the infinitive ("Read the NDA"). */
+  action?: string | null;
+  /** Spike field: the pipe's hints (`stage`, `task`, `focus`, `stakes`). */
+  hints?: PipeHintsInfo | null;
   inputs: Record<string, StuffSpecInfo>;
   output: StuffSpecInfo;
 }

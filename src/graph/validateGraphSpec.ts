@@ -356,6 +356,10 @@ function validateNode(node: unknown, path: string): void {
   if (typeof node.activity !== "string" || node.activity.trim() === "") {
     delete node.activity;
   }
+  // Spike (experimental branch only): `action` is dropped on the same terms.
+  if (typeof node.action !== "string" || node.action.trim() === "") {
+    delete node.action;
+  }
   requireNonEmptyString(node.domain_code, `${path}.domain_code`);
 
   // `io` is always emitted by pipelex; tolerate an absent key (the pipelex

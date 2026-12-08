@@ -1,4 +1,4 @@
-.PHONY: all install build lint format format-check typecheck test test-watch test-coverage test-screenshots update-screenshots style-review style-contact-sheet check c clean smoke-pack storybook st fixtures fixtures-contracts fixtures-live fixtures-live-test fixtures-missing fixtures-live-missing schema-refresh t use-local use-npm ul un
+.PHONY: all install build lint format format-check typecheck test test-watch test-coverage test-screenshots update-screenshots style-review style-contact-sheet check c clean smoke-pack spike-validate storybook st fixtures fixtures-contracts fixtures-live fixtures-live-test fixtures-missing fixtures-live-missing schema-refresh t use-local use-npm ul un
 
 install:
 	npm install
@@ -66,6 +66,9 @@ all: check test build
 # pull request. Needs pnpm on the path (`corepack enable`) and the network.
 smoke-pack:
 	node scripts/smoke-pack.mjs
+
+spike-validate: ## Spike only: validate data/experimental/ with pipelex once the spike keys are removed (PIPELEX_DOCGEN_BIN)
+	node scripts/spike-validate.mjs
 
 storybook:
 	npx storybook dev -p 6006
