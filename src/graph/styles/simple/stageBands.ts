@@ -80,8 +80,14 @@ const NO_BANDS: StageBandResult = { bands: [], strays: new Map() };
 /**
  * The band nodes for laid-out content nodes, in absolute positions. Returns no
  * band when fewer than two stages are drawn, since one band says nothing.
+ * `reversed` says the flow runs toward smaller coordinates along `axis`
+ * (bottom to top, right to left), so the arc is read from the far end.
  */
-export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBandResult {
+export function stageBands(
+  nodes: readonly GraphNode[],
+  axis: FlowAxis,
+  reversed = false,
+): StageBandResult {
   const along = (box: Box) =>
     axis === "y" ? [box.y, box.y + box.height] : [box.x, box.x + box.width];
   const across = (box: Box) =>
@@ -95,7 +101,7 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBa
     .sort((a, b) => along(a.box)[0] - along(b.box)[0]);
   if (items.length === 0) return NO_BANDS;
 
-  // Rows: the nodes whose extents along the flow overlap.
+  // Rows: the nodes whose extents along the flow overlap, in coordinate order.
   const rows: {
     start: number;
     end: number;
@@ -132,14 +138,21 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBa
   // the first band; and the bands only move forward along the arc: a row whose
   // stage comes earlier than the band it follows (a branch that analyses after
   // the decision) joins that band, so the bands read as one arc.
-  const firstStage = rowStage.find((stage) => stage !== null);
+  // Read in the order the flow runs, which is the coordinates' own unless reversed.
+  const flowOrder = rows.map((_, index) => index);
+  if (reversed) flowOrder.reverse();
+  const firstStage = flowOrder.map((index) => rowStage[index]).find((stage) => stage !== null);
   if (!firstStage) return NO_BANDS;
   let carried: PipeStage = firstStage;
-  const filled = rowStage.map((stage) => {
+  const filled: PipeStage[] = new Array<PipeStage>(rows.length);
+  for (const index of flowOrder) {
+    const stage = rowStage[index];
     if (stage && PIPE_STAGES.indexOf(stage) > PIPE_STAGES.indexOf(carried)) carried = stage;
-    return carried;
-  });
+    filled[index] = carried;
+  }
 
+  // Bands are built in coordinate order, which their geometry reads; numbered
+  // along the flow, so the first band of the arc is band 0 whichever way it runs.
   const bands: { stage: PipeStage; start: number; end: number }[] = [];
   rows.forEach((row, index) => {
     const last = bands[bands.length - 1];
@@ -159,6 +172,7 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBa
   const bandCrossStart = crossStart - BAND_LABEL_ROOM[axis];
   const bandCrossEnd = crossEnd + BAND_MARGIN;
   const bandNodes = bands.map((band, index): GraphNode => {
+    const flowIndex = reversed ? bands.length - 1 - index : index;
     // Neighbouring bands meet halfway across the gap between them.
     const from = index === 0 ? band.start - BAND_MARGIN : (bands[index - 1].end + band.start) / 2;
     const to =
@@ -166,7 +180,7 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBa
     const width = axis === "y" ? bandCrossEnd - bandCrossStart : to - from;
     const height = axis === "y" ? to - from : bandCrossEnd - bandCrossStart;
     return {
-      id: `stage-band:${index}:${band.stage}`,
+      id: `stage-band:${flowIndex}:${band.stage}`,
       type: NODE_TYPE_SIMPLE_BAND,
       position: axis === "y" ? { x: bandCrossStart, y: from } : { x: from, y: bandCrossStart },
       // Scenery: a click or a drag goes through it to the canvas. ReactFlow
@@ -181,7 +195,7 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBa
           stage: band.stage,
           label: STAGE_WORDS[band.stage],
           axis,
-          index,
+          index: flowIndex,
         } satisfies StageBandMarks,
       },
       zIndex: -1,

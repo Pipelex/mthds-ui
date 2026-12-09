@@ -1455,7 +1455,10 @@ export function applySimpleFrames(args: {
   // The stage bands, read off the laid-out steps before the frames make their positions relative.
   const side = content[0]?.sourcePosition;
   const axis = side === "left" || side === "right" ? "x" : "y";
-  const banded = stageBands(content, axis);
+  // A node's arrows leave by the side the flow runs toward: bottom to top
+  // leaves by the top, right to left by the left.
+  const reversed = side === "top" || side === "left";
+  const banded = stageBands(content, axis, reversed);
   // Two unrelated arrows the layout ran down one line are moved apart.
   const edges = separateSharedRuns(content, args.edges, axis);
   const bands = banded.bands;

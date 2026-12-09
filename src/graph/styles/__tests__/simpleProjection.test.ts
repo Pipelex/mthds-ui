@@ -242,6 +242,26 @@ describe("stage bands", () => {
     expect(bands.map((band) => band.stage)).toEqual(["analysis", "judgment", "drafting"]);
   });
 
+  it("reads a reversed flow from its far end", () => {
+    // Bottom to top: the flow starts at the largest y.
+    const { bands } = stageBands(
+      [
+        laidStep("a", 300, "intake"),
+        laidStep("b", 200, "analysis"),
+        laidStep("c", 100, "judgment"),
+        laidStep("d", 0, "analysis"),
+      ],
+      "y",
+      true,
+    );
+    const marks = bands.map((band) => band.data.band as StageBandMarks);
+    // In coordinate order, the last of the arc first; numbered along the flow.
+    expect(marks.map((band) => band.stage)).toEqual(["judgment", "analysis", "intake"]);
+    expect(marks.map((band) => band.index)).toEqual([2, 1, 0]);
+    // The analysis after the judgment joins the judgment's band, as it does forward.
+    expect(bands[0].position.y).toBeLessThan(0);
+  });
+
   it("draws nothing for a single stage or no staged step", () => {
     const single = stageBands([laidStep("a", 0, "analysis"), laidStep("b", 100, "analysis")], "y");
     expect(single.bands).toEqual([]);

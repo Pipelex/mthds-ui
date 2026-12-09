@@ -3,6 +3,7 @@ import type { GraphNode, GraphSpec, SimpleNodePayload } from "@graph/types";
 import {
   BINDING_STEP_TYPE,
   EDGE_TYPE_SIMPLE_FLOW,
+  NODE_TYPE_SIMPLE_BAND,
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_FRAME,
   NODE_TYPE_SIMPLE_STEP,
@@ -662,6 +663,31 @@ describe("applySimpleFrames", () => {
     const payload = frame.data.simple as { onFold?: () => void };
     payload.onFold?.();
     expect(folded).toEqual([frame.id]);
+  });
+
+  it("draws the same stage bands whichever way the flow runs", async () => {
+    const spec = reviewSpec("BUG_REPORT_TRIAGE", "dry");
+    const bandsIn = async (direction: "TB" | "LR" | "BT" | "RL") => {
+      const laid = await layoutStyle(spec, "simple", direction);
+      if (!laid.analysis) throw new Error("no analysis");
+      const { nodes } = applySimpleFrames({
+        nodes: laid.nodes,
+        edges: laid.edges,
+        graphspec: spec,
+        analysis: laid.analysis,
+        controllerPositions: laid.controllerPositions,
+      });
+      return nodes
+        .filter((node) => node.type === NODE_TYPE_SIMPLE_BAND)
+        .map((node) => node.data.band as { label: string; index: number })
+        .sort((a, b) => a.index - b.index)
+        .map((band) => band.label);
+    };
+    const downward = await bandsIn("TB");
+    expect(downward.length).toBeGreaterThanOrEqual(2);
+    expect(await bandsIn("LR")).toEqual(downward);
+    expect(await bandsIn("BT")).toEqual(downward);
+    expect(await bandsIn("RL")).toEqual(downward);
   });
 
   it("returns the nodes as they are when nothing is framed", async () => {
