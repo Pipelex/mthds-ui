@@ -36,6 +36,7 @@ import {
   FOLD_MODE,
   GRAPH_DIRECTION,
   GRAPH_THEME_MODE,
+  isStuffNodeId,
 } from "@graph/types";
 import { useSystemTheme } from "./useSystemTheme";
 import { buildChildToControllerMap, resolveConceptRef } from "@graph/graphAnalysis";
@@ -149,15 +150,23 @@ function markEntering(previous: readonly AppNode[], next: AppNode[]): AppNode[] 
   );
 }
 
-/** Whether a node is the group itself or lies inside it, by the controller chain. */
-function isWithinGroup(id: string, groupId: string, childToCtrl: Record<string, string>): boolean {
-  let current: string | undefined = id;
+/** Whether a node lies inside a group, by the controller chain. */
+function isInsideGroup(id: string, groupId: string, childToCtrl: Record<string, string>): boolean {
+  let current: string | undefined = childToCtrl[id];
   // The chain is a tree's; the bound only guards against a malformed map.
   for (let depth = 0; current !== undefined && depth < 256; depth += 1) {
     if (current === groupId) return true;
     current = childToCtrl[current];
   }
   return false;
+}
+
+/** A size given in a node's style (`"240px"` or `240`), or undefined. */
+function styleLength(value: string | number | undefined): number | undefined {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return undefined;
+  const parsed = Number.parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
 }
 
 /**
@@ -177,10 +186,56 @@ function visibleFlowSize(container: HTMLElement): { width: number; height: numbe
   return { width: box.width - covered, height: box.height };
 }
 
-/** The box of the drawn nodes among `ids`, or null when none is drawn. */
-function drawnBoxOf(flow: AppRFInstance, ids: readonly string[]): Box | null {
-  const drawn = ids.filter((id) => flow.getInternalNode(id) !== undefined);
-  return drawn.length > 0 ? flow.getNodesBounds(drawn) : null;
+/**
+ * The box a group takes on the canvas, in the chart's coordinates: its own node
+ * when it is drawn as one (a detailed group, a simple frame, a folded card or
+ * step), else the steps drawn inside it (a simple sequence draws no frame).
+ * Values are left out, since they belong to the arrows around the group.
+ *
+ * Read right after a rebuild, from the drawing itself rather than ReactFlow's
+ * store: a node keeping its id (a group opened from its folded card) holds its
+ * previous measurement there until its resize observer reports, and a child is
+ * kept inside its parent's previous size until then. So the position is the
+ * one the layout gave, summed up the parent chain, and the size the one the
+ * drawing declares (a group's style) or the one the browser has laid out.
+ */
+function groupBoxOf(
+  container: HTMLElement | null,
+  nodes: readonly AppNode[],
+  groupId: string,
+  childToCtrl: Record<string, string>,
+): Box | null {
+  const ids = nodes.some((node) => node.id === groupId)
+    ? [groupId]
+    : nodes
+        .map((node) => node.id)
+        .filter((id) => !isStuffNodeId(id) && isInsideGroup(id, groupId, childToCtrl));
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  let left = Infinity;
+  let top = Infinity;
+  let right = -Infinity;
+  let bottom = -Infinity;
+  for (const id of ids) {
+    const node = byId.get(id);
+    if (!node) continue;
+    const element = container?.querySelector<HTMLElement>(
+      `.react-flow__node[data-id="${CSS.escape(id)}"]`,
+    );
+    const width = styleLength(node.style?.width) ?? element?.offsetWidth ?? node.width ?? 0;
+    const height = styleLength(node.style?.height) ?? element?.offsetHeight ?? node.height ?? 0;
+    let { x, y } = node.position;
+    let parent = node.parentId ? byId.get(node.parentId) : undefined;
+    for (let depth = 0; parent && depth < 256; depth += 1) {
+      x += parent.position.x;
+      y += parent.position.y;
+      parent = parent.parentId ? byId.get(parent.parentId) : undefined;
+    }
+    left = Math.min(left, x);
+    top = Math.min(top, y);
+    right = Math.max(right, x + width);
+    bottom = Math.max(bottom, y + height);
+  }
+  return left === Infinity ? null : { x: left, y: top, width: right - left, height: bottom - top };
 }
 
 export interface GraphViewerProps {
@@ -1547,12 +1602,10 @@ function GraphViewerCanvas(
     const isStale = () => isLayoutStale(cancelled, currentGraphspec, graphspecRef.current);
 
     // The clicked group's box and the view before the rebuild.
-    const groupIds = (ids: readonly string[]) =>
-      anchorId ? ids.filter((id) => isWithinGroup(id, anchorId, raw.childToCtrl)) : [];
     const flowBefore = reactFlowRef.current;
     const anchorBefore =
       anchorId && flowBefore
-        ? drawnBoxOf(flowBefore, groupIds(flowBefore.getNodes().map((node) => node.id)))
+        ? groupBoxOf(containerRef.current, flowBefore.getNodes(), anchorId, raw.childToCtrl)
         : null;
     const viewportBefore = flowBefore?.getViewport() ?? null;
 
@@ -1622,7 +1675,9 @@ function GraphViewerCanvas(
           // One group folded or opened: the view keeps it in place at the same
           // zoom, with the guardrails of `foldViewport`. Anything else, and a
           // group that is no longer drawn, re-frames the chart.
-          const anchorAfter = drawnBoxOf(instance, groupIds(nextNodes.map((node) => node.id)));
+          const anchorAfter = anchorId
+            ? groupBoxOf(containerRef.current, nextNodes, anchorId, raw.childToCtrl)
+            : null;
           const view = containerRef.current ? visibleFlowSize(containerRef.current) : null;
           if (anchorBefore && anchorAfter && viewportBefore && view) {
             const move = foldViewport({

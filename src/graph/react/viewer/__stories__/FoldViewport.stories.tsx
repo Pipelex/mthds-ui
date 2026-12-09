@@ -55,12 +55,25 @@ async function waitForSettledView(canvasElement: HTMLElement): Promise<void> {
   );
 }
 
+/**
+ * The middle of a node's top edge on screen, where a group grows from in a
+ * top-to-bottom chart: the point a fold keeps in place.
+ */
+function topMiddleOf(canvasElement: HTMLElement, id: string): { x: number; y: number } {
+  const node = canvasElement.querySelector<HTMLElement>(
+    `.react-flow__node[data-id="${CSS.escape(id)}"]`,
+  );
+  if (!node) throw new Error(`no node ${id}`);
+  const box = node.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top };
+}
+
 /** Whether this browser asks for less motion, in which case a fold jumps. */
 function reducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export const DetailedFoldKeepsZoom: Story = {
+export const DetailedFoldKeepsZoomAndPlace: Story = {
   args: {
     graph: { graphSpec: STATIC_CV_SCREENING },
     graphStyle: "detailed",
@@ -80,6 +93,9 @@ export const DetailedFoldKeepsZoom: Story = {
       canvasElement.querySelectorAll<HTMLElement>(".controller-group-node"),
     );
     const inner = groups[groups.length - 1];
+    const groupId = inner.closest<HTMLElement>(".react-flow__node")?.dataset.id;
+    if (!groupId) throw new Error("no id on the group");
+    const anchor = topMiddleOf(canvasElement, groupId);
     const foldButton = inner.querySelector<HTMLElement>(".controller-group-fold");
     if (!foldButton) throw new Error("no fold button on the group");
     const foldedBefore = canvasElement.querySelectorAll(".pipe-card--controller").length;
@@ -93,6 +109,10 @@ export const DetailedFoldKeepsZoom: Story = {
     );
     await waitForSettledView(canvasElement);
     await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
+    // The folded card keeps the group's place: its top middle has not moved.
+    const folded = topMiddleOf(canvasElement, groupId);
+    await expect(Math.abs(folded.x - anchor.x)).toBeLessThan(2);
+    await expect(Math.abs(folded.y - anchor.y)).toBeLessThan(2);
     await expect(canvas.getByLabelText("Back to the suggested folds")).not.toBeDisabled();
 
     // Open it again: the zoom still stays, and the steps that reappear are
@@ -108,6 +128,9 @@ export const DetailedFoldKeepsZoom: Story = {
     );
     await waitForSettledView(canvasElement);
     await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
+    const reopened = topMiddleOf(canvasElement, groupId);
+    await expect(Math.abs(reopened.x - anchor.x)).toBeLessThan(2);
+    await expect(Math.abs(reopened.y - anchor.y)).toBeLessThan(2);
     if (!reducedMotion()) {
       await expect(
         canvasElement.querySelectorAll(".react-flow__node.graph-node--entering").length,
