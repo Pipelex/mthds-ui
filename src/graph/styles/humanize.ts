@@ -146,6 +146,15 @@ function splitIdentifier(
   }));
 }
 
+/**
+ * A word table's own entry for a key, or undefined: a key named like an
+ * inherited property (`constructor`, `__proto__`) is not in the table, and
+ * plain indexing would return the property instead of falling through.
+ */
+function ownWords(table: Readonly<Record<string, string>>, key: string): string | undefined {
+  return Object.hasOwn(table, key) ? table[key] : undefined;
+}
+
 /** Capitalize the first letter, leaving the rest as written. */
 function capitalizeFirst(text: string): string {
   return text.length === 0 ? text : text.charAt(0).toUpperCase() + text.slice(1);
@@ -184,7 +193,7 @@ export function humanizeName(name: string): string {
 /** A concept's plain name, from its code or ref: a native's own plain name, or the humanized code. */
 export function conceptPlainName(conceptRef: string): string {
   const code = stripDomain(conceptRef.trim());
-  return NATIVE_PLAIN_NAMES[code] ?? humanizeIdentifier(code);
+  return ownWords(NATIVE_PLAIN_NAMES, code) ?? humanizeIdentifier(code);
 }
 
 /** Whether a concept is a native that names no particular kind of content (`Anything`, `Dynamic`, `Composite`). */
@@ -240,5 +249,5 @@ const OUTCOME_KEY_WORDS: Readonly<Record<string, string>> = {
  * names `default` reads "Default", never the default outcome's "Otherwise".
  */
 export function outcomeKeyLabel(key: string): string {
-  return OUTCOME_KEY_WORDS[key.toLowerCase()] ?? humanizeName(key);
+  return ownWords(OUTCOME_KEY_WORDS, key.toLowerCase()) ?? humanizeName(key);
 }
