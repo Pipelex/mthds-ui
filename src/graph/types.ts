@@ -867,9 +867,23 @@ export interface PipeParallelBlueprint extends PipeBlueprintBase {
   combined_output?: string | null;
 }
 
+/** The field a condition's expression is written in, in the method (`expression` or `expression_template`). */
+export type ConditionExpressionField = "expression" | "expression_template";
+
 export interface PipeConditionBlueprint extends PipeBlueprintBase {
   type: "PipeCondition";
+  /**
+   * The expression the condition routes on. A run's registry holds it as the
+   * Jinja2 template the run renders, an `expression` wrapped in `{{ … }}`
+   * (`{{ assessment.decision }}`); the static builder holds it as written.
+   */
   expression: string;
+  /**
+   * The field the method writes the expression in: `expression`, a bare path
+   * or test, or `expression_template`, a template whose text outside `{{ … }}`
+   * is literal. Absent from a host's older spec.
+   */
+  expression_field?: ConditionExpressionField | null;
   /** Expression result → pipe reference (or `fail` / `continue`), whichever form each outcome was written in. */
   outcome_map: Record<string, string>;
   default_outcome: string;

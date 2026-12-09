@@ -23,6 +23,7 @@ import type {
   NodePipeType,
   OutcomeWords,
   PipeBlueprintUnion,
+  PipeConditionBlueprint,
   StuffSpecInfo,
 } from "@graph/types";
 import { BINDING_STEP_TYPE } from "@graph/types";
@@ -1011,14 +1012,39 @@ interface RoutedVerdict {
   options: ChoiceOptionWords[];
 }
 
+const IDENTIFIER = "[A-Za-z_][A-Za-z0-9_]*";
+/** A bare path, as an `expression` is written: `assessment.decision`. */
+const BARE_PATH = new RegExp(`^\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*$`);
+/** The same path as a template, as a run holds an `expression`: `{{ assessment.decision }}`. */
+const TEMPLATED_PATH = new RegExp(
+  `^\\s*\\{\\{-?\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*-?\\}\\}\\s*$`,
+);
+
+/**
+ * The input and field a condition's expression reads, when it reads nothing
+ * else (`assessment.decision`), or null. The path is read bare, as the static
+ * builder holds an `expression`, or wrapped in `{{ … }}`, as a run holds it and
+ * as an `expression_template` may write it; a bare path in an
+ * `expression_template` is literal text, which reads no field.
+ */
+export function routedPath(
+  pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
+): { inputName: string; field: string } | null {
+  const templated = TEMPLATED_PATH.exec(pipe.expression);
+  const match =
+    templated ??
+    (pipe.expression_field === "expression_template" ? null : BARE_PATH.exec(pipe.expression));
+  return match ? { inputName: match[1], field: match[2] } : null;
+}
+
 /** The verdict field a condition's expression routes on (`assessment.decision`), or null. */
 function routedVerdict(
   ctx: Ctx,
   pipe: Extract<PipeBlueprintUnion, { type: "PipeCondition" }>,
 ): RoutedVerdict | null {
-  const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(pipe.expression);
-  if (!match) return null;
-  const [, inputName, field] = match;
+  const path = routedPath(pipe);
+  if (!path) return null;
+  const { inputName, field } = path;
   const concept = fullConcept(ctx, ownEntry(pipe.inputs, inputName)?.concept);
   if (!concept || fieldFacts(concept, field)?.hints?.part !== "verdict") return null;
   const properties = concept.json_schema?.properties as

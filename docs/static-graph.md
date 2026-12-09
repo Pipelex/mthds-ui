@@ -243,6 +243,8 @@ than external inputs. This applies to both dry and static graphs.
 
 A pipe's `activity`, the present-tense phrase a method writes for the person waiting on a run (`activity = "Reading the NDA"`), is carried onto its registry blueprint and its node, as a run's graph spec carries it, and the styles title the step by it ([graph-styles.md](graph-styles.md)). A pipe without one has no `activity` key, and the validator drops one a run serialized as `null`.
 
+A `PipeCondition`'s expression is held as written, in `expression`, whichever field the bundle writes it in, and `expression_field` names that field, `expression` or `expression_template`, as a run's registry does. A run's registry holds an `expression` wrapped in `{{ … }}`, the template the run renders, so a reader of `expression` that needs to know whether text outside braces is a path or literal text reads `expression_field`.
+
 A `PipeCondition`'s outcome may be written as a table rather than a pipe code, `high = { pipe = "detailed_check", label = "Detailed check", description = "A lawyer-grade review of every clause", tone = "caution" }`, and so may its `default_outcome`. The builder reads the `pipe` into `outcome_map` or `default_outcome` as before, and the words into `outcome_words`, keyed like `outcome_map`, and `default_outcome_words`, each `{ label, description, tone }`, the shape a run's registry carries. An outcome written as a bare pipe code has no words. The builder does not check the words the standard constrains (labels unique per condition, a tone from its vocabulary); a tone outside it is read as no tone.
 
 ## Condition Outputs

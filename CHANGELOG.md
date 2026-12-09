@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **A run graph's decision asks its verdict's question**: the simple style read the verdict a condition routes on only from a bare path (`assessment.decision`), and a run's graph holds a condition's `expression` as the template the run renders, `{{ assessment.decision }}`, so the same method drew its decision differently once run: the diamond titled by its activity, its arrows by the outcome words, and the verdict's chips on the step that fills it. A path written as a template is now read too, and `PipeConditionBlueprint` gains `expression_field`, which pipelex sends and the static builder now fills, so a bare path in an `expression_template`, which is literal text, routes on nothing. See [docs/graph-styles.md](docs/graph-styles.md#the-meaning-the-simple-style-draws).
+
 ## [v0.68.0] - 2026-12-09
 
 ### Added
