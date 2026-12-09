@@ -4,7 +4,7 @@
 
 ### Added
 
-- **`styleMenu` in the standalone viewer's `pipelex-config`**: a page that embeds the standalone viewer offers the toolbar's style menu by setting `styleMenu` in its config, `true` for every style or a list of style ids for those, as `GraphViewer`'s `styleMenu` prop takes; leaving it out offers none, and any other value, a list naming an unknown style included, shows the error screen. See [docs/static-graph.md](docs/static-graph.md#drawing-a-method-in-a-standalone-page).
+- **`styleMenu` in the standalone viewer's `pipelex-config`**: a page that embeds the standalone viewer offers the toolbar's style menu by setting `styleMenu` in its config, `true` for every style or a list of style ids for those, as `GraphViewer`'s `styleMenu` prop takes; leaving it out, `null` or `false` offers none, and any other value, a list naming an unknown style included, shows the error screen. See [docs/static-graph.md](docs/static-graph.md#drawing-a-method-in-a-standalone-page).
 
 ### Fixed
 

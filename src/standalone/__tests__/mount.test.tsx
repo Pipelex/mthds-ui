@@ -14,6 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FOLD_MODE, GRAPH_DIRECTION } from "@graph/types";
 import { GraphViewer } from "@graph/react/viewer/GraphViewer";
+import { makeMinimalSpec } from "@graph/__tests__/testUtils";
 import {
   StandaloneErrorScreen,
   mountStandalone,
@@ -24,22 +25,7 @@ import {
 const createRootMock = vi.hoisted(() => vi.fn());
 vi.mock("react-dom/client", () => ({ createRoot: createRootMock }));
 
-const GRAPHSPEC = {
-  meta: { format: "mthds" },
-  nodes: [
-    {
-      id: "n0",
-      kind: "operator",
-      pipe_code: "summarize",
-      pipe_type: "PipeLLM",
-      description: "Summarize the text",
-      domain_code: "demo",
-      status: "succeeded",
-      io: { inputs: [], outputs: [] },
-    },
-  ],
-  edges: [],
-};
+const GRAPHSPEC = makeMinimalSpec(1);
 
 const CONFIG = {
   direction: GRAPH_DIRECTION.TB,
