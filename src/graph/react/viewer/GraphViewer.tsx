@@ -65,7 +65,14 @@ import { STYLE_DETAIL_PANELS, selectedNodeId } from "./styleDetailPanels";
 import type { DetailSelection, StyleDrawing } from "./styleDetailPanels";
 import type { AppNode, AppEdge, AppRFInstance } from "../rfTypes";
 import { toAppNodes, toAppEdges } from "../rfTypes";
-import { foldViewport, type Box } from "./foldViewport";
+import { FOLD_VIEW_MIN_ZOOM, foldViewport, type Box } from "./foldViewport";
+import {
+  FOLD_MOTION_CSS_EASE,
+  FOLD_MOTION_LIFETIME_MS,
+  FOLD_MOTION_MS,
+  foldMotionEaseFollowing,
+  keepDrawnOrder,
+} from "./foldMotion";
 import { buildGraph } from "@graph/graphBuilders";
 import { applyFolds, findCousinControllers } from "@graph/graphFolds";
 import { getLayoutedElements } from "@graph/graphLayout";
@@ -124,26 +131,74 @@ const STILL_FLOW_PROPS = {
 } satisfies Partial<ReactFlowProps<AppNode, AppEdge>>;
 
 /**
- * How long a fold's rearrangement takes: the steps glide to their new places,
- * the steps that appear fade in, and the arrows fade back once they settle
- * (`.graph-fold-motion` in `graph-core.css`), while the view pans or fits by
- * the same duration (`foldViewport`). See docs/graph-styles.md, "What a fold
- * does to the view".
+ * The container style that hands the fold's duration and curve
+ * (`foldMotion.ts`) to `graph-core.css`, so the steps' glide and the view's
+ * move run on one clock. See docs/graph-styles.md, "What a fold does to the view".
  */
-const FOLD_MOTION_MS = 400;
-
-/**
- * How long the fold's classes stay on: the steps' glide (`FOLD_MOTION_MS`),
- * the new steps' fade (1.25 times it) and the arrows' fade (1.5 times it) all
- * end by then. `graph-core.css` reads the base duration from the container's
- * `--graph-fold-motion-ms`, set from `FOLD_MOTION_MS`, so both stay in step.
- */
-const FOLD_MOTION_LIFETIME_MS = FOLD_MOTION_MS * 1.5;
-
-/** The container style that hands `FOLD_MOTION_MS` to `graph-core.css`. */
 const FOLD_MOTION_STYLE = {
   "--graph-fold-motion-ms": `${FOLD_MOTION_MS}ms`,
+  "--graph-fold-motion-ease": FOLD_MOTION_CSS_EASE,
 } as React.CSSProperties;
+
+/**
+ * The view move a fold's rebuild asks for, committed with its nodes and applied
+ * as their glide starts: the clicked group's box before and after (null when
+ * no one group was clicked, or it is no longer drawn), the whole drawing's box
+ * for a re-framing, and whether the move glides.
+ */
+interface FoldViewRequest {
+  graphspec: GraphSpec;
+  anchorBefore: Box | null;
+  anchorAfter: Box | null;
+  drawing: Box | null;
+  motion: boolean;
+}
+
+/**
+ * How long the glide of the nodes in `container` has played, for the view's
+ * move to follow (`foldMotionEaseFollowing`): the current time of one node's
+ * CSS transition of `transform`, the one this fold started (one still waiting
+ * to start, else the latest started, since an older glide's started earlier),
+ * picked when first read. Only a node's transition counts, not the panels'
+ * around the canvas. Null while none can be read, as in a browser without the
+ * Web Animations interfaces, where the view keeps d3's own time.
+ */
+function glideElapsed(container: HTMLElement | null): () => number | null {
+  let followed: Animation | null = null;
+  return () => {
+    if (
+      !followed &&
+      container &&
+      typeof container.getAnimations === "function" &&
+      typeof CSSTransition !== "undefined" &&
+      typeof KeyframeEffect !== "undefined"
+    ) {
+      let latestStart = -Infinity;
+      for (const animation of container.getAnimations({ subtree: true })) {
+        if (
+          !(animation instanceof CSSTransition) ||
+          animation.transitionProperty !== "transform" ||
+          !(animation.effect instanceof KeyframeEffect) ||
+          !animation.effect.target?.classList.contains("react-flow__node")
+        ) {
+          continue;
+        }
+        const start = animation.startTime;
+        if (typeof start !== "number") {
+          followed = animation;
+          break;
+        }
+        if (start > latestStart) {
+          latestStart = start;
+          followed = animation;
+        }
+      }
+    }
+    if (!followed || followed.playState === "idle") return null;
+    const played = followed.currentTime;
+    return typeof played === "number" ? played : null;
+  };
+}
 
 /** No fold's motion playing (0), or the phase of the one that is (1 or 2). */
 type FoldMotionPhase = 0 | 1 | 2;
@@ -166,6 +221,35 @@ function markEntering(previous: readonly AppNode[], next: AppNode[]): AppNode[] 
   );
 }
 
+/**
+ * The nodes without the clamp that keeps each child inside its group
+ * (`extent: "parent"`), and the ids of the ones that had it. ReactFlow clamps
+ * a child with the sizes it measures in the page, which a glide changes every
+ * frame, so a clamped step would chase its shrinking group rather than glide to
+ * its place. The clamp only matters to a reader dragging a step, and comes back
+ * once the glide is over (`withParentExtent`).
+ */
+function withoutParentExtent(nodes: AppNode[]): { nodes: AppNode[]; released: Set<string> } {
+  const released = new Set<string>();
+  const unclamped = nodes.map((node) => {
+    if (node.extent !== "parent") return node;
+    released.add(node.id);
+    const unclampedNode = { ...node };
+    delete unclampedNode.extent;
+    return unclampedNode;
+  });
+  return { nodes: unclamped, released };
+}
+
+/** The nodes with the clamp `withoutParentExtent` took from them back on. */
+function withParentExtent(nodes: AppNode[], released: ReadonlySet<string>): AppNode[] {
+  return nodes.map((node) =>
+    released.has(node.id) && node.parentId && node.extent === undefined
+      ? { ...node, extent: "parent" as const }
+      : node,
+  );
+}
+
 /** Whether a node lies inside a group, by the controller chain. */
 function isInsideGroup(id: string, groupId: string, childToCtrl: Record<string, string>): boolean {
   let current: string | undefined = childToCtrl[id];
@@ -175,14 +259,6 @@ function isInsideGroup(id: string, groupId: string, childToCtrl: Record<string, 
     current = childToCtrl[current];
   }
   return false;
-}
-
-/** A size given in a node's style (`"240px"` or `240`), or undefined. */
-function styleLength(value: string | number | undefined): number | undefined {
-  if (typeof value === "number") return value;
-  if (typeof value !== "string") return undefined;
-  const parsed = Number.parseFloat(value);
-  return Number.isFinite(parsed) ? parsed : undefined;
 }
 
 /**
@@ -208,15 +284,16 @@ function visibleFlowSize(container: HTMLElement): { width: number; height: numbe
  * step), else the steps drawn inside it (a simple sequence draws no frame).
  * Values are left out, since they belong to the arrows around the group.
  *
- * Read right after a rebuild, from the drawing itself rather than ReactFlow's
- * store: a node keeping its id (a group opened from its folded card) holds its
+ * Read from the nodes a rebuild hands ReactFlow, never from its store or the
+ * page: a node keeping its id (a group opened from its folded card) holds its
  * previous measurement there until its resize observer reports, and a child is
- * kept inside its parent's previous size until then. So the position is the
- * one the layout gave, summed up the parent chain, and the size the one the
- * drawing declares (a group's style) or the one the browser has laid out.
+ * kept inside its parent's previous size until then. Every node declares the
+ * size the layout gave it (`getLayoutedElements` for the steps and values, the
+ * frame pass for the groups), which `toAppNodes` hands over as its `width`
+ * and `height`, so the box is known before anything is drawn: the position
+ * summed up the parent chain, the size the node declares.
  */
 function groupBoxOf(
-  container: HTMLElement | null,
   nodes: readonly AppNode[],
   groupId: string,
   childToCtrl: Record<string, string>,
@@ -226,7 +303,7 @@ function groupBoxOf(
     : nodes
         .map((node) => node.id)
         .filter((id) => !isStuffNodeId(id) && isInsideGroup(id, groupId, childToCtrl));
-  return drawnBoxOf(container, nodes, ids);
+  return drawnBoxOf(nodes, ids);
 }
 
 /**
@@ -235,17 +312,13 @@ function groupBoxOf(
  * it rather than letting `fitView` read ReactFlow's measurements, which lag a
  * rebuild and, under the glide, catch a group's size mid-transition.
  */
-function drawingBoxOf(container: HTMLElement | null, nodes: readonly AppNode[]): Box | null {
+function drawingBoxOf(nodes: readonly AppNode[]): Box | null {
   const ids = nodes.filter((node) => !node.parentId && !node.hidden).map((node) => node.id);
-  return drawnBoxOf(container, nodes, ids);
+  return drawnBoxOf(nodes, ids);
 }
 
 /** The box of the nodes among `nodes` named by `ids`, in the chart's coordinates. */
-function drawnBoxOf(
-  container: HTMLElement | null,
-  nodes: readonly AppNode[],
-  ids: readonly string[],
-): Box | null {
+function drawnBoxOf(nodes: readonly AppNode[], ids: readonly string[]): Box | null {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   let left = Infinity;
   let top = Infinity;
@@ -254,11 +327,8 @@ function drawnBoxOf(
   for (const id of ids) {
     const node = byId.get(id);
     if (!node) continue;
-    const element = container?.querySelector<HTMLElement>(
-      `.react-flow__node[data-id="${CSS.escape(id)}"]`,
-    );
-    const width = styleLength(node.style?.width) ?? element?.offsetWidth ?? node.width ?? 0;
-    const height = styleLength(node.style?.height) ?? element?.offsetHeight ?? node.height ?? 0;
+    const width = node.width ?? 0;
+    const height = node.height ?? 0;
     let { x, y } = node.position;
     let parent = node.parentId ? byId.get(node.parentId) : undefined;
     for (let depth = 0; parent && depth < 256; depth += 1) {
@@ -1070,6 +1140,8 @@ function GraphViewerCanvas(
   // while the last one still plays restarts the arrows' fade.
   const [foldMotion, setFoldMotion] = React.useState<FoldMotionPhase>(0);
   const foldMotionTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The view move the last fold's rebuild asked for, committed with its nodes.
+  const [foldViewRequest, setFoldViewRequest] = React.useState<FoldViewRequest | null>(null);
   React.useEffect(
     () => () => {
       if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
@@ -1651,13 +1723,11 @@ function GraphViewerCanvas(
     const isStale = () => isLayoutStale(cancelled, currentGraphspec, graphspecRef.current);
 
     // The clicked group's box before the rebuild. The viewport is read only
-    // once the new layout is drawn, so a pan or zoom the reader makes while it
-    // is computed is kept.
+    // when the move is applied, as the new layout's glide starts, so a pan or
+    // zoom the reader makes while it is computed is kept.
     const flowBefore = reactFlowRef.current;
     const anchorBefore =
-      anchorId && flowBefore
-        ? groupBoxOf(containerRef.current, flowBefore.getNodes(), anchorId, raw.childToCtrl)
-        : null;
+      anchorId && flowBefore ? groupBoxOf(flowBefore.getNodes(), anchorId, raw.childToCtrl) : null;
 
     const style = graphStyleRef.current;
     const folded = applyFolds(
@@ -1706,49 +1776,33 @@ function GraphViewerCanvas(
         const withControllers = frameLayout(style, layouted, currentGraphspec, projected.analysis);
         // A fold rearranges rather than redraws: the steps glide to their new
         // places, the new ones fade in, the arrows return once the steps have
-        // settled. A reader who asks for less motion gets the jump.
+        // settled. A reader who asks for less motion gets the jump. The nodes
+        // keep the order they are drawn in, or the ones React moves would jump,
+        // and glide unclamped (`withoutParentExtent`) until they have arrived.
         const motion = interactiveRef.current && !prefersReducedMotion();
         const nextNodes = decorateNodes(withControllers.nodes);
         if (motion) {
+          const { nodes: gliding, released } = withoutParentExtent(nextNodes);
           setFoldMotion((phase) => (phase === 1 ? 2 : 1));
           if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
-          foldMotionTimerRef.current = setTimeout(() => setFoldMotion(0), FOLD_MOTION_LIFETIME_MS);
-          setNodes((previous) => markEntering(previous, nextNodes));
+          foldMotionTimerRef.current = setTimeout(() => {
+            setFoldMotion(0);
+            setNodes((settled) => withParentExtent(settled, released));
+          }, FOLD_MOTION_LIFETIME_MS);
+          setNodes((previous) => keepDrawnOrder(previous, markEntering(previous, gliding)));
         } else setNodes(nextNodes);
         setEdges(decorateEdges(withControllers.edges));
         drawnSpecRef.current = currentGraphspec;
         setLayoutFailure(null);
-        setTimeout(() => {
-          const instance = reactFlowRef.current;
-          if (isStale() || !instance || !interactiveRef.current) return;
-          // A straight move: d3's default path between two views zooms out
-          // and back in on the way, which a move that keeps the zoom must not.
-          const move = motion
-            ? { duration: FOLD_MOTION_MS, interpolate: "linear" as const }
-            : { interpolate: "linear" as const };
-          // One group folded or opened: the view keeps it in place at the same
-          // zoom, with the guardrails of `foldViewport`. Anything else, and a
-          // group that is no longer drawn, re-frames the chart.
-          const container = containerRef.current;
-          const anchorAfter = anchorId
-            ? groupBoxOf(container, nextNodes, anchorId, raw.childToCtrl)
-            : null;
-          const view = container ? visibleFlowSize(container) : null;
-          if (anchorBefore && anchorAfter && view) {
-            const next = foldViewport({
-              before: anchorBefore,
-              after: anchorAfter,
-              viewport: instance.getViewport(),
-              view,
-              direction: directionRef.current,
-            });
-            void instance.setViewport(next.viewport, move);
-            return;
-          }
-          const drawing = drawingBoxOf(container, nextNodes);
-          if (drawing) void instance.fitBounds(drawing, { padding: 0.1, ...move });
-          else void instance.fitView({ padding: 0.1, ...move });
-        }, 50);
+        // The view moves with these nodes, on the glide's clock
+        // (`foldViewRequest`'s effect).
+        setFoldViewRequest({
+          graphspec: currentGraphspec,
+          anchorBefore,
+          anchorAfter: anchorId ? groupBoxOf(nextNodes, anchorId, raw.childToCtrl) : null,
+          drawing: drawingBoxOf(nextNodes),
+          motion,
+        });
       } catch (err) {
         reportLayoutFailure(err, currentGraphspec, isStale());
       }
@@ -1758,6 +1812,53 @@ function GraphViewerCanvas(
       cancelled = true;
     };
   }, [foldedControllers, toggleFold]);
+
+  // A fold's view move, issued from the commit that draws its nodes, on the
+  // clock and the curve of their glide: the clicked group then holds still on
+  // screen all along. ReactFlow takes its `nodes` prop into its store in an
+  // effect of its own, which runs before this one, a child's, and writes the
+  // nodes' new places, and the browser starts their CSS transitions a frame or
+  // two later. The move is asked for in the next frame, and its curve follows
+  // the time a step's transition has played (`glideElapsed`,
+  // `foldMotionEaseFollowing`), since d3, which moves the view, would count
+  // from the call. One group folded or opened keeps it in place at the same
+  // zoom, with the guardrails of `foldViewport`; anything else, and a group no
+  // longer drawn, re-frames the chart. The viewport is read then, as it stands,
+  // so a pan the reader made while the layout was computed is kept.
+  React.useEffect(() => {
+    const request = foldViewRequest;
+    if (!request) return;
+    const frame = requestAnimationFrame(() => {
+      const instance = reactFlowRef.current;
+      if (!instance || !interactiveRef.current) return;
+      if (request.graphspec !== graphspecRef.current) return;
+      // A straight move: d3's default path between two views zooms out and
+      // back in on the way, which a move that keeps the zoom must not.
+      const move = request.motion
+        ? {
+            duration: FOLD_MOTION_MS,
+            ease: foldMotionEaseFollowing(glideElapsed(containerRef.current)),
+            interpolate: "linear" as const,
+          }
+        : { interpolate: "linear" as const };
+      const container = containerRef.current;
+      const view = container ? visibleFlowSize(container) : null;
+      if (request.anchorBefore && request.anchorAfter && view) {
+        const next = foldViewport({
+          before: request.anchorBefore,
+          after: request.anchorAfter,
+          viewport: instance.getViewport(),
+          view,
+          direction: directionRef.current,
+        });
+        void instance.setViewport(next.viewport, move);
+        return;
+      }
+      if (request.drawing) void instance.fitBounds(request.drawing, { padding: 0.1, ...move });
+      else void instance.fitView({ padding: 0.1, ...move });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [foldViewRequest]);
 
   // Apply Layer 2 execution state when statusMap changes (reuses cached layout).
   // On mount, statusMap is applied inline by the graphspec build effect above.
@@ -2103,7 +2204,7 @@ function GraphViewerCanvas(
             panOnScroll={interactive}
             // A still drawing wider than its container is scaled down to fit it,
             // as far as it takes (`StillFit`).
-            minZoom={interactive ? 0.1 : 0.01}
+            minZoom={interactive ? FOLD_VIEW_MIN_ZOOM : 0.01}
             proOptions={{ hideAttribution: true }}
             // Disable pan-on-space: the default Space activation key attaches a
             // window-level keydown handler that can swallow spacebar input in

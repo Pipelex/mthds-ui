@@ -72,6 +72,47 @@ function topMiddleOf(canvasElement: HTMLElement, id: string): { x: number; y: nu
   return { x: box.left + box.width / 2, y: box.top };
 }
 
+/** Where a node's top middle sat in one painted frame, and how wide it was drawn. */
+interface AnchorFrame {
+  x: number;
+  y: number;
+  width: number;
+}
+
+/**
+ * Click `button` and read `id`'s top middle in every frame painted over the
+ * next `ms` milliseconds: after the frame's own callbacks have run (ReactFlow's
+ * view move among them), so each read is what the frame painted.
+ */
+function clickAndTrack(
+  canvasElement: HTMLElement,
+  button: HTMLElement,
+  id: string,
+  ms: number,
+): Promise<AnchorFrame[]> {
+  const read = (): AnchorFrame | null => {
+    const node = canvasElement.querySelector<HTMLElement>(
+      `.react-flow__node[data-id="${CSS.escape(id)}"]`,
+    );
+    if (!node) return null;
+    const box = node.getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top, width: box.width };
+  };
+  return new Promise((resolve) => {
+    const frames: AnchorFrame[] = [];
+    const start = performance.now();
+    button.click();
+    const tick = () =>
+      setTimeout(() => {
+        const frame = read();
+        if (frame) frames.push(frame);
+        if (performance.now() - start < ms) requestAnimationFrame(tick);
+        else resolve(frames);
+      }, 0);
+    requestAnimationFrame(tick);
+  });
+}
+
 /** Whether this browser asks for less motion, in which case a fold jumps. */
 function reducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,7 +144,24 @@ export const DetailedFoldKeepsZoomAndPlace: Story = {
     const foldButton = inner.querySelector<HTMLElement>(".controller-group-fold");
     if (!foldButton) throw new Error("no fold button on the group");
     const foldedBefore = canvasElement.querySelectorAll(".pipe-card--controller").length;
-    await userEvent.click(foldButton);
+    // Read the group's top middle in every frame of the glide: it holds still
+    // while the group shrinks into its card, not only once the view settles.
+    const frames = await clickAndTrack(canvasElement, foldButton, groupId, 900);
+    for (const frame of frames) {
+      await expect(Math.abs(frame.x - anchor.x)).toBeLessThan(2);
+      await expect(Math.abs(frame.y - anchor.y)).toBeLessThan(2);
+    }
+    if (!reducedMotion()) {
+      // Some frame caught the group mid-glide, between its two widths.
+      const first = frames[0].width;
+      const last = frames[frames.length - 1].width;
+      await expect(
+        frames.some(
+          (frame) =>
+            frame.width < Math.max(first, last) - 1 && frame.width > Math.min(first, last) + 1,
+        ),
+      ).toBe(true);
+    }
     await waitFor(
       () =>
         expect(canvasElement.querySelectorAll(".pipe-card--controller").length).toBeGreaterThan(
