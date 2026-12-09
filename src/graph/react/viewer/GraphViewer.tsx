@@ -65,6 +65,7 @@ import { ConceptDetailPanel } from "../detail/ConceptDetailPanel";
 import { STYLE_DETAIL_PANELS, selectedNodeId } from "./styleDetailPanels";
 import type { DetailSelection, StyleDrawing } from "./styleDetailPanels";
 import type { AppNode, AppEdge, AppRFInstance } from "../rfTypes";
+import { foldViewport, type Box } from "./foldViewport";
 import { toAppNodes, toAppEdges } from "../rfTypes";
 import { buildGraph } from "@graph/graphBuilders";
 import { applyFolds, findCousinControllers } from "@graph/graphFolds";
@@ -122,6 +123,22 @@ const edgeTypes = {
  * redraw the whole chart in one jump.
  */
 const FOLD_MOTION_MS = 400;
+
+/** Whether a node is the group itself or lies inside it, by the controller chain. */
+function isWithin(id: string, groupId: string, childToCtrl: Record<string, string>): boolean {
+  let current: string | undefined = id;
+  for (let depth = 0; current !== undefined && depth < 64; depth += 1) {
+    if (current === groupId) return true;
+    current = childToCtrl[current];
+  }
+  return false;
+}
+
+/** The box of the drawn nodes among `ids`, or null when none is drawn. */
+function boxOf(flow: AppRFInstance, ids: readonly string[]): Box | null {
+  const drawn = ids.filter((id) => flow.getInternalNode(id) !== undefined);
+  return drawn.length > 0 ? flow.getNodesBounds(drawn) : null;
+}
 
 /** Whether the reader asked for less motion, in which case a fold jumps as before. */
 function prefersReducedMotion(): boolean {
@@ -948,6 +965,9 @@ function GraphViewerCanvas(
   // Fold state: tracks which controllers the user has folded into pipe cards.
   // Empty by default. Reset when graphspec changes.
   const [foldedControllers, setFoldedControllers] = React.useState<Set<string>>(new Set());
+  // The group the reader just folded or opened, which the view keeps in place
+  // (`foldViewport`); null for fold-all, expand-all and the reset, which re-frame.
+  const foldAnchorRef = React.useRef<string | null>(null);
   // Set while a fold's rearrangement plays (`FOLD_MOTION_MS`).
   const [foldMotion, setFoldMotion] = React.useState(false);
   const foldMotionTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -973,6 +993,8 @@ function GraphViewerCanvas(
 
   const toggleFold = React.useCallback(
     (controllerId: string, options?: FoldToggleOptions) => {
+      // The view keeps this group in place rather than re-framing the chart.
+      foldAnchorRef.current = controllerId;
       setFoldedControllers((prev) => {
         const next = new Set(prev);
         const shouldFold = !next.has(controllerId);
@@ -1516,6 +1538,16 @@ function GraphViewerCanvas(
     let cancelled = false;
     const isStale = () => isLayoutStale(cancelled, currentGraphspec, graphspecRef.current);
 
+    // The group the reader clicked, and its box before the rebuild.
+    const anchorId = foldAnchorRef.current;
+    foldAnchorRef.current = null;
+    const groupIds = (ids: readonly string[]) =>
+      anchorId ? ids.filter((id) => isWithin(id, anchorId, raw.childToCtrl)) : [];
+    const flow = reactFlowRef.current;
+    const anchorBefore =
+      anchorId && flow ? boxOf(flow, groupIds(flow.getNodes().map((node) => node.id))) : null;
+    const viewportBefore = flow?.getViewport() ?? null;
+
     const style = graphStyleRef.current;
     const folded = applyFolds(
       { nodes: raw.nodes, edges: raw.edges },
@@ -1575,12 +1607,30 @@ function GraphViewerCanvas(
         drawnSpecRef.current = currentGraphspec;
         setLayoutFailure(null);
         setTimeout(() => {
-          if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-            void reactFlowRef.current.fitView({
-              padding: 0.1,
-              ...(motion ? { duration: FOLD_MOTION_MS } : {}),
+          const instance = reactFlowRef.current;
+          if (isStale() || !instance || !interactiveRef.current) return;
+          const duration = motion ? { duration: FOLD_MOTION_MS } : {};
+          // One group folded or opened: the view keeps it in place, with the
+          // guardrails of `foldViewport`. Anything else re-frames the chart.
+          const anchorAfter = boxOf(instance, groupIds(nextNodes.map((node) => node.id)));
+          const container = containerRef.current;
+          if (anchorBefore && anchorAfter && viewportBefore && container) {
+            const move = foldViewport({
+              before: anchorBefore,
+              after: anchorAfter,
+              viewport: viewportBefore,
+              view: { width: container.clientWidth, height: container.clientHeight },
+              direction:
+                directionRef.current === GRAPH_DIRECTION.LR ||
+                directionRef.current === GRAPH_DIRECTION.RL
+                  ? "LR"
+                  : "TB",
             });
+            if (move.kind === "pan") void instance.setViewport(move.viewport, duration);
+            else void instance.fitBounds(move.box, { padding: 0.1, ...duration });
+            return;
           }
+          void instance.fitView({ padding: 0.1, ...duration });
         }, 50);
       } catch (err) {
         reportLayoutFailure(err, currentGraphspec, isStale());
@@ -1860,15 +1910,18 @@ function GraphViewerCanvas(
       onResetFolds: () => {
         readerOpenedRef.current = new Set();
         styleDefaultFoldsRef.current = new Set(styleFolds);
+        foldAnchorRef.current = null;
         setFoldedControllers(new Set(openingFolds));
       },
       resetFoldsDisabled: atOpening,
       onFoldAll: () => {
         markReaderFolds(allControllerIds, true);
+        foldAnchorRef.current = null;
         setFoldedControllers(new Set(allControllerIds));
       },
       onExpandAll: () => {
         markReaderFolds(allControllerIds, false);
+        foldAnchorRef.current = null;
         setFoldedControllers(new Set());
       },
       foldAllDisabled: foldedControllers.size === allControllerIds.size,
