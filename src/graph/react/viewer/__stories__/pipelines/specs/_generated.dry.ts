@@ -68,3 +68,13 @@ export { DRY_AVAILABILITY_ROUTING } from "./_generated/dry/pipeline_33";
 export { DRY_ALL_NATIVE_CONCEPTS } from "./_generated/dry/pipeline_34";
 
 export { DRY_DOOR_NOTICE } from "./_generated/dry/pipeline_35";
+
+export { DRY_CLAIM_TRIAGE } from "./_generated/dry/pipeline_36";
+
+export { DRY_CANDIDATE_SHORTLIST } from "./_generated/dry/pipeline_37";
+
+export { DRY_NDA_REDLINE } from "./_generated/dry/pipeline_38";
+
+export { DRY_QUARTERLY_REVIEW_DECK } from "./_generated/dry/pipeline_39";
+
+export { DRY_BUG_REPORT_TRIAGE } from "./_generated/dry/pipeline_40";

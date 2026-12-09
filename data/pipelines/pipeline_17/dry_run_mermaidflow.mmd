@@ -1,31 +1,30 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_384ed5dc7d["email_triage"]
-        subgraph sg_n_8089ece20e["route_email"]
-            n_0bffb630aa["flag_for_review"]
-            s_cd116f3d0a(["digest<br/>InboxDigest"]):::stuff
-            n_9889cbcbe8["generate_auto_reply"]
-            s_da6116ea6a(["digest<br/>InboxDigest"]):::stuff
+    subgraph sg_n_7716a76508["email_triage"]
+        subgraph sg_n_3979f43d7b["route_email"]
+            n_553c8d2f2d["flag_for_review"]
+            n_525815b6a0["generate_auto_reply"]
+            s_4007b5ba32(["digest<br/>InboxDigest"]):::stuff
         end
-        n_04bebdec44["classify_email"]
-        s_3ee6c44ce9(["classified<br/>EmailClassification"]):::stuff
-        n_4e76cc3723["search_inbox"]
-        s_ec047e7f8e(["search_result<br/>SearchResult"]):::stuff
+        n_88fc7dc04c["classify_email"]
+        s_11ff0b08f0(["classified<br/>EmailClassification"]):::stuff
+        n_ae92c73a01["search_inbox"]
+        s_42dd8f9b66(["search_result<br/>SearchResult"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_71f9d0c9da(["query<br/>Text"]):::stuff
+    s_51ab1c806a(["query<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_0bffb630aa --> s_cd116f3d0a
-    n_4e76cc3723 --> s_ec047e7f8e
-    n_9889cbcbe8 --> s_da6116ea6a
-    n_04bebdec44 --> s_3ee6c44ce9
-    s_ec047e7f8e --> n_04bebdec44
-    s_71f9d0c9da --> n_4e76cc3723
-    s_3ee6c44ce9 --> n_0bffb630aa
-    s_3ee6c44ce9 --> n_9889cbcbe8
+    n_88fc7dc04c --> s_11ff0b08f0
+    n_525815b6a0 --> s_4007b5ba32
+    n_553c8d2f2d --> s_4007b5ba32
+    n_ae92c73a01 --> s_42dd8f9b66
+    s_11ff0b08f0 --> n_525815b6a0
+    s_11ff0b08f0 --> n_553c8d2f2d
+    s_42dd8f9b66 --> n_88fc7dc04c
+    s_51ab1c806a --> n_ae92c73a01
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -33,5 +32,5 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_384ed5dc7d fill:#e6f3ff
-    style sg_n_8089ece20e fill:#e6ffe6
+    style sg_n_3979f43d7b fill:#e6ffe6
+    style sg_n_7716a76508 fill:#e6f3ff

@@ -1,6 +1,6 @@
 {
-  "graph_id": "25d2826b-6828-480d-9f5b-0cfb133d0105",
-  "created_at": "2026-09-27T08:50:31.881389Z",
+  "graph_id": "7349eadd-cbc2-4956-9640-77b6e191aa57",
+  "created_at": "2026-12-09T19:34:44.187063Z",
   "pipeline_ref": {
     "domain": "rag",
     "main_pipe": "rag_pipeline",
@@ -8,18 +8,20 @@
   },
   "nodes": [
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_0",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_0",
+      "path": "rag.rag_pipeline",
       "kind": "controller",
       "pipe_code": "rag_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Retrieve context and generate an answer",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.881389Z",
-        "ended_at": "2026-09-27T08:50:31.898660Z",
-        "duration": 0.017271
+        "started_at": "2026-12-09T19:34:44.187063Z",
+        "ended_at": "2026-12-09T19:34:44.206564Z",
+        "duration": 0.019501
       },
       "io": {
         "inputs": [
@@ -29,10 +31,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "EVCqX",
-            "data": {
-              "text": "oNGZDAdhYtCJwOUgCKQP"
-            },
+            "digest": "DHcYu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -44,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ELUHg",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Answer this question using the provided context. Cite your sources.\n\nQuestion: oNGZDAdhYtCJwOUgCKQP\n\nContext:\n<context>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    \n    "
-            },
+            "digest": "YC5V2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -88,18 +87,20 @@
       }
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_1",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_1",
+      "path": "rag.rag_pipeline/step_1",
       "kind": "operator",
       "pipe_code": "embed_query",
       "pipe_type": "PipeLLM",
       "description": "Generate embedding representation of the query",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.882437Z",
-        "ended_at": "2026-09-27T08:50:31.883815Z",
-        "duration": 0.001378
+        "started_at": "2026-12-09T19:34:44.188223Z",
+        "ended_at": "2026-12-09T19:34:44.191971Z",
+        "duration": 0.003748
       },
       "io": {
         "inputs": [
@@ -109,10 +110,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "EVCqX",
-            "data": {
-              "text": "oNGZDAdhYtCJwOUgCKQP"
-            },
+            "digest": "DHcYu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -124,16 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Eeubx",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\noNGZDAdhYtCJwOUgCKQP\n</question>\n    "
-            },
+            "digest": "SqEwE",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -173,27 +171,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\noNGZDAdhYtCJwOUgCKQP\n</question>",
+        "rendered_user_prompt": "Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\nFetIvOUfehPIwEtcAryJ\n</question>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
+      "path": "rag.rag_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "parallel_search",
       "pipe_type": "PipeParallel",
       "description": "Vector and keyword search in parallel",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.883950Z",
-        "ended_at": "2026-09-27T08:50:31.893841Z",
-        "duration": 0.009891
+        "started_at": "2026-12-09T19:34:44.192159Z",
+        "ended_at": "2026-12-09T19:34:44.200718Z",
+        "duration": 0.008559
       },
       "io": {
         "inputs": [
@@ -203,10 +203,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Eeubx",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\noNGZDAdhYtCJwOUgCKQP\n</question>\n    "
-            },
+            "digest": "SqEwE",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -216,10 +214,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "EVCqX",
-            "data": {
-              "text": "oNGZDAdhYtCJwOUgCKQP"
-            },
+            "digest": "DHcYu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -231,36 +227,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "g87mD",
-            "data": {
-              "answer": "iZotrFvyzSZrafliratT",
-              "sources": [
-                {
-                  "url": "gLVPQJZXuwfwZVRRJIix",
-                  "public_url": "BieUIASRLhFuPYAueymG",
-                  "mime_type": "fVPxBIuRqIBytNPaqaeD",
-                  "filename": "vVwhJGMepbSjRphVNbNB",
-                  "title": "RDItujJHGCvIwOQMvARL",
-                  "snippet": "KhSEayRkWcXQgCKDPtlV"
-                },
-                {
-                  "url": "uznVmIOtgYyednWwVphc",
-                  "public_url": "uFrRMzgWVAfvrYEFpgJQ",
-                  "mime_type": "fuGBfuJZOsMpdLPBEZTe",
-                  "filename": "RcAPEnKoeLYcRxNjFvQz",
-                  "title": "DoWxRgkytuhnVuFoydIj",
-                  "snippet": "iYKJedIZbwSlreGzucyC"
-                },
-                {
-                  "url": "vlChXJAgQHnTfeDvQnFw",
-                  "public_url": "DTMXXEBkhGWkwZBojBLR",
-                  "mime_type": "qXJTUVYxpCftMFioAErc",
-                  "filename": "NwWOqTzJkIAhIisbcjgw",
-                  "title": "VvcXbyYQxIgGHuXuwwrf",
-                  "snippet": "uDeqdLbJSaqdIAquRdcY"
-                }
-              ]
-            },
+            "digest": "NZySS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -270,36 +238,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Y4MqN",
-            "data": {
-              "answer": "cUMEHeWmwpmXboMLqtoY",
-              "sources": [
-                {
-                  "url": "DtdKdIVRCFrnPCZBlKCi",
-                  "public_url": "FmPWfKfwEBtwAvMAEsFH",
-                  "mime_type": "fZKQOPCMqVBLomZnYOkw",
-                  "filename": "LqAWFiGJQMLlngYfKjTr",
-                  "title": "EhMmZpRJZLZZGQAIbilW",
-                  "snippet": "ZMHxEtkPeHgtekouYbSY"
-                },
-                {
-                  "url": "lKixumZbrCrrIqVEDcel",
-                  "public_url": "nJOsNcOoNZSUTAFxjpAz",
-                  "mime_type": "TNVSnIdjcdGFVZTGNxFc",
-                  "filename": "yQLWcxcfjxYCqAvGiEOr",
-                  "title": "dLgGMPBqhwBCHKbwzNbI",
-                  "snippet": "LVQhonnvyyDSBcFVedhi"
-                },
-                {
-                  "url": "ULReriBUUOkVfFIUSvTM",
-                  "public_url": "hewByiAsPbHpviSavUCw",
-                  "mime_type": "cKGEDdWKvykYJKZBLixV",
-                  "filename": "AVAfPBIzLHLqsqIyqitv",
-                  "title": "fKcrwAilPfJvjBXMfqmf",
-                  "snippet": "jSVBdhJhgkpOHCJkMRod"
-                }
-              ]
-            },
+            "digest": "FYBtJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -309,73 +249,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7cKxQ",
-            "data": {
-              "vector_results": {
-                "answer": "iZotrFvyzSZrafliratT",
-                "sources": [
-                  {
-                    "url": "gLVPQJZXuwfwZVRRJIix",
-                    "public_url": "BieUIASRLhFuPYAueymG",
-                    "mime_type": "fVPxBIuRqIBytNPaqaeD",
-                    "filename": "vVwhJGMepbSjRphVNbNB",
-                    "title": "RDItujJHGCvIwOQMvARL",
-                    "snippet": "KhSEayRkWcXQgCKDPtlV"
-                  },
-                  {
-                    "url": "uznVmIOtgYyednWwVphc",
-                    "public_url": "uFrRMzgWVAfvrYEFpgJQ",
-                    "mime_type": "fuGBfuJZOsMpdLPBEZTe",
-                    "filename": "RcAPEnKoeLYcRxNjFvQz",
-                    "title": "DoWxRgkytuhnVuFoydIj",
-                    "snippet": "iYKJedIZbwSlreGzucyC"
-                  },
-                  {
-                    "url": "vlChXJAgQHnTfeDvQnFw",
-                    "public_url": "DTMXXEBkhGWkwZBojBLR",
-                    "mime_type": "qXJTUVYxpCftMFioAErc",
-                    "filename": "NwWOqTzJkIAhIisbcjgw",
-                    "title": "VvcXbyYQxIgGHuXuwwrf",
-                    "snippet": "uDeqdLbJSaqdIAquRdcY"
-                  }
-                ]
-              },
-              "keyword_results": {
-                "answer": "cUMEHeWmwpmXboMLqtoY",
-                "sources": [
-                  {
-                    "url": "DtdKdIVRCFrnPCZBlKCi",
-                    "public_url": "FmPWfKfwEBtwAvMAEsFH",
-                    "mime_type": "fZKQOPCMqVBLomZnYOkw",
-                    "filename": "LqAWFiGJQMLlngYfKjTr",
-                    "title": "EhMmZpRJZLZZGQAIbilW",
-                    "snippet": "ZMHxEtkPeHgtekouYbSY"
-                  },
-                  {
-                    "url": "lKixumZbrCrrIqVEDcel",
-                    "public_url": "nJOsNcOoNZSUTAFxjpAz",
-                    "mime_type": "TNVSnIdjcdGFVZTGNxFc",
-                    "filename": "yQLWcxcfjxYCqAvGiEOr",
-                    "title": "dLgGMPBqhwBCHKbwzNbI",
-                    "snippet": "LVQhonnvyyDSBcFVedhi"
-                  },
-                  {
-                    "url": "ULReriBUUOkVfFIUSvTM",
-                    "public_url": "hewByiAsPbHpviSavUCw",
-                    "mime_type": "cKGEDdWKvykYJKZBLixV",
-                    "filename": "AVAfPBIzLHLqsqIyqitv",
-                    "title": "fKcrwAilPfJvjBXMfqmf",
-                    "snippet": "jSVBdhJhgkpOHCJkMRod"
-                  }
-                ]
-              }
-            },
+            "digest": "YKMaw",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -403,18 +285,20 @@
       }
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_3",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_3",
+      "path": "rag.rag_pipeline/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "vector_search",
       "pipe_type": "PipeSearch",
       "description": "Semantic vector search",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.884915Z",
-        "ended_at": "2026-09-27T08:50:31.889202Z",
-        "duration": 0.004287
+        "started_at": "2026-12-09T19:34:44.193374Z",
+        "ended_at": "2026-12-09T19:34:44.197029Z",
+        "duration": 0.003655
       },
       "io": {
         "inputs": [
@@ -424,10 +308,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Eeubx",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\noNGZDAdhYtCJwOUgCKQP\n</question>\n    "
-            },
+            "digest": "SqEwE",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -439,42 +321,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "g87mD",
-            "data": {
-              "answer": "iZotrFvyzSZrafliratT",
-              "sources": [
-                {
-                  "url": "gLVPQJZXuwfwZVRRJIix",
-                  "public_url": "BieUIASRLhFuPYAueymG",
-                  "mime_type": "fVPxBIuRqIBytNPaqaeD",
-                  "filename": "vVwhJGMepbSjRphVNbNB",
-                  "title": "RDItujJHGCvIwOQMvARL",
-                  "snippet": "KhSEayRkWcXQgCKDPtlV"
-                },
-                {
-                  "url": "uznVmIOtgYyednWwVphc",
-                  "public_url": "uFrRMzgWVAfvrYEFpgJQ",
-                  "mime_type": "fuGBfuJZOsMpdLPBEZTe",
-                  "filename": "RcAPEnKoeLYcRxNjFvQz",
-                  "title": "DoWxRgkytuhnVuFoydIj",
-                  "snippet": "iYKJedIZbwSlreGzucyC"
-                },
-                {
-                  "url": "vlChXJAgQHnTfeDvQnFw",
-                  "public_url": "DTMXXEBkhGWkwZBojBLR",
-                  "mime_type": "qXJTUVYxpCftMFioAErc",
-                  "filename": "NwWOqTzJkIAhIisbcjgw",
-                  "title": "VvcXbyYQxIgGHuXuwwrf",
-                  "snippet": "uDeqdLbJSaqdIAquRdcY"
-                }
-              ]
-            },
+            "digest": "NZySS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -496,24 +351,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\noNGZDAdhYtCJwOUgCKQP\n</question>\n    ",
+        "rendered_query": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\nFetIvOUfehPIwEtcAryJ\n</question>\n    ",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_4",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_4",
+      "path": "rag.rag_pipeline/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "keyword_search",
       "pipe_type": "PipeSearch",
       "description": "Keyword-based search",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.889367Z",
-        "ended_at": "2026-09-27T08:50:31.893243Z",
-        "duration": 0.003876
+        "started_at": "2026-12-09T19:34:44.197109Z",
+        "ended_at": "2026-12-09T19:34:44.200276Z",
+        "duration": 0.003167
       },
       "io": {
         "inputs": [
@@ -523,10 +380,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "EVCqX",
-            "data": {
-              "text": "oNGZDAdhYtCJwOUgCKQP"
-            },
+            "digest": "DHcYu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -538,42 +393,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Y4MqN",
-            "data": {
-              "answer": "cUMEHeWmwpmXboMLqtoY",
-              "sources": [
-                {
-                  "url": "DtdKdIVRCFrnPCZBlKCi",
-                  "public_url": "FmPWfKfwEBtwAvMAEsFH",
-                  "mime_type": "fZKQOPCMqVBLomZnYOkw",
-                  "filename": "LqAWFiGJQMLlngYfKjTr",
-                  "title": "EhMmZpRJZLZZGQAIbilW",
-                  "snippet": "ZMHxEtkPeHgtekouYbSY"
-                },
-                {
-                  "url": "lKixumZbrCrrIqVEDcel",
-                  "public_url": "nJOsNcOoNZSUTAFxjpAz",
-                  "mime_type": "TNVSnIdjcdGFVZTGNxFc",
-                  "filename": "yQLWcxcfjxYCqAvGiEOr",
-                  "title": "dLgGMPBqhwBCHKbwzNbI",
-                  "snippet": "LVQhonnvyyDSBcFVedhi"
-                },
-                {
-                  "url": "ULReriBUUOkVfFIUSvTM",
-                  "public_url": "hewByiAsPbHpviSavUCw",
-                  "mime_type": "cKGEDdWKvykYJKZBLixV",
-                  "filename": "AVAfPBIzLHLqsqIyqitv",
-                  "title": "fKcrwAilPfJvjBXMfqmf",
-                  "snippet": "jSVBdhJhgkpOHCJkMRod"
-                }
-              ]
-            },
+            "digest": "FYBtJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -595,24 +423,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "oNGZDAdhYtCJwOUgCKQP",
+        "rendered_query": "FetIvOUfehPIwEtcAryJ",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_5",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_5",
+      "path": "rag.rag_pipeline/step_3",
       "kind": "operator",
       "pipe_code": "rerank_results",
       "pipe_type": "PipeLLM",
       "description": "Rerank and filter search results",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.894315Z",
-        "ended_at": "2026-09-27T08:50:31.896667Z",
-        "duration": 0.002352
+        "started_at": "2026-12-09T19:34:44.201036Z",
+        "ended_at": "2026-12-09T19:34:44.203993Z",
+        "duration": 0.002957
       },
       "io": {
         "inputs": [
@@ -622,36 +452,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "g87mD",
-            "data": {
-              "answer": "iZotrFvyzSZrafliratT",
-              "sources": [
-                {
-                  "url": "gLVPQJZXuwfwZVRRJIix",
-                  "public_url": "BieUIASRLhFuPYAueymG",
-                  "mime_type": "fVPxBIuRqIBytNPaqaeD",
-                  "filename": "vVwhJGMepbSjRphVNbNB",
-                  "title": "RDItujJHGCvIwOQMvARL",
-                  "snippet": "KhSEayRkWcXQgCKDPtlV"
-                },
-                {
-                  "url": "uznVmIOtgYyednWwVphc",
-                  "public_url": "uFrRMzgWVAfvrYEFpgJQ",
-                  "mime_type": "fuGBfuJZOsMpdLPBEZTe",
-                  "filename": "RcAPEnKoeLYcRxNjFvQz",
-                  "title": "DoWxRgkytuhnVuFoydIj",
-                  "snippet": "iYKJedIZbwSlreGzucyC"
-                },
-                {
-                  "url": "vlChXJAgQHnTfeDvQnFw",
-                  "public_url": "DTMXXEBkhGWkwZBojBLR",
-                  "mime_type": "qXJTUVYxpCftMFioAErc",
-                  "filename": "NwWOqTzJkIAhIisbcjgw",
-                  "title": "VvcXbyYQxIgGHuXuwwrf",
-                  "snippet": "uDeqdLbJSaqdIAquRdcY"
-                }
-              ]
-            },
+            "digest": "NZySS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -661,36 +463,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Y4MqN",
-            "data": {
-              "answer": "cUMEHeWmwpmXboMLqtoY",
-              "sources": [
-                {
-                  "url": "DtdKdIVRCFrnPCZBlKCi",
-                  "public_url": "FmPWfKfwEBtwAvMAEsFH",
-                  "mime_type": "fZKQOPCMqVBLomZnYOkw",
-                  "filename": "LqAWFiGJQMLlngYfKjTr",
-                  "title": "EhMmZpRJZLZZGQAIbilW",
-                  "snippet": "ZMHxEtkPeHgtekouYbSY"
-                },
-                {
-                  "url": "lKixumZbrCrrIqVEDcel",
-                  "public_url": "nJOsNcOoNZSUTAFxjpAz",
-                  "mime_type": "TNVSnIdjcdGFVZTGNxFc",
-                  "filename": "yQLWcxcfjxYCqAvGiEOr",
-                  "title": "dLgGMPBqhwBCHKbwzNbI",
-                  "snippet": "LVQhonnvyyDSBcFVedhi"
-                },
-                {
-                  "url": "ULReriBUUOkVfFIUSvTM",
-                  "public_url": "hewByiAsPbHpviSavUCw",
-                  "mime_type": "cKGEDdWKvykYJKZBLixV",
-                  "filename": "AVAfPBIzLHLqsqIyqitv",
-                  "title": "fKcrwAilPfJvjBXMfqmf",
-                  "snippet": "jSVBdhJhgkpOHCJkMRod"
-                }
-              ]
-            },
+            "digest": "FYBtJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -700,10 +474,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "EVCqX",
-            "data": {
-              "text": "oNGZDAdhYtCJwOUgCKQP"
-            },
+            "digest": "DHcYu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -715,16 +487,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9nTKY",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Given this question: oNGZDAdhYtCJwOUgCKQP\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\niZotrFvyzSZrafliratT\n\nSources:\n- RDItujJHGCvIwOQMvARL: gLVPQJZXuwfwZVRRJIix\n  KhSEayRkWcXQgCKDPtlV\n- DoWxRgkytuhnVuF\n    "
-            },
+            "digest": "9Yqsh",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -764,27 +535,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Given this question: oNGZDAdhYtCJwOUgCKQP\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\niZotrFvyzSZrafliratT\n\nSources:\n- RDItujJHGCvIwOQMvARL: gLVPQJZXuwfwZVRRJIix\n  KhSEayRkWcXQgCKDPtlV\n- DoWxRgkytuhnVuFoydIj: uznVmIOtgYyednWwVphc\n  iYKJedIZbwSlreGzucyC\n- VvcXbyYQxIgGHuXuwwrf: vlChXJAgQHnTfeDvQnFw\n  uDeqdLbJSaqdIAquRdcY\n</vector_results>\n\nKeyword results:\n<keyword_results>\ncUMEHeWmwpmXboMLqtoY\n\nSources:\n- EhMmZpRJZLZZGQAIbilW: DtdKdIVRCFrnPCZBlKCi\n  ZMHxEtkPeHgtekouYbSY\n- dLgGMPBqhwBCHKbwzNbI: lKixumZbrCrrIqVEDcel\n  LVQhonnvyyDSBcFVedhi\n- fKcrwAilPfJvjBXMfqmf: ULReriBUUOkVfFIUSvTM\n  jSVBdhJhgkpOHCJkMRod\n</keyword_results>",
+        "rendered_user_prompt": "Given this question: FetIvOUfehPIwEtcAryJ\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\nezFtJcronyWgaWIBeZad\n\nSources:\n- NreMgatEivcsmbSrTSmq: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  waIrPkYhoJvcSKNHoHsG\n- bKiyEuzESGvTASNcLdkH: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  zxkPlgbugdbFfZMMCuSF\n- vYcHEOPhCJwlsSfIdUYi: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  HoBVRxHaWctJZiQRBYOY\n</vector_results>\n\nKeyword results:\n<keyword_results>\nxEtWanWprJYcFYiMZgOY\n\nSources:\n- OVDLEPosulexWIUEcjNz: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  pNwJPpweLnwkHzBvmWYL\n- HyJLUySrVwvxRYwDrwWb: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hhmucMajouulZvlOpRME\n- RRvwnJhRkfyfFFIOwSsT: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  JtyhbGCpZsfgXIwVAZxy\n</keyword_results>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_6",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_6",
+      "path": "rag.rag_pipeline/step_4",
       "kind": "operator",
       "pipe_code": "generate_answer",
       "pipe_type": "PipeLLM",
       "description": "Generate answer from context",
+      "activity": null,
       "domain_code": "rag",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:31.896985Z",
-        "ended_at": "2026-09-27T08:50:31.898479Z",
-        "duration": 0.001494
+        "started_at": "2026-12-09T19:34:44.204220Z",
+        "ended_at": "2026-12-09T19:34:44.206295Z",
+        "duration": 0.002075
       },
       "io": {
         "inputs": [
@@ -794,10 +567,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "EVCqX",
-            "data": {
-              "text": "oNGZDAdhYtCJwOUgCKQP"
-            },
+            "digest": "DHcYu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -807,10 +578,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9nTKY",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Given this question: oNGZDAdhYtCJwOUgCKQP\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\niZotrFvyzSZrafliratT\n\nSources:\n- RDItujJHGCvIwOQMvARL: gLVPQJZXuwfwZVRRJIix\n  KhSEayRkWcXQgCKDPtlV\n- DoWxRgkytuhnVuF\n    "
-            },
+            "digest": "9Yqsh",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -822,16 +591,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ELUHg",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Answer this question using the provided context. Cite your sources.\n\nQuestion: oNGZDAdhYtCJwOUgCKQP\n\nContext:\n<context>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    \n    "
-            },
+            "digest": "YC5V2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -871,20 +639,20 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Answer this question using the provided context. Cite your sources.\n\nQuestion: oNGZDAdhYtCJwOUgCKQP\n\nContext:\n<context>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Given this question: oNGZDAdhYtCJwOUgCKQP\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\niZotrFvyzSZrafliratT\n\nSources:\n- RDItujJHGCvIwOQMvARL: gLVPQJZXuwfwZVRRJIix\n  KhSEayRkWcXQgCKDPtlV\n- DoWxRgkytuhnVuF\n    \n</context>",
+        "rendered_user_prompt": "Answer this question using the provided context. Cite your sources.\n\nQuestion: FetIvOUfehPIwEtcAryJ\n\nContext:\n<context>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Given this question: FetIvOUfehPIwEtcAryJ\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\nezFtJcronyWgaWIBeZad\n\nSources:\n- NreMgatEivcsmbSrTSmq: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZ\n    \n</context>",
         "structuring_path": "text"
       }
     }
   ],
   "edges": [
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:edge_0",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_0",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_1",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:edge_0",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_0",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -893,9 +661,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:edge_1",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_0",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:edge_1",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_0",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -904,9 +672,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:edge_2",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_3",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:edge_2",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -915,9 +683,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:edge_3",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_4",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:edge_3",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -926,9 +694,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:edge_4",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_0",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_5",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:edge_4",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_0",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -937,9 +705,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:edge_5",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_0",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_6",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:edge_5",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_0",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -948,9 +716,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_0",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_1",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_0",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_1",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
       "kind": "data",
       "optional": false,
       "label": "query_embedding",
@@ -959,9 +727,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_1",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_1",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_3",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_1",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_1",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_3",
       "kind": "data",
       "optional": false,
       "label": "query_embedding",
@@ -970,9 +738,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_2",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_5",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_2",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_5",
       "kind": "data",
       "optional": false,
       "label": "vector_results",
@@ -981,9 +749,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_3",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_5",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_3",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_5",
       "kind": "data",
       "optional": false,
       "label": "keyword_results",
@@ -992,9 +760,9 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_4",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_5",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_6",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_4",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_5",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_6",
       "kind": "data",
       "optional": false,
       "label": "context",
@@ -1003,25 +771,25 @@
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_5",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_3",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_5",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_3",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "g87mD",
-      "target_stuff_digest": "7cKxQ",
+      "source_stuff_digest": "NZySS",
+      "target_stuff_digest": "YKMaw",
       "meta": {}
     },
     {
-      "id": "25d2826b-6828-480d-9f5b-0cfb133d0105:asm_edge_6",
-      "source": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_4",
-      "target": "25d2826b-6828-480d-9f5b-0cfb133d0105:node_2",
+      "id": "7349eadd-cbc2-4956-9640-77b6e191aa57:asm_edge_6",
+      "source": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_4",
+      "target": "7349eadd-cbc2-4956-9640-77b6e191aa57:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "Y4MqN",
-      "target_stuff_digest": "7cKxQ",
+      "source_stuff_digest": "FYBtJ",
+      "target_stuff_digest": "YKMaw",
       "meta": {}
     }
   ],
@@ -1092,6 +860,9 @@
       "code": "rag_pipeline",
       "domain_code": "rag",
       "description": "Retrieve context and generate an answer",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "question": {
           "concept": {
@@ -1102,7 +873,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1114,7 +887,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1149,6 +924,9 @@
       "code": "embed_query",
       "domain_code": "rag",
       "description": "Generate embedding representation of the query",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "question": {
           "concept": {
@@ -1159,7 +937,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1171,7 +951,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1199,6 +981,9 @@
       "code": "parallel_search",
       "domain_code": "rag",
       "description": "Vector and keyword search in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query_embedding": {
           "concept": {
@@ -1209,7 +994,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "question": {
           "concept": {
@@ -1220,7 +1007,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1232,7 +1021,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1256,6 +1047,9 @@
       "code": "vector_search",
       "domain_code": "rag",
       "description": "Semantic vector search",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query_embedding": {
           "concept": {
@@ -1266,7 +1060,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1278,7 +1074,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1301,6 +1099,9 @@
       "code": "keyword_search",
       "domain_code": "rag",
       "description": "Keyword-based search",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "question": {
           "concept": {
@@ -1311,7 +1112,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1323,7 +1126,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1346,6 +1151,9 @@
       "code": "rerank_results",
       "domain_code": "rag",
       "description": "Rerank and filter search results",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "vector_results": {
           "concept": {
@@ -1356,7 +1164,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "keyword_results": {
           "concept": {
@@ -1367,7 +1177,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "question": {
           "concept": {
@@ -1378,7 +1190,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1390,7 +1204,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1418,6 +1234,9 @@
       "code": "generate_answer",
       "domain_code": "rag",
       "description": "Generate answer from context",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "question": {
           "concept": {
@@ -1428,7 +1247,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "context": {
           "concept": {
@@ -1439,7 +1260,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1451,7 +1274,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1485,14 +1310,71 @@
         "description": "Generated answer with citations",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "rag__Answer",
         "type": "object"
       }
@@ -1507,14 +1389,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1529,14 +1468,71 @@
         "description": "Embedded representation of a query",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "rag__QueryEmbedding",
         "type": "object"
       }
@@ -1677,17 +1673,206 @@
         "description": "Reranked and filtered context passages",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "rag__RankedContext",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "DHcYu": {
+      "text": "FetIvOUfehPIwEtcAryJ"
+    },
+    "SqEwE": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Rephrase this question to capture the core semantic meaning for retrieval:\n\n<question>\nFetIvOUfehPIwEtcAryJ\n</question>\n    "
+    },
+    "NZySS": {
+      "answer": "ezFtJcronyWgaWIBeZad",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "vLJDPsmFURDVWZhjWgzh",
+          "mime_type": "mKdSWNZEpSlDAaHRxFoE",
+          "filename": "OeNmwupZPNgrXizYOhfs",
+          "title": "NreMgatEivcsmbSrTSmq",
+          "snippet": "waIrPkYhoJvcSKNHoHsG"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "pJnRCgTXUIrQGbiYreEH",
+          "mime_type": "HXymIWiqeycbZNEbbkzd",
+          "filename": "mSahQAHPfYfUtoVuryEW",
+          "title": "bKiyEuzESGvTASNcLdkH",
+          "snippet": "zxkPlgbugdbFfZMMCuSF"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "eXOTwkToiqoTmoQHCuQU",
+          "mime_type": "MrdqrXoaVKVKNjhkAuVD",
+          "filename": "TlOOgfMhVzCYLALdFhuf",
+          "title": "vYcHEOPhCJwlsSfIdUYi",
+          "snippet": "HoBVRxHaWctJZiQRBYOY"
+        }
+      ]
+    },
+    "FYBtJ": {
+      "answer": "xEtWanWprJYcFYiMZgOY",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "NXSkwlFbFczWKleuEStQ",
+          "mime_type": "RIjOvACsiHYYpWkqrqaR",
+          "filename": "vjtyPSCUhyYpyREFDnqK",
+          "title": "OVDLEPosulexWIUEcjNz",
+          "snippet": "pNwJPpweLnwkHzBvmWYL"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "biMBrKCdSLdNLLgLYTMM",
+          "mime_type": "zEjLsENnoedjYvxSAvkS",
+          "filename": "MRzRANVLrBxEsXvJMTQv",
+          "title": "HyJLUySrVwvxRYwDrwWb",
+          "snippet": "hhmucMajouulZvlOpRME"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "qyVKuOAmmrnSuKxSUsFt",
+          "mime_type": "WppmfThpqmvYblEnJSNo",
+          "filename": "CdAgHQtRIMkoFLbwQllD",
+          "title": "RRvwnJhRkfyfFFIOwSsT",
+          "snippet": "JtyhbGCpZsfgXIwVAZxy"
+        }
+      ]
+    },
+    "YKMaw": {
+      "vector_results": {
+        "answer": "ezFtJcronyWgaWIBeZad",
+        "sources": [
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "vLJDPsmFURDVWZhjWgzh",
+            "mime_type": "mKdSWNZEpSlDAaHRxFoE",
+            "filename": "OeNmwupZPNgrXizYOhfs",
+            "title": "NreMgatEivcsmbSrTSmq",
+            "snippet": "waIrPkYhoJvcSKNHoHsG"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "pJnRCgTXUIrQGbiYreEH",
+            "mime_type": "HXymIWiqeycbZNEbbkzd",
+            "filename": "mSahQAHPfYfUtoVuryEW",
+            "title": "bKiyEuzESGvTASNcLdkH",
+            "snippet": "zxkPlgbugdbFfZMMCuSF"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "eXOTwkToiqoTmoQHCuQU",
+            "mime_type": "MrdqrXoaVKVKNjhkAuVD",
+            "filename": "TlOOgfMhVzCYLALdFhuf",
+            "title": "vYcHEOPhCJwlsSfIdUYi",
+            "snippet": "HoBVRxHaWctJZiQRBYOY"
+          }
+        ]
+      },
+      "keyword_results": {
+        "answer": "xEtWanWprJYcFYiMZgOY",
+        "sources": [
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "NXSkwlFbFczWKleuEStQ",
+            "mime_type": "RIjOvACsiHYYpWkqrqaR",
+            "filename": "vjtyPSCUhyYpyREFDnqK",
+            "title": "OVDLEPosulexWIUEcjNz",
+            "snippet": "pNwJPpweLnwkHzBvmWYL"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "biMBrKCdSLdNLLgLYTMM",
+            "mime_type": "zEjLsENnoedjYvxSAvkS",
+            "filename": "MRzRANVLrBxEsXvJMTQv",
+            "title": "HyJLUySrVwvxRYwDrwWb",
+            "snippet": "hhmucMajouulZvlOpRME"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "qyVKuOAmmrnSuKxSUsFt",
+            "mime_type": "WppmfThpqmvYblEnJSNo",
+            "filename": "CdAgHQtRIMkoFLbwQllD",
+            "title": "RRvwnJhRkfyfFFIOwSsT",
+            "snippet": "JtyhbGCpZsfgXIwVAZxy"
+          }
+        ]
+      }
+    },
+    "9Yqsh": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Given this question: FetIvOUfehPIwEtcAryJ\n\nRerank these search results by relevance, removing duplicates:\n\nVector results:\n<vector_results>\nezFtJcronyWgaWIBeZad\n\nSources:\n- NreMgatEivcsmbSrTSmq: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZ\n    "
+    },
+    "YC5V2": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Answer this question using the provided context. Cite your sources.\n\nQuestion: FetIvOUfehPIwEtcAryJ\n\nContext:\n<context>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user\n    "
     }
   }
 }

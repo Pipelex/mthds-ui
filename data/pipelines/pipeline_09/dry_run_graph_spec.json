@@ -1,6 +1,6 @@
 {
-  "graph_id": "88d60dac-fe39-4d70-b579-e150fe2cc788",
-  "created_at": "2026-09-29T10:58:46.028456Z",
+  "graph_id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30",
+  "created_at": "2026-12-09T19:34:13.913020Z",
   "pipeline_ref": {
     "domain": "recruitment",
     "main_pipe": "cv_screening",
@@ -8,36 +8,31 @@
   },
   "nodes": [
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_0",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_0",
+      "path": "recruitment.cv_screening",
       "kind": "controller",
       "pipe_code": "cv_screening",
       "pipe_type": "PipeSequence",
       "description": "Full CV screening pipeline",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.028456Z",
-        "ended_at": "2026-09-29T10:58:46.050634Z",
-        "duration": 0.022178
+        "started_at": "2026-12-09T19:34:13.913020Z",
+        "ended_at": "2026-12-09T19:34:13.941104Z",
+        "duration": 0.028084
       },
       "io": {
         "inputs": [
           {
             "name": "cv",
             "concept": "Document",
-            "content_type": "EhIZkAhcHTfYEaYCWKjR",
+            "content_type": "eKhMRkIxEbmsSqMxMIkA",
             "preview": null,
             "size": null,
-            "digest": "gTZA2",
-            "data": {
-              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-              "public_url": "mCrwYEhyKAYCDGAzDUEQ",
-              "mime_type": "EhIZkAhcHTfYEaYCWKjR",
-              "filename": "CfdhBiutxImULKQCIOqN",
-              "title": "TUnSovYFNxKbiEHxpkQM",
-              "snippet": "PxJHMHlRkDuofUwLrZyW"
-            },
+            "digest": "GHUWp",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -49,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ifZu9",
-            "data": {
-              "text": "# Candidate Screening Report\n\n## Candidate: PiyzuAIjlrqVkkbZNKUC\nxrXDiatTLrSUtyByXdly\n\n![Profile card](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n\n## Match Score: 31300793276.164/100\nGSFzjzufHPajrtvGSfJm\n\n## Strengths\n<match.strengths>\n['123b6b66']\n</match.strengths>\n\n## Gaps\n<match.gaps>\n['3dd8e0ca']\n</match.gaps>"
-            },
+            "digest": "327gZ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -93,36 +87,31 @@
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_1",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_1",
+      "path": "recruitment.cv_screening/step_1",
       "kind": "operator",
       "pipe_code": "extract_cv",
       "pipe_type": "PipeExtract",
       "description": "Extract pages from CV document",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.029560Z",
-        "ended_at": "2026-09-29T10:58:46.032793Z",
-        "duration": 0.003233
+        "started_at": "2026-12-09T19:34:13.914216Z",
+        "ended_at": "2026-12-09T19:34:13.917383Z",
+        "duration": 0.003167
       },
       "io": {
         "inputs": [
           {
             "name": "cv",
             "concept": "Document",
-            "content_type": "EhIZkAhcHTfYEaYCWKjR",
+            "content_type": "eKhMRkIxEbmsSqMxMIkA",
             "preview": null,
             "size": null,
-            "digest": "gTZA2",
-            "data": {
-              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-              "public_url": "mCrwYEhyKAYCDGAzDUEQ",
-              "mime_type": "EhIZkAhcHTfYEaYCWKjR",
-              "filename": "CfdhBiutxImULKQCIOqN",
-              "title": "TUnSovYFNxKbiEHxpkQM",
-              "snippet": "PxJHMHlRkDuofUwLrZyW"
-            },
+            "digest": "GHUWp",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -134,57 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Jhc7Q",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "KeJe3",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -206,25 +153,27 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "cv",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
+      "path": "recruitment.cv_screening/step_2",
       "kind": "operator",
       "pipe_code": "analyze_candidate",
       "pipe_type": "PipeLLM",
       "description": "Analyze CV to build candidate profile",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.033151Z",
-        "ended_at": "2026-09-29T10:58:46.037182Z",
-        "duration": 0.004031
+        "started_at": "2026-12-09T19:34:13.917687Z",
+        "ended_at": "2026-12-09T19:34:13.924428Z",
+        "duration": 0.006741
       },
       "io": {
         "inputs": [
@@ -234,51 +183,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Jhc7Q",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "KeJe3",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -290,21 +196,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XoKrZ",
-            "data": {
-              "name": "PiyzuAIjlrqVkkbZNKUC",
-              "skills": [
-                "3684ba"
-              ],
-              "experience_years": 4417,
-              "summary": "xrXDiatTLrSUtyByXdly"
-            },
+            "digest": "V8dpz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -344,8 +244,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Analyze this CV and extract a structured candidate profile:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass recruitment__CandidateProfile(StructuredContent):\n    \"\"\"Structured profile of a job candidate\"\"\"\n    name: str  # Full name\n    skills: List[Any] | None = None  # Key skills\n    experience_years: int | None = None  # Years of experience\n    summary: str  # Brief profile summary\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
@@ -353,18 +253,20 @@
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
+      "path": "recruitment.cv_screening/step_3",
       "kind": "controller",
       "pipe_code": "enrich_candidate",
       "pipe_type": "PipeParallel",
       "description": "Search online and generate profile card in parallel",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.037264Z",
-        "ended_at": "2026-09-29T10:58:46.044007Z",
-        "duration": 0.006743
+        "started_at": "2026-12-09T19:34:13.924593Z",
+        "ended_at": "2026-12-09T19:34:13.932163Z",
+        "duration": 0.00757
       },
       "io": {
         "inputs": [
@@ -374,15 +276,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XoKrZ",
-            "data": {
-              "name": "PiyzuAIjlrqVkkbZNKUC",
-              "skills": [
-                "3684ba"
-              ],
-              "experience_years": 4417,
-              "summary": "xrXDiatTLrSUtyByXdly"
-            },
+            "digest": "V8dpz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -394,36 +289,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Fcqrz",
-            "data": {
-              "answer": "hnYEKWbHjzRXxtzDBoOO",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "clabmbsOGCMowdOzPjPL",
-                  "mime_type": "HQabZDaHZMcfiINSeEot",
-                  "filename": "zVZgWlNGPHKTUcJqgsbm",
-                  "title": "tttvgjqAPKMPviLRkaht",
-                  "snippet": "xUZBzaTIPICDfuJdnKhr"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "QcpxLAVKPzHQLaGiaVgr",
-                  "mime_type": "UwWSfIXPuvabPsfnyqAL",
-                  "filename": "tqZwePBIshVFVRyBtJoC",
-                  "title": "zdJkTTNcNPgJQaeHKkry",
-                  "snippet": "xScDNlgKvkKoxWCIyxUf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "jVXJKxexBCGlmqiRsHtF",
-                  "mime_type": "MgqdHRuXGLjqpiuTUkSO",
-                  "filename": "qPMZWuWgXwHfcbxokwLn",
-                  "title": "qmwvWAFBcMxZceAChORd",
-                  "snippet": "MqGpDNmeqZGgopaKtnOR"
-                }
-              ]
-            },
+            "digest": "JHLbY",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -433,18 +300,8 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "JUFKu",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Professional profile card for PiyzuAIjlrqVkkbZNKUC, xrXDiatTLrSUtyByXdly",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "jGH3n",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -454,55 +311,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JiuM9",
-            "data": {
-              "search_result": {
-                "answer": "hnYEKWbHjzRXxtzDBoOO",
-                "sources": [
-                  {
-                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "clabmbsOGCMowdOzPjPL",
-                    "mime_type": "HQabZDaHZMcfiINSeEot",
-                    "filename": "zVZgWlNGPHKTUcJqgsbm",
-                    "title": "tttvgjqAPKMPviLRkaht",
-                    "snippet": "xUZBzaTIPICDfuJdnKhr"
-                  },
-                  {
-                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "QcpxLAVKPzHQLaGiaVgr",
-                    "mime_type": "UwWSfIXPuvabPsfnyqAL",
-                    "filename": "tqZwePBIshVFVRyBtJoC",
-                    "title": "zdJkTTNcNPgJQaeHKkry",
-                    "snippet": "xScDNlgKvkKoxWCIyxUf"
-                  },
-                  {
-                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "jVXJKxexBCGlmqiRsHtF",
-                    "mime_type": "MgqdHRuXGLjqpiuTUkSO",
-                    "filename": "qPMZWuWgXwHfcbxokwLn",
-                    "title": "qmwvWAFBcMxZceAChORd",
-                    "snippet": "MqGpDNmeqZGgopaKtnOR"
-                  }
-                ]
-              },
-              "card_image": {
-                "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-                "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-                "source_prompt": "Professional profile card for PiyzuAIjlrqVkkbZNKUC, xrXDiatTLrSUtyByXdly",
-                "source_negative_prompt": null,
-                "caption": null,
-                "mime_type": "image/jpeg",
-                "width": 1024,
-                "height": 1024,
-                "filename": null
-              }
-            },
+            "digest": "Gmvue",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -530,18 +347,20 @@
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_4",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_4",
+      "path": "recruitment.cv_screening/step_3/branch_1",
       "kind": "operator",
       "pipe_code": "search_candidate",
       "pipe_type": "PipeSearch",
       "description": "Search for candidate online presence",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.038025Z",
-        "ended_at": "2026-09-29T10:58:46.041724Z",
-        "duration": 0.003699
+        "started_at": "2026-12-09T19:34:13.926019Z",
+        "ended_at": "2026-12-09T19:34:13.929545Z",
+        "duration": 0.003526
       },
       "io": {
         "inputs": [
@@ -551,15 +370,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XoKrZ",
-            "data": {
-              "name": "PiyzuAIjlrqVkkbZNKUC",
-              "skills": [
-                "3684ba"
-              ],
-              "experience_years": 4417,
-              "summary": "xrXDiatTLrSUtyByXdly"
-            },
+            "digest": "V8dpz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -571,42 +383,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Fcqrz",
-            "data": {
-              "answer": "hnYEKWbHjzRXxtzDBoOO",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "clabmbsOGCMowdOzPjPL",
-                  "mime_type": "HQabZDaHZMcfiINSeEot",
-                  "filename": "zVZgWlNGPHKTUcJqgsbm",
-                  "title": "tttvgjqAPKMPviLRkaht",
-                  "snippet": "xUZBzaTIPICDfuJdnKhr"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "QcpxLAVKPzHQLaGiaVgr",
-                  "mime_type": "UwWSfIXPuvabPsfnyqAL",
-                  "filename": "tqZwePBIshVFVRyBtJoC",
-                  "title": "zdJkTTNcNPgJQaeHKkry",
-                  "snippet": "xScDNlgKvkKoxWCIyxUf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "jVXJKxexBCGlmqiRsHtF",
-                  "mime_type": "MgqdHRuXGLjqpiuTUkSO",
-                  "filename": "qPMZWuWgXwHfcbxokwLn",
-                  "title": "qmwvWAFBcMxZceAChORd",
-                  "snippet": "MqGpDNmeqZGgopaKtnOR"
-                }
-              ]
-            },
+            "digest": "JHLbY",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -628,24 +413,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "PiyzuAIjlrqVkkbZNKUC professional background",
+        "rendered_query": "tJVYAzlCrQuKsMzgfcdH professional background",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_5",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_5",
+      "path": "recruitment.cv_screening/step_3/branch_2",
       "kind": "operator",
       "pipe_code": "generate_card",
       "pipe_type": "PipeImgGen",
       "description": "Generate candidate profile card image",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.042005Z",
-        "ended_at": "2026-09-29T10:58:46.043688Z",
-        "duration": 0.001683
+        "started_at": "2026-12-09T19:34:13.929624Z",
+        "ended_at": "2026-12-09T19:34:13.931728Z",
+        "duration": 0.002104
       },
       "io": {
         "inputs": [
@@ -655,15 +442,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XoKrZ",
-            "data": {
-              "name": "PiyzuAIjlrqVkkbZNKUC",
-              "skills": [
-                "3684ba"
-              ],
-              "experience_years": 4417,
-              "summary": "xrXDiatTLrSUtyByXdly"
-            },
+            "digest": "V8dpz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -675,24 +455,15 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "JUFKu",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Professional profile card for PiyzuAIjlrqVkkbZNKUC, xrXDiatTLrSUtyByXdly",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "jGH3n",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -715,25 +486,27 @@
       },
       "execution_data": {
         "resolved_model": "@default-general",
-        "rendered_prompt": "Professional profile card for PiyzuAIjlrqVkkbZNKUC, xrXDiatTLrSUtyByXdly",
+        "rendered_prompt": "Professional profile card for tJVYAzlCrQuKsMzgfcdH, nWubHXxyfnapEipQcnXl",
         "rendered_negative_prompt": null,
         "aspect_ratio": "square",
         "nb_images": 1
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_6",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_6",
+      "path": "recruitment.cv_screening/step_4",
       "kind": "operator",
       "pipe_code": "score_match",
       "pipe_type": "PipeLLM",
       "description": "Score candidate-role match",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.044446Z",
-        "ended_at": "2026-09-29T10:58:46.047454Z",
-        "duration": 0.003008
+        "started_at": "2026-12-09T19:34:13.932452Z",
+        "ended_at": "2026-12-09T19:34:13.936701Z",
+        "duration": 0.004249
       },
       "io": {
         "inputs": [
@@ -743,15 +516,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XoKrZ",
-            "data": {
-              "name": "PiyzuAIjlrqVkkbZNKUC",
-              "skills": [
-                "3684ba"
-              ],
-              "experience_years": 4417,
-              "summary": "xrXDiatTLrSUtyByXdly"
-            },
+            "digest": "V8dpz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -761,36 +527,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Fcqrz",
-            "data": {
-              "answer": "hnYEKWbHjzRXxtzDBoOO",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "clabmbsOGCMowdOzPjPL",
-                  "mime_type": "HQabZDaHZMcfiINSeEot",
-                  "filename": "zVZgWlNGPHKTUcJqgsbm",
-                  "title": "tttvgjqAPKMPviLRkaht",
-                  "snippet": "xUZBzaTIPICDfuJdnKhr"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "QcpxLAVKPzHQLaGiaVgr",
-                  "mime_type": "UwWSfIXPuvabPsfnyqAL",
-                  "filename": "tqZwePBIshVFVRyBtJoC",
-                  "title": "zdJkTTNcNPgJQaeHKkry",
-                  "snippet": "xScDNlgKvkKoxWCIyxUf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "jVXJKxexBCGlmqiRsHtF",
-                  "mime_type": "MgqdHRuXGLjqpiuTUkSO",
-                  "filename": "qPMZWuWgXwHfcbxokwLn",
-                  "title": "qmwvWAFBcMxZceAChORd",
-                  "snippet": "MqGpDNmeqZGgopaKtnOR"
-                }
-              ]
-            },
+            "digest": "JHLbY",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -802,23 +540,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GT29E",
-            "data": {
-              "score": 31300793276.164,
-              "strengths": [
-                "123b6b66"
-              ],
-              "gaps": [
-                "3dd8e0ca"
-              ],
-              "recommendation": "GSFzjzufHPajrtvGSfJm"
-            },
+            "digest": "X6vRz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -858,27 +588,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Based on this candidate profile and online research, score how well they match our open role:\n\nProfile:\n<profile>\n# name: PiyzuAIjlrqVkkbZNKUC\n\n# skills: - 3684ba\n\n# experience_years: 4417\n\n# summary: xrXDiatTLrSUtyByXdly\n</profile>\n\nOnline research:\n<search_result>\nhnYEKWbHjzRXxtzDBoOO\n\nSources:\n- tttvgjqAPKMPviLRkaht: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  xUZBzaTIPICDfuJdnKhr\n- zdJkTTNcNPgJQaeHKkry: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  xScDNlgKvkKoxWCIyxUf\n- qmwvWAFBcMxZceAChORd: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  MqGpDNmeqZGgopaKtnOR\n</search_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass recruitment__MatchScore(StructuredContent):\n    \"\"\"Score for how well a candidate matches a role\"\"\"\n    score: float  # Match score 0-100\n    strengths: List[Any] | None = None  # Key strengths\n    gaps: List[Any] | None = None  # Skill gaps\n    recommendation: str  # Hiring recommendation\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Based on this candidate profile and online research, score how well they match our open role:\n\nProfile:\n<profile>\n# name: tJVYAzlCrQuKsMzgfcdH\n\n# skills: - 6\n\n# experience_years: 2242\n\n# summary: nWubHXxyfnapEipQcnXl\n</profile>\n\nOnline research:\n<search_result>\nobOUpOKPtJHvByHVqrPJ\n\nSources:\n- piiMlZPCsjXyiCcdREIP: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  wdEyvZkKYRULUvCJpdod\n- HAJIxituYZYOmbQAZNBx: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  lcWgLVjBFtFqrhqyOrpF\n- AOGusXnomnTDETJRXoZU: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  wwVIwumPaZpBlMSKMMen\n</search_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass recruitment__MatchScore(StructuredContent):\n    \"\"\"Score for how well a candidate matches a role\"\"\"\n    score: float  # Match score 0-100\n    strengths: List[Any] | None = None  # Key strengths\n    gaps: List[Any] | None = None  # Skill gaps\n    recommendation: str  # Hiring recommendation\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_7",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_7",
+      "path": "recruitment.cv_screening/step_5",
       "kind": "operator",
       "pipe_code": "compose_report",
       "pipe_type": "PipeCompose",
       "description": "Compose final screening report",
+      "activity": null,
       "domain_code": "recruitment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:46.048114Z",
-        "ended_at": "2026-09-29T10:58:46.050490Z",
-        "duration": 0.002376
+        "started_at": "2026-12-09T19:34:13.937410Z",
+        "ended_at": "2026-12-09T19:34:13.940795Z",
+        "duration": 0.003385
       },
       "io": {
         "inputs": [
@@ -888,15 +620,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XoKrZ",
-            "data": {
-              "name": "PiyzuAIjlrqVkkbZNKUC",
-              "skills": [
-                "3684ba"
-              ],
-              "experience_years": 4417,
-              "summary": "xrXDiatTLrSUtyByXdly"
-            },
+            "digest": "V8dpz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -906,17 +631,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GT29E",
-            "data": {
-              "score": 31300793276.164,
-              "strengths": [
-                "123b6b66"
-              ],
-              "gaps": [
-                "3dd8e0ca"
-              ],
-              "recommendation": "GSFzjzufHPajrtvGSfJm"
-            },
+            "digest": "X6vRz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -926,18 +642,8 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "JUFKu",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Professional profile card for PiyzuAIjlrqVkkbZNKUC, xrXDiatTLrSUtyByXdly",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "jGH3n",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -949,16 +655,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ifZu9",
-            "data": {
-              "text": "# Candidate Screening Report\n\n## Candidate: PiyzuAIjlrqVkkbZNKUC\nxrXDiatTLrSUtyByXdly\n\n![Profile card](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n\n## Match Score: 31300793276.164/100\nGSFzjzufHPajrtvGSfJm\n\n## Strengths\n<match.strengths>\n['123b6b66']\n</match.strengths>\n\n## Gaps\n<match.gaps>\n['3dd8e0ca']\n</match.gaps>"
-            },
+            "digest": "327gZ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -981,15 +686,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Candidate Screening Report\n\n## Candidate: PiyzuAIjlrqVkkbZNKUC\nxrXDiatTLrSUtyByXdly\n\n![Profile card](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n\n## Match Score: 31300793276.164/100\nGSFzjzufHPajrtvGSfJm\n\n## Strengths\n<match.strengths>\n['123b6b66']\n</match.strengths>\n\n## Gaps\n<match.gaps>\n['3dd8e0ca']\n</match.gaps>"
+        "rendered_text": "# Candidate Screening Report\n\n## Candidate: tJVYAzlCrQuKsMzgfcdH\nnWubHXxyfnapEipQcnXl\n\n![Profile card](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n\n## Match Score: 94216557.658089/100\noKWEEBkWYjFNbwevOslY\n\n## Strengths\n<match.strengths>\n['6e36']\n</match.strengths>\n\n## Gaps\n<match.gaps>\n['6d43a8']\n</match.gaps>"
       }
     }
   ],
   "edges": [
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_0",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_0",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_1",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_0",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_0",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -998,9 +703,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_1",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_0",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_1",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_0",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1009,9 +714,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_2",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_0",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_2",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_0",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1020,9 +725,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_3",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_4",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_3",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1031,9 +736,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_4",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_5",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_4",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1042,9 +747,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_5",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_0",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_6",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_5",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_0",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1053,9 +758,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:edge_6",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_0",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_7",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:edge_6",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_0",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1064,9 +769,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_0",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_1",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_0",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_1",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1075,9 +780,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_1",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_1",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
       "kind": "data",
       "optional": false,
       "label": "profile",
@@ -1086,9 +791,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_2",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_4",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_2",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_4",
       "kind": "data",
       "optional": false,
       "label": "profile",
@@ -1097,9 +802,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_3",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_5",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_3",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_5",
       "kind": "data",
       "optional": false,
       "label": "profile",
@@ -1108,9 +813,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_4",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_6",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_4",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_6",
       "kind": "data",
       "optional": false,
       "label": "profile",
@@ -1119,9 +824,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_5",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_6",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_5",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_6",
       "kind": "data",
       "optional": false,
       "label": "search_result",
@@ -1130,9 +835,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_6",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_2",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_7",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_6",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_2",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_7",
       "kind": "data",
       "optional": false,
       "label": "profile",
@@ -1141,9 +846,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_7",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_6",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_7",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_7",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_6",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_7",
       "kind": "data",
       "optional": false,
       "label": "match",
@@ -1152,9 +857,9 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_8",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_7",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_8",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_7",
       "kind": "data",
       "optional": false,
       "label": "card_image",
@@ -1163,25 +868,25 @@
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_9",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_4",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_9",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_4",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "Fcqrz",
-      "target_stuff_digest": "JiuM9",
+      "source_stuff_digest": "JHLbY",
+      "target_stuff_digest": "Gmvue",
       "meta": {}
     },
     {
-      "id": "88d60dac-fe39-4d70-b579-e150fe2cc788:asm_edge_10",
-      "source": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_5",
-      "target": "88d60dac-fe39-4d70-b579-e150fe2cc788:node_3",
+      "id": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:asm_edge_10",
+      "source": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_5",
+      "target": "a7bf5571-c4d3-492e-a1c5-d2040c0b0a30:node_3",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "JUFKu",
-      "target_stuff_digest": "JiuM9",
+      "source_stuff_digest": "jGH3n",
+      "target_stuff_digest": "Gmvue",
       "meta": {}
     }
   ],
@@ -1252,6 +957,9 @@
       "code": "cv_screening",
       "domain_code": "recruitment",
       "description": "Full CV screening pipeline",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cv": {
           "concept": {
@@ -1262,7 +970,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1274,7 +984,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1315,6 +1027,9 @@
       "code": "extract_cv",
       "domain_code": "recruitment",
       "description": "Extract pages from CV document",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cv": {
           "concept": {
@@ -1325,7 +1040,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1337,7 +1054,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": null,
       "should_caption_images": false,
@@ -1355,6 +1074,9 @@
       "code": "analyze_candidate",
       "domain_code": "recruitment",
       "description": "Analyze CV to build candidate profile",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pages": {
           "concept": {
@@ -1365,7 +1087,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1377,7 +1101,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1405,6 +1131,9 @@
       "code": "enrich_candidate",
       "domain_code": "recruitment",
       "description": "Search online and generate profile card in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "profile": {
           "concept": {
@@ -1415,7 +1144,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1427,7 +1158,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1451,6 +1184,9 @@
       "code": "search_candidate",
       "domain_code": "recruitment",
       "description": "Search for candidate online presence",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "profile": {
           "concept": {
@@ -1461,7 +1197,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1473,7 +1211,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1496,6 +1236,9 @@
       "code": "generate_card",
       "domain_code": "recruitment",
       "description": "Generate candidate profile card image",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "profile": {
           "concept": {
@@ -1506,7 +1249,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1518,7 +1263,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "img_gen_prompt_blueprint": {
         "prompt_blueprint": {
@@ -1545,6 +1292,9 @@
       "code": "score_match",
       "domain_code": "recruitment",
       "description": "Score candidate-role match",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "profile": {
           "concept": {
@@ -1555,7 +1305,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "search_result": {
           "concept": {
@@ -1566,7 +1318,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1578,7 +1332,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1606,6 +1362,9 @@
       "code": "compose_report",
       "domain_code": "recruitment",
       "description": "Compose final screening report",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "profile": {
           "concept": {
@@ -1616,7 +1375,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "match": {
           "concept": {
@@ -1627,7 +1388,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "card_image": {
           "concept": {
@@ -1638,7 +1401,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1650,9 +1415,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Candidate Screening Report\n\n## Candidate: $profile.name\n$profile.summary\n\n![Profile card]($card_image.url)\n\n## Match Score: $match.score/100\n$match.recommendation\n\n## Strengths\n@match.strengths\n\n## Gaps\n@match.gaps\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1670,14 +1438,71 @@
         "description": "Formatted screening report",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "recruitment__Report",
         "type": "object"
       }
@@ -1949,14 +1774,71 @@
             "description": "A text",
             "properties": {
               "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "The text",
-                "title": "Text",
-                "type": "string"
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
               }
             },
-            "required": [
-              "text"
-            ],
             "title": "TextContent",
             "type": "object"
           }
@@ -2351,6 +2233,163 @@
         "title": "recruitment__MatchScore",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "GHUWp": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "AnGioqErjaPzzPzbKEEI",
+      "mime_type": "eKhMRkIxEbmsSqMxMIkA",
+      "filename": "DuftibaJDwkNBnUKEYcU",
+      "title": "gTsHLwjraIQQSvPDTqVf",
+      "snippet": "kBbDrcMlOkoGFVwDjFNQ"
+    },
+    "KeJe3": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "V8dpz": {
+      "name": "tJVYAzlCrQuKsMzgfcdH",
+      "skills": [
+        "6"
+      ],
+      "experience_years": 2242,
+      "summary": "nWubHXxyfnapEipQcnXl"
+    },
+    "JHLbY": {
+      "answer": "obOUpOKPtJHvByHVqrPJ",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "ekhzlzjbHuRxdjJsJOmr",
+          "mime_type": "gObuTBHQFMfXJLrlJVLg",
+          "filename": "YeVTgAuveyvQGSzshVjs",
+          "title": "piiMlZPCsjXyiCcdREIP",
+          "snippet": "wdEyvZkKYRULUvCJpdod"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "fbKmMSWXaGhuztSyJoFc",
+          "mime_type": "nCECosxeAaFJdakacQJN",
+          "filename": "ROUYOPbVEBdXdaRhsALZ",
+          "title": "HAJIxituYZYOmbQAZNBx",
+          "snippet": "lcWgLVjBFtFqrhqyOrpF"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "hYARLYFxaVJnZAMcZmpe",
+          "mime_type": "zxIVaCqWyqMSXNlOwORq",
+          "filename": "UQNKInxuUkbWUrfPRNPw",
+          "title": "AOGusXnomnTDETJRXoZU",
+          "snippet": "wwVIwumPaZpBlMSKMMen"
+        }
+      ]
+    },
+    "jGH3n": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "source_prompt": "Professional profile card for tJVYAzlCrQuKsMzgfcdH, nWubHXxyfnapEipQcnXl",
+      "source_negative_prompt": null,
+      "caption": null,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "filename": null
+    },
+    "Gmvue": {
+      "search_result": {
+        "answer": "obOUpOKPtJHvByHVqrPJ",
+        "sources": [
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "ekhzlzjbHuRxdjJsJOmr",
+            "mime_type": "gObuTBHQFMfXJLrlJVLg",
+            "filename": "YeVTgAuveyvQGSzshVjs",
+            "title": "piiMlZPCsjXyiCcdREIP",
+            "snippet": "wdEyvZkKYRULUvCJpdod"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "fbKmMSWXaGhuztSyJoFc",
+            "mime_type": "nCECosxeAaFJdakacQJN",
+            "filename": "ROUYOPbVEBdXdaRhsALZ",
+            "title": "HAJIxituYZYOmbQAZNBx",
+            "snippet": "lcWgLVjBFtFqrhqyOrpF"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "hYARLYFxaVJnZAMcZmpe",
+            "mime_type": "zxIVaCqWyqMSXNlOwORq",
+            "filename": "UQNKInxuUkbWUrfPRNPw",
+            "title": "AOGusXnomnTDETJRXoZU",
+            "snippet": "wwVIwumPaZpBlMSKMMen"
+          }
+        ]
+      },
+      "card_image": {
+        "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+        "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+        "source_prompt": "Professional profile card for tJVYAzlCrQuKsMzgfcdH, nWubHXxyfnapEipQcnXl",
+        "source_negative_prompt": null,
+        "caption": null,
+        "mime_type": "image/jpeg",
+        "width": 1024,
+        "height": 1024,
+        "filename": null
+      }
+    },
+    "X6vRz": {
+      "score": 94216557.658089,
+      "strengths": [
+        "6e36"
+      ],
+      "gaps": [
+        "6d43a8"
+      ],
+      "recommendation": "oKWEEBkWYjFNbwevOslY"
+    },
+    "327gZ": {
+      "text": "# Candidate Screening Report\n\n## Candidate: tJVYAzlCrQuKsMzgfcdH\nnWubHXxyfnapEipQcnXl\n\n![Profile card](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n\n## Match Score: 94216557.658089/100\noKWEEBkWYjFNbwevOslY\n\n## Strengths\n<match.strengths>\n['6e36']\n</match.strengths>\n\n## Gaps\n<match.gaps>\n['6d43a8']\n</match.gaps>"
     }
   }
 }

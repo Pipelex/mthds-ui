@@ -46,7 +46,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_ALL_CONTROLLER_TYPES matc
     {
       "id": "edge_8",
       "source": "GID:node_12",
-      "target": "stuff_d16",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_9",
@@ -172,11 +172,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_ALL_CONTROLLER_TYPES matc
     },
     {
       "id": "stuff_d0",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d16",
       "parentId": undefined,
       "type": "default",
     },
@@ -598,7 +593,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_AVAILABILITY_ROUTING matc
     {
       "id": "edge_5",
       "source": "GID:node_8",
-      "target": "stuff_d11",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_6",
@@ -689,11 +684,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_AVAILABILITY_ROUTING matc
     },
     {
       "id": "stuff_d3",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d11",
       "parentId": undefined,
       "type": "default",
     },
@@ -796,33 +786,33 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
     },
     {
       "id": "edge_1",
-      "source": "GID:node_4",
-      "target": "stuff_d6",
+      "source": "GID:node_6",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_2",
-      "source": "GID:node_5",
-      "target": "stuff_d5",
+      "source": "GID:node_7",
+      "target": "stuff_d11",
     },
     {
       "id": "edge_3",
-      "source": "GID:node_7",
-      "target": "stuff_d9",
+      "source": "GID:node_8",
+      "target": "stuff_d12",
     },
     {
       "id": "edge_4",
-      "source": "GID:node_8",
-      "target": "stuff_d8",
+      "source": "GID:node_9",
+      "target": "stuff_d5",
     },
     {
       "id": "edge_5",
       "source": "GID:node_10",
-      "target": "stuff_d12",
+      "target": "stuff_d7",
     },
     {
       "id": "edge_6",
       "source": "GID:node_11",
-      "target": "stuff_d11",
+      "target": "stuff_d9",
     },
     {
       "id": "edge_7",
@@ -837,42 +827,42 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
     {
       "id": "edge_9",
       "source": "stuff_d2-branch-0",
-      "target": "GID:node_4",
+      "target": "GID:node_6",
     },
     {
       "id": "edge_10",
       "source": "stuff_d2-branch-0",
-      "target": "GID:node_5",
+      "target": "GID:node_9",
     },
     {
       "id": "edge_11",
-      "source": "stuff_d6",
-      "target": "GID:node_5",
-    },
-    {
-      "id": "edge_12",
       "source": "stuff_d2-branch-1",
       "target": "GID:node_7",
     },
     {
-      "id": "edge_13",
+      "id": "edge_12",
       "source": "stuff_d2-branch-1",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d2-branch-2",
       "target": "GID:node_8",
     },
     {
       "id": "edge_14",
-      "source": "stuff_d9",
-      "target": "GID:node_8",
+      "source": "stuff_d2-branch-2",
+      "target": "GID:node_11",
     },
     {
       "id": "edge_15",
-      "source": "stuff_d2-branch-2",
-      "target": "GID:node_10",
+      "source": "stuff_d10",
+      "target": "GID:node_9",
     },
     {
       "id": "edge_16",
-      "source": "stuff_d2-branch-2",
-      "target": "GID:node_11",
+      "source": "stuff_d11",
+      "target": "GID:node_10",
     },
     {
       "id": "edge_17",
@@ -936,12 +926,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
     },
     {
       "id": "GID:asm_edge_15",
-      "source": "stuff_d8",
+      "source": "stuff_d7",
       "target": "stuff_d3",
     },
     {
       "id": "GID:asm_edge_16",
-      "source": "stuff_d11",
+      "source": "stuff_d9",
       "target": "stuff_d3",
     },
   ],
@@ -992,12 +982,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_6",
+      "id": "GID:node_4",
       "parentId": "GID:node_2",
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_9",
+      "id": "GID:node_5",
       "parentId": "GID:node_2",
       "type": "controllerGroup",
     },
@@ -1017,6 +1007,1083 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
       "type": "default",
     },
     {
+      "id": "GID:node_6",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — DRY catalog > DRY DRY_BUG_REPORT_TRIAGE matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_3",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_5",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_11",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_14",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_8",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_9",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_10",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_13",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_10",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_11",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d2",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d2",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d2",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d7",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d7",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d7",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d7",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d3",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d3",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d3",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d8",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d4",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d4",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d4",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d5",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d5",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_28",
+      "source": "stuff_d5",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_29",
+      "source": "stuff_d9",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_30",
+      "source": "stuff_d9",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_31",
+      "source": "stuff_d9",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_32",
+      "source": "stuff_d12",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_33",
+      "source": "stuff_d12",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_34",
+      "source": "stuff_d13",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_35",
+      "source": "stuff_d14",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "GID:asm_edge_21",
+      "source": "stuff_d10",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "GID:asm_edge_22",
+      "source": "stuff_d11",
+      "target": "stuff_d12",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_4",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_4",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_6",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_14",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_6",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_6",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_12",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_7",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_7",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_7",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_7",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_6",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_7",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_8",
+      "target": "stuff_d15",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_9",
+      "target": "stuff_d16",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_10",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_11",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_12",
+      "target": "stuff_d17",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_13",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_10",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_11",
+      "source": "stuff_d6",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d2",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d2",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d2",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d2",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d3-branch-0",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d3-branch-1",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d13",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d14",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d15",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d7",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d7",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d16",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d8",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d4",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d17",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "GID:asm_edge_11",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_12",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_13",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_14",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_15",
+      "source": "stuff_d10",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "GID:asm_edge_16",
+      "source": "stuff_d12",
+      "target": "stuff_d8",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d17",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_3",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_3",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d3-branch-0",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3-branch-1",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d15",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d16",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — DRY catalog > DRY DRY_CLAIM_TRIAGE matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_4",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_5",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_6",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_7",
+      "target": "stuff_d15",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_10",
+      "target": "stuff_d16",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_11",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_14",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_17",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_10",
+      "source": "GID:node_13",
+      "target": "stuff_d17",
+    },
+    {
+      "id": "edge_11",
+      "source": "GID:node_16",
+      "target": "stuff_d18",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d7",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d1-branch-0",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d8",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d8",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d8",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d8",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d8",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d8",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d1-branch-1",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d2",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d9",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d14",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d3",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d15",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d15",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_28",
+      "source": "stuff_d15",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_29",
+      "source": "stuff_d4",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_30",
+      "source": "stuff_d4",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_31",
+      "source": "stuff_d4",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_32",
+      "source": "stuff_d5",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_33",
+      "source": "stuff_d5",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_34",
+      "source": "stuff_d5",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_35",
+      "source": "stuff_d16",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_36",
+      "source": "stuff_d17",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_37",
+      "source": "stuff_d18",
+      "target": "GID:node_17",
+    },
+    {
+      "id": "GID:asm_edge_23",
+      "source": "stuff_d1",
+      "target": "stuff_d1-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_24",
+      "source": "stuff_d1",
+      "target": "stuff_d1-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_25",
+      "source": "stuff_d11",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "GID:asm_edge_26",
+      "source": "stuff_d13",
+      "target": "stuff_d9",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d15",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_8",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_8",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_15",
+      "parentId": "GID:node_8",
+      "type": "controllerGroup",
+    },
+    {
       "id": "GID:node_4",
       "parentId": "GID:node_3",
       "type": "pipeCard",
@@ -1027,14 +2094,24 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
       "type": "pipeCard",
     },
     {
-      "id": "GID:node_7",
-      "parentId": "GID:node_6",
-      "type": "pipeCard",
+      "id": "stuff_d11",
+      "parentId": "GID:node_3",
+      "type": "default",
     },
     {
-      "id": "GID:node_8",
-      "parentId": "GID:node_6",
-      "type": "pipeCard",
+      "id": "stuff_d1-branch-0",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1-branch-1",
+      "parentId": "GID:node_3",
+      "type": "default",
     },
     {
       "id": "GID:node_10",
@@ -1047,33 +2124,38 @@ exports[`snapshot regression — DRY catalog > DRY DRY_BATCH_WITH_INNER_SEQ matc
       "type": "pipeCard",
     },
     {
-      "id": "stuff_d5",
-      "parentId": "GID:node_3",
-      "type": "default",
+      "id": "GID:node_13",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
     },
     {
-      "id": "stuff_d6",
-      "parentId": "GID:node_3",
-      "type": "default",
+      "id": "GID:node_14",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
     },
     {
-      "id": "stuff_d8",
-      "parentId": "GID:node_6",
-      "type": "default",
+      "id": "GID:node_16",
+      "parentId": "GID:node_15",
+      "type": "pipeCard",
     },
     {
-      "id": "stuff_d9",
-      "parentId": "GID:node_6",
-      "type": "default",
+      "id": "GID:node_17",
+      "parentId": "GID:node_15",
+      "type": "pipeCard",
     },
     {
-      "id": "stuff_d11",
+      "id": "stuff_d16",
       "parentId": "GID:node_9",
       "type": "default",
     },
     {
-      "id": "stuff_d12",
-      "parentId": "GID:node_9",
+      "id": "stuff_d17",
+      "parentId": "GID:node_12",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d18",
+      "parentId": "GID:node_15",
       "type": "default",
     },
   ],
@@ -1285,7 +2367,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CONTENT_MODERATION matche
     {
       "id": "edge_3",
       "source": "GID:node_6",
-      "target": "stuff_d6",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_4",
@@ -1346,11 +2428,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CONTENT_MODERATION matche
     },
     {
       "id": "stuff_d0",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d6",
       "parentId": undefined,
       "type": "default",
     },
@@ -1434,7 +2511,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_ANALYZER matches snaps
     {
       "id": "edge_3",
       "source": "GID:node_5",
-      "target": "stuff_d6",
+      "target": "stuff_d2",
     },
     {
       "id": "edge_4",
@@ -1510,11 +2587,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_ANALYZER matches snaps
     },
     {
       "id": "stuff_d1",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d6",
       "parentId": undefined,
       "type": "default",
     },
@@ -1836,43 +2908,43 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     },
     {
       "id": "edge_1",
-      "source": "GID:node_4",
-      "target": "stuff_d6",
+      "source": "GID:node_5",
+      "target": "stuff_d8",
     },
     {
       "id": "edge_2",
-      "source": "GID:node_5",
-      "target": "stuff_d7",
+      "source": "GID:node_6",
+      "target": "stuff_d9",
     },
     {
       "id": "edge_3",
       "source": "GID:node_7",
-      "target": "stuff_d8",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_4",
       "source": "GID:node_8",
-      "target": "stuff_d5",
-    },
-    {
-      "id": "edge_5",
-      "source": "GID:node_10",
       "target": "stuff_d11",
     },
     {
-      "id": "edge_6",
+      "id": "edge_5",
       "source": "GID:node_11",
-      "target": "stuff_d12",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_13",
+      "target": "stuff_d5",
     },
     {
       "id": "edge_7",
-      "source": "GID:node_13",
-      "target": "stuff_d13",
+      "source": "GID:node_12",
+      "target": "stuff_d7",
     },
     {
       "id": "edge_8",
       "source": "GID:node_14",
-      "target": "stuff_d10",
+      "target": "stuff_d7",
     },
     {
       "id": "edge_9",
@@ -1882,51 +2954,51 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     {
       "id": "edge_10",
       "source": "stuff_d1-branch-0",
-      "target": "GID:node_4",
+      "target": "GID:node_5",
     },
     {
       "id": "edge_11",
-      "source": "stuff_d6",
-      "target": "GID:node_5",
+      "source": "stuff_d1-branch-1",
+      "target": "GID:node_6",
     },
     {
       "id": "edge_12",
-      "source": "stuff_d3",
-      "target": "GID:node_5",
+      "source": "stuff_d8",
+      "target": "GID:node_7",
     },
     {
       "id": "edge_13",
       "source": "stuff_d3",
-      "target": "GID:node_11",
-    },
-    {
-      "id": "edge_14",
-      "source": "stuff_d7",
       "target": "GID:node_7",
     },
     {
+      "id": "edge_14",
+      "source": "stuff_d3",
+      "target": "GID:node_8",
+    },
+    {
       "id": "edge_15",
-      "source": "stuff_d7",
+      "source": "stuff_d9",
       "target": "GID:node_8",
     },
     {
       "id": "edge_16",
-      "source": "stuff_d1-branch-1",
-      "target": "GID:node_10",
-    },
-    {
-      "id": "edge_17",
-      "source": "stuff_d11",
+      "source": "stuff_d10",
       "target": "GID:node_11",
     },
     {
-      "id": "edge_18",
-      "source": "stuff_d12",
+      "id": "edge_17",
+      "source": "stuff_d10",
       "target": "GID:node_13",
     },
     {
+      "id": "edge_18",
+      "source": "stuff_d11",
+      "target": "GID:node_12",
+    },
+    {
       "id": "edge_19",
-      "source": "stuff_d12",
+      "source": "stuff_d11",
       "target": "GID:node_14",
     },
     {
@@ -1956,7 +3028,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     },
     {
       "id": "GID:asm_edge_17",
-      "source": "stuff_d10",
+      "source": "stuff_d7",
       "target": "stuff_d2",
     },
   ],
@@ -1973,16 +3045,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     },
     {
       "id": "stuff_d1",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d8",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d13",
       "parentId": undefined,
       "type": "default",
     },
@@ -2012,7 +3074,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_9",
+      "id": "GID:node_4",
       "parentId": "GID:node_2",
       "type": "controllerGroup",
     },
@@ -2027,19 +3089,14 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
       "type": "default",
     },
     {
-      "id": "GID:node_6",
+      "id": "GID:node_9",
       "parentId": "GID:node_3",
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_12",
-      "parentId": "GID:node_9",
+      "id": "GID:node_10",
+      "parentId": "GID:node_4",
       "type": "controllerGroup",
-    },
-    {
-      "id": "GID:node_4",
-      "parentId": "GID:node_3",
-      "type": "pipeCard",
     },
     {
       "id": "GID:node_5",
@@ -2047,9 +3104,39 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
       "type": "pipeCard",
     },
     {
-      "id": "GID:node_10",
-      "parentId": "GID:node_9",
+      "id": "GID:node_6",
+      "parentId": "GID:node_4",
       "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_4",
+      "type": "default",
     },
     {
       "id": "GID:node_11",
@@ -2057,53 +3144,28 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
       "type": "pipeCard",
     },
     {
-      "id": "stuff_d6",
-      "parentId": "GID:node_3",
-      "type": "default",
-    },
-    {
-      "id": "stuff_d7",
-      "parentId": "GID:node_3",
-      "type": "default",
-    },
-    {
-      "id": "stuff_d11",
-      "parentId": "GID:node_9",
-      "type": "default",
-    },
-    {
-      "id": "stuff_d12",
-      "parentId": "GID:node_9",
-      "type": "default",
-    },
-    {
-      "id": "GID:node_7",
-      "parentId": "GID:node_6",
-      "type": "pipeCard",
-    },
-    {
-      "id": "GID:node_8",
-      "parentId": "GID:node_6",
+      "id": "GID:node_12",
+      "parentId": "GID:node_10",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_13",
-      "parentId": "GID:node_12",
+      "parentId": "GID:node_9",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_14",
-      "parentId": "GID:node_12",
+      "parentId": "GID:node_10",
       "type": "pipeCard",
     },
     {
       "id": "stuff_d5",
-      "parentId": "GID:node_6",
+      "parentId": "GID:node_9",
       "type": "default",
     },
     {
-      "id": "stuff_d10",
-      "parentId": "GID:node_12",
+      "id": "stuff_d7",
+      "parentId": "GID:node_10",
       "type": "default",
     },
   ],
@@ -2812,7 +3874,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_EMAIL_TRIAGE matches snap
     {
       "id": "edge_2",
       "source": "GID:node_4",
-      "target": "stuff_d4",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_3",
@@ -2853,11 +3915,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_EMAIL_TRIAGE matches snap
     },
     {
       "id": "stuff_d0",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d4",
       "parentId": undefined,
       "type": "default",
     },
@@ -3570,6 +4627,405 @@ exports[`snapshot regression — DRY catalog > DRY DRY_MULTI_OUTPUT_FANOUT match
 }
 `;
 
+exports[`snapshot regression — DRY catalog > DRY DRY_NDA_REDLINE matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_3",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_4",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_6",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_7",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_8",
+      "target": "stuff_d16",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_9",
+      "target": "stuff_d17",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_10",
+      "target": "stuff_d18",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_11",
+      "target": "stuff_d19",
+    },
+    {
+      "id": "edge_10",
+      "source": "GID:node_12",
+      "target": "stuff_d20",
+    },
+    {
+      "id": "edge_11",
+      "source": "GID:node_13",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d2",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d2",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d3",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d4",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d6",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d9-branch-0",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d7",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d7",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d7",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d8",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d8",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d8",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d8",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d9-branch-1",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_28",
+      "source": "stuff_d9-branch-2",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_29",
+      "source": "stuff_d10",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_30",
+      "source": "stuff_d10",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_31",
+      "source": "stuff_d17",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_32",
+      "source": "stuff_d17",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_33",
+      "source": "stuff_d17",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_34",
+      "source": "stuff_d18",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_35",
+      "source": "stuff_d19",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_36",
+      "source": "stuff_d20",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "GID:asm_edge_17",
+      "source": "stuff_d9",
+      "target": "stuff_d9-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_18",
+      "source": "stuff_d9",
+      "target": "stuff_d9-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_19",
+      "source": "stuff_d9",
+      "target": "stuff_d9-branch-2",
+    },
+    {
+      "id": "GID:asm_edge_20",
+      "source": "stuff_d12",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "GID:asm_edge_21",
+      "source": "stuff_d14",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "GID:asm_edge_22",
+      "source": "stuff_d16",
+      "target": "stuff_d10",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d17",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d18",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d19",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d20",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9-branch-0",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9-branch-1",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d16",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9-branch-2",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+  ],
+}
+`;
+
 exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_COND_SEQ matches snapshot 1`] = `
 {
   "edges": [
@@ -3581,22 +5037,22 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_COND_SEQ match
     {
       "id": "edge_1",
       "source": "GID:node_4",
-      "target": "stuff_d4",
+      "target": "stuff_d3",
     },
     {
       "id": "edge_2",
       "source": "GID:node_5",
-      "target": "stuff_d3",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_3",
-      "source": "GID:node_7",
-      "target": "stuff_d5",
+      "source": "GID:node_8",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_4",
-      "source": "GID:node_8",
-      "target": "stuff_d1",
+      "source": "GID:node_7",
+      "target": "stuff_d4",
     },
     {
       "id": "edge_5",
@@ -3620,12 +5076,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_COND_SEQ match
     },
     {
       "id": "edge_9",
-      "source": "stuff_d4",
+      "source": "stuff_d3",
       "target": "GID:node_5",
     },
     {
       "id": "edge_10",
-      "source": "stuff_d5",
+      "source": "stuff_d4",
       "target": "GID:node_8",
     },
   ],
@@ -3642,11 +5098,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_COND_SEQ match
     },
     {
       "id": "stuff_d0",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d3",
       "parentId": undefined,
       "type": "default",
     },
@@ -3696,12 +5147,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_COND_SEQ match
       "type": "pipeCard",
     },
     {
-      "id": "stuff_d4",
+      "id": "stuff_d3",
       "parentId": "GID:node_3",
       "type": "default",
     },
     {
-      "id": "stuff_d5",
+      "id": "stuff_d4",
       "parentId": "GID:node_6",
       "type": "default",
     },
@@ -3719,18 +5170,18 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_PAR_SEQ matche
     },
     {
       "id": "edge_1",
-      "source": "GID:node_4",
+      "source": "GID:node_5",
       "target": "stuff_d6",
     },
     {
       "id": "edge_2",
-      "source": "GID:node_5",
-      "target": "stuff_d3",
+      "source": "GID:node_6",
+      "target": "stuff_d7",
     },
     {
       "id": "edge_3",
       "source": "GID:node_7",
-      "target": "stuff_d7",
+      "target": "stuff_d3",
     },
     {
       "id": "edge_4",
@@ -3750,17 +5201,17 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_PAR_SEQ matche
     {
       "id": "edge_7",
       "source": "stuff_d2",
-      "target": "GID:node_4",
+      "target": "GID:node_5",
     },
     {
       "id": "edge_8",
       "source": "stuff_d2",
-      "target": "GID:node_7",
+      "target": "GID:node_6",
     },
     {
       "id": "edge_9",
       "source": "stuff_d6",
-      "target": "GID:node_5",
+      "target": "GID:node_7",
     },
     {
       "id": "edge_10",
@@ -3845,8 +5296,292 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_PAR_SEQ matche
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_6",
+      "id": "GID:node_4",
       "parentId": "GID:node_2",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — DRY catalog > DRY DRY_QUARTERLY_REVIEW_DECK matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_4",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_5",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_7",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_8",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_9",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_10",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_11",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_9",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_10",
+      "source": "stuff_d6",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_11",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d1",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d7",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d7",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d7",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d7",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d7",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d2",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d2",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d2",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d12",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d11",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d11",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d3",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d13",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d4",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "GID:asm_edge_12",
+      "source": "stuff_d8",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "GID:asm_edge_13",
+      "source": "stuff_d9",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "GID:asm_edge_14",
+      "source": "stuff_d10",
+      "target": "stuff_d11",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_3",
       "type": "controllerGroup",
     },
     {
@@ -3860,6 +5595,16 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_PAR_SEQ matche
       "type": "pipeCard",
     },
     {
+      "id": "stuff_d8",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
       "id": "GID:node_7",
       "parentId": "GID:node_6",
       "type": "pipeCard",
@@ -3870,12 +5615,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_NESTED_SEQ_PAR_SEQ matche
       "type": "pipeCard",
     },
     {
-      "id": "stuff_d6",
-      "parentId": "GID:node_3",
+      "id": "stuff_d10",
+      "parentId": "GID:node_6",
       "type": "default",
     },
     {
-      "id": "stuff_d7",
+      "id": "stuff_d12",
       "parentId": "GID:node_6",
       "type": "default",
     },
@@ -4710,12 +6455,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_SIMPLE_CONDITION matches 
     {
       "id": "edge_1",
       "source": "GID:node_3",
-      "target": "stuff_d3",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_2",
       "source": "GID:node_4",
-      "target": "stuff_d4",
+      "target": "stuff_d1",
     },
     {
       "id": "edge_3",
@@ -4756,16 +6501,6 @@ exports[`snapshot regression — DRY catalog > DRY DRY_SIMPLE_CONDITION matches 
     },
     {
       "id": "stuff_d0",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d3",
-      "parentId": undefined,
-      "type": "default",
-    },
-    {
-      "id": "stuff_d4",
       "parentId": undefined,
       "type": "default",
     },
@@ -6356,6 +8091,1098 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_BATCH_WITH_INNER_SEQ m
     {
       "id": "stuff_d12",
       "parentId": "GID:node_7",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — LIVE catalog > LIVE LIVE_BUG_REPORT_TRIAGE matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_3",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_5",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_11",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_14",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_8",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_9",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_10",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_13",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_10",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_11",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d2",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d2",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d2",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d7",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d7",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d7",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d7",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d3",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d3",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d3",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d8",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d4",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d4",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d4",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d5",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d5",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_28",
+      "source": "stuff_d5",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_29",
+      "source": "stuff_d9",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_30",
+      "source": "stuff_d9",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_31",
+      "source": "stuff_d9",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_32",
+      "source": "stuff_d12",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_33",
+      "source": "stuff_d12",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_34",
+      "source": "stuff_d13",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_35",
+      "source": "stuff_d14",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "GID:asm_edge_21",
+      "source": "stuff_d10",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "GID:asm_edge_22",
+      "source": "stuff_d11",
+      "target": "stuff_d12",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_4",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_4",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_6",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_14",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_6",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_6",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_12",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_7",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_7",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_7",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_7",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_6",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_7",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_8",
+      "target": "stuff_d15",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_9",
+      "target": "stuff_d16",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_10",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_11",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_12",
+      "target": "stuff_d17",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_13",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_10",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_11",
+      "source": "stuff_d6",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d2",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d2",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d2",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d2",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d3-branch-0",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d3-branch-1",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d13",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d14",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d15",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d7",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d7",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d16",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d8",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d4",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d17",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "GID:asm_edge_11",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_12",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_13",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_14",
+      "source": "stuff_d3",
+      "target": "stuff_d3-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_15",
+      "source": "stuff_d10",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "GID:asm_edge_16",
+      "source": "stuff_d12",
+      "target": "stuff_d8",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d17",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_3",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_3",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d3-branch-0",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3-branch-1",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_4",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d15",
+      "parentId": "GID:node_4",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d16",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — LIVE catalog > LIVE LIVE_CLAIM_TRIAGE matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_4",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_5",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_6",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_7",
+      "target": "stuff_d15",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_10",
+      "target": "stuff_d16",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_11",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_14",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_17",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_10",
+      "source": "GID:node_13",
+      "target": "stuff_d17",
+    },
+    {
+      "id": "edge_11",
+      "source": "GID:node_16",
+      "target": "stuff_d18",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d7",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d1-branch-0",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d8",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d8",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d8",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d8",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d8",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d8",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d1-branch-1",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d2",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d9",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d14",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d3",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d15",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d15",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_28",
+      "source": "stuff_d15",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_29",
+      "source": "stuff_d4",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_30",
+      "source": "stuff_d4",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_31",
+      "source": "stuff_d4",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_32",
+      "source": "stuff_d5",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_33",
+      "source": "stuff_d5",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_34",
+      "source": "stuff_d5",
+      "target": "GID:node_16",
+    },
+    {
+      "id": "edge_35",
+      "source": "stuff_d16",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_36",
+      "source": "stuff_d17",
+      "target": "GID:node_14",
+    },
+    {
+      "id": "edge_37",
+      "source": "stuff_d18",
+      "target": "GID:node_17",
+    },
+    {
+      "id": "GID:asm_edge_23",
+      "source": "stuff_d1",
+      "target": "stuff_d1-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_24",
+      "source": "stuff_d1",
+      "target": "stuff_d1-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_25",
+      "source": "stuff_d11",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "GID:asm_edge_26",
+      "source": "stuff_d13",
+      "target": "stuff_d9",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d15",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_8",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_8",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_15",
+      "parentId": "GID:node_8",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1-branch-0",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1-branch-1",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_9",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_9",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_14",
+      "parentId": "GID:node_12",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_16",
+      "parentId": "GID:node_15",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_17",
+      "parentId": "GID:node_15",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d16",
+      "parentId": "GID:node_9",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d17",
+      "parentId": "GID:node_12",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d18",
+      "parentId": "GID:node_15",
       "type": "default",
     },
   ],
@@ -8727,6 +11554,405 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_MULTI_OUTPUT_FANOUT ma
 }
 `;
 
+exports[`snapshot regression — LIVE catalog > LIVE LIVE_NDA_REDLINE matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_3",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_4",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_6",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_7",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_8",
+      "target": "stuff_d16",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_9",
+      "target": "stuff_d17",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_10",
+      "target": "stuff_d18",
+    },
+    {
+      "id": "edge_9",
+      "source": "GID:node_11",
+      "target": "stuff_d19",
+    },
+    {
+      "id": "edge_10",
+      "source": "GID:node_12",
+      "target": "stuff_d20",
+    },
+    {
+      "id": "edge_11",
+      "source": "GID:node_13",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d2",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d2",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d3",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d4",
+      "target": "GID:node_3",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d6",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d9-branch-0",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d7",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d7",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d7",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d8",
+      "target": "GID:node_6",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d8",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d8",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d8",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_27",
+      "source": "stuff_d9-branch-1",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_28",
+      "source": "stuff_d9-branch-2",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_29",
+      "source": "stuff_d10",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_30",
+      "source": "stuff_d10",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_31",
+      "source": "stuff_d17",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_32",
+      "source": "stuff_d17",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_33",
+      "source": "stuff_d17",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "edge_34",
+      "source": "stuff_d18",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_35",
+      "source": "stuff_d19",
+      "target": "GID:node_12",
+    },
+    {
+      "id": "edge_36",
+      "source": "stuff_d20",
+      "target": "GID:node_13",
+    },
+    {
+      "id": "GID:asm_edge_17",
+      "source": "stuff_d9",
+      "target": "stuff_d9-branch-0",
+    },
+    {
+      "id": "GID:asm_edge_18",
+      "source": "stuff_d9",
+      "target": "stuff_d9-branch-1",
+    },
+    {
+      "id": "GID:asm_edge_19",
+      "source": "stuff_d9",
+      "target": "stuff_d9-branch-2",
+    },
+    {
+      "id": "GID:asm_edge_20",
+      "source": "stuff_d12",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "GID:asm_edge_21",
+      "source": "stuff_d14",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "GID:asm_edge_22",
+      "source": "stuff_d16",
+      "target": "stuff_d10",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_12",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_13",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d17",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d18",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d19",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d20",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_5",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9-branch-0",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9-branch-1",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d16",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9-branch-2",
+      "parentId": "GID:node_5",
+      "type": "default",
+    },
+  ],
+}
+`;
+
 exports[`snapshot regression — LIVE catalog > LIVE LIVE_NESTED_SEQ_COND_SEQ matches snapshot 1`] = `
 {
   "edges": [
@@ -8984,6 +12210,300 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_NESTED_SEQ_PAR_SEQ mat
     {
       "id": "stuff_d7",
       "parentId": "GID:node_5",
+      "type": "default",
+    },
+  ],
+}
+`;
+
+exports[`snapshot regression — LIVE catalog > LIVE LIVE_QUARTERLY_REVIEW_DECK matches snapshot 1`] = `
+{
+  "edges": [
+    {
+      "id": "edge_0",
+      "source": "GID:node_1",
+      "target": "stuff_d6",
+    },
+    {
+      "id": "edge_1",
+      "source": "GID:node_2",
+      "target": "stuff_d7",
+    },
+    {
+      "id": "edge_2",
+      "source": "GID:node_4",
+      "target": "stuff_d8",
+    },
+    {
+      "id": "edge_3",
+      "source": "GID:node_5",
+      "target": "stuff_d9",
+    },
+    {
+      "id": "edge_4",
+      "source": "GID:node_7",
+      "target": "stuff_d12",
+    },
+    {
+      "id": "edge_5",
+      "source": "GID:node_8",
+      "target": "stuff_d10",
+    },
+    {
+      "id": "edge_6",
+      "source": "GID:node_9",
+      "target": "stuff_d13",
+    },
+    {
+      "id": "edge_7",
+      "source": "GID:node_10",
+      "target": "stuff_d14",
+    },
+    {
+      "id": "edge_8",
+      "source": "GID:node_11",
+      "target": "stuff_d5",
+    },
+    {
+      "id": "edge_9",
+      "source": "stuff_d0",
+      "target": "GID:node_1",
+    },
+    {
+      "id": "edge_10",
+      "source": "stuff_d6",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_11",
+      "source": "stuff_d1",
+      "target": "GID:node_2",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d1",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_13",
+      "source": "stuff_d7",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_14",
+      "source": "stuff_d7",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d7",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d7",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_17",
+      "source": "stuff_d7",
+      "target": "GID:node_10",
+    },
+    {
+      "id": "edge_18",
+      "source": "stuff_d2",
+      "target": "GID:node_4",
+    },
+    {
+      "id": "edge_19",
+      "source": "stuff_d2",
+      "target": "GID:node_5",
+    },
+    {
+      "id": "edge_20",
+      "source": "stuff_d2",
+      "target": "GID:node_7",
+    },
+    {
+      "id": "edge_21",
+      "source": "stuff_d12",
+      "target": "GID:node_8",
+    },
+    {
+      "id": "edge_22",
+      "source": "stuff_d11",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_23",
+      "source": "stuff_d11",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_24",
+      "source": "stuff_d3",
+      "target": "GID:node_9",
+    },
+    {
+      "id": "edge_25",
+      "source": "stuff_d13",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_26",
+      "source": "stuff_d4",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "GID:asm_edge_12",
+      "source": "stuff_d8",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "GID:asm_edge_13",
+      "source": "stuff_d9",
+      "target": "stuff_d11",
+    },
+    {
+      "id": "GID:asm_edge_14",
+      "source": "stuff_d10",
+      "target": "stuff_d11",
+    },
+  ],
+  "nodes": [
+    {
+      "id": "GID:node_0",
+      "parentId": undefined,
+      "type": "controllerGroup",
+    },
+    {
+      "id": "stuff_d5",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d0",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d1",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d2",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d3",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d4",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "stuff_d14",
+      "parentId": undefined,
+      "type": "default",
+    },
+    {
+      "id": "GID:node_3",
+      "parentId": "GID:node_0",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_1",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_2",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_10",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_11",
+      "parentId": "GID:node_0",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d6",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d7",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d11",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d13",
+      "parentId": "GID:node_0",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_6",
+      "parentId": "GID:node_3",
+      "type": "controllerGroup",
+    },
+    {
+      "id": "GID:node_4",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_5",
+      "parentId": "GID:node_3",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d8",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d9",
+      "parentId": "GID:node_3",
+      "type": "default",
+    },
+    {
+      "id": "GID:node_7",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_8",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "stuff_d10",
+      "parentId": "GID:node_6",
+      "type": "default",
+    },
+    {
+      "id": "stuff_d12",
+      "parentId": "GID:node_6",
       "type": "default",
     },
   ],

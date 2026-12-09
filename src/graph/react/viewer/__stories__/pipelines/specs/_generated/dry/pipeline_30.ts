@@ -5,60 +5,48 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_CV_ANALYZER = {
-  graph_id: "8771c20e-5265-4124-bd15-5e0beb9c281e",
-  created_at: "2026-09-27T08:51:36.311080Z",
+  graph_id: "bc055a57-d90f-4228-a747-3157a5ed30e5",
+  created_at: "2026-12-09T19:35:41.469729Z",
   pipeline_ref: { domain: "candidate_screening", main_pipe: "screen_candidate", entrypoint: null },
   nodes: [
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_0",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_0",
+      path: "candidate_screening.screen_candidate",
       kind: "controller",
       pipe_code: "screen_candidate",
       pipe_type: "PipeSequence",
       description:
         "Main pipeline orchestrator for end-to-end candidate screening: extract the CV, analyze the match against the job offer, then conditionally generate either a refusal email or interview questions.\n",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.311080Z",
-        ended_at: "2026-09-27T08:51:36.332432Z",
-        duration: 0.021352,
+        started_at: "2026-12-09T19:35:41.469729Z",
+        ended_at: "2026-12-09T19:35:41.498549Z",
+        duration: 0.02882,
       },
       io: {
         inputs: [
           {
             name: "cv",
             concept: "Document",
-            content_type: "yhxzFYVbiRqyiPcJwLXw",
+            content_type: "WJwuLlUlqYvcCBLHlIMz",
             preview: null,
             size: null,
-            digest: "QFP5W",
-            data: {
-              url: "lnZvJgXhhaTopobYtZyC",
-              public_url: "ECJkMzEwOpLhXNZooLVy",
-              mime_type: "yhxzFYVbiRqyiPcJwLXw",
-              filename: "ZAuQnVFbixmdchtuFSfx",
-              title: "CifmWpjJJdgmrPECkpWB",
-              snippet: "VACAawwwIDDKnqcsMPdN",
-            },
+            digest: "QQzPF",
+            data: null,
             multiplicity: null,
             extra: {},
           },
           {
             name: "job_offer",
             concept: "Document",
-            content_type: "KxjgnZklpkYQvzosmEHW",
+            content_type: "lVJGUmEAdEirtkYHFdqS",
             preview: null,
             size: null,
-            digest: "XSZjb",
-            data: {
-              url: "HBKCxtjxcOEKuEUmDtjd",
-              public_url: "xVoPcVLhLNdgaiByqwVp",
-              mime_type: "KxjgnZklpkYQvzosmEHW",
-              filename: "rUCOqrvMEbuhQYqmFNRq",
-              title: "iuLGgbntmwdTlPxHGwnf",
-              snippet: "FIArkkBetoKAfjEuNZwQ",
-            },
+            digest: "KmnTE",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -66,20 +54,19 @@ export const DRY_CV_ANALYZER = {
         outputs: [
           {
             name: "decision_output",
-            concept: "Email",
+            concept: "Anything",
             content_type: null,
             preview: null,
             size: null,
-            digest: "WJ7uW",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=0.1, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a seasoned HR professional skilled at writing empathetic, professional correspondence. Your task is to draft a refusal email to a candidate whose profile does not match a job offer. The email must be courteous, respectful, and encouraging, while re\n    \n    user_text:\n    Based on the candidate's CV and the job offer below, write a professional refusal email. Use the match result to reference specific reasons why the candidate's profile does not fit the role.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: D\n    ",
-            },
+            digest: "MFx9J",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -112,36 +99,31 @@ export const DRY_CV_ANALYZER = {
       execution_data: { step_count: 4 },
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_1",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_1",
+      path: "candidate_screening.screen_candidate/step_1",
       kind: "operator",
       pipe_code: "extract_cv",
       pipe_type: "PipeExtract",
       description: "Extract text content from the candidate's CV document into pages.",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.312227Z",
-        ended_at: "2026-09-27T08:51:36.315303Z",
-        duration: 0.003076,
+        started_at: "2026-12-09T19:35:41.470787Z",
+        ended_at: "2026-12-09T19:35:41.475694Z",
+        duration: 0.004907,
       },
       io: {
         inputs: [
           {
             name: "cv",
             concept: "Document",
-            content_type: "yhxzFYVbiRqyiPcJwLXw",
+            content_type: "WJwuLlUlqYvcCBLHlIMz",
             preview: null,
             size: null,
-            digest: "QFP5W",
-            data: {
-              url: "lnZvJgXhhaTopobYtZyC",
-              public_url: "ECJkMzEwOpLhXNZooLVy",
-              mime_type: "yhxzFYVbiRqyiPcJwLXw",
-              filename: "ZAuQnVFbixmdchtuFSfx",
-              title: "CifmWpjJJdgmrPECkpWB",
-              snippet: "VACAawwwIDDKnqcsMPdN",
-            },
+            digest: "QQzPF",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -153,49 +135,15 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FSQBq",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "6oJbS",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -217,43 +165,38 @@ export const DRY_CV_ANALYZER = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "cv",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_2",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_2",
+      path: "candidate_screening.screen_candidate/step_2",
       kind: "operator",
       pipe_code: "extract_job_offer",
       pipe_type: "PipeExtract",
       description: "Extract text content from the job offer document into pages.",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.315393Z",
-        ended_at: "2026-09-27T08:51:36.318457Z",
-        duration: 0.003064,
+        started_at: "2026-12-09T19:35:41.475891Z",
+        ended_at: "2026-12-09T19:35:41.478690Z",
+        duration: 0.002799,
       },
       io: {
         inputs: [
           {
             name: "job_offer",
             concept: "Document",
-            content_type: "KxjgnZklpkYQvzosmEHW",
+            content_type: "lVJGUmEAdEirtkYHFdqS",
             preview: null,
             size: null,
-            digest: "XSZjb",
-            data: {
-              url: "HBKCxtjxcOEKuEUmDtjd",
-              public_url: "xVoPcVLhLNdgaiByqwVp",
-              mime_type: "KxjgnZklpkYQvzosmEHW",
-              filename: "rUCOqrvMEbuhQYqmFNRq",
-              title: "iuLGgbntmwdTlPxHGwnf",
-              snippet: "FIArkkBetoKAfjEuNZwQ",
-            },
+            digest: "KmnTE",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -265,49 +208,15 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Cw6FG",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "ereGr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -329,26 +238,28 @@ export const DRY_CV_ANALYZER = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "job_offer",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
+      path: "candidate_screening.screen_candidate/step_3",
       kind: "operator",
       pipe_code: "analyze_match",
       pipe_type: "PipeLLM",
       description:
         "Analyze the match between the candidate's CV and the job offer. Determine if the candidate is a good fit and provide structured reasoning including an is_match boolean.\n",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.318897Z",
-        ended_at: "2026-09-27T08:51:36.322587Z",
-        duration: 0.00369,
+        started_at: "2026-12-09T19:35:41.479108Z",
+        ended_at: "2026-12-09T19:35:41.484492Z",
+        duration: 0.005384,
       },
       io: {
         inputs: [
@@ -358,43 +269,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FSQBq",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "6oJbS",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -404,43 +280,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Cw6FG",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "ereGr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -452,14 +293,15 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Dzere",
-            data: { is_match: false, match_analysis: "tzmAMPTlJxNJuvOWWBLe" },
+            digest: "Dwtpg",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -499,30 +341,32 @@ export const DRY_CV_ANALYZER = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.8-opus",
-        resolved_model_for_object: "claude-4.8-opus",
+        resolved_model: "gpt-5.6-sol",
+        resolved_model_for_object: "gpt-5.6-sol",
         is_multiple_output: false,
         rendered_system_prompt:
           "You are an experienced HR expert specializing in candidate screening and recruitment. Your task is to analyze a candidate's CV against a job offer and produce a detailed structured assessment including per-skill scoring, culture fit, and growth areas.",
         rendered_user_prompt:
-          'Analyze the following candidate CV pages and job offer to determine if the candidate is a good match for the position.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</cv_pages>\n\n<job_offer_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</job_offer_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass candidate_screening__DetailedMatchResult(candidate_screening__MatchResult):\n    """An enriched match assessment specifically for technical roles, inheriting the base match structure with narrower\n\n    semantics for skill-level analysis.\n    """\n\nclass candidate_screening__MatchResult(StructuredContent):\n    """A structured assessment of whether a candidate\'s CV matches a job offer."""\n    is_match: bool  # Whether the candidate\'s profile is a good match for the job offer\n    match_analysis: str  # Brief explanation of the reasoning behind the match or mismatch determination\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Analyze the following candidate CV pages and job offer to determine if the candidate is a good match for the position.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</cv_pages>\n\n<job_offer_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</job_offer_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass candidate_screening__DetailedMatchResult(candidate_screening__MatchResult):\n    """An enriched match assessment specifically for technical roles, inheriting the base match structure with narrower semantics for skill-level analysis."""\n    # No additional fields\n\nclass candidate_screening__MatchResult(StructuredContent):\n    """A structured assessment of whether a candidate\'s CV matches a job offer."""\n    is_match: bool  # Whether the candidate\'s profile is a good match for the job offer\n    match_analysis: str  # Brief explanation of the reasoning behind the match or mismatch determination\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
+      path: "candidate_screening.screen_candidate/step_4",
       kind: "controller",
       pipe_code: "route_on_match",
       pipe_type: "PipeCondition",
       description:
         "Route to refusal email generation if the candidate does not match the job offer, or to interview question generation if they do match.\n",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.322653Z",
-        ended_at: "2026-09-27T08:51:36.332290Z",
-        duration: 0.009637,
+        started_at: "2026-12-09T19:35:41.484716Z",
+        ended_at: "2026-12-09T19:35:41.498254Z",
+        duration: 0.013538,
       },
       io: {
         inputs: [
@@ -532,8 +376,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Dzere",
-            data: { is_match: false, match_analysis: "tzmAMPTlJxNJuvOWWBLe" },
+            digest: "Dwtpg",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -543,43 +387,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FSQBq",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "6oJbS",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -589,43 +398,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Cw6FG",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "ereGr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -633,20 +407,19 @@ export const DRY_CV_ANALYZER = {
         outputs: [
           {
             name: "decision_output",
-            concept: "Email",
+            concept: "Anything",
             content_type: null,
             preview: null,
             size: null,
-            digest: "WJ7uW",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=0.1, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a seasoned HR professional skilled at writing empathetic, professional correspondence. Your task is to draft a refusal email to a candidate whose profile does not match a job offer. The email must be courteous, respectful, and encouraging, while re\n    \n    user_text:\n    Based on the candidate's CV and the job offer below, write a professional refusal email. Use the match result to reference specific reasons why the candidate's profile does not fit the role.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: D\n    ",
-            },
+            digest: "MFx9J",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -679,19 +452,21 @@ export const DRY_CV_ANALYZER = {
       execution_data: { evaluated_expression: "dry_run", selected_outcome: "all_outcomes" },
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_5",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_5",
+      path: "candidate_screening.screen_candidate/step_4/outcome_True",
       kind: "operator",
       pipe_code: "generate_interview_questions",
       pipe_type: "PipeLLM",
       description:
         "Generate 5 tailored interview questions based on the candidate's CV and the job requirements. Questions should probe relevant experience, skills, and fit, focusing on key areas identified in the match analysis.\n",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.324550Z",
-        ended_at: "2026-09-27T08:51:36.328269Z",
-        duration: 0.003719,
+        started_at: "2026-12-09T19:35:41.486905Z",
+        ended_at: "2026-12-09T19:35:41.493327Z",
+        duration: 0.006422,
       },
       io: {
         inputs: [
@@ -701,43 +476,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FSQBq",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "6oJbS",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -747,43 +487,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Cw6FG",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "ereGr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -793,8 +498,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Dzere",
-            data: { is_match: false, match_analysis: "tzmAMPTlJxNJuvOWWBLe" },
+            digest: "Dwtpg",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -806,22 +511,15 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "kqC7q",
-            data: {
-              items: [
-                { text: "fXwHKZEgcTsMxERMblXV" },
-                { text: "cJUMolRBTFCgjMzpFKXA" },
-                { text: "ACfSqDPEhoDiNGJaobPA" },
-                { text: "czpXSHeCNKKQCZExFOnH" },
-                { text: "YBZToUqSNtiJfwRFlldT" },
-              ],
-            },
+            digest: "MFx9J",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -861,30 +559,32 @@ export const DRY_CV_ANALYZER = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.8-opus",
-        resolved_model_for_object: "claude-4.8-opus",
+        resolved_model: "gpt-5.6-sol",
+        resolved_model_for_object: "gpt-5.6-sol",
         is_multiple_output: true,
         rendered_system_prompt:
           "You are an experienced HR interviewer. Your task is to craft tailored interview questions for a candidate based on their CV, the job offer, and a prior match analysis. Each question should probe relevant experience, skills, and cultural fit, focusing on the key strengths and gaps identified in the analysis.",
         rendered_user_prompt:
-          'Based on the following candidate CV, job offer, and match analysis, generate 5 tailored interview questions that probe the candidate\'s relevant experience, skills, and fit for the role. Focus on the key areas highlighted in the match analysis.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</cv_pages>\n\n<job_offer_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</job_offer_pages>\n\n<match_result>\n# is_match: False\n\n# match_analysis: tzmAMPTlJxNJuvOWWBLe\n</match_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass candidate_screening__InterviewQuestion(TextContent):\n    """A tailored interview question for a candidate based on their profile and the job requirements."""\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Based on the following candidate CV, job offer, and match analysis, generate 5 tailored interview questions that probe the candidate\'s relevant experience, skills, and fit for the role. Focus on the key areas highlighted in the match analysis.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</cv_pages>\n\n<job_offer_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</job_offer_pages>\n\n<match_result>\n# is_match: False\n\n# match_analysis: DFEGJIIMeybKOIhrHUfH\n</match_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass candidate_screening__InterviewQuestion(TextContent):\n    """A tailored interview question for a candidate based on their profile and the job requirements."""\n    text: str  # The text\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_list",
       },
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_6",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_6",
+      path: "candidate_screening.screen_candidate/step_4/outcome_False",
       kind: "operator",
       pipe_code: "write_refusal_email",
       pipe_type: "PipeLLM",
       description:
         "Write a professional, courteous refusal email to the candidate. Reference specific reasons from the match analysis explaining why their profile does not fit the role. Keep the tone respectful and encouraging.\n",
+      activity: null,
       domain_code: "candidate_screening",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:36.328306Z",
-        ended_at: "2026-09-27T08:51:36.332139Z",
-        duration: 0.003833,
+        started_at: "2026-12-09T19:35:41.493449Z",
+        ended_at: "2026-12-09T19:35:41.497861Z",
+        duration: 0.004412,
       },
       io: {
         inputs: [
@@ -894,43 +594,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FSQBq",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "6oJbS",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -940,43 +605,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Cw6FG",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "ereGr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -986,8 +616,8 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Dzere",
-            data: { is_match: false, match_analysis: "tzmAMPTlJxNJuvOWWBLe" },
+            digest: "Dwtpg",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -999,16 +629,15 @@ export const DRY_CV_ANALYZER = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "WJ7uW",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=0.1, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a seasoned HR professional skilled at writing empathetic, professional correspondence. Your task is to draft a refusal email to a candidate whose profile does not match a job offer. The email must be courteous, respectful, and encouraging, while re\n    \n    user_text:\n    Based on the candidate's CV and the job offer below, write a professional refusal email. Use the match result to reference specific reasons why the candidate's profile does not fit the role.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: D\n    ",
-            },
+            digest: "MFx9J",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -1048,22 +677,22 @@ export const DRY_CV_ANALYZER = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.8-opus",
-        resolved_model_for_object: "claude-4.8-opus",
+        resolved_model: "gpt-5.6-sol",
+        resolved_model_for_object: "gpt-5.6-sol",
         is_multiple_output: false,
         rendered_system_prompt:
           "You are a seasoned HR professional skilled at writing empathetic, professional correspondence. Your task is to draft a refusal email to a candidate whose profile does not match a job offer. The email must be courteous, respectful, and encouraging, while referencing specific reasons from the match analysis to explain the decision. Be concise.",
         rendered_user_prompt:
-          "Based on the candidate's CV and the job offer below, write a professional refusal email. Use the match result to reference specific reasons why the candidate's profile does not fit the role.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</cv_pages>\n\n<job_offer_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</job_offer_pages>\n\n<match_result>\n# is_match: False\n\n# match_analysis: tzmAMPTlJxNJuvOWWBLe\n</match_result>",
+          "Based on the candidate's CV and the job offer below, write a professional refusal email. Use the match result to reference specific reasons why the candidate's profile does not fit the role.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</cv_pages>\n\n<job_offer_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</job_offer_pages>\n\n<match_result>\n# is_match: False\n\n# match_analysis: DFEGJIIMeybKOIhrHUfH\n</match_result>",
         structuring_path: "text",
       },
     },
   ],
   edges: [
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:edge_0",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_0",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_1",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:edge_0",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_0",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -1072,9 +701,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:edge_1",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_0",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_2",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:edge_1",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_0",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -1083,9 +712,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:edge_2",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_0",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:edge_2",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_0",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -1094,9 +723,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:edge_3",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_0",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:edge_3",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_0",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -1105,9 +734,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:edge_4",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_5",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:edge_4",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_5",
       kind: "contains",
       optional: false,
       label: null,
@@ -1116,9 +745,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:edge_5",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_6",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:edge_5",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_6",
       kind: "contains",
       optional: false,
       label: null,
@@ -1127,9 +756,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_0",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_1",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_0",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_1",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
       kind: "data",
       optional: false,
       label: "cv_pages",
@@ -1138,9 +767,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_1",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_2",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_1",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_2",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
       kind: "data",
       optional: false,
       label: "job_offer_pages",
@@ -1149,9 +778,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_2",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_2",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
       kind: "data",
       optional: false,
       label: "match_result",
@@ -1160,9 +789,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_3",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_1",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_3",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_1",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
       kind: "data",
       optional: false,
       label: "cv_pages",
@@ -1171,9 +800,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_4",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_2",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_4",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_4",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_2",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_4",
       kind: "data",
       optional: false,
       label: "job_offer_pages",
@@ -1182,9 +811,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_5",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_1",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_5",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_5",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_1",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_5",
       kind: "data",
       optional: false,
       label: "cv_pages",
@@ -1193,9 +822,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_6",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_2",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_5",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_6",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_2",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_5",
       kind: "data",
       optional: false,
       label: "job_offer_pages",
@@ -1204,9 +833,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_7",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_5",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_7",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_5",
       kind: "data",
       optional: false,
       label: "match_result",
@@ -1215,9 +844,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_8",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_1",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_6",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_8",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_1",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_6",
       kind: "data",
       optional: false,
       label: "cv_pages",
@@ -1226,9 +855,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_9",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_2",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_6",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_9",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_2",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_6",
       kind: "data",
       optional: false,
       label: "job_offer_pages",
@@ -1237,9 +866,9 @@ export const DRY_CV_ANALYZER = {
       meta: {},
     },
     {
-      id: "8771c20e-5265-4124-bd15-5e0beb9c281e:asm_edge_10",
-      source: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_3",
-      target: "8771c20e-5265-4124-bd15-5e0beb9c281e:node_6",
+      id: "bc055a57-d90f-4228-a747-3157a5ed30e5:asm_edge_10",
+      source: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_3",
+      target: "bc055a57-d90f-4228-a747-3157a5ed30e5:node_6",
       kind: "data",
       optional: false,
       label: "match_result",
@@ -1313,6 +942,9 @@ export const DRY_CV_ANALYZER = {
       domain_code: "candidate_screening",
       description:
         "Main pipeline orchestrator for end-to-end candidate screening: extract the CV, analyze the match against the job offer, then conditionally generate either a refusal email or interview questions.\n",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         cv: {
           concept: {
@@ -1324,6 +956,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         job_offer: {
           concept: {
@@ -1335,6 +969,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1347,6 +983,8 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1381,6 +1019,9 @@ export const DRY_CV_ANALYZER = {
       code: "extract_cv",
       domain_code: "candidate_screening",
       description: "Extract text content from the candidate's CV document into pages.",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         cv: {
           concept: {
@@ -1392,6 +1033,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1405,6 +1048,8 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: "@default-extract-document",
       should_caption_images: false,
@@ -1422,6 +1067,9 @@ export const DRY_CV_ANALYZER = {
       code: "extract_job_offer",
       domain_code: "candidate_screening",
       description: "Extract text content from the job offer document into pages.",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         job_offer: {
           concept: {
@@ -1433,6 +1081,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1446,6 +1096,8 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: "@default-extract-document",
       should_caption_images: false,
@@ -1464,6 +1116,9 @@ export const DRY_CV_ANALYZER = {
       domain_code: "candidate_screening",
       description:
         "Analyze the match between the candidate's CV and the job offer. Determine if the candidate is a good fit and provide structured reasoning including an is_match boolean.\n",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         cv_pages: {
           concept: {
@@ -1476,6 +1131,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         job_offer_pages: {
           concept: {
@@ -1488,6 +1145,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1501,6 +1160,8 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: {
@@ -1533,6 +1194,9 @@ export const DRY_CV_ANALYZER = {
       domain_code: "candidate_screening",
       description:
         "Route to refusal email generation if the candidate does not match the job offer, or to interview question generation if they do match.\n",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         match_result: {
           concept: {
@@ -1545,6 +1209,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         cv_pages: {
           concept: {
@@ -1557,6 +1223,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         job_offer_pages: {
           concept: {
@@ -1569,6 +1237,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1581,13 +1251,18 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       expression: "{{ match_result.is_match }}",
+      expression_field: "expression_template",
       outcome_map: {
         True: "candidate_screening.generate_interview_questions",
         False: "candidate_screening.write_refusal_email",
       },
       default_outcome: "fail",
+      outcome_words: {},
+      default_outcome_words: null,
       add_alias_from_expression_to: null,
     },
     "candidate_screening.generate_interview_questions": {
@@ -1597,6 +1272,9 @@ export const DRY_CV_ANALYZER = {
       domain_code: "candidate_screening",
       description:
         "Generate 5 tailored interview questions based on the candidate's CV and the job requirements. Questions should probe relevant experience, skills, and fit, focusing on key areas identified in the match analysis.\n",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         cv_pages: {
           concept: {
@@ -1609,6 +1287,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         job_offer_pages: {
           concept: {
@@ -1621,6 +1301,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         match_result: {
           concept: {
@@ -1633,6 +1315,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1646,6 +1330,8 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: 5,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: {
@@ -1678,6 +1364,9 @@ export const DRY_CV_ANALYZER = {
       domain_code: "candidate_screening",
       description:
         "Write a professional, courteous refusal email to the candidate. Reference specific reasons from the match analysis explaining why their profile does not fit the role. Keep the tone respectful and encouraging.\n",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         cv_pages: {
           concept: {
@@ -1690,6 +1379,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         job_offer_pages: {
           concept: {
@@ -1702,6 +1393,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         match_result: {
           concept: {
@@ -1714,6 +1407,8 @@ export const DRY_CV_ANALYZER = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1726,6 +1421,8 @@ export const DRY_CV_ANALYZER = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: {
@@ -1909,8 +1606,40 @@ export const DRY_CV_ANALYZER = {
           },
           TextContent: {
             description: "A text",
-            properties: { text: { description: "The text", title: "Text", type: "string" } },
-            required: ["text"],
+            properties: {
+              text: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The text",
+                title: "Text",
+              },
+              url: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
+              },
+              size: {
+                anyOf: [{ type: "integer" }, { type: "null" }],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
+              mime_type: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+            },
             title: "TextContent",
             type: "object",
           },
@@ -1942,7 +1671,7 @@ export const DRY_CV_ANALYZER = {
       refines: "candidate_screening.MatchResult",
       json_schema: {
         description:
-          "An enriched match assessment specifically for technical roles, inheriting the base match structure with narrower\nsemantics for skill-level analysis.",
+          "An enriched match assessment specifically for technical roles, inheriting the base match structure with narrower semantics for skill-level analysis.",
         properties: {
           is_match: {
             description: "Whether the candidate's profile is a good match for the job offer",
@@ -1971,8 +1700,40 @@ export const DRY_CV_ANALYZER = {
       json_schema: {
         description:
           "A tailored interview question for a candidate based on their profile and the job requirements.",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "candidate_screening__InterviewQuestion",
         type: "object",
       },
@@ -1985,11 +1746,105 @@ export const DRY_CV_ANALYZER = {
       refines: "native.Text",
       json_schema: {
         description: "A professional email message.",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "candidate_screening__Email",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    QQzPF: {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "EkMXrFRcSTfhnIRtMRjG",
+      mime_type: "WJwuLlUlqYvcCBLHlIMz",
+      filename: "qthlnLTVXokigeWvXicF",
+      title: "wZfSGbOCSJojabjufSGU",
+      snippet: "YBoyOwvOvbqUMnqklIsi",
+    },
+    KmnTE: {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "EYETJPhvuYZdueMgPJhr",
+      mime_type: "lVJGUmEAdEirtkYHFdqS",
+      filename: "LMeVfKzOPyOAfNYzXGzN",
+      title: "TYaJcxBBfCMSEIUTWzEJ",
+      snippet: "CcpPMqQNDEjfbGbIcsPU",
+    },
+    "6oJbS": {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    ereGr: {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    Dwtpg: { is_match: false, match_analysis: "DFEGJIIMeybKOIhrHUfH" },
+    MFx9J: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a seasoned HR professional skilled at writing empathetic, professional correspondence. Your task is to draft a refusal email to a candidate whose profile does not match a job offer. The email must be courteous, respectful, and encouraging, while re\n    \n    user_text:\n    Based on the candidate's CV and the job offer below, write a professional refusal email. Use the match result to reference specific reasons why the candidate's profile does not fit the role.\n\n<cv_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: D\n    ",
     },
   },
 } as unknown as GraphSpec;

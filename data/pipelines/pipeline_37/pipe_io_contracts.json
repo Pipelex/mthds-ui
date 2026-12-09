@@ -1,0 +1,3116 @@
+{
+  "candidate_shortlist.distill_requirements": {
+    "inputs": {
+      "job_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "priorities": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "role_title": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.Requirements",
+      "item_count": null,
+      "json_schema": {
+        "description": "What the job asks for, sorted into what is required and what is a plus",
+        "properties": {
+          "must_haves": {
+            "description": "The skills and experience the job cannot do without",
+            "items": {
+              "type": "string"
+            },
+            "title": "Must Haves",
+            "type": "array"
+          },
+          "nice_to_haves": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What would be a plus",
+            "title": "Nice To Haves"
+          },
+          "seniority": {
+            "description": "The level the job is for",
+            "enum": [
+              "junior",
+              "mid",
+              "senior",
+              "lead"
+            ],
+            "title": "Seniority",
+            "type": "string"
+          }
+        },
+        "required": [
+          "must_haves",
+          "seniority"
+        ],
+        "title": "candidate_shortlist.Requirements",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.print_shortlist": {
+    "inputs": {
+      "shortlist": {
+        "concept_ref": "candidate_shortlist.Shortlist",
+        "item_count": null,
+        "json_schema": {
+          "$defs": {
+            "candidate_shortlist__CandidateAssessment": {
+              "description": "How well one candidate fits the job, and why",
+              "properties": {
+                "candidate_name": {
+                  "description": "The candidate's name",
+                  "title": "Candidate Name",
+                  "type": "string"
+                },
+                "concerns": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "Gaps against the must-haves",
+                  "title": "Concerns"
+                },
+                "fit_score": {
+                  "description": "How well the candidate fits, from 1 to 10",
+                  "maximum": 10,
+                  "minimum": 1,
+                  "title": "Fit Score",
+                  "type": "integer"
+                },
+                "one_liner": {
+                  "description": "The candidate in one sentence",
+                  "title": "One Liner",
+                  "type": "string"
+                },
+                "recommendation": {
+                  "description": "What to do with the candidate",
+                  "enum": [
+                    "interview",
+                    "maybe",
+                    "decline"
+                  ],
+                  "title": "Recommendation",
+                  "type": "string"
+                },
+                "strengths": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "Lines of the CV that match the must-haves",
+                  "title": "Strengths"
+                }
+              },
+              "required": [
+                "candidate_name",
+                "recommendation",
+                "fit_score",
+                "one_liner"
+              ],
+              "title": "candidate_shortlist__CandidateAssessment",
+              "type": "object"
+            }
+          },
+          "description": "The candidates worth interviewing, best first",
+          "properties": {
+            "headline": {
+              "description": "The shortlist in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "interviews": {
+              "description": "How many candidates to interview",
+              "title": "Interviews",
+              "type": "integer"
+            },
+            "ranked": {
+              "description": "The shortlisted candidates, best first",
+              "items": {
+                "$ref": "#/$defs/candidate_shortlist__CandidateAssessment"
+              },
+              "title": "Ranked",
+              "type": "array"
+            },
+            "summary": {
+              "description": "What the pool looks like, in two sentences",
+              "title": "Summary",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "summary",
+            "interviews",
+            "ranked"
+          ],
+          "title": "candidate_shortlist.Shortlist",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.ShortlistSheet",
+      "item_count": null,
+      "json_schema": {
+        "description": "The shortlist as a spreadsheet the hiring team can sort and annotate",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "candidate_shortlist.ShortlistSheet",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.profile_candidate": {
+    "inputs": {
+      "cv_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.CandidateProfile",
+      "item_count": null,
+      "json_schema": {
+        "description": "What a CV says about the candidate, in a form that can be compared",
+        "properties": {
+          "current_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Their current job title",
+            "title": "Current Role"
+          },
+          "name": {
+            "description": "The candidate's name",
+            "title": "Name",
+            "type": "string"
+          },
+          "skills": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The skills the CV shows",
+            "title": "Skills"
+          },
+          "years_experience": {
+            "description": "Years of relevant experience",
+            "title": "Years Experience",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "years_experience"
+        ],
+        "title": "candidate_shortlist.CandidateProfile",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.rank_candidates": {
+    "inputs": {
+      "assessments": {
+        "concept_ref": "candidate_shortlist.CandidateAssessment",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "description": "How well one candidate fits the job, and why",
+            "properties": {
+              "candidate_name": {
+                "description": "The candidate's name",
+                "title": "Candidate Name",
+                "type": "string"
+              },
+              "concerns": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Gaps against the must-haves",
+                "title": "Concerns"
+              },
+              "fit_score": {
+                "description": "How well the candidate fits, from 1 to 10",
+                "maximum": 10,
+                "minimum": 1,
+                "title": "Fit Score",
+                "type": "integer"
+              },
+              "one_liner": {
+                "description": "The candidate in one sentence",
+                "title": "One Liner",
+                "type": "string"
+              },
+              "recommendation": {
+                "description": "What to do with the candidate",
+                "enum": [
+                  "interview",
+                  "maybe",
+                  "decline"
+                ],
+                "title": "Recommendation",
+                "type": "string"
+              },
+              "strengths": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lines of the CV that match the must-haves",
+                "title": "Strengths"
+              }
+            },
+            "required": [
+              "candidate_name",
+              "recommendation",
+              "fit_score",
+              "one_liner"
+            ],
+            "title": "candidate_shortlist.CandidateAssessment",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "priorities": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "shortlist_size": {
+        "concept_ref": "native.Number",
+        "item_count": null,
+        "json_schema": {
+          "description": "A number",
+          "properties": {
+            "number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "description": "The number",
+              "title": "Number"
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "title": "native.Number",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.Shortlist",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "candidate_shortlist__CandidateAssessment": {
+            "description": "How well one candidate fits the job, and why",
+            "properties": {
+              "candidate_name": {
+                "description": "The candidate's name",
+                "title": "Candidate Name",
+                "type": "string"
+              },
+              "concerns": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Gaps against the must-haves",
+                "title": "Concerns"
+              },
+              "fit_score": {
+                "description": "How well the candidate fits, from 1 to 10",
+                "maximum": 10,
+                "minimum": 1,
+                "title": "Fit Score",
+                "type": "integer"
+              },
+              "one_liner": {
+                "description": "The candidate in one sentence",
+                "title": "One Liner",
+                "type": "string"
+              },
+              "recommendation": {
+                "description": "What to do with the candidate",
+                "enum": [
+                  "interview",
+                  "maybe",
+                  "decline"
+                ],
+                "title": "Recommendation",
+                "type": "string"
+              },
+              "strengths": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lines of the CV that match the must-haves",
+                "title": "Strengths"
+              }
+            },
+            "required": [
+              "candidate_name",
+              "recommendation",
+              "fit_score",
+              "one_liner"
+            ],
+            "title": "candidate_shortlist__CandidateAssessment",
+            "type": "object"
+          }
+        },
+        "description": "The candidates worth interviewing, best first",
+        "properties": {
+          "headline": {
+            "description": "The shortlist in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "interviews": {
+            "description": "How many candidates to interview",
+            "title": "Interviews",
+            "type": "integer"
+          },
+          "ranked": {
+            "description": "The shortlisted candidates, best first",
+            "items": {
+              "$ref": "#/$defs/candidate_shortlist__CandidateAssessment"
+            },
+            "title": "Ranked",
+            "type": "array"
+          },
+          "summary": {
+            "description": "What the pool looks like, in two sentences",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "summary",
+          "interviews",
+          "ranked"
+        ],
+        "title": "candidate_shortlist.Shortlist",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.read_cv": {
+    "inputs": {
+      "cv": {
+        "concept_ref": "candidate_shortlist.CandidateCV",
+        "item_count": null,
+        "json_schema": {
+          "description": "The CV a candidate sent for the job",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "candidate_shortlist.CandidateCV",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.Page",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "PageContent": {
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "PageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PageContent"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ListContent[PageContent]",
+        "type": "object"
+      },
+      "multiplicity": "variable",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.read_job_description": {
+    "inputs": {
+      "job_description": {
+        "concept_ref": "candidate_shortlist.JobDescription",
+        "item_count": null,
+        "json_schema": {
+          "description": "The job description the hiring team published",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "candidate_shortlist.JobDescription",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.Page",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "PageContent": {
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "PageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PageContent"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ListContent[PageContent]",
+        "type": "object"
+      },
+      "multiplicity": "variable",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.score_candidate": {
+    "inputs": {
+      "priorities": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "profile": {
+        "concept_ref": "candidate_shortlist.CandidateProfile",
+        "item_count": null,
+        "json_schema": {
+          "description": "What a CV says about the candidate, in a form that can be compared",
+          "properties": {
+            "current_role": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Their current job title",
+              "title": "Current Role"
+            },
+            "name": {
+              "description": "The candidate's name",
+              "title": "Name",
+              "type": "string"
+            },
+            "skills": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The skills the CV shows",
+              "title": "Skills"
+            },
+            "years_experience": {
+              "description": "Years of relevant experience",
+              "title": "Years Experience",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "years_experience"
+          ],
+          "title": "candidate_shortlist.CandidateProfile",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "requirements": {
+        "concept_ref": "candidate_shortlist.Requirements",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the job asks for, sorted into what is required and what is a plus",
+          "properties": {
+            "must_haves": {
+              "description": "The skills and experience the job cannot do without",
+              "items": {
+                "type": "string"
+              },
+              "title": "Must Haves",
+              "type": "array"
+            },
+            "nice_to_haves": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "What would be a plus",
+              "title": "Nice To Haves"
+            },
+            "seniority": {
+              "description": "The level the job is for",
+              "enum": [
+                "junior",
+                "mid",
+                "senior",
+                "lead"
+              ],
+              "title": "Seniority",
+              "type": "string"
+            }
+          },
+          "required": [
+            "must_haves",
+            "seniority"
+          ],
+          "title": "candidate_shortlist.Requirements",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.CandidateAssessment",
+      "item_count": null,
+      "json_schema": {
+        "description": "How well one candidate fits the job, and why",
+        "properties": {
+          "candidate_name": {
+            "description": "The candidate's name",
+            "title": "Candidate Name",
+            "type": "string"
+          },
+          "concerns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Gaps against the must-haves",
+            "title": "Concerns"
+          },
+          "fit_score": {
+            "description": "How well the candidate fits, from 1 to 10",
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Fit Score",
+            "type": "integer"
+          },
+          "one_liner": {
+            "description": "The candidate in one sentence",
+            "title": "One Liner",
+            "type": "string"
+          },
+          "recommendation": {
+            "description": "What to do with the candidate",
+            "enum": [
+              "interview",
+              "maybe",
+              "decline"
+            ],
+            "title": "Recommendation",
+            "type": "string"
+          },
+          "strengths": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Lines of the CV that match the must-haves",
+            "title": "Strengths"
+          }
+        },
+        "required": [
+          "candidate_name",
+          "recommendation",
+          "fit_score",
+          "one_liner"
+        ],
+        "title": "candidate_shortlist.CandidateAssessment",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.screen_candidate": {
+    "inputs": {
+      "cv": {
+        "concept_ref": "candidate_shortlist.CandidateCV",
+        "item_count": null,
+        "json_schema": {
+          "description": "The CV a candidate sent for the job",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "candidate_shortlist.CandidateCV",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "priorities": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "requirements": {
+        "concept_ref": "candidate_shortlist.Requirements",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the job asks for, sorted into what is required and what is a plus",
+          "properties": {
+            "must_haves": {
+              "description": "The skills and experience the job cannot do without",
+              "items": {
+                "type": "string"
+              },
+              "title": "Must Haves",
+              "type": "array"
+            },
+            "nice_to_haves": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "What would be a plus",
+              "title": "Nice To Haves"
+            },
+            "seniority": {
+              "description": "The level the job is for",
+              "enum": [
+                "junior",
+                "mid",
+                "senior",
+                "lead"
+              ],
+              "title": "Seniority",
+              "type": "string"
+            }
+          },
+          "required": [
+            "must_haves",
+            "seniority"
+          ],
+          "title": "candidate_shortlist.Requirements",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.CandidateAssessment",
+      "item_count": null,
+      "json_schema": {
+        "description": "How well one candidate fits the job, and why",
+        "properties": {
+          "candidate_name": {
+            "description": "The candidate's name",
+            "title": "Candidate Name",
+            "type": "string"
+          },
+          "concerns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Gaps against the must-haves",
+            "title": "Concerns"
+          },
+          "fit_score": {
+            "description": "How well the candidate fits, from 1 to 10",
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Fit Score",
+            "type": "integer"
+          },
+          "one_liner": {
+            "description": "The candidate in one sentence",
+            "title": "One Liner",
+            "type": "string"
+          },
+          "recommendation": {
+            "description": "What to do with the candidate",
+            "enum": [
+              "interview",
+              "maybe",
+              "decline"
+            ],
+            "title": "Recommendation",
+            "type": "string"
+          },
+          "strengths": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Lines of the CV that match the must-haves",
+            "title": "Strengths"
+          }
+        },
+        "required": [
+          "candidate_name",
+          "recommendation",
+          "fit_score",
+          "one_liner"
+        ],
+        "title": "candidate_shortlist.CandidateAssessment",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "candidate_shortlist.shortlist_candidates": {
+    "inputs": {
+      "cvs": {
+        "concept_ref": "candidate_shortlist.CandidateCV",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "description": "The CV a candidate sent for the job",
+            "properties": {
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the document",
+                "title": "Filename"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the document",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public HTTPS URL of the document",
+                "title": "Public Url"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text snippet or excerpt from the document",
+                "title": "Snippet"
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The title of the document or source",
+                "title": "Title"
+              },
+              "url": {
+                "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "candidate_shortlist.CandidateCV",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "job_description": {
+        "concept_ref": "candidate_shortlist.JobDescription",
+        "item_count": null,
+        "json_schema": {
+          "description": "The job description the hiring team published",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "candidate_shortlist.JobDescription",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "priorities": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "role_title": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "shortlist_size": {
+        "concept_ref": "native.Number",
+        "item_count": null,
+        "json_schema": {
+          "description": "A number",
+          "properties": {
+            "number": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "description": "The number",
+              "title": "Number"
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "title": "native.Number",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "candidate_shortlist.ShortlistSheet",
+      "item_count": null,
+      "json_schema": {
+        "description": "The shortlist as a spreadsheet the hiring team can sort and annotate",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "candidate_shortlist.ShortlistSheet",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  }
+}

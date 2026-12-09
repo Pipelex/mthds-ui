@@ -5,41 +5,36 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_SIMPLE_BATCH = {
-  graph_id: "932fbc36-a85d-45de-a875-f18e898c4bb8",
-  created_at: "2026-09-27T08:49:56.692812Z",
+  graph_id: "ff9fb007-4929-408c-a317-9327f4e5f7d1",
+  created_at: "2026-12-09T19:34:09.179832Z",
   pipeline_ref: { domain: "document_batch", main_pipe: "batch_ocr_pipeline", entrypoint: null },
   nodes: [
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_0",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_0",
+      path: "document_batch.batch_ocr_pipeline",
       kind: "controller",
       pipe_code: "batch_ocr_pipeline",
       pipe_type: "PipeSequence",
       description: "Extract pages then batch-process each",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.692812Z",
-        ended_at: "2026-09-27T08:49:56.710475Z",
-        duration: 0.017663,
+        started_at: "2026-12-09T19:34:09.179832Z",
+        ended_at: "2026-12-09T19:34:09.202215Z",
+        duration: 0.022383,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "ZRljTBIZoMBpPHhwFtRq",
+            content_type: "vmOkMBOQpiVsrVeVSJQN",
             preview: null,
             size: null,
-            digest: "EUhqu",
-            data: {
-              url: "CXvdpgHirdLuMTLKxUvx",
-              public_url: "jgEomZrPkyYLYBcrSZHC",
-              mime_type: "ZRljTBIZoMBpPHhwFtRq",
-              filename: "OdjRvelIAcmsPToFnfMN",
-              title: "gjyqiSunixCVvSJcuUqn",
-              snippet: "XTpweMPYgFGjYioSNnMS",
-            },
+            digest: "6vCqi",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -51,16 +46,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KrwwV",
-            data: {
-              text: "# Document Summary\n\n<page_summaries>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</page_summaries>",
-            },
+            digest: "AFv2K",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -93,36 +87,31 @@ export const DRY_SIMPLE_BATCH = {
       execution_data: { step_count: 3 },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_1",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_1",
+      path: "document_batch.batch_ocr_pipeline/step_1",
       kind: "operator",
       pipe_code: "extract_pages",
       pipe_type: "PipeExtract",
       description: "Extract pages from document",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.694358Z",
-        ended_at: "2026-09-27T08:49:56.697464Z",
-        duration: 0.003106,
+        started_at: "2026-12-09T19:34:09.180973Z",
+        ended_at: "2026-12-09T19:34:09.183752Z",
+        duration: 0.002779,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "ZRljTBIZoMBpPHhwFtRq",
+            content_type: "vmOkMBOQpiVsrVeVSJQN",
             preview: null,
             size: null,
-            digest: "EUhqu",
-            data: {
-              url: "CXvdpgHirdLuMTLKxUvx",
-              public_url: "jgEomZrPkyYLYBcrSZHC",
-              mime_type: "ZRljTBIZoMBpPHhwFtRq",
-              filename: "OdjRvelIAcmsPToFnfMN",
-              title: "gjyqiSunixCVvSJcuUqn",
-              snippet: "XTpweMPYgFGjYioSNnMS",
-            },
+            digest: "6vCqi",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -134,49 +123,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "EpUq7",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "a62KW",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -198,25 +153,27 @@ export const DRY_SIMPLE_BATCH = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "document",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      path: "document_batch.batch_ocr_pipeline/step_2",
       kind: "controller",
       pipe_code: "summarize_page_batch",
       pipe_type: "PipeBatch",
       description: "Batch processing for document_batch.summarize_page",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.697697Z",
-        ended_at: "2026-09-27T08:49:56.709389Z",
-        duration: 0.011692,
+        started_at: "2026-12-09T19:34:09.183898Z",
+        ended_at: "2026-12-09T19:34:09.200154Z",
+        duration: 0.016256,
       },
       io: {
         inputs: [
@@ -226,43 +183,8 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "EpUq7",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "a62KW",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -274,29 +196,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LMMPF",
-            data: {
-              items: [
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-              ],
-            },
+            digest: "JgWUZ",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -329,18 +237,20 @@ export const DRY_SIMPLE_BATCH = {
       execution_data: { item_count: 4, branch_pipe_code: "document_batch.summarize_page" },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_3",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_3",
+      path: "document_batch.batch_ocr_pipeline/step_2/item_1",
       kind: "operator",
       pipe_code: "summarize_page",
       pipe_type: "PipeLLM",
       description: "Summarize a single page",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.699490Z",
-        ended_at: "2026-09-27T08:49:56.702058Z",
-        duration: 0.002568,
+        started_at: "2026-12-09T19:34:09.186285Z",
+        ended_at: "2026-12-09T19:34:09.191274Z",
+        duration: 0.004989,
       },
       io: {
         inputs: [
@@ -350,11 +260,8 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "EpUq7-branch-0",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "a62KW-branch-0",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -366,16 +273,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KXYYE-branch-0",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "cThg8-branch-0",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -415,8 +321,8 @@ export const DRY_SIMPLE_BATCH = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -425,18 +331,20 @@ export const DRY_SIMPLE_BATCH = {
       },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_4",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_4",
+      path: "document_batch.batch_ocr_pipeline/step_2/item_2",
       kind: "operator",
       pipe_code: "summarize_page",
       pipe_type: "PipeLLM",
       description: "Summarize a single page",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.702298Z",
-        ended_at: "2026-09-27T08:49:56.704454Z",
-        duration: 0.002156,
+        started_at: "2026-12-09T19:34:09.191373Z",
+        ended_at: "2026-12-09T19:34:09.194205Z",
+        duration: 0.002832,
       },
       io: {
         inputs: [
@@ -446,11 +354,8 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "EpUq7-branch-1",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "a62KW-branch-1",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -462,16 +367,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KXYYE-branch-1",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "cThg8-branch-1",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -511,8 +415,8 @@ export const DRY_SIMPLE_BATCH = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -521,18 +425,20 @@ export const DRY_SIMPLE_BATCH = {
       },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_5",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_5",
+      path: "document_batch.batch_ocr_pipeline/step_2/item_3",
       kind: "operator",
       pipe_code: "summarize_page",
       pipe_type: "PipeLLM",
       description: "Summarize a single page",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.704674Z",
-        ended_at: "2026-09-27T08:49:56.706754Z",
-        duration: 0.00208,
+        started_at: "2026-12-09T19:34:09.194281Z",
+        ended_at: "2026-12-09T19:34:09.196931Z",
+        duration: 0.00265,
       },
       io: {
         inputs: [
@@ -542,11 +448,8 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "EpUq7-branch-2",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "a62KW-branch-2",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -558,16 +461,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KXYYE-branch-2",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "cThg8-branch-2",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -607,8 +509,8 @@ export const DRY_SIMPLE_BATCH = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -617,18 +519,20 @@ export const DRY_SIMPLE_BATCH = {
       },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_6",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_6",
+      path: "document_batch.batch_ocr_pipeline/step_2/item_4",
       kind: "operator",
       pipe_code: "summarize_page",
       pipe_type: "PipeLLM",
       description: "Summarize a single page",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.706984Z",
-        ended_at: "2026-09-27T08:49:56.709072Z",
-        duration: 0.002088,
+        started_at: "2026-12-09T19:34:09.196989Z",
+        ended_at: "2026-12-09T19:34:09.199614Z",
+        duration: 0.002625,
       },
       io: {
         inputs: [
@@ -638,11 +542,8 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "EpUq7-branch-3",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "a62KW-branch-3",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -654,16 +555,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KXYYE-branch-3",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "cThg8-branch-3",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -703,8 +603,8 @@ export const DRY_SIMPLE_BATCH = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -713,18 +613,20 @@ export const DRY_SIMPLE_BATCH = {
       },
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_7",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_7",
+      path: "document_batch.batch_ocr_pipeline/step_3",
       kind: "operator",
       pipe_code: "combine_summaries",
       pipe_type: "PipeCompose",
       description: "Combine all page summaries into document summary",
+      activity: null,
       domain_code: "document_batch",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:56.709548Z",
-        ended_at: "2026-09-27T08:49:56.710333Z",
-        duration: 0.000785,
+        started_at: "2026-12-09T19:34:09.200453Z",
+        ended_at: "2026-12-09T19:34:09.201949Z",
+        duration: 0.001496,
       },
       io: {
         inputs: [
@@ -734,23 +636,8 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LMMPF",
-            data: {
-              items: [
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-              ],
-            },
+            digest: "JgWUZ",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -762,16 +649,15 @@ export const DRY_SIMPLE_BATCH = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KrwwV",
-            data: {
-              text: "# Document Summary\n\n<page_summaries>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</page_summaries>",
-            },
+            digest: "AFv2K",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -795,15 +681,15 @@ export const DRY_SIMPLE_BATCH = {
       execution_data: {
         compose_mode: "template",
         rendered_text:
-          "# Document Summary\n\n<page_summaries>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</page_summaries>",
+          "# Document Summary\n\n<page_summaries>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</page_summaries>",
       },
     },
   ],
   edges: [
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_0",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_0",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_1",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_0",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_0",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -812,9 +698,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_1",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_0",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_1",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_0",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -823,9 +709,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_2",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_3",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_2",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -834,9 +720,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_3",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_4",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_3",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -845,9 +731,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_4",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_5",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_4",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_5",
       kind: "contains",
       optional: false,
       label: null,
@@ -856,9 +742,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_5",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_6",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_5",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_6",
       kind: "contains",
       optional: false,
       label: null,
@@ -867,9 +753,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:edge_6",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_0",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_7",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:edge_6",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_0",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_7",
       kind: "contains",
       optional: false,
       label: null,
@@ -878,9 +764,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_0",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_1",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_0",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_1",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
       kind: "data",
       optional: false,
       label: "pages",
@@ -889,9 +775,9 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_1",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_7",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_1",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_7",
       kind: "data",
       optional: false,
       label: "page_summaries",
@@ -900,91 +786,91 @@ export const DRY_SIMPLE_BATCH = {
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_2",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_3",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_2",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_3",
       kind: "batch_item",
       optional: false,
       label: "[0]",
-      source_stuff_digest: "EpUq7",
-      target_stuff_digest: "EpUq7-branch-0",
+      source_stuff_digest: "a62KW",
+      target_stuff_digest: "a62KW-branch-0",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_3",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_4",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_3",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_4",
       kind: "batch_item",
       optional: false,
       label: "[1]",
-      source_stuff_digest: "EpUq7",
-      target_stuff_digest: "EpUq7-branch-1",
+      source_stuff_digest: "a62KW",
+      target_stuff_digest: "a62KW-branch-1",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_4",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_5",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_4",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_5",
       kind: "batch_item",
       optional: false,
       label: "[2]",
-      source_stuff_digest: "EpUq7",
-      target_stuff_digest: "EpUq7-branch-2",
+      source_stuff_digest: "a62KW",
+      target_stuff_digest: "a62KW-branch-2",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_5",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_6",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_5",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_6",
       kind: "batch_item",
       optional: false,
       label: "[3]",
-      source_stuff_digest: "EpUq7",
-      target_stuff_digest: "EpUq7-branch-3",
+      source_stuff_digest: "a62KW",
+      target_stuff_digest: "a62KW-branch-3",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_6",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_3",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_6",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_3",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
       kind: "batch_aggregate",
       optional: false,
       label: "[0]",
-      source_stuff_digest: "KXYYE-branch-0",
-      target_stuff_digest: "LMMPF",
+      source_stuff_digest: "cThg8-branch-0",
+      target_stuff_digest: "JgWUZ",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_7",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_4",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_7",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_4",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
       kind: "batch_aggregate",
       optional: false,
       label: "[1]",
-      source_stuff_digest: "KXYYE-branch-1",
-      target_stuff_digest: "LMMPF",
+      source_stuff_digest: "cThg8-branch-1",
+      target_stuff_digest: "JgWUZ",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_8",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_5",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_8",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_5",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
       kind: "batch_aggregate",
       optional: false,
       label: "[2]",
-      source_stuff_digest: "KXYYE-branch-2",
-      target_stuff_digest: "LMMPF",
+      source_stuff_digest: "cThg8-branch-2",
+      target_stuff_digest: "JgWUZ",
       meta: {},
     },
     {
-      id: "932fbc36-a85d-45de-a875-f18e898c4bb8:asm_edge_9",
-      source: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_6",
-      target: "932fbc36-a85d-45de-a875-f18e898c4bb8:node_2",
+      id: "ff9fb007-4929-408c-a317-9327f4e5f7d1:asm_edge_9",
+      source: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_6",
+      target: "ff9fb007-4929-408c-a317-9327f4e5f7d1:node_2",
       kind: "batch_aggregate",
       optional: false,
       label: "[3]",
-      source_stuff_digest: "KXYYE-branch-3",
-      target_stuff_digest: "LMMPF",
+      source_stuff_digest: "cThg8-branch-3",
+      target_stuff_digest: "JgWUZ",
       meta: {},
     },
   ],
@@ -1052,6 +938,9 @@ export const DRY_SIMPLE_BATCH = {
       code: "batch_ocr_pipeline",
       domain_code: "document_batch",
       description: "Extract pages then batch-process each",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -1063,6 +952,8 @@ export const DRY_SIMPLE_BATCH = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1075,6 +966,8 @@ export const DRY_SIMPLE_BATCH = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1087,7 +980,11 @@ export const DRY_SIMPLE_BATCH = {
           pipe_code: "document_batch.summarize_page",
           output_name: "page_summaries",
           output_multiplicity: true,
-          batch_params: { input_list_stuff_name: "pages", input_item_stuff_name: "page" },
+          batch_params: {
+            input_list_stuff_name: "pages",
+            input_item_stuff_name: "page",
+            batch_over_path: null,
+          },
         },
         {
           pipe_code: "document_batch.combine_summaries",
@@ -1103,6 +1000,9 @@ export const DRY_SIMPLE_BATCH = {
       code: "extract_pages",
       domain_code: "document_batch",
       description: "Extract pages from document",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -1114,6 +1014,8 @@ export const DRY_SIMPLE_BATCH = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1127,6 +1029,8 @@ export const DRY_SIMPLE_BATCH = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: null,
       should_caption_images: false,
@@ -1144,6 +1048,9 @@ export const DRY_SIMPLE_BATCH = {
       code: "summarize_page_batch",
       domain_code: "document_batch",
       description: "Batch processing for document_batch.summarize_page",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -1156,6 +1063,8 @@ export const DRY_SIMPLE_BATCH = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1168,9 +1077,15 @@ export const DRY_SIMPLE_BATCH = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       branch_pipe_code: "document_batch.summarize_page",
-      batch_params: { input_list_stuff_name: "pages", input_item_stuff_name: "page" },
+      batch_params: {
+        input_list_stuff_name: "pages",
+        input_item_stuff_name: "page",
+        batch_over_path: null,
+      },
     },
     "document_batch.summarize_page": {
       pipe_category: "PipeOperator",
@@ -1178,6 +1093,9 @@ export const DRY_SIMPLE_BATCH = {
       code: "summarize_page",
       domain_code: "document_batch",
       description: "Summarize a single page",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         page: {
           concept: {
@@ -1190,6 +1108,8 @@ export const DRY_SIMPLE_BATCH = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1202,6 +1122,8 @@ export const DRY_SIMPLE_BATCH = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1226,6 +1148,9 @@ export const DRY_SIMPLE_BATCH = {
       code: "combine_summaries",
       domain_code: "document_batch",
       description: "Combine all page summaries into document summary",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         page_summaries: {
           concept: {
@@ -1237,6 +1162,8 @@ export const DRY_SIMPLE_BATCH = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1249,8 +1176,11 @@ export const DRY_SIMPLE_BATCH = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       template: "# Document Summary\n\n@page_summaries\n",
+      template_field: "template",
       templating_style: null,
       category: "basic",
       extra_context: null,
@@ -1266,8 +1196,40 @@ export const DRY_SIMPLE_BATCH = {
       refines: "native.Text",
       json_schema: {
         description: "Combined summary of all pages",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "document_batch__DocumentSummary",
         type: "object",
       },
@@ -1420,8 +1382,40 @@ export const DRY_SIMPLE_BATCH = {
           },
           TextContent: {
             description: "A text",
-            properties: { text: { description: "The text", title: "Text", type: "string" } },
-            required: ["text"],
+            properties: {
+              text: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The text",
+                title: "Text",
+              },
+              url: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
+              },
+              size: {
+                anyOf: [{ type: "integer" }, { type: "null" }],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
+              mime_type: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+            },
             title: "TextContent",
             type: "object",
           },
@@ -1452,11 +1446,120 @@ export const DRY_SIMPLE_BATCH = {
       refines: "native.Text",
       json_schema: {
         description: "Summary of a single page",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "document_batch__PageSummary",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    "6vCqi": {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "HpoiZXCqZdUoENSzXwuj",
+      mime_type: "vmOkMBOQpiVsrVeVSJQN",
+      filename: "FkzWNjrcpbLhXXCKiJpZ",
+      title: "lIgcdkFJOeETzAldTsFQ",
+      snippet: "MtifWZSEDiEhJcUHdmcq",
+    },
+    a62KW: {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    "a62KW-branch-0": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "cThg8-branch-0": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    "a62KW-branch-1": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "cThg8-branch-1": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    "a62KW-branch-2": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "cThg8-branch-2": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    "a62KW-branch-3": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "cThg8-branch-3": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    JgWUZ: {
+      items: [
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+      ],
+    },
+    AFv2K: {
+      text: "# Document Summary\n\n<page_summaries>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the content of this page concisely:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</page_summaries>",
     },
   },
 } as unknown as GraphSpec;

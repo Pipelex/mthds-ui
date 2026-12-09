@@ -1,6 +1,6 @@
 {
-  "graph_id": "35496586-e33b-4ba8-b855-5cf64ab127b0",
-  "created_at": "2026-09-27T08:50:16.882415Z",
+  "graph_id": "e3750f26-8609-4a1d-b81e-84b1e6844766",
+  "created_at": "2026-12-09T19:34:30.293711Z",
   "pipeline_ref": {
     "domain": "data_enrichment",
     "main_pipe": "batch_enrich",
@@ -8,36 +8,31 @@
   },
   "nodes": [
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_0",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_0",
+      "path": "data_enrichment.batch_enrich",
       "kind": "controller",
       "pipe_code": "batch_enrich",
       "pipe_type": "PipeSequence",
       "description": "Load records, batch-enrich each, then export",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.882415Z",
-        "ended_at": "2026-09-27T08:50:16.906184Z",
-        "duration": 0.023769
+        "started_at": "2026-12-09T19:34:30.293711Z",
+        "ended_at": "2026-12-09T19:34:30.330207Z",
+        "duration": 0.036496
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "XfiFgBVHKBelHMogsxej",
+            "content_type": "JIwAkVBPQufIOBwZOlkr",
             "preview": null,
             "size": null,
-            "digest": "BR7zv",
-            "data": {
-              "url": "fGqGEJpWAuAFmeWZUZjo",
-              "public_url": "CKmnTWvwzmffxSxEjQEY",
-              "mime_type": "XfiFgBVHKBelHMogsxej",
-              "filename": "xpXKsWdwcdxQTVmNBmAq",
-              "title": "NNDhlaSkuVGMCORubFAu",
-              "snippet": "BYVVzMxbUWqmSrhTheKJ"
-            },
+            "digest": "CYMdv",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -49,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bNHco",
-            "data": {
-              "text": "# Enrichment Report\n\n<enriched_records>\n\n • item #1:\n\n## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>\n\n • item #2:\n\n## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>\n\n • item #3:\n\n## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>\n\n</enriched_records>"
-            },
+            "digest": "HKDR9",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -93,36 +87,31 @@
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_1",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_1",
+      "path": "data_enrichment.batch_enrich/step_1",
       "kind": "operator",
       "pipe_code": "load_records",
       "pipe_type": "PipeLLM",
       "description": "Extract structured records from document",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.883639Z",
-        "ended_at": "2026-09-27T08:50:16.886280Z",
-        "duration": 0.002641
+        "started_at": "2026-12-09T19:34:30.295320Z",
+        "ended_at": "2026-12-09T19:34:30.300331Z",
+        "duration": 0.005011
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "XfiFgBVHKBelHMogsxej",
+            "content_type": "JIwAkVBPQufIOBwZOlkr",
             "preview": null,
             "size": null,
-            "digest": "BR7zv",
-            "data": {
-              "url": "fGqGEJpWAuAFmeWZUZjo",
-              "public_url": "CKmnTWvwzmffxSxEjQEY",
-              "mime_type": "XfiFgBVHKBelHMogsxej",
-              "filename": "xpXKsWdwcdxQTVmNBmAq",
-              "title": "NNDhlaSkuVGMCORubFAu",
-              "snippet": "BYVVzMxbUWqmSrhTheKJ"
-            },
+            "digest": "CYMdv",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -134,32 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ",
-            "data": {
-              "items": [
-                {
-                  "json_obj": {
-                    "JsadTSItIqlUVourTBsY": "0b"
-                  }
-                },
-                {
-                  "json_obj": {
-                    "ykDsFtMiAesuNsskogBE": "71729"
-                  }
-                },
-                {
-                  "json_obj": {
-                    "LkvPIbFGQMKpqahbGPTe": "a605"
-                  }
-                }
-              ]
-            },
+            "digest": "NyDbm",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -199,27 +171,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Extract all structured records from this document as a list:\n\n<document>\n[Document 1]\n</document>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_enrichment__Record(JSONContent):\n    \"\"\"A data record to enrich\"\"\"\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Extract all structured records from this document as a list:\n\n<document>\n[Document 1]\n</document>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_enrichment__Record(JSONContent):\n    \"\"\"A data record to enrich\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "path": "data_enrichment.batch_enrich/step_2",
       "kind": "controller",
       "pipe_code": "enrich_single_batch",
       "pipe_type": "PipeBatch",
       "description": "Batch processing for data_enrichment.enrich_single",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.886453Z",
-        "ended_at": "2026-09-27T08:50:16.904986Z",
-        "duration": 0.018533
+        "started_at": "2026-12-09T19:34:30.300529Z",
+        "ended_at": "2026-12-09T19:34:30.327322Z",
+        "duration": 0.026793
       },
       "io": {
         "inputs": [
@@ -229,26 +203,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ",
-            "data": {
-              "items": [
-                {
-                  "json_obj": {
-                    "JsadTSItIqlUVourTBsY": "0b"
-                  }
-                },
-                {
-                  "json_obj": {
-                    "ykDsFtMiAesuNsskogBE": "71729"
-                  }
-                },
-                {
-                  "json_obj": {
-                    "LkvPIbFGQMKpqahbGPTe": "a605"
-                  }
-                }
-              ]
-            },
+            "digest": "NyDbm",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -260,26 +216,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2CV4N",
-            "data": {
-              "items": [
-                {
-                  "text": "## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>"
-                },
-                {
-                  "text": "## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>"
-                },
-                {
-                  "text": "## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>"
-                }
-              ]
-            },
+            "digest": "Qd7q3",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -306,18 +251,20 @@
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_3",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_3",
+      "path": "data_enrichment.batch_enrich/step_2/item_1",
       "kind": "controller",
       "pipe_code": "enrich_single",
       "pipe_type": "PipeSequence",
       "description": "Lookup details and format a single record",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.886967Z",
-        "ended_at": "2026-09-27T08:50:16.893006Z",
-        "duration": 0.006039
+        "started_at": "2026-12-09T19:34:30.303671Z",
+        "ended_at": "2026-12-09T19:34:30.321032Z",
+        "duration": 0.017361
       },
       "io": {
         "inputs": [
@@ -327,12 +274,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ-branch-0",
-            "data": {
-              "json_obj": {
-                "JsadTSItIqlUVourTBsY": "0b"
-              }
-            },
+            "digest": "NyDbm-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -344,16 +287,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "R6zFs",
-            "data": {
-              "text": "## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>"
-            },
+            "digest": "dfscd",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -379,232 +321,20 @@
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_4",
-      "kind": "operator",
-      "pipe_code": "lookup_details",
-      "pipe_type": "PipeSearch",
-      "description": "Search for additional details about a record",
-      "domain_code": "data_enrichment",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:50:16.887383Z",
-        "ended_at": "2026-09-27T08:50:16.891208Z",
-        "duration": 0.003825
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "record",
-            "concept": "Record",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "YtZJQ-branch-0",
-            "data": {
-              "json_obj": {
-                "JsadTSItIqlUVourTBsY": "0b"
-              }
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "search_result",
-            "concept": "SearchResult",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "7AFZo",
-            "data": {
-              "answer": "AianvYZeAvWCXjsLuZSk",
-              "sources": [
-                {
-                  "url": "JCLOaHmfrDFbKRSFpvpI",
-                  "public_url": "JNCgZSCBBZnNmckuPFxV",
-                  "mime_type": "yPDrrSlEQiWiBXkOgZqo",
-                  "filename": "jYMvcwTOgHMLPDICEcUP",
-                  "title": "WicYRqPtvHNiSLKdlOjF",
-                  "snippet": "owwihoKoIRUcwzAGlSOy"
-                },
-                {
-                  "url": "lAPHsszbayBDWVpoBouc",
-                  "public_url": "nYJLrYIvAnwOtaPVzrwf",
-                  "mime_type": "YlVrjNCswvsuSlOfnORK",
-                  "filename": "oKbKzXzMtXBgprGnqUrn",
-                  "title": "OleXxkPoEEWJtuUmPMVx",
-                  "snippet": "IIpmAQxPfbOmSIeSdIuf"
-                },
-                {
-                  "url": "eunGzLUPUvJDvIAVBWPw",
-                  "public_url": "FVbxnKJzGZWjEOqEzfFC",
-                  "mime_type": "wnWpJdQlaDUAPoxubAWc",
-                  "filename": "lOSxkAJMBLBVtPdJDgZN",
-                  "title": "QSHBpHWrRAZyhZJMeWAX",
-                  "snippet": "VlbynFXEqHxinXjnMjjY"
-                }
-              ]
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 0,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [],
-        "subtree_inference_calls": 0,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": []
-      },
-      "execution_data": {
-        "rendered_query": "Find more information about {\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}",
-        "resolved_model": "linkup-standard",
-        "is_structured_output": false
-      }
-    },
-    {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_5",
-      "kind": "operator",
-      "pipe_code": "format_entry",
-      "pipe_type": "PipeCompose",
-      "description": "Format enriched record entry",
-      "domain_code": "data_enrichment",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:50:16.891398Z",
-        "ended_at": "2026-09-27T08:50:16.892863Z",
-        "duration": 0.001465
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "record",
-            "concept": "Record",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "YtZJQ-branch-0",
-            "data": {
-              "json_obj": {
-                "JsadTSItIqlUVourTBsY": "0b"
-              }
-            },
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "search_result",
-            "concept": "SearchResult",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "7AFZo",
-            "data": {
-              "answer": "AianvYZeAvWCXjsLuZSk",
-              "sources": [
-                {
-                  "url": "JCLOaHmfrDFbKRSFpvpI",
-                  "public_url": "JNCgZSCBBZnNmckuPFxV",
-                  "mime_type": "yPDrrSlEQiWiBXkOgZqo",
-                  "filename": "jYMvcwTOgHMLPDICEcUP",
-                  "title": "WicYRqPtvHNiSLKdlOjF",
-                  "snippet": "owwihoKoIRUcwzAGlSOy"
-                },
-                {
-                  "url": "lAPHsszbayBDWVpoBouc",
-                  "public_url": "nYJLrYIvAnwOtaPVzrwf",
-                  "mime_type": "YlVrjNCswvsuSlOfnORK",
-                  "filename": "oKbKzXzMtXBgprGnqUrn",
-                  "title": "OleXxkPoEEWJtuUmPMVx",
-                  "snippet": "IIpmAQxPfbOmSIeSdIuf"
-                },
-                {
-                  "url": "eunGzLUPUvJDvIAVBWPw",
-                  "public_url": "FVbxnKJzGZWjEOqEzfFC",
-                  "mime_type": "wnWpJdQlaDUAPoxubAWc",
-                  "filename": "lOSxkAJMBLBVtPdJDgZN",
-                  "title": "QSHBpHWrRAZyhZJMeWAX",
-                  "snippet": "VlbynFXEqHxinXjnMjjY"
-                }
-              ]
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "enriched",
-            "concept": "EnrichedRecord",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "R6zFs",
-            "data": {
-              "text": "## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 0,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [],
-        "subtree_inference_calls": 0,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": []
-      },
-      "execution_data": {
-        "compose_mode": "template",
-        "rendered_text": "## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>"
-      }
-    },
-    {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_6",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_4",
+      "path": "data_enrichment.batch_enrich/step_2/item_2",
       "kind": "controller",
       "pipe_code": "enrich_single",
       "pipe_type": "PipeSequence",
       "description": "Lookup details and format a single record",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.893110Z",
-        "ended_at": "2026-09-27T08:50:16.898916Z",
-        "duration": 0.005806
+        "started_at": "2026-12-09T19:34:30.304612Z",
+        "ended_at": "2026-12-09T19:34:30.323789Z",
+        "duration": 0.019177
       },
       "io": {
         "inputs": [
@@ -614,12 +344,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ-branch-1",
-            "data": {
-              "json_obj": {
-                "ykDsFtMiAesuNsskogBE": "71729"
-              }
-            },
+            "digest": "NyDbm-branch-1",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -631,16 +357,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SuRq3",
-            "data": {
-              "text": "## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>"
-            },
+            "digest": "oC4xH",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -666,232 +391,20 @@
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_7",
-      "kind": "operator",
-      "pipe_code": "lookup_details",
-      "pipe_type": "PipeSearch",
-      "description": "Search for additional details about a record",
-      "domain_code": "data_enrichment",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:50:16.893508Z",
-        "ended_at": "2026-09-27T08:50:16.897033Z",
-        "duration": 0.003525
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "record",
-            "concept": "Record",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "YtZJQ-branch-1",
-            "data": {
-              "json_obj": {
-                "ykDsFtMiAesuNsskogBE": "71729"
-              }
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "search_result",
-            "concept": "SearchResult",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "dGVLV",
-            "data": {
-              "answer": "qxVkyffmJmHLMJApliKm",
-              "sources": [
-                {
-                  "url": "dXqEDSSMCpgGFnQZCPeB",
-                  "public_url": "CxAoPegUDLVvBwQRHEaG",
-                  "mime_type": "qdymCpLUPQlzaYKkiEjY",
-                  "filename": "xbWQpyCOUhBIELSrFykd",
-                  "title": "oQcAXvvFzmNyWbaQjBkK",
-                  "snippet": "ZrvzbOwOaBPSVhOLprFy"
-                },
-                {
-                  "url": "VFHrIKotEekJpoXLXqfE",
-                  "public_url": "qDdYpPCUXBqgznqusUXi",
-                  "mime_type": "tcHHmARSeLkRsZMektHy",
-                  "filename": "AFBNmqUQgaIIVoRDchpz",
-                  "title": "IRgXeOsVZjqUzfyKCAql",
-                  "snippet": "MvmOsCYmOyxMwshaVhNa"
-                },
-                {
-                  "url": "magTpxPePAElJbdfjzCq",
-                  "public_url": "HASAiFwLzgtqsqtttBqq",
-                  "mime_type": "VnpjjcDBksVFfXzQBwNN",
-                  "filename": "BBXxdlNfcrtUcwzqOjgv",
-                  "title": "VcjDgjUdBUccszSkHFhx",
-                  "snippet": "vFAEFJIffiNMdhKXPhXH"
-                }
-              ]
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 0,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [],
-        "subtree_inference_calls": 0,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": []
-      },
-      "execution_data": {
-        "rendered_query": "Find more information about {\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}",
-        "resolved_model": "linkup-standard",
-        "is_structured_output": false
-      }
-    },
-    {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_8",
-      "kind": "operator",
-      "pipe_code": "format_entry",
-      "pipe_type": "PipeCompose",
-      "description": "Format enriched record entry",
-      "domain_code": "data_enrichment",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:50:16.897217Z",
-        "ended_at": "2026-09-27T08:50:16.898781Z",
-        "duration": 0.001564
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "record",
-            "concept": "Record",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "YtZJQ-branch-1",
-            "data": {
-              "json_obj": {
-                "ykDsFtMiAesuNsskogBE": "71729"
-              }
-            },
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "search_result",
-            "concept": "SearchResult",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "dGVLV",
-            "data": {
-              "answer": "qxVkyffmJmHLMJApliKm",
-              "sources": [
-                {
-                  "url": "dXqEDSSMCpgGFnQZCPeB",
-                  "public_url": "CxAoPegUDLVvBwQRHEaG",
-                  "mime_type": "qdymCpLUPQlzaYKkiEjY",
-                  "filename": "xbWQpyCOUhBIELSrFykd",
-                  "title": "oQcAXvvFzmNyWbaQjBkK",
-                  "snippet": "ZrvzbOwOaBPSVhOLprFy"
-                },
-                {
-                  "url": "VFHrIKotEekJpoXLXqfE",
-                  "public_url": "qDdYpPCUXBqgznqusUXi",
-                  "mime_type": "tcHHmARSeLkRsZMektHy",
-                  "filename": "AFBNmqUQgaIIVoRDchpz",
-                  "title": "IRgXeOsVZjqUzfyKCAql",
-                  "snippet": "MvmOsCYmOyxMwshaVhNa"
-                },
-                {
-                  "url": "magTpxPePAElJbdfjzCq",
-                  "public_url": "HASAiFwLzgtqsqtttBqq",
-                  "mime_type": "VnpjjcDBksVFfXzQBwNN",
-                  "filename": "BBXxdlNfcrtUcwzqOjgv",
-                  "title": "VcjDgjUdBUccszSkHFhx",
-                  "snippet": "vFAEFJIffiNMdhKXPhXH"
-                }
-              ]
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "enriched",
-            "concept": "EnrichedRecord",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "SuRq3",
-            "data": {
-              "text": "## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 0,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [],
-        "subtree_inference_calls": 0,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": []
-      },
-      "execution_data": {
-        "compose_mode": "template",
-        "rendered_text": "## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>"
-      }
-    },
-    {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_9",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_5",
+      "path": "data_enrichment.batch_enrich/step_2/item_3",
       "kind": "controller",
       "pipe_code": "enrich_single",
       "pipe_type": "PipeSequence",
       "description": "Lookup details and format a single record",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.899012Z",
-        "ended_at": "2026-09-27T08:50:16.904645Z",
-        "duration": 0.005633
+        "started_at": "2026-12-09T19:34:30.305447Z",
+        "ended_at": "2026-12-09T19:34:30.326591Z",
+        "duration": 0.021144
       },
       "io": {
         "inputs": [
@@ -901,12 +414,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ-branch-2",
-            "data": {
-              "json_obj": {
-                "LkvPIbFGQMKpqahbGPTe": "a605"
-              }
-            },
+            "digest": "NyDbm-branch-2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -918,16 +427,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7pJ5S",
-            "data": {
-              "text": "## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>"
-            },
+            "digest": "GP422",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -953,18 +461,20 @@
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_10",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_6",
+      "path": "data_enrichment.batch_enrich/step_2/item_1/step_1",
       "kind": "operator",
       "pipe_code": "lookup_details",
       "pipe_type": "PipeSearch",
       "description": "Search for additional details about a record",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.899409Z",
-        "ended_at": "2026-09-27T08:50:16.902911Z",
-        "duration": 0.003502
+        "started_at": "2026-12-09T19:34:30.306213Z",
+        "ended_at": "2026-12-09T19:34:30.310170Z",
+        "duration": 0.003957
       },
       "io": {
         "inputs": [
@@ -974,12 +484,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ-branch-2",
-            "data": {
-              "json_obj": {
-                "LkvPIbFGQMKpqahbGPTe": "a605"
-              }
-            },
+            "digest": "NyDbm-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -991,42 +497,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dbgDR",
-            "data": {
-              "answer": "cpCgknUIgxPoRMSKYpJR",
-              "sources": [
-                {
-                  "url": "orUMIOUFdhWsGPiuKQnF",
-                  "public_url": "uvyllBoCQrFbTmVkpQyQ",
-                  "mime_type": "BLAOEYUCUPlpGlUUHyYJ",
-                  "filename": "xXIPyEUqQygLPLtuyWmx",
-                  "title": "OXzihApkJGISysFTdQsm",
-                  "snippet": "khBzkCKFXGXrkPKNNeBj"
-                },
-                {
-                  "url": "jDUHCdcwRQNQWDsJKGdV",
-                  "public_url": "FyLlfrKqMigZixenWVyw",
-                  "mime_type": "AeWNeSrwvpYelKtjqFJv",
-                  "filename": "EXkQnUMrrUoxUUSxdwRj",
-                  "title": "CclexcrpPuCwBpBDsCnG",
-                  "snippet": "LbBddbfVtqCfJPHXGEJg"
-                },
-                {
-                  "url": "jGCyIuPcCixVqLRPoele",
-                  "public_url": "wKhBdxKACeQHYkhscJlw",
-                  "mime_type": "KDycTvopaefdXErEAqjo",
-                  "filename": "yPKfGCeKMOsNqZtMRLgs",
-                  "title": "tIQsRQJcPOmYWRFKZQZD",
-                  "snippet": "XGvQSVHnsRolaOSdDjCk"
-                }
-              ]
-            },
+            "digest": "hz4Me",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1048,24 +527,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "Find more information about {\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}",
+        "rendered_query": "Find more information about {\n    \"fhPvRKfAUQccuTwuGDJt\": \"ece9d\"\n}",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_11",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_7",
+      "path": "data_enrichment.batch_enrich/step_2/item_2/step_1",
       "kind": "operator",
-      "pipe_code": "format_entry",
-      "pipe_type": "PipeCompose",
-      "description": "Format enriched record entry",
+      "pipe_code": "lookup_details",
+      "pipe_type": "PipeSearch",
+      "description": "Search for additional details about a record",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.903088Z",
-        "ended_at": "2026-09-27T08:50:16.904508Z",
-        "duration": 0.00142
+        "started_at": "2026-12-09T19:34:30.310552Z",
+        "ended_at": "2026-12-09T19:34:30.313945Z",
+        "duration": 0.003393
       },
       "io": {
         "inputs": [
@@ -1075,12 +556,152 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YtZJQ-branch-2",
-            "data": {
-              "json_obj": {
-                "LkvPIbFGQMKpqahbGPTe": "a605"
-              }
-            },
+            "digest": "NyDbm-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "search_result",
+            "concept": "SearchResult",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "2SnLP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "rendered_query": "Find more information about {\n    \"coYbZInaHRcEtQHUnwDY\": \"709a59c1\"\n}",
+        "resolved_model": "linkup-standard",
+        "is_structured_output": false
+      }
+    },
+    {
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_8",
+      "path": "data_enrichment.batch_enrich/step_2/item_3/step_1",
+      "kind": "operator",
+      "pipe_code": "lookup_details",
+      "pipe_type": "PipeSearch",
+      "description": "Search for additional details about a record",
+      "activity": null,
+      "domain_code": "data_enrichment",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:34:30.314297Z",
+        "ended_at": "2026-12-09T19:34:30.317740Z",
+        "duration": 0.003443
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "record",
+            "concept": "Record",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "NyDbm-branch-2",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "search_result",
+            "concept": "SearchResult",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "TgNc7",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "rendered_query": "Find more information about {\n    \"ZgzLhddIAMTdwMfIIbCr\": \"ff6cf5\"\n}",
+        "resolved_model": "linkup-standard",
+        "is_structured_output": false
+      }
+    },
+    {
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_9",
+      "path": "data_enrichment.batch_enrich/step_2/item_1/step_2",
+      "kind": "operator",
+      "pipe_code": "format_entry",
+      "pipe_type": "PipeCompose",
+      "description": "Format enriched record entry",
+      "activity": null,
+      "domain_code": "data_enrichment",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:34:30.318086Z",
+        "ended_at": "2026-12-09T19:34:30.320710Z",
+        "duration": 0.002624
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "record",
+            "concept": "Record",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "NyDbm-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1090,36 +711,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dbgDR",
-            "data": {
-              "answer": "cpCgknUIgxPoRMSKYpJR",
-              "sources": [
-                {
-                  "url": "orUMIOUFdhWsGPiuKQnF",
-                  "public_url": "uvyllBoCQrFbTmVkpQyQ",
-                  "mime_type": "BLAOEYUCUPlpGlUUHyYJ",
-                  "filename": "xXIPyEUqQygLPLtuyWmx",
-                  "title": "OXzihApkJGISysFTdQsm",
-                  "snippet": "khBzkCKFXGXrkPKNNeBj"
-                },
-                {
-                  "url": "jDUHCdcwRQNQWDsJKGdV",
-                  "public_url": "FyLlfrKqMigZixenWVyw",
-                  "mime_type": "AeWNeSrwvpYelKtjqFJv",
-                  "filename": "EXkQnUMrrUoxUUSxdwRj",
-                  "title": "CclexcrpPuCwBpBDsCnG",
-                  "snippet": "LbBddbfVtqCfJPHXGEJg"
-                },
-                {
-                  "url": "jGCyIuPcCixVqLRPoele",
-                  "public_url": "wKhBdxKACeQHYkhscJlw",
-                  "mime_type": "KDycTvopaefdXErEAqjo",
-                  "filename": "yPKfGCeKMOsNqZtMRLgs",
-                  "title": "tIQsRQJcPOmYWRFKZQZD",
-                  "snippet": "XGvQSVHnsRolaOSdDjCk"
-                }
-              ]
-            },
+            "digest": "hz4Me",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1131,16 +724,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7pJ5S",
-            "data": {
-              "text": "## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>"
-            },
+            "digest": "dfscd",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1163,22 +755,188 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>"
+        "rendered_text": "## Record\n<record>\n{\n    \"fhPvRKfAUQccuTwuGDJt\": \"ece9d\"\n}\n</record>\n\n### Additional Details\n<search_result>\neNYZBjdTPeVMTKWJtKGg\n\nSources:\n- hDWyajmGLaAnaJkmDJDx: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  bpXRorKSbptDsAoFNgQX\n- VqMYWzrUXvJUnjEdPTCG: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  tTetWexHBIgKapIxdHDM\n- dYwGSJtCsokcuVmyuGBJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  WVYqwjFUoHUyaQJPTyCO\n</search_result>"
       }
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_12",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_10",
+      "path": "data_enrichment.batch_enrich/step_2/item_2/step_2",
+      "kind": "operator",
+      "pipe_code": "format_entry",
+      "pipe_type": "PipeCompose",
+      "description": "Format enriched record entry",
+      "activity": null,
+      "domain_code": "data_enrichment",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:34:30.321119Z",
+        "ended_at": "2026-12-09T19:34:30.323475Z",
+        "duration": 0.002356
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "record",
+            "concept": "Record",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "NyDbm-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "search_result",
+            "concept": "SearchResult",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "2SnLP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "enriched",
+            "concept": "EnrichedRecord",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "oC4xH",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "compose_mode": "template",
+        "rendered_text": "## Record\n<record>\n{\n    \"coYbZInaHRcEtQHUnwDY\": \"709a59c1\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAwkfCWcGQgasyhGLOSAN\n\nSources:\n- rLQBbEBVbolaBXVMrhLX: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  KTSEzthhZGyodabDbCIF\n- uJiayuJXegydZloIVsWY: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eZpOtPCjRNtGmtPkOyVH\n- afaYaGZHnBgTdTPvWxtl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  EgnhEadrhsioEthoNCas\n</search_result>"
+      }
+    },
+    {
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_11",
+      "path": "data_enrichment.batch_enrich/step_2/item_3/step_2",
+      "kind": "operator",
+      "pipe_code": "format_entry",
+      "pipe_type": "PipeCompose",
+      "description": "Format enriched record entry",
+      "activity": null,
+      "domain_code": "data_enrichment",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:34:30.323863Z",
+        "ended_at": "2026-12-09T19:34:30.326273Z",
+        "duration": 0.00241
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "record",
+            "concept": "Record",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "NyDbm-branch-2",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "search_result",
+            "concept": "SearchResult",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "TgNc7",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "enriched",
+            "concept": "EnrichedRecord",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "GP422",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "compose_mode": "template",
+        "rendered_text": "## Record\n<record>\n{\n    \"ZgzLhddIAMTdwMfIIbCr\": \"ff6cf5\"\n}\n</record>\n\n### Additional Details\n<search_result>\nkbaGhkNLVegeiQHGOCXY\n\nSources:\n- YllpxkOvQiioJkjKQyeN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eznMHxjjiXWfilUdOtUv\n- lTCTeuxwugJrrxUGeTJw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hJtQAzFXTTpZcZKHaIiT\n- CjBmpCypJowGTXaJIbRO: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  oSezCXrrVrpfYTTHIdHT\n</search_result>"
+      }
+    },
+    {
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_12",
+      "path": "data_enrichment.batch_enrich/step_3",
       "kind": "operator",
       "pipe_code": "export_results",
       "pipe_type": "PipeCompose",
       "description": "Compile all enriched records into report",
+      "activity": null,
       "domain_code": "data_enrichment",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:16.905169Z",
-        "ended_at": "2026-09-27T08:50:16.906039Z",
-        "duration": 0.00087
+        "started_at": "2026-12-09T19:34:30.327734Z",
+        "ended_at": "2026-12-09T19:34:30.329841Z",
+        "duration": 0.002107
       },
       "io": {
         "inputs": [
@@ -1188,20 +946,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2CV4N",
-            "data": {
-              "items": [
-                {
-                  "text": "## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>"
-                },
-                {
-                  "text": "## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>"
-                },
-                {
-                  "text": "## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>"
-                }
-              ]
-            },
+            "digest": "Qd7q3",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1213,16 +959,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bNHco",
-            "data": {
-              "text": "# Enrichment Report\n\n<enriched_records>\n\n • item #1:\n\n## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>\n\n • item #2:\n\n## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>\n\n • item #3:\n\n## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>\n\n</enriched_records>"
-            },
+            "digest": "HKDR9",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1245,15 +990,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Enrichment Report\n\n<enriched_records>\n\n • item #1:\n\n## Record\n<record>\n{\n    \"JsadTSItIqlUVourTBsY\": \"0b\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAianvYZeAvWCXjsLuZSk\n\nSources:\n- WicYRqPtvHNiSLKdlOjF: JCLOaHmfrDFbKRSFpvpI\n  owwihoKoIRUcwzAGlSOy\n- OleXxkPoEEWJtuUmPMVx: lAPHsszbayBDWVpoBouc\n  IIpmAQxPfbOmSIeSdIuf\n- QSHBpHWrRAZyhZJMeWAX: eunGzLUPUvJDvIAVBWPw\n  VlbynFXEqHxinXjnMjjY\n</search_result>\n\n • item #2:\n\n## Record\n<record>\n{\n    \"ykDsFtMiAesuNsskogBE\": \"71729\"\n}\n</record>\n\n### Additional Details\n<search_result>\nqxVkyffmJmHLMJApliKm\n\nSources:\n- oQcAXvvFzmNyWbaQjBkK: dXqEDSSMCpgGFnQZCPeB\n  ZrvzbOwOaBPSVhOLprFy\n- IRgXeOsVZjqUzfyKCAql: VFHrIKotEekJpoXLXqfE\n  MvmOsCYmOyxMwshaVhNa\n- VcjDgjUdBUccszSkHFhx: magTpxPePAElJbdfjzCq\n  vFAEFJIffiNMdhKXPhXH\n</search_result>\n\n • item #3:\n\n## Record\n<record>\n{\n    \"LkvPIbFGQMKpqahbGPTe\": \"a605\"\n}\n</record>\n\n### Additional Details\n<search_result>\ncpCgknUIgxPoRMSKYpJR\n\nSources:\n- OXzihApkJGISysFTdQsm: orUMIOUFdhWsGPiuKQnF\n  khBzkCKFXGXrkPKNNeBj\n- CclexcrpPuCwBpBDsCnG: jDUHCdcwRQNQWDsJKGdV\n  LbBddbfVtqCfJPHXGEJg\n- tIQsRQJcPOmYWRFKZQZD: jGCyIuPcCixVqLRPoele\n  XGvQSVHnsRolaOSdDjCk\n</search_result>\n\n</enriched_records>"
+        "rendered_text": "# Enrichment Report\n\n<enriched_records>\n\n • item #1:\n\n## Record\n<record>\n{\n    \"fhPvRKfAUQccuTwuGDJt\": \"ece9d\"\n}\n</record>\n\n### Additional Details\n<search_result>\neNYZBjdTPeVMTKWJtKGg\n\nSources:\n- hDWyajmGLaAnaJkmDJDx: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  bpXRorKSbptDsAoFNgQX\n- VqMYWzrUXvJUnjEdPTCG: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  tTetWexHBIgKapIxdHDM\n- dYwGSJtCsokcuVmyuGBJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  WVYqwjFUoHUyaQJPTyCO\n</search_result>\n\n • item #2:\n\n## Record\n<record>\n{\n    \"coYbZInaHRcEtQHUnwDY\": \"709a59c1\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAwkfCWcGQgasyhGLOSAN\n\nSources:\n- rLQBbEBVbolaBXVMrhLX: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  KTSEzthhZGyodabDbCIF\n- uJiayuJXegydZloIVsWY: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eZpOtPCjRNtGmtPkOyVH\n- afaYaGZHnBgTdTPvWxtl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  EgnhEadrhsioEthoNCas\n</search_result>\n\n • item #3:\n\n## Record\n<record>\n{\n    \"ZgzLhddIAMTdwMfIIbCr\": \"ff6cf5\"\n}\n</record>\n\n### Additional Details\n<search_result>\nkbaGhkNLVegeiQHGOCXY\n\nSources:\n- YllpxkOvQiioJkjKQyeN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eznMHxjjiXWfilUdOtUv\n- lTCTeuxwugJrrxUGeTJw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hJtQAzFXTTpZcZKHaIiT\n- CjBmpCypJowGTXaJIbRO: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  oSezCXrrVrpfYTTHIdHT\n</search_result>\n\n</enriched_records>"
       }
     }
   ],
   "edges": [
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_0",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_0",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_1",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_0",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_0",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1262,9 +1007,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_1",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_0",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_1",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_0",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1273,9 +1018,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_2",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_3",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_2",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1284,9 +1029,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_3",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_3",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_4",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_3",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1295,9 +1040,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_4",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_3",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_5",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_4",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1306,9 +1051,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_5",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_6",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_5",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_3",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1317,9 +1062,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_6",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_6",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_7",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_6",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_4",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1328,9 +1073,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_7",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_6",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_8",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_7",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_5",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1339,9 +1084,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_8",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_9",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_8",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_3",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1350,9 +1095,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_9",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_9",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_10",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_9",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_4",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1361,9 +1106,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_10",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_9",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_11",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_10",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_5",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1372,9 +1117,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:edge_11",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_0",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_12",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:edge_11",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_0",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1383,9 +1128,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_0",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_1",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_0",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_1",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
       "kind": "data",
       "optional": false,
       "label": "records",
@@ -1394,9 +1139,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_1",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_4",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_5",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_1",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_6",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_9",
       "kind": "data",
       "optional": false,
       "label": "search_result",
@@ -1405,9 +1150,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_2",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_7",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_8",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_2",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_7",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_10",
       "kind": "data",
       "optional": false,
       "label": "search_result",
@@ -1416,9 +1161,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_3",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_10",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_11",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_3",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_8",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_11",
       "kind": "data",
       "optional": false,
       "label": "search_result",
@@ -1427,9 +1172,9 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_4",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_12",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_4",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_12",
       "kind": "data",
       "optional": false,
       "label": "enriched_records",
@@ -1438,135 +1183,135 @@
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_5",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_3",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_5",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_3",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-0",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-0",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_6",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_4",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_6",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-0",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-0",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_7",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_5",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_7",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_9",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-0",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-0",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_8",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_6",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_8",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_4",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-1",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-1",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_9",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_7",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_9",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_7",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-1",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-1",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_10",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_8",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_10",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_10",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-1",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-1",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_11",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_9",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_11",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_5",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-2",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-2",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_12",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_10",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_12",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_8",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-2",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-2",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_13",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_11",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_13",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_11",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "YtZJQ",
-      "target_stuff_digest": "YtZJQ-branch-2",
+      "source_stuff_digest": "NyDbm",
+      "target_stuff_digest": "NyDbm-branch-2",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_14",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_3",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_14",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_3",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "R6zFs",
-      "target_stuff_digest": "2CV4N",
+      "source_stuff_digest": "dfscd",
+      "target_stuff_digest": "Qd7q3",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_15",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_6",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_15",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_4",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "SuRq3",
-      "target_stuff_digest": "2CV4N",
+      "source_stuff_digest": "oC4xH",
+      "target_stuff_digest": "Qd7q3",
       "meta": {}
     },
     {
-      "id": "35496586-e33b-4ba8-b855-5cf64ab127b0:asm_edge_16",
-      "source": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_9",
-      "target": "35496586-e33b-4ba8-b855-5cf64ab127b0:node_2",
+      "id": "e3750f26-8609-4a1d-b81e-84b1e6844766:asm_edge_16",
+      "source": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_5",
+      "target": "e3750f26-8609-4a1d-b81e-84b1e6844766:node_2",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "7pJ5S",
-      "target_stuff_digest": "2CV4N",
+      "source_stuff_digest": "GP422",
+      "target_stuff_digest": "Qd7q3",
       "meta": {}
     }
   ],
@@ -1637,6 +1382,9 @@
       "code": "batch_enrich",
       "domain_code": "data_enrichment",
       "description": "Load records, batch-enrich each, then export",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -1647,7 +1395,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1659,7 +1409,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1674,7 +1426,8 @@
           "output_multiplicity": true,
           "batch_params": {
             "input_list_stuff_name": "records",
-            "input_item_stuff_name": "record"
+            "input_item_stuff_name": "record",
+            "batch_over_path": null
           }
         },
         {
@@ -1691,6 +1444,9 @@
       "code": "load_records",
       "domain_code": "data_enrichment",
       "description": "Extract structured records from document",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -1701,7 +1457,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1713,7 +1471,9 @@
           "refines": "native.JSON"
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1727,7 +1487,8 @@
         "user_document_references": [
           {
             "variable_path": "document",
-            "kind": "direct"
+            "kind": "direct",
+            "is_optional": false
           }
         ],
         "system_image_references": null,
@@ -1746,6 +1507,9 @@
       "code": "enrich_single_batch",
       "domain_code": "data_enrichment",
       "description": "Batch processing for data_enrichment.enrich_single",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "records": {
           "concept": {
@@ -1756,7 +1520,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1768,12 +1534,15 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "branch_pipe_code": "data_enrichment.enrich_single",
       "batch_params": {
         "input_list_stuff_name": "records",
-        "input_item_stuff_name": "record"
+        "input_item_stuff_name": "record",
+        "batch_over_path": null
       }
     },
     "data_enrichment.enrich_single": {
@@ -1782,6 +1551,9 @@
       "code": "enrich_single",
       "domain_code": "data_enrichment",
       "description": "Lookup details and format a single record",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "record": {
           "concept": {
@@ -1792,7 +1564,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1804,7 +1578,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1827,6 +1603,9 @@
       "code": "lookup_details",
       "domain_code": "data_enrichment",
       "description": "Search for additional details about a record",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "record": {
           "concept": {
@@ -1837,7 +1616,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1849,7 +1630,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1872,6 +1655,9 @@
       "code": "format_entry",
       "domain_code": "data_enrichment",
       "description": "Format enriched record entry",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "record": {
           "concept": {
@@ -1882,7 +1668,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "search_result": {
           "concept": {
@@ -1893,7 +1681,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1905,9 +1695,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "## Record\n@record\n\n### Additional Details\n@search_result\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1919,6 +1712,9 @@
       "code": "export_results",
       "domain_code": "data_enrichment",
       "description": "Compile all enriched records into report",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "enriched_records": {
           "concept": {
@@ -1929,7 +1725,9 @@
             "refines": "native.Text"
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1941,9 +1739,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Enrichment Report\n\n@enriched_records\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1961,14 +1762,71 @@
         "description": "Report of all enriched records",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "data_enrichment__EnrichmentReport",
         "type": "object"
       }
@@ -2070,15 +1928,72 @@
         "description": "A data record to enrich",
         "properties": {
           "json_obj": {
-            "additionalProperties": true,
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The JSON object",
-            "title": "Json Obj",
-            "type": "object"
+            "title": "Json Obj"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored JSON object's serialized form, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored JSON object: application/json",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "json_obj"
-        ],
         "title": "data_enrichment__Record",
         "type": "object"
       }
@@ -2093,14 +2008,71 @@
         "description": "A record enriched with details",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "data_enrichment__EnrichedRecord",
         "type": "object"
       }
@@ -2216,6 +2188,162 @@
         "title": "SearchResultContent",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "CYMdv": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "aYOwdLvmWVZkmFeOkVmj",
+      "mime_type": "JIwAkVBPQufIOBwZOlkr",
+      "filename": "pvxjrWfAvHDZwaXVPNzj",
+      "title": "zBIdfnExgshBWqlQgwLY",
+      "snippet": "PSFOHSJYDhHiUHyfMJni"
+    },
+    "NyDbm": {
+      "items": [
+        {
+          "json_obj": {
+            "fhPvRKfAUQccuTwuGDJt": "ece9d"
+          }
+        },
+        {
+          "json_obj": {
+            "coYbZInaHRcEtQHUnwDY": "709a59c1"
+          }
+        },
+        {
+          "json_obj": {
+            "ZgzLhddIAMTdwMfIIbCr": "ff6cf5"
+          }
+        }
+      ]
+    },
+    "NyDbm-branch-0": {
+      "json_obj": {
+        "fhPvRKfAUQccuTwuGDJt": "ece9d"
+      }
+    },
+    "NyDbm-branch-1": {
+      "json_obj": {
+        "coYbZInaHRcEtQHUnwDY": "709a59c1"
+      }
+    },
+    "NyDbm-branch-2": {
+      "json_obj": {
+        "ZgzLhddIAMTdwMfIIbCr": "ff6cf5"
+      }
+    },
+    "hz4Me": {
+      "answer": "eNYZBjdTPeVMTKWJtKGg",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "MWeHaRbaEnKPGywahnTI",
+          "mime_type": "SbtUaCyKZpdLsfCSmXzw",
+          "filename": "pNGlfmNVtMUPOMKJdfCa",
+          "title": "hDWyajmGLaAnaJkmDJDx",
+          "snippet": "bpXRorKSbptDsAoFNgQX"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "uASUtjiFxzNiFwwcuWTO",
+          "mime_type": "mHqCzSGenWDnATReabAD",
+          "filename": "YEdYOGxoWBKguQeLaCuC",
+          "title": "VqMYWzrUXvJUnjEdPTCG",
+          "snippet": "tTetWexHBIgKapIxdHDM"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "ImUulBmlldWpPsnITdPP",
+          "mime_type": "GcuboEVWialDAtGSBmBP",
+          "filename": "wyimHHrlLzktMeRyfWym",
+          "title": "dYwGSJtCsokcuVmyuGBJ",
+          "snippet": "WVYqwjFUoHUyaQJPTyCO"
+        }
+      ]
+    },
+    "2SnLP": {
+      "answer": "AwkfCWcGQgasyhGLOSAN",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "GhWZpRdgNhfBVhXaRKid",
+          "mime_type": "hCTtstXCWAzaMZysZDBa",
+          "filename": "yvVYLPckndcBcpHkUudQ",
+          "title": "rLQBbEBVbolaBXVMrhLX",
+          "snippet": "KTSEzthhZGyodabDbCIF"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "CJkqfigWSYpjDJDOKbqO",
+          "mime_type": "QMSEHuvLYavybhdipQod",
+          "filename": "pOplGtqiUkIDchOtVCge",
+          "title": "uJiayuJXegydZloIVsWY",
+          "snippet": "eZpOtPCjRNtGmtPkOyVH"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "rwmJrkIPudUuWVfJbEVl",
+          "mime_type": "DTWeNWMKXnfcGqNTzQZw",
+          "filename": "ddhqtTQOGCKAKepBbOzy",
+          "title": "afaYaGZHnBgTdTPvWxtl",
+          "snippet": "EgnhEadrhsioEthoNCas"
+        }
+      ]
+    },
+    "TgNc7": {
+      "answer": "kbaGhkNLVegeiQHGOCXY",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "xbRfpbFkhbyMJXHtNIGU",
+          "mime_type": "hYKoGbYjenCEbWbtHkxV",
+          "filename": "vBqDKyudelENdtHtKcET",
+          "title": "YllpxkOvQiioJkjKQyeN",
+          "snippet": "eznMHxjjiXWfilUdOtUv"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "JSRtBjQNiiJvXRouAWFi",
+          "mime_type": "znZvmVVSaMexcYcMIYbE",
+          "filename": "UFVjmNqnZKvfknPyAovL",
+          "title": "lTCTeuxwugJrrxUGeTJw",
+          "snippet": "hJtQAzFXTTpZcZKHaIiT"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "MGuheUdSnwZtDGnYjoHS",
+          "mime_type": "ElbIPTsuwbYijTbOfrzf",
+          "filename": "uBwZExKdgtarkgwxOJIY",
+          "title": "CjBmpCypJowGTXaJIbRO",
+          "snippet": "oSezCXrrVrpfYTTHIdHT"
+        }
+      ]
+    },
+    "dfscd": {
+      "text": "## Record\n<record>\n{\n    \"fhPvRKfAUQccuTwuGDJt\": \"ece9d\"\n}\n</record>\n\n### Additional Details\n<search_result>\neNYZBjdTPeVMTKWJtKGg\n\nSources:\n- hDWyajmGLaAnaJkmDJDx: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  bpXRorKSbptDsAoFNgQX\n- VqMYWzrUXvJUnjEdPTCG: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  tTetWexHBIgKapIxdHDM\n- dYwGSJtCsokcuVmyuGBJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  WVYqwjFUoHUyaQJPTyCO\n</search_result>"
+    },
+    "oC4xH": {
+      "text": "## Record\n<record>\n{\n    \"coYbZInaHRcEtQHUnwDY\": \"709a59c1\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAwkfCWcGQgasyhGLOSAN\n\nSources:\n- rLQBbEBVbolaBXVMrhLX: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  KTSEzthhZGyodabDbCIF\n- uJiayuJXegydZloIVsWY: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eZpOtPCjRNtGmtPkOyVH\n- afaYaGZHnBgTdTPvWxtl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  EgnhEadrhsioEthoNCas\n</search_result>"
+    },
+    "GP422": {
+      "text": "## Record\n<record>\n{\n    \"ZgzLhddIAMTdwMfIIbCr\": \"ff6cf5\"\n}\n</record>\n\n### Additional Details\n<search_result>\nkbaGhkNLVegeiQHGOCXY\n\nSources:\n- YllpxkOvQiioJkjKQyeN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eznMHxjjiXWfilUdOtUv\n- lTCTeuxwugJrrxUGeTJw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hJtQAzFXTTpZcZKHaIiT\n- CjBmpCypJowGTXaJIbRO: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  oSezCXrrVrpfYTTHIdHT\n</search_result>"
+    },
+    "Qd7q3": {
+      "items": [
+        {
+          "text": "## Record\n<record>\n{\n    \"fhPvRKfAUQccuTwuGDJt\": \"ece9d\"\n}\n</record>\n\n### Additional Details\n<search_result>\neNYZBjdTPeVMTKWJtKGg\n\nSources:\n- hDWyajmGLaAnaJkmDJDx: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  bpXRorKSbptDsAoFNgQX\n- VqMYWzrUXvJUnjEdPTCG: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  tTetWexHBIgKapIxdHDM\n- dYwGSJtCsokcuVmyuGBJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  WVYqwjFUoHUyaQJPTyCO\n</search_result>"
+        },
+        {
+          "text": "## Record\n<record>\n{\n    \"coYbZInaHRcEtQHUnwDY\": \"709a59c1\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAwkfCWcGQgasyhGLOSAN\n\nSources:\n- rLQBbEBVbolaBXVMrhLX: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  KTSEzthhZGyodabDbCIF\n- uJiayuJXegydZloIVsWY: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eZpOtPCjRNtGmtPkOyVH\n- afaYaGZHnBgTdTPvWxtl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  EgnhEadrhsioEthoNCas\n</search_result>"
+        },
+        {
+          "text": "## Record\n<record>\n{\n    \"ZgzLhddIAMTdwMfIIbCr\": \"ff6cf5\"\n}\n</record>\n\n### Additional Details\n<search_result>\nkbaGhkNLVegeiQHGOCXY\n\nSources:\n- YllpxkOvQiioJkjKQyeN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eznMHxjjiXWfilUdOtUv\n- lTCTeuxwugJrrxUGeTJw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hJtQAzFXTTpZcZKHaIiT\n- CjBmpCypJowGTXaJIbRO: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  oSezCXrrVrpfYTTHIdHT\n</search_result>"
+        }
+      ]
+    },
+    "HKDR9": {
+      "text": "# Enrichment Report\n\n<enriched_records>\n\n • item #1:\n\n## Record\n<record>\n{\n    \"fhPvRKfAUQccuTwuGDJt\": \"ece9d\"\n}\n</record>\n\n### Additional Details\n<search_result>\neNYZBjdTPeVMTKWJtKGg\n\nSources:\n- hDWyajmGLaAnaJkmDJDx: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  bpXRorKSbptDsAoFNgQX\n- VqMYWzrUXvJUnjEdPTCG: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  tTetWexHBIgKapIxdHDM\n- dYwGSJtCsokcuVmyuGBJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  WVYqwjFUoHUyaQJPTyCO\n</search_result>\n\n • item #2:\n\n## Record\n<record>\n{\n    \"coYbZInaHRcEtQHUnwDY\": \"709a59c1\"\n}\n</record>\n\n### Additional Details\n<search_result>\nAwkfCWcGQgasyhGLOSAN\n\nSources:\n- rLQBbEBVbolaBXVMrhLX: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  KTSEzthhZGyodabDbCIF\n- uJiayuJXegydZloIVsWY: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eZpOtPCjRNtGmtPkOyVH\n- afaYaGZHnBgTdTPvWxtl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  EgnhEadrhsioEthoNCas\n</search_result>\n\n • item #3:\n\n## Record\n<record>\n{\n    \"ZgzLhddIAMTdwMfIIbCr\": \"ff6cf5\"\n}\n</record>\n\n### Additional Details\n<search_result>\nkbaGhkNLVegeiQHGOCXY\n\nSources:\n- YllpxkOvQiioJkjKQyeN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eznMHxjjiXWfilUdOtUv\n- lTCTeuxwugJrrxUGeTJw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hJtQAzFXTTpZcZKHaIiT\n- CjBmpCypJowGTXaJIbRO: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  oSezCXrrVrpfYTTHIdHT\n</search_result>\n\n</enriched_records>"
     }
   }
 }

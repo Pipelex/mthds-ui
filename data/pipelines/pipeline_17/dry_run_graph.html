@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "504283ad-e708-4c0b-9caa-e37521fe2d10",
-  "created_at": "2026-09-27T08:50:42.180976Z",
+  "graph_id": "99731854-b2be-4766-bae8-ccfe5f21c9a7",
+  "created_at": "2026-12-09T19:34:53.350454Z",
   "pipeline_ref": {
     "domain": "email_management",
     "main_pipe": "email_triage",
@@ -28,18 +28,20 @@
   },
   "nodes": [
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_0",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_0",
+      "path": "email_management.email_triage",
       "kind": "controller",
       "pipe_code": "email_triage",
       "pipe_type": "PipeSequence",
       "description": "Search inbox, classify, and route to action",
+      "activity": null,
       "domain_code": "email_management",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:42.180976Z",
-        "ended_at": "2026-09-27T08:50:42.193921Z",
-        "duration": 0.012945
+        "started_at": "2026-12-09T19:34:53.350454Z",
+        "ended_at": "2026-12-09T19:34:53.368233Z",
+        "duration": 0.017779
       },
       "io": {
         "inputs": [
@@ -49,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LanAH",
+            "digest": "ZYW3m",
             "data": {
-              "text": "drqpbAjVgsOVOEebmVVy"
+              "text": "ZkqNloBfXrUUUKHpejwC"
             },
             "multiplicity": null,
             "extra": {}
@@ -64,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ACmuc",
+            "digest": "L8V2e",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Generate a professional auto-reply digest for this email:\n\nSubject: AyOeIHFpmYidRmWHiNLy\nSummary: fXmvbHddUlqWhHpCtvHn\n    "
+              "text": "FLAGGED FOR REVIEW: aDfYbrmPBzaOtwPoUTLG - MORPLoxgTtdtXfbdNhcN"
             },
             "multiplicity": null,
             "extra": {}
@@ -74,6 +76,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -108,18 +111,20 @@
       }
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_1",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_1",
+      "path": "email_management.email_triage/step_1",
       "kind": "operator",
       "pipe_code": "search_inbox",
       "pipe_type": "PipeSearch",
       "description": "Search email inbox",
+      "activity": null,
       "domain_code": "email_management",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:42.182066Z",
-        "ended_at": "2026-09-27T08:50:42.186080Z",
-        "duration": 0.004014
+        "started_at": "2026-12-09T19:34:53.352115Z",
+        "ended_at": "2026-12-09T19:34:53.358213Z",
+        "duration": 0.006098
       },
       "io": {
         "inputs": [
@@ -129,10 +134,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LanAH",
-            "data": {
-              "text": "drqpbAjVgsOVOEebmVVy"
-            },
+            "digest": "ZYW3m",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -144,33 +147,33 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "A9bqM",
+            "digest": "UtzkD",
             "data": {
-              "answer": "TmLxkHVOZVbHxlUSAfQG",
+              "answer": "xFqeCojBairFWQduRqPY",
               "sources": [
                 {
-                  "url": "sYjvRMjnEOwfdYxdXZIW",
-                  "public_url": "iZxxerRVtwTmCWnRtoUH",
-                  "mime_type": "GttLZuwunTLBFZjPfsbH",
-                  "filename": "GjDbhtpYklaOwGXgDFlg",
-                  "title": "rAhwdBzLXnzfCtRPNSsF",
-                  "snippet": "bSpbqqfiYGlYKvIohKtB"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "DaYcvEeFaKLupDmxzFGD",
+                  "mime_type": "FcPVJCfZDLiqvzoycKKn",
+                  "filename": "BikdFkCkhmSKHrMVgknH",
+                  "title": "ebSBbaClEtvtHvMiiXVn",
+                  "snippet": "UspAcqsrNnpFLqFTRKEI"
                 },
                 {
-                  "url": "CrpWMCftWjyXMPFQlwek",
-                  "public_url": "wsoGZDSqezuikTpLtFpW",
-                  "mime_type": "lbrWYkqKtiPpUCXySfWe",
-                  "filename": "XjOTdspooSgAJLXCVlND",
-                  "title": "NsytpLWmxVRKFyVabxSJ",
-                  "snippet": "QCAEZBVuknayKQPRajuS"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "gALXdJcWJPEfYBMkQFga",
+                  "mime_type": "IVCcHGPGtIiunLYFdxGz",
+                  "filename": "SFoTeaQVIUPIKJvqyvfo",
+                  "title": "fdupPcoMHoDrFYtnWIzN",
+                  "snippet": "JueDZmtXkYgTvPZcEQQI"
                 },
                 {
-                  "url": "hmLYnxFxswiTzogignRZ",
-                  "public_url": "xbfMurAEIeFouLBdQZQC",
-                  "mime_type": "FQuLilUUjprrLTpPKCWT",
-                  "filename": "NycPbXzdBMPZntVMIwIp",
-                  "title": "syDjlUdpKmoVDrbywNNl",
-                  "snippet": "vgKGDJPdRvAauMfzBsqJ"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "tFtzFUFOxyKPRFbGINvr",
+                  "mime_type": "lBMkeFYGiWLlDbijTVEr",
+                  "filename": "tWRVbiHMDtFXfqdpbaKQ",
+                  "title": "hdQVCFPJYYzZOrBqPeYa",
+                  "snippet": "VyMFwuZZWPbjRUuVjmHu"
                 }
               ]
             },
@@ -180,6 +183,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -201,24 +205,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "Recent emails about: drqpbAjVgsOVOEebmVVy",
+        "rendered_query": "Recent emails about: ZkqNloBfXrUUUKHpejwC",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_2",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_2",
+      "path": "email_management.email_triage/step_2",
       "kind": "operator",
       "pipe_code": "classify_email",
       "pipe_type": "PipeLLM",
       "description": "Classify email priority",
+      "activity": null,
       "domain_code": "email_management",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:42.186400Z",
-        "ended_at": "2026-09-27T08:50:42.189306Z",
-        "duration": 0.002906
+        "started_at": "2026-12-09T19:34:53.358609Z",
+        "ended_at": "2026-12-09T19:34:53.362248Z",
+        "duration": 0.003639
       },
       "io": {
         "inputs": [
@@ -228,36 +234,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "A9bqM",
-            "data": {
-              "answer": "TmLxkHVOZVbHxlUSAfQG",
-              "sources": [
-                {
-                  "url": "sYjvRMjnEOwfdYxdXZIW",
-                  "public_url": "iZxxerRVtwTmCWnRtoUH",
-                  "mime_type": "GttLZuwunTLBFZjPfsbH",
-                  "filename": "GjDbhtpYklaOwGXgDFlg",
-                  "title": "rAhwdBzLXnzfCtRPNSsF",
-                  "snippet": "bSpbqqfiYGlYKvIohKtB"
-                },
-                {
-                  "url": "CrpWMCftWjyXMPFQlwek",
-                  "public_url": "wsoGZDSqezuikTpLtFpW",
-                  "mime_type": "lbrWYkqKtiPpUCXySfWe",
-                  "filename": "XjOTdspooSgAJLXCVlND",
-                  "title": "NsytpLWmxVRKFyVabxSJ",
-                  "snippet": "QCAEZBVuknayKQPRajuS"
-                },
-                {
-                  "url": "hmLYnxFxswiTzogignRZ",
-                  "public_url": "xbfMurAEIeFouLBdQZQC",
-                  "mime_type": "FQuLilUUjprrLTpPKCWT",
-                  "filename": "NycPbXzdBMPZntVMIwIp",
-                  "title": "syDjlUdpKmoVDrbywNNl",
-                  "snippet": "vgKGDJPdRvAauMfzBsqJ"
-                }
-              ]
-            },
+            "digest": "UtzkD",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -269,11 +247,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "o3k77",
+            "digest": "EwhAj",
             "data": {
-              "subject": "AyOeIHFpmYidRmWHiNLy",
-              "priority": "auto_reply",
-              "summary": "fXmvbHddUlqWhHpCtvHn"
+              "subject": "aDfYbrmPBzaOtwPoUTLG",
+              "priority": "needs_review",
+              "summary": "MORPLoxgTtdtXfbdNhcN"
             },
             "multiplicity": null,
             "extra": {}
@@ -281,6 +259,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -320,27 +299,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Classify this email by priority (auto_reply or needs_review):\n\n\u003csearch_result>\nTmLxkHVOZVbHxlUSAfQG\n\nSources:\n- rAhwdBzLXnzfCtRPNSsF: sYjvRMjnEOwfdYxdXZIW\n  bSpbqqfiYGlYKvIohKtB\n- NsytpLWmxVRKFyVabxSJ: CrpWMCftWjyXMPFQlwek\n  QCAEZBVuknayKQPRajuS\n- syDjlUdpKmoVDrbywNNl: hmLYnxFxswiTzogignRZ\n  vgKGDJPdRvAauMfzBsqJ\n\u003c/search_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass email_management__EmailClassification(StructuredContent):\n    \"\"\"Classified email with priority\"\"\"\n    subject: str  # Email subject\n    priority: Literal[\n        \"auto_reply\",\n        \"needs_review\",\n    ]  # Priority level\n    summary: str  # Brief summary of the email\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Classify this email by priority (auto_reply or needs_review):\n\n\u003csearch_result>\nxFqeCojBairFWQduRqPY\n\nSources:\n- ebSBbaClEtvtHvMiiXVn: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  UspAcqsrNnpFLqFTRKEI\n- fdupPcoMHoDrFYtnWIzN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  JueDZmtXkYgTvPZcEQQI\n- hdQVCFPJYYzZOrBqPeYa: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  VyMFwuZZWPbjRUuVjmHu\n\u003c/search_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass email_management__EmailClassification(StructuredContent):\n    \"\"\"Classified email with priority\"\"\"\n    subject: str  # Email subject\n    priority: Literal[\n        \"auto_reply\",\n        \"needs_review\",\n    ]  # Priority level\n    summary: str  # Brief summary of the email\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_3",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_3",
+      "path": "email_management.email_triage/step_3",
       "kind": "controller",
       "pipe_code": "route_email",
       "pipe_type": "PipeCondition",
       "description": "Route email based on classification",
+      "activity": null,
       "domain_code": "email_management",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:42.189393Z",
-        "ended_at": "2026-09-27T08:50:42.193756Z",
-        "duration": 0.004363
+        "started_at": "2026-12-09T19:34:53.362477Z",
+        "ended_at": "2026-12-09T19:34:53.367958Z",
+        "duration": 0.005481
       },
       "io": {
         "inputs": [
@@ -350,12 +331,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "o3k77",
-            "data": {
-              "subject": "AyOeIHFpmYidRmWHiNLy",
-              "priority": "auto_reply",
-              "summary": "fXmvbHddUlqWhHpCtvHn"
-            },
+            "digest": "EwhAj",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -367,16 +344,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ACmuc",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Generate a professional auto-reply digest for this email:\n\nSubject: AyOeIHFpmYidRmWHiNLy\nSummary: fXmvbHddUlqWhHpCtvHn\n    "
-            },
+            "digest": "L8V2e",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -412,92 +388,20 @@
       }
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_4",
-      "kind": "operator",
-      "pipe_code": "flag_for_review",
-      "pipe_type": "PipeCompose",
-      "description": "Flag email for human review",
-      "domain_code": "email_management",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:50:42.190288Z",
-        "ended_at": "2026-09-27T08:50:42.191561Z",
-        "duration": 0.001273
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "classified",
-            "concept": "EmailClassification",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "o3k77",
-            "data": {
-              "subject": "AyOeIHFpmYidRmWHiNLy",
-              "priority": "auto_reply",
-              "summary": "fXmvbHddUlqWhHpCtvHn"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "digest",
-            "concept": "InboxDigest",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "4roF9",
-            "data": {
-              "text": "FLAGGED FOR REVIEW: AyOeIHFpmYidRmWHiNLy - fXmvbHddUlqWhHpCtvHn"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 0,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [],
-        "subtree_inference_calls": 0,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": []
-      },
-      "execution_data": {
-        "compose_mode": "template",
-        "rendered_text": "FLAGGED FOR REVIEW: AyOeIHFpmYidRmWHiNLy - fXmvbHddUlqWhHpCtvHn"
-      }
-    },
-    {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_5",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_4",
+      "path": "email_management.email_triage/step_3/outcome_auto_reply",
       "kind": "operator",
       "pipe_code": "generate_auto_reply",
       "pipe_type": "PipeLLM",
       "description": "Generate automatic reply",
+      "activity": null,
       "domain_code": "email_management",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:42.191594Z",
-        "ended_at": "2026-09-27T08:50:42.193582Z",
-        "duration": 0.001988
+        "started_at": "2026-12-09T19:34:53.363672Z",
+        "ended_at": "2026-12-09T19:34:53.365970Z",
+        "duration": 0.002298
       },
       "io": {
         "inputs": [
@@ -507,12 +411,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "o3k77",
-            "data": {
-              "subject": "AyOeIHFpmYidRmWHiNLy",
-              "priority": "auto_reply",
-              "summary": "fXmvbHddUlqWhHpCtvHn"
-            },
+            "digest": "EwhAj",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -524,16 +424,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ACmuc",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Generate a professional auto-reply digest for this email:\n\nSubject: AyOeIHFpmYidRmWHiNLy\nSummary: fXmvbHddUlqWhHpCtvHn\n    "
-            },
+            "digest": "L8V2e",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -573,20 +472,91 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Generate a professional auto-reply digest for this email:\n\nSubject: AyOeIHFpmYidRmWHiNLy\nSummary: fXmvbHddUlqWhHpCtvHn",
+        "rendered_user_prompt": "Generate a professional auto-reply digest for this email:\n\nSubject: aDfYbrmPBzaOtwPoUTLG\nSummary: MORPLoxgTtdtXfbdNhcN",
         "structuring_path": "text"
+      }
+    },
+    {
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_5",
+      "path": "email_management.email_triage/step_3/outcome_needs_review",
+      "kind": "operator",
+      "pipe_code": "flag_for_review",
+      "pipe_type": "PipeCompose",
+      "description": "Flag email for human review",
+      "activity": null,
+      "domain_code": "email_management",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:34:53.366074Z",
+        "ended_at": "2026-12-09T19:34:53.367598Z",
+        "duration": 0.001524
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "classified",
+            "concept": "EmailClassification",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "EwhAj",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "digest",
+            "concept": "InboxDigest",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "L8V2e",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "compose_mode": "template",
+        "rendered_text": "FLAGGED FOR REVIEW: aDfYbrmPBzaOtwPoUTLG - MORPLoxgTtdtXfbdNhcN"
       }
     }
   ],
   "edges": [
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:edge_0",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_0",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_1",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:edge_0",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_0",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -595,9 +565,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:edge_1",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_0",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_2",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:edge_1",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_0",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -606,9 +576,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:edge_2",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_0",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_3",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:edge_2",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_0",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -617,9 +587,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:edge_3",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_3",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_4",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:edge_3",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_3",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -628,9 +598,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:edge_4",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_3",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_5",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:edge_4",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_3",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -639,9 +609,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:asm_edge_0",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_1",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_2",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:asm_edge_0",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_1",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_2",
       "kind": "data",
       "optional": false,
       "label": "search_result",
@@ -650,9 +620,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:asm_edge_1",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_2",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_3",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:asm_edge_1",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_2",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_3",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -661,9 +631,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:asm_edge_2",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_2",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_4",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:asm_edge_2",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_2",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_4",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -672,9 +642,9 @@
       "meta": {}
     },
     {
-      "id": "504283ad-e708-4c0b-9caa-e37521fe2d10:asm_edge_3",
-      "source": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_2",
-      "target": "504283ad-e708-4c0b-9caa-e37521fe2d10:node_5",
+      "id": "99731854-b2be-4766-bae8-ccfe5f21c9a7:asm_edge_3",
+      "source": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_2",
+      "target": "99731854-b2be-4766-bae8-ccfe5f21c9a7:node_5",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -750,6 +720,9 @@
       "code": "email_triage",
       "domain_code": "email_management",
       "description": "Search inbox, classify, and route to action",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query": {
           "concept": {
@@ -760,7 +733,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -772,7 +747,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -801,6 +778,9 @@
       "code": "search_inbox",
       "domain_code": "email_management",
       "description": "Search email inbox",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query": {
           "concept": {
@@ -811,7 +791,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -823,7 +805,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -846,6 +830,9 @@
       "code": "classify_email",
       "domain_code": "email_management",
       "description": "Classify email priority",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "search_result": {
           "concept": {
@@ -856,7 +843,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -868,7 +857,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -896,6 +887,9 @@
       "code": "route_email",
       "domain_code": "email_management",
       "description": "Route email based on classification",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -906,7 +900,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -918,51 +914,20 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "expression": "{{ classified.priority }}",
+      "expression_field": "expression",
       "outcome_map": {
         "auto_reply": "email_management.generate_auto_reply",
         "needs_review": "email_management.flag_for_review"
       },
       "default_outcome": "email_management.flag_for_review",
+      "outcome_words": {},
+      "default_outcome_words": null,
       "add_alias_from_expression_to": null
-    },
-    "email_management.flag_for_review": {
-      "pipe_category": "PipeOperator",
-      "type": "PipeCompose",
-      "code": "flag_for_review",
-      "domain_code": "email_management",
-      "description": "Flag email for human review",
-      "inputs": {
-        "classified": {
-          "concept": {
-            "code": "EmailClassification",
-            "domain_code": "email_management",
-            "description": "Classified email with priority",
-            "structure_class_name": "email_management__EmailClassification",
-            "refines": null
-          },
-          "multiplicity": null,
-          "presence": "plain"
-        }
-      },
-      "output": {
-        "concept": {
-          "code": "InboxDigest",
-          "domain_code": "email_management",
-          "description": "Summary digest of inbox processing",
-          "structure_class_name": "email_management__InboxDigest",
-          "refines": "native.Text"
-        },
-        "multiplicity": null,
-        "presence": "plain"
-      },
-      "template": "FLAGGED FOR REVIEW: $classified.subject - $classified.summary",
-      "templating_style": null,
-      "category": "basic",
-      "extra_context": null,
-      "construct_blueprint": null
     },
     "email_management.generate_auto_reply": {
       "pipe_category": "PipeOperator",
@@ -970,6 +935,9 @@
       "code": "generate_auto_reply",
       "domain_code": "email_management",
       "description": "Generate automatic reply",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -980,7 +948,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -992,7 +962,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1013,6 +985,50 @@
       },
       "output_multiplicity": null,
       "templating_style": null
+    },
+    "email_management.flag_for_review": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeCompose",
+      "code": "flag_for_review",
+      "domain_code": "email_management",
+      "description": "Flag email for human review",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "classified": {
+          "concept": {
+            "code": "EmailClassification",
+            "domain_code": "email_management",
+            "description": "Classified email with priority",
+            "structure_class_name": "email_management__EmailClassification",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "InboxDigest",
+          "domain_code": "email_management",
+          "description": "Summary digest of inbox processing",
+          "structure_class_name": "email_management__InboxDigest",
+          "refines": "native.Text"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "template": "FLAGGED FOR REVIEW: $classified.subject - $classified.summary",
+      "template_field": "template",
+      "templating_style": null,
+      "category": "basic",
+      "extra_context": null,
+      "construct_blueprint": null
     }
   },
   "concept_registry": {
@@ -1026,14 +1042,71 @@
         "description": "Summary digest of inbox processing",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "email_management__InboxDigest",
         "type": "object"
       }
@@ -1048,14 +1121,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1208,6 +1338,18 @@
         ],
         "title": "email_management__EmailClassification",
         "type": "object"
+      },
+      "fields": {
+        "priority": {
+          "choices": [
+            {
+              "value": "auto_reply"
+            },
+            {
+              "value": "needs_review"
+            }
+          ]
+        }
       }
     }
   }

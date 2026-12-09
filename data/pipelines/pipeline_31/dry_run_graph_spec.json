@@ -1,6 +1,6 @@
 {
-  "graph_id": "9823bc27-906c-4c09-bdb7-2ef22163bff3",
-  "created_at": "2026-09-27T08:51:41.282884Z",
+  "graph_id": "d584fa97-123a-4539-a909-dda2263b2810",
+  "created_at": "2026-12-09T19:35:46.259098Z",
   "pipeline_ref": {
     "domain": "rfp_qualification",
     "main_pipe": "qualify_rfp",
@@ -8,54 +8,42 @@
   },
   "nodes": [
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_0",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_0",
+      "path": "rfp_qualification.qualify_rfp",
       "kind": "controller",
       "pipe_code": "qualify_rfp",
       "pipe_type": "PipeSequence",
       "description": "End-to-end RFP qualification pipeline: extract documents, parse requirements, assess each against capabilities, build a qualification matrix, and generate an executive summary.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.282884Z",
-        "ended_at": "2026-09-27T08:51:41.328130Z",
-        "duration": 0.045246
+        "started_at": "2026-12-09T19:35:46.259098Z",
+        "ended_at": "2026-12-09T19:35:46.310769Z",
+        "duration": 0.051671
       },
       "io": {
         "inputs": [
           {
             "name": "rfp",
             "concept": "Document",
-            "content_type": "umBSqLTbjGpJDymawyER",
+            "content_type": "ULKgvtEEwMcFjuxMdblS",
             "preview": null,
             "size": null,
-            "digest": "WqsHd",
-            "data": {
-              "url": "jSJIdEwqqnaqKfpXyIVd",
-              "public_url": "VdNZlgJIOJhEtoheTUtf",
-              "mime_type": "umBSqLTbjGpJDymawyER",
-              "filename": "qULAMejsGaepSmBGVbgR",
-              "title": "MCoNzTPWPWFreSFamSDz",
-              "snippet": "MYjhgIYrdWPmLEgFOXRG"
-            },
+            "digest": "aE8UU",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
           {
             "name": "capabilities",
             "concept": "Document",
-            "content_type": "GptMGYtQmxEtCQQIXGJW",
+            "content_type": "mmHOhZhOmcPreIiChKKU",
             "preview": null,
             "size": null,
-            "digest": "aEdcn",
-            "data": {
-              "url": "xpchceSxhWgwOBjAEmpT",
-              "public_url": "NEeztbbquaQPMCGkfsln",
-              "mime_type": "GptMGYtQmxEtCQQIXGJW",
-              "filename": "gviTTcBjagOLTVnsOrET",
-              "title": "fpeptSLfDsgnGOHlrqgt",
-              "snippet": "svANDFCmLUMErVzOoAKu"
-            },
+            "digest": "KMXLV",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -67,16 +55,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "eSHjV",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=0.9, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a senior business development director writing an executive summary for leadership. Your summary must be concise (under 500 words), actionable, and structured for quick decision-making.\n\nStructure:\n1. One-line recommendation (Go / No-Go / Condition\n    \n    user_text:\n    Write an executive summary for the following RFP qualification assessment.\n\n## Qualification Matrix\nGo recommendation: True\nConfidence: medium\nMatch breakdown: 5199 / 3048 fully matched, 5023 partial, 1115 unmatched\nWin probability: high\nCritical gaps: Rzq\n    "
-            },
+            "digest": "iDQjV",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -111,54 +98,42 @@
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "path": "rfp_qualification.qualify_rfp/step_1",
       "kind": "controller",
       "pipe_code": "extract_documents",
       "pipe_type": "PipeParallel",
       "description": "Extract both the RFP and capabilities documents concurrently.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.284076Z",
-        "ended_at": "2026-09-27T08:51:41.292428Z",
-        "duration": 0.008352
+        "started_at": "2026-12-09T19:35:46.260291Z",
+        "ended_at": "2026-12-09T19:35:46.269303Z",
+        "duration": 0.009012
       },
       "io": {
         "inputs": [
           {
             "name": "rfp",
             "concept": "Document",
-            "content_type": "umBSqLTbjGpJDymawyER",
+            "content_type": "ULKgvtEEwMcFjuxMdblS",
             "preview": null,
             "size": null,
-            "digest": "WqsHd",
-            "data": {
-              "url": "jSJIdEwqqnaqKfpXyIVd",
-              "public_url": "VdNZlgJIOJhEtoheTUtf",
-              "mime_type": "umBSqLTbjGpJDymawyER",
-              "filename": "qULAMejsGaepSmBGVbgR",
-              "title": "MCoNzTPWPWFreSFamSDz",
-              "snippet": "MYjhgIYrdWPmLEgFOXRG"
-            },
+            "digest": "aE8UU",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
           {
             "name": "capabilities",
             "concept": "Document",
-            "content_type": "GptMGYtQmxEtCQQIXGJW",
+            "content_type": "mmHOhZhOmcPreIiChKKU",
             "preview": null,
             "size": null,
-            "digest": "aEdcn",
-            "data": {
-              "url": "xpchceSxhWgwOBjAEmpT",
-              "public_url": "NEeztbbquaQPMCGkfsln",
-              "mime_type": "GptMGYtQmxEtCQQIXGJW",
-              "filename": "gviTTcBjagOLTVnsOrET",
-              "title": "fpeptSLfDsgnGOHlrqgt",
-              "snippet": "svANDFCmLUMErVzOoAKu"
-            },
+            "digest": "KMXLV",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -170,51 +145,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "99Vnr",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "cwFsf",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -224,51 +156,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HG8QX",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "5MR5J",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -278,103 +167,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YavhQ",
-            "data": {
-              "rfp_pages": {
-                "items": [
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  },
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  },
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  },
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  }
-                ]
-              },
-              "capabilities_pages": {
-                "items": [
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  },
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  },
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  },
-                  {
-                    "text_and_images": {
-                      "text": {
-                        "text": "DRY RUN: OCR text"
-                      },
-                      "images": [],
-                      "raw_html": null
-                    },
-                    "page_view": null
-                  }
-                ]
-              }
-            },
+            "digest": "ZF3iK",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -402,36 +203,31 @@
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_2",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_2",
+      "path": "rfp_qualification.qualify_rfp/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "extract_rfp",
       "pipe_type": "PipeExtract",
       "description": "Extract text content from the RFP or tender document.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.284897Z",
-        "ended_at": "2026-09-27T08:51:41.288729Z",
-        "duration": 0.003832
+        "started_at": "2026-12-09T19:35:46.261070Z",
+        "ended_at": "2026-12-09T19:35:46.266053Z",
+        "duration": 0.004983
       },
       "io": {
         "inputs": [
           {
             "name": "rfp",
             "concept": "Document",
-            "content_type": "umBSqLTbjGpJDymawyER",
+            "content_type": "ULKgvtEEwMcFjuxMdblS",
             "preview": null,
             "size": null,
-            "digest": "WqsHd",
-            "data": {
-              "url": "jSJIdEwqqnaqKfpXyIVd",
-              "public_url": "VdNZlgJIOJhEtoheTUtf",
-              "mime_type": "umBSqLTbjGpJDymawyER",
-              "filename": "qULAMejsGaepSmBGVbgR",
-              "title": "MCoNzTPWPWFreSFamSDz",
-              "snippet": "MYjhgIYrdWPmLEgFOXRG"
-            },
+            "digest": "aE8UU",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -443,57 +239,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "99Vnr",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "cwFsf",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -515,43 +269,38 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "rfp",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_3",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_3",
+      "path": "rfp_qualification.qualify_rfp/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "extract_capabilities",
       "pipe_type": "PipeExtract",
       "description": "Extract text content from the company capabilities document.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.288836Z",
-        "ended_at": "2026-09-27T08:51:41.291774Z",
-        "duration": 0.002938
+        "started_at": "2026-12-09T19:35:46.266153Z",
+        "ended_at": "2026-12-09T19:35:46.268797Z",
+        "duration": 0.002644
       },
       "io": {
         "inputs": [
           {
             "name": "capabilities",
             "concept": "Document",
-            "content_type": "GptMGYtQmxEtCQQIXGJW",
+            "content_type": "mmHOhZhOmcPreIiChKKU",
             "preview": null,
             "size": null,
-            "digest": "aEdcn",
-            "data": {
-              "url": "xpchceSxhWgwOBjAEmpT",
-              "public_url": "NEeztbbquaQPMCGkfsln",
-              "mime_type": "GptMGYtQmxEtCQQIXGJW",
-              "filename": "gviTTcBjagOLTVnsOrET",
-              "title": "fpeptSLfDsgnGOHlrqgt",
-              "snippet": "svANDFCmLUMErVzOoAKu"
-            },
+            "digest": "KMXLV",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -563,57 +312,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HG8QX",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "5MR5J",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -635,25 +342,27 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "capabilities",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_4",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_4",
+      "path": "rfp_qualification.qualify_rfp/step_2",
       "kind": "operator",
       "pipe_code": "parse_requirements",
       "pipe_type": "PipeLLM",
       "description": "Parse the RFP document into a structured list of individual requirements, each classified by category and priority.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.292866Z",
-        "ended_at": "2026-09-27T08:51:41.297306Z",
-        "duration": 0.00444
+        "started_at": "2026-12-09T19:35:46.269663Z",
+        "ended_at": "2026-12-09T19:35:46.275232Z",
+        "duration": 0.005569
       },
       "io": {
         "inputs": [
@@ -663,51 +372,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "99Vnr",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "cwFsf",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -719,35 +385,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VKpKr",
-            "data": {
-              "items": [
-                {
-                  "title": "JTxBmfZyBilAamMZETkV",
-                  "description": "qpJLCSzdmlEAFpzTEgoK",
-                  "category": "functional",
-                  "priority": "important"
-                },
-                {
-                  "title": "abidCwGAjaxIysllpXzu",
-                  "description": "fiKeLPMhiDFjAJhSdIZD",
-                  "category": "organizational",
-                  "priority": "desirable"
-                },
-                {
-                  "title": "jKFFqXCOOUUhOXAaausr",
-                  "description": "WIULtSnvsvtMlceNcUor",
-                  "category": "functional",
-                  "priority": "desirable"
-                }
-              ]
-            },
+            "digest": "ZnhRq",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -787,8 +433,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": true,
         "rendered_system_prompt": "You are an expert procurement analyst specializing in reading RFPs and tender documents. Your task is to extract every distinct requirement from an RFP, classify it by category and priority, and present them as a structured list.\n\nBe thorough: capture technical specifications, organizational prerequisites (certifications, team size, references), financial conditions, legal and compliance obligations, and functional requirements. If the RFP marks requirements as mandatory vs. desirable, respect that. If not explicitly stated, infer priority from the language used.",
         "rendered_user_prompt": "Analyze the following RFP document and extract every individual requirement. For each requirement, provide a clear title, a full description, its category, and its priority level.\n\n<rfp_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</rfp_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__RFPRequirement(StructuredContent):\n    \"\"\"A single requirement extracted from an RFP or tender document.\"\"\"\n    title: str  # Short title summarizing the requirement\n    description: str  # Full description of what is required\n    category: Literal[\n        \"technical\",\n        \"functional\",\n        \"organizational\",\n        \"financial\",\n        \"legal\",\n        \"compliance\",\n    ]  # Requirement category\n    priority: Literal[\n        \"mandatory\",\n        \"important\",\n        \"desirable\",\n    ]  # Priority level as stated or inferred from the RFP\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
@@ -796,18 +442,20 @@
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "path": "rfp_qualification.qualify_rfp/step_3",
       "kind": "controller",
       "pipe_code": "assess_all_requirements",
       "pipe_type": "PipeBatch",
       "description": "Assess every RFP requirement against the companys capabilities.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.297400Z",
-        "ended_at": "2026-09-27T08:51:41.316939Z",
-        "duration": 0.019539
+        "started_at": "2026-12-09T19:35:46.275382Z",
+        "ended_at": "2026-12-09T19:35:46.297551Z",
+        "duration": 0.022169
       },
       "io": {
         "inputs": [
@@ -817,29 +465,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VKpKr",
-            "data": {
-              "items": [
-                {
-                  "title": "JTxBmfZyBilAamMZETkV",
-                  "description": "qpJLCSzdmlEAFpzTEgoK",
-                  "category": "functional",
-                  "priority": "important"
-                },
-                {
-                  "title": "abidCwGAjaxIysllpXzu",
-                  "description": "fiKeLPMhiDFjAJhSdIZD",
-                  "category": "organizational",
-                  "priority": "desirable"
-                },
-                {
-                  "title": "jKFFqXCOOUUhOXAaausr",
-                  "description": "WIULtSnvsvtMlceNcUor",
-                  "category": "functional",
-                  "priority": "desirable"
-                }
-              ]
-            },
+            "digest": "ZnhRq",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -849,51 +476,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HG8QX",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "5MR5J",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -905,38 +489,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XRJXq",
-            "data": {
-              "items": [
-                {
-                  "requirement_title": "zNqmPajPSgKySSkLxWkA",
-                  "match_level": "no_match",
-                  "evidence": "SWKSACNnvsAgYkNdvBcb",
-                  "gap_description": "hgnNehIfPWrvTKDybXuy",
-                  "effort_to_close": "low"
-                },
-                {
-                  "requirement_title": "nTnMvjqNavCyliphjKGi",
-                  "match_level": "partial_match",
-                  "evidence": "cyBeSgAdqFSRSdqwmyMx",
-                  "gap_description": "KCgLuxRdfXdxbqbQuHWE",
-                  "effort_to_close": "high"
-                },
-                {
-                  "requirement_title": "XXWPBmAHIzRVCzqNVTLM",
-                  "match_level": "partial_match",
-                  "evidence": "MaqMAqTqNoNhLWYDfWRA",
-                  "gap_description": "vrsUGXgponqQrUtERrrD",
-                  "effort_to_close": "medium"
-                }
-              ]
-            },
+            "digest": "Kkyv4",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -972,18 +533,20 @@
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_6",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_6",
+      "path": "rfp_qualification.qualify_rfp/step_3/item_1",
       "kind": "operator",
       "pipe_code": "assess_single_requirement",
       "pipe_type": "PipeLLM",
       "description": "Assess how well the companys capabilities meet a single RFP requirement.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.300085Z",
-        "ended_at": "2026-09-27T08:51:41.305187Z",
-        "duration": 0.005102
+        "started_at": "2026-12-09T19:35:46.278660Z",
+        "ended_at": "2026-12-09T19:35:46.296339Z",
+        "duration": 0.017679
       },
       "io": {
         "inputs": [
@@ -993,13 +556,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VKpKr-branch-0",
-            "data": {
-              "title": "JTxBmfZyBilAamMZETkV",
-              "description": "qpJLCSzdmlEAFpzTEgoK",
-              "category": "functional",
-              "priority": "important"
-            },
+            "digest": "ZnhRq-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1009,51 +567,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HG8QX",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "5MR5J",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1065,20 +580,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YXNa4-branch-0",
-            "data": {
-              "requirement_title": "zNqmPajPSgKySSkLxWkA",
-              "match_level": "no_match",
-              "evidence": "SWKSACNnvsAgYkNdvBcb",
-              "gap_description": "hgnNehIfPWrvTKDybXuy",
-              "effort_to_close": "low"
-            },
+            "digest": "AJn3z-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1118,27 +628,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are a bid/no-bid assessment specialist. Given a single requirement from an RFP and a companys capabilities document, determine how well the company can meet this requirement.\n\nBe honest and precise:\n- \"full_match\" means the company clearly demonstrates this capability with evidence (past projects, certifications, existing solutions).\n- \"partial_match\" means the company has relevant but incomplete capabilities — they could plausibly address it with some effort.\n- \"no_match\" means the company lacks the capability and closing the gap would be significant.\n\nAlways cite specific evidence from the capabilities document. If there is a gap, describe it concretely and estimate the effort needed to close it.",
-        "rendered_user_prompt": "Assess the following RFP requirement against the companys capabilities.\n\n## Requirement\nTitle: JTxBmfZyBilAamMZETkV\nCategory: functional\nPriority: important\nDescription: qpJLCSzdmlEAFpzTEgoK\n\n## Company Capabilities\n<capabilities_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</capabilities_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__CapabilityMatch(StructuredContent):\n    \"\"\"Assessment of how well company capabilities meet a single RFP requirement.\"\"\"\n    requirement_title: str  # Title of the assessed requirement\n    match_level: Literal[\n        \"full_match\",\n        \"partial_match\",\n        \"no_match\",\n    ]  # How well the company meets this requirement\n    evidence: str  # Specific company capabilities, past projects, or certifications that support the match\n    gap_description: str  # Description of what is missing or weak if partial or no match, empty string if full match\n    effort_to_close: Literal[\n        \"none\",\n        \"low\",\n        \"medium\",\n        \"high\",\n    ] | None = None  # Estimated effort to close the gap if any\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Assess the following RFP requirement against the companys capabilities.\n\n## Requirement\nTitle: EaYdwObTmnCDSFiCYKAF\nCategory: legal\nPriority: mandatory\nDescription: pbdWhgjRXxDNuwGNLcxS\n\n## Company Capabilities\n<capabilities_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</capabilities_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__CapabilityMatch(StructuredContent):\n    \"\"\"Assessment of how well company capabilities meet a single RFP requirement.\"\"\"\n    requirement_title: str  # Title of the assessed requirement\n    match_level: Literal[\n        \"full_match\",\n        \"partial_match\",\n        \"no_match\",\n    ]  # How well the company meets this requirement\n    evidence: str  # Specific company capabilities, past projects, or certifications that support the match\n    gap_description: str  # Description of what is missing or weak if partial or no match, empty string if full match\n    effort_to_close: Literal[\n        \"none\",\n        \"low\",\n        \"medium\",\n        \"high\",\n    ] | None = None  # Estimated effort to close the gap if any\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_7",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_7",
+      "path": "rfp_qualification.qualify_rfp/step_3/item_2",
       "kind": "operator",
       "pipe_code": "assess_single_requirement",
       "pipe_type": "PipeLLM",
       "description": "Assess how well the companys capabilities meet a single RFP requirement.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.305868Z",
-        "ended_at": "2026-09-27T08:51:41.310908Z",
-        "duration": 0.00504
+        "started_at": "2026-12-09T19:35:46.284239Z",
+        "ended_at": "2026-12-09T19:35:46.296737Z",
+        "duration": 0.012498
       },
       "io": {
         "inputs": [
@@ -1148,13 +660,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VKpKr-branch-1",
-            "data": {
-              "title": "abidCwGAjaxIysllpXzu",
-              "description": "fiKeLPMhiDFjAJhSdIZD",
-              "category": "organizational",
-              "priority": "desirable"
-            },
+            "digest": "ZnhRq-branch-1",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1164,51 +671,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HG8QX",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "5MR5J",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1220,20 +684,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YXNa4-branch-1",
-            "data": {
-              "requirement_title": "nTnMvjqNavCyliphjKGi",
-              "match_level": "partial_match",
-              "evidence": "cyBeSgAdqFSRSdqwmyMx",
-              "gap_description": "KCgLuxRdfXdxbqbQuHWE",
-              "effort_to_close": "high"
-            },
+            "digest": "AJn3z-branch-1",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1273,27 +732,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are a bid/no-bid assessment specialist. Given a single requirement from an RFP and a companys capabilities document, determine how well the company can meet this requirement.\n\nBe honest and precise:\n- \"full_match\" means the company clearly demonstrates this capability with evidence (past projects, certifications, existing solutions).\n- \"partial_match\" means the company has relevant but incomplete capabilities — they could plausibly address it with some effort.\n- \"no_match\" means the company lacks the capability and closing the gap would be significant.\n\nAlways cite specific evidence from the capabilities document. If there is a gap, describe it concretely and estimate the effort needed to close it.",
-        "rendered_user_prompt": "Assess the following RFP requirement against the companys capabilities.\n\n## Requirement\nTitle: abidCwGAjaxIysllpXzu\nCategory: organizational\nPriority: desirable\nDescription: fiKeLPMhiDFjAJhSdIZD\n\n## Company Capabilities\n<capabilities_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</capabilities_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__CapabilityMatch(StructuredContent):\n    \"\"\"Assessment of how well company capabilities meet a single RFP requirement.\"\"\"\n    requirement_title: str  # Title of the assessed requirement\n    match_level: Literal[\n        \"full_match\",\n        \"partial_match\",\n        \"no_match\",\n    ]  # How well the company meets this requirement\n    evidence: str  # Specific company capabilities, past projects, or certifications that support the match\n    gap_description: str  # Description of what is missing or weak if partial or no match, empty string if full match\n    effort_to_close: Literal[\n        \"none\",\n        \"low\",\n        \"medium\",\n        \"high\",\n    ] | None = None  # Estimated effort to close the gap if any\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Assess the following RFP requirement against the companys capabilities.\n\n## Requirement\nTitle: nLzDBQdqOEblKYVuZSRn\nCategory: legal\nPriority: mandatory\nDescription: SsTlLZgwOQMGSpsgkjOi\n\n## Company Capabilities\n<capabilities_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</capabilities_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__CapabilityMatch(StructuredContent):\n    \"\"\"Assessment of how well company capabilities meet a single RFP requirement.\"\"\"\n    requirement_title: str  # Title of the assessed requirement\n    match_level: Literal[\n        \"full_match\",\n        \"partial_match\",\n        \"no_match\",\n    ]  # How well the company meets this requirement\n    evidence: str  # Specific company capabilities, past projects, or certifications that support the match\n    gap_description: str  # Description of what is missing or weak if partial or no match, empty string if full match\n    effort_to_close: Literal[\n        \"none\",\n        \"low\",\n        \"medium\",\n        \"high\",\n    ] | None = None  # Estimated effort to close the gap if any\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_8",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_8",
+      "path": "rfp_qualification.qualify_rfp/step_3/item_3",
       "kind": "operator",
       "pipe_code": "assess_single_requirement",
       "pipe_type": "PipeLLM",
       "description": "Assess how well the companys capabilities meet a single RFP requirement.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.311605Z",
-        "ended_at": "2026-09-27T08:51:41.316429Z",
-        "duration": 0.004824
+        "started_at": "2026-12-09T19:35:46.289741Z",
+        "ended_at": "2026-12-09T19:35:46.297107Z",
+        "duration": 0.007366
       },
       "io": {
         "inputs": [
@@ -1303,13 +764,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VKpKr-branch-2",
-            "data": {
-              "title": "jKFFqXCOOUUhOXAaausr",
-              "description": "WIULtSnvsvtMlceNcUor",
-              "category": "functional",
-              "priority": "desirable"
-            },
+            "digest": "ZnhRq-branch-2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1319,51 +775,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HG8QX",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "5MR5J",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1375,20 +788,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YXNa4-branch-2",
-            "data": {
-              "requirement_title": "XXWPBmAHIzRVCzqNVTLM",
-              "match_level": "partial_match",
-              "evidence": "MaqMAqTqNoNhLWYDfWRA",
-              "gap_description": "vrsUGXgponqQrUtERrrD",
-              "effort_to_close": "medium"
-            },
+            "digest": "AJn3z-branch-2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1428,27 +836,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are a bid/no-bid assessment specialist. Given a single requirement from an RFP and a companys capabilities document, determine how well the company can meet this requirement.\n\nBe honest and precise:\n- \"full_match\" means the company clearly demonstrates this capability with evidence (past projects, certifications, existing solutions).\n- \"partial_match\" means the company has relevant but incomplete capabilities — they could plausibly address it with some effort.\n- \"no_match\" means the company lacks the capability and closing the gap would be significant.\n\nAlways cite specific evidence from the capabilities document. If there is a gap, describe it concretely and estimate the effort needed to close it.",
-        "rendered_user_prompt": "Assess the following RFP requirement against the companys capabilities.\n\n## Requirement\nTitle: jKFFqXCOOUUhOXAaausr\nCategory: functional\nPriority: desirable\nDescription: WIULtSnvsvtMlceNcUor\n\n## Company Capabilities\n<capabilities_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</capabilities_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__CapabilityMatch(StructuredContent):\n    \"\"\"Assessment of how well company capabilities meet a single RFP requirement.\"\"\"\n    requirement_title: str  # Title of the assessed requirement\n    match_level: Literal[\n        \"full_match\",\n        \"partial_match\",\n        \"no_match\",\n    ]  # How well the company meets this requirement\n    evidence: str  # Specific company capabilities, past projects, or certifications that support the match\n    gap_description: str  # Description of what is missing or weak if partial or no match, empty string if full match\n    effort_to_close: Literal[\n        \"none\",\n        \"low\",\n        \"medium\",\n        \"high\",\n    ] | None = None  # Estimated effort to close the gap if any\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Assess the following RFP requirement against the companys capabilities.\n\n## Requirement\nTitle: ZtvqxGcYOMovCRnXbnjn\nCategory: legal\nPriority: desirable\nDescription: vVoRUqOlVUMnkvjzQNKY\n\n## Company Capabilities\n<capabilities_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</capabilities_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__CapabilityMatch(StructuredContent):\n    \"\"\"Assessment of how well company capabilities meet a single RFP requirement.\"\"\"\n    requirement_title: str  # Title of the assessed requirement\n    match_level: Literal[\n        \"full_match\",\n        \"partial_match\",\n        \"no_match\",\n    ]  # How well the company meets this requirement\n    evidence: str  # Specific company capabilities, past projects, or certifications that support the match\n    gap_description: str  # Description of what is missing or weak if partial or no match, empty string if full match\n    effort_to_close: Literal[\n        \"none\",\n        \"low\",\n        \"medium\",\n        \"high\",\n    ] | None = None  # Estimated effort to close the gap if any\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_9",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_9",
+      "path": "rfp_qualification.qualify_rfp/step_4",
       "kind": "operator",
       "pipe_code": "build_qualification_matrix",
       "pipe_type": "PipeLLM",
       "description": "Synthesize all individual capability assessments into an overall go/no-go qualification matrix.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.317482Z",
-        "ended_at": "2026-09-27T08:51:41.322435Z",
-        "duration": 0.004953
+        "started_at": "2026-12-09T19:35:46.298001Z",
+        "ended_at": "2026-12-09T19:35:46.303850Z",
+        "duration": 0.005849
       },
       "io": {
         "inputs": [
@@ -1458,51 +868,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "99Vnr",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "cwFsf",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -1512,32 +879,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "XRJXq",
-            "data": {
-              "items": [
-                {
-                  "requirement_title": "zNqmPajPSgKySSkLxWkA",
-                  "match_level": "no_match",
-                  "evidence": "SWKSACNnvsAgYkNdvBcb",
-                  "gap_description": "hgnNehIfPWrvTKDybXuy",
-                  "effort_to_close": "low"
-                },
-                {
-                  "requirement_title": "nTnMvjqNavCyliphjKGi",
-                  "match_level": "partial_match",
-                  "evidence": "cyBeSgAdqFSRSdqwmyMx",
-                  "gap_description": "KCgLuxRdfXdxbqbQuHWE",
-                  "effort_to_close": "high"
-                },
-                {
-                  "requirement_title": "XXWPBmAHIzRVCzqNVTLM",
-                  "match_level": "partial_match",
-                  "evidence": "MaqMAqTqNoNhLWYDfWRA",
-                  "gap_description": "vrsUGXgponqQrUtERrrD",
-                  "effort_to_close": "medium"
-                }
-              ]
-            },
+            "digest": "Kkyv4",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1549,25 +892,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GR5Et",
-            "data": {
-              "go_recommendation": true,
-              "confidence": "medium",
-              "total_requirements": 3048,
-              "fully_matched": 5199,
-              "partially_matched": 5023,
-              "not_matched": 1115,
-              "critical_gaps": "RzqDsaOXxVoNyePxVFiG",
-              "key_strengths": "LHoRxjvakiOhyPiadEfg",
-              "win_probability": "high",
-              "strategic_considerations": "ngsSayzhZLMxSTSoNyIu"
-            },
+            "digest": "U7Z9Z",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1607,27 +940,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are a senior bid manager making a go/no-go decision on an RFP response. Based on the individual requirement assessments, build an overall qualification picture.\n\nApply these decision rules:\n- If any mandatory requirement has \"no_match\", strongly lean toward no-go unless strategic factors override.\n- Count matches at each level. A bid with >70% full or partial match on mandatory requirements is generally worth pursuing.\n- Factor in the total effort to close gaps: if many gaps require \"high\" effort, the bid may not be realistic.\n- Consider competitive positioning: strong matches on differentiating requirements matter more than commodity ones.\n\nBe direct in your recommendation. Business leaders need clarity, not hedging.",
-        "rendered_user_prompt": "Based on the following individual requirement assessments and the original RFP, produce an overall qualification matrix with a clear go/no-go recommendation.\n\n## Original RFP\n<rfp_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</rfp_pages>\n\n## Individual Assessments\n<capability_matches>\n\n • item #1:\n\n# requirement_title: zNqmPajPSgKySSkLxWkA\n\n# match_level: no_match\n\n# evidence: SWKSACNnvsAgYkNdvBcb\n\n# gap_description: hgnNehIfPWrvTKDybXuy\n\n# effort_to_close: low\n\n • item #2:\n\n# requirement_title: nTnMvjqNavCyliphjKGi\n\n# match_level: partial_match\n\n# evidence: cyBeSgAdqFSRSdqwmyMx\n\n# gap_description: KCgLuxRdfXdxbqbQuHWE\n\n# effort_to_close: high\n\n • item #3:\n\n# requirement_title: XXWPBmAHIzRVCzqNVTLM\n\n# match_level: partial_match\n\n# evidence: MaqMAqTqNoNhLWYDfWRA\n\n# gap_description: vrsUGXgponqQrUtERrrD\n\n# effort_to_close: medium\n\n</capability_matches>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__QualificationMatrix(StructuredContent):\n    \"\"\"Aggregated go/no-go qualification assessment across all RFP requirements.\"\"\"\n    go_recommendation: bool  # Whether the company should bid on this RFP\n    confidence: Literal[\n        \"high\",\n        \"medium\",\n        \"low\",\n    ]  # Confidence in the recommendation\n    total_requirements: int  # Total number of requirements analyzed\n    fully_matched: int  # Number of requirements fully matched\n    partially_matched: int  # Number of requirements partially matched\n    not_matched: int  # Number of requirements not matched at all\n    critical_gaps: str  # Summary of the most important unmet mandatory requirements\n    key_strengths: str  # Summary of the strongest competitive advantages for this bid\n    win_probability: Literal[\n        \"high\",\n        \"moderate\",\n        \"low\",\n        \"very_low\",\n    ]  # Estimated probability of winning the bid\n    strategic_considerations: str  # Strategic factors beyond requirement matching: relationship, market positioning, learning opportunity\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Based on the following individual requirement assessments and the original RFP, produce an overall qualification matrix with a clear go/no-go recommendation.\n\n## Original RFP\n<rfp_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</rfp_pages>\n\n## Individual Assessments\n<capability_matches>\n\n • item #1:\n\n# requirement_title: rbMYNtYKZcqIlBCtCqSX\n\n# match_level: no_match\n\n# evidence: UhACZPnKIDQJpQEJpmDl\n\n# gap_description: UaBcZMUaQozRANrYomve\n\n# effort_to_close: low\n\n • item #2:\n\n# requirement_title: iZtlXfMwBQySDSpFIXmj\n\n# match_level: partial_match\n\n# evidence: mCRiYarffuYKfulUKHBQ\n\n# gap_description: EAcZOfZzJhFWOoJHtzOP\n\n# effort_to_close: medium\n\n • item #3:\n\n# requirement_title: fgCCYehfkVNZbPYvLagB\n\n# match_level: partial_match\n\n# evidence: eerFZFguRremBKBkOkzM\n\n# gap_description: AzJqIUGQhkeBoWxIVCIP\n\n# effort_to_close: high\n\n</capability_matches>\n\n---\nThe instance we want to generate will be for the following class:\nclass rfp_qualification__QualificationMatrix(StructuredContent):\n    \"\"\"Aggregated go/no-go qualification assessment across all RFP requirements.\"\"\"\n    go_recommendation: bool  # Whether the company should bid on this RFP\n    confidence: Literal[\n        \"high\",\n        \"medium\",\n        \"low\",\n    ]  # Confidence in the recommendation\n    total_requirements: int  # Total number of requirements analyzed\n    fully_matched: int  # Number of requirements fully matched\n    partially_matched: int  # Number of requirements partially matched\n    not_matched: int  # Number of requirements not matched at all\n    critical_gaps: str  # Summary of the most important unmet mandatory requirements\n    key_strengths: str  # Summary of the strongest competitive advantages for this bid\n    win_probability: Literal[\n        \"high\",\n        \"moderate\",\n        \"low\",\n        \"very_low\",\n    ]  # Estimated probability of winning the bid\n    strategic_considerations: str  # Strategic factors beyond requirement matching: relationship, market positioning, learning opportunity\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_10",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:node_10",
+      "path": "rfp_qualification.qualify_rfp/step_5",
       "kind": "operator",
       "pipe_code": "generate_executive_summary",
       "pipe_type": "PipeLLM",
       "description": "Generate an executive summary that synthesizes the qualification matrix into an actionable recommendation for leadership.",
+      "activity": null,
       "domain_code": "rfp_qualification",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:41.323558Z",
-        "ended_at": "2026-09-27T08:51:41.327974Z",
-        "duration": 0.004416
+        "started_at": "2026-12-09T19:35:46.304557Z",
+        "ended_at": "2026-12-09T19:35:46.310449Z",
+        "duration": 0.005892
       },
       "io": {
         "inputs": [
@@ -1637,19 +972,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GR5Et",
-            "data": {
-              "go_recommendation": true,
-              "confidence": "medium",
-              "total_requirements": 3048,
-              "fully_matched": 5199,
-              "partially_matched": 5023,
-              "not_matched": 1115,
-              "critical_gaps": "RzqDsaOXxVoNyePxVFiG",
-              "key_strengths": "LHoRxjvakiOhyPiadEfg",
-              "win_probability": "high",
-              "strategic_considerations": "ngsSayzhZLMxSTSoNyIu"
-            },
+            "digest": "U7Z9Z",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1659,51 +983,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "99Vnr",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "cwFsf",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1715,16 +996,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "eSHjV",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=0.9, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a senior business development director writing an executive summary for leadership. Your summary must be concise (under 500 words), actionable, and structured for quick decision-making.\n\nStructure:\n1. One-line recommendation (Go / No-Go / Condition\n    \n    user_text:\n    Write an executive summary for the following RFP qualification assessment.\n\n## Qualification Matrix\nGo recommendation: True\nConfidence: medium\nMatch breakdown: 5199 / 3048 fully matched, 5023 partial, 1115 unmatched\nWin probability: high\nCritical gaps: Rzq\n    "
-            },
+            "digest": "iDQjV",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1764,20 +1044,20 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are a senior business development director writing an executive summary for leadership. Your summary must be concise (under 500 words), actionable, and structured for quick decision-making.\n\nStructure:\n1. One-line recommendation (Go / No-Go / Conditional Go)\n2. Key numbers (match rate, critical gaps count)\n3. Top 3 strengths that differentiate the company for this bid\n4. Top 3 risks or gaps and their mitigation options\n5. Recommended next steps if Go (team allocation, timeline, partnerships needed)",
-        "rendered_user_prompt": "Write an executive summary for the following RFP qualification assessment.\n\n## Qualification Matrix\nGo recommendation: True\nConfidence: medium\nMatch breakdown: 5199 / 3048 fully matched, 5023 partial, 1115 unmatched\nWin probability: high\nCritical gaps: RzqDsaOXxVoNyePxVFiG\nKey strengths: LHoRxjvakiOhyPiadEfg\nStrategic considerations: ngsSayzhZLMxSTSoNyIu\n\n## Original RFP\n<rfp_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</rfp_pages>",
+        "rendered_user_prompt": "Write an executive summary for the following RFP qualification assessment.\n\n## Qualification Matrix\nGo recommendation: True\nConfidence: high\nMatch breakdown: 2156 / 3848 fully matched, 8998 partial, 1114 unmatched\nWin probability: moderate\nCritical gaps: ubDTfxqQbOfQjAhLlleU\nKey strengths: IAVMAAVByUGNivROatpS\nStrategic considerations: haEkABACrvWFqjTMBuxD\n\n## Original RFP\n<rfp_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</rfp_pages>",
         "structuring_path": "text"
       }
     }
   ],
   "edges": [
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_0",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_0",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_0",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_0",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1786,9 +1066,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_1",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_2",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_1",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1797,9 +1077,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_2",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_3",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_2",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1808,9 +1088,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_3",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_0",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_4",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_3",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_0",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1819,9 +1099,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_4",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_0",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_4",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_0",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1830,9 +1110,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_5",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_6",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_5",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1841,9 +1121,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_6",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_7",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_6",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1852,9 +1132,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_7",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_8",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_7",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1863,9 +1143,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_8",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_0",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_9",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_8",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_0",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1874,9 +1154,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:edge_9",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_0",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_10",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:edge_9",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_0",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1885,9 +1165,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_0",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_4",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_0",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_4",
       "kind": "data",
       "optional": false,
       "label": "rfp_pages",
@@ -1896,9 +1176,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_1",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_4",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_1",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_4",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
       "kind": "data",
       "optional": false,
       "label": "requirements",
@@ -1907,9 +1187,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_2",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_2",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
       "kind": "data",
       "optional": false,
       "label": "capabilities_pages",
@@ -1918,9 +1198,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_3",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_6",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_3",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_6",
       "kind": "data",
       "optional": false,
       "label": "capabilities_pages",
@@ -1929,9 +1209,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_4",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_7",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_4",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_7",
       "kind": "data",
       "optional": false,
       "label": "capabilities_pages",
@@ -1940,9 +1220,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_5",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_8",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_5",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_8",
       "kind": "data",
       "optional": false,
       "label": "capabilities_pages",
@@ -1951,9 +1231,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_6",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_9",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_6",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_9",
       "kind": "data",
       "optional": false,
       "label": "rfp_pages",
@@ -1962,9 +1242,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_7",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_9",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_7",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_9",
       "kind": "data",
       "optional": false,
       "label": "capability_matches",
@@ -1973,9 +1253,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_8",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_9",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_10",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_8",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_9",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_10",
       "kind": "data",
       "optional": false,
       "label": "qualification_matrix",
@@ -1984,9 +1264,9 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_9",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_10",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_9",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_10",
       "kind": "data",
       "optional": false,
       "label": "rfp_pages",
@@ -1995,91 +1275,91 @@
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_10",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_6",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_10",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "VKpKr",
-      "target_stuff_digest": "VKpKr-branch-0",
+      "source_stuff_digest": "ZnhRq",
+      "target_stuff_digest": "ZnhRq-branch-0",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_11",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_7",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_11",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_7",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "VKpKr",
-      "target_stuff_digest": "VKpKr-branch-1",
+      "source_stuff_digest": "ZnhRq",
+      "target_stuff_digest": "ZnhRq-branch-1",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_12",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_8",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_12",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_8",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "VKpKr",
-      "target_stuff_digest": "VKpKr-branch-2",
+      "source_stuff_digest": "ZnhRq",
+      "target_stuff_digest": "ZnhRq-branch-2",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_13",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_6",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_13",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_6",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "YXNa4-branch-0",
-      "target_stuff_digest": "XRJXq",
+      "source_stuff_digest": "AJn3z-branch-0",
+      "target_stuff_digest": "Kkyv4",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_14",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_7",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_14",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_7",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "YXNa4-branch-1",
-      "target_stuff_digest": "XRJXq",
+      "source_stuff_digest": "AJn3z-branch-1",
+      "target_stuff_digest": "Kkyv4",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_15",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_8",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_5",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_15",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_8",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "YXNa4-branch-2",
-      "target_stuff_digest": "XRJXq",
+      "source_stuff_digest": "AJn3z-branch-2",
+      "target_stuff_digest": "Kkyv4",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_16",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_2",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_16",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_2",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "99Vnr",
-      "target_stuff_digest": "YavhQ",
+      "source_stuff_digest": "cwFsf",
+      "target_stuff_digest": "ZF3iK",
       "meta": {}
     },
     {
-      "id": "9823bc27-906c-4c09-bdb7-2ef22163bff3:asm_edge_17",
-      "source": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_3",
-      "target": "9823bc27-906c-4c09-bdb7-2ef22163bff3:node_1",
+      "id": "d584fa97-123a-4539-a909-dda2263b2810:asm_edge_17",
+      "source": "d584fa97-123a-4539-a909-dda2263b2810:node_3",
+      "target": "d584fa97-123a-4539-a909-dda2263b2810:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "HG8QX",
-      "target_stuff_digest": "YavhQ",
+      "source_stuff_digest": "5MR5J",
+      "target_stuff_digest": "ZF3iK",
       "meta": {}
     }
   ],
@@ -2150,6 +1430,9 @@
       "code": "qualify_rfp",
       "domain_code": "rfp_qualification",
       "description": "End-to-end RFP qualification pipeline: extract documents, parse requirements, assess each against capabilities, build a qualification matrix, and generate an executive summary.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "rfp": {
           "concept": {
@@ -2160,7 +1443,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "capabilities": {
           "concept": {
@@ -2171,7 +1456,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2183,7 +1470,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -2224,6 +1513,9 @@
       "code": "extract_documents",
       "domain_code": "rfp_qualification",
       "description": "Extract both the RFP and capabilities documents concurrently.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "rfp": {
           "concept": {
@@ -2234,7 +1526,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "capabilities": {
           "concept": {
@@ -2245,7 +1539,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2257,7 +1553,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -2281,6 +1579,9 @@
       "code": "extract_rfp",
       "domain_code": "rfp_qualification",
       "description": "Extract text content from the RFP or tender document.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "rfp": {
           "concept": {
@@ -2291,7 +1592,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2303,7 +1606,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": "@default-extract-document",
       "should_caption_images": false,
@@ -2321,6 +1626,9 @@
       "code": "extract_capabilities",
       "domain_code": "rfp_qualification",
       "description": "Extract text content from the company capabilities document.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "capabilities": {
           "concept": {
@@ -2331,7 +1639,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2343,7 +1653,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": "@default-extract-document",
       "should_caption_images": false,
@@ -2361,6 +1673,9 @@
       "code": "parse_requirements",
       "domain_code": "rfp_qualification",
       "description": "Parse the RFP document into a structured list of individual requirements, each classified by category and priority.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "rfp_pages": {
           "concept": {
@@ -2371,7 +1686,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2383,7 +1700,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2416,6 +1735,9 @@
       "code": "assess_all_requirements",
       "domain_code": "rfp_qualification",
       "description": "Assess every RFP requirement against the companys capabilities.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "requirements": {
           "concept": {
@@ -2426,7 +1748,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "capabilities_pages": {
           "concept": {
@@ -2437,7 +1761,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2449,12 +1775,15 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "branch_pipe_code": "rfp_qualification.assess_single_requirement",
       "batch_params": {
         "input_list_stuff_name": "requirements",
-        "input_item_stuff_name": "requirement"
+        "input_item_stuff_name": "requirement",
+        "batch_over_path": null
       }
     },
     "rfp_qualification.assess_single_requirement": {
@@ -2463,6 +1792,9 @@
       "code": "assess_single_requirement",
       "domain_code": "rfp_qualification",
       "description": "Assess how well the companys capabilities meet a single RFP requirement.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "requirement": {
           "concept": {
@@ -2473,7 +1805,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "capabilities_pages": {
           "concept": {
@@ -2484,7 +1818,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2496,7 +1832,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2529,6 +1867,9 @@
       "code": "build_qualification_matrix",
       "domain_code": "rfp_qualification",
       "description": "Synthesize all individual capability assessments into an overall go/no-go qualification matrix.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "rfp_pages": {
           "concept": {
@@ -2539,7 +1880,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "capability_matches": {
           "concept": {
@@ -2550,7 +1893,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2562,7 +1907,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2595,6 +1942,9 @@
       "code": "generate_executive_summary",
       "domain_code": "rfp_qualification",
       "description": "Generate an executive summary that synthesizes the qualification matrix into an actionable recommendation for leadership.",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "qualification_matrix": {
           "concept": {
@@ -2605,7 +1955,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "rfp_pages": {
           "concept": {
@@ -2616,7 +1968,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2628,7 +1982,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2667,14 +2023,71 @@
         "description": "An executive summary recommending whether to bid and outlining the key decision factors.",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "rfp_qualification__BidSummary",
         "type": "object"
       }
@@ -2960,14 +2373,71 @@
             "description": "A text",
             "properties": {
               "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "The text",
-                "title": "Text",
-                "type": "string"
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
               }
             },
-            "required": [
-              "text"
-            ],
             "title": "TextContent",
             "type": "object"
           }
@@ -3049,6 +2519,43 @@
         ],
         "title": "rfp_qualification__RFPRequirement",
         "type": "object"
+      },
+      "fields": {
+        "category": {
+          "choices": [
+            {
+              "value": "technical"
+            },
+            {
+              "value": "functional"
+            },
+            {
+              "value": "organizational"
+            },
+            {
+              "value": "financial"
+            },
+            {
+              "value": "legal"
+            },
+            {
+              "value": "compliance"
+            }
+          ]
+        },
+        "priority": {
+          "choices": [
+            {
+              "value": "mandatory"
+            },
+            {
+              "value": "important"
+            },
+            {
+              "value": "desirable"
+            }
+          ]
+        }
       }
     },
     "rfp_qualification.CapabilityMatch": {
@@ -3113,6 +2620,37 @@
         ],
         "title": "rfp_qualification__CapabilityMatch",
         "type": "object"
+      },
+      "fields": {
+        "match_level": {
+          "choices": [
+            {
+              "value": "full_match"
+            },
+            {
+              "value": "partial_match"
+            },
+            {
+              "value": "no_match"
+            }
+          ]
+        },
+        "effort_to_close": {
+          "choices": [
+            {
+              "value": "none"
+            },
+            {
+              "value": "low"
+            },
+            {
+              "value": "medium"
+            },
+            {
+              "value": "high"
+            }
+          ]
+        }
       }
     },
     "rfp_qualification.QualificationMatrix": {
@@ -3200,7 +2738,335 @@
         ],
         "title": "rfp_qualification__QualificationMatrix",
         "type": "object"
+      },
+      "fields": {
+        "confidence": {
+          "choices": [
+            {
+              "value": "high"
+            },
+            {
+              "value": "medium"
+            },
+            {
+              "value": "low"
+            }
+          ]
+        },
+        "win_probability": {
+          "choices": [
+            {
+              "value": "high"
+            },
+            {
+              "value": "moderate"
+            },
+            {
+              "value": "low"
+            },
+            {
+              "value": "very_low"
+            }
+          ]
+        }
       }
+    }
+  },
+  "stuff_data": {
+    "aE8UU": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "ZMdNrKAONBAGgiOggkIW",
+      "mime_type": "ULKgvtEEwMcFjuxMdblS",
+      "filename": "GjfDsMezliHeJIQbFXqq",
+      "title": "buEZbyVDcrWOlHxZNPoh",
+      "snippet": "EDxlkiqWeSBvebshyBkC"
+    },
+    "KMXLV": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "wOfHbLTlHgvPjmkjboMI",
+      "mime_type": "mmHOhZhOmcPreIiChKKU",
+      "filename": "LAXYsuoCaMZoGUZAHyUq",
+      "title": "TWpwwnJBoHhISTsmXArX",
+      "snippet": "tqqerWorZhCimHEfalYL"
+    },
+    "cwFsf": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "5MR5J": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "ZF3iK": {
+      "rfp_pages": {
+        "items": [
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          },
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          },
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          },
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          }
+        ]
+      },
+      "capabilities_pages": {
+        "items": [
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          },
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          },
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          },
+          {
+            "text_and_images": {
+              "text": {
+                "text": "DRY RUN: OCR text"
+              },
+              "images": [],
+              "raw_html": null
+            },
+            "page_view": null
+          }
+        ]
+      }
+    },
+    "ZnhRq": {
+      "items": [
+        {
+          "title": "EaYdwObTmnCDSFiCYKAF",
+          "description": "pbdWhgjRXxDNuwGNLcxS",
+          "category": "legal",
+          "priority": "mandatory"
+        },
+        {
+          "title": "nLzDBQdqOEblKYVuZSRn",
+          "description": "SsTlLZgwOQMGSpsgkjOi",
+          "category": "legal",
+          "priority": "mandatory"
+        },
+        {
+          "title": "ZtvqxGcYOMovCRnXbnjn",
+          "description": "vVoRUqOlVUMnkvjzQNKY",
+          "category": "legal",
+          "priority": "desirable"
+        }
+      ]
+    },
+    "ZnhRq-branch-0": {
+      "title": "EaYdwObTmnCDSFiCYKAF",
+      "description": "pbdWhgjRXxDNuwGNLcxS",
+      "category": "legal",
+      "priority": "mandatory"
+    },
+    "ZnhRq-branch-1": {
+      "title": "nLzDBQdqOEblKYVuZSRn",
+      "description": "SsTlLZgwOQMGSpsgkjOi",
+      "category": "legal",
+      "priority": "mandatory"
+    },
+    "ZnhRq-branch-2": {
+      "title": "ZtvqxGcYOMovCRnXbnjn",
+      "description": "vVoRUqOlVUMnkvjzQNKY",
+      "category": "legal",
+      "priority": "desirable"
+    },
+    "AJn3z-branch-0": {
+      "requirement_title": "rbMYNtYKZcqIlBCtCqSX",
+      "match_level": "no_match",
+      "evidence": "UhACZPnKIDQJpQEJpmDl",
+      "gap_description": "UaBcZMUaQozRANrYomve",
+      "effort_to_close": "low"
+    },
+    "AJn3z-branch-1": {
+      "requirement_title": "iZtlXfMwBQySDSpFIXmj",
+      "match_level": "partial_match",
+      "evidence": "mCRiYarffuYKfulUKHBQ",
+      "gap_description": "EAcZOfZzJhFWOoJHtzOP",
+      "effort_to_close": "medium"
+    },
+    "AJn3z-branch-2": {
+      "requirement_title": "fgCCYehfkVNZbPYvLagB",
+      "match_level": "partial_match",
+      "evidence": "eerFZFguRremBKBkOkzM",
+      "gap_description": "AzJqIUGQhkeBoWxIVCIP",
+      "effort_to_close": "high"
+    },
+    "Kkyv4": {
+      "items": [
+        {
+          "requirement_title": "rbMYNtYKZcqIlBCtCqSX",
+          "match_level": "no_match",
+          "evidence": "UhACZPnKIDQJpQEJpmDl",
+          "gap_description": "UaBcZMUaQozRANrYomve",
+          "effort_to_close": "low"
+        },
+        {
+          "requirement_title": "iZtlXfMwBQySDSpFIXmj",
+          "match_level": "partial_match",
+          "evidence": "mCRiYarffuYKfulUKHBQ",
+          "gap_description": "EAcZOfZzJhFWOoJHtzOP",
+          "effort_to_close": "medium"
+        },
+        {
+          "requirement_title": "fgCCYehfkVNZbPYvLagB",
+          "match_level": "partial_match",
+          "evidence": "eerFZFguRremBKBkOkzM",
+          "gap_description": "AzJqIUGQhkeBoWxIVCIP",
+          "effort_to_close": "high"
+        }
+      ]
+    },
+    "U7Z9Z": {
+      "go_recommendation": true,
+      "confidence": "high",
+      "total_requirements": 3848,
+      "fully_matched": 2156,
+      "partially_matched": 8998,
+      "not_matched": 1114,
+      "critical_gaps": "ubDTfxqQbOfQjAhLlleU",
+      "key_strengths": "IAVMAAVByUGNivROatpS",
+      "win_probability": "moderate",
+      "strategic_considerations": "haEkABACrvWFqjTMBuxD"
+    },
+    "iDQjV": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=@default-premium, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    system_text:\n    You are a senior business development director writing an executive summary for leadership. Your summary must be concise (under 500 words), actionable, and structured for quick decision-making.\n\nStructure:\n1. One-line recommendation (Go / No-Go / Condition\n    \n    user_text:\n    Write an executive summary for the following RFP qualification assessment.\n\n## Qualification Matrix\nGo recommendation: True\nConfidence: high\nMatch breakdown: 2156 / 3848 fully matched, 8998 partial, 1114 unmatched\nWin probability: moderate\nCritical gaps: u\n    "
     }
   }
 }

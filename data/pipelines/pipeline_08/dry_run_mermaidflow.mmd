@@ -1,54 +1,54 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_7bd9a7b51d["batch_ocr_pipeline"]
-        subgraph sg_n_d3de1effd5["summarize_page_batch"]
-            n_e2a4302f17["summarize_page"]
-            s_3637893b88(["page<br/>Page"]):::stuff
-            s_3798992dca(["page_summary<br/>PageSummary"]):::stuff
-            n_7fb5c13bdf["summarize_page"]
-            s_e7d1aacf52(["page<br/>Page"]):::stuff
-            s_1370a9cccf(["page_summary<br/>PageSummary"]):::stuff
-            n_337a16fc80["summarize_page"]
-            s_5e4a782443(["page<br/>Page"]):::stuff
-            s_97150428ca(["page_summary<br/>PageSummary"]):::stuff
-            n_2664321d27["summarize_page"]
-            s_4d0fa8a25f(["page<br/>Page"]):::stuff
-            s_b7c8abd63a(["page_summary<br/>PageSummary"]):::stuff
+    subgraph sg_n_1b185c7a9e["batch_ocr_pipeline"]
+        subgraph sg_n_2443f355a3["summarize_page_batch"]
+            n_4f1a04acbb["summarize_page"]
+            s_9f19bf442d(["page<br/>Page"]):::stuff
+            s_0ed0ff1373(["page_summary<br/>PageSummary"]):::stuff
+            n_f4941692ff["summarize_page"]
+            s_66f7b31d75(["page<br/>Page"]):::stuff
+            s_1d5ba96d04(["page_summary<br/>PageSummary"]):::stuff
+            n_4c817ae634["summarize_page"]
+            s_3a344c02e9(["page<br/>Page"]):::stuff
+            s_efbeccbbcf(["page_summary<br/>PageSummary"]):::stuff
+            n_f71b69dd69["summarize_page"]
+            s_4d8801c873(["page<br/>Page"]):::stuff
+            s_e458ea014e(["page_summary<br/>PageSummary"]):::stuff
         end
-        n_14c9599fed["combine_summaries"]
-        s_f603c40427(["document_summary<br/>DocumentSummary"]):::stuff
-        n_10bbe7efc5["extract_pages"]
-        s_41f5c957dd(["pages<br/>Page#91;#93;"]):::stuff
+        n_f79689570b["combine_summaries"]
+        s_70cd36a5ce(["document_summary<br/>DocumentSummary"]):::stuff
+        n_b9ed80ea6c["extract_pages"]
+        s_35faa3a39b(["pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_61902f9ccc(["document<br/>Document"]):::stuff
-    s_7bbb0d9e2e(["page_summaries<br/>PageSummary#91;#93;"]):::stuff
+    s_8f3623a936(["document<br/>Document"]):::stuff
+    s_8d99162fe0(["page_summaries<br/>PageSummary#91;#93;"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_10bbe7efc5 --> s_41f5c957dd
-    n_e2a4302f17 --> s_3798992dca
-    n_7fb5c13bdf --> s_1370a9cccf
-    n_337a16fc80 --> s_97150428ca
-    n_2664321d27 --> s_b7c8abd63a
-    n_14c9599fed --> s_f603c40427
-    s_61902f9ccc --> n_10bbe7efc5
-    s_3637893b88 --> n_e2a4302f17
-    s_e7d1aacf52 --> n_7fb5c13bdf
-    s_5e4a782443 --> n_337a16fc80
-    s_4d0fa8a25f --> n_2664321d27
-    s_7bbb0d9e2e --> n_14c9599fed
+    n_f79689570b --> s_70cd36a5ce
+    n_b9ed80ea6c --> s_35faa3a39b
+    n_4f1a04acbb --> s_0ed0ff1373
+    n_f4941692ff --> s_1d5ba96d04
+    n_4c817ae634 --> s_efbeccbbcf
+    n_f71b69dd69 --> s_e458ea014e
+    s_8f3623a936 --> n_b9ed80ea6c
+    s_8d99162fe0 --> n_f79689570b
+    s_9f19bf442d --> n_4f1a04acbb
+    s_66f7b31d75 --> n_f4941692ff
+    s_3a344c02e9 --> n_4c817ae634
+    s_4d8801c873 --> n_f71b69dd69
 
     %% Batch edges: list-item relationships
-    s_41f5c957dd -."[0]".-> s_3637893b88
-    s_41f5c957dd -."[1]".-> s_e7d1aacf52
-    s_41f5c957dd -."[2]".-> s_5e4a782443
-    s_41f5c957dd -."[3]".-> s_4d0fa8a25f
-    s_3798992dca -."[0]".-> s_7bbb0d9e2e
-    s_1370a9cccf -."[1]".-> s_7bbb0d9e2e
-    s_97150428ca -."[2]".-> s_7bbb0d9e2e
-    s_b7c8abd63a -."[3]".-> s_7bbb0d9e2e
+    s_35faa3a39b -."[0]".-> s_9f19bf442d
+    s_35faa3a39b -."[1]".-> s_66f7b31d75
+    s_35faa3a39b -."[2]".-> s_3a344c02e9
+    s_35faa3a39b -."[3]".-> s_4d8801c873
+    s_0ed0ff1373 -."[0]".-> s_8d99162fe0
+    s_1d5ba96d04 -."[1]".-> s_8d99162fe0
+    s_efbeccbbcf -."[2]".-> s_8d99162fe0
+    s_e458ea014e -."[3]".-> s_8d99162fe0
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -56,5 +56,5 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_7bd9a7b51d fill:#e6f3ff
-    style sg_n_d3de1effd5 fill:#e6ffe6
+    style sg_n_1b185c7a9e fill:#e6f3ff
+    style sg_n_2443f355a3 fill:#e6ffe6

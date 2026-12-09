@@ -1,0 +1,79 @@
+flowchart LR
+
+    %% Pipe and stuff nodes within controller subgraphs
+    subgraph sg_n_787a4d32c1["build_quarterly_review"]
+        subgraph sg_n_2193891d2f["analyse_quarter"]
+            subgraph sg_n_f5ad6ee852["forecast_outlook"]
+                n_b7101eadea["draft_outlook"]
+                s_3a3ea17ab8(["outlook_section<br/>SectionDraft"]):::stuff
+                n_276fdf190b["search_market_news"]
+                s_fc38b07978(["market_news<br/>SearchResult"]):::stuff
+            end
+            n_da1bb114af["analyse_churn"]
+            s_5acd213c16(["churn_section<br/>SectionDraft"]):::stuff
+            n_e3cf3b1044["analyse_revenue"]
+            s_b6993280e3(["revenue_section<br/>SectionDraft"]):::stuff
+            s_dcd7876a2b(["analyses<br/>QuarterAnalyses"]):::stuff
+        end
+        n_669efe9cc0["extract_figures"]
+        s_99fdd3d1c3(["figures<br/>QuarterFigures"]):::stuff
+        n_e9e4961e83["judge_quarter"]
+        s_fae7cee55b(["verdict<br/>QuarterVerdict"]):::stuff
+        n_04eef144aa["print_appendix"]
+        s_c43d1edad8(["appendix<br/>FiguresAppendix"]):::stuff
+        n_3869b457fe["print_deck"]
+        s_a052abf4b1(["deck<br/>ReviewDeck"]):::stuff
+        n_e9e595eedc["read_workbook"]
+        s_472868da70(["workbook_pages<br/>Page#91;#93;"]):::stuff
+    end
+
+    %% Pipeline input stuff nodes (no producer)
+    s_68d12bf4e6(["audience_notes<br/>Text"]):::stuff
+    s_8ea3b47aa7(["previous_deck<br/>PreviousDeck"]):::stuff
+    s_aa536ce890(["quarter<br/>Text"]):::stuff
+    s_16fc6ff4d4(["region<br/>Text"]):::stuff
+    s_dae6f23988(["sales_workbook<br/>SalesWorkbook"]):::stuff
+
+    %% Data flow edges: producer -> stuff -> consumer
+    n_e3cf3b1044 --> s_b6993280e3
+    n_b7101eadea --> s_3a3ea17ab8
+    n_e9e4961e83 --> s_fae7cee55b
+    n_da1bb114af --> s_5acd213c16
+    n_669efe9cc0 --> s_99fdd3d1c3
+    n_04eef144aa --> s_c43d1edad8
+    n_e9e595eedc --> s_472868da70
+    n_276fdf190b --> s_fc38b07978
+    n_3869b457fe --> s_a052abf4b1
+    s_fae7cee55b --> n_3869b457fe
+    s_dae6f23988 --> n_e9e595eedc
+    s_dcd7876a2b --> n_3869b457fe
+    s_dcd7876a2b --> n_e9e4961e83
+    s_16fc6ff4d4 --> n_e3cf3b1044
+    s_16fc6ff4d4 --> n_da1bb114af
+    s_16fc6ff4d4 --> n_276fdf190b
+    s_99fdd3d1c3 --> n_04eef144aa
+    s_99fdd3d1c3 --> n_e3cf3b1044
+    s_99fdd3d1c3 --> n_da1bb114af
+    s_99fdd3d1c3 --> n_b7101eadea
+    s_99fdd3d1c3 --> n_e9e4961e83
+    s_8ea3b47aa7 --> n_3869b457fe
+    s_aa536ce890 --> n_669efe9cc0
+    s_aa536ce890 --> n_276fdf190b
+    s_472868da70 --> n_669efe9cc0
+    s_fc38b07978 --> n_b7101eadea
+    s_68d12bf4e6 --> n_e9e4961e83
+
+    %% Parallel combine edges: branch outputs → combined output
+    s_b6993280e3 -.-> s_dcd7876a2b
+    s_5acd213c16 -.-> s_dcd7876a2b
+    s_3a3ea17ab8 -.-> s_dcd7876a2b
+
+    %% Style definitions
+    classDef failed fill:#ffcccc,stroke:#cc0000
+    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px
+    classDef controller fill:#e6f3ff,stroke:#0066cc
+
+    %% Subgraph depth-based coloring
+    style sg_n_2193891d2f fill:#e6ffe6
+    style sg_n_787a4d32c1 fill:#e6f3ff
+    style sg_n_f5ad6ee852 fill:#fffde6

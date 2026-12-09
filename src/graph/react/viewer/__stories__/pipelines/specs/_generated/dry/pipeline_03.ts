@@ -5,8 +5,8 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_SIMPLE_SEQUENCE = {
-  graph_id: "f294a627-8104-4d7b-ba15-546fc9f5288c",
-  created_at: "2026-09-27T08:49:31.372297Z",
+  graph_id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7",
+  created_at: "2026-12-09T19:33:46.260459Z",
   pipeline_ref: {
     domain: "document_processing",
     main_pipe: "extract_analyze_report",
@@ -14,36 +14,31 @@ export const DRY_SIMPLE_SEQUENCE = {
   },
   nodes: [
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
+      path: "document_processing.extract_analyze_report",
       kind: "controller",
       pipe_code: "extract_analyze_report",
       pipe_type: "PipeSequence",
       description: "Full document processing pipeline",
+      activity: null,
       domain_code: "document_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:31.372297Z",
-        ended_at: "2026-09-27T08:49:31.381728Z",
-        duration: 0.009431,
+        started_at: "2026-12-09T19:33:46.260459Z",
+        ended_at: "2026-12-09T19:33:46.272314Z",
+        duration: 0.011855,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "vZxCGxaUFpVBPdmIoSfk",
+            content_type: "hPYYWUthfPIbVEekLzgf",
             preview: null,
             size: null,
-            digest: "J32n9",
-            data: {
-              url: "HtlDHgtyESLiBktmGWAa",
-              public_url: "GflQhUfwdZmaegxmKFot",
-              mime_type: "vZxCGxaUFpVBPdmIoSfk",
-              filename: "gDNTzqWItzMlIOlWIfEN",
-              title: "ZrsyYSoTCaozsdeUJTad",
-              snippet: "ODFHbPMmzaCbmqHfbtDO",
-            },
+            digest: "55yac",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -55,16 +50,15 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "TokuE",
-            data: {
-              text: "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>",
-            },
+            digest: "mg5jR",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -97,36 +91,31 @@ export const DRY_SIMPLE_SEQUENCE = {
       execution_data: { step_count: 3 },
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_1",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_1",
+      path: "document_processing.extract_analyze_report/step_1",
       kind: "operator",
       pipe_code: "extract_pages",
       pipe_type: "PipeExtract",
       description: "Extract pages from document",
+      activity: null,
       domain_code: "document_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:31.373690Z",
-        ended_at: "2026-09-27T08:49:31.377095Z",
-        duration: 0.003405,
+        started_at: "2026-12-09T19:33:46.261751Z",
+        ended_at: "2026-12-09T19:33:46.264608Z",
+        duration: 0.002857,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "vZxCGxaUFpVBPdmIoSfk",
+            content_type: "hPYYWUthfPIbVEekLzgf",
             preview: null,
             size: null,
-            digest: "J32n9",
-            data: {
-              url: "HtlDHgtyESLiBktmGWAa",
-              public_url: "GflQhUfwdZmaegxmKFot",
-              mime_type: "vZxCGxaUFpVBPdmIoSfk",
-              filename: "gDNTzqWItzMlIOlWIfEN",
-              title: "ZrsyYSoTCaozsdeUJTad",
-              snippet: "ODFHbPMmzaCbmqHfbtDO",
-            },
+            digest: "55yac",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -138,49 +127,15 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "GqSmT",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "62S2E",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -202,25 +157,27 @@ export const DRY_SIMPLE_SEQUENCE = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "document",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
+      path: "document_processing.extract_analyze_report/step_2",
       kind: "operator",
       pipe_code: "analyze_content",
       pipe_type: "PipeLLM",
       description: "Analyze extracted content",
+      activity: null,
       domain_code: "document_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:31.377462Z",
-        ended_at: "2026-09-27T08:49:31.380308Z",
-        duration: 0.002846,
+        started_at: "2026-12-09T19:33:46.264927Z",
+        ended_at: "2026-12-09T19:33:46.268530Z",
+        duration: 0.003603,
       },
       io: {
         inputs: [
@@ -230,43 +187,8 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "GqSmT",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "62S2E",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -278,16 +200,15 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "9vVAv",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    ",
-            },
+            digest: "e9aPS",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -327,8 +248,8 @@ export const DRY_SIMPLE_SEQUENCE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -337,18 +258,20 @@ export const DRY_SIMPLE_SEQUENCE = {
       },
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_3",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_3",
+      path: "document_processing.extract_analyze_report/step_3",
       kind: "operator",
       pipe_code: "compose_report",
       pipe_type: "PipeCompose",
       description: "Format analysis into final report",
+      activity: null,
       domain_code: "document_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:31.380500Z",
-        ended_at: "2026-09-27T08:49:31.381529Z",
-        duration: 0.001029,
+        started_at: "2026-12-09T19:33:46.268827Z",
+        ended_at: "2026-12-09T19:33:46.272024Z",
+        duration: 0.003197,
       },
       io: {
         inputs: [
@@ -358,10 +281,8 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "9vVAv",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    ",
-            },
+            digest: "e9aPS",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -373,16 +294,15 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "TokuE",
-            data: {
-              text: "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>",
-            },
+            digest: "mg5jR",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -406,15 +326,15 @@ export const DRY_SIMPLE_SEQUENCE = {
       execution_data: {
         compose_mode: "template",
         rendered_text:
-          "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>",
+          "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>",
       },
     },
   ],
   edges: [
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:edge_0",
-      source: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
-      target: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_1",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:edge_0",
+      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
+      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -423,9 +343,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:edge_1",
-      source: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
-      target: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:edge_1",
+      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
+      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -434,9 +354,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:edge_2",
-      source: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
-      target: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_3",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:edge_2",
+      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
+      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -445,9 +365,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:asm_edge_0",
-      source: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_1",
-      target: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:asm_edge_0",
+      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_1",
+      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
       kind: "data",
       optional: false,
       label: "pages",
@@ -456,9 +376,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "f294a627-8104-4d7b-ba15-546fc9f5288c:asm_edge_1",
-      source: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
-      target: "f294a627-8104-4d7b-ba15-546fc9f5288c:node_3",
+      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:asm_edge_1",
+      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
+      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_3",
       kind: "data",
       optional: false,
       label: "analysis",
@@ -531,6 +451,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       code: "extract_analyze_report",
       domain_code: "document_processing",
       description: "Full document processing pipeline",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -542,6 +465,8 @@ export const DRY_SIMPLE_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -554,6 +479,8 @@ export const DRY_SIMPLE_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -582,6 +509,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       code: "extract_pages",
       domain_code: "document_processing",
       description: "Extract pages from document",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -593,6 +523,8 @@ export const DRY_SIMPLE_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -606,6 +538,8 @@ export const DRY_SIMPLE_SEQUENCE = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: null,
       should_caption_images: false,
@@ -623,6 +557,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       code: "analyze_content",
       domain_code: "document_processing",
       description: "Analyze extracted content",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -635,6 +572,8 @@ export const DRY_SIMPLE_SEQUENCE = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -647,6 +586,8 @@ export const DRY_SIMPLE_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -671,6 +612,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       code: "compose_report",
       domain_code: "document_processing",
       description: "Format analysis into final report",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         analysis: {
           concept: {
@@ -682,6 +626,8 @@ export const DRY_SIMPLE_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -694,8 +640,11 @@ export const DRY_SIMPLE_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       template: "# Document Analysis Report\n\n@analysis\n",
+      template_field: "template",
       templating_style: null,
       category: "basic",
       extra_context: null,
@@ -711,8 +660,40 @@ export const DRY_SIMPLE_SEQUENCE = {
       refines: "native.Text",
       json_schema: {
         description: "A formatted report document",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "document_processing__Report",
         type: "object",
       },
@@ -865,8 +846,40 @@ export const DRY_SIMPLE_SEQUENCE = {
           },
           TextContent: {
             description: "A text",
-            properties: { text: { description: "The text", title: "Text", type: "string" } },
-            required: ["text"],
+            properties: {
+              text: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The text",
+                title: "Text",
+              },
+              url: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
+              },
+              size: {
+                anyOf: [{ type: "integer" }, { type: "null" }],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
+              mime_type: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+            },
             title: "TextContent",
             type: "object",
           },
@@ -897,11 +910,79 @@ export const DRY_SIMPLE_SEQUENCE = {
       refines: "native.Text",
       json_schema: {
         description: "An analytical assessment of content",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "document_processing__Analysis",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    "55yac": {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "ljZxIFImAAbwXAigbTGE",
+      mime_type: "hPYYWUthfPIbVEekLzgf",
+      filename: "HmjeyxLsBbuLgdnZVnWa",
+      title: "qixDBbARHPxdcdnBzErz",
+      snippet: "KZEoRCkFTytWrYTSDoVi",
+    },
+    "62S2E": {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    e9aPS: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    ",
+    },
+    mg5jR: {
+      text: "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>",
     },
   },
 } as unknown as GraphSpec;

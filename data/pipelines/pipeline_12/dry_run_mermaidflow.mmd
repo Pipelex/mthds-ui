@@ -1,74 +1,74 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_ae2288250a["batch_enrich"]
-        subgraph sg_n_9cdf3ea874["enrich_single_batch"]
-            subgraph sg_n_5a81bdcd3d["enrich_single"]
-                n_050a727ace["format_entry"]
-                s_1bf8d1d9ca(["record<br/>Record"]):::stuff
-                s_3f385d5546(["enriched<br/>EnrichedRecord"]):::stuff
-                n_679e2334dd["lookup_details"]
-                s_c348a17984(["search_result<br/>SearchResult"]):::stuff
+    subgraph sg_n_73e80d85a7["batch_enrich"]
+        subgraph sg_n_94fa3075b1["enrich_single_batch"]
+            subgraph sg_n_a6c05d0555["enrich_single"]
+                n_f73c482b52["format_entry"]
+                s_4c31a36c5f(["record<br/>Record"]):::stuff
+                s_75ef329f8d(["enriched<br/>EnrichedRecord"]):::stuff
+                n_31d2b2438d["lookup_details"]
+                s_074e363ffb(["search_result<br/>SearchResult"]):::stuff
             end
-            subgraph sg_n_37c9223ad9["enrich_single"]
-                n_6f0600842c["format_entry"]
-                s_e4739e349c(["record<br/>Record"]):::stuff
-                s_3018e33801(["enriched<br/>EnrichedRecord"]):::stuff
-                n_0144a5c560["lookup_details"]
-                s_75d099d49f(["search_result<br/>SearchResult"]):::stuff
+            subgraph sg_n_e60e56cc09["enrich_single"]
+                n_de3729944c["format_entry"]
+                s_04d889f9f0(["record<br/>Record"]):::stuff
+                s_fe89230f93(["enriched<br/>EnrichedRecord"]):::stuff
+                n_81b61e3a82["lookup_details"]
+                s_df73a0aa5e(["search_result<br/>SearchResult"]):::stuff
             end
-            subgraph sg_n_2e13afce72["enrich_single"]
-                n_09410e1f22["format_entry"]
-                s_7e6fd6d449(["record<br/>Record"]):::stuff
-                s_6b1a6db6fb(["enriched<br/>EnrichedRecord"]):::stuff
-                n_cc8ca3cc87["lookup_details"]
-                s_5a0acfee04(["search_result<br/>SearchResult"]):::stuff
+            subgraph sg_n_ca2b4760bb["enrich_single"]
+                n_7137edf6ce["format_entry"]
+                s_c225ab742e(["record<br/>Record"]):::stuff
+                s_6e5a5ca02a(["enriched<br/>EnrichedRecord"]):::stuff
+                n_d8db902349["lookup_details"]
+                s_bf00c897c2(["search_result<br/>SearchResult"]):::stuff
             end
         end
-        n_0a6d325c6a["export_results"]
-        s_fbbb1985c9(["report<br/>EnrichmentReport"]):::stuff
-        n_4d3e9c2d1d["load_records"]
-        s_7e10c8a08a(["records<br/>Record#91;#93;"]):::stuff
+        n_75a05b136a["export_results"]
+        s_10a591b884(["report<br/>EnrichmentReport"]):::stuff
+        n_9fd78cf6ff["load_records"]
+        s_c061a2a894(["records<br/>Record#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_cdc867e171(["document<br/>Document"]):::stuff
-    s_49fcd05530(["enriched_records<br/>EnrichedRecord#91;#93;"]):::stuff
+    s_3b968992b1(["document<br/>Document"]):::stuff
+    s_301ce9254c(["enriched_records<br/>EnrichedRecord#91;#93;"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_679e2334dd --> s_c348a17984
-    n_09410e1f22 --> s_6b1a6db6fb
-    n_050a727ace --> s_3f385d5546
-    n_6f0600842c --> s_3018e33801
-    n_4d3e9c2d1d --> s_7e10c8a08a
-    n_0a6d325c6a --> s_fbbb1985c9
-    n_0144a5c560 --> s_75d099d49f
-    n_cc8ca3cc87 --> s_5a0acfee04
-    s_49fcd05530 --> n_0a6d325c6a
-    s_c348a17984 --> n_050a727ace
-    s_cdc867e171 --> n_4d3e9c2d1d
-    s_1bf8d1d9ca --> n_679e2334dd
-    s_1bf8d1d9ca --> n_050a727ace
-    s_e4739e349c --> n_0144a5c560
-    s_e4739e349c --> n_6f0600842c
-    s_7e6fd6d449 --> n_cc8ca3cc87
-    s_7e6fd6d449 --> n_09410e1f22
-    s_75d099d49f --> n_6f0600842c
-    s_5a0acfee04 --> n_09410e1f22
+    n_81b61e3a82 --> s_df73a0aa5e
+    n_7137edf6ce --> s_6e5a5ca02a
+    n_75a05b136a --> s_10a591b884
+    n_9fd78cf6ff --> s_c061a2a894
+    n_d8db902349 --> s_bf00c897c2
+    n_f73c482b52 --> s_75ef329f8d
+    n_31d2b2438d --> s_074e363ffb
+    n_de3729944c --> s_fe89230f93
+    s_df73a0aa5e --> n_de3729944c
+    s_3b968992b1 --> n_9fd78cf6ff
+    s_4c31a36c5f --> n_31d2b2438d
+    s_4c31a36c5f --> n_f73c482b52
+    s_04d889f9f0 --> n_de3729944c
+    s_04d889f9f0 --> n_81b61e3a82
+    s_c225ab742e --> n_7137edf6ce
+    s_c225ab742e --> n_d8db902349
+    s_301ce9254c --> n_75a05b136a
+    s_bf00c897c2 --> n_7137edf6ce
+    s_074e363ffb --> n_f73c482b52
 
     %% Batch edges: list-item relationships
-    s_7e10c8a08a -."[0]".-> s_1bf8d1d9ca
-    s_7e10c8a08a -."[0]".-> s_1bf8d1d9ca
-    s_7e10c8a08a -."[0]".-> s_1bf8d1d9ca
-    s_7e10c8a08a -."[1]".-> s_e4739e349c
-    s_7e10c8a08a -."[1]".-> s_e4739e349c
-    s_7e10c8a08a -."[1]".-> s_e4739e349c
-    s_7e10c8a08a -."[2]".-> s_7e6fd6d449
-    s_7e10c8a08a -."[2]".-> s_7e6fd6d449
-    s_7e10c8a08a -."[2]".-> s_7e6fd6d449
-    s_3f385d5546 -."[0]".-> s_49fcd05530
-    s_3018e33801 -."[1]".-> s_49fcd05530
-    s_6b1a6db6fb -."[2]".-> s_49fcd05530
+    s_c061a2a894 -."[0]".-> s_4c31a36c5f
+    s_c061a2a894 -."[0]".-> s_4c31a36c5f
+    s_c061a2a894 -."[0]".-> s_4c31a36c5f
+    s_c061a2a894 -."[1]".-> s_04d889f9f0
+    s_c061a2a894 -."[1]".-> s_04d889f9f0
+    s_c061a2a894 -."[1]".-> s_04d889f9f0
+    s_c061a2a894 -."[2]".-> s_c225ab742e
+    s_c061a2a894 -."[2]".-> s_c225ab742e
+    s_c061a2a894 -."[2]".-> s_c225ab742e
+    s_75ef329f8d -."[0]".-> s_301ce9254c
+    s_fe89230f93 -."[1]".-> s_301ce9254c
+    s_6e5a5ca02a -."[2]".-> s_301ce9254c
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -76,8 +76,8 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_2e13afce72 fill:#fffde6
-    style sg_n_37c9223ad9 fill:#fffde6
-    style sg_n_5a81bdcd3d fill:#fffde6
-    style sg_n_9cdf3ea874 fill:#e6ffe6
-    style sg_n_ae2288250a fill:#e6f3ff
+    style sg_n_73e80d85a7 fill:#e6f3ff
+    style sg_n_94fa3075b1 fill:#e6ffe6
+    style sg_n_a6c05d0555 fill:#fffde6
+    style sg_n_ca2b4760bb fill:#fffde6
+    style sg_n_e60e56cc09 fill:#fffde6

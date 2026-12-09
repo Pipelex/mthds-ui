@@ -1,0 +1,705 @@
+{
+  "bug_report_triage.answer_from_docs": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.assess_impact": {
+    "field": {
+      "concept_ref": "bug_report_triage.ImpactAssessment",
+      "description": "How badly the crash hurts users",
+      "fields": [
+        {
+          "description": "How severe the crash is, from 1 to 5",
+          "hints": {
+            "intent": "rating",
+            "part": "verdict"
+          },
+          "integer": true,
+          "kind": "number",
+          "maximum": 5,
+          "minimum": 1,
+          "name": "severity",
+          "required": true
+        },
+        {
+          "description": "An estimate of how many users hit it each day",
+          "hints": {
+            "intent": "quantity",
+            "part": "metric"
+          },
+          "integer": true,
+          "kind": "number",
+          "name": "users_affected",
+          "required": false
+        },
+        {
+          "description": "What a user can do meanwhile",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "workaround",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.classify_report": {
+    "field": {
+      "concept_ref": "bug_report_triage.Triage",
+      "description": "What kind of report this is",
+      "fields": [
+        {
+          "description": "The report in a few words, as a ticket title",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "title",
+          "required": true
+        },
+        {
+          "choices": [
+            "crash",
+            "glitch",
+            "how_to"
+          ],
+          "description": "What kind of report it is",
+          "hints": {
+            "part": "verdict"
+          },
+          "kind": "enum",
+          "name": "kind",
+          "options": [
+            {
+              "description": "The product failed with an error",
+              "label": "Crash",
+              "tone": "negative",
+              "value": "crash"
+            },
+            {
+              "description": "The product works but shows something wrong",
+              "label": "Glitch",
+              "tone": "caution",
+              "value": "glitch"
+            },
+            {
+              "description": "The product works; the user needs to know how",
+              "label": "How-to",
+              "tone": "neutral",
+              "value": "how_to"
+            }
+          ],
+          "required": true
+        },
+        {
+          "description": "The report in two sentences",
+          "hints": {
+            "part": "summary"
+          },
+          "kind": "text",
+          "name": "summary",
+          "required": true
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.diagnose_crash": {
+    "field": {
+      "concept_ref": "bug_report_triage.CrashDiagnosis",
+      "description": "Where the crash comes from, and how much it hurts",
+      "fields": [
+        {
+          "concept_ref": "bug_report_triage.FaultLocation",
+          "description": "Where the fault is",
+          "fields": [
+            {
+              "description": "The source file",
+              "hints": {
+                "intent": "identifier"
+              },
+              "kind": "text",
+              "name": "file_path",
+              "required": true
+            },
+            {
+              "description": "The lines that most likely fail",
+              "hints": {
+                "intent": "code",
+                "part": "evidence"
+              },
+              "kind": "prose",
+              "name": "suspect_code",
+              "required": true
+            },
+            {
+              "description": "Why these lines fail on this input",
+              "hints": {
+                "part": "summary"
+              },
+              "kind": "text",
+              "name": "explanation",
+              "required": true
+            }
+          ],
+          "kind": "object",
+          "name": "location",
+          "required": true
+        },
+        {
+          "concept_ref": "bug_report_triage.ImpactAssessment",
+          "description": "How badly it hurts users",
+          "fields": [
+            {
+              "description": "How severe the crash is, from 1 to 5",
+              "hints": {
+                "intent": "rating",
+                "part": "verdict"
+              },
+              "integer": true,
+              "kind": "number",
+              "maximum": 5,
+              "minimum": 1,
+              "name": "severity",
+              "required": true
+            },
+            {
+              "description": "An estimate of how many users hit it each day",
+              "hints": {
+                "intent": "quantity",
+                "part": "metric"
+              },
+              "integer": true,
+              "kind": "number",
+              "name": "users_affected",
+              "required": false
+            },
+            {
+              "description": "What a user can do meanwhile",
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "name": "workaround",
+              "required": false
+            }
+          ],
+          "kind": "object",
+          "name": "impact",
+          "required": true
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.handle_report": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.investigate_crash": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.locate_fault": {
+    "field": {
+      "concept_ref": "bug_report_triage.FaultLocation",
+      "description": "Where in the code the crash most likely comes from",
+      "fields": [
+        {
+          "description": "The source file",
+          "hints": {
+            "intent": "identifier"
+          },
+          "kind": "text",
+          "name": "file_path",
+          "required": true
+        },
+        {
+          "description": "The lines that most likely fail",
+          "hints": {
+            "intent": "code",
+            "part": "evidence"
+          },
+          "kind": "prose",
+          "name": "suspect_code",
+          "required": true
+        },
+        {
+          "description": "Why these lines fail on this input",
+          "hints": {
+            "part": "summary"
+          },
+          "kind": "text",
+          "name": "explanation",
+          "required": true
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.propose_fix": {
+    "field": {
+      "concept_ref": "bug_report_triage.FixProposal",
+      "description": "The patch proposed for the crash",
+      "fields": [
+        {
+          "description": "The fix in a few words, as a commit title",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "title",
+          "required": true
+        },
+        {
+          "description": "The proposed change, as a unified diff",
+          "hints": {
+            "intent": "code",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "patch",
+          "required": true
+        },
+        {
+          "description": "How sure the fix is right, from 1 to 5",
+          "hints": {
+            "intent": "rating",
+            "part": "metric"
+          },
+          "integer": true,
+          "kind": "number",
+          "maximum": 5,
+          "minimum": 1,
+          "name": "confidence",
+          "required": true
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.read_docs_page": {
+    "field": {
+      "concept_ref": "native.Page",
+      "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+      "item": {
+        "concept_ref": "native.Page",
+        "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+        "fields": [
+          {
+            "concept_ref": "native.TextAndImages",
+            "description": "The text and images content extracted from the page",
+            "fields": [
+              {
+                "concept_ref": "native.Text",
+                "description": "A text content",
+                "kind": "prose",
+                "name": "text",
+                "required": false
+              },
+              {
+                "concept_ref": "native.Image",
+                "description": "A list of images that were extracted from the text",
+                "item": {
+                  "concept_ref": "native.Image",
+                  "description": "An image",
+                  "kind": "image",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "images",
+                "required": false
+              },
+              {
+                "description": "The raw HTML of the fetched page, if requested",
+                "kind": "text",
+                "name": "raw_html",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "text_and_images",
+            "required": true
+          },
+          {
+            "concept_ref": "native.Image",
+            "description": "The screenshot of the page",
+            "kind": "image",
+            "name": "page_view",
+            "required": false
+          }
+        ],
+        "kind": "object",
+        "required": true
+      },
+      "kind": "list",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.read_screenshot": {
+    "field": {
+      "concept_ref": "bug_report_triage.ScreenReading",
+      "description": "What the screenshot shows",
+      "fields": [
+        {
+          "description": "Which screen of the product it is",
+          "hints": {
+            "intent": "label"
+          },
+          "kind": "text",
+          "name": "screen",
+          "required": true
+        },
+        {
+          "description": "The error message on screen, word for word, if there is one",
+          "hints": {
+            "part": "evidence"
+          },
+          "kind": "text",
+          "name": "error_message",
+          "required": false
+        },
+        {
+          "description": "What looks wrong, in one sentence",
+          "hints": {
+            "part": "summary"
+          },
+          "kind": "text",
+          "name": "what_is_wrong",
+          "required": true
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.reply_on_crash": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.reply_on_glitch": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.reproduce_glitch": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.triage_bug_report": {
+    "field": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "description": "The reply posted on the ticket",
+      "fields": [
+        {
+          "description": "The reply in a few words",
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          },
+          "kind": "text",
+          "name": "headline",
+          "required": true
+        },
+        {
+          "description": "The reply to the user",
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          },
+          "kind": "prose",
+          "name": "reply",
+          "required": true
+        },
+        {
+          "description": "What the engineering team needs to know",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "internal_note",
+          "required": false
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  },
+  "bug_report_triage.write_reproduction": {
+    "field": {
+      "concept_ref": "bug_report_triage.Reproduction",
+      "description": "How to make the glitch show again",
+      "fields": [
+        {
+          "description": "The steps, in order",
+          "hints": {
+            "part": "body"
+          },
+          "item": {
+            "hints": {
+              "part": "body"
+            },
+            "kind": "text",
+            "required": true
+          },
+          "kind": "list",
+          "name": "steps",
+          "required": true
+        },
+        {
+          "description": "What should happen",
+          "hints": {
+            "part": "detail"
+          },
+          "kind": "text",
+          "name": "expected",
+          "required": true
+        },
+        {
+          "description": "What happens instead",
+          "hints": {
+            "part": "evidence"
+          },
+          "kind": "text",
+          "name": "actual",
+          "required": true
+        }
+      ],
+      "kind": "object",
+      "name": "output",
+      "required": true
+    }
+  }
+}

@@ -1,36 +1,36 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_0a4100d59a["sample_natives"]
-        n_3cba1d8efe["count_words"]
-        s_9c782b1190(["word_count<br/>Number"]):::stuff
-        n_985fb4a003["extract_facts"]
-        s_2fed8041ba(["facts<br/>JSON"]):::stuff
-        n_cf40571137["illustrate"]
-        s_9ed1cbba87(["illustrated<br/>TextAndImages"]):::stuff
-        n_834a9b089d["render_html"]
-        s_927fc5128a(["html<br/>Html"]):::stuff
-        s_453c5d164c(["composite<br/>Composite"]):::stuff
+    subgraph sg_n_c27272a149["sample_natives"]
+        n_2bdad35a0b["count_words"]
+        s_ca2a9cf4af(["word_count<br/>Number"]):::stuff
+        n_5335f0e38a["extract_facts"]
+        s_8fd2a376b6(["facts<br/>JSON"]):::stuff
+        n_0e929e061f["illustrate"]
+        s_e33247b1f4(["illustrated<br/>TextAndImages"]):::stuff
+        n_53e6b4e48d["render_html"]
+        s_9f7e4f4f1f(["html<br/>Html"]):::stuff
+        s_a1c8a5cc9a(["composite<br/>Composite"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_e6b139f2de(["brief<br/>Text"]):::stuff
+    s_9870faa385(["brief<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_cf40571137 --> s_9ed1cbba87
-    n_985fb4a003 --> s_2fed8041ba
-    n_834a9b089d --> s_927fc5128a
-    n_3cba1d8efe --> s_9c782b1190
-    s_e6b139f2de --> n_3cba1d8efe
-    s_e6b139f2de --> n_834a9b089d
-    s_e6b139f2de --> n_cf40571137
-    s_e6b139f2de --> n_985fb4a003
+    n_2bdad35a0b --> s_ca2a9cf4af
+    n_53e6b4e48d --> s_9f7e4f4f1f
+    n_0e929e061f --> s_e33247b1f4
+    n_5335f0e38a --> s_8fd2a376b6
+    s_9870faa385 --> n_2bdad35a0b
+    s_9870faa385 --> n_53e6b4e48d
+    s_9870faa385 --> n_0e929e061f
+    s_9870faa385 --> n_5335f0e38a
 
     %% Parallel combine edges: branch outputs → combined output
-    s_9c782b1190 -.-> s_453c5d164c
-    s_927fc5128a -.-> s_453c5d164c
-    s_9ed1cbba87 -.-> s_453c5d164c
-    s_2fed8041ba -.-> s_453c5d164c
+    s_ca2a9cf4af -.-> s_a1c8a5cc9a
+    s_9f7e4f4f1f -.-> s_a1c8a5cc9a
+    s_e33247b1f4 -.-> s_a1c8a5cc9a
+    s_8fd2a376b6 -.-> s_a1c8a5cc9a
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -38,4 +38,4 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_0a4100d59a fill:#e6f3ff
+    style sg_n_c27272a149 fill:#e6f3ff

@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02",
-  "created_at": "2026-09-29T10:58:55.569113Z",
+  "graph_id": "84488f51-438d-43f7-b693-f9ed4a37f536",
+  "created_at": "2026-12-09T19:34:48.804329Z",
   "pipeline_ref": {
     "domain": "image_catalog",
     "main_pipe": "image_pipeline",
@@ -28,38 +28,40 @@
   },
   "nodes": [
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_0",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_0",
+      "path": "image_catalog.image_pipeline",
       "kind": "controller",
       "pipe_code": "image_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Process image: analyze in parallel then build catalog entry",
+      "activity": null,
       "domain_code": "image_catalog",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:55.569113Z",
-        "ended_at": "2026-09-29T10:58:55.579708Z",
-        "duration": 0.010595
+        "started_at": "2026-12-09T19:34:48.804329Z",
+        "ended_at": "2026-12-09T19:34:48.821351Z",
+        "duration": 0.017022
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "QPNBlvOgYnSnjiQpJEEF",
+            "content_type": "OpczVUPoOldpEyUnQoLK",
             "preview": null,
             "size": null,
-            "digest": "mGW7x",
+            "digest": "V2R6L",
             "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-              "public_url": "lfEMUKMgkEEMkloHluFK",
-              "source_prompt": "thlrWFMGbERhyYXPtgei",
-              "source_negative_prompt": "cDzQwRVudZJQGDTNZWmF",
-              "caption": "QIzQPUZPziqCTdvVbiuP",
-              "mime_type": "QPNBlvOgYnSnjiQpJEEF",
+              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+              "public_url": "jKMPgONOUmBxpSXZyeUd",
+              "source_prompt": "yEqcJtSgaiNIOBwOACda",
+              "source_negative_prompt": "DeoWJIRyhlBygIeEnEjl",
+              "caption": "BdTRnwXTtlGMxqyuGCTn",
+              "mime_type": "OpczVUPoOldpEyUnQoLK",
               "width": 3,
-              "height": 2,
-              "filename": "TttnDjTwqukUWVBMPTeC"
+              "height": 6,
+              "filename": "DPjdbIMtmFDPyotadEUz"
             },
             "multiplicity": null,
             "extra": {}
@@ -72,9 +74,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HMxCS",
+            "digest": "5rt4N",
             "data": {
-              "text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"eeDsGmARlpdmUXyCMkXJ\": \"8064422\"\n}\n\u003c/tags>"
+              "text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"DtflZpEopDpFDNjputBs\": \"66bb\"\n}\n\u003c/tags>"
             },
             "multiplicity": null,
             "extra": {}
@@ -82,6 +84,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -116,39 +119,31 @@
       }
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "path": "image_catalog.image_pipeline/step_1",
       "kind": "controller",
       "pipe_code": "parallel_analyze",
       "pipe_type": "PipeParallel",
       "description": "Describe, classify, and generate thumbnail in parallel",
+      "activity": null,
       "domain_code": "image_catalog",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:55.570315Z",
-        "ended_at": "2026-09-29T10:58:55.578209Z",
-        "duration": 0.007894
+        "started_at": "2026-12-09T19:34:48.805581Z",
+        "ended_at": "2026-12-09T19:34:48.818651Z",
+        "duration": 0.01307
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "QPNBlvOgYnSnjiQpJEEF",
+            "content_type": "OpczVUPoOldpEyUnQoLK",
             "preview": null,
             "size": null,
-            "digest": "mGW7x",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-              "public_url": "lfEMUKMgkEEMkloHluFK",
-              "source_prompt": "thlrWFMGbERhyYXPtgei",
-              "source_negative_prompt": "cDzQwRVudZJQGDTNZWmF",
-              "caption": "QIzQPUZPziqCTdvVbiuP",
-              "mime_type": "QPNBlvOgYnSnjiQpJEEF",
-              "width": 3,
-              "height": 2,
-              "filename": "TttnDjTwqukUWVBMPTeC"
-            },
+            "digest": "V2R6L",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -160,9 +155,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CkAQy",
+            "digest": "Foiyq",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -173,10 +168,10 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dc6MP",
+            "digest": "neCqq",
             "data": {
               "json_obj": {
-                "eeDsGmARlpdmUXyCMkXJ": "8064422"
+                "DtflZpEopDpFDNjputBs": "66bb"
               }
             },
             "multiplicity": null,
@@ -188,7 +183,7 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "NMtzF",
+            "digest": "GfVR9",
             "data": {
               "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
               "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
@@ -209,14 +204,14 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7izLv",
+            "digest": "kx4az",
             "data": {
               "description": {
-                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    "
+                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    "
               },
               "tags": {
                 "json_obj": {
-                  "eeDsGmARlpdmUXyCMkXJ": "8064422"
+                  "DtflZpEopDpFDNjputBs": "66bb"
                 }
               },
               "thumbnail": {
@@ -237,6 +232,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -273,39 +269,31 @@
       }
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_2",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_2",
+      "path": "image_catalog.image_pipeline/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "describe_image",
       "pipe_type": "PipeLLM",
       "description": "Generate detailed image description",
+      "activity": null,
       "domain_code": "image_catalog",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:55.571789Z",
-        "ended_at": "2026-09-29T10:58:55.573541Z",
-        "duration": 0.001752
+        "started_at": "2026-12-09T19:34:48.807183Z",
+        "ended_at": "2026-12-09T19:34:48.810397Z",
+        "duration": 0.003214
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "QPNBlvOgYnSnjiQpJEEF",
+            "content_type": "OpczVUPoOldpEyUnQoLK",
             "preview": null,
             "size": null,
-            "digest": "mGW7x",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-              "public_url": "lfEMUKMgkEEMkloHluFK",
-              "source_prompt": "thlrWFMGbERhyYXPtgei",
-              "source_negative_prompt": "cDzQwRVudZJQGDTNZWmF",
-              "caption": "QIzQPUZPziqCTdvVbiuP",
-              "mime_type": "QPNBlvOgYnSnjiQpJEEF",
-              "width": 3,
-              "height": 2,
-              "filename": "TttnDjTwqukUWVBMPTeC"
-            },
+            "digest": "V2R6L",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -317,16 +305,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CkAQy",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    "
-            },
+            "digest": "Foiyq",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -366,48 +353,40 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP",
+        "rendered_user_prompt": "Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn",
         "structuring_path": "text"
       }
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_3",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_3",
+      "path": "image_catalog.image_pipeline/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "classify_image",
       "pipe_type": "PipeLLM",
       "description": "Classify image with tags",
+      "activity": null,
       "domain_code": "image_catalog",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:55.573838Z",
-        "ended_at": "2026-09-29T10:58:55.576119Z",
-        "duration": 0.002281
+        "started_at": "2026-12-09T19:34:48.810495Z",
+        "ended_at": "2026-12-09T19:34:48.818215Z",
+        "duration": 0.00772
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "QPNBlvOgYnSnjiQpJEEF",
+            "content_type": "OpczVUPoOldpEyUnQoLK",
             "preview": null,
             "size": null,
-            "digest": "mGW7x",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-              "public_url": "lfEMUKMgkEEMkloHluFK",
-              "source_prompt": "thlrWFMGbERhyYXPtgei",
-              "source_negative_prompt": "cDzQwRVudZJQGDTNZWmF",
-              "caption": "QIzQPUZPziqCTdvVbiuP",
-              "mime_type": "QPNBlvOgYnSnjiQpJEEF",
-              "width": 3,
-              "height": 2,
-              "filename": "TttnDjTwqukUWVBMPTeC"
-            },
+            "digest": "V2R6L",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -419,18 +398,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dc6MP",
-            "data": {
-              "json_obj": {
-                "eeDsGmARlpdmUXyCMkXJ": "8064422"
-              }
-            },
+            "digest": "neCqq",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -470,48 +446,40 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Classify this image with relevant tags:\n\nQIzQPUZPziqCTdvVbiuP\n\n---\nThe instance we want to generate will be for the following class:\nclass image_catalog__TagList(JSONContent):\n    \"\"\"List of classification tags\"\"\"\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Classify this image with relevant tags:\n\nBdTRnwXTtlGMxqyuGCTn\n\n---\nThe instance we want to generate will be for the following class:\nclass image_catalog__TagList(JSONContent):\n    \"\"\"List of classification tags\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_4",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_4",
+      "path": "image_catalog.image_pipeline/step_1/branch_3",
       "kind": "operator",
       "pipe_code": "generate_thumbnail",
       "pipe_type": "PipeImgGen",
       "description": "Generate thumbnail version",
+      "activity": null,
       "domain_code": "image_catalog",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:55.576344Z",
-        "ended_at": "2026-09-29T10:58:55.577846Z",
-        "duration": 0.001502
+        "started_at": "2026-12-09T19:34:48.815009Z",
+        "ended_at": "2026-12-09T19:34:48.817637Z",
+        "duration": 0.002628
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "QPNBlvOgYnSnjiQpJEEF",
+            "content_type": "OpczVUPoOldpEyUnQoLK",
             "preview": null,
             "size": null,
-            "digest": "mGW7x",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-              "public_url": "lfEMUKMgkEEMkloHluFK",
-              "source_prompt": "thlrWFMGbERhyYXPtgei",
-              "source_negative_prompt": "cDzQwRVudZJQGDTNZWmF",
-              "caption": "QIzQPUZPziqCTdvVbiuP",
-              "mime_type": "QPNBlvOgYnSnjiQpJEEF",
-              "width": 3,
-              "height": 2,
-              "filename": "TttnDjTwqukUWVBMPTeC"
-            },
+            "digest": "V2R6L",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -523,24 +491,15 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "NMtzF",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Generate a thumbnail of this image: a small, simplified preview illustration in a clean, minimal style. [Image 1]",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "GfVR9",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -570,18 +529,20 @@
       }
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_5",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
+      "path": "image_catalog.image_pipeline/step_2",
       "kind": "operator",
       "pipe_code": "build_catalog",
       "pipe_type": "PipeCompose",
       "description": "Build catalog entry from analyzed data",
+      "activity": null,
       "domain_code": "image_catalog",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:58:55.578511Z",
-        "ended_at": "2026-09-29T10:58:55.579560Z",
-        "duration": 0.001049
+        "started_at": "2026-12-09T19:34:48.819047Z",
+        "ended_at": "2026-12-09T19:34:48.821074Z",
+        "duration": 0.002027
       },
       "io": {
         "inputs": [
@@ -591,10 +552,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CkAQy",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    "
-            },
+            "digest": "Foiyq",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -604,12 +563,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dc6MP",
-            "data": {
-              "json_obj": {
-                "eeDsGmARlpdmUXyCMkXJ": "8064422"
-              }
-            },
+            "digest": "neCqq",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -621,16 +576,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HMxCS",
-            "data": {
-              "text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"eeDsGmARlpdmUXyCMkXJ\": \"8064422\"\n}\n\u003c/tags>"
-            },
+            "digest": "5rt4N",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -653,15 +607,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nQIzQPUZPziqCTdvVbiuP\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"eeDsGmARlpdmUXyCMkXJ\": \"8064422\"\n}\n\u003c/tags>"
+        "rendered_text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"DtflZpEopDpFDNjputBs\": \"66bb\"\n}\n\u003c/tags>"
       }
     }
   ],
   "edges": [
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:edge_0",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_0",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_0",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_0",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -670,9 +624,9 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:edge_1",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_2",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_1",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -681,9 +635,9 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:edge_2",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_3",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_2",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -692,9 +646,9 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:edge_3",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_4",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_3",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -703,9 +657,9 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:edge_4",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_0",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_5",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_4",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_0",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -714,9 +668,9 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:asm_edge_0",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_5",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_0",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
       "kind": "data",
       "optional": false,
       "label": "description",
@@ -725,9 +679,9 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:asm_edge_1",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_5",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_1",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
       "kind": "data",
       "optional": false,
       "label": "tags",
@@ -736,36 +690,36 @@
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:asm_edge_2",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_2",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_2",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_2",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "CkAQy",
-      "target_stuff_digest": "7izLv",
+      "source_stuff_digest": "Foiyq",
+      "target_stuff_digest": "kx4az",
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:asm_edge_3",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_3",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_3",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_3",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "dc6MP",
-      "target_stuff_digest": "7izLv",
+      "source_stuff_digest": "neCqq",
+      "target_stuff_digest": "kx4az",
       "meta": {}
     },
     {
-      "id": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:asm_edge_4",
-      "source": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_4",
-      "target": "ebe8cb89-b1a2-47bd-9754-73183c4b7f02:node_1",
+      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_4",
+      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_4",
+      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "NMtzF",
-      "target_stuff_digest": "7izLv",
+      "source_stuff_digest": "GfVR9",
+      "target_stuff_digest": "kx4az",
       "meta": {}
     }
   ],
@@ -836,6 +790,9 @@
       "code": "image_pipeline",
       "domain_code": "image_catalog",
       "description": "Process image: analyze in parallel then build catalog entry",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "image": {
           "concept": {
@@ -846,7 +803,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -858,7 +817,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -881,6 +842,9 @@
       "code": "parallel_analyze",
       "domain_code": "image_catalog",
       "description": "Describe, classify, and generate thumbnail in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "image": {
           "concept": {
@@ -891,7 +855,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -903,7 +869,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -933,6 +901,9 @@
       "code": "describe_image",
       "domain_code": "image_catalog",
       "description": "Generate detailed image description",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "image": {
           "concept": {
@@ -943,7 +914,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -955,7 +928,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -983,6 +958,9 @@
       "code": "classify_image",
       "domain_code": "image_catalog",
       "description": "Classify image with tags",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "image": {
           "concept": {
@@ -993,7 +971,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1005,7 +985,9 @@
           "refines": "native.JSON"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1033,6 +1015,9 @@
       "code": "generate_thumbnail",
       "domain_code": "image_catalog",
       "description": "Generate thumbnail version",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "image": {
           "concept": {
@@ -1043,7 +1028,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1055,7 +1042,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "img_gen_prompt_blueprint": {
         "prompt_blueprint": {
@@ -1069,7 +1058,8 @@
           {
             "variable_path": "image",
             "kind": "direct",
-            "nested_image_paths": null
+            "nested_image_paths": null,
+            "is_optional": false
           }
         ]
       },
@@ -1088,6 +1078,9 @@
       "code": "build_catalog",
       "domain_code": "image_catalog",
       "description": "Build catalog entry from analyzed data",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "description": {
           "concept": {
@@ -1098,7 +1091,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "tags": {
           "concept": {
@@ -1109,7 +1104,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1121,9 +1118,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "## Catalog Entry\n\n### Description\n@description\n\n### Tags\n@tags\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1141,14 +1141,71 @@
         "description": "Complete catalog entry for an image",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "image_catalog__CatalogEntry",
         "type": "object"
       }
@@ -1305,14 +1362,71 @@
         "description": "Text description of an image",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "image_catalog__Description",
         "type": "object"
       }
@@ -1327,15 +1441,72 @@
         "description": "List of classification tags",
         "properties": {
           "json_obj": {
-            "additionalProperties": true,
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The JSON object",
-            "title": "Json Obj",
-            "type": "object"
+            "title": "Json Obj"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored JSON object's serialized form, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored JSON object: application/json",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "json_obj"
-        ],
         "title": "image_catalog__TagList",
         "type": "object"
       }

@@ -310,10 +310,10 @@ h1 {
 </div>
     <script nonce="PIPELEX_CSP_NONCE">
 // Embedded stuff data from graph
-const stuffDataJson = {"s_b78b153fde": {"text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following document pages and provide a detailed analysis:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY \n    "}, "s_774ed39a20": {"url": "bYiZVZDxQcAqNgndCyTA", "public_url": "LtvYNAjephhTwAASoIXw", "mime_type": "wJbAsZNgUTAXNBVnbMtL", "filename": "SRdOhyTtKJLsoslRduWe", "title": "gYEtwvbILWopghtKLQFx", "snippet": "XYBmgKuZfbuPzbvTIttC"}, "s_daef407c30": {"items": [{"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}, {"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}, {"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}, {"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}]}};
-const stuffMetadata = {"s_b78b153fde": {"name": "analysis", "concept": "Analysis"}, "s_774ed39a20": {"name": "document", "concept": "Document"}, "s_daef407c30": {"name": "pages", "concept": "Page[]"}};
-const stuffContentType = {"s_774ed39a20": "wJbAsZNgUTAXNBVnbMtL"};
-const mermaidCode = "flowchart LR\n\n    %% Pipe and stuff nodes within controller subgraphs\n    subgraph sg_n_417ccaea78[\"extract_and_analyze\"]\n        n_dd3a1f4b20[\"analyze_pages\"]\n        s_b78b153fde([\"analysis\u003cbr/\u003eAnalysis\"]):::stuff\n        n_db796892d6[\"extract_document\"]\n        s_daef407c30([\"pages\u003cbr/\u003ePage#91;#93;\"]):::stuff\n    end\n\n    %% Pipeline input stuff nodes (no producer)\n    s_774ed39a20([\"document\u003cbr/\u003eDocument\"]):::stuff\n\n    %% Data flow edges: producer -\u003e stuff -\u003e consumer\n    n_dd3a1f4b20 --\u003e s_b78b153fde\n    n_db796892d6 --\u003e s_daef407c30\n    s_774ed39a20 --\u003e n_db796892d6\n    s_daef407c30 --\u003e n_dd3a1f4b20\n\n    %% Style definitions\n    classDef failed fill:#ffcccc,stroke:#cc0000\n    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px\n    classDef controller fill:#e6f3ff,stroke:#0066cc\n\n    %% Subgraph depth-based coloring\n    style sg_n_417ccaea78 fill:#e6f3ff";
+const stuffDataJson = {"s_feb75442d6": {"text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following document pages and provide a detailed analysis:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY \n    "}, "s_b5634edaa5": {"url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=", "public_url": "QxRLYZBMohweWmZQBcia", "mime_type": "BkYRjyFeoQycZtZcsWnK", "filename": "caeTILVGSFuRPKYThHYR", "title": "OknBkHwpSgwSIffUiAWi", "snippet": "uzIFuuztVNzEaJNPmtmW"}, "s_0f6c005c14": {"items": [{"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}, {"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}, {"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}, {"text_and_images": {"text": {"text": "DRY RUN: OCR text"}, "images": [], "raw_html": null}, "page_view": null}]}};
+const stuffMetadata = {"s_feb75442d6": {"name": "analysis", "concept": "Analysis"}, "s_b5634edaa5": {"name": "document", "concept": "Document"}, "s_0f6c005c14": {"name": "pages", "concept": "Page[]"}};
+const stuffContentType = {"s_b5634edaa5": "BkYRjyFeoQycZtZcsWnK"};
+const mermaidCode = "flowchart LR\n\n    %% Pipe and stuff nodes within controller subgraphs\n    subgraph sg_n_46f8546471[\"extract_and_analyze\"]\n        n_d192e24583[\"analyze_pages\"]\n        s_feb75442d6([\"analysis\u003cbr/\u003eAnalysis\"]):::stuff\n        n_12742fbdc8[\"extract_document\"]\n        s_0f6c005c14([\"pages\u003cbr/\u003ePage#91;#93;\"]):::stuff\n    end\n\n    %% Pipeline input stuff nodes (no producer)\n    s_b5634edaa5([\"document\u003cbr/\u003eDocument\"]):::stuff\n\n    %% Data flow edges: producer -\u003e stuff -\u003e consumer\n    n_d192e24583 --\u003e s_feb75442d6\n    n_12742fbdc8 --\u003e s_0f6c005c14\n    s_b5634edaa5 --\u003e n_12742fbdc8\n    s_0f6c005c14 --\u003e n_d192e24583\n\n    %% Style definitions\n    classDef failed fill:#ffcccc,stroke:#cc0000\n    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px\n    classDef controller fill:#e6f3ff,stroke:#0066cc\n\n    %% Subgraph depth-based coloring\n    style sg_n_46f8546471 fill:#e6f3ff";
 
 // Track current state
 let currentStuffId = null;
@@ -326,11 +326,16 @@ let currentTheme = "dark";
 // Used by both mermaidflow and reactflow implementations
 // ============================================================
 
-// XSS-safe HTML escaping
+// Escape text for use in HTML text or a quoted attribute. null and undefined become the empty string.
+// A url meant for an attribute is better set as a property of an element built with createElement.
 function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    if (text === null || text === undefined) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 // Make all links in a container open in new windows

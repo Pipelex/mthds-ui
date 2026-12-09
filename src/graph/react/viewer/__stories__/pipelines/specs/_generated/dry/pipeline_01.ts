@@ -5,23 +5,25 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_SINGLE_PIPE = {
-  graph_id: "57a7f52c-121f-4545-b59b-31fb95ae94f8",
-  created_at: "2026-09-27T08:49:21.665043Z",
+  graph_id: "01e57161-64c3-4a23-bebe-18b433fd188c",
+  created_at: "2026-12-09T19:33:37.263032Z",
   pipeline_ref: { domain: "text_processing", main_pipe: "summarize", entrypoint: null },
   nodes: [
     {
-      id: "57a7f52c-121f-4545-b59b-31fb95ae94f8:node_0",
+      id: "01e57161-64c3-4a23-bebe-18b433fd188c:node_0",
+      path: "text_processing.summarize",
       kind: "operator",
       pipe_code: "summarize",
       pipe_type: "PipeLLM",
       description: "Summarize input text",
+      activity: null,
       domain_code: "text_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:21.665043Z",
-        ended_at: "2026-09-27T08:49:21.666794Z",
-        duration: 0.001751,
+        started_at: "2026-12-09T19:33:37.263032Z",
+        ended_at: "2026-12-09T19:33:37.266349Z",
+        duration: 0.003317,
       },
       io: {
         inputs: [
@@ -31,8 +33,8 @@ export const DRY_SINGLE_PIPE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "jSD3Q",
-            data: { text: "EaVihLUNATOheFRDNzLx" },
+            digest: "QnUAV",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -44,16 +46,15 @@ export const DRY_SINGLE_PIPE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "X9pqc",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the following text concisely:\n\n<text>\nEaVihLUNATOheFRDNzLx\n</text>\n    ",
-            },
+            digest: "ZNSmp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -93,12 +94,12 @@ export const DRY_SINGLE_PIPE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          "Summarize the following text concisely:\n\n<text>\nEaVihLUNATOheFRDNzLx\n</text>",
+          "Summarize the following text concisely:\n\n<text>\nWkWfHrkmOJkHtjTdeDqZ\n</text>",
         structuring_path: "text",
       },
     },
@@ -168,6 +169,9 @@ export const DRY_SINGLE_PIPE = {
       code: "summarize",
       domain_code: "text_processing",
       description: "Summarize input text",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         text: {
           concept: {
@@ -179,6 +183,8 @@ export const DRY_SINGLE_PIPE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -191,6 +197,8 @@ export const DRY_SINGLE_PIPE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -219,8 +227,40 @@ export const DRY_SINGLE_PIPE = {
       refines: "native.Text",
       json_schema: {
         description: "A text summary of content",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "text_processing__Summary",
         type: "object",
       },
@@ -233,11 +273,49 @@ export const DRY_SINGLE_PIPE = {
       refines: null,
       json_schema: {
         description: "A text",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "TextContent",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    QnUAV: { text: "WkWfHrkmOJkHtjTdeDqZ" },
+    ZNSmp: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the following text concisely:\n\n<text>\nWkWfHrkmOJkHtjTdeDqZ\n</text>\n    ",
     },
   },
 } as unknown as GraphSpec;

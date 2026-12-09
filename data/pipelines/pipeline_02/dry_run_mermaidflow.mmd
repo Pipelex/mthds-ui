@@ -1,21 +1,21 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_417ccaea78["extract_and_analyze"]
-        n_dd3a1f4b20["analyze_pages"]
-        s_b78b153fde(["analysis<br/>Analysis"]):::stuff
-        n_db796892d6["extract_document"]
-        s_daef407c30(["pages<br/>Page#91;#93;"]):::stuff
+    subgraph sg_n_46f8546471["extract_and_analyze"]
+        n_d192e24583["analyze_pages"]
+        s_feb75442d6(["analysis<br/>Analysis"]):::stuff
+        n_12742fbdc8["extract_document"]
+        s_0f6c005c14(["pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_774ed39a20(["document<br/>Document"]):::stuff
+    s_b5634edaa5(["document<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_dd3a1f4b20 --> s_b78b153fde
-    n_db796892d6 --> s_daef407c30
-    s_774ed39a20 --> n_db796892d6
-    s_daef407c30 --> n_dd3a1f4b20
+    n_d192e24583 --> s_feb75442d6
+    n_12742fbdc8 --> s_0f6c005c14
+    s_b5634edaa5 --> n_12742fbdc8
+    s_0f6c005c14 --> n_d192e24583
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -23,4 +23,4 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_417ccaea78 fill:#e6f3ff
+    style sg_n_46f8546471 fill:#e6f3ff

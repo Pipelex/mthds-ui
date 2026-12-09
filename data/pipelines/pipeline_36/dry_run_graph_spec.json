@@ -1,0 +1,5008 @@
+{
+  "graph_id": "07cd2fb4-96cb-4878-97db-4834f5426368",
+  "created_at": "2026-12-09T19:36:09.323028Z",
+  "pipeline_ref": {
+    "domain": "claim_triage",
+    "main_pipe": "triage_claim",
+    "entrypoint": null
+  },
+  "nodes": [
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "path": "claim_triage.triage_claim",
+      "kind": "controller",
+      "pipe_code": "triage_claim",
+      "pipe_type": "PipeSequence",
+      "description": "Reads the claim and its photos, checks them against the policy, decides, and answers",
+      "activity": "Triaging the claim",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.323028Z",
+        "ended_at": "2026-12-09T19:36:09.370980Z",
+        "duration": 0.047952
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "claim_form",
+            "concept": "ClaimForm",
+            "content_type": "xznpeJylsQRHxGkRhNbO",
+            "preview": null,
+            "size": null,
+            "digest": "RtUYm",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "photos",
+            "concept": "DamagePhoto",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "RZSfc",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          },
+          {
+            "name": "policy",
+            "concept": "Policy",
+            "content_type": "gdbEisBLUegmKucNECJY",
+            "preview": null,
+            "size": null,
+            "digest": "jvzZH",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "adjuster_notes",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mkYSQ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/pdf",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 7,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 7,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 6
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_1",
+      "path": "claim_triage.triage_claim/step_1",
+      "kind": "operator",
+      "pipe_code": "read_claim_form",
+      "pipe_type": "PipeExtract",
+      "description": "Reads the pages of the scanned claim form",
+      "activity": "Reading the claim form",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.325030Z",
+        "ended_at": "2026-12-09T19:36:09.327277Z",
+        "duration": 0.002247
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "claim_form",
+            "concept": "ClaimForm",
+            "content_type": "xznpeJylsQRHxGkRhNbO",
+            "preview": null,
+            "size": null,
+            "digest": "RtUYm",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "claim_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "eafgi",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "resolved_model": "~document-extractor",
+        "document_stuff_name": "claim_form",
+        "should_caption_images": false,
+        "should_include_page_views": false
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "path": "claim_triage.triage_claim/step_2",
+      "kind": "operator",
+      "pipe_code": "extract_claim_details",
+      "pipe_type": "PipeLLM",
+      "description": "Pulls what happened and what is claimed out of the form's pages",
+      "activity": "Working out what is claimed",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.327559Z",
+        "ended_at": "2026-12-09T19:36:09.331726Z",
+        "duration": 0.004167
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "claim_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "eafgi",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Read this claim form and say what happened, when, and how much is claimed:\n\n<claim_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</claim_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__ClaimDetails(StructuredContent):\n    \"\"\"What the claim form says happened, and what the claimant asks for\"\"\"\n    claim_number: str  # The claim's reference number\n    incident: str  # What happened, in the claimant's own words\n    incident_date: date  # When it happened\n    amount_claimed: float  # The amount claimed, in euros\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "path": "claim_triage.triage_claim/step_3",
+      "kind": "controller",
+      "pipe_code": "inspect_photo_batch",
+      "pipe_type": "PipeBatch",
+      "description": "Batch processing for claim_triage.inspect_photo",
+      "activity": null,
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.331873Z",
+        "ended_at": "2026-12-09T19:36:09.340786Z",
+        "duration": 0.008913
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "photos",
+            "concept": "DamagePhoto",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "RZSfc",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "observations",
+            "concept": "DamageObservation",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Qf35n",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 2,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 2,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "item_count": 2,
+        "branch_pipe_code": "claim_triage.inspect_photo"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_4",
+      "path": "claim_triage.triage_claim/step_3/item_1",
+      "kind": "operator",
+      "pipe_code": "inspect_photo",
+      "pipe_type": "PipeLLM",
+      "description": "Looks at one photo of the damage and says what it shows and how bad it is",
+      "activity": "Looking at a photo of the damage",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.333208Z",
+        "ended_at": "2026-12-09T19:36:09.340171Z",
+        "duration": 0.006963
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "photo",
+            "concept": "DamagePhoto",
+            "content_type": "KvawhrfctIjaciMvDiwB",
+            "preview": null,
+            "size": null,
+            "digest": "RZSfc-branch-0",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "damage_observation",
+            "concept": "DamageObservation",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "bnfP4-branch-0",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Here is what the claimant says happened:\n\n<details.incident>\nhWXYTfpzqXSMHtQtRrgP\n</details.incident>\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__DamageObservation(StructuredContent):\n    \"\"\"What one photo shows of the damage\"\"\"\n    what_is_shown: str  # What the photo shows, in one sentence\n    severity: int  # How severe the damage looks, from 1 to 5\n    consistent: bool  # Whether the photo matches the incident the form describes\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_5",
+      "path": "claim_triage.triage_claim/step_3/item_2",
+      "kind": "operator",
+      "pipe_code": "inspect_photo",
+      "pipe_type": "PipeLLM",
+      "description": "Looks at one photo of the damage and says what it shows and how bad it is",
+      "activity": "Looking at a photo of the damage",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.336499Z",
+        "ended_at": "2026-12-09T19:36:09.340426Z",
+        "duration": 0.003927
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "photo",
+            "concept": "DamagePhoto",
+            "content_type": "MQrzwBCjPcJPmQClWVwQ",
+            "preview": null,
+            "size": null,
+            "digest": "RZSfc-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "damage_observation",
+            "concept": "DamageObservation",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "bnfP4-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Here is what the claimant says happened:\n\n<details.incident>\nhWXYTfpzqXSMHtQtRrgP\n</details.incident>\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__DamageObservation(StructuredContent):\n    \"\"\"What one photo shows of the damage\"\"\"\n    what_is_shown: str  # What the photo shows, in one sentence\n    severity: int  # How severe the damage looks, from 1 to 5\n    consistent: bool  # Whether the photo matches the incident the form describes\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_6",
+      "path": "claim_triage.triage_claim/step_4",
+      "kind": "operator",
+      "pipe_code": "read_policy",
+      "pipe_type": "PipeExtract",
+      "description": "Reads the pages of the policy",
+      "activity": "Reading the policy",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.340890Z",
+        "ended_at": "2026-12-09T19:36:09.342773Z",
+        "duration": 0.001883
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "policy",
+            "concept": "Policy",
+            "content_type": "gdbEisBLUegmKucNECJY",
+            "preview": null,
+            "size": null,
+            "digest": "jvzZH",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "policy_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "jWaVh",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "resolved_model": "~document-extractor",
+        "document_stuff_name": "policy",
+        "should_caption_images": false,
+        "should_include_page_views": false
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "path": "claim_triage.triage_claim/step_5",
+      "kind": "operator",
+      "pipe_code": "assess_coverage",
+      "pipe_type": "PipeLLM",
+      "description": "Checks the claim and the photos against the policy's clauses and decides what to do",
+      "activity": "Checking the claim against the policy",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.343145Z",
+        "ended_at": "2026-12-09T19:36:09.349623Z",
+        "duration": 0.006478
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "observations",
+            "concept": "DamageObservation",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Qf35n",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          },
+          {
+            "name": "policy_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "jWaVh",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          },
+          {
+            "name": "adjuster_notes",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mkYSQ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Decide whether this claim is covered, how much the policy pays, and whether to approve it, send an adjuster, or deny it.\nCite the clauses you rely on.\n\nThe claim:\n<details>\n# claim_number: YHPOOuPasGCuuxiQnFBT\n\n# incident: hWXYTfpzqXSMHtQtRrgP\n\n# incident_date\n\n## date: 2020-09-30\n\n## __class__: date\n\n## __module__: datetime\n\n# amount_claimed: 305223294.14018\n</details>\n\nWhat the photos show:\n<observations>\n\n • item #1:\n\n# what_is_shown: WiLJBddaZgbAUcKlSDju\n\n# severity: 4\n\n# consistent: True\n\n • item #2:\n\n# what_is_shown: kbPtNPwVEFPTjiEETlpU\n\n# severity: 1\n\n# consistent: False\n\n</observations>\n\nThe adjuster's notes: NmaEqQrVaHtteARzqoEG\n\nThe policy:\n<policy_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</policy_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__CoverageAssessment(StructuredContent):\n    \"\"\"Whether the policy covers the claim, how much it pays, and why\"\"\"\n    headline: str  # The assessment in a few words\n    decision: Literal[\n        \"approve\",\n        \"investigate\",\n        \"deny\",\n    ]  # What to do with the claim\n    covered_amount: float  # The amount the policy covers, in euros\n    reasoning: str  # Why, in two sentences\n    clauses_cited: List[str] | None = None  # The policy clauses the assessment rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "path": "claim_triage.triage_claim/step_6",
+      "kind": "controller",
+      "pipe_code": "answer_claim",
+      "pipe_type": "PipeCondition",
+      "description": "Answers the claim the way the decision says",
+      "activity": "Answering the claimant",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.349829Z",
+        "ended_at": "2026-12-09T19:36:09.370741Z",
+        "duration": 0.020912
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/pdf",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 3,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 3,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "evaluated_expression": "dry_run",
+        "selected_outcome": "all_outcomes"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_9",
+      "path": "claim_triage.triage_claim/step_6/outcome_deny",
+      "kind": "controller",
+      "pipe_code": "decline_claim",
+      "pipe_type": "PipeSequence",
+      "description": "Writes the decline letter and lays it out as a PDF",
+      "activity": "Declining the claim",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.351723Z",
+        "ended_at": "2026-12-09T19:36:09.357761Z",
+        "duration": 0.006038
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/pdf",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 2
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_10",
+      "path": "claim_triage.triage_claim/step_6/outcome_deny/step_1",
+      "kind": "operator",
+      "pipe_code": "write_decline_letter",
+      "pipe_type": "PipeLLM",
+      "description": "Writes the letter explaining, clause by clause, why the claim is declined",
+      "activity": "Writing the decline letter",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.352785Z",
+        "ended_at": "2026-12-09T19:36:09.355984Z",
+        "duration": 0.003199
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "letter",
+            "concept": "LetterContent",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "9zHqg",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Write, in bZGrXiPhOAmVNngtEgsI, a respectful letter to fuKFChmuUabbwoToCQKB declining claim YHPOOuPasGCuuxiQnFBT.\nExplain the clauses it falls under:\n\n<assessment>\n# headline: seYnGLRZVqEJeMVGPCwG\n\n# decision: deny\n\n# covered_amount: -60531.4446154209\n\n# reasoning: HbtQwAMclejukTxEsbgc\n\n# clauses_cited: - QOtBRHFvVUcGuAhATnko\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_11",
+      "path": "claim_triage.triage_claim/step_6/outcome_deny/step_2",
+      "kind": "operator",
+      "pipe_code": "print_decline_letter",
+      "pipe_type": "PipeDocGen",
+      "description": "Lays the decline letter out as a PDF",
+      "activity": "Laying out the decline letter",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.356193Z",
+        "ended_at": "2026-12-09T19:36:09.357502Z",
+        "duration": 0.001309
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "letter",
+            "concept": "LetterContent",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "9zHqg",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/pdf",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "format": "pdf",
+        "source": "layout",
+        "template_input": null,
+        "template_role": null,
+        "table_fill": "replace",
+        "match_on": null,
+        "match_row": null,
+        "cells": null,
+        "sheet_range": null,
+        "resolved_model": "reportlab-pdf",
+        "filename": "decline-letter.pdf",
+        "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo="
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_12",
+      "path": "claim_triage.triage_claim/step_6/outcome_approve",
+      "kind": "controller",
+      "pipe_code": "pay_out",
+      "pipe_type": "PipeSequence",
+      "description": "Writes the payout letter and lays it out as a Word document",
+      "activity": "Paying out",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.358204Z",
+        "ended_at": "2026-12-09T19:36:09.364316Z",
+        "duration": 0.006112
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 2
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_13",
+      "path": "claim_triage.triage_claim/step_6/outcome_approve/step_1",
+      "kind": "operator",
+      "pipe_code": "write_payout_letter",
+      "pipe_type": "PipeLLM",
+      "description": "Writes the letter telling the claimant what will be paid",
+      "activity": "Writing the payout letter",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.359259Z",
+        "ended_at": "2026-12-09T19:36:09.362704Z",
+        "duration": 0.003445
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "letter",
+            "concept": "LetterContent",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "e2FjL",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Write, in bZGrXiPhOAmVNngtEgsI, a warm letter to fuKFChmuUabbwoToCQKB confirming the payout for claim YHPOOuPasGCuuxiQnFBT.\n\n<assessment>\n# headline: seYnGLRZVqEJeMVGPCwG\n\n# decision: deny\n\n# covered_amount: -60531.4446154209\n\n# reasoning: HbtQwAMclejukTxEsbgc\n\n# clauses_cited: - QOtBRHFvVUcGuAhATnko\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_14",
+      "path": "claim_triage.triage_claim/step_6/outcome_approve/step_2",
+      "kind": "operator",
+      "pipe_code": "print_payout_letter",
+      "pipe_type": "PipeDocGen",
+      "description": "Lays the payout letter out as a Word document",
+      "activity": "Laying out the payout letter",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.362928Z",
+        "ended_at": "2026-12-09T19:36:09.364059Z",
+        "duration": 0.001131
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "letter",
+            "concept": "LetterContent",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "e2FjL",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "format": "docx",
+        "source": "layout",
+        "template_input": null,
+        "template_role": null,
+        "table_fill": "replace",
+        "match_on": null,
+        "match_row": null,
+        "cells": null,
+        "sheet_range": null,
+        "resolved_model": "pipelex-docx",
+        "filename": "payout-letter.docx",
+        "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo="
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_15",
+      "path": "claim_triage.triage_claim/step_6/outcome_investigate",
+      "kind": "controller",
+      "pipe_code": "send_adjuster",
+      "pipe_type": "PipeSequence",
+      "description": "Writes the brief an adjuster takes on the visit and lays it out as a PDF",
+      "activity": "Sending an adjuster",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.364414Z",
+        "ended_at": "2026-12-09T19:36:09.370423Z",
+        "duration": 0.006009
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/pdf",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 2
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_16",
+      "path": "claim_triage.triage_claim/step_6/outcome_investigate/step_1",
+      "kind": "operator",
+      "pipe_code": "brief_adjuster",
+      "pipe_type": "PipeLLM",
+      "description": "Writes what the adjuster must look at on the visit",
+      "activity": "Briefing the adjuster",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.365484Z",
+        "ended_at": "2026-12-09T19:36:09.368787Z",
+        "duration": 0.003303
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "assessment",
+            "concept": "CoverageAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "XqAsJ",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "details",
+            "concept": "ClaimDetails",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "gXCn6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "claimant_name",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "nym2b",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "MuVR4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "brief",
+            "concept": "LetterContent",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "5Pryg",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Write, in bZGrXiPhOAmVNngtEgsI, a brief for the adjuster visiting fuKFChmuUabbwoToCQKB about claim YHPOOuPasGCuuxiQnFBT.\nList what to check on site, given these doubts:\n\n<assessment>\n# headline: seYnGLRZVqEJeMVGPCwG\n\n# decision: deny\n\n# covered_amount: -60531.4446154209\n\n# reasoning: HbtQwAMclejukTxEsbgc\n\n# clauses_cited: - QOtBRHFvVUcGuAhATnko\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:node_17",
+      "path": "claim_triage.triage_claim/step_6/outcome_investigate/step_2",
+      "kind": "operator",
+      "pipe_code": "print_adjuster_brief",
+      "pipe_type": "PipeDocGen",
+      "description": "Lays the adjuster's brief out as a PDF",
+      "activity": "Laying out the brief",
+      "domain_code": "claim_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T19:36:09.368985Z",
+        "ended_at": "2026-12-09T19:36:09.370178Z",
+        "duration": 0.001193
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "brief",
+            "concept": "LetterContent",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "5Pryg",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "response",
+            "concept": "ClaimResponse",
+            "content_type": "application/pdf",
+            "preview": null,
+            "size": null,
+            "digest": "LkVFp",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "format": "pdf",
+        "source": "layout",
+        "template_input": null,
+        "template_role": null,
+        "table_fill": "replace",
+        "match_on": null,
+        "match_row": null,
+        "cells": null,
+        "sheet_range": null,
+        "resolved_model": "reportlab-pdf",
+        "filename": "adjuster-brief.pdf",
+        "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo="
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_0",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_1",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_1",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_2",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_3",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_4",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_4",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_5",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_5",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_6",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_6",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_7",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_0",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_8",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_9",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_9",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_9",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_10",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_10",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_9",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_11",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_11",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_12",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_12",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_12",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_13",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_13",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_12",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_14",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_14",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_15",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_15",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_15",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_16",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:edge_16",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_15",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_17",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_0",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_1",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "kind": "data",
+      "optional": false,
+      "label": "claim_pages",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_1",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_4",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_2",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_5",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_3",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_4",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "kind": "data",
+      "optional": false,
+      "label": "observations",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_5",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_6",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "kind": "data",
+      "optional": false,
+      "label": "policy_pages",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_6",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_7",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_8",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_8",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_9",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_9",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_9",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_10",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_10",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_11",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_10",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_12",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_10",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_11",
+      "kind": "data",
+      "optional": false,
+      "label": "letter",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_13",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_12",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_14",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_12",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_15",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_13",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_16",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_13",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_17",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_13",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_14",
+      "kind": "data",
+      "optional": false,
+      "label": "letter",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_18",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_15",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_19",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_15",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_20",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_7",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_16",
+      "kind": "data",
+      "optional": false,
+      "label": "assessment",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_21",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_2",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_16",
+      "kind": "data",
+      "optional": false,
+      "label": "details",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_22",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_16",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_17",
+      "kind": "data",
+      "optional": false,
+      "label": "brief",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_23",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_4",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[0]",
+      "source_stuff_digest": "RZSfc",
+      "target_stuff_digest": "RZSfc-branch-0",
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_24",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_5",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[1]",
+      "source_stuff_digest": "RZSfc",
+      "target_stuff_digest": "RZSfc-branch-1",
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_25",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_4",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "kind": "batch_aggregate",
+      "optional": false,
+      "label": "[0]",
+      "source_stuff_digest": "bnfP4-branch-0",
+      "target_stuff_digest": "Qf35n",
+      "meta": {}
+    },
+    {
+      "id": "07cd2fb4-96cb-4878-97db-4834f5426368:asm_edge_26",
+      "source": "07cd2fb4-96cb-4878-97db-4834f5426368:node_5",
+      "target": "07cd2fb4-96cb-4878-97db-4834f5426368:node_3",
+      "kind": "batch_aggregate",
+      "optional": false,
+      "label": "[1]",
+      "source_stuff_digest": "bnfP4-branch-1",
+      "target_stuff_digest": "Qf35n",
+      "meta": {}
+    }
+  ],
+  "usage": {
+    "total": {
+      "inference_calls": 7,
+      "rated_inference_calls": 0,
+      "nb_tokens_by_category": {},
+      "total_tokens": 0,
+      "cost": null,
+      "cost_input": null,
+      "cost_output": null,
+      "by_model": [
+        {
+          "inference_model_name": "dry_run",
+          "inference_model_id": "dry_run",
+          "model_type": "llm",
+          "inference_calls": 7,
+          "rated_inference_calls": 0,
+          "cost": null
+        }
+      ],
+      "subtree_inference_calls": 7,
+      "subtree_rated_inference_calls": 0,
+      "subtree_nb_tokens_by_category": {},
+      "subtree_total_tokens": 0,
+      "subtree_cost": null,
+      "subtree_cost_input": null,
+      "subtree_cost_output": null,
+      "subtree_by_model": [
+        {
+          "inference_model_name": "dry_run",
+          "inference_model_id": "dry_run",
+          "model_type": "llm",
+          "inference_calls": 7,
+          "rated_inference_calls": 0,
+          "cost": null
+        }
+      ]
+    },
+    "unattributed": {
+      "inference_calls": 0,
+      "rated_inference_calls": 0,
+      "nb_tokens_by_category": {},
+      "total_tokens": 0,
+      "cost": null,
+      "cost_input": null,
+      "cost_output": null,
+      "by_model": [],
+      "subtree_inference_calls": 0,
+      "subtree_rated_inference_calls": 0,
+      "subtree_nb_tokens_by_category": {},
+      "subtree_total_tokens": 0,
+      "subtree_cost": null,
+      "subtree_cost_input": null,
+      "subtree_cost_output": null,
+      "subtree_by_model": []
+    }
+  },
+  "meta": {
+    "format": "mthds",
+    "mode": "dry"
+  },
+  "pipe_registry": {
+    "claim_triage.triage_claim": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "triage_claim",
+      "domain_code": "claim_triage",
+      "description": "Reads the claim and its photos, checks them against the policy, decides, and answers",
+      "activity": "Triaging the claim",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "claim_form": {
+          "concept": {
+            "code": "ClaimForm",
+            "domain_code": "claim_triage",
+            "description": "The claim form the claimant filled in by hand, signed and scanned",
+            "structure_class_name": "claim_triage__ClaimForm",
+            "refines": "native.Document"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "role": "subject"
+          }
+        },
+        "photos": {
+          "concept": {
+            "code": "DamagePhoto",
+            "domain_code": "claim_triage",
+            "description": "A photo of the damage, taken by the claimant on their phone",
+            "structure_class_name": "claim_triage__DamagePhoto",
+            "refines": "native.Image"
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "role": "subject"
+          }
+        },
+        "policy": {
+          "concept": {
+            "code": "Policy",
+            "domain_code": "claim_triage",
+            "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+            "structure_class_name": "claim_triage__Policy",
+            "refines": "native.Document"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "role": "reference"
+          }
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "label",
+            "role": "context"
+          }
+        },
+        "adjuster_notes": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "prose",
+            "role": "guidance"
+          }
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "label",
+            "role": "setting"
+          }
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "claim_triage.read_claim_form",
+          "output_name": "claim_pages",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.extract_claim_details",
+          "output_name": "details",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.inspect_photo",
+          "output_name": "observations",
+          "output_multiplicity": true,
+          "batch_params": {
+            "input_list_stuff_name": "photos",
+            "input_item_stuff_name": "photo",
+            "batch_over_path": null
+          }
+        },
+        {
+          "pipe_code": "claim_triage.read_policy",
+          "output_name": "policy_pages",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.assess_coverage",
+          "output_name": "assessment",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.answer_claim",
+          "output_name": "response",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "claim_triage.read_claim_form": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeExtract",
+      "code": "read_claim_form",
+      "domain_code": "claim_triage",
+      "description": "Reads the pages of the scanned claim form",
+      "activity": "Reading the claim form",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "claim_form": {
+          "concept": {
+            "code": "ClaimForm",
+            "domain_code": "claim_triage",
+            "description": "The claim form the claimant filled in by hand, signed and scanned",
+            "structure_class_name": "claim_triage__ClaimForm",
+            "refines": "native.Document"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Page",
+          "domain_code": "native",
+          "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+          "structure_class_name": "PageContent",
+          "refines": null
+        },
+        "multiplicity": true,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "extract_choice": null,
+      "should_caption_images": false,
+      "max_page_images": null,
+      "should_include_page_views": false,
+      "page_views_dpi": null,
+      "render_js": null,
+      "include_raw_html": null,
+      "image_stuff_name": null,
+      "document_stuff_name": "claim_form"
+    },
+    "claim_triage.extract_claim_details": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "extract_claim_details",
+      "domain_code": "claim_triage",
+      "description": "Pulls what happened and what is claimed out of the form's pages",
+      "activity": "Working out what is claimed",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "claim_pages": {
+          "concept": {
+            "code": "Page",
+            "domain_code": "native",
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "structure_class_name": "PageContent",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimDetails",
+          "domain_code": "claim_triage",
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "structure_class_name": "claim_triage__ClaimDetails",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Read this claim form and say what happened, when, and how much is claimed:\n\n@claim_pages\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "claim_triage.inspect_photo_batch": {
+      "pipe_category": "PipeController",
+      "type": "PipeBatch",
+      "code": "inspect_photo_batch",
+      "domain_code": "claim_triage",
+      "description": "Batch processing for claim_triage.inspect_photo",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "photos": {
+          "concept": {
+            "code": "DamagePhoto",
+            "domain_code": "claim_triage",
+            "description": "A photo of the damage, taken by the claimant on their phone",
+            "structure_class_name": "claim_triage__DamagePhoto",
+            "refines": "native.Image"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "DamageObservation",
+          "domain_code": "claim_triage",
+          "description": "What one photo shows of the damage",
+          "structure_class_name": "claim_triage__DamageObservation",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "branch_pipe_code": "claim_triage.inspect_photo",
+      "batch_params": {
+        "input_list_stuff_name": "photos",
+        "input_item_stuff_name": "photo",
+        "batch_over_path": null
+      }
+    },
+    "claim_triage.inspect_photo": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "inspect_photo",
+      "domain_code": "claim_triage",
+      "description": "Looks at one photo of the damage and says what it shows and how bad it is",
+      "activity": "Looking at a photo of the damage",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "photo": {
+          "concept": {
+            "code": "DamagePhoto",
+            "domain_code": "claim_triage",
+            "description": "A photo of the damage, taken by the claimant on their phone",
+            "structure_class_name": "claim_triage__DamagePhoto",
+            "refines": "native.Image"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "DamageObservation",
+          "domain_code": "claim_triage",
+          "description": "What one photo shows of the damage",
+          "structure_class_name": "claim_triage__DamageObservation",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Here is what the claimant says happened:\n\n@details.incident\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n$photo\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": [
+          {
+            "variable_path": "photo",
+            "kind": "direct",
+            "nested_image_paths": null,
+            "is_optional": false
+          }
+        ],
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "claim_triage.read_policy": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeExtract",
+      "code": "read_policy",
+      "domain_code": "claim_triage",
+      "description": "Reads the pages of the policy",
+      "activity": "Reading the policy",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "policy": {
+          "concept": {
+            "code": "Policy",
+            "domain_code": "claim_triage",
+            "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+            "structure_class_name": "claim_triage__Policy",
+            "refines": "native.Document"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Page",
+          "domain_code": "native",
+          "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+          "structure_class_name": "PageContent",
+          "refines": null
+        },
+        "multiplicity": true,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "extract_choice": null,
+      "should_caption_images": false,
+      "max_page_images": null,
+      "should_include_page_views": false,
+      "page_views_dpi": null,
+      "render_js": null,
+      "include_raw_html": null,
+      "image_stuff_name": null,
+      "document_stuff_name": "policy"
+    },
+    "claim_triage.assess_coverage": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "assess_coverage",
+      "domain_code": "claim_triage",
+      "description": "Checks the claim and the photos against the policy's clauses and decides what to do",
+      "activity": "Checking the claim against the policy",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "observations": {
+          "concept": {
+            "code": "DamageObservation",
+            "domain_code": "claim_triage",
+            "description": "What one photo shows of the damage",
+            "structure_class_name": "claim_triage__DamageObservation",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "policy_pages": {
+          "concept": {
+            "code": "Page",
+            "domain_code": "native",
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "structure_class_name": "PageContent",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "adjuster_notes": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "CoverageAssessment",
+          "domain_code": "claim_triage",
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "structure_class_name": "claim_triage__CoverageAssessment",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Decide whether this claim is covered, how much the policy pays, and whether to approve it, send an adjuster, or deny it.\nCite the clauses you rely on.\n\nThe claim:\n@details\n\nWhat the photos show:\n@observations\n\nThe adjuster's notes: $adjuster_notes\n\nThe policy:\n@policy_pages\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "claim_triage.answer_claim": {
+      "pipe_category": "PipeController",
+      "type": "PipeCondition",
+      "code": "answer_claim",
+      "domain_code": "claim_triage",
+      "description": "Answers the claim the way the decision says",
+      "activity": "Answering the claimant",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "expression": "{{ assessment.decision }}",
+      "expression_field": "expression",
+      "outcome_map": {
+        "approve": "claim_triage.pay_out",
+        "investigate": "claim_triage.send_adjuster",
+        "deny": "claim_triage.decline_claim"
+      },
+      "default_outcome": "fail",
+      "outcome_words": {
+        "approve": {
+          "label": "Pay out",
+          "description": null,
+          "tone": "positive"
+        },
+        "investigate": {
+          "label": "Send an adjuster",
+          "description": null,
+          "tone": "caution"
+        },
+        "deny": {
+          "label": "Decline",
+          "description": null,
+          "tone": "negative"
+        }
+      },
+      "default_outcome_words": null,
+      "add_alias_from_expression_to": null
+    },
+    "claim_triage.decline_claim": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "decline_claim",
+      "domain_code": "claim_triage",
+      "description": "Writes the decline letter and lays it out as a PDF",
+      "activity": "Declining the claim",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "claim_triage.write_decline_letter",
+          "output_name": "letter",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.print_decline_letter",
+          "output_name": "response",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "claim_triage.write_decline_letter": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "write_decline_letter",
+      "domain_code": "claim_triage",
+      "description": "Writes the letter explaining, clause by clause, why the claim is declined",
+      "activity": "Writing the decline letter",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "LetterContent",
+          "domain_code": "claim_triage",
+          "description": "The words of a letter, before it is laid out on a page",
+          "structure_class_name": "claim_triage__LetterContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Write, in $reply_language, a respectful letter to $claimant_name declining claim $details.claim_number.\nExplain the clauses it falls under:\n\n@assessment\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "claim_triage.print_decline_letter": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeDocGen",
+      "code": "print_decline_letter",
+      "domain_code": "claim_triage",
+      "description": "Lays the decline letter out as a PDF",
+      "activity": "Laying out the decline letter",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "letter": {
+          "concept": {
+            "code": "LetterContent",
+            "domain_code": "claim_triage",
+            "description": "The words of a letter, before it is laid out on a page",
+            "structure_class_name": "claim_triage__LetterContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "doc_gen_format": "pdf",
+      "doc_gen_choice": null,
+      "template": null,
+      "template_file": null,
+      "template_file_ref": null,
+      "template_bundle_ref": null,
+      "template_tree_is_one_file": false,
+      "template_input": null,
+      "template_role": null,
+      "table_fill": "replace",
+      "match_on": null,
+      "match_row": null,
+      "cells": null,
+      "sheet_range": null,
+      "filename": "decline-letter"
+    },
+    "claim_triage.pay_out": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "pay_out",
+      "domain_code": "claim_triage",
+      "description": "Writes the payout letter and lays it out as a Word document",
+      "activity": "Paying out",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "claim_triage.write_payout_letter",
+          "output_name": "letter",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.print_payout_letter",
+          "output_name": "response",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "claim_triage.write_payout_letter": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "write_payout_letter",
+      "domain_code": "claim_triage",
+      "description": "Writes the letter telling the claimant what will be paid",
+      "activity": "Writing the payout letter",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "LetterContent",
+          "domain_code": "claim_triage",
+          "description": "The words of a letter, before it is laid out on a page",
+          "structure_class_name": "claim_triage__LetterContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Write, in $reply_language, a warm letter to $claimant_name confirming the payout for claim $details.claim_number.\n\n@assessment\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "claim_triage.print_payout_letter": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeDocGen",
+      "code": "print_payout_letter",
+      "domain_code": "claim_triage",
+      "description": "Lays the payout letter out as a Word document",
+      "activity": "Laying out the payout letter",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "letter": {
+          "concept": {
+            "code": "LetterContent",
+            "domain_code": "claim_triage",
+            "description": "The words of a letter, before it is laid out on a page",
+            "structure_class_name": "claim_triage__LetterContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "doc_gen_format": "docx",
+      "doc_gen_choice": null,
+      "template": null,
+      "template_file": null,
+      "template_file_ref": null,
+      "template_bundle_ref": null,
+      "template_tree_is_one_file": false,
+      "template_input": null,
+      "template_role": null,
+      "table_fill": "replace",
+      "match_on": null,
+      "match_row": null,
+      "cells": null,
+      "sheet_range": null,
+      "filename": "payout-letter"
+    },
+    "claim_triage.send_adjuster": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "send_adjuster",
+      "domain_code": "claim_triage",
+      "description": "Writes the brief an adjuster takes on the visit and lays it out as a PDF",
+      "activity": "Sending an adjuster",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "claim_triage.brief_adjuster",
+          "output_name": "brief",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "claim_triage.print_adjuster_brief",
+          "output_name": "response",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "claim_triage.brief_adjuster": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "brief_adjuster",
+      "domain_code": "claim_triage",
+      "description": "Writes what the adjuster must look at on the visit",
+      "activity": "Briefing the adjuster",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "assessment": {
+          "concept": {
+            "code": "CoverageAssessment",
+            "domain_code": "claim_triage",
+            "description": "Whether the policy covers the claim, how much it pays, and why",
+            "structure_class_name": "claim_triage__CoverageAssessment",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "details": {
+          "concept": {
+            "code": "ClaimDetails",
+            "domain_code": "claim_triage",
+            "description": "What the claim form says happened, and what the claimant asks for",
+            "structure_class_name": "claim_triage__ClaimDetails",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "claimant_name": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "LetterContent",
+          "domain_code": "claim_triage",
+          "description": "The words of a letter, before it is laid out on a page",
+          "structure_class_name": "claim_triage__LetterContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Write, in $reply_language, a brief for the adjuster visiting $claimant_name about claim $details.claim_number.\nList what to check on site, given these doubts:\n\n@assessment\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "claim_triage.print_adjuster_brief": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeDocGen",
+      "code": "print_adjuster_brief",
+      "domain_code": "claim_triage",
+      "description": "Lays the adjuster's brief out as a PDF",
+      "activity": "Laying out the brief",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "brief": {
+          "concept": {
+            "code": "LetterContent",
+            "domain_code": "claim_triage",
+            "description": "The words of a letter, before it is laid out on a page",
+            "structure_class_name": "claim_triage__LetterContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ClaimResponse",
+          "domain_code": "claim_triage",
+          "description": "The letter or brief that answers the claim, laid out as a file",
+          "structure_class_name": "claim_triage__ClaimResponse",
+          "refines": "native.Document"
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "doc_gen_format": "pdf",
+      "doc_gen_choice": null,
+      "template": null,
+      "template_file": null,
+      "template_file_ref": null,
+      "template_bundle_ref": null,
+      "template_tree_is_one_file": false,
+      "template_input": null,
+      "template_role": null,
+      "table_fill": "replace",
+      "match_on": null,
+      "match_row": null,
+      "cells": null,
+      "sheet_range": null,
+      "filename": "adjuster-brief"
+    }
+  },
+  "concept_registry": {
+    "claim_triage.ClaimResponse": {
+      "code": "ClaimResponse",
+      "domain_code": "claim_triage",
+      "description": "The letter or brief that answers the claim, laid out as a file",
+      "structure_class_name": "claim_triage__ClaimResponse",
+      "refines": "native.Document",
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage__ClaimResponse",
+        "type": "object"
+      }
+    },
+    "claim_triage.ClaimForm": {
+      "code": "ClaimForm",
+      "domain_code": "claim_triage",
+      "description": "The claim form the claimant filled in by hand, signed and scanned",
+      "structure_class_name": "claim_triage__ClaimForm",
+      "refines": "native.Document",
+      "json_schema": {
+        "description": "The claim form the claimant filled in by hand, signed and scanned",
+        "properties": {
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage__ClaimForm",
+        "type": "object"
+      },
+      "hints": {
+        "intent": "scan"
+      }
+    },
+    "claim_triage.DamagePhoto": {
+      "code": "DamagePhoto",
+      "domain_code": "claim_triage",
+      "description": "A photo of the damage, taken by the claimant on their phone",
+      "structure_class_name": "claim_triage__DamagePhoto",
+      "refines": "native.Image",
+      "json_schema": {
+        "description": "A photo of the damage, taken by the claimant on their phone",
+        "properties": {
+          "url": {
+            "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public URL of the image",
+            "title": "Public Url"
+          },
+          "source_prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The source prompt of the image",
+            "title": "Source Prompt"
+          },
+          "source_negative_prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The source negative prompt of the image",
+            "title": "Source Negative Prompt"
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The caption of the image",
+            "title": "Caption"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the image",
+            "title": "Mime Type"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The width of the image, in pixels",
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The height of the image, in pixels",
+            "title": "Height"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the image",
+            "title": "Filename"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage__DamagePhoto",
+        "type": "object"
+      },
+      "hints": {
+        "intent": "photo"
+      }
+    },
+    "claim_triage.Policy": {
+      "code": "Policy",
+      "domain_code": "claim_triage",
+      "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+      "structure_class_name": "claim_triage__Policy",
+      "refines": "native.Document",
+      "json_schema": {
+        "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+        "properties": {
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage__Policy",
+        "type": "object"
+      }
+    },
+    "native.Text": {
+      "code": "Text",
+      "domain_code": "native",
+      "description": "A text",
+      "structure_class_name": "TextContent",
+      "refines": null,
+      "json_schema": {
+        "description": "A text",
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The text",
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
+          }
+        },
+        "title": "TextContent",
+        "type": "object"
+      }
+    },
+    "native.Page": {
+      "code": "Page",
+      "domain_code": "native",
+      "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+      "structure_class_name": "PageContent",
+      "refines": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              },
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+        "properties": {
+          "text_and_images": {
+            "$ref": "#/$defs/TextAndImagesContent",
+            "description": "The text and images content extracted from the page"
+          },
+          "page_view": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ImageContent"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The screenshot of the page"
+          }
+        },
+        "required": [
+          "text_and_images"
+        ],
+        "title": "PageContent",
+        "type": "object"
+      }
+    },
+    "claim_triage.ClaimDetails": {
+      "code": "ClaimDetails",
+      "domain_code": "claim_triage",
+      "description": "What the claim form says happened, and what the claimant asks for",
+      "structure_class_name": "claim_triage__ClaimDetails",
+      "refines": null,
+      "json_schema": {
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "properties": {
+          "claim_number": {
+            "description": "The claim's reference number",
+            "title": "Claim Number",
+            "type": "string"
+          },
+          "incident": {
+            "description": "What happened, in the claimant's own words",
+            "title": "Incident",
+            "type": "string"
+          },
+          "incident_date": {
+            "description": "When it happened",
+            "format": "date",
+            "title": "Incident Date",
+            "type": "string"
+          },
+          "amount_claimed": {
+            "description": "The amount claimed, in euros",
+            "title": "Amount Claimed",
+            "type": "number"
+          }
+        },
+        "required": [
+          "claim_number",
+          "incident",
+          "incident_date",
+          "amount_claimed"
+        ],
+        "title": "claim_triage__ClaimDetails",
+        "type": "object"
+      },
+      "fields": {
+        "claim_number": {
+          "hints": {
+            "intent": "identifier"
+          }
+        },
+        "incident": {
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          }
+        },
+        "amount_claimed": {
+          "hints": {
+            "intent": "quantity",
+            "part": "metric"
+          },
+          "unit": "EUR"
+        }
+      }
+    },
+    "claim_triage.DamageObservation": {
+      "code": "DamageObservation",
+      "domain_code": "claim_triage",
+      "description": "What one photo shows of the damage",
+      "structure_class_name": "claim_triage__DamageObservation",
+      "refines": null,
+      "json_schema": {
+        "description": "What one photo shows of the damage",
+        "properties": {
+          "what_is_shown": {
+            "description": "What the photo shows, in one sentence",
+            "title": "What Is Shown",
+            "type": "string"
+          },
+          "severity": {
+            "description": "How severe the damage looks, from 1 to 5",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Severity",
+            "type": "integer"
+          },
+          "consistent": {
+            "description": "Whether the photo matches the incident the form describes",
+            "title": "Consistent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "what_is_shown",
+          "severity",
+          "consistent"
+        ],
+        "title": "claim_triage__DamageObservation",
+        "type": "object"
+      },
+      "fields": {
+        "what_is_shown": {
+          "hints": {
+            "part": "summary"
+          }
+        },
+        "severity": {
+          "hints": {
+            "intent": "rating",
+            "part": "metric"
+          }
+        }
+      }
+    },
+    "claim_triage.CoverageAssessment": {
+      "code": "CoverageAssessment",
+      "domain_code": "claim_triage",
+      "description": "Whether the policy covers the claim, how much it pays, and why",
+      "structure_class_name": "claim_triage__CoverageAssessment",
+      "refines": null,
+      "json_schema": {
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "properties": {
+          "headline": {
+            "description": "The assessment in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "decision": {
+            "description": "What to do with the claim",
+            "enum": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "covered_amount": {
+            "description": "The amount the policy covers, in euros",
+            "title": "Covered Amount",
+            "type": "number"
+          },
+          "reasoning": {
+            "description": "Why, in two sentences",
+            "title": "Reasoning",
+            "type": "string"
+          },
+          "clauses_cited": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The policy clauses the assessment rests on",
+            "title": "Clauses Cited"
+          }
+        },
+        "required": [
+          "headline",
+          "decision",
+          "covered_amount",
+          "reasoning"
+        ],
+        "title": "claim_triage__CoverageAssessment",
+        "type": "object"
+      },
+      "fields": {
+        "headline": {
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          }
+        },
+        "decision": {
+          "hints": {
+            "part": "verdict"
+          },
+          "choices": [
+            {
+              "value": "approve",
+              "label": "Approve",
+              "tone": "positive"
+            },
+            {
+              "value": "investigate",
+              "label": "Investigate",
+              "description": "Send an adjuster to see the damage before deciding",
+              "tone": "caution"
+            },
+            {
+              "value": "deny",
+              "label": "Deny",
+              "tone": "negative"
+            }
+          ]
+        },
+        "covered_amount": {
+          "hints": {
+            "intent": "quantity",
+            "part": "metric"
+          },
+          "unit": "EUR"
+        },
+        "reasoning": {
+          "hints": {
+            "part": "summary"
+          }
+        },
+        "clauses_cited": {
+          "hints": {
+            "part": "evidence"
+          }
+        }
+      }
+    },
+    "claim_triage.LetterContent": {
+      "code": "LetterContent",
+      "domain_code": "claim_triage",
+      "description": "The words of a letter, before it is laid out on a page",
+      "structure_class_name": "claim_triage__LetterContent",
+      "refines": null,
+      "json_schema": {
+        "description": "The words of a letter, before it is laid out on a page",
+        "properties": {
+          "subject": {
+            "description": "The letter's subject line",
+            "title": "Subject",
+            "type": "string"
+          },
+          "body": {
+            "description": "The letter itself",
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "body"
+        ],
+        "title": "claim_triage__LetterContent",
+        "type": "object"
+      },
+      "fields": {
+        "subject": {
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          }
+        },
+        "body": {
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          }
+        }
+      }
+    }
+  },
+  "stuff_data": {
+    "RtUYm": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "tfVjPINbaDQzZtEswwal",
+      "mime_type": "xznpeJylsQRHxGkRhNbO",
+      "filename": "uNmuKssRSFQBTTAjxrQb",
+      "title": "atDwMuTvbhAknKzrNFYN",
+      "snippet": "AScPkbKSnaOxNeISJfPs"
+    },
+    "RZSfc": {
+      "items": [
+        {
+          "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+          "public_url": "SujjSJGvuQGNpetwsmfG",
+          "source_prompt": "nNjzpxwLeGXxhdXMGCRn",
+          "source_negative_prompt": "RgvoRkObbRnJkrRLGxBL",
+          "caption": "nIMfpdYORCXAdDjdDOid",
+          "mime_type": "KvawhrfctIjaciMvDiwB",
+          "width": 3,
+          "height": 5,
+          "filename": "haoRzhSXOOxryRKUZSdY"
+        },
+        {
+          "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+          "public_url": "UXlIYOQuXDsdPMnWQPFL",
+          "source_prompt": "ZimBwFdKPMjGEtxvLuOA",
+          "source_negative_prompt": "SMRQNQnWMiYzEiBJwfHv",
+          "caption": "KNTEJhsiCydSXKExHxgX",
+          "mime_type": "MQrzwBCjPcJPmQClWVwQ",
+          "width": 5,
+          "height": 4,
+          "filename": "RKEIKMOIOrNuqkoqRDhz"
+        }
+      ]
+    },
+    "jvzZH": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "lxbrqUhtHyvZBaOymFdB",
+      "mime_type": "gdbEisBLUegmKucNECJY",
+      "filename": "GyZUZZuHlEAnXOPWtTuM",
+      "title": "MmniKJBBQUEtBucgtXSU",
+      "snippet": "BZtvzKJvYfxnjdsvjmVs"
+    },
+    "mkYSQ": {
+      "text": "NmaEqQrVaHtteARzqoEG"
+    },
+    "nym2b": {
+      "text": "fuKFChmuUabbwoToCQKB"
+    },
+    "MuVR4": {
+      "text": "bZGrXiPhOAmVNngtEgsI"
+    },
+    "eafgi": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "gXCn6": {
+      "claim_number": "YHPOOuPasGCuuxiQnFBT",
+      "incident": "hWXYTfpzqXSMHtQtRrgP",
+      "incident_date": "2020-09-30",
+      "amount_claimed": 305223294.14018
+    },
+    "RZSfc-branch-0": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "SujjSJGvuQGNpetwsmfG",
+      "source_prompt": "nNjzpxwLeGXxhdXMGCRn",
+      "source_negative_prompt": "RgvoRkObbRnJkrRLGxBL",
+      "caption": "nIMfpdYORCXAdDjdDOid",
+      "mime_type": "KvawhrfctIjaciMvDiwB",
+      "width": 3,
+      "height": 5,
+      "filename": "haoRzhSXOOxryRKUZSdY"
+    },
+    "RZSfc-branch-1": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "UXlIYOQuXDsdPMnWQPFL",
+      "source_prompt": "ZimBwFdKPMjGEtxvLuOA",
+      "source_negative_prompt": "SMRQNQnWMiYzEiBJwfHv",
+      "caption": "KNTEJhsiCydSXKExHxgX",
+      "mime_type": "MQrzwBCjPcJPmQClWVwQ",
+      "width": 5,
+      "height": 4,
+      "filename": "RKEIKMOIOrNuqkoqRDhz"
+    },
+    "bnfP4-branch-0": {
+      "what_is_shown": "WiLJBddaZgbAUcKlSDju",
+      "severity": 4,
+      "consistent": true
+    },
+    "bnfP4-branch-1": {
+      "what_is_shown": "kbPtNPwVEFPTjiEETlpU",
+      "severity": 1,
+      "consistent": false
+    },
+    "Qf35n": {
+      "items": [
+        {
+          "what_is_shown": "WiLJBddaZgbAUcKlSDju",
+          "severity": 4,
+          "consistent": true
+        },
+        {
+          "what_is_shown": "kbPtNPwVEFPTjiEETlpU",
+          "severity": 1,
+          "consistent": false
+        }
+      ]
+    },
+    "jWaVh": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "XqAsJ": {
+      "headline": "seYnGLRZVqEJeMVGPCwG",
+      "decision": "deny",
+      "covered_amount": -60531.4446154209,
+      "reasoning": "HbtQwAMclejukTxEsbgc",
+      "clauses_cited": [
+        "QOtBRHFvVUcGuAhATnko"
+      ]
+    },
+    "9zHqg": {
+      "subject": "XMStwZwcHWmnPMvtpdGX",
+      "body": "XzRBmtkmjplFWKLYeOFv"
+    },
+    "e2FjL": {
+      "subject": "YNHSKaocyKswhSzzHexD",
+      "body": "UZPlTyFavwVmzwhgAyYI"
+    },
+    "5Pryg": {
+      "subject": "MiSzEabBqjGkntfzoHth",
+      "body": "dLkjGxyjOsniYCGlnavO"
+    },
+    "LkVFp": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": null,
+      "mime_type": "application/pdf",
+      "filename": "adjuster-brief.pdf",
+      "title": null,
+      "snippet": null
+    }
+  }
+}

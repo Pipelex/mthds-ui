@@ -1,6 +1,6 @@
 {
-  "graph_id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6",
-  "created_at": "2026-09-27T08:51:51.054807Z",
+  "graph_id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58",
+  "created_at": "2026-12-09T19:35:55.313782Z",
   "pipeline_ref": {
     "domain": "availability",
     "main_pipe": "route_availability",
@@ -8,18 +8,20 @@
   },
   "nodes": [
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_0",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_0",
+      "path": "availability.route_availability",
       "kind": "controller",
       "pipe_code": "route_availability",
       "pipe_type": "PipeSequence",
       "description": "Read the proposed dates, check each one, then route on urgency",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.054807Z",
-        "ended_at": "2026-09-27T08:51:51.071951Z",
-        "duration": 0.017144
+        "started_at": "2026-12-09T19:35:55.313782Z",
+        "ended_at": "2026-12-09T19:35:55.338067Z",
+        "duration": 0.024285
       },
       "io": {
         "inputs": [
@@ -29,10 +31,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MvGFX",
-            "data": {
-              "text": "bCQjFiQiLbUJqFQWSvwk"
-            },
+            "digest": "eDnt2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -44,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "59hVp",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    This request is not urgent. List every free date from the checks below and invite the requester to pick one.\n\n<checks>\n\n • item #1:\n\n# day: qUjvnYpugUZRfOFQsMWE\n\n# is_free: False\n\n# note: xLDxVWSaRQwXytWaheSc\n\n • item #2:\n\n# day: hLaWVnVcAFEJxWdlQYVt\n\n# is\n    "
-            },
+            "digest": "6HNEC",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -88,18 +87,20 @@
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_1",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_1",
+      "path": "availability.route_availability/step_1",
       "kind": "operator",
       "pipe_code": "read_dates",
       "pipe_type": "PipeLLM",
       "description": "Read the dates the request proposes",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.056018Z",
-        "ended_at": "2026-09-27T08:51:51.058829Z",
-        "duration": 0.002811
+        "started_at": "2026-12-09T19:35:55.315043Z",
+        "ended_at": "2026-12-09T19:35:55.320381Z",
+        "duration": 0.005338
       },
       "io": {
         "inputs": [
@@ -109,10 +110,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MvGFX",
-            "data": {
-              "text": "bCQjFiQiLbUJqFQWSvwk"
-            },
+            "digest": "eDnt2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -124,29 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54AoS",
-            "data": {
-              "items": [
-                {
-                  "date": "2024-11-07",
-                  "time": "15:33:32.814952"
-                },
-                {
-                  "date": "2023-09-05",
-                  "time": "23:05:15.761141"
-                },
-                {
-                  "date": "2020-06-08",
-                  "time": "13:08:16.677623"
-                }
-              ]
-            },
+            "digest": "DAftL",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -186,27 +171,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "List every meeting date proposed in the request below.\n\n<request>\nbCQjFiQiLbUJqFQWSvwk\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass DateContent(StuffContent):\n    \"\"\"A calendar date, optionally with a time of day — as precise as its source states.\n\n    The optional ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). Invalid states are unrepresentable by construction: no time\n    without a date, no offset without a time.\n    \"\"\"\n    date: date  # The calendar date, in ISO 8601 (e.g. 2026-07-07). Always required.\n    time: time | None = None  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset). Include it only when the source states a time — never invent a time. Keep the UTC offset exactly when the source states one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "List every meeting date proposed in the request below.\n\n<request>\nAeuAIoVDWVXOYdRCMBKp\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass DateContent(StuffContent):\n    \"\"\"A calendar date, optionally with a time of day — as precise as its source states.\n\n    The optional ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). Invalid states are unrepresentable by construction: no time\n    without a date, no offset without a time.\n    \"\"\"\n    date: date  # The calendar date, in ISO 8601 (e.g. 2026-07-07). Always required.\n    time: time | None = None  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset). Include it only when the source states a time — never invent a time. Keep the UTC offset exactly when the source states one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_2",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_2",
+      "path": "availability.route_availability/step_2",
       "kind": "operator",
       "pipe_code": "is_urgent",
       "pipe_type": "PipeLLM",
       "description": "Judge whether the request is urgent",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.059073Z",
-        "ended_at": "2026-09-27T08:51:51.060674Z",
-        "duration": 0.001601
+        "started_at": "2026-12-09T19:35:55.320636Z",
+        "ended_at": "2026-12-09T19:35:55.323417Z",
+        "duration": 0.002781
       },
       "io": {
         "inputs": [
@@ -216,10 +203,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MvGFX",
-            "data": {
-              "text": "bCQjFiQiLbUJqFQWSvwk"
-            },
+            "digest": "eDnt2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -231,16 +216,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "PtYi7",
-            "data": {
-              "yes_no": false
-            },
+            "digest": "VQHVX",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -280,27 +264,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Is the meeting request below urgent?\n\n<request>\nbCQjFiQiLbUJqFQWSvwk\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass YesNoContent(StuffContent):\n    \"\"\"The answer to a yes/no question\"\"\"\n    yes_no: bool  # Whether the answer is yes (true) or no (false).\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Is the meeting request below urgent?\n\n<request>\nAeuAIoVDWVXOYdRCMBKp\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass YesNoContent(StuffContent):\n    \"\"\"The answer to a yes/no question\"\"\"\n    yes_no: bool  # Whether the answer is yes (true) or no (false).\n    probability: float | None = None  # The probability that the answer is yes, from 0 to 1, when the producer reports one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "path": "availability.route_availability/step_3",
       "kind": "controller",
       "pipe_code": "check_day_batch",
       "pipe_type": "PipeBatch",
       "description": "Batch processing for availability.check_day",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.060862Z",
-        "ended_at": "2026-09-27T08:51:51.067834Z",
-        "duration": 0.006972
+        "started_at": "2026-12-09T19:35:55.323553Z",
+        "ended_at": "2026-12-09T19:35:55.332055Z",
+        "duration": 0.008502
       },
       "io": {
         "inputs": [
@@ -310,23 +296,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54AoS",
-            "data": {
-              "items": [
-                {
-                  "date": "2024-11-07",
-                  "time": "15:33:32.814952"
-                },
-                {
-                  "date": "2023-09-05",
-                  "time": "23:05:15.761141"
-                },
-                {
-                  "date": "2020-06-08",
-                  "time": "13:08:16.677623"
-                }
-              ]
-            },
+            "digest": "DAftL",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -338,32 +309,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "T8abb",
-            "data": {
-              "items": [
-                {
-                  "day": "qUjvnYpugUZRfOFQsMWE",
-                  "is_free": false,
-                  "note": "xLDxVWSaRQwXytWaheSc"
-                },
-                {
-                  "day": "hLaWVnVcAFEJxWdlQYVt",
-                  "is_free": true,
-                  "note": "HnXgzCfBuqDcSMBjvCIY"
-                },
-                {
-                  "day": "mXAmlUgnhdwXhwgoOeBl",
-                  "is_free": true,
-                  "note": "QIVrAUIQBbttYdilTWrU"
-                }
-              ]
-            },
+            "digest": "7QmfF",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -399,18 +353,20 @@
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_4",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_4",
+      "path": "availability.route_availability/step_3/item_1",
       "kind": "operator",
       "pipe_code": "check_day",
       "pipe_type": "PipeLLM",
       "description": "Check the calendar for one proposed date",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.061591Z",
-        "ended_at": "2026-09-27T08:51:51.063600Z",
-        "duration": 0.002009
+        "started_at": "2026-12-09T19:35:55.324593Z",
+        "ended_at": "2026-12-09T19:35:55.331125Z",
+        "duration": 0.006532
       },
       "io": {
         "inputs": [
@@ -420,11 +376,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54AoS-branch-0",
-            "data": {
-              "date": "2024-11-07",
-              "time": "15:33:32.814952"
-            },
+            "digest": "DAftL-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -436,18 +389,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9UvJM-branch-0",
-            "data": {
-              "day": "qUjvnYpugUZRfOFQsMWE",
-              "is_free": false,
-              "note": "xLDxVWSaRQwXytWaheSc"
-            },
+            "digest": "JLtt3-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -487,27 +437,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Check whether the calendar is free on the date below, and say what else is on it.\n\n<day>\n2024-11-07T15:33:32.814952\n</day>\n\n---\nThe instance we want to generate will be for the following class:\nclass availability__SlotCheck(StructuredContent):\n    \"\"\"Whether one proposed date has a free slot\"\"\"\n    day: str  # The date that was checked, in ISO 8601\n    is_free: bool  # Whether the calendar is free that day\n    note: str  # What else is on the calendar that day\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Check whether the calendar is free on the date below, and say what else is on it.\n\n<day>\n2022-05-10T12:43:07.531591\n</day>\n\n---\nThe instance we want to generate will be for the following class:\nclass availability__SlotCheck(StructuredContent):\n    \"\"\"Whether one proposed date has a free slot\"\"\"\n    day: str  # The date that was checked, in ISO 8601\n    is_free: bool  # Whether the calendar is free that day\n    note: str  # What else is on the calendar that day\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_5",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_5",
+      "path": "availability.route_availability/step_3/item_2",
       "kind": "operator",
       "pipe_code": "check_day",
       "pipe_type": "PipeLLM",
       "description": "Check the calendar for one proposed date",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.063819Z",
-        "ended_at": "2026-09-27T08:51:51.065591Z",
-        "duration": 0.001772
+        "started_at": "2026-12-09T19:35:55.326431Z",
+        "ended_at": "2026-12-09T19:35:55.331411Z",
+        "duration": 0.00498
       },
       "io": {
         "inputs": [
@@ -517,11 +469,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54AoS-branch-1",
-            "data": {
-              "date": "2023-09-05",
-              "time": "23:05:15.761141"
-            },
+            "digest": "DAftL-branch-1",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -533,18 +482,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9UvJM-branch-1",
-            "data": {
-              "day": "hLaWVnVcAFEJxWdlQYVt",
-              "is_free": true,
-              "note": "HnXgzCfBuqDcSMBjvCIY"
-            },
+            "digest": "JLtt3-branch-1",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -584,27 +530,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Check whether the calendar is free on the date below, and say what else is on it.\n\n<day>\n2023-09-05T23:05:15.761141\n</day>\n\n---\nThe instance we want to generate will be for the following class:\nclass availability__SlotCheck(StructuredContent):\n    \"\"\"Whether one proposed date has a free slot\"\"\"\n    day: str  # The date that was checked, in ISO 8601\n    is_free: bool  # Whether the calendar is free that day\n    note: str  # What else is on the calendar that day\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Check whether the calendar is free on the date below, and say what else is on it.\n\n<day>\n2023-11-26T09:13:10.885568\n</day>\n\n---\nThe instance we want to generate will be for the following class:\nclass availability__SlotCheck(StructuredContent):\n    \"\"\"Whether one proposed date has a free slot\"\"\"\n    day: str  # The date that was checked, in ISO 8601\n    is_free: bool  # Whether the calendar is free that day\n    note: str  # What else is on the calendar that day\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_6",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_6",
+      "path": "availability.route_availability/step_3/item_3",
       "kind": "operator",
       "pipe_code": "check_day",
       "pipe_type": "PipeLLM",
       "description": "Check the calendar for one proposed date",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.065805Z",
-        "ended_at": "2026-09-27T08:51:51.067526Z",
-        "duration": 0.001721
+        "started_at": "2026-12-09T19:35:55.328450Z",
+        "ended_at": "2026-12-09T19:35:55.331703Z",
+        "duration": 0.003253
       },
       "io": {
         "inputs": [
@@ -614,11 +562,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54AoS-branch-2",
-            "data": {
-              "date": "2020-06-08",
-              "time": "13:08:16.677623"
-            },
+            "digest": "DAftL-branch-2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -630,18 +575,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9UvJM-branch-2",
-            "data": {
-              "day": "mXAmlUgnhdwXhwgoOeBl",
-              "is_free": true,
-              "note": "QIVrAUIQBbttYdilTWrU"
-            },
+            "digest": "JLtt3-branch-2",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -681,27 +623,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Check whether the calendar is free on the date below, and say what else is on it.\n\n<day>\n2020-06-08T13:08:16.677623\n</day>\n\n---\nThe instance we want to generate will be for the following class:\nclass availability__SlotCheck(StructuredContent):\n    \"\"\"Whether one proposed date has a free slot\"\"\"\n    day: str  # The date that was checked, in ISO 8601\n    is_free: bool  # Whether the calendar is free that day\n    note: str  # What else is on the calendar that day\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Check whether the calendar is free on the date below, and say what else is on it.\n\n<day>\n2025-07-03T02:19:28.811919\n</day>\n\n---\nThe instance we want to generate will be for the following class:\nclass availability__SlotCheck(StructuredContent):\n    \"\"\"Whether one proposed date has a free slot\"\"\"\n    day: str  # The date that was checked, in ISO 8601\n    is_free: bool  # Whether the calendar is free that day\n    note: str  # What else is on the calendar that day\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_7",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_7",
+      "path": "availability.route_availability/step_4",
       "kind": "controller",
       "pipe_code": "route_reply",
       "pipe_type": "PipeCondition",
       "description": "Reply immediately when urgent, otherwise propose alternatives",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.067898Z",
-        "ended_at": "2026-09-27T08:51:51.071814Z",
-        "duration": 0.003916
+        "started_at": "2026-12-09T19:35:55.332243Z",
+        "ended_at": "2026-12-09T19:35:55.337807Z",
+        "duration": 0.005564
       },
       "io": {
         "inputs": [
@@ -711,10 +655,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "PtYi7",
-            "data": {
-              "yes_no": false
-            },
+            "digest": "VQHVX",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -724,26 +666,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "T8abb",
-            "data": {
-              "items": [
-                {
-                  "day": "qUjvnYpugUZRfOFQsMWE",
-                  "is_free": false,
-                  "note": "xLDxVWSaRQwXytWaheSc"
-                },
-                {
-                  "day": "hLaWVnVcAFEJxWdlQYVt",
-                  "is_free": true,
-                  "note": "HnXgzCfBuqDcSMBjvCIY"
-                },
-                {
-                  "day": "mXAmlUgnhdwXhwgoOeBl",
-                  "is_free": true,
-                  "note": "QIVrAUIQBbttYdilTWrU"
-                }
-              ]
-            },
+            "digest": "7QmfF",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -755,16 +679,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "59hVp",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    This request is not urgent. List every free date from the checks below and invite the requester to pick one.\n\n<checks>\n\n • item #1:\n\n# day: qUjvnYpugUZRfOFQsMWE\n\n# is_free: False\n\n# note: xLDxVWSaRQwXytWaheSc\n\n • item #2:\n\n# day: hLaWVnVcAFEJxWdlQYVt\n\n# is\n    "
-            },
+            "digest": "6HNEC",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -800,18 +723,20 @@
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_8",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_8",
+      "path": "availability.route_availability/step_4/outcome_true",
       "kind": "operator",
       "pipe_code": "reply_now",
       "pipe_type": "PipeLLM",
       "description": "Write an urgent reply confirming the first free date",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.068712Z",
-        "ended_at": "2026-09-27T08:51:51.069692Z",
-        "duration": 0.00098
+        "started_at": "2026-12-09T19:35:55.333713Z",
+        "ended_at": "2026-12-09T19:35:55.335590Z",
+        "duration": 0.001877
       },
       "io": {
         "inputs": [
@@ -821,26 +746,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "T8abb",
-            "data": {
-              "items": [
-                {
-                  "day": "qUjvnYpugUZRfOFQsMWE",
-                  "is_free": false,
-                  "note": "xLDxVWSaRQwXytWaheSc"
-                },
-                {
-                  "day": "hLaWVnVcAFEJxWdlQYVt",
-                  "is_free": true,
-                  "note": "HnXgzCfBuqDcSMBjvCIY"
-                },
-                {
-                  "day": "mXAmlUgnhdwXhwgoOeBl",
-                  "is_free": true,
-                  "note": "QIVrAUIQBbttYdilTWrU"
-                }
-              ]
-            },
+            "digest": "7QmfF",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -852,16 +759,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AAp6k",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    This request is urgent. Confirm the earliest free date from the checks below, in one short paragraph.\n\n<checks>\n\n • item #1:\n\n# day: qUjvnYpugUZRfOFQsMWE\n\n# is_free: False\n\n# note: xLDxVWSaRQwXytWaheSc\n\n • item #2:\n\n# day: hLaWVnVcAFEJxWdlQYVt\n\n# is_free: \n    "
-            },
+            "digest": "6HNEC",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -901,27 +807,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "This request is urgent. Confirm the earliest free date from the checks below, in one short paragraph.\n\n<checks>\n\n • item #1:\n\n# day: qUjvnYpugUZRfOFQsMWE\n\n# is_free: False\n\n# note: xLDxVWSaRQwXytWaheSc\n\n • item #2:\n\n# day: hLaWVnVcAFEJxWdlQYVt\n\n# is_free: True\n\n# note: HnXgzCfBuqDcSMBjvCIY\n\n • item #3:\n\n# day: mXAmlUgnhdwXhwgoOeBl\n\n# is_free: True\n\n# note: QIVrAUIQBbttYdilTWrU\n\n</checks>",
+        "rendered_user_prompt": "This request is urgent. Confirm the earliest free date from the checks below, in one short paragraph.\n\n<checks>\n\n • item #1:\n\n# day: gbgtfmJpvGCpDtPSzuuC\n\n# is_free: False\n\n# note: rjaCOJFCKyaabWQnkbZb\n\n • item #2:\n\n# day: nsOSninSGymZsByFjPQU\n\n# is_free: True\n\n# note: BPWoFDaHJAeZTTkykHLV\n\n • item #3:\n\n# day: nHpRpeGMKixaytRuglDJ\n\n# is_free: False\n\n# note: LfHyToiHDXAopGbNFHUP\n\n</checks>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_9",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_9",
+      "path": "availability.route_availability/step_4/outcome_false",
       "kind": "operator",
       "pipe_code": "reply_with_options",
       "pipe_type": "PipeLLM",
       "description": "Write a relaxed reply listing every free date",
+      "activity": null,
       "domain_code": "availability",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:51.069722Z",
-        "ended_at": "2026-09-27T08:51:51.071676Z",
-        "duration": 0.001954
+        "started_at": "2026-12-09T19:35:55.335682Z",
+        "ended_at": "2026-12-09T19:35:55.337476Z",
+        "duration": 0.001794
       },
       "io": {
         "inputs": [
@@ -931,26 +839,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "T8abb",
-            "data": {
-              "items": [
-                {
-                  "day": "qUjvnYpugUZRfOFQsMWE",
-                  "is_free": false,
-                  "note": "xLDxVWSaRQwXytWaheSc"
-                },
-                {
-                  "day": "hLaWVnVcAFEJxWdlQYVt",
-                  "is_free": true,
-                  "note": "HnXgzCfBuqDcSMBjvCIY"
-                },
-                {
-                  "day": "mXAmlUgnhdwXhwgoOeBl",
-                  "is_free": true,
-                  "note": "QIVrAUIQBbttYdilTWrU"
-                }
-              ]
-            },
+            "digest": "7QmfF",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -962,16 +852,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "59hVp",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    This request is not urgent. List every free date from the checks below and invite the requester to pick one.\n\n<checks>\n\n • item #1:\n\n# day: qUjvnYpugUZRfOFQsMWE\n\n# is_free: False\n\n# note: xLDxVWSaRQwXytWaheSc\n\n • item #2:\n\n# day: hLaWVnVcAFEJxWdlQYVt\n\n# is\n    "
-            },
+            "digest": "6HNEC",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1011,20 +900,20 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "This request is not urgent. List every free date from the checks below and invite the requester to pick one.\n\n<checks>\n\n • item #1:\n\n# day: qUjvnYpugUZRfOFQsMWE\n\n# is_free: False\n\n# note: xLDxVWSaRQwXytWaheSc\n\n • item #2:\n\n# day: hLaWVnVcAFEJxWdlQYVt\n\n# is_free: True\n\n# note: HnXgzCfBuqDcSMBjvCIY\n\n • item #3:\n\n# day: mXAmlUgnhdwXhwgoOeBl\n\n# is_free: True\n\n# note: QIVrAUIQBbttYdilTWrU\n\n</checks>",
+        "rendered_user_prompt": "This request is not urgent. List every free date from the checks below and invite the requester to pick one.\n\n<checks>\n\n • item #1:\n\n# day: gbgtfmJpvGCpDtPSzuuC\n\n# is_free: False\n\n# note: rjaCOJFCKyaabWQnkbZb\n\n • item #2:\n\n# day: nsOSninSGymZsByFjPQU\n\n# is_free: True\n\n# note: BPWoFDaHJAeZTTkykHLV\n\n • item #3:\n\n# day: nHpRpeGMKixaytRuglDJ\n\n# is_free: False\n\n# note: LfHyToiHDXAopGbNFHUP\n\n</checks>",
         "structuring_path": "text"
       }
     }
   ],
   "edges": [
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_0",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_0",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_1",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_0",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_0",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1033,9 +922,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_1",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_0",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_2",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_1",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_0",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1044,9 +933,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_2",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_0",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_2",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_0",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1055,9 +944,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_3",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_4",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_3",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1066,9 +955,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_4",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_5",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_4",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1077,9 +966,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_5",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_6",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_5",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1088,9 +977,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_6",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_0",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_7",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_6",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_0",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1099,9 +988,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_7",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_7",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_8",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_7",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_7",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1110,9 +999,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:edge_8",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_7",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_9",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:edge_8",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_7",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1121,9 +1010,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_0",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_1",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_0",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_1",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
       "kind": "data",
       "optional": false,
       "label": "dates",
@@ -1132,9 +1021,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_1",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_2",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_7",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_1",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_2",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_7",
       "kind": "data",
       "optional": false,
       "label": "urgent",
@@ -1143,9 +1032,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_2",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_7",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_2",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_7",
       "kind": "data",
       "optional": false,
       "label": "checks",
@@ -1154,9 +1043,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_3",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_8",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_3",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_8",
       "kind": "data",
       "optional": false,
       "label": "checks",
@@ -1165,9 +1054,9 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_4",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_9",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_4",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_9",
       "kind": "data",
       "optional": false,
       "label": "checks",
@@ -1176,69 +1065,69 @@
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_5",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_4",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_5",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_4",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "54AoS",
-      "target_stuff_digest": "54AoS-branch-0",
+      "source_stuff_digest": "DAftL",
+      "target_stuff_digest": "DAftL-branch-0",
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_6",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_5",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_6",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_5",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "54AoS",
-      "target_stuff_digest": "54AoS-branch-1",
+      "source_stuff_digest": "DAftL",
+      "target_stuff_digest": "DAftL-branch-1",
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_7",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_6",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_7",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "54AoS",
-      "target_stuff_digest": "54AoS-branch-2",
+      "source_stuff_digest": "DAftL",
+      "target_stuff_digest": "DAftL-branch-2",
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_8",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_4",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_8",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_4",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "9UvJM-branch-0",
-      "target_stuff_digest": "T8abb",
+      "source_stuff_digest": "JLtt3-branch-0",
+      "target_stuff_digest": "7QmfF",
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_9",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_5",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_9",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_5",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "9UvJM-branch-1",
-      "target_stuff_digest": "T8abb",
+      "source_stuff_digest": "JLtt3-branch-1",
+      "target_stuff_digest": "7QmfF",
       "meta": {}
     },
     {
-      "id": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:asm_edge_10",
-      "source": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_6",
-      "target": "58ae1e79-3fd6-465e-9a13-05f2e70c25b6:node_3",
+      "id": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:asm_edge_10",
+      "source": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_6",
+      "target": "3ceb1e82-8c50-4133-9af7-6f8d9295ab58:node_3",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "9UvJM-branch-2",
-      "target_stuff_digest": "T8abb",
+      "source_stuff_digest": "JLtt3-branch-2",
+      "target_stuff_digest": "7QmfF",
       "meta": {}
     }
   ],
@@ -1309,6 +1198,9 @@
       "code": "route_availability",
       "domain_code": "availability",
       "description": "Read the proposed dates, check each one, then route on urgency",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "request": {
           "concept": {
@@ -1319,7 +1211,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1331,7 +1225,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1352,7 +1248,8 @@
           "output_multiplicity": true,
           "batch_params": {
             "input_list_stuff_name": "dates",
-            "input_item_stuff_name": "day"
+            "input_item_stuff_name": "day",
+            "batch_over_path": null
           }
         },
         {
@@ -1369,6 +1266,9 @@
       "code": "read_dates",
       "domain_code": "availability",
       "description": "Read the dates the request proposes",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "request": {
           "concept": {
@@ -1379,7 +1279,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1391,7 +1293,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1419,6 +1323,9 @@
       "code": "is_urgent",
       "domain_code": "availability",
       "description": "Judge whether the request is urgent",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "request": {
           "concept": {
@@ -1429,7 +1336,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1441,7 +1350,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1469,6 +1380,9 @@
       "code": "check_day_batch",
       "domain_code": "availability",
       "description": "Batch processing for availability.check_day",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "dates": {
           "concept": {
@@ -1479,7 +1393,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1491,12 +1407,15 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "branch_pipe_code": "availability.check_day",
       "batch_params": {
         "input_list_stuff_name": "dates",
-        "input_item_stuff_name": "day"
+        "input_item_stuff_name": "day",
+        "batch_over_path": null
       }
     },
     "availability.check_day": {
@@ -1505,6 +1424,9 @@
       "code": "check_day",
       "domain_code": "availability",
       "description": "Check the calendar for one proposed date",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "day": {
           "concept": {
@@ -1515,7 +1437,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1527,7 +1451,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1555,6 +1481,9 @@
       "code": "route_reply",
       "domain_code": "availability",
       "description": "Reply immediately when urgent, otherwise propose alternatives",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "checks": {
           "concept": {
@@ -1565,7 +1494,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "urgent": {
           "concept": {
@@ -1576,7 +1507,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1588,14 +1521,19 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "expression": "{{ urgent.yes_no }}",
+      "expression_field": "expression",
       "outcome_map": {
         "true": "availability.reply_now",
         "false": "availability.reply_with_options"
       },
       "default_outcome": "availability.reply_with_options",
+      "outcome_words": {},
+      "default_outcome_words": null,
       "add_alias_from_expression_to": null
     },
     "availability.reply_now": {
@@ -1604,6 +1542,9 @@
       "code": "reply_now",
       "domain_code": "availability",
       "description": "Write an urgent reply confirming the first free date",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "checks": {
           "concept": {
@@ -1614,7 +1555,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1626,7 +1569,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1654,6 +1599,9 @@
       "code": "reply_with_options",
       "domain_code": "availability",
       "description": "Write a relaxed reply listing every free date",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "checks": {
           "concept": {
@@ -1664,7 +1612,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1676,7 +1626,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1710,14 +1662,71 @@
         "description": "The reply to send back to the requester",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "availability__Reply",
         "type": "object"
       }
@@ -1732,14 +1741,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1794,6 +1860,21 @@
             "description": "Whether the answer is yes (true) or no (false).",
             "title": "Yes No",
             "type": "boolean"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+            "title": "Probability"
           }
         },
         "required": [
@@ -1836,6 +1917,80 @@
         "title": "availability__SlotCheck",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "eDnt2": {
+      "text": "AeuAIoVDWVXOYdRCMBKp"
+    },
+    "DAftL": {
+      "items": [
+        {
+          "date": "2022-05-10",
+          "time": "12:43:07.531591"
+        },
+        {
+          "date": "2023-11-26",
+          "time": "09:13:10.885568"
+        },
+        {
+          "date": "2025-07-03",
+          "time": "02:19:28.811919"
+        }
+      ]
+    },
+    "VQHVX": {
+      "yes_no": false,
+      "probability": 0.4933885657082283
+    },
+    "DAftL-branch-0": {
+      "date": "2022-05-10",
+      "time": "12:43:07.531591"
+    },
+    "DAftL-branch-1": {
+      "date": "2023-11-26",
+      "time": "09:13:10.885568"
+    },
+    "DAftL-branch-2": {
+      "date": "2025-07-03",
+      "time": "02:19:28.811919"
+    },
+    "JLtt3-branch-0": {
+      "day": "gbgtfmJpvGCpDtPSzuuC",
+      "is_free": false,
+      "note": "rjaCOJFCKyaabWQnkbZb"
+    },
+    "JLtt3-branch-1": {
+      "day": "nsOSninSGymZsByFjPQU",
+      "is_free": true,
+      "note": "BPWoFDaHJAeZTTkykHLV"
+    },
+    "JLtt3-branch-2": {
+      "day": "nHpRpeGMKixaytRuglDJ",
+      "is_free": false,
+      "note": "LfHyToiHDXAopGbNFHUP"
+    },
+    "7QmfF": {
+      "items": [
+        {
+          "day": "gbgtfmJpvGCpDtPSzuuC",
+          "is_free": false,
+          "note": "rjaCOJFCKyaabWQnkbZb"
+        },
+        {
+          "day": "nsOSninSGymZsByFjPQU",
+          "is_free": true,
+          "note": "BPWoFDaHJAeZTTkykHLV"
+        },
+        {
+          "day": "nHpRpeGMKixaytRuglDJ",
+          "is_free": false,
+          "note": "LfHyToiHDXAopGbNFHUP"
+        }
+      ]
+    },
+    "6HNEC": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    This request is not urgent. List every free date from the checks below and invite the requester to pick one.\n\n<checks>\n\n • item #1:\n\n# day: gbgtfmJpvGCpDtPSzuuC\n\n# is_free: False\n\n# note: rjaCOJFCKyaabWQnkbZb\n\n • item #2:\n\n# day: nsOSninSGymZsByFjPQU\n\n# is\n    "
     }
   }
 }

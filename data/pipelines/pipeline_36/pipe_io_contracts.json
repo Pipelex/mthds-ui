@@ -1,0 +1,5008 @@
+{
+  "claim_triage.answer_claim": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.assess_coverage": {
+    "inputs": {
+      "adjuster_notes": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "observations": {
+        "concept_ref": "claim_triage.DamageObservation",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "description": "What one photo shows of the damage",
+            "properties": {
+              "consistent": {
+                "description": "Whether the photo matches the incident the form describes",
+                "title": "Consistent",
+                "type": "boolean"
+              },
+              "severity": {
+                "description": "How severe the damage looks, from 1 to 5",
+                "maximum": 5,
+                "minimum": 1,
+                "title": "Severity",
+                "type": "integer"
+              },
+              "what_is_shown": {
+                "description": "What the photo shows, in one sentence",
+                "title": "What Is Shown",
+                "type": "string"
+              }
+            },
+            "required": [
+              "what_is_shown",
+              "severity",
+              "consistent"
+            ],
+            "title": "claim_triage.DamageObservation",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "policy_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.CoverageAssessment",
+      "item_count": null,
+      "json_schema": {
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "properties": {
+          "clauses_cited": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The policy clauses the assessment rests on",
+            "title": "Clauses Cited"
+          },
+          "covered_amount": {
+            "description": "The amount the policy covers, in euros",
+            "title": "Covered Amount",
+            "type": "number"
+          },
+          "decision": {
+            "description": "What to do with the claim",
+            "enum": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "headline": {
+            "description": "The assessment in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "reasoning": {
+            "description": "Why, in two sentences",
+            "title": "Reasoning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "decision",
+          "covered_amount",
+          "reasoning"
+        ],
+        "title": "claim_triage.CoverageAssessment",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.brief_adjuster": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.LetterContent",
+      "item_count": null,
+      "json_schema": {
+        "description": "The words of a letter, before it is laid out on a page",
+        "properties": {
+          "body": {
+            "description": "The letter itself",
+            "title": "Body",
+            "type": "string"
+          },
+          "subject": {
+            "description": "The letter's subject line",
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "body"
+        ],
+        "title": "claim_triage.LetterContent",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.decline_claim": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.extract_claim_details": {
+    "inputs": {
+      "claim_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimDetails",
+      "item_count": null,
+      "json_schema": {
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "properties": {
+          "amount_claimed": {
+            "description": "The amount claimed, in euros",
+            "title": "Amount Claimed",
+            "type": "number"
+          },
+          "claim_number": {
+            "description": "The claim's reference number",
+            "title": "Claim Number",
+            "type": "string"
+          },
+          "incident": {
+            "description": "What happened, in the claimant's own words",
+            "title": "Incident",
+            "type": "string"
+          },
+          "incident_date": {
+            "description": "When it happened",
+            "format": "date",
+            "title": "Incident Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_number",
+          "incident",
+          "incident_date",
+          "amount_claimed"
+        ],
+        "title": "claim_triage.ClaimDetails",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.inspect_photo": {
+    "inputs": {
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "photo": {
+        "concept_ref": "claim_triage.DamagePhoto",
+        "item_count": null,
+        "json_schema": {
+          "description": "A photo of the damage, taken by the claimant on their phone",
+          "properties": {
+            "caption": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The caption of the image",
+              "title": "Caption"
+            },
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the image",
+              "title": "Filename"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The height of the image, in pixels",
+              "title": "Height"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the image",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public URL of the image",
+              "title": "Public Url"
+            },
+            "source_negative_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The source negative prompt of the image",
+              "title": "Source Negative Prompt"
+            },
+            "source_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The source prompt of the image",
+              "title": "Source Prompt"
+            },
+            "url": {
+              "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The width of the image, in pixels",
+              "title": "Width"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "claim_triage.DamagePhoto",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.DamageObservation",
+      "item_count": null,
+      "json_schema": {
+        "description": "What one photo shows of the damage",
+        "properties": {
+          "consistent": {
+            "description": "Whether the photo matches the incident the form describes",
+            "title": "Consistent",
+            "type": "boolean"
+          },
+          "severity": {
+            "description": "How severe the damage looks, from 1 to 5",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Severity",
+            "type": "integer"
+          },
+          "what_is_shown": {
+            "description": "What the photo shows, in one sentence",
+            "title": "What Is Shown",
+            "type": "string"
+          }
+        },
+        "required": [
+          "what_is_shown",
+          "severity",
+          "consistent"
+        ],
+        "title": "claim_triage.DamageObservation",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.pay_out": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.print_adjuster_brief": {
+    "inputs": {
+      "brief": {
+        "concept_ref": "claim_triage.LetterContent",
+        "item_count": null,
+        "json_schema": {
+          "description": "The words of a letter, before it is laid out on a page",
+          "properties": {
+            "body": {
+              "description": "The letter itself",
+              "title": "Body",
+              "type": "string"
+            },
+            "subject": {
+              "description": "The letter's subject line",
+              "title": "Subject",
+              "type": "string"
+            }
+          },
+          "required": [
+            "subject",
+            "body"
+          ],
+          "title": "claim_triage.LetterContent",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.print_decline_letter": {
+    "inputs": {
+      "letter": {
+        "concept_ref": "claim_triage.LetterContent",
+        "item_count": null,
+        "json_schema": {
+          "description": "The words of a letter, before it is laid out on a page",
+          "properties": {
+            "body": {
+              "description": "The letter itself",
+              "title": "Body",
+              "type": "string"
+            },
+            "subject": {
+              "description": "The letter's subject line",
+              "title": "Subject",
+              "type": "string"
+            }
+          },
+          "required": [
+            "subject",
+            "body"
+          ],
+          "title": "claim_triage.LetterContent",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.print_payout_letter": {
+    "inputs": {
+      "letter": {
+        "concept_ref": "claim_triage.LetterContent",
+        "item_count": null,
+        "json_schema": {
+          "description": "The words of a letter, before it is laid out on a page",
+          "properties": {
+            "body": {
+              "description": "The letter itself",
+              "title": "Body",
+              "type": "string"
+            },
+            "subject": {
+              "description": "The letter's subject line",
+              "title": "Subject",
+              "type": "string"
+            }
+          },
+          "required": [
+            "subject",
+            "body"
+          ],
+          "title": "claim_triage.LetterContent",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.read_claim_form": {
+    "inputs": {
+      "claim_form": {
+        "concept_ref": "claim_triage.ClaimForm",
+        "item_count": null,
+        "json_schema": {
+          "description": "The claim form the claimant filled in by hand, signed and scanned",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "claim_triage.ClaimForm",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.Page",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "PageContent": {
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "PageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PageContent"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ListContent[PageContent]",
+        "type": "object"
+      },
+      "multiplicity": "variable",
+      "optional": false
+    }
+  },
+  "claim_triage.read_policy": {
+    "inputs": {
+      "policy": {
+        "concept_ref": "claim_triage.Policy",
+        "item_count": null,
+        "json_schema": {
+          "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "claim_triage.Policy",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.Page",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "PageContent": {
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "PageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PageContent"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ListContent[PageContent]",
+        "type": "object"
+      },
+      "multiplicity": "variable",
+      "optional": false
+    }
+  },
+  "claim_triage.send_adjuster": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.triage_claim": {
+    "inputs": {
+      "adjuster_notes": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claim_form": {
+        "concept_ref": "claim_triage.ClaimForm",
+        "item_count": null,
+        "json_schema": {
+          "description": "The claim form the claimant filled in by hand, signed and scanned",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "claim_triage.ClaimForm",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "photos": {
+        "concept_ref": "claim_triage.DamagePhoto",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "description": "A photo of the damage, taken by the claimant on their phone",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "claim_triage.DamagePhoto",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "policy": {
+        "concept_ref": "claim_triage.Policy",
+        "item_count": null,
+        "json_schema": {
+          "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "claim_triage.Policy",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.ClaimResponse",
+      "item_count": null,
+      "json_schema": {
+        "description": "The letter or brief that answers the claim, laid out as a file",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "claim_triage.ClaimResponse",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.write_decline_letter": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.LetterContent",
+      "item_count": null,
+      "json_schema": {
+        "description": "The words of a letter, before it is laid out on a page",
+        "properties": {
+          "body": {
+            "description": "The letter itself",
+            "title": "Body",
+            "type": "string"
+          },
+          "subject": {
+            "description": "The letter's subject line",
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "body"
+        ],
+        "title": "claim_triage.LetterContent",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "claim_triage.write_payout_letter": {
+    "inputs": {
+      "assessment": {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "item_count": null,
+        "json_schema": {
+          "description": "Whether the policy covers the claim, how much it pays, and why",
+          "properties": {
+            "clauses_cited": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The policy clauses the assessment rests on",
+              "title": "Clauses Cited"
+            },
+            "covered_amount": {
+              "description": "The amount the policy covers, in euros",
+              "title": "Covered Amount",
+              "type": "number"
+            },
+            "decision": {
+              "description": "What to do with the claim",
+              "enum": [
+                "approve",
+                "investigate",
+                "deny"
+              ],
+              "title": "Decision",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The assessment in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "reasoning": {
+              "description": "Why, in two sentences",
+              "title": "Reasoning",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "decision",
+            "covered_amount",
+            "reasoning"
+          ],
+          "title": "claim_triage.CoverageAssessment",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "claimant_name": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "details": {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the claim form says happened, and what the claimant asks for",
+          "properties": {
+            "amount_claimed": {
+              "description": "The amount claimed, in euros",
+              "title": "Amount Claimed",
+              "type": "number"
+            },
+            "claim_number": {
+              "description": "The claim's reference number",
+              "title": "Claim Number",
+              "type": "string"
+            },
+            "incident": {
+              "description": "What happened, in the claimant's own words",
+              "title": "Incident",
+              "type": "string"
+            },
+            "incident_date": {
+              "description": "When it happened",
+              "format": "date",
+              "title": "Incident Date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_number",
+            "incident",
+            "incident_date",
+            "amount_claimed"
+          ],
+          "title": "claim_triage.ClaimDetails",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "claim_triage.LetterContent",
+      "item_count": null,
+      "json_schema": {
+        "description": "The words of a letter, before it is laid out on a page",
+        "properties": {
+          "body": {
+            "description": "The letter itself",
+            "title": "Body",
+            "type": "string"
+          },
+          "subject": {
+            "description": "The letter's subject line",
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "body"
+        ],
+        "title": "claim_triage.LetterContent",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  }
+}

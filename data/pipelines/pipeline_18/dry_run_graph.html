@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "c58ba3cd-381c-45f9-abb9-3abcad601afc",
-  "created_at": "2026-09-27T08:50:47.094785Z",
+  "graph_id": "7ddf1c61-b82d-457d-8b50-2316f22ee878",
+  "created_at": "2026-12-09T19:34:57.977648Z",
   "pipeline_ref": {
     "domain": "code_review",
     "main_pipe": "review_pipeline",
@@ -28,18 +28,20 @@
   },
   "nodes": [
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_0",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_0",
+      "path": "code_review.review_pipeline",
       "kind": "controller",
       "pipe_code": "review_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Full code review pipeline",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.094785Z",
-        "ended_at": "2026-09-27T08:50:47.119197Z",
-        "duration": 0.024412
+        "started_at": "2026-12-09T19:34:57.977648Z",
+        "ended_at": "2026-12-09T19:34:58.004339Z",
+        "duration": 0.026691
       },
       "io": {
         "inputs": [
@@ -49,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Kaxsy",
+            "digest": "WuaQG",
             "data": {
-              "text": "bFGjJwgcXiJtiYFCSivt"
+              "text": "LBDgiaGsOsofEhDGbFJU"
             },
             "multiplicity": null,
             "extra": {}
@@ -64,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X4C2A",
+            "digest": "3iJxY",
             "data": {
-              "text": "# Code Review\n\n## Security\n\u003csecurity_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: SxoTaemHYgokzjsYxYOY\n\n# description: OfEYzKEExszjZGaxnfXN\n\n# line_ref: MQowQYYWPabEjcKmCRPB\n\n \u2022 item #2:\n\n# severity: warning\n\n# category: pifgiQwSODpIdFdqhpzO\n\n# description: TYYPNagaFaWuVkLcAiLl\n\n# line_ref: omxgKmvZyKobhEWZwToR\n\n \u2022 item #3:\n\n# severity: info\n\n# category: rlOANeJmzbjeWkOWkAcH\n\n# description: vcttLqsDoJJCszWElNIq\n\n# line_ref: dGhDhlCYJxprjztUicrf\n\n\u003c/security_findings>\n\n## Style\n\u003cstyle_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: MJofkvVOxFkqQFzjuzAE\n\n# description: WSoPWyEdaECfTpYkZiFK\n\n# line_ref: OIHpRWmsLzUNgPRGZTFR\n\n \u2022 item #2:\n\n# severity: info\n\n# category: cQxRMwvUYUjhqLdjPQdJ\n\n# description: GmnNlXkIBDsepZfaVPne\n\n# line_ref: pzcwpQzHbUdvDdbSRmYm\n\n \u2022 item #3:\n\n# severity: critical\n\n# category: gNKsydkGSvhlKRlqDvQO\n\n# description: PvCDBkOgsmBaAurikerq\n\n# line_ref: oRHTEkkemSMybUrNTvLv\n\n\u003c/style_findings>\n\n## Logic\n\u003clogic_findings>\n\n \u2022 item #1:\n\n# severity: info\n\n# category: ckpHyMpNKQurrsOWUawc\n\n# description: prpNIqcjOVwZDljIbzwq\n\n# line_ref: VLtQjzLlfGFMqiJeufox\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: nQrJqvwzdnEiWVDNcGbv\n\n# description: zPsXTvqQQHqCKXmGOJOb\n\n# line_ref: XuniYuioXmgvyGYAYJiv\n\n \u2022 item #3:\n\n# severity: info\n\n# category: LmphCVvrDfwCzcEMUGhe\n\n# description: gIKSkePUmdBaVUbtQrTp\n\n# line_ref: OQEuowEYpFZyTpWTwSBz\n\n\u003c/logic_findings>\n\n## Performance\n\u003cperf_findings>\n\n \u2022 item #1:\n\n# severity: info\n\n# category: ssEYtWnejDqtvLhDUIeK\n\n# description: xoaAcsnGYweotqFTDcPY\n\n# line_ref: yBgFbZaThtvXvWhxVArt\n\n \u2022 item #2:\n\n# severity: info\n\n# category: BLbVAvojwUwNuWQrVueo\n\n# description: PejuBmwzKBEYCJfRQHDj\n\n# line_ref: zTiwLuzccDTajYAYomsY\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: OwGoHtTAVDUctBpBhuyd\n\n# description: bhNufJFEacdRMXlskMQu\n\n# line_ref: RjfRqgiMpTPCXOwXftzT\n\n\u003c/perf_findings>"
+              "text": "# Code Review\n\n## Security\n\u003csecurity_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: wcnuxqEbKHhjlMpcLkjR\n\n# description: MCZJdTgLODZTbcYhdwkc\n\n# line_ref: hhllnZOakREOjUYHejYm\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: LsourJuQngiKbpcDyJMK\n\n# description: htZkTriQYgQMwtvxjSmS\n\n# line_ref: giipsOklzcqAAgBnctCO\n\n \u2022 item #3:\n\n# severity: info\n\n# category: xSiMvMpTkNxQbfvbwgXB\n\n# description: zgNFvzUwAQIDKPYaNelD\n\n# line_ref: aRhpgGguyzGEqAuqVGxH\n\n\u003c/security_findings>\n\n## Style\n\u003cstyle_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: DDNqHCXLDtXRtCfZyNSy\n\n# description: kDrfIFsJRrLikIYjxVAX\n\n# line_ref: fpvlYQEsABGibzBHxKvq\n\n \u2022 item #2:\n\n# severity: info\n\n# category: kXeTIiRsldghxFUwcrvE\n\n# description: hiDaoUezHqfqPQSeRaYM\n\n# line_ref: EroYxldVINaGaywWBSZQ\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: XUlSZteqgShYBwCPOiIc\n\n# description: dvBwVAHOgTwduROEMnxh\n\n# line_ref: fsAbiGqreusDGGkZPvyv\n\n\u003c/style_findings>\n\n## Logic\n\u003clogic_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: zOKOMekovLJmrWfUlBYd\n\n# description: JQWMWNXfIWgiGNFcvbfR\n\n# line_ref: OdNDUjxOKREXsyvycSET\n\n \u2022 item #2:\n\n# severity: warning\n\n# category: UDdTlEgngcNeVAEPUYUr\n\n# description: KgqVJvhWjnzXHrtzziPA\n\n# line_ref: tqaYQmnFpQOIixphYYBq\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: xANVrpJorGOjiqCfbMlH\n\n# description: UWymwwextYzvxfxpXzam\n\n# line_ref: MhuDJfjIdfvoazqYRHSG\n\n\u003c/logic_findings>\n\n## Performance\n\u003cperf_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: XLYDjMoUMiygdmsIkjeq\n\n# description: oWHUtDVOBFktNiunfZhK\n\n# line_ref: dQxwjYAxzgZOQcAComTS\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: EbxEVFGlIoXNvteriGKw\n\n# description: EClxeXViSNBqpjUYnPqr\n\n# line_ref: SUiziOMEiTBLsCNwYfDD\n\n \u2022 item #3:\n\n# severity: info\n\n# category: yzbsYvyZGhOPIaFyjHKW\n\n# description: TAJEHtgFcXWXfCxCWubV\n\n# line_ref: YgkwSPeVzOHuiiqrPzBi\n\n\u003c/perf_findings>"
             },
             "multiplicity": null,
             "extra": {}
@@ -74,6 +76,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -108,18 +111,20 @@
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
+      "path": "code_review.review_pipeline/step_1",
       "kind": "operator",
       "pipe_code": "fetch_diff",
       "pipe_type": "PipeSearch",
       "description": "Fetch PR diff content",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.096062Z",
-        "ended_at": "2026-09-27T08:50:47.100491Z",
-        "duration": 0.004429
+        "started_at": "2026-12-09T19:34:57.979054Z",
+        "ended_at": "2026-12-09T19:34:57.984815Z",
+        "duration": 0.005761
       },
       "io": {
         "inputs": [
@@ -129,10 +134,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Kaxsy",
-            "data": {
-              "text": "bFGjJwgcXiJtiYFCSivt"
-            },
+            "digest": "WuaQG",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -144,33 +147,33 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "L9rw3",
+            "digest": "isFE6",
             "data": {
-              "answer": "muobuvpEUTxPualNYTfF",
+              "answer": "YEtsOaKPgYklwveOcYzy",
               "sources": [
                 {
-                  "url": "NLtoMjZkQMqGOCVYwUNR",
-                  "public_url": "xscHFEGBOEmOTFmUauwg",
-                  "mime_type": "knojSeECBzAveoDnjNWY",
-                  "filename": "ZayPZYmQMVSJAbIluxGZ",
-                  "title": "DYErpQBTaFmLPblpJXsw",
-                  "snippet": "dwePoeXhIeLnPLPQrUeJ"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "uEUIjxhDtqDXAUvWfVco",
+                  "mime_type": "irZlXDwFKzsoqxxIXDTg",
+                  "filename": "rIiEbAblNlnOKeCcpgPx",
+                  "title": "rkJbsNeRHQBJkiGtdPiF",
+                  "snippet": "RZKUZXIMagHeoacjgyGu"
                 },
                 {
-                  "url": "UMdENSTqJEeGmHtZYMFK",
-                  "public_url": "jedUFtSWFNrZPWTMRZuP",
-                  "mime_type": "VuXVDBOTSTYJdLyerQxL",
-                  "filename": "nIdUhMukCzPmsilCfwIa",
-                  "title": "MaGqraGcgseVhcBmLiey",
-                  "snippet": "KglQFHqjCiStDhpMLJXN"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "QHBiSuLGluXiZBCiUEfl",
+                  "mime_type": "vIpOSpdWzfiysXAYjjBh",
+                  "filename": "EhnTpNGasAPPihmagycc",
+                  "title": "sTqHLPYtylmQElTPtykS",
+                  "snippet": "FBJfgtKLmdpvUhhqAZkb"
                 },
                 {
-                  "url": "dbRSPlAHptmthDilguiT",
-                  "public_url": "IwwVzfujkszAPufjGspL",
-                  "mime_type": "tVjEHTkGlgKsFSGEgwCd",
-                  "filename": "fVOqaDmGEjCOlrAYOmPH",
-                  "title": "ZnoygGJkRFJOIqhwRGfE",
-                  "snippet": "MMgsgvgVShMLTLiQzuZJ"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "pVkvJSgFhqdTZcXctQvy",
+                  "mime_type": "PsgWXZLykEJfwRZkrSOg",
+                  "filename": "YrnZAyaFjuZguyhvXEkC",
+                  "title": "JTizFmduvreULPFrpdDU",
+                  "snippet": "LQpGizLkJNpqxngMbjIc"
                 }
               ]
             },
@@ -180,6 +183,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -201,24 +205,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "Pull request diff from bFGjJwgcXiJtiYFCSivt",
+        "rendered_query": "Pull request diff from LBDgiaGsOsofEhDGbFJU",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "path": "code_review.review_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "parallel_checks",
       "pipe_type": "PipeParallel",
       "description": "Run security, style, logic, and perf checks in parallel",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.100715Z",
-        "ended_at": "2026-09-27T08:50:47.116989Z",
-        "duration": 0.016274
+        "started_at": "2026-12-09T19:34:57.985002Z",
+        "ended_at": "2026-12-09T19:34:58.001188Z",
+        "duration": 0.016186
       },
       "io": {
         "inputs": [
@@ -228,36 +234,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "L9rw3",
-            "data": {
-              "answer": "muobuvpEUTxPualNYTfF",
-              "sources": [
-                {
-                  "url": "NLtoMjZkQMqGOCVYwUNR",
-                  "public_url": "xscHFEGBOEmOTFmUauwg",
-                  "mime_type": "knojSeECBzAveoDnjNWY",
-                  "filename": "ZayPZYmQMVSJAbIluxGZ",
-                  "title": "DYErpQBTaFmLPblpJXsw",
-                  "snippet": "dwePoeXhIeLnPLPQrUeJ"
-                },
-                {
-                  "url": "UMdENSTqJEeGmHtZYMFK",
-                  "public_url": "jedUFtSWFNrZPWTMRZuP",
-                  "mime_type": "VuXVDBOTSTYJdLyerQxL",
-                  "filename": "nIdUhMukCzPmsilCfwIa",
-                  "title": "MaGqraGcgseVhcBmLiey",
-                  "snippet": "KglQFHqjCiStDhpMLJXN"
-                },
-                {
-                  "url": "dbRSPlAHptmthDilguiT",
-                  "public_url": "IwwVzfujkszAPufjGspL",
-                  "mime_type": "tVjEHTkGlgKsFSGEgwCd",
-                  "filename": "fVOqaDmGEjCOlrAYOmPH",
-                  "title": "ZnoygGJkRFJOIqhwRGfE",
-                  "snippet": "MMgsgvgVShMLTLiQzuZJ"
-                }
-              ]
-            },
+            "digest": "isFE6",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -269,26 +247,26 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gdwk9",
+            "digest": "RGxBN",
             "data": {
               "items": [
                 {
-                  "severity": "critical",
-                  "category": "SxoTaemHYgokzjsYxYOY",
-                  "description": "OfEYzKEExszjZGaxnfXN",
-                  "line_ref": "MQowQYYWPabEjcKmCRPB"
+                  "severity": "warning",
+                  "category": "wcnuxqEbKHhjlMpcLkjR",
+                  "description": "MCZJdTgLODZTbcYhdwkc",
+                  "line_ref": "hhllnZOakREOjUYHejYm"
                 },
                 {
-                  "severity": "warning",
-                  "category": "pifgiQwSODpIdFdqhpzO",
-                  "description": "TYYPNagaFaWuVkLcAiLl",
-                  "line_ref": "omxgKmvZyKobhEWZwToR"
+                  "severity": "critical",
+                  "category": "LsourJuQngiKbpcDyJMK",
+                  "description": "htZkTriQYgQMwtvxjSmS",
+                  "line_ref": "giipsOklzcqAAgBnctCO"
                 },
                 {
                   "severity": "info",
-                  "category": "rlOANeJmzbjeWkOWkAcH",
-                  "description": "vcttLqsDoJJCszWElNIq",
-                  "line_ref": "dGhDhlCYJxprjztUicrf"
+                  "category": "xSiMvMpTkNxQbfvbwgXB",
+                  "description": "zgNFvzUwAQIDKPYaNelD",
+                  "line_ref": "aRhpgGguyzGEqAuqVGxH"
                 }
               ]
             },
@@ -301,26 +279,26 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gSf4M",
+            "digest": "eZUkp",
             "data": {
               "items": [
                 {
-                  "severity": "warning",
-                  "category": "MJofkvVOxFkqQFzjuzAE",
-                  "description": "WSoPWyEdaECfTpYkZiFK",
-                  "line_ref": "OIHpRWmsLzUNgPRGZTFR"
+                  "severity": "critical",
+                  "category": "DDNqHCXLDtXRtCfZyNSy",
+                  "description": "kDrfIFsJRrLikIYjxVAX",
+                  "line_ref": "fpvlYQEsABGibzBHxKvq"
                 },
                 {
                   "severity": "info",
-                  "category": "cQxRMwvUYUjhqLdjPQdJ",
-                  "description": "GmnNlXkIBDsepZfaVPne",
-                  "line_ref": "pzcwpQzHbUdvDdbSRmYm"
+                  "category": "kXeTIiRsldghxFUwcrvE",
+                  "description": "hiDaoUezHqfqPQSeRaYM",
+                  "line_ref": "EroYxldVINaGaywWBSZQ"
                 },
                 {
-                  "severity": "critical",
-                  "category": "gNKsydkGSvhlKRlqDvQO",
-                  "description": "PvCDBkOgsmBaAurikerq",
-                  "line_ref": "oRHTEkkemSMybUrNTvLv"
+                  "severity": "warning",
+                  "category": "XUlSZteqgShYBwCPOiIc",
+                  "description": "dvBwVAHOgTwduROEMnxh",
+                  "line_ref": "fsAbiGqreusDGGkZPvyv"
                 }
               ]
             },
@@ -333,26 +311,26 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "efxQ2",
+            "digest": "9WeZq",
             "data": {
               "items": [
                 {
-                  "severity": "info",
-                  "category": "ckpHyMpNKQurrsOWUawc",
-                  "description": "prpNIqcjOVwZDljIbzwq",
-                  "line_ref": "VLtQjzLlfGFMqiJeufox"
+                  "severity": "warning",
+                  "category": "zOKOMekovLJmrWfUlBYd",
+                  "description": "JQWMWNXfIWgiGNFcvbfR",
+                  "line_ref": "OdNDUjxOKREXsyvycSET"
                 },
                 {
-                  "severity": "critical",
-                  "category": "nQrJqvwzdnEiWVDNcGbv",
-                  "description": "zPsXTvqQQHqCKXmGOJOb",
-                  "line_ref": "XuniYuioXmgvyGYAYJiv"
+                  "severity": "warning",
+                  "category": "UDdTlEgngcNeVAEPUYUr",
+                  "description": "KgqVJvhWjnzXHrtzziPA",
+                  "line_ref": "tqaYQmnFpQOIixphYYBq"
                 },
                 {
-                  "severity": "info",
-                  "category": "LmphCVvrDfwCzcEMUGhe",
-                  "description": "gIKSkePUmdBaVUbtQrTp",
-                  "line_ref": "OQEuowEYpFZyTpWTwSBz"
+                  "severity": "warning",
+                  "category": "xANVrpJorGOjiqCfbMlH",
+                  "description": "UWymwwextYzvxfxpXzam",
+                  "line_ref": "MhuDJfjIdfvoazqYRHSG"
                 }
               ]
             },
@@ -365,26 +343,26 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "PjBXp",
+            "digest": "kM2AE",
             "data": {
               "items": [
                 {
-                  "severity": "info",
-                  "category": "ssEYtWnejDqtvLhDUIeK",
-                  "description": "xoaAcsnGYweotqFTDcPY",
-                  "line_ref": "yBgFbZaThtvXvWhxVArt"
+                  "severity": "critical",
+                  "category": "XLYDjMoUMiygdmsIkjeq",
+                  "description": "oWHUtDVOBFktNiunfZhK",
+                  "line_ref": "dQxwjYAxzgZOQcAComTS"
+                },
+                {
+                  "severity": "critical",
+                  "category": "EbxEVFGlIoXNvteriGKw",
+                  "description": "EClxeXViSNBqpjUYnPqr",
+                  "line_ref": "SUiziOMEiTBLsCNwYfDD"
                 },
                 {
                   "severity": "info",
-                  "category": "BLbVAvojwUwNuWQrVueo",
-                  "description": "PejuBmwzKBEYCJfRQHDj",
-                  "line_ref": "zTiwLuzccDTajYAYomsY"
-                },
-                {
-                  "severity": "warning",
-                  "category": "OwGoHtTAVDUctBpBhuyd",
-                  "description": "bhNufJFEacdRMXlskMQu",
-                  "line_ref": "RjfRqgiMpTPCXOwXftzT"
+                  "category": "yzbsYvyZGhOPIaFyjHKW",
+                  "description": "TAJEHtgFcXWXfCxCWubV",
+                  "line_ref": "YgkwSPeVzOHuiiqrPzBi"
                 }
               ]
             },
@@ -397,93 +375,93 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7SMcD",
+            "digest": "75jhX",
             "data": {
               "security_findings": {
                 "items": [
                   {
-                    "severity": "critical",
-                    "category": "SxoTaemHYgokzjsYxYOY",
-                    "description": "OfEYzKEExszjZGaxnfXN",
-                    "line_ref": "MQowQYYWPabEjcKmCRPB"
+                    "severity": "warning",
+                    "category": "wcnuxqEbKHhjlMpcLkjR",
+                    "description": "MCZJdTgLODZTbcYhdwkc",
+                    "line_ref": "hhllnZOakREOjUYHejYm"
                   },
                   {
-                    "severity": "warning",
-                    "category": "pifgiQwSODpIdFdqhpzO",
-                    "description": "TYYPNagaFaWuVkLcAiLl",
-                    "line_ref": "omxgKmvZyKobhEWZwToR"
+                    "severity": "critical",
+                    "category": "LsourJuQngiKbpcDyJMK",
+                    "description": "htZkTriQYgQMwtvxjSmS",
+                    "line_ref": "giipsOklzcqAAgBnctCO"
                   },
                   {
                     "severity": "info",
-                    "category": "rlOANeJmzbjeWkOWkAcH",
-                    "description": "vcttLqsDoJJCszWElNIq",
-                    "line_ref": "dGhDhlCYJxprjztUicrf"
+                    "category": "xSiMvMpTkNxQbfvbwgXB",
+                    "description": "zgNFvzUwAQIDKPYaNelD",
+                    "line_ref": "aRhpgGguyzGEqAuqVGxH"
                   }
                 ]
               },
               "style_findings": {
                 "items": [
                   {
-                    "severity": "warning",
-                    "category": "MJofkvVOxFkqQFzjuzAE",
-                    "description": "WSoPWyEdaECfTpYkZiFK",
-                    "line_ref": "OIHpRWmsLzUNgPRGZTFR"
+                    "severity": "critical",
+                    "category": "DDNqHCXLDtXRtCfZyNSy",
+                    "description": "kDrfIFsJRrLikIYjxVAX",
+                    "line_ref": "fpvlYQEsABGibzBHxKvq"
                   },
                   {
                     "severity": "info",
-                    "category": "cQxRMwvUYUjhqLdjPQdJ",
-                    "description": "GmnNlXkIBDsepZfaVPne",
-                    "line_ref": "pzcwpQzHbUdvDdbSRmYm"
+                    "category": "kXeTIiRsldghxFUwcrvE",
+                    "description": "hiDaoUezHqfqPQSeRaYM",
+                    "line_ref": "EroYxldVINaGaywWBSZQ"
                   },
                   {
-                    "severity": "critical",
-                    "category": "gNKsydkGSvhlKRlqDvQO",
-                    "description": "PvCDBkOgsmBaAurikerq",
-                    "line_ref": "oRHTEkkemSMybUrNTvLv"
+                    "severity": "warning",
+                    "category": "XUlSZteqgShYBwCPOiIc",
+                    "description": "dvBwVAHOgTwduROEMnxh",
+                    "line_ref": "fsAbiGqreusDGGkZPvyv"
                   }
                 ]
               },
               "logic_findings": {
                 "items": [
                   {
-                    "severity": "info",
-                    "category": "ckpHyMpNKQurrsOWUawc",
-                    "description": "prpNIqcjOVwZDljIbzwq",
-                    "line_ref": "VLtQjzLlfGFMqiJeufox"
+                    "severity": "warning",
+                    "category": "zOKOMekovLJmrWfUlBYd",
+                    "description": "JQWMWNXfIWgiGNFcvbfR",
+                    "line_ref": "OdNDUjxOKREXsyvycSET"
                   },
                   {
-                    "severity": "critical",
-                    "category": "nQrJqvwzdnEiWVDNcGbv",
-                    "description": "zPsXTvqQQHqCKXmGOJOb",
-                    "line_ref": "XuniYuioXmgvyGYAYJiv"
+                    "severity": "warning",
+                    "category": "UDdTlEgngcNeVAEPUYUr",
+                    "description": "KgqVJvhWjnzXHrtzziPA",
+                    "line_ref": "tqaYQmnFpQOIixphYYBq"
                   },
                   {
-                    "severity": "info",
-                    "category": "LmphCVvrDfwCzcEMUGhe",
-                    "description": "gIKSkePUmdBaVUbtQrTp",
-                    "line_ref": "OQEuowEYpFZyTpWTwSBz"
+                    "severity": "warning",
+                    "category": "xANVrpJorGOjiqCfbMlH",
+                    "description": "UWymwwextYzvxfxpXzam",
+                    "line_ref": "MhuDJfjIdfvoazqYRHSG"
                   }
                 ]
               },
               "perf_findings": {
                 "items": [
                   {
-                    "severity": "info",
-                    "category": "ssEYtWnejDqtvLhDUIeK",
-                    "description": "xoaAcsnGYweotqFTDcPY",
-                    "line_ref": "yBgFbZaThtvXvWhxVArt"
+                    "severity": "critical",
+                    "category": "XLYDjMoUMiygdmsIkjeq",
+                    "description": "oWHUtDVOBFktNiunfZhK",
+                    "line_ref": "dQxwjYAxzgZOQcAComTS"
+                  },
+                  {
+                    "severity": "critical",
+                    "category": "EbxEVFGlIoXNvteriGKw",
+                    "description": "EClxeXViSNBqpjUYnPqr",
+                    "line_ref": "SUiziOMEiTBLsCNwYfDD"
                   },
                   {
                     "severity": "info",
-                    "category": "BLbVAvojwUwNuWQrVueo",
-                    "description": "PejuBmwzKBEYCJfRQHDj",
-                    "line_ref": "zTiwLuzccDTajYAYomsY"
-                  },
-                  {
-                    "severity": "warning",
-                    "category": "OwGoHtTAVDUctBpBhuyd",
-                    "description": "bhNufJFEacdRMXlskMQu",
-                    "line_ref": "RjfRqgiMpTPCXOwXftzT"
+                    "category": "yzbsYvyZGhOPIaFyjHKW",
+                    "description": "TAJEHtgFcXWXfCxCWubV",
+                    "line_ref": "YgkwSPeVzOHuiiqrPzBi"
                   }
                 ]
               }
@@ -494,6 +472,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -530,18 +509,20 @@
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_3",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_3",
+      "path": "code_review.review_pipeline/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "security_check",
       "pipe_type": "PipeLLM",
       "description": "Check for security vulnerabilities",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.102515Z",
-        "ended_at": "2026-09-27T08:50:47.106164Z",
-        "duration": 0.003649
+        "started_at": "2026-12-09T19:34:57.986571Z",
+        "ended_at": "2026-12-09T19:34:57.999774Z",
+        "duration": 0.013203
       },
       "io": {
         "inputs": [
@@ -551,36 +532,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "L9rw3",
-            "data": {
-              "answer": "muobuvpEUTxPualNYTfF",
-              "sources": [
-                {
-                  "url": "NLtoMjZkQMqGOCVYwUNR",
-                  "public_url": "xscHFEGBOEmOTFmUauwg",
-                  "mime_type": "knojSeECBzAveoDnjNWY",
-                  "filename": "ZayPZYmQMVSJAbIluxGZ",
-                  "title": "DYErpQBTaFmLPblpJXsw",
-                  "snippet": "dwePoeXhIeLnPLPQrUeJ"
-                },
-                {
-                  "url": "UMdENSTqJEeGmHtZYMFK",
-                  "public_url": "jedUFtSWFNrZPWTMRZuP",
-                  "mime_type": "VuXVDBOTSTYJdLyerQxL",
-                  "filename": "nIdUhMukCzPmsilCfwIa",
-                  "title": "MaGqraGcgseVhcBmLiey",
-                  "snippet": "KglQFHqjCiStDhpMLJXN"
-                },
-                {
-                  "url": "dbRSPlAHptmthDilguiT",
-                  "public_url": "IwwVzfujkszAPufjGspL",
-                  "mime_type": "tVjEHTkGlgKsFSGEgwCd",
-                  "filename": "fVOqaDmGEjCOlrAYOmPH",
-                  "title": "ZnoygGJkRFJOIqhwRGfE",
-                  "snippet": "MMgsgvgVShMLTLiQzuZJ"
-                }
-              ]
-            },
+            "digest": "isFE6",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -592,35 +545,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gdwk9",
-            "data": {
-              "items": [
-                {
-                  "severity": "critical",
-                  "category": "SxoTaemHYgokzjsYxYOY",
-                  "description": "OfEYzKEExszjZGaxnfXN",
-                  "line_ref": "MQowQYYWPabEjcKmCRPB"
-                },
-                {
-                  "severity": "warning",
-                  "category": "pifgiQwSODpIdFdqhpzO",
-                  "description": "TYYPNagaFaWuVkLcAiLl",
-                  "line_ref": "omxgKmvZyKobhEWZwToR"
-                },
-                {
-                  "severity": "info",
-                  "category": "rlOANeJmzbjeWkOWkAcH",
-                  "description": "vcttLqsDoJJCszWElNIq",
-                  "line_ref": "dGhDhlCYJxprjztUicrf"
-                }
-              ]
-            },
+            "digest": "RGxBN",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -660,27 +593,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Review this code diff for security vulnerabilities (injection, XSS, auth issues, etc.):\n\n\u003cdiff>\nmuobuvpEUTxPualNYTfF\n\nSources:\n- DYErpQBTaFmLPblpJXsw: NLtoMjZkQMqGOCVYwUNR\n  dwePoeXhIeLnPLPQrUeJ\n- MaGqraGcgseVhcBmLiey: UMdENSTqJEeGmHtZYMFK\n  KglQFHqjCiStDhpMLJXN\n- ZnoygGJkRFJOIqhwRGfE: dbRSPlAHptmthDilguiT\n  MMgsgvgVShMLTLiQzuZJ\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Review this code diff for security vulnerabilities (injection, XSS, auth issues, etc.):\n\n\u003cdiff>\nYEtsOaKPgYklwveOcYzy\n\nSources:\n- rkJbsNeRHQBJkiGtdPiF: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RZKUZXIMagHeoacjgyGu\n- sTqHLPYtylmQElTPtykS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  FBJfgtKLmdpvUhhqAZkb\n- JTizFmduvreULPFrpdDU: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  LQpGizLkJNpqxngMbjIc\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_4",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_4",
+      "path": "code_review.review_pipeline/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "style_check",
       "pipe_type": "PipeLLM",
       "description": "Check code style and conventions",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.106416Z",
-        "ended_at": "2026-09-27T08:50:47.109342Z",
-        "duration": 0.002926
+        "started_at": "2026-12-09T19:34:57.989222Z",
+        "ended_at": "2026-12-09T19:34:58.000114Z",
+        "duration": 0.010892
       },
       "io": {
         "inputs": [
@@ -690,36 +625,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "L9rw3",
-            "data": {
-              "answer": "muobuvpEUTxPualNYTfF",
-              "sources": [
-                {
-                  "url": "NLtoMjZkQMqGOCVYwUNR",
-                  "public_url": "xscHFEGBOEmOTFmUauwg",
-                  "mime_type": "knojSeECBzAveoDnjNWY",
-                  "filename": "ZayPZYmQMVSJAbIluxGZ",
-                  "title": "DYErpQBTaFmLPblpJXsw",
-                  "snippet": "dwePoeXhIeLnPLPQrUeJ"
-                },
-                {
-                  "url": "UMdENSTqJEeGmHtZYMFK",
-                  "public_url": "jedUFtSWFNrZPWTMRZuP",
-                  "mime_type": "VuXVDBOTSTYJdLyerQxL",
-                  "filename": "nIdUhMukCzPmsilCfwIa",
-                  "title": "MaGqraGcgseVhcBmLiey",
-                  "snippet": "KglQFHqjCiStDhpMLJXN"
-                },
-                {
-                  "url": "dbRSPlAHptmthDilguiT",
-                  "public_url": "IwwVzfujkszAPufjGspL",
-                  "mime_type": "tVjEHTkGlgKsFSGEgwCd",
-                  "filename": "fVOqaDmGEjCOlrAYOmPH",
-                  "title": "ZnoygGJkRFJOIqhwRGfE",
-                  "snippet": "MMgsgvgVShMLTLiQzuZJ"
-                }
-              ]
-            },
+            "digest": "isFE6",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -731,35 +638,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gSf4M",
-            "data": {
-              "items": [
-                {
-                  "severity": "warning",
-                  "category": "MJofkvVOxFkqQFzjuzAE",
-                  "description": "WSoPWyEdaECfTpYkZiFK",
-                  "line_ref": "OIHpRWmsLzUNgPRGZTFR"
-                },
-                {
-                  "severity": "info",
-                  "category": "cQxRMwvUYUjhqLdjPQdJ",
-                  "description": "GmnNlXkIBDsepZfaVPne",
-                  "line_ref": "pzcwpQzHbUdvDdbSRmYm"
-                },
-                {
-                  "severity": "critical",
-                  "category": "gNKsydkGSvhlKRlqDvQO",
-                  "description": "PvCDBkOgsmBaAurikerq",
-                  "line_ref": "oRHTEkkemSMybUrNTvLv"
-                }
-              ]
-            },
+            "digest": "eZUkp",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -799,27 +686,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Review this code diff for style issues and convention violations:\n\n\u003cdiff>\nmuobuvpEUTxPualNYTfF\n\nSources:\n- DYErpQBTaFmLPblpJXsw: NLtoMjZkQMqGOCVYwUNR\n  dwePoeXhIeLnPLPQrUeJ\n- MaGqraGcgseVhcBmLiey: UMdENSTqJEeGmHtZYMFK\n  KglQFHqjCiStDhpMLJXN\n- ZnoygGJkRFJOIqhwRGfE: dbRSPlAHptmthDilguiT\n  MMgsgvgVShMLTLiQzuZJ\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Review this code diff for style issues and convention violations:\n\n\u003cdiff>\nYEtsOaKPgYklwveOcYzy\n\nSources:\n- rkJbsNeRHQBJkiGtdPiF: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RZKUZXIMagHeoacjgyGu\n- sTqHLPYtylmQElTPtykS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  FBJfgtKLmdpvUhhqAZkb\n- JTizFmduvreULPFrpdDU: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  LQpGizLkJNpqxngMbjIc\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_5",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_5",
+      "path": "code_review.review_pipeline/step_2/branch_3",
       "kind": "operator",
       "pipe_code": "logic_check",
       "pipe_type": "PipeLLM",
       "description": "Check for logic errors",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.109579Z",
-        "ended_at": "2026-09-27T08:50:47.112360Z",
-        "duration": 0.002781
+        "started_at": "2026-12-09T19:34:57.992535Z",
+        "ended_at": "2026-12-09T19:34:58.000413Z",
+        "duration": 0.007878
       },
       "io": {
         "inputs": [
@@ -829,36 +718,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "L9rw3",
-            "data": {
-              "answer": "muobuvpEUTxPualNYTfF",
-              "sources": [
-                {
-                  "url": "NLtoMjZkQMqGOCVYwUNR",
-                  "public_url": "xscHFEGBOEmOTFmUauwg",
-                  "mime_type": "knojSeECBzAveoDnjNWY",
-                  "filename": "ZayPZYmQMVSJAbIluxGZ",
-                  "title": "DYErpQBTaFmLPblpJXsw",
-                  "snippet": "dwePoeXhIeLnPLPQrUeJ"
-                },
-                {
-                  "url": "UMdENSTqJEeGmHtZYMFK",
-                  "public_url": "jedUFtSWFNrZPWTMRZuP",
-                  "mime_type": "VuXVDBOTSTYJdLyerQxL",
-                  "filename": "nIdUhMukCzPmsilCfwIa",
-                  "title": "MaGqraGcgseVhcBmLiey",
-                  "snippet": "KglQFHqjCiStDhpMLJXN"
-                },
-                {
-                  "url": "dbRSPlAHptmthDilguiT",
-                  "public_url": "IwwVzfujkszAPufjGspL",
-                  "mime_type": "tVjEHTkGlgKsFSGEgwCd",
-                  "filename": "fVOqaDmGEjCOlrAYOmPH",
-                  "title": "ZnoygGJkRFJOIqhwRGfE",
-                  "snippet": "MMgsgvgVShMLTLiQzuZJ"
-                }
-              ]
-            },
+            "digest": "isFE6",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -870,35 +731,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "efxQ2",
-            "data": {
-              "items": [
-                {
-                  "severity": "info",
-                  "category": "ckpHyMpNKQurrsOWUawc",
-                  "description": "prpNIqcjOVwZDljIbzwq",
-                  "line_ref": "VLtQjzLlfGFMqiJeufox"
-                },
-                {
-                  "severity": "critical",
-                  "category": "nQrJqvwzdnEiWVDNcGbv",
-                  "description": "zPsXTvqQQHqCKXmGOJOb",
-                  "line_ref": "XuniYuioXmgvyGYAYJiv"
-                },
-                {
-                  "severity": "info",
-                  "category": "LmphCVvrDfwCzcEMUGhe",
-                  "description": "gIKSkePUmdBaVUbtQrTp",
-                  "line_ref": "OQEuowEYpFZyTpWTwSBz"
-                }
-              ]
-            },
+            "digest": "9WeZq",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -938,27 +779,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Review this code diff for logic errors, edge cases, and correctness issues:\n\n\u003cdiff>\nmuobuvpEUTxPualNYTfF\n\nSources:\n- DYErpQBTaFmLPblpJXsw: NLtoMjZkQMqGOCVYwUNR\n  dwePoeXhIeLnPLPQrUeJ\n- MaGqraGcgseVhcBmLiey: UMdENSTqJEeGmHtZYMFK\n  KglQFHqjCiStDhpMLJXN\n- ZnoygGJkRFJOIqhwRGfE: dbRSPlAHptmthDilguiT\n  MMgsgvgVShMLTLiQzuZJ\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Review this code diff for logic errors, edge cases, and correctness issues:\n\n\u003cdiff>\nYEtsOaKPgYklwveOcYzy\n\nSources:\n- rkJbsNeRHQBJkiGtdPiF: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RZKUZXIMagHeoacjgyGu\n- sTqHLPYtylmQElTPtykS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  FBJfgtKLmdpvUhhqAZkb\n- JTizFmduvreULPFrpdDU: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  LQpGizLkJNpqxngMbjIc\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_6",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_6",
+      "path": "code_review.review_pipeline/step_2/branch_4",
       "kind": "operator",
       "pipe_code": "perf_check",
       "pipe_type": "PipeLLM",
       "description": "Check for performance issues",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.112781Z",
-        "ended_at": "2026-09-27T08:50:47.116442Z",
-        "duration": 0.003661
+        "started_at": "2026-12-09T19:34:57.995703Z",
+        "ended_at": "2026-12-09T19:34:58.000703Z",
+        "duration": 0.005
       },
       "io": {
         "inputs": [
@@ -968,36 +811,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "L9rw3",
-            "data": {
-              "answer": "muobuvpEUTxPualNYTfF",
-              "sources": [
-                {
-                  "url": "NLtoMjZkQMqGOCVYwUNR",
-                  "public_url": "xscHFEGBOEmOTFmUauwg",
-                  "mime_type": "knojSeECBzAveoDnjNWY",
-                  "filename": "ZayPZYmQMVSJAbIluxGZ",
-                  "title": "DYErpQBTaFmLPblpJXsw",
-                  "snippet": "dwePoeXhIeLnPLPQrUeJ"
-                },
-                {
-                  "url": "UMdENSTqJEeGmHtZYMFK",
-                  "public_url": "jedUFtSWFNrZPWTMRZuP",
-                  "mime_type": "VuXVDBOTSTYJdLyerQxL",
-                  "filename": "nIdUhMukCzPmsilCfwIa",
-                  "title": "MaGqraGcgseVhcBmLiey",
-                  "snippet": "KglQFHqjCiStDhpMLJXN"
-                },
-                {
-                  "url": "dbRSPlAHptmthDilguiT",
-                  "public_url": "IwwVzfujkszAPufjGspL",
-                  "mime_type": "tVjEHTkGlgKsFSGEgwCd",
-                  "filename": "fVOqaDmGEjCOlrAYOmPH",
-                  "title": "ZnoygGJkRFJOIqhwRGfE",
-                  "snippet": "MMgsgvgVShMLTLiQzuZJ"
-                }
-              ]
-            },
+            "digest": "isFE6",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1009,35 +824,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "PjBXp",
-            "data": {
-              "items": [
-                {
-                  "severity": "info",
-                  "category": "ssEYtWnejDqtvLhDUIeK",
-                  "description": "xoaAcsnGYweotqFTDcPY",
-                  "line_ref": "yBgFbZaThtvXvWhxVArt"
-                },
-                {
-                  "severity": "info",
-                  "category": "BLbVAvojwUwNuWQrVueo",
-                  "description": "PejuBmwzKBEYCJfRQHDj",
-                  "line_ref": "zTiwLuzccDTajYAYomsY"
-                },
-                {
-                  "severity": "warning",
-                  "category": "OwGoHtTAVDUctBpBhuyd",
-                  "description": "bhNufJFEacdRMXlskMQu",
-                  "line_ref": "RjfRqgiMpTPCXOwXftzT"
-                }
-              ]
-            },
+            "digest": "kM2AE",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1077,27 +872,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Review this code diff for performance issues (N+1 queries, memory leaks, expensive operations):\n\n\u003cdiff>\nmuobuvpEUTxPualNYTfF\n\nSources:\n- DYErpQBTaFmLPblpJXsw: NLtoMjZkQMqGOCVYwUNR\n  dwePoeXhIeLnPLPQrUeJ\n- MaGqraGcgseVhcBmLiey: UMdENSTqJEeGmHtZYMFK\n  KglQFHqjCiStDhpMLJXN\n- ZnoygGJkRFJOIqhwRGfE: dbRSPlAHptmthDilguiT\n  MMgsgvgVShMLTLiQzuZJ\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Review this code diff for performance issues (N+1 queries, memory leaks, expensive operations):\n\n\u003cdiff>\nYEtsOaKPgYklwveOcYzy\n\nSources:\n- rkJbsNeRHQBJkiGtdPiF: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RZKUZXIMagHeoacjgyGu\n- sTqHLPYtylmQElTPtykS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  FBJfgtKLmdpvUhhqAZkb\n- JTizFmduvreULPFrpdDU: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  LQpGizLkJNpqxngMbjIc\n\u003c/diff>\n\n---\nThe instance we want to generate will be for the following class:\nclass code_review__ReviewFinding(StructuredContent):\n    \"\"\"A finding from code review\"\"\"\n    severity: Literal[\n        \"critical\",\n        \"warning\",\n        \"info\",\n    ]  # Severity level\n    category: str  # Finding category\n    description: str  # Description of the finding\n    line_ref: str  # Line reference in the diff\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_7",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_7",
+      "path": "code_review.review_pipeline/step_3",
       "kind": "operator",
       "pipe_code": "compose_review",
       "pipe_type": "PipeCompose",
       "description": "Compose final review from all findings",
+      "activity": null,
       "domain_code": "code_review",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:50:47.117331Z",
-        "ended_at": "2026-09-27T08:50:47.118963Z",
-        "duration": 0.001632
+        "started_at": "2026-12-09T19:34:58.001701Z",
+        "ended_at": "2026-12-09T19:34:58.004042Z",
+        "duration": 0.002341
       },
       "io": {
         "inputs": [
@@ -1107,29 +904,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gdwk9",
-            "data": {
-              "items": [
-                {
-                  "severity": "critical",
-                  "category": "SxoTaemHYgokzjsYxYOY",
-                  "description": "OfEYzKEExszjZGaxnfXN",
-                  "line_ref": "MQowQYYWPabEjcKmCRPB"
-                },
-                {
-                  "severity": "warning",
-                  "category": "pifgiQwSODpIdFdqhpzO",
-                  "description": "TYYPNagaFaWuVkLcAiLl",
-                  "line_ref": "omxgKmvZyKobhEWZwToR"
-                },
-                {
-                  "severity": "info",
-                  "category": "rlOANeJmzbjeWkOWkAcH",
-                  "description": "vcttLqsDoJJCszWElNIq",
-                  "line_ref": "dGhDhlCYJxprjztUicrf"
-                }
-              ]
-            },
+            "digest": "RGxBN",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -1139,29 +915,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gSf4M",
-            "data": {
-              "items": [
-                {
-                  "severity": "warning",
-                  "category": "MJofkvVOxFkqQFzjuzAE",
-                  "description": "WSoPWyEdaECfTpYkZiFK",
-                  "line_ref": "OIHpRWmsLzUNgPRGZTFR"
-                },
-                {
-                  "severity": "info",
-                  "category": "cQxRMwvUYUjhqLdjPQdJ",
-                  "description": "GmnNlXkIBDsepZfaVPne",
-                  "line_ref": "pzcwpQzHbUdvDdbSRmYm"
-                },
-                {
-                  "severity": "critical",
-                  "category": "gNKsydkGSvhlKRlqDvQO",
-                  "description": "PvCDBkOgsmBaAurikerq",
-                  "line_ref": "oRHTEkkemSMybUrNTvLv"
-                }
-              ]
-            },
+            "digest": "eZUkp",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -1171,29 +926,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "efxQ2",
-            "data": {
-              "items": [
-                {
-                  "severity": "info",
-                  "category": "ckpHyMpNKQurrsOWUawc",
-                  "description": "prpNIqcjOVwZDljIbzwq",
-                  "line_ref": "VLtQjzLlfGFMqiJeufox"
-                },
-                {
-                  "severity": "critical",
-                  "category": "nQrJqvwzdnEiWVDNcGbv",
-                  "description": "zPsXTvqQQHqCKXmGOJOb",
-                  "line_ref": "XuniYuioXmgvyGYAYJiv"
-                },
-                {
-                  "severity": "info",
-                  "category": "LmphCVvrDfwCzcEMUGhe",
-                  "description": "gIKSkePUmdBaVUbtQrTp",
-                  "line_ref": "OQEuowEYpFZyTpWTwSBz"
-                }
-              ]
-            },
+            "digest": "9WeZq",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           },
@@ -1203,29 +937,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "PjBXp",
-            "data": {
-              "items": [
-                {
-                  "severity": "info",
-                  "category": "ssEYtWnejDqtvLhDUIeK",
-                  "description": "xoaAcsnGYweotqFTDcPY",
-                  "line_ref": "yBgFbZaThtvXvWhxVArt"
-                },
-                {
-                  "severity": "info",
-                  "category": "BLbVAvojwUwNuWQrVueo",
-                  "description": "PejuBmwzKBEYCJfRQHDj",
-                  "line_ref": "zTiwLuzccDTajYAYomsY"
-                },
-                {
-                  "severity": "warning",
-                  "category": "OwGoHtTAVDUctBpBhuyd",
-                  "description": "bhNufJFEacdRMXlskMQu",
-                  "line_ref": "RjfRqgiMpTPCXOwXftzT"
-                }
-              ]
-            },
+            "digest": "kM2AE",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -1237,16 +950,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X4C2A",
-            "data": {
-              "text": "# Code Review\n\n## Security\n\u003csecurity_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: SxoTaemHYgokzjsYxYOY\n\n# description: OfEYzKEExszjZGaxnfXN\n\n# line_ref: MQowQYYWPabEjcKmCRPB\n\n \u2022 item #2:\n\n# severity: warning\n\n# category: pifgiQwSODpIdFdqhpzO\n\n# description: TYYPNagaFaWuVkLcAiLl\n\n# line_ref: omxgKmvZyKobhEWZwToR\n\n \u2022 item #3:\n\n# severity: info\n\n# category: rlOANeJmzbjeWkOWkAcH\n\n# description: vcttLqsDoJJCszWElNIq\n\n# line_ref: dGhDhlCYJxprjztUicrf\n\n\u003c/security_findings>\n\n## Style\n\u003cstyle_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: MJofkvVOxFkqQFzjuzAE\n\n# description: WSoPWyEdaECfTpYkZiFK\n\n# line_ref: OIHpRWmsLzUNgPRGZTFR\n\n \u2022 item #2:\n\n# severity: info\n\n# category: cQxRMwvUYUjhqLdjPQdJ\n\n# description: GmnNlXkIBDsepZfaVPne\n\n# line_ref: pzcwpQzHbUdvDdbSRmYm\n\n \u2022 item #3:\n\n# severity: critical\n\n# category: gNKsydkGSvhlKRlqDvQO\n\n# description: PvCDBkOgsmBaAurikerq\n\n# line_ref: oRHTEkkemSMybUrNTvLv\n\n\u003c/style_findings>\n\n## Logic\n\u003clogic_findings>\n\n \u2022 item #1:\n\n# severity: info\n\n# category: ckpHyMpNKQurrsOWUawc\n\n# description: prpNIqcjOVwZDljIbzwq\n\n# line_ref: VLtQjzLlfGFMqiJeufox\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: nQrJqvwzdnEiWVDNcGbv\n\n# description: zPsXTvqQQHqCKXmGOJOb\n\n# line_ref: XuniYuioXmgvyGYAYJiv\n\n \u2022 item #3:\n\n# severity: info\n\n# category: LmphCVvrDfwCzcEMUGhe\n\n# description: gIKSkePUmdBaVUbtQrTp\n\n# line_ref: OQEuowEYpFZyTpWTwSBz\n\n\u003c/logic_findings>\n\n## Performance\n\u003cperf_findings>\n\n \u2022 item #1:\n\n# severity: info\n\n# category: ssEYtWnejDqtvLhDUIeK\n\n# description: xoaAcsnGYweotqFTDcPY\n\n# line_ref: yBgFbZaThtvXvWhxVArt\n\n \u2022 item #2:\n\n# severity: info\n\n# category: BLbVAvojwUwNuWQrVueo\n\n# description: PejuBmwzKBEYCJfRQHDj\n\n# line_ref: zTiwLuzccDTajYAYomsY\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: OwGoHtTAVDUctBpBhuyd\n\n# description: bhNufJFEacdRMXlskMQu\n\n# line_ref: RjfRqgiMpTPCXOwXftzT\n\n\u003c/perf_findings>"
-            },
+            "digest": "3iJxY",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1269,15 +981,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Code Review\n\n## Security\n\u003csecurity_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: SxoTaemHYgokzjsYxYOY\n\n# description: OfEYzKEExszjZGaxnfXN\n\n# line_ref: MQowQYYWPabEjcKmCRPB\n\n \u2022 item #2:\n\n# severity: warning\n\n# category: pifgiQwSODpIdFdqhpzO\n\n# description: TYYPNagaFaWuVkLcAiLl\n\n# line_ref: omxgKmvZyKobhEWZwToR\n\n \u2022 item #3:\n\n# severity: info\n\n# category: rlOANeJmzbjeWkOWkAcH\n\n# description: vcttLqsDoJJCszWElNIq\n\n# line_ref: dGhDhlCYJxprjztUicrf\n\n\u003c/security_findings>\n\n## Style\n\u003cstyle_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: MJofkvVOxFkqQFzjuzAE\n\n# description: WSoPWyEdaECfTpYkZiFK\n\n# line_ref: OIHpRWmsLzUNgPRGZTFR\n\n \u2022 item #2:\n\n# severity: info\n\n# category: cQxRMwvUYUjhqLdjPQdJ\n\n# description: GmnNlXkIBDsepZfaVPne\n\n# line_ref: pzcwpQzHbUdvDdbSRmYm\n\n \u2022 item #3:\n\n# severity: critical\n\n# category: gNKsydkGSvhlKRlqDvQO\n\n# description: PvCDBkOgsmBaAurikerq\n\n# line_ref: oRHTEkkemSMybUrNTvLv\n\n\u003c/style_findings>\n\n## Logic\n\u003clogic_findings>\n\n \u2022 item #1:\n\n# severity: info\n\n# category: ckpHyMpNKQurrsOWUawc\n\n# description: prpNIqcjOVwZDljIbzwq\n\n# line_ref: VLtQjzLlfGFMqiJeufox\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: nQrJqvwzdnEiWVDNcGbv\n\n# description: zPsXTvqQQHqCKXmGOJOb\n\n# line_ref: XuniYuioXmgvyGYAYJiv\n\n \u2022 item #3:\n\n# severity: info\n\n# category: LmphCVvrDfwCzcEMUGhe\n\n# description: gIKSkePUmdBaVUbtQrTp\n\n# line_ref: OQEuowEYpFZyTpWTwSBz\n\n\u003c/logic_findings>\n\n## Performance\n\u003cperf_findings>\n\n \u2022 item #1:\n\n# severity: info\n\n# category: ssEYtWnejDqtvLhDUIeK\n\n# description: xoaAcsnGYweotqFTDcPY\n\n# line_ref: yBgFbZaThtvXvWhxVArt\n\n \u2022 item #2:\n\n# severity: info\n\n# category: BLbVAvojwUwNuWQrVueo\n\n# description: PejuBmwzKBEYCJfRQHDj\n\n# line_ref: zTiwLuzccDTajYAYomsY\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: OwGoHtTAVDUctBpBhuyd\n\n# description: bhNufJFEacdRMXlskMQu\n\n# line_ref: RjfRqgiMpTPCXOwXftzT\n\n\u003c/perf_findings>"
+        "rendered_text": "# Code Review\n\n## Security\n\u003csecurity_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: wcnuxqEbKHhjlMpcLkjR\n\n# description: MCZJdTgLODZTbcYhdwkc\n\n# line_ref: hhllnZOakREOjUYHejYm\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: LsourJuQngiKbpcDyJMK\n\n# description: htZkTriQYgQMwtvxjSmS\n\n# line_ref: giipsOklzcqAAgBnctCO\n\n \u2022 item #3:\n\n# severity: info\n\n# category: xSiMvMpTkNxQbfvbwgXB\n\n# description: zgNFvzUwAQIDKPYaNelD\n\n# line_ref: aRhpgGguyzGEqAuqVGxH\n\n\u003c/security_findings>\n\n## Style\n\u003cstyle_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: DDNqHCXLDtXRtCfZyNSy\n\n# description: kDrfIFsJRrLikIYjxVAX\n\n# line_ref: fpvlYQEsABGibzBHxKvq\n\n \u2022 item #2:\n\n# severity: info\n\n# category: kXeTIiRsldghxFUwcrvE\n\n# description: hiDaoUezHqfqPQSeRaYM\n\n# line_ref: EroYxldVINaGaywWBSZQ\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: XUlSZteqgShYBwCPOiIc\n\n# description: dvBwVAHOgTwduROEMnxh\n\n# line_ref: fsAbiGqreusDGGkZPvyv\n\n\u003c/style_findings>\n\n## Logic\n\u003clogic_findings>\n\n \u2022 item #1:\n\n# severity: warning\n\n# category: zOKOMekovLJmrWfUlBYd\n\n# description: JQWMWNXfIWgiGNFcvbfR\n\n# line_ref: OdNDUjxOKREXsyvycSET\n\n \u2022 item #2:\n\n# severity: warning\n\n# category: UDdTlEgngcNeVAEPUYUr\n\n# description: KgqVJvhWjnzXHrtzziPA\n\n# line_ref: tqaYQmnFpQOIixphYYBq\n\n \u2022 item #3:\n\n# severity: warning\n\n# category: xANVrpJorGOjiqCfbMlH\n\n# description: UWymwwextYzvxfxpXzam\n\n# line_ref: MhuDJfjIdfvoazqYRHSG\n\n\u003c/logic_findings>\n\n## Performance\n\u003cperf_findings>\n\n \u2022 item #1:\n\n# severity: critical\n\n# category: XLYDjMoUMiygdmsIkjeq\n\n# description: oWHUtDVOBFktNiunfZhK\n\n# line_ref: dQxwjYAxzgZOQcAComTS\n\n \u2022 item #2:\n\n# severity: critical\n\n# category: EbxEVFGlIoXNvteriGKw\n\n# description: EClxeXViSNBqpjUYnPqr\n\n# line_ref: SUiziOMEiTBLsCNwYfDD\n\n \u2022 item #3:\n\n# severity: info\n\n# category: yzbsYvyZGhOPIaFyjHKW\n\n# description: TAJEHtgFcXWXfCxCWubV\n\n# line_ref: YgkwSPeVzOHuiiqrPzBi\n\n\u003c/perf_findings>"
       }
     }
   ],
   "edges": [
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_0",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_0",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_0",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_0",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1286,9 +998,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_1",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_0",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_1",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_0",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1297,9 +1009,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_2",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_3",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_2",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1308,9 +1020,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_3",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_4",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_3",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1319,9 +1031,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_4",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_5",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_4",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1330,9 +1042,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_5",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_6",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_5",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1341,9 +1053,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:edge_6",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_0",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_7",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:edge_6",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_0",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1352,9 +1064,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_0",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_0",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
       "kind": "data",
       "optional": false,
       "label": "diff",
@@ -1363,9 +1075,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_1",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_3",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_1",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_3",
       "kind": "data",
       "optional": false,
       "label": "diff",
@@ -1374,9 +1086,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_2",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_4",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_2",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_4",
       "kind": "data",
       "optional": false,
       "label": "diff",
@@ -1385,9 +1097,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_3",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_5",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_3",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_5",
       "kind": "data",
       "optional": false,
       "label": "diff",
@@ -1396,9 +1108,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_4",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_1",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_6",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_4",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_1",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_6",
       "kind": "data",
       "optional": false,
       "label": "diff",
@@ -1407,9 +1119,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_5",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_7",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_5",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_7",
       "kind": "data",
       "optional": false,
       "label": "security_findings",
@@ -1418,9 +1130,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_6",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_7",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_6",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_7",
       "kind": "data",
       "optional": false,
       "label": "style_findings",
@@ -1429,9 +1141,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_7",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_7",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_7",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_7",
       "kind": "data",
       "optional": false,
       "label": "logic_findings",
@@ -1440,9 +1152,9 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_8",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_7",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_8",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_7",
       "kind": "data",
       "optional": false,
       "label": "perf_findings",
@@ -1451,47 +1163,47 @@
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_9",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_3",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_9",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_3",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "gdwk9",
-      "target_stuff_digest": "7SMcD",
+      "source_stuff_digest": "RGxBN",
+      "target_stuff_digest": "75jhX",
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_10",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_4",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_10",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_4",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "gSf4M",
-      "target_stuff_digest": "7SMcD",
+      "source_stuff_digest": "eZUkp",
+      "target_stuff_digest": "75jhX",
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_11",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_5",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_11",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_5",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "efxQ2",
-      "target_stuff_digest": "7SMcD",
+      "source_stuff_digest": "9WeZq",
+      "target_stuff_digest": "75jhX",
       "meta": {}
     },
     {
-      "id": "c58ba3cd-381c-45f9-abb9-3abcad601afc:asm_edge_12",
-      "source": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_6",
-      "target": "c58ba3cd-381c-45f9-abb9-3abcad601afc:node_2",
+      "id": "7ddf1c61-b82d-457d-8b50-2316f22ee878:asm_edge_12",
+      "source": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_6",
+      "target": "7ddf1c61-b82d-457d-8b50-2316f22ee878:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "PjBXp",
-      "target_stuff_digest": "7SMcD",
+      "source_stuff_digest": "kM2AE",
+      "target_stuff_digest": "75jhX",
       "meta": {}
     }
   ],
@@ -1562,6 +1274,9 @@
       "code": "review_pipeline",
       "domain_code": "code_review",
       "description": "Full code review pipeline",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pr_url": {
           "concept": {
@@ -1572,7 +1287,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1584,7 +1301,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1613,6 +1332,9 @@
       "code": "fetch_diff",
       "domain_code": "code_review",
       "description": "Fetch PR diff content",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pr_url": {
           "concept": {
@@ -1623,7 +1345,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1635,7 +1359,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1658,6 +1384,9 @@
       "code": "parallel_checks",
       "domain_code": "code_review",
       "description": "Run security, style, logic, and perf checks in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "diff": {
           "concept": {
@@ -1668,7 +1397,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1680,7 +1411,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1716,6 +1449,9 @@
       "code": "security_check",
       "domain_code": "code_review",
       "description": "Check for security vulnerabilities",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "diff": {
           "concept": {
@@ -1726,7 +1462,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1738,7 +1476,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1766,6 +1506,9 @@
       "code": "style_check",
       "domain_code": "code_review",
       "description": "Check code style and conventions",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "diff": {
           "concept": {
@@ -1776,7 +1519,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1788,7 +1533,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1816,6 +1563,9 @@
       "code": "logic_check",
       "domain_code": "code_review",
       "description": "Check for logic errors",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "diff": {
           "concept": {
@@ -1826,7 +1576,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1838,7 +1590,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1866,6 +1620,9 @@
       "code": "perf_check",
       "domain_code": "code_review",
       "description": "Check for performance issues",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "diff": {
           "concept": {
@@ -1876,7 +1633,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1888,7 +1647,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1916,6 +1677,9 @@
       "code": "compose_review",
       "domain_code": "code_review",
       "description": "Compose final review from all findings",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "security_findings": {
           "concept": {
@@ -1926,7 +1690,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "style_findings": {
           "concept": {
@@ -1937,7 +1703,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "logic_findings": {
           "concept": {
@@ -1948,7 +1716,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "perf_findings": {
           "concept": {
@@ -1959,7 +1729,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1971,9 +1743,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Code Review\n\n## Security\n@security_findings\n\n## Style\n@style_findings\n\n## Logic\n@logic_findings\n\n## Performance\n@perf_findings\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1991,14 +1766,71 @@
         "description": "Complete code review report",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "code_review__CodeReview",
         "type": "object"
       }
@@ -2013,14 +1845,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -2194,6 +2083,21 @@
         ],
         "title": "code_review__ReviewFinding",
         "type": "object"
+      },
+      "fields": {
+        "severity": {
+          "choices": [
+            {
+              "value": "critical"
+            },
+            {
+              "value": "warning"
+            },
+            {
+              "value": "info"
+            }
+          ]
+        }
       }
     }
   }

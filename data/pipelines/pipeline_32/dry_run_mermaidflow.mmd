@@ -1,31 +1,31 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_9724357103["triage_request"]
-        n_065518d347["decide"]
-        s_22d421de67(["verdict<br/>Verdict"]):::stuff
-        n_f1f23b0287["is_urgent"]
-        s_2e99c54aac(["urgent<br/>YesNo"]):::stuff
-        n_26f5e2e6f8["read_dates"]
-        s_4996781779(["dates<br/>Date#91;#93;"]):::stuff
-        n_4ad31e397f["read_slot"]
-        s_682bfab42b(["slot<br/>Time"]):::stuff
+    subgraph sg_n_eec46f2b3b["triage_request"]
+        n_8d4e9642b7["decide"]
+        s_6bad9f54f4(["verdict<br/>Verdict"]):::stuff
+        n_d95394004d["is_urgent"]
+        s_d06b59c6c6(["urgent<br/>YesNo"]):::stuff
+        n_e56a27d2a4["read_dates"]
+        s_e66eafeb1a(["dates<br/>Date#91;#93;"]):::stuff
+        n_01843d3b5d["read_slot"]
+        s_119f741e98(["slot<br/>Time"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_51f124c4d5(["request<br/>Text"]):::stuff
+    s_000ce028ff(["request<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_f1f23b0287 --> s_2e99c54aac
-    n_4ad31e397f --> s_682bfab42b
-    n_065518d347 --> s_22d421de67
-    n_26f5e2e6f8 --> s_4996781779
-    s_2e99c54aac --> n_065518d347
-    s_682bfab42b --> n_065518d347
-    s_4996781779 --> n_065518d347
-    s_51f124c4d5 --> n_26f5e2e6f8
-    s_51f124c4d5 --> n_4ad31e397f
-    s_51f124c4d5 --> n_f1f23b0287
+    n_8d4e9642b7 --> s_6bad9f54f4
+    n_e56a27d2a4 --> s_e66eafeb1a
+    n_01843d3b5d --> s_119f741e98
+    n_d95394004d --> s_d06b59c6c6
+    s_000ce028ff --> n_e56a27d2a4
+    s_000ce028ff --> n_01843d3b5d
+    s_000ce028ff --> n_d95394004d
+    s_e66eafeb1a --> n_8d4e9642b7
+    s_119f741e98 --> n_8d4e9642b7
+    s_d06b59c6c6 --> n_8d4e9642b7
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -33,4 +33,4 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_9724357103 fill:#e6f3ff
+    style sg_n_eec46f2b3b fill:#e6f3ff

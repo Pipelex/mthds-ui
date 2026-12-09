@@ -5,41 +5,36 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_ALL_PIPE_TYPES = {
-  graph_id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7",
-  created_at: "2026-09-27T08:50:26.769065Z",
+  graph_id: "0a2575eb-cb3e-4d1e-8671-58325c857495",
+  created_at: "2026-12-09T19:34:39.822717Z",
   pipeline_ref: { domain: "pipe_showcase", main_pipe: "all_types_chain", entrypoint: null },
   nodes: [
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_0",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_0",
+      path: "pipe_showcase.all_types_chain",
       kind: "controller",
       pipe_code: "all_types_chain",
       pipe_type: "PipeSequence",
       description: "Chain all pipe types together",
+      activity: null,
       domain_code: "pipe_showcase",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:26.769065Z",
-        ended_at: "2026-09-27T08:50:26.783853Z",
-        duration: 0.014788,
+        started_at: "2026-12-09T19:34:39.822717Z",
+        ended_at: "2026-12-09T19:34:39.843043Z",
+        duration: 0.020326,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "NWnyRTmAXEsjWQcOSrgd",
+            content_type: "nWJsRTPNwNcMhMHuyTzT",
             preview: null,
             size: null,
-            digest: "WHUPp",
-            data: {
-              url: "OCACWMOJEXXQFNlWiojq",
-              public_url: "ePnJQvBqTbJwAvLVhToW",
-              mime_type: "NWnyRTmAXEsjWQcOSrgd",
-              filename: "WvMKMnSHuJqivUakQjKF",
-              title: "NMHoySaBGbyBQwmmIVYh",
-              snippet: "RzhbJtsZVZTXYJXnuBbb",
-            },
+            digest: "XdHuG",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -51,16 +46,15 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "WAC3F",
-            data: {
-              text: "# Complete Analysis\n\n## Analysis\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    \n</analysis>\n\n## Related Research\n<search_result>\neKlGWLsLYYtNtSlgNklB\n\nSources:\n- uCljbStRRDhWDMNktPFj: mWhtRomvePsjeytUvoeJ\n  LDMsbKYqpjhFdLVKSZrV\n- yhBuHjSlNuRuLJSuIemn: eDLndgOojLBjqaeDZOqQ\n  cstPyeQRWHbOiuIApfSp\n- DtRxBLdknXkZdXuxDIIX: geQmvBHoyzzGjvIiejbW\n  MbBetcRnYOMYaajfMxSZ\n</search_result>",
-            },
+            digest: "Wxwf8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -93,36 +87,31 @@ export const DRY_ALL_PIPE_TYPES = {
       execution_data: { step_count: 5 },
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_1",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_1",
+      path: "pipe_showcase.all_types_chain/step_1",
       kind: "operator",
       pipe_code: "step_extract",
       pipe_type: "PipeExtract",
       description: "Extract pages from document",
+      activity: null,
       domain_code: "pipe_showcase",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:26.770216Z",
-        ended_at: "2026-09-27T08:50:26.773348Z",
-        duration: 0.003132,
+        started_at: "2026-12-09T19:34:39.823999Z",
+        ended_at: "2026-12-09T19:34:39.827229Z",
+        duration: 0.00323,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "NWnyRTmAXEsjWQcOSrgd",
+            content_type: "nWJsRTPNwNcMhMHuyTzT",
             preview: null,
             size: null,
-            digest: "WHUPp",
-            data: {
-              url: "OCACWMOJEXXQFNlWiojq",
-              public_url: "ePnJQvBqTbJwAvLVhToW",
-              mime_type: "NWnyRTmAXEsjWQcOSrgd",
-              filename: "WvMKMnSHuJqivUakQjKF",
-              title: "NMHoySaBGbyBQwmmIVYh",
-              snippet: "RzhbJtsZVZTXYJXnuBbb",
-            },
+            digest: "XdHuG",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -134,49 +123,15 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KRSP9",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "MjbEi",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -198,25 +153,27 @@ export const DRY_ALL_PIPE_TYPES = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "document",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_2",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_2",
+      path: "pipe_showcase.all_types_chain/step_2",
       kind: "operator",
       pipe_code: "step_llm",
       pipe_type: "PipeLLM",
       description: "Analyze extracted content",
+      activity: null,
       domain_code: "pipe_showcase",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:26.773651Z",
-        ended_at: "2026-09-27T08:50:26.776158Z",
-        duration: 0.002507,
+        started_at: "2026-12-09T19:34:39.827571Z",
+        ended_at: "2026-12-09T19:34:39.831271Z",
+        duration: 0.0037,
       },
       io: {
         inputs: [
@@ -226,43 +183,8 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "KRSP9",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "MjbEi",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -274,16 +196,15 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "aJbLA",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
-            },
+            digest: "MHZJ8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -323,8 +244,8 @@ export const DRY_ALL_PIPE_TYPES = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -333,18 +254,20 @@ export const DRY_ALL_PIPE_TYPES = {
       },
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_3",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_3",
+      path: "pipe_showcase.all_types_chain/step_3",
       kind: "operator",
       pipe_code: "step_search",
       pipe_type: "PipeSearch",
       description: "Search for related information",
+      activity: null,
       domain_code: "pipe_showcase",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:26.776296Z",
-        ended_at: "2026-09-27T08:50:26.780307Z",
-        duration: 0.004011,
+        started_at: "2026-12-09T19:34:39.831609Z",
+        ended_at: "2026-12-09T19:34:39.837697Z",
+        duration: 0.006088,
       },
       io: {
         inputs: [
@@ -354,10 +277,8 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "aJbLA",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
-            },
+            digest: "MHZJ8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -369,42 +290,15 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "eZYz3",
-            data: {
-              answer: "eKlGWLsLYYtNtSlgNklB",
-              sources: [
-                {
-                  url: "mWhtRomvePsjeytUvoeJ",
-                  public_url: "NCFAfcKemMJgYuDzzIyY",
-                  mime_type: "ouoaGASfOzjkwFdZyfvo",
-                  filename: "bJkpstzHLHeUnMztgevW",
-                  title: "uCljbStRRDhWDMNktPFj",
-                  snippet: "LDMsbKYqpjhFdLVKSZrV",
-                },
-                {
-                  url: "eDLndgOojLBjqaeDZOqQ",
-                  public_url: "dZmuTVlSvWPnACvFmOgr",
-                  mime_type: "aLNumBoazBKduVAdkLxV",
-                  filename: "bckEKKpSWOaeTymbIhGZ",
-                  title: "yhBuHjSlNuRuLJSuIemn",
-                  snippet: "cstPyeQRWHbOiuIApfSp",
-                },
-                {
-                  url: "geQmvBHoyzzGjvIiejbW",
-                  public_url: "qQXHhDOisQCxZyWOSuli",
-                  mime_type: "gkLsRQngXOBeVlmmgNPQ",
-                  filename: "JOVuguOqEJBSlgKjlNji",
-                  title: "DtRxBLdknXkZdXuxDIIX",
-                  snippet: "MbBetcRnYOMYaajfMxSZ",
-                },
-              ],
-            },
+            digest: "XnXWY",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -427,24 +321,26 @@ export const DRY_ALL_PIPE_TYPES = {
       },
       execution_data: {
         rendered_query:
-          "Find related research for: DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
+          "Find related research for: DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
         resolved_model: "linkup-standard",
         is_structured_output: false,
       },
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_4",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_4",
+      path: "pipe_showcase.all_types_chain/step_4",
       kind: "operator",
       pipe_code: "step_imggen",
       pipe_type: "PipeImgGen",
       description: "Generate visual summary",
+      activity: null,
       domain_code: "pipe_showcase",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:26.780469Z",
-        ended_at: "2026-09-27T08:50:26.781994Z",
-        duration: 0.001525,
+        started_at: "2026-12-09T19:34:39.838007Z",
+        ended_at: "2026-12-09T19:34:39.840069Z",
+        duration: 0.002062,
       },
       io: {
         inputs: [
@@ -454,10 +350,8 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "aJbLA",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
-            },
+            digest: "MHZJ8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -469,26 +363,15 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: "image/jpeg",
             preview: null,
             size: null,
-            digest: "Rbu24",
-            data: {
-              url: "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              public_url:
-                "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              source_prompt:
-                "Infographic summarizing: DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
-              source_negative_prompt: null,
-              caption: null,
-              mime_type: "image/jpeg",
-              width: 1024,
-              height: 1024,
-              filename: null,
-            },
+            digest: "5SvsE",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -512,25 +395,27 @@ export const DRY_ALL_PIPE_TYPES = {
       execution_data: {
         resolved_model: "@default-general",
         rendered_prompt:
-          "Infographic summarizing: DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
+          "Infographic summarizing: DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
         rendered_negative_prompt: null,
         aspect_ratio: "square",
         nb_images: 1,
       },
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_5",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_5",
+      path: "pipe_showcase.all_types_chain/step_5",
       kind: "operator",
       pipe_code: "step_compose",
       pipe_type: "PipeCompose",
       description: "Compose final output",
+      activity: null,
       domain_code: "pipe_showcase",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:26.782193Z",
-        ended_at: "2026-09-27T08:50:26.783712Z",
-        duration: 0.001519,
+        started_at: "2026-12-09T19:34:39.840452Z",
+        ended_at: "2026-12-09T19:34:39.842733Z",
+        duration: 0.002281,
       },
       io: {
         inputs: [
@@ -540,10 +425,8 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "aJbLA",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
-            },
+            digest: "MHZJ8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -553,36 +436,8 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "eZYz3",
-            data: {
-              answer: "eKlGWLsLYYtNtSlgNklB",
-              sources: [
-                {
-                  url: "mWhtRomvePsjeytUvoeJ",
-                  public_url: "NCFAfcKemMJgYuDzzIyY",
-                  mime_type: "ouoaGASfOzjkwFdZyfvo",
-                  filename: "bJkpstzHLHeUnMztgevW",
-                  title: "uCljbStRRDhWDMNktPFj",
-                  snippet: "LDMsbKYqpjhFdLVKSZrV",
-                },
-                {
-                  url: "eDLndgOojLBjqaeDZOqQ",
-                  public_url: "dZmuTVlSvWPnACvFmOgr",
-                  mime_type: "aLNumBoazBKduVAdkLxV",
-                  filename: "bckEKKpSWOaeTymbIhGZ",
-                  title: "yhBuHjSlNuRuLJSuIemn",
-                  snippet: "cstPyeQRWHbOiuIApfSp",
-                },
-                {
-                  url: "geQmvBHoyzzGjvIiejbW",
-                  public_url: "qQXHhDOisQCxZyWOSuli",
-                  mime_type: "gkLsRQngXOBeVlmmgNPQ",
-                  filename: "JOVuguOqEJBSlgKjlNji",
-                  title: "DtRxBLdknXkZdXuxDIIX",
-                  snippet: "MbBetcRnYOMYaajfMxSZ",
-                },
-              ],
-            },
+            digest: "XnXWY",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -594,16 +449,15 @@ export const DRY_ALL_PIPE_TYPES = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "WAC3F",
-            data: {
-              text: "# Complete Analysis\n\n## Analysis\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    \n</analysis>\n\n## Related Research\n<search_result>\neKlGWLsLYYtNtSlgNklB\n\nSources:\n- uCljbStRRDhWDMNktPFj: mWhtRomvePsjeytUvoeJ\n  LDMsbKYqpjhFdLVKSZrV\n- yhBuHjSlNuRuLJSuIemn: eDLndgOojLBjqaeDZOqQ\n  cstPyeQRWHbOiuIApfSp\n- DtRxBLdknXkZdXuxDIIX: geQmvBHoyzzGjvIiejbW\n  MbBetcRnYOMYaajfMxSZ\n</search_result>",
-            },
+            digest: "Wxwf8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -627,15 +481,15 @@ export const DRY_ALL_PIPE_TYPES = {
       execution_data: {
         compose_mode: "template",
         rendered_text:
-          "# Complete Analysis\n\n## Analysis\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    \n</analysis>\n\n## Related Research\n<search_result>\neKlGWLsLYYtNtSlgNklB\n\nSources:\n- uCljbStRRDhWDMNktPFj: mWhtRomvePsjeytUvoeJ\n  LDMsbKYqpjhFdLVKSZrV\n- yhBuHjSlNuRuLJSuIemn: eDLndgOojLBjqaeDZOqQ\n  cstPyeQRWHbOiuIApfSp\n- DtRxBLdknXkZdXuxDIIX: geQmvBHoyzzGjvIiejbW\n  MbBetcRnYOMYaajfMxSZ\n</search_result>",
+          "# Complete Analysis\n\n## Analysis\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    \n</analysis>\n\n## Related Research\n<search_result>\nPYMkGTPgkXrCOoTmXByH\n\nSources:\n- yScLNkZbMVpqxUiPuLVd: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eymvWwCvjNCwyUGwWPuq\n- OgwiiGnHIBpqurXAtTlJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  rThMarlcdATcZXuILUVI\n- CTcmcZbQfvEDhsTglnFw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  gwZprEPDGmiirXIXbBBi\n</search_result>",
       },
     },
   ],
   edges: [
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:edge_0",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_0",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_1",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:edge_0",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_0",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -644,9 +498,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:edge_1",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_0",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_2",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:edge_1",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_0",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -655,9 +509,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:edge_2",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_0",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_3",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:edge_2",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_0",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -666,9 +520,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:edge_3",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_0",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_4",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:edge_3",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_0",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -677,9 +531,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:edge_4",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_0",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_5",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:edge_4",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_0",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_5",
       kind: "contains",
       optional: false,
       label: null,
@@ -688,9 +542,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:asm_edge_0",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_1",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_2",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:asm_edge_0",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_1",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_2",
       kind: "data",
       optional: false,
       label: "pages",
@@ -699,9 +553,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:asm_edge_1",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_2",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_3",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:asm_edge_1",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_2",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_3",
       kind: "data",
       optional: false,
       label: "analysis",
@@ -710,9 +564,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:asm_edge_2",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_2",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_4",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:asm_edge_2",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_2",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_4",
       kind: "data",
       optional: false,
       label: "analysis",
@@ -721,9 +575,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:asm_edge_3",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_2",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_5",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:asm_edge_3",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_2",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_5",
       kind: "data",
       optional: false,
       label: "analysis",
@@ -732,9 +586,9 @@ export const DRY_ALL_PIPE_TYPES = {
       meta: {},
     },
     {
-      id: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:asm_edge_4",
-      source: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_3",
-      target: "ee2e1c7c-7217-476e-bd50-9eb99bf44eb7:node_5",
+      id: "0a2575eb-cb3e-4d1e-8671-58325c857495:asm_edge_4",
+      source: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_3",
+      target: "0a2575eb-cb3e-4d1e-8671-58325c857495:node_5",
       kind: "data",
       optional: false,
       label: "search_result",
@@ -807,6 +661,9 @@ export const DRY_ALL_PIPE_TYPES = {
       code: "all_types_chain",
       domain_code: "pipe_showcase",
       description: "Chain all pipe types together",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -818,6 +675,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -830,6 +689,8 @@ export const DRY_ALL_PIPE_TYPES = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -870,6 +731,9 @@ export const DRY_ALL_PIPE_TYPES = {
       code: "step_extract",
       domain_code: "pipe_showcase",
       description: "Extract pages from document",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -881,6 +745,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -894,6 +760,8 @@ export const DRY_ALL_PIPE_TYPES = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: null,
       should_caption_images: false,
@@ -911,6 +779,9 @@ export const DRY_ALL_PIPE_TYPES = {
       code: "step_llm",
       domain_code: "pipe_showcase",
       description: "Analyze extracted content",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -923,6 +794,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -935,6 +808,8 @@ export const DRY_ALL_PIPE_TYPES = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -959,6 +834,9 @@ export const DRY_ALL_PIPE_TYPES = {
       code: "step_search",
       domain_code: "pipe_showcase",
       description: "Search for related information",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         analysis: {
           concept: {
@@ -970,6 +848,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -982,6 +862,8 @@ export const DRY_ALL_PIPE_TYPES = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       search_choice: null,
       prompt_blueprint: {
@@ -1004,6 +886,9 @@ export const DRY_ALL_PIPE_TYPES = {
       code: "step_imggen",
       domain_code: "pipe_showcase",
       description: "Generate visual summary",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         analysis: {
           concept: {
@@ -1015,6 +900,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1027,6 +914,8 @@ export const DRY_ALL_PIPE_TYPES = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       img_gen_prompt_blueprint: {
         prompt_blueprint: {
@@ -1053,6 +942,9 @@ export const DRY_ALL_PIPE_TYPES = {
       code: "step_compose",
       domain_code: "pipe_showcase",
       description: "Compose final output",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         analysis: {
           concept: {
@@ -1064,6 +956,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         search_result: {
           concept: {
@@ -1075,6 +969,8 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1087,9 +983,12 @@ export const DRY_ALL_PIPE_TYPES = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       template:
         "# Complete Analysis\n\n## Analysis\n@analysis\n\n## Related Research\n@search_result\n",
+      template_field: "template",
       templating_style: null,
       category: "basic",
       extra_context: null,
@@ -1105,8 +1004,40 @@ export const DRY_ALL_PIPE_TYPES = {
       refines: "native.Text",
       json_schema: {
         description: "Final combined output",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "pipe_showcase__FinalOutput",
         type: "object",
       },
@@ -1259,8 +1190,40 @@ export const DRY_ALL_PIPE_TYPES = {
           },
           TextContent: {
             description: "A text",
-            properties: { text: { description: "The text", title: "Text", type: "string" } },
-            required: ["text"],
+            properties: {
+              text: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The text",
+                title: "Text",
+              },
+              url: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
+              },
+              size: {
+                anyOf: [{ type: "integer" }, { type: "null" }],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
+              mime_type: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+            },
             title: "TextContent",
             type: "object",
           },
@@ -1291,8 +1254,40 @@ export const DRY_ALL_PIPE_TYPES = {
       refines: "native.Text",
       json_schema: {
         description: "Analytical assessment",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "pipe_showcase__Analysis",
         type: "object",
       },
@@ -1436,6 +1431,84 @@ export const DRY_ALL_PIPE_TYPES = {
         title: "ImageContent",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    XdHuG: {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "tJAKlTEIKdpWgIJtruaA",
+      mime_type: "nWJsRTPNwNcMhMHuyTzT",
+      filename: "jpXkTjJvzNJGfwRwItBA",
+      title: "kpASMTAtRrbinJLSTGZd",
+      snippet: "gXsQZNBRByhVXuMhUPqa",
+    },
+    MjbEi: {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    MHZJ8: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
+    },
+    XnXWY: {
+      answer: "PYMkGTPgkXrCOoTmXByH",
+      sources: [
+        {
+          url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          public_url: "yiAWFuskKhaqXeqzplZn",
+          mime_type: "dSeewSaWwuxIPthfboxt",
+          filename: "vpfcEYnSyhVGaqnhjGak",
+          title: "yScLNkZbMVpqxUiPuLVd",
+          snippet: "eymvWwCvjNCwyUGwWPuq",
+        },
+        {
+          url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          public_url: "epNOQhQQVrkXlqEYurnS",
+          mime_type: "kanTHZNHwjqPKHgTHFPy",
+          filename: "SGCcPxcXlFEdrHZPKkQx",
+          title: "OgwiiGnHIBpqurXAtTlJ",
+          snippet: "rThMarlcdATcZXuILUVI",
+        },
+        {
+          url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          public_url: "hWFdqoxXPSkwZKrJNnKT",
+          mime_type: "NZTGuRVRnozIaGCfVRFG",
+          filename: "CRAQZOkBfDXAxwgqKgqm",
+          title: "CTcmcZbQfvEDhsTglnFw",
+          snippet: "gwZprEPDGmiirXIXbBBi",
+        },
+      ],
+    },
+    "5SvsE": {
+      url: "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      public_url:
+        "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      source_prompt:
+        "Infographic summarizing: DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    ",
+      source_negative_prompt: null,
+      caption: null,
+      mime_type: "image/jpeg",
+      width: 1024,
+      height: 1024,
+      filename: null,
+    },
+    Wxwf8: {
+      text: "# Complete Analysis\n\n## Analysis\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the content of these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw\n    \n</analysis>\n\n## Related Research\n<search_result>\nPYMkGTPgkXrCOoTmXByH\n\nSources:\n- yScLNkZbMVpqxUiPuLVd: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eymvWwCvjNCwyUGwWPuq\n- OgwiiGnHIBpqurXAtTlJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  rThMarlcdATcZXuILUVI\n- CTcmcZbQfvEDhsTglnFw: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  gwZprEPDGmiirXIXbBBi\n</search_result>",
     },
   },
 } as unknown as GraphSpec;

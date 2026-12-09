@@ -5,41 +5,36 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_DEEP_NESTING = {
-  graph_id: "02f8e4f0-e641-47e2-8f48-9894cb927577",
-  created_at: "2026-09-27T08:51:16.761748Z",
+  graph_id: "1d048fd7-7196-4dc7-872f-3db3586f1c82",
+  created_at: "2026-12-09T19:35:27.560067Z",
   pipeline_ref: { domain: "deep_processing", main_pipe: "deep_nested_pipeline", entrypoint: null },
   nodes: [
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_0",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_0",
+      path: "deep_processing.deep_nested_pipeline",
       kind: "controller",
       pipe_code: "deep_nested_pipeline",
       pipe_type: "PipeSequence",
       description: "Entry, deep parallel processing, then exit",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.761748Z",
-        ended_at: "2026-09-27T08:51:16.788954Z",
-        duration: 0.027206,
+        started_at: "2026-12-09T19:35:27.560067Z",
+        ended_at: "2026-12-09T19:35:27.594276Z",
+        duration: 0.034209,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "rgzTRIoZxNxKMRwLhmEL",
+            content_type: "xbnFnJxgjGlVIQQMkxHv",
             preview: null,
             size: null,
-            digest: "fDriW",
-            data: {
-              url: "jPIjRShxhWfZOuxLVAPp",
-              public_url: "AOtnmEZacfjiyHhgYQLt",
-              mime_type: "rgzTRIoZxNxKMRwLhmEL",
-              filename: "JUGhSeEpyLivUzVVkLpS",
-              title: "HQwDFnjvfYLtKphjclZW",
-              snippet: "VUsBKcPyiNpQoMjycIfw",
-            },
+            digest: "Mtidi",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -51,16 +46,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Yi8ET",
-            data: {
-              text: "# Deep Processing Results\n\n## Batch Results\n<batch_result>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</batch_result>\n\n## Search Summary\n<search_summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    \n</search_summary>",
-            },
+            digest: "kYQCU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -93,36 +87,31 @@ export const DRY_DEEP_NESTING = {
       execution_data: { step_count: 3 },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_1",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_1",
+      path: "deep_processing.deep_nested_pipeline/step_1",
       kind: "operator",
       pipe_code: "extract_input",
       pipe_type: "PipeExtract",
       description: "Extract content from input document",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.762814Z",
-        ended_at: "2026-09-27T08:51:16.765844Z",
-        duration: 0.00303,
+        started_at: "2026-12-09T19:35:27.561274Z",
+        ended_at: "2026-12-09T19:35:27.564362Z",
+        duration: 0.003088,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "rgzTRIoZxNxKMRwLhmEL",
+            content_type: "xbnFnJxgjGlVIQQMkxHv",
             preview: null,
             size: null,
-            digest: "fDriW",
-            data: {
-              url: "jPIjRShxhWfZOuxLVAPp",
-              public_url: "AOtnmEZacfjiyHhgYQLt",
-              mime_type: "rgzTRIoZxNxKMRwLhmEL",
-              filename: "JUGhSeEpyLivUzVVkLpS",
-              title: "HQwDFnjvfYLtKphjclZW",
-              snippet: "VUsBKcPyiNpQoMjycIfw",
-            },
+            digest: "Mtidi",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -134,49 +123,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "9uoTm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -198,25 +153,27 @@ export const DRY_DEEP_NESTING = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "document",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
+      path: "deep_processing.deep_nested_pipeline/step_2",
       kind: "controller",
       pipe_code: "level_2_parallel",
       pipe_type: "PipeParallel",
       description: "Level 2: batch branch and sequence branch in parallel",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.765943Z",
-        ended_at: "2026-09-27T08:51:16.787638Z",
-        duration: 0.021695,
+        started_at: "2026-12-09T19:35:27.564513Z",
+        ended_at: "2026-12-09T19:35:27.591255Z",
+        duration: 0.026742,
       },
       io: {
         inputs: [
@@ -226,43 +183,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "9uoTm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -274,23 +196,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "C8uqs",
-            data: {
-              items: [
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-              ],
-            },
+            digest: "nt9Nm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -300,10 +207,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "bUrBd",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    ",
-            },
+            digest: "bWa7h",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -313,34 +218,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "gJwPE",
-            data: {
-              batch_result: {
-                items: [
-                  {
-                    text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                  },
-                  {
-                    text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                  },
-                  {
-                    text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                  },
-                  {
-                    text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                  },
-                ],
-              },
-              search_summary: {
-                text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    ",
-              },
-            },
+            digest: "R5L29",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -377,18 +263,20 @@ export const DRY_DEEP_NESTING = {
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_1",
       kind: "controller",
       pipe_code: "batch_branch",
       pipe_type: "PipeBatch",
       description: "Level 3: batch-process each page",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.767769Z",
-        ended_at: "2026-09-27T08:51:16.787313Z",
-        duration: 0.019544,
+        started_at: "2026-12-09T19:35:27.566144Z",
+        ended_at: "2026-12-09T19:35:27.590785Z",
+        duration: 0.024641,
       },
       io: {
         inputs: [
@@ -398,43 +286,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "9uoTm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -446,29 +299,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "C8uqs",
-            data: {
-              items: [
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-              ],
-            },
+            digest: "nt9Nm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -501,18 +340,20 @@ export const DRY_DEEP_NESTING = {
       execution_data: { item_count: 4, branch_pipe_code: "deep_processing.process_single_page" },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_4",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_4",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_2",
       kind: "controller",
       pipe_code: "search_branch",
       pipe_type: "PipeSequence",
       description: "Level 3: search and summarize",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.769465Z",
-        ended_at: "2026-09-27T08:51:16.778052Z",
-        duration: 0.008587,
+        started_at: "2026-12-09T19:35:27.569738Z",
+        ended_at: "2026-12-09T19:35:27.579467Z",
+        duration: 0.009729,
       },
       io: {
         inputs: [
@@ -522,43 +363,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "9uoTm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -570,16 +376,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "bUrBd",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    ",
-            },
+            digest: "bWa7h",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -612,18 +417,20 @@ export const DRY_DEEP_NESTING = {
       execution_data: { step_count: 2 },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_5",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_5",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_2/step_1",
       kind: "operator",
       pipe_code: "search_context",
       pipe_type: "PipeSearch",
       description: "Search for related context",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.771023Z",
-        ended_at: "2026-09-27T08:51:16.776053Z",
-        duration: 0.00503,
+        started_at: "2026-12-09T19:35:27.571371Z",
+        ended_at: "2026-12-09T19:35:27.576168Z",
+        duration: 0.004797,
       },
       io: {
         inputs: [
@@ -633,43 +440,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "9uoTm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -681,42 +453,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "UAD7o",
-            data: {
-              answer: "KmRDtcZzgbptndvcfIEy",
-              sources: [
-                {
-                  url: "ODgvEcIOiBGykFOaslCh",
-                  public_url: "ZNYyAnGDrsOOujBCYMCr",
-                  mime_type: "cLZjsnZmOOnEXhgxxKBj",
-                  filename: "KSDVrDUHKfUAewStUYer",
-                  title: "YzlgfpmpMneUlolfQCQj",
-                  snippet: "akrekutmsdAmOAnrOWKz",
-                },
-                {
-                  url: "SUfuHDqZEpFnrGXkfeoM",
-                  public_url: "yfMJbXYIfqUeRebKRNAQ",
-                  mime_type: "qKBSznJhfPFHOZXTSrAs",
-                  filename: "BLlsYTKGxFomFifNHyBG",
-                  title: "BkUcjcUblpAvXMHCUCxG",
-                  snippet: "nuouoUgwvoxXmBAGwRUY",
-                },
-                {
-                  url: "jTZxMfungoCoVBLHczIk",
-                  public_url: "sTIoDsgupUgaHLVJZKCj",
-                  mime_type: "XWSHuMlKGNCUqdVjrsRO",
-                  filename: "JgpegHcuyFTTCaMiXAeY",
-                  title: "FeIWOxGGMFtntePPnDlW",
-                  snippet: "nUJtgkNLZSEYEPDldgIn",
-                },
-              ],
-            },
+            digest: "h55gh",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -745,18 +490,20 @@ export const DRY_DEEP_NESTING = {
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_6",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_6",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_2/step_2",
       kind: "operator",
       pipe_code: "summarize_search",
       pipe_type: "PipeLLM",
       description: "Summarize search findings",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.776305Z",
-        ended_at: "2026-09-27T08:51:16.777905Z",
-        duration: 0.0016,
+        started_at: "2026-12-09T19:35:27.576822Z",
+        ended_at: "2026-12-09T19:35:27.579189Z",
+        duration: 0.002367,
       },
       io: {
         inputs: [
@@ -766,36 +513,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "UAD7o",
-            data: {
-              answer: "KmRDtcZzgbptndvcfIEy",
-              sources: [
-                {
-                  url: "ODgvEcIOiBGykFOaslCh",
-                  public_url: "ZNYyAnGDrsOOujBCYMCr",
-                  mime_type: "cLZjsnZmOOnEXhgxxKBj",
-                  filename: "KSDVrDUHKfUAewStUYer",
-                  title: "YzlgfpmpMneUlolfQCQj",
-                  snippet: "akrekutmsdAmOAnrOWKz",
-                },
-                {
-                  url: "SUfuHDqZEpFnrGXkfeoM",
-                  public_url: "yfMJbXYIfqUeRebKRNAQ",
-                  mime_type: "qKBSznJhfPFHOZXTSrAs",
-                  filename: "BLlsYTKGxFomFifNHyBG",
-                  title: "BkUcjcUblpAvXMHCUCxG",
-                  snippet: "nuouoUgwvoxXmBAGwRUY",
-                },
-                {
-                  url: "jTZxMfungoCoVBLHczIk",
-                  public_url: "sTIoDsgupUgaHLVJZKCj",
-                  mime_type: "XWSHuMlKGNCUqdVjrsRO",
-                  filename: "JgpegHcuyFTTCaMiXAeY",
-                  title: "FeIWOxGGMFtntePPnDlW",
-                  snippet: "nUJtgkNLZSEYEPDldgIn",
-                },
-              ],
-            },
+            digest: "h55gh",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -807,16 +526,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "bUrBd",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    ",
-            },
+            digest: "bWa7h",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -856,28 +574,30 @@ export const DRY_DEEP_NESTING = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          "Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBLHczIk\n  nUJtgkNLZSEYEPDldgIn\n</search_result>",
+          "Summarize these search findings:\n\n<search_result>\nSraxcYUUZqqRKPHhqxLq\n\nSources:\n- wFZdHBsCCNAXurDzHtxy: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  SoyLHqoxhvDILVzoZwfN\n- pKcjkaxwnGaDgeGNPKfa: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  eTpWVLLjAhpCiIPbewKe\n- OGctKXsinEnckTmfZkxm: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  kSOIMVrMxFmCILysBuIF\n</search_result>",
         structuring_path: "text",
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_7",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_7",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_1/item_1",
       kind: "operator",
       pipe_code: "process_single_page",
       pipe_type: "PipeLLM",
       description: "Process a single page",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.778284Z",
-        ended_at: "2026-09-27T08:51:16.780520Z",
-        duration: 0.002236,
+        started_at: "2026-12-09T19:35:27.579539Z",
+        ended_at: "2026-12-09T19:35:27.582127Z",
+        duration: 0.002588,
       },
       io: {
         inputs: [
@@ -887,11 +607,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe-branch-0",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "9uoTm-branch-0",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -903,16 +620,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "R24Aq-branch-0",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "Whopj-branch-0",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -952,8 +668,8 @@ export const DRY_DEEP_NESTING = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -962,18 +678,20 @@ export const DRY_DEEP_NESTING = {
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_8",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_8",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_1/item_2",
       kind: "operator",
       pipe_code: "process_single_page",
       pipe_type: "PipeLLM",
       description: "Process a single page",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.780725Z",
-        ended_at: "2026-09-27T08:51:16.782725Z",
-        duration: 0.002,
+        started_at: "2026-12-09T19:35:27.582186Z",
+        ended_at: "2026-12-09T19:35:27.584924Z",
+        duration: 0.002738,
       },
       io: {
         inputs: [
@@ -983,11 +701,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe-branch-1",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "9uoTm-branch-1",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -999,16 +714,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "R24Aq-branch-1",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "Whopj-branch-1",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -1048,8 +762,8 @@ export const DRY_DEEP_NESTING = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -1058,18 +772,20 @@ export const DRY_DEEP_NESTING = {
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_9",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_9",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_1/item_3",
       kind: "operator",
       pipe_code: "process_single_page",
       pipe_type: "PipeLLM",
       description: "Process a single page",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.782923Z",
-        ended_at: "2026-09-27T08:51:16.784893Z",
-        duration: 0.00197,
+        started_at: "2026-12-09T19:35:27.584991Z",
+        ended_at: "2026-12-09T19:35:27.587671Z",
+        duration: 0.00268,
       },
       io: {
         inputs: [
@@ -1079,11 +795,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe-branch-2",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "9uoTm-branch-2",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -1095,16 +808,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "R24Aq-branch-2",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "Whopj-branch-2",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -1144,8 +856,8 @@ export const DRY_DEEP_NESTING = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -1154,18 +866,20 @@ export const DRY_DEEP_NESTING = {
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_10",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_10",
+      path: "deep_processing.deep_nested_pipeline/step_2/branch_1/item_4",
       kind: "operator",
       pipe_code: "process_single_page",
       pipe_type: "PipeLLM",
       description: "Process a single page",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.785095Z",
-        ended_at: "2026-09-27T08:51:16.787038Z",
-        duration: 0.001943,
+        started_at: "2026-12-09T19:35:27.587732Z",
+        ended_at: "2026-12-09T19:35:27.590130Z",
+        duration: 0.002398,
       },
       io: {
         inputs: [
@@ -1175,11 +889,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "CxSCe-branch-3",
-            data: {
-              text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
-              page_view: null,
-            },
+            digest: "9uoTm-branch-3",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -1191,16 +902,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "R24Aq-branch-3",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-            },
+            digest: "Whopj-branch-3",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -1240,8 +950,8 @@ export const DRY_DEEP_NESTING = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -1250,18 +960,20 @@ export const DRY_DEEP_NESTING = {
       },
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_11",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_11",
+      path: "deep_processing.deep_nested_pipeline/step_3",
       kind: "operator",
       pipe_code: "exit_combine",
       pipe_type: "PipeCompose",
       description: "Combine batch and search results",
+      activity: null,
       domain_code: "deep_processing",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:16.787825Z",
-        ended_at: "2026-09-27T08:51:16.788816Z",
-        duration: 0.000991,
+        started_at: "2026-12-09T19:35:27.591666Z",
+        ended_at: "2026-12-09T19:35:27.593995Z",
+        duration: 0.002329,
       },
       io: {
         inputs: [
@@ -1271,23 +983,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "C8uqs",
-            data: {
-              items: [
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-                {
-                  text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
-                },
-              ],
-            },
+            digest: "nt9Nm",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -1297,10 +994,8 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "bUrBd",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    ",
-            },
+            digest: "bWa7h",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -1312,16 +1007,15 @@ export const DRY_DEEP_NESTING = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Yi8ET",
-            data: {
-              text: "# Deep Processing Results\n\n## Batch Results\n<batch_result>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</batch_result>\n\n## Search Summary\n<search_summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    \n</search_summary>",
-            },
+            digest: "kYQCU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -1345,15 +1039,15 @@ export const DRY_DEEP_NESTING = {
       execution_data: {
         compose_mode: "template",
         rendered_text:
-          "# Deep Processing Results\n\n## Batch Results\n<batch_result>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</batch_result>\n\n## Search Summary\n<search_summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nKmRDtcZzgbptndvcfIEy\n\nSources:\n- YzlgfpmpMneUlolfQCQj: ODgvEcIOiBGykFOaslCh\n  akrekutmsdAmOAnrOWKz\n- BkUcjcUblpAvXMHCUCxG: SUfuHDqZEpFnrGXkfeoM\n  nuouoUgwvoxXmBAGwRUY\n- FeIWOxGGMFtntePPnDlW: jTZxMfungoCoVBL\n    \n</search_summary>",
+          "# Deep Processing Results\n\n## Batch Results\n<batch_result>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</batch_result>\n\n## Search Summary\n<search_summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nSraxcYUUZqqRKPHhqxLq\n\nSources:\n- wFZdHBsCCNAXurDzHtxy: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDA\n    \n</search_summary>",
       },
     },
   ],
   edges: [
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_0",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_0",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_1",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_0",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_0",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -1362,9 +1056,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_1",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_0",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_1",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_0",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -1373,9 +1067,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_2",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_2",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -1384,9 +1078,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_3",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_4",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_3",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -1395,9 +1089,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_4",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_4",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_5",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_4",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_4",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_5",
       kind: "contains",
       optional: false,
       label: null,
@@ -1406,9 +1100,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_5",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_4",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_6",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_5",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_4",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_6",
       kind: "contains",
       optional: false,
       label: null,
@@ -1417,9 +1111,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_6",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_7",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_6",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_7",
       kind: "contains",
       optional: false,
       label: null,
@@ -1428,9 +1122,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_7",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_8",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_7",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_8",
       kind: "contains",
       optional: false,
       label: null,
@@ -1439,9 +1133,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_8",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_9",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_8",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_9",
       kind: "contains",
       optional: false,
       label: null,
@@ -1450,9 +1144,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_9",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_10",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_9",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_10",
       kind: "contains",
       optional: false,
       label: null,
@@ -1461,9 +1155,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:edge_10",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_0",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_11",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:edge_10",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_0",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_11",
       kind: "contains",
       optional: false,
       label: null,
@@ -1472,9 +1166,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_0",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_1",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_0",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_1",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
       kind: "data",
       optional: false,
       label: "pages",
@@ -1483,9 +1177,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_1",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_1",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_1",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_1",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
       kind: "data",
       optional: false,
       label: "pages",
@@ -1494,9 +1188,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_2",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_1",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_4",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_2",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_1",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_4",
       kind: "data",
       optional: false,
       label: "pages",
@@ -1505,9 +1199,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_3",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_1",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_5",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_3",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_1",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_5",
       kind: "data",
       optional: false,
       label: "pages",
@@ -1516,9 +1210,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_4",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_5",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_6",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_4",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_5",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_6",
       kind: "data",
       optional: false,
       label: "search_result",
@@ -1527,9 +1221,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_5",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_11",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_5",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_11",
       kind: "data",
       optional: false,
       label: "batch_result",
@@ -1538,9 +1232,9 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_6",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_11",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_6",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_11",
       kind: "data",
       optional: false,
       label: "search_summary",
@@ -1549,113 +1243,113 @@ export const DRY_DEEP_NESTING = {
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_7",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_7",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_7",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_7",
       kind: "batch_item",
       optional: false,
       label: "[0]",
-      source_stuff_digest: "CxSCe",
-      target_stuff_digest: "CxSCe-branch-0",
+      source_stuff_digest: "9uoTm",
+      target_stuff_digest: "9uoTm-branch-0",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_8",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_8",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_8",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_8",
       kind: "batch_item",
       optional: false,
       label: "[1]",
-      source_stuff_digest: "CxSCe",
-      target_stuff_digest: "CxSCe-branch-1",
+      source_stuff_digest: "9uoTm",
+      target_stuff_digest: "9uoTm-branch-1",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_9",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_9",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_9",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_9",
       kind: "batch_item",
       optional: false,
       label: "[2]",
-      source_stuff_digest: "CxSCe",
-      target_stuff_digest: "CxSCe-branch-2",
+      source_stuff_digest: "9uoTm",
+      target_stuff_digest: "9uoTm-branch-2",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_10",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_10",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_10",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_10",
       kind: "batch_item",
       optional: false,
       label: "[3]",
-      source_stuff_digest: "CxSCe",
-      target_stuff_digest: "CxSCe-branch-3",
+      source_stuff_digest: "9uoTm",
+      target_stuff_digest: "9uoTm-branch-3",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_11",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_7",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_11",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_7",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
       kind: "batch_aggregate",
       optional: false,
       label: "[0]",
-      source_stuff_digest: "R24Aq-branch-0",
-      target_stuff_digest: "C8uqs",
+      source_stuff_digest: "Whopj-branch-0",
+      target_stuff_digest: "nt9Nm",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_12",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_8",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_12",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_8",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
       kind: "batch_aggregate",
       optional: false,
       label: "[1]",
-      source_stuff_digest: "R24Aq-branch-1",
-      target_stuff_digest: "C8uqs",
+      source_stuff_digest: "Whopj-branch-1",
+      target_stuff_digest: "nt9Nm",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_13",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_9",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_13",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_9",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
       kind: "batch_aggregate",
       optional: false,
       label: "[2]",
-      source_stuff_digest: "R24Aq-branch-2",
-      target_stuff_digest: "C8uqs",
+      source_stuff_digest: "Whopj-branch-2",
+      target_stuff_digest: "nt9Nm",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_14",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_10",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_14",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_10",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
       kind: "batch_aggregate",
       optional: false,
       label: "[3]",
-      source_stuff_digest: "R24Aq-branch-3",
-      target_stuff_digest: "C8uqs",
+      source_stuff_digest: "Whopj-branch-3",
+      target_stuff_digest: "nt9Nm",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_15",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_3",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_15",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_3",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
       kind: "parallel_combine",
       optional: false,
       label: null,
-      source_stuff_digest: "C8uqs",
-      target_stuff_digest: "gJwPE",
+      source_stuff_digest: "nt9Nm",
+      target_stuff_digest: "R5L29",
       meta: {},
     },
     {
-      id: "02f8e4f0-e641-47e2-8f48-9894cb927577:asm_edge_16",
-      source: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_4",
-      target: "02f8e4f0-e641-47e2-8f48-9894cb927577:node_2",
+      id: "1d048fd7-7196-4dc7-872f-3db3586f1c82:asm_edge_16",
+      source: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_4",
+      target: "1d048fd7-7196-4dc7-872f-3db3586f1c82:node_2",
       kind: "parallel_combine",
       optional: false,
       label: null,
-      source_stuff_digest: "bUrBd",
-      target_stuff_digest: "gJwPE",
+      source_stuff_digest: "bWa7h",
+      target_stuff_digest: "R5L29",
       meta: {},
     },
   ],
@@ -1723,6 +1417,9 @@ export const DRY_DEEP_NESTING = {
       code: "deep_nested_pipeline",
       domain_code: "deep_processing",
       description: "Entry, deep parallel processing, then exit",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -1734,6 +1431,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1746,6 +1445,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1774,6 +1475,9 @@ export const DRY_DEEP_NESTING = {
       code: "extract_input",
       domain_code: "deep_processing",
       description: "Extract content from input document",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -1785,6 +1489,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1798,6 +1504,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: null,
       should_caption_images: false,
@@ -1815,6 +1523,9 @@ export const DRY_DEEP_NESTING = {
       code: "level_2_parallel",
       domain_code: "deep_processing",
       description: "Level 2: batch branch and sequence branch in parallel",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -1827,6 +1538,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1839,6 +1552,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       parallel_sub_pipes: [
         {
@@ -1862,6 +1577,9 @@ export const DRY_DEEP_NESTING = {
       code: "batch_branch",
       domain_code: "deep_processing",
       description: "Level 3: batch-process each page",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -1874,6 +1592,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1886,9 +1606,15 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       branch_pipe_code: "deep_processing.process_single_page",
-      batch_params: { input_list_stuff_name: "pages", input_item_stuff_name: "page" },
+      batch_params: {
+        input_list_stuff_name: "pages",
+        input_item_stuff_name: "page",
+        batch_over_path: null,
+      },
     },
     "deep_processing.search_branch": {
       pipe_category: "PipeController",
@@ -1896,6 +1622,9 @@ export const DRY_DEEP_NESTING = {
       code: "search_branch",
       domain_code: "deep_processing",
       description: "Level 3: search and summarize",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -1908,6 +1637,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1920,6 +1651,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1942,6 +1675,9 @@ export const DRY_DEEP_NESTING = {
       code: "search_context",
       domain_code: "deep_processing",
       description: "Search for related context",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -1954,6 +1690,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1966,6 +1704,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       search_choice: null,
       prompt_blueprint: {
@@ -1988,6 +1728,9 @@ export const DRY_DEEP_NESTING = {
       code: "summarize_search",
       domain_code: "deep_processing",
       description: "Summarize search findings",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         search_result: {
           concept: {
@@ -1999,6 +1742,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -2011,6 +1756,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -2035,6 +1782,9 @@ export const DRY_DEEP_NESTING = {
       code: "process_single_page",
       domain_code: "deep_processing",
       description: "Process a single page",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         page: {
           concept: {
@@ -2047,6 +1797,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -2059,6 +1811,8 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -2083,6 +1837,9 @@ export const DRY_DEEP_NESTING = {
       code: "exit_combine",
       domain_code: "deep_processing",
       description: "Combine batch and search results",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         batch_result: {
           concept: {
@@ -2094,6 +1851,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         search_summary: {
           concept: {
@@ -2105,6 +1864,8 @@ export const DRY_DEEP_NESTING = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -2117,9 +1878,12 @@ export const DRY_DEEP_NESTING = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       template:
         "# Deep Processing Results\n\n## Batch Results\n@batch_result\n\n## Search Summary\n@search_summary\n",
+      template_field: "template",
       templating_style: null,
       category: "basic",
       extra_context: null,
@@ -2135,8 +1899,40 @@ export const DRY_DEEP_NESTING = {
       refines: "native.Text",
       json_schema: {
         description: "Final combined output",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "deep_processing__FinalOutput",
         type: "object",
       },
@@ -2289,8 +2085,40 @@ export const DRY_DEEP_NESTING = {
           },
           TextContent: {
             description: "A text",
-            properties: { text: { description: "The text", title: "Text", type: "string" } },
-            required: ["text"],
+            properties: {
+              text: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The text",
+                title: "Text",
+              },
+              url: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
+              },
+              size: {
+                anyOf: [{ type: "integer" }, { type: "null" }],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
+              mime_type: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+            },
             title: "TextContent",
             type: "object",
           },
@@ -2336,8 +2164,40 @@ export const DRY_DEEP_NESTING = {
       refines: "native.Text",
       json_schema: {
         description: "Result from batch processing",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "deep_processing__BatchResult",
         type: "object",
       },
@@ -2350,8 +2210,40 @@ export const DRY_DEEP_NESTING = {
       refines: "native.Text",
       json_schema: {
         description: "Summary from search results",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "deep_processing__SearchSummary",
         type: "object",
       },
@@ -2427,6 +2319,136 @@ export const DRY_DEEP_NESTING = {
         title: "SearchResultContent",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    Mtidi: {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "lIrfxBJJViPnJYhdSPtx",
+      mime_type: "xbnFnJxgjGlVIQQMkxHv",
+      filename: "SvAeyWiRFHIpPxMIqZgD",
+      title: "HrPCvJKTrwZOmKXuCqut",
+      snippet: "kvofZYtlnNoVWcRJVxHf",
+    },
+    "9uoTm": {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    h55gh: {
+      answer: "SraxcYUUZqqRKPHhqxLq",
+      sources: [
+        {
+          url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          public_url: "rnlhtNiKfYJdBiOUBoPP",
+          mime_type: "SotiYhKwuwHhpphggwTA",
+          filename: "tJBknvkHnPfKHYwBDtTS",
+          title: "wFZdHBsCCNAXurDzHtxy",
+          snippet: "SoyLHqoxhvDILVzoZwfN",
+        },
+        {
+          url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          public_url: "nNtVdUKGQTefKBUDRqaH",
+          mime_type: "QsAbHrWAtZUaKoMTEXdQ",
+          filename: "wFIBDzCDqljRNHCwZOce",
+          title: "pKcjkaxwnGaDgeGNPKfa",
+          snippet: "eTpWVLLjAhpCiIPbewKe",
+        },
+        {
+          url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          public_url: "HcMXfRTAVPnsjitGczuu",
+          mime_type: "bvQIgHllAhDpOPuJDpCL",
+          filename: "bpAKnDIPMncwWFxyyMyD",
+          title: "OGctKXsinEnckTmfZkxm",
+          snippet: "kSOIMVrMxFmCILysBuIF",
+        },
+      ],
+    },
+    bWa7h: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nSraxcYUUZqqRKPHhqxLq\n\nSources:\n- wFZdHBsCCNAXurDzHtxy: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDA\n    ",
+    },
+    "9uoTm-branch-0": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "Whopj-branch-0": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    "9uoTm-branch-1": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "Whopj-branch-1": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    "9uoTm-branch-2": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "Whopj-branch-2": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    "9uoTm-branch-3": {
+      text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+      page_view: null,
+    },
+    "Whopj-branch-3": {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+    },
+    nt9Nm: {
+      items: [
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+        {
+          text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+        },
+      ],
+    },
+    R5L29: {
+      batch_result: {
+        items: [
+          {
+            text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+          },
+          {
+            text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+          },
+          {
+            text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+          },
+          {
+            text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    ",
+          },
+        ],
+      },
+      search_summary: {
+        text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nSraxcYUUZqqRKPHhqxLq\n\nSources:\n- wFZdHBsCCNAXurDzHtxy: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDA\n    ",
+      },
+    },
+    kYQCU: {
+      text: "# Deep Processing Results\n\n## Batch Results\n<batch_result>\n\n • item #1:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #2:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #3:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n • item #4:\n\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n<page>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n</page>\n    \n\n</batch_result>\n\n## Search Summary\n<search_summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize these search findings:\n\n<search_result>\nSraxcYUUZqqRKPHhqxLq\n\nSources:\n- wFZdHBsCCNAXurDzHtxy: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDA\n    \n</search_summary>",
     },
   },
 } as unknown as GraphSpec;

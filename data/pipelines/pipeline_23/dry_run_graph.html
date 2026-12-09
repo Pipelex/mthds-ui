@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "8d8add29-13e8-44e1-b8a7-1e0badb67174",
-  "created_at": "2026-09-29T10:59:05.002150Z",
+  "graph_id": "37980528-2b2c-4f76-80ca-1def70d18feb",
+  "created_at": "2026-12-09T19:35:22.829481Z",
   "pipeline_ref": {
     "domain": "dual_phase",
     "main_pipe": "double_parallel_pipeline",
@@ -28,18 +28,20 @@
   },
   "nodes": [
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_0",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_0",
+      "path": "dual_phase.double_parallel_pipeline",
       "kind": "controller",
       "pipe_code": "double_parallel_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Gather phase (parallel), then process phase (parallel)",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.002150Z",
-        "ended_at": "2026-09-29T10:59:05.022622Z",
-        "duration": 0.020472
+        "started_at": "2026-12-09T19:35:22.829481Z",
+        "ended_at": "2026-12-09T19:35:22.850758Z",
+        "duration": 0.021277
       },
       "io": {
         "inputs": [
@@ -49,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Ednxq",
+            "digest": "g3TyJ",
             "data": {
-              "text": "weoWYpvixKZLBigKDkvN"
+              "text": "lshWIIZOSnxtMNfmLnUX"
             },
             "multiplicity": null,
             "extra": {}
@@ -64,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "aWPxV",
+            "digest": "Bsya4",
             "data": {
-              "text": "# Final Results\n\n## Analysis\n\u003cresult_x>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    \n\u003c/result_x>\n\n## Visualization\n![Data visualization](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)"
+              "text": "# Final Results\n\n## Analysis\n\u003cresult_x>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    \n\u003c/result_x>\n\n## Visualization\n![Data visualization](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)"
             },
             "multiplicity": null,
             "extra": {}
@@ -74,6 +76,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -108,18 +111,20 @@
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "path": "dual_phase.double_parallel_pipeline/step_1",
       "kind": "controller",
       "pipe_code": "gather_phase",
       "pipe_type": "PipeParallel",
       "description": "Gather data from two sources in parallel",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.003022Z",
-        "ended_at": "2026-09-29T10:59:05.012023Z",
-        "duration": 0.009001
+        "started_at": "2026-12-09T19:35:22.830647Z",
+        "ended_at": "2026-12-09T19:35:22.841674Z",
+        "duration": 0.011027
       },
       "io": {
         "inputs": [
@@ -129,10 +134,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Ednxq",
-            "data": {
-              "text": "weoWYpvixKZLBigKDkvN"
-            },
+            "digest": "g3TyJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -144,33 +147,33 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dqvYt",
+            "digest": "heCpd",
             "data": {
-              "answer": "ZaqolGBiKnXRheFGJCwW",
+              "answer": "ZFeMpkBjsOQlDkCuHmxV",
               "sources": [
                 {
                   "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cCILNdybSaBcHPXTFjaE",
-                  "mime_type": "lCesQNMUXndZsENEucmo",
-                  "filename": "TOaVsIwKrtgySNXdSBIq",
-                  "title": "zDTzLoMNrQnXkOlRwjAl",
-                  "snippet": "hkRHklPztzGMAXzBgtbA"
+                  "public_url": "JPzzsdnvkjEoVicoqOYO",
+                  "mime_type": "QMFacSPtSzGdwBQpMgKt",
+                  "filename": "ORKAtcNRLZNECKrjOumk",
+                  "title": "BXKlZxFjitVhZjmNeIQN",
+                  "snippet": "RpNjiHBVSPeSYALDOEBM"
                 },
                 {
                   "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lGpMeXVGceOEwHnCBtUf",
-                  "mime_type": "WZkvXzwVYAVPEAHVmPSC",
-                  "filename": "vkFEITRDSnQBPtqmdOHs",
-                  "title": "kkLXSJIMqvIpQcXPPjXv",
-                  "snippet": "DpNBvfcutsddmrqIuwrf"
+                  "public_url": "gNyFtyJVIDLEFIowpsog",
+                  "mime_type": "XdCZTlXkAYGPSLIVbMst",
+                  "filename": "SSxxgTAqCoXaVRLvPvHG",
+                  "title": "eCgsfvvlHQwczlYyeKBi",
+                  "snippet": "BhQFuvikSagZqZzQwKKM"
                 },
                 {
                   "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cexWcDjNaedRAAPcWhsF",
-                  "mime_type": "qScOCWUxYDtKOwezQXGl",
-                  "filename": "xkBpcAopFwgezqDGJnHK",
-                  "title": "BrsluudqNqSDwpmFqWkj",
-                  "snippet": "OaYYfTEDFCtPHkxzDNNr"
+                  "public_url": "GclQgsFnmOnwpQCSSibA",
+                  "mime_type": "wLcmPgibvomMEWWPojTQ",
+                  "filename": "xqhqGzyZugjGOgaCxfoH",
+                  "title": "pYrvbmudBxYrSoJOfGnZ",
+                  "snippet": "MexsNEObSLdfxVQXiMDJ"
                 }
               ]
             },
@@ -183,33 +186,33 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "S2ymc",
+            "digest": "jaofx",
             "data": {
-              "answer": "gpPAAyShNHGxwJULapGE",
+              "answer": "qakzcROXnImFDRxVTgMW",
               "sources": [
                 {
                   "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "DlLPgdIisEfbpNcziQFK",
-                  "mime_type": "CMdStZYMLKkkRriaRCXT",
-                  "filename": "tcwtPyhjBiVLHwKCWkJC",
-                  "title": "YgcpxuatKbUhPNkODZMf",
-                  "snippet": "ohFUQLqpclyZXOmtoxvo"
+                  "public_url": "GAisDGKutqVnybEGsJnh",
+                  "mime_type": "KhDtTHwYHFXssbAYEIUD",
+                  "filename": "frVHiCeGLrAyPsTfQmXg",
+                  "title": "ysWLMFbXklkegDEWyStg",
+                  "snippet": "RlBuPCPSxZxRPRORUqOS"
                 },
                 {
                   "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "totXDnfbfwONHPyGjtiV",
-                  "mime_type": "gZiLcKLzfezEygkiHiei",
-                  "filename": "fygCbsFKCeaYqSxvAHTJ",
-                  "title": "myQcSQsXBbkRChvJeixc",
-                  "snippet": "kDBHyEbHmRVVdQpxssZl"
+                  "public_url": "zsQcwqMWCbHWhEgcXJli",
+                  "mime_type": "xmMFsNLOwFjDMUvrvncq",
+                  "filename": "eHvxdJKbBybxWjYcmWTL",
+                  "title": "ogwZvBgscBOOyKFNNCBY",
+                  "snippet": "OjMHbDYaJpRegYurKOhM"
                 },
                 {
                   "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lfTZJrBBOriNGpSIDhEa",
-                  "mime_type": "BqoEaFsKZmBKGkqVMJwc",
-                  "filename": "EknIJeKtxkcCMutvtjUi",
-                  "title": "SPKoIZVyuumATWLXtiKQ",
-                  "snippet": "qwpsXqBGZdtGRjyWetjP"
+                  "public_url": "CJlpkBluPKbNZhqxlCpF",
+                  "mime_type": "JubAQQYOfSemiHBUrkoz",
+                  "filename": "KGvpFmvwjZkIvkjqDTRA",
+                  "title": "lBiybqiUDNqfgRSFPLCG",
+                  "snippet": "DLHsozVATfZKVqocobBR"
                 }
               ]
             },
@@ -222,63 +225,63 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ZkBzh",
+            "digest": "8YPir",
             "data": {
               "source_a": {
-                "answer": "ZaqolGBiKnXRheFGJCwW",
+                "answer": "ZFeMpkBjsOQlDkCuHmxV",
                 "sources": [
                   {
                     "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "cCILNdybSaBcHPXTFjaE",
-                    "mime_type": "lCesQNMUXndZsENEucmo",
-                    "filename": "TOaVsIwKrtgySNXdSBIq",
-                    "title": "zDTzLoMNrQnXkOlRwjAl",
-                    "snippet": "hkRHklPztzGMAXzBgtbA"
+                    "public_url": "JPzzsdnvkjEoVicoqOYO",
+                    "mime_type": "QMFacSPtSzGdwBQpMgKt",
+                    "filename": "ORKAtcNRLZNECKrjOumk",
+                    "title": "BXKlZxFjitVhZjmNeIQN",
+                    "snippet": "RpNjiHBVSPeSYALDOEBM"
                   },
                   {
                     "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "lGpMeXVGceOEwHnCBtUf",
-                    "mime_type": "WZkvXzwVYAVPEAHVmPSC",
-                    "filename": "vkFEITRDSnQBPtqmdOHs",
-                    "title": "kkLXSJIMqvIpQcXPPjXv",
-                    "snippet": "DpNBvfcutsddmrqIuwrf"
+                    "public_url": "gNyFtyJVIDLEFIowpsog",
+                    "mime_type": "XdCZTlXkAYGPSLIVbMst",
+                    "filename": "SSxxgTAqCoXaVRLvPvHG",
+                    "title": "eCgsfvvlHQwczlYyeKBi",
+                    "snippet": "BhQFuvikSagZqZzQwKKM"
                   },
                   {
                     "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "cexWcDjNaedRAAPcWhsF",
-                    "mime_type": "qScOCWUxYDtKOwezQXGl",
-                    "filename": "xkBpcAopFwgezqDGJnHK",
-                    "title": "BrsluudqNqSDwpmFqWkj",
-                    "snippet": "OaYYfTEDFCtPHkxzDNNr"
+                    "public_url": "GclQgsFnmOnwpQCSSibA",
+                    "mime_type": "wLcmPgibvomMEWWPojTQ",
+                    "filename": "xqhqGzyZugjGOgaCxfoH",
+                    "title": "pYrvbmudBxYrSoJOfGnZ",
+                    "snippet": "MexsNEObSLdfxVQXiMDJ"
                   }
                 ]
               },
               "source_b": {
-                "answer": "gpPAAyShNHGxwJULapGE",
+                "answer": "qakzcROXnImFDRxVTgMW",
                 "sources": [
                   {
                     "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "DlLPgdIisEfbpNcziQFK",
-                    "mime_type": "CMdStZYMLKkkRriaRCXT",
-                    "filename": "tcwtPyhjBiVLHwKCWkJC",
-                    "title": "YgcpxuatKbUhPNkODZMf",
-                    "snippet": "ohFUQLqpclyZXOmtoxvo"
+                    "public_url": "GAisDGKutqVnybEGsJnh",
+                    "mime_type": "KhDtTHwYHFXssbAYEIUD",
+                    "filename": "frVHiCeGLrAyPsTfQmXg",
+                    "title": "ysWLMFbXklkegDEWyStg",
+                    "snippet": "RlBuPCPSxZxRPRORUqOS"
                   },
                   {
                     "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "totXDnfbfwONHPyGjtiV",
-                    "mime_type": "gZiLcKLzfezEygkiHiei",
-                    "filename": "fygCbsFKCeaYqSxvAHTJ",
-                    "title": "myQcSQsXBbkRChvJeixc",
-                    "snippet": "kDBHyEbHmRVVdQpxssZl"
+                    "public_url": "zsQcwqMWCbHWhEgcXJli",
+                    "mime_type": "xmMFsNLOwFjDMUvrvncq",
+                    "filename": "eHvxdJKbBybxWjYcmWTL",
+                    "title": "ogwZvBgscBOOyKFNNCBY",
+                    "snippet": "OjMHbDYaJpRegYurKOhM"
                   },
                   {
                     "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "lfTZJrBBOriNGpSIDhEa",
-                    "mime_type": "BqoEaFsKZmBKGkqVMJwc",
-                    "filename": "EknIJeKtxkcCMutvtjUi",
-                    "title": "SPKoIZVyuumATWLXtiKQ",
-                    "snippet": "qwpsXqBGZdtGRjyWetjP"
+                    "public_url": "CJlpkBluPKbNZhqxlCpF",
+                    "mime_type": "JubAQQYOfSemiHBUrkoz",
+                    "filename": "KGvpFmvwjZkIvkjqDTRA",
+                    "title": "lBiybqiUDNqfgRSFPLCG",
+                    "snippet": "DLHsozVATfZKVqocobBR"
                   }
                 ]
               }
@@ -289,6 +292,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -316,18 +320,20 @@
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_2",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_2",
+      "path": "dual_phase.double_parallel_pipeline/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "gather_source_a",
       "pipe_type": "PipeSearch",
       "description": "Gather from primary source",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.003659Z",
-        "ended_at": "2026-09-29T10:59:05.007953Z",
-        "duration": 0.004294
+        "started_at": "2026-12-09T19:35:22.831895Z",
+        "ended_at": "2026-12-09T19:35:22.835629Z",
+        "duration": 0.003734
       },
       "io": {
         "inputs": [
@@ -337,10 +343,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Ednxq",
-            "data": {
-              "text": "weoWYpvixKZLBigKDkvN"
-            },
+            "digest": "g3TyJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -352,42 +356,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dqvYt",
-            "data": {
-              "answer": "ZaqolGBiKnXRheFGJCwW",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cCILNdybSaBcHPXTFjaE",
-                  "mime_type": "lCesQNMUXndZsENEucmo",
-                  "filename": "TOaVsIwKrtgySNXdSBIq",
-                  "title": "zDTzLoMNrQnXkOlRwjAl",
-                  "snippet": "hkRHklPztzGMAXzBgtbA"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lGpMeXVGceOEwHnCBtUf",
-                  "mime_type": "WZkvXzwVYAVPEAHVmPSC",
-                  "filename": "vkFEITRDSnQBPtqmdOHs",
-                  "title": "kkLXSJIMqvIpQcXPPjXv",
-                  "snippet": "DpNBvfcutsddmrqIuwrf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cexWcDjNaedRAAPcWhsF",
-                  "mime_type": "qScOCWUxYDtKOwezQXGl",
-                  "filename": "xkBpcAopFwgezqDGJnHK",
-                  "title": "BrsluudqNqSDwpmFqWkj",
-                  "snippet": "OaYYfTEDFCtPHkxzDNNr"
-                }
-              ]
-            },
+            "digest": "heCpd",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -409,24 +386,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "weoWYpvixKZLBigKDkvN primary source",
+        "rendered_query": "lshWIIZOSnxtMNfmLnUX primary source",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_3",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_3",
+      "path": "dual_phase.double_parallel_pipeline/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "gather_source_b",
       "pipe_type": "PipeSearch",
       "description": "Gather from secondary source",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.008189Z",
-        "ended_at": "2026-09-29T10:59:05.011654Z",
-        "duration": 0.003465
+        "started_at": "2026-12-09T19:35:22.835739Z",
+        "ended_at": "2026-12-09T19:35:22.841180Z",
+        "duration": 0.005441
       },
       "io": {
         "inputs": [
@@ -436,10 +415,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Ednxq",
-            "data": {
-              "text": "weoWYpvixKZLBigKDkvN"
-            },
+            "digest": "g3TyJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -451,42 +428,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "S2ymc",
-            "data": {
-              "answer": "gpPAAyShNHGxwJULapGE",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "DlLPgdIisEfbpNcziQFK",
-                  "mime_type": "CMdStZYMLKkkRriaRCXT",
-                  "filename": "tcwtPyhjBiVLHwKCWkJC",
-                  "title": "YgcpxuatKbUhPNkODZMf",
-                  "snippet": "ohFUQLqpclyZXOmtoxvo"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "totXDnfbfwONHPyGjtiV",
-                  "mime_type": "gZiLcKLzfezEygkiHiei",
-                  "filename": "fygCbsFKCeaYqSxvAHTJ",
-                  "title": "myQcSQsXBbkRChvJeixc",
-                  "snippet": "kDBHyEbHmRVVdQpxssZl"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lfTZJrBBOriNGpSIDhEa",
-                  "mime_type": "BqoEaFsKZmBKGkqVMJwc",
-                  "filename": "EknIJeKtxkcCMutvtjUi",
-                  "title": "SPKoIZVyuumATWLXtiKQ",
-                  "snippet": "qwpsXqBGZdtGRjyWetjP"
-                }
-              ]
-            },
+            "digest": "jaofx",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -508,24 +458,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "weoWYpvixKZLBigKDkvN secondary source",
+        "rendered_query": "lshWIIZOSnxtMNfmLnUX secondary source",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
+      "path": "dual_phase.double_parallel_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "process_phase",
       "pipe_type": "PipeParallel",
       "description": "Process gathered data two ways in parallel",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.012110Z",
-        "ended_at": "2026-09-29T10:59:05.020398Z",
-        "duration": 0.008288
+        "started_at": "2026-12-09T19:35:22.841831Z",
+        "ended_at": "2026-12-09T19:35:22.848153Z",
+        "duration": 0.006322
       },
       "io": {
         "inputs": [
@@ -535,36 +487,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dqvYt",
-            "data": {
-              "answer": "ZaqolGBiKnXRheFGJCwW",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cCILNdybSaBcHPXTFjaE",
-                  "mime_type": "lCesQNMUXndZsENEucmo",
-                  "filename": "TOaVsIwKrtgySNXdSBIq",
-                  "title": "zDTzLoMNrQnXkOlRwjAl",
-                  "snippet": "hkRHklPztzGMAXzBgtbA"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lGpMeXVGceOEwHnCBtUf",
-                  "mime_type": "WZkvXzwVYAVPEAHVmPSC",
-                  "filename": "vkFEITRDSnQBPtqmdOHs",
-                  "title": "kkLXSJIMqvIpQcXPPjXv",
-                  "snippet": "DpNBvfcutsddmrqIuwrf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cexWcDjNaedRAAPcWhsF",
-                  "mime_type": "qScOCWUxYDtKOwezQXGl",
-                  "filename": "xkBpcAopFwgezqDGJnHK",
-                  "title": "BrsluudqNqSDwpmFqWkj",
-                  "snippet": "OaYYfTEDFCtPHkxzDNNr"
-                }
-              ]
-            },
+            "digest": "heCpd",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -574,36 +498,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "S2ymc",
-            "data": {
-              "answer": "gpPAAyShNHGxwJULapGE",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "DlLPgdIisEfbpNcziQFK",
-                  "mime_type": "CMdStZYMLKkkRriaRCXT",
-                  "filename": "tcwtPyhjBiVLHwKCWkJC",
-                  "title": "YgcpxuatKbUhPNkODZMf",
-                  "snippet": "ohFUQLqpclyZXOmtoxvo"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "totXDnfbfwONHPyGjtiV",
-                  "mime_type": "gZiLcKLzfezEygkiHiei",
-                  "filename": "fygCbsFKCeaYqSxvAHTJ",
-                  "title": "myQcSQsXBbkRChvJeixc",
-                  "snippet": "kDBHyEbHmRVVdQpxssZl"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lfTZJrBBOriNGpSIDhEa",
-                  "mime_type": "BqoEaFsKZmBKGkqVMJwc",
-                  "filename": "EknIJeKtxkcCMutvtjUi",
-                  "title": "SPKoIZVyuumATWLXtiKQ",
-                  "snippet": "qwpsXqBGZdtGRjyWetjP"
-                }
-              ]
-            },
+            "digest": "jaofx",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -615,9 +511,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8gz9q",
+            "digest": "34svz",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -628,11 +524,11 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "nvEHj",
+            "digest": "KifDx",
             "data": {
               "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
               "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Data visualization based on: ZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hkRHklPztzGMAXzBgtbA\n- kkLXSJIMqvIpQcXPPjXv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DpNBvfcutsddmrqIuwrf\n- BrsluudqNqSDwpmFqWkj: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OaYYfTEDFCtPHkxzDNNr",
+              "source_prompt": "Data visualization based on: ZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RpNjiHBVSPeSYALDOEBM\n- eCgsfvvlHQwczlYyeKBi: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  BhQFuvikSagZqZzQwKKM\n- pYrvbmudBxYrSoJOfGnZ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  MexsNEObSLdfxVQXiMDJ",
               "source_negative_prompt": null,
               "caption": null,
               "mime_type": "image/jpeg",
@@ -649,15 +545,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Y46f6",
+            "digest": "M5Z3r",
             "data": {
               "result_x": {
-                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    "
+                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    "
               },
               "result_y": {
                 "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
                 "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-                "source_prompt": "Data visualization based on: ZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hkRHklPztzGMAXzBgtbA\n- kkLXSJIMqvIpQcXPPjXv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DpNBvfcutsddmrqIuwrf\n- BrsluudqNqSDwpmFqWkj: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OaYYfTEDFCtPHkxzDNNr",
+                "source_prompt": "Data visualization based on: ZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RpNjiHBVSPeSYALDOEBM\n- eCgsfvvlHQwczlYyeKBi: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  BhQFuvikSagZqZzQwKKM\n- pYrvbmudBxYrSoJOfGnZ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  MexsNEObSLdfxVQXiMDJ",
                 "source_negative_prompt": null,
                 "caption": null,
                 "mime_type": "image/jpeg",
@@ -672,6 +568,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -708,18 +605,20 @@
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_5",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_5",
+      "path": "dual_phase.double_parallel_pipeline/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "transform_x",
       "pipe_type": "PipeLLM",
       "description": "Transform data for analysis",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.013640Z",
-        "ended_at": "2026-09-29T10:59:05.016138Z",
-        "duration": 0.002498
+        "started_at": "2026-12-09T19:35:22.843131Z",
+        "ended_at": "2026-12-09T19:35:22.845766Z",
+        "duration": 0.002635
       },
       "io": {
         "inputs": [
@@ -729,36 +628,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dqvYt",
-            "data": {
-              "answer": "ZaqolGBiKnXRheFGJCwW",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cCILNdybSaBcHPXTFjaE",
-                  "mime_type": "lCesQNMUXndZsENEucmo",
-                  "filename": "TOaVsIwKrtgySNXdSBIq",
-                  "title": "zDTzLoMNrQnXkOlRwjAl",
-                  "snippet": "hkRHklPztzGMAXzBgtbA"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lGpMeXVGceOEwHnCBtUf",
-                  "mime_type": "WZkvXzwVYAVPEAHVmPSC",
-                  "filename": "vkFEITRDSnQBPtqmdOHs",
-                  "title": "kkLXSJIMqvIpQcXPPjXv",
-                  "snippet": "DpNBvfcutsddmrqIuwrf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cexWcDjNaedRAAPcWhsF",
-                  "mime_type": "qScOCWUxYDtKOwezQXGl",
-                  "filename": "xkBpcAopFwgezqDGJnHK",
-                  "title": "BrsluudqNqSDwpmFqWkj",
-                  "snippet": "OaYYfTEDFCtPHkxzDNNr"
-                }
-              ]
-            },
+            "digest": "heCpd",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -768,36 +639,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "S2ymc",
-            "data": {
-              "answer": "gpPAAyShNHGxwJULapGE",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "DlLPgdIisEfbpNcziQFK",
-                  "mime_type": "CMdStZYMLKkkRriaRCXT",
-                  "filename": "tcwtPyhjBiVLHwKCWkJC",
-                  "title": "YgcpxuatKbUhPNkODZMf",
-                  "snippet": "ohFUQLqpclyZXOmtoxvo"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "totXDnfbfwONHPyGjtiV",
-                  "mime_type": "gZiLcKLzfezEygkiHiei",
-                  "filename": "fygCbsFKCeaYqSxvAHTJ",
-                  "title": "myQcSQsXBbkRChvJeixc",
-                  "snippet": "kDBHyEbHmRVVdQpxssZl"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lfTZJrBBOriNGpSIDhEa",
-                  "mime_type": "BqoEaFsKZmBKGkqVMJwc",
-                  "filename": "EknIJeKtxkcCMutvtjUi",
-                  "title": "SPKoIZVyuumATWLXtiKQ",
-                  "snippet": "qwpsXqBGZdtGRjyWetjP"
-                }
-              ]
-            },
+            "digest": "jaofx",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -809,16 +652,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8gz9q",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    "
-            },
+            "digest": "34svz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -858,27 +700,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hkRHklPztzGMAXzBgtbA\n- kkLXSJIMqvIpQcXPPjXv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DpNBvfcutsddmrqIuwrf\n- BrsluudqNqSDwpmFqWkj: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OaYYfTEDFCtPHkxzDNNr\n\u003c/source_a>\nSource B:\n\u003csource_b>\ngpPAAyShNHGxwJULapGE\n\nSources:\n- YgcpxuatKbUhPNkODZMf: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  ohFUQLqpclyZXOmtoxvo\n- myQcSQsXBbkRChvJeixc: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  kDBHyEbHmRVVdQpxssZl\n- SPKoIZVyuumATWLXtiKQ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  qwpsXqBGZdtGRjyWetjP\n\u003c/source_b>",
+        "rendered_user_prompt": "Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RpNjiHBVSPeSYALDOEBM\n- eCgsfvvlHQwczlYyeKBi: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  BhQFuvikSagZqZzQwKKM\n- pYrvbmudBxYrSoJOfGnZ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  MexsNEObSLdfxVQXiMDJ\n\u003c/source_a>\nSource B:\n\u003csource_b>\nqakzcROXnImFDRxVTgMW\n\nSources:\n- ysWLMFbXklkegDEWyStg: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RlBuPCPSxZxRPRORUqOS\n- ogwZvBgscBOOyKFNNCBY: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OjMHbDYaJpRegYurKOhM\n- lBiybqiUDNqfgRSFPLCG: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DLHsozVATfZKVqocobBR\n\u003c/source_b>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_6",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_6",
+      "path": "dual_phase.double_parallel_pipeline/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "transform_y",
       "pipe_type": "PipeImgGen",
       "description": "Generate visual from gathered data",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.016370Z",
-        "ended_at": "2026-09-29T10:59:05.018794Z",
-        "duration": 0.002424
+        "started_at": "2026-12-09T19:35:22.845826Z",
+        "ended_at": "2026-12-09T19:35:22.847794Z",
+        "duration": 0.001968
       },
       "io": {
         "inputs": [
@@ -888,36 +732,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dqvYt",
-            "data": {
-              "answer": "ZaqolGBiKnXRheFGJCwW",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cCILNdybSaBcHPXTFjaE",
-                  "mime_type": "lCesQNMUXndZsENEucmo",
-                  "filename": "TOaVsIwKrtgySNXdSBIq",
-                  "title": "zDTzLoMNrQnXkOlRwjAl",
-                  "snippet": "hkRHklPztzGMAXzBgtbA"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "lGpMeXVGceOEwHnCBtUf",
-                  "mime_type": "WZkvXzwVYAVPEAHVmPSC",
-                  "filename": "vkFEITRDSnQBPtqmdOHs",
-                  "title": "kkLXSJIMqvIpQcXPPjXv",
-                  "snippet": "DpNBvfcutsddmrqIuwrf"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "cexWcDjNaedRAAPcWhsF",
-                  "mime_type": "qScOCWUxYDtKOwezQXGl",
-                  "filename": "xkBpcAopFwgezqDGJnHK",
-                  "title": "BrsluudqNqSDwpmFqWkj",
-                  "snippet": "OaYYfTEDFCtPHkxzDNNr"
-                }
-              ]
-            },
+            "digest": "heCpd",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -929,24 +745,15 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "nvEHj",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Data visualization based on: ZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hkRHklPztzGMAXzBgtbA\n- kkLXSJIMqvIpQcXPPjXv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DpNBvfcutsddmrqIuwrf\n- BrsluudqNqSDwpmFqWkj: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OaYYfTEDFCtPHkxzDNNr",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "KifDx",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -969,25 +776,27 @@
       },
       "execution_data": {
         "resolved_model": "@default-general",
-        "rendered_prompt": "Data visualization based on: ZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hkRHklPztzGMAXzBgtbA\n- kkLXSJIMqvIpQcXPPjXv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DpNBvfcutsddmrqIuwrf\n- BrsluudqNqSDwpmFqWkj: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OaYYfTEDFCtPHkxzDNNr",
+        "rendered_prompt": "Data visualization based on: ZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  RpNjiHBVSPeSYALDOEBM\n- eCgsfvvlHQwczlYyeKBi: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  BhQFuvikSagZqZzQwKKM\n- pYrvbmudBxYrSoJOfGnZ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  MexsNEObSLdfxVQXiMDJ",
         "rendered_negative_prompt": null,
         "aspect_ratio": "square",
         "nb_images": 1
       }
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_7",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:node_7",
+      "path": "dual_phase.double_parallel_pipeline/step_3",
       "kind": "operator",
       "pipe_code": "finalize",
       "pipe_type": "PipeCompose",
       "description": "Finalize combined results",
+      "activity": null,
       "domain_code": "dual_phase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:05.020778Z",
-        "ended_at": "2026-09-29T10:59:05.022460Z",
-        "duration": 0.001682
+        "started_at": "2026-12-09T19:35:22.848510Z",
+        "ended_at": "2026-12-09T19:35:22.850490Z",
+        "duration": 0.00198
       },
       "io": {
         "inputs": [
@@ -997,10 +806,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8gz9q",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    "
-            },
+            "digest": "34svz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1010,18 +817,8 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "nvEHj",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Data visualization based on: ZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  hkRHklPztzGMAXzBgtbA\n- kkLXSJIMqvIpQcXPPjXv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  DpNBvfcutsddmrqIuwrf\n- BrsluudqNqSDwpmFqWkj: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OaYYfTEDFCtPHkxzDNNr",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "KifDx",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1033,16 +830,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "aWPxV",
-            "data": {
-              "text": "# Final Results\n\n## Analysis\n\u003cresult_x>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    \n\u003c/result_x>\n\n## Visualization\n![Data visualization](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)"
-            },
+            "digest": "Bsya4",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1065,15 +861,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Final Results\n\n## Analysis\n\u003cresult_x>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZaqolGBiKnXRheFGJCwW\n\nSources:\n- zDTzLoMNrQnXkOlRwjAl: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    \n\u003c/result_x>\n\n## Visualization\n![Data visualization](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)"
+        "rendered_text": "# Final Results\n\n## Analysis\n\u003cresult_x>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Synthesize and analyze these data sources:\n\nSource A:\n\u003csource_a>\nZFeMpkBjsOQlDkCuHmxV\n\nSources:\n- BXKlZxFjitVhZjmNeIQN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2Vz\n    \n\u003c/result_x>\n\n## Visualization\n![Data visualization](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)"
       }
     }
   ],
   "edges": [
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_0",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_0",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_0",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_0",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1082,9 +878,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_1",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_2",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_1",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1093,9 +889,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_2",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_3",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_2",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1104,9 +900,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_3",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_0",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_3",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_0",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1115,9 +911,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_4",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_5",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_4",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1126,9 +922,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_5",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_6",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_5",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1137,9 +933,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:edge_6",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_0",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_7",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:edge_6",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_0",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1148,9 +944,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_0",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_0",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
       "kind": "data",
       "optional": false,
       "label": "source_a",
@@ -1159,9 +955,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_1",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_1",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
       "kind": "data",
       "optional": false,
       "label": "source_b",
@@ -1170,9 +966,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_2",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_5",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_2",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_5",
       "kind": "data",
       "optional": false,
       "label": "source_a",
@@ -1181,9 +977,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_3",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_5",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_3",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_5",
       "kind": "data",
       "optional": false,
       "label": "source_b",
@@ -1192,9 +988,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_4",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_6",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_4",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_6",
       "kind": "data",
       "optional": false,
       "label": "source_a",
@@ -1203,9 +999,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_5",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_7",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_5",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_7",
       "kind": "data",
       "optional": false,
       "label": "result_x",
@@ -1214,9 +1010,9 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_6",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_7",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_6",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_7",
       "kind": "data",
       "optional": false,
       "label": "result_y",
@@ -1225,47 +1021,47 @@
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_7",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_2",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_7",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_2",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "dqvYt",
-      "target_stuff_digest": "ZkBzh",
+      "source_stuff_digest": "heCpd",
+      "target_stuff_digest": "8YPir",
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_8",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_3",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_1",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_8",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_3",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "S2ymc",
-      "target_stuff_digest": "ZkBzh",
+      "source_stuff_digest": "jaofx",
+      "target_stuff_digest": "8YPir",
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_9",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_5",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_9",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_5",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "8gz9q",
-      "target_stuff_digest": "Y46f6",
+      "source_stuff_digest": "34svz",
+      "target_stuff_digest": "M5Z3r",
       "meta": {}
     },
     {
-      "id": "8d8add29-13e8-44e1-b8a7-1e0badb67174:asm_edge_10",
-      "source": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_6",
-      "target": "8d8add29-13e8-44e1-b8a7-1e0badb67174:node_4",
+      "id": "37980528-2b2c-4f76-80ca-1def70d18feb:asm_edge_10",
+      "source": "37980528-2b2c-4f76-80ca-1def70d18feb:node_6",
+      "target": "37980528-2b2c-4f76-80ca-1def70d18feb:node_4",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "nvEHj",
-      "target_stuff_digest": "Y46f6",
+      "source_stuff_digest": "KifDx",
+      "target_stuff_digest": "M5Z3r",
       "meta": {}
     }
   ],
@@ -1336,6 +1132,9 @@
       "code": "double_parallel_pipeline",
       "domain_code": "dual_phase",
       "description": "Gather phase (parallel), then process phase (parallel)",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query": {
           "concept": {
@@ -1346,7 +1145,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1358,7 +1159,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1387,6 +1190,9 @@
       "code": "gather_phase",
       "domain_code": "dual_phase",
       "description": "Gather data from two sources in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query": {
           "concept": {
@@ -1397,7 +1203,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1409,7 +1217,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1433,6 +1243,9 @@
       "code": "gather_source_a",
       "domain_code": "dual_phase",
       "description": "Gather from primary source",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query": {
           "concept": {
@@ -1443,7 +1256,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1455,7 +1270,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1478,6 +1295,9 @@
       "code": "gather_source_b",
       "domain_code": "dual_phase",
       "description": "Gather from secondary source",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "query": {
           "concept": {
@@ -1488,7 +1308,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1500,7 +1322,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1523,6 +1347,9 @@
       "code": "process_phase",
       "domain_code": "dual_phase",
       "description": "Process gathered data two ways in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "source_a": {
           "concept": {
@@ -1533,7 +1360,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "source_b": {
           "concept": {
@@ -1544,7 +1373,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1556,7 +1387,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1580,6 +1413,9 @@
       "code": "transform_x",
       "domain_code": "dual_phase",
       "description": "Transform data for analysis",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "source_a": {
           "concept": {
@@ -1590,7 +1426,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "source_b": {
           "concept": {
@@ -1601,7 +1439,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1613,7 +1453,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1641,6 +1483,9 @@
       "code": "transform_y",
       "domain_code": "dual_phase",
       "description": "Generate visual from gathered data",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "source_a": {
           "concept": {
@@ -1651,7 +1496,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1663,7 +1510,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "img_gen_prompt_blueprint": {
         "prompt_blueprint": {
@@ -1690,6 +1539,9 @@
       "code": "finalize",
       "domain_code": "dual_phase",
       "description": "Finalize combined results",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "result_x": {
           "concept": {
@@ -1700,7 +1552,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "result_y": {
           "concept": {
@@ -1711,7 +1565,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1723,9 +1579,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Final Results\n\n## Analysis\n@result_x\n\n## Visualization\n![Data visualization]($result_y.url)\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1743,14 +1602,71 @@
         "description": "Final processed result",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "dual_phase__ProcessedResult",
         "type": "object"
       }
@@ -1765,14 +1681,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1913,14 +1886,71 @@
         "description": "Data gathered from sources",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "dual_phase__GatheredData",
         "type": "object"
       }
