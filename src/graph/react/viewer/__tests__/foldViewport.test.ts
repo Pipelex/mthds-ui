@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { FOLD_VIEW_MARGIN_PX, foldAnchorPoint, foldViewport } from "@graph/react/viewer/foldViewport";
+import {
+  FOLD_VIEW_MARGIN_PX,
+  foldAnchorPoint,
+  foldViewport,
+} from "@graph/react/viewer/foldViewport";
 
 const view = { width: 1000, height: 800 };
 const viewport = { x: 100, y: 50, zoom: 1 };

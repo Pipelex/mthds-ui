@@ -64,6 +64,7 @@ import { STYLE_DETAIL_PANELS, selectedNodeId } from "./styleDetailPanels";
 import type { DetailSelection, StyleDrawing } from "./styleDetailPanels";
 import type { AppNode, AppEdge, AppRFInstance } from "../rfTypes";
 import { toAppNodes, toAppEdges } from "../rfTypes";
+import { foldViewport, type Box } from "./foldViewport";
 import { buildGraph } from "@graph/graphBuilders";
 import { applyFolds, findCousinControllers } from "@graph/graphFolds";
 import { getLayoutedElements } from "@graph/graphLayout";
@@ -120,6 +121,67 @@ const STILL_FLOW_PROPS = {
   elementsSelectable: false,
   disableKeyboardA11y: true,
 } satisfies Partial<ReactFlowProps<AppNode, AppEdge>>;
+
+/**
+ * How long a fold's rearrangement takes: the steps glide to their new places,
+ * the steps that appear fade in, and the arrows fade back once they settle
+ * (`.graph-fold-motion` in `graph-core.css`), while the view pans or fits by
+ * the same duration (`foldViewport`). See docs/graph-styles.md, "What a fold
+ * does to the view".
+ */
+const FOLD_MOTION_MS = 400;
+
+/** Whether the reader asked for less motion, in which case a fold jumps. */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  );
+}
+
+/** The nodes of a rebuild, the ones that were not drawn before marked as entering. */
+function markEntering(previous: readonly AppNode[], next: AppNode[]): AppNode[] {
+  const drawn = new Set(previous.map((node) => node.id));
+  return next.map((node) =>
+    drawn.has(node.id)
+      ? node
+      : { ...node, className: [node.className, "graph-node--entering"].filter(Boolean).join(" ") },
+  );
+}
+
+/** Whether a node is the group itself or lies inside it, by the controller chain. */
+function isWithinGroup(id: string, groupId: string, childToCtrl: Record<string, string>): boolean {
+  let current: string | undefined = id;
+  // The chain is a tree's; the bound only guards against a malformed map.
+  for (let depth = 0; current !== undefined && depth < 256; depth += 1) {
+    if (current === groupId) return true;
+    current = childToCtrl[current];
+  }
+  return false;
+}
+
+/**
+ * The size of the part of the flow the reader sees: the flow's own box, less
+ * what an open detail panel lying over its right side covers.
+ */
+function visibleFlowSize(container: HTMLElement): { width: number; height: number } | null {
+  const flow = container.querySelector<HTMLElement>(".react-flow");
+  if (!flow) return null;
+  const box = flow.getBoundingClientRect();
+  const panel = container.querySelector<HTMLElement>(".detail-panel:not(.detail-panel--closed)");
+  const panelBox = panel?.getBoundingClientRect();
+  const covered =
+    panelBox && panelBox.top < box.bottom && panelBox.bottom > box.top
+      ? Math.min(box.width, Math.max(0, box.right - panelBox.left))
+      : 0;
+  return { width: box.width - covered, height: box.height };
+}
+
+/** The box of the drawn nodes among `ids`, or null when none is drawn. */
+function drawnBoxOf(flow: AppRFInstance, ids: readonly string[]): Box | null {
+  const drawn = ids.filter((id) => flow.getInternalNode(id) !== undefined);
+  return drawn.length > 0 ? flow.getNodesBounds(drawn) : null;
+}
 
 export interface GraphViewerProps {
   /**
@@ -559,14 +621,23 @@ function containerClassName(
     failed,
     relayoutFailed = false,
     valueArrows = false,
-  }: { interactive: boolean; failed: boolean; relayoutFailed?: boolean; valueArrows?: boolean },
+    foldMotion = false,
+  }: {
+    interactive: boolean;
+    failed: boolean;
+    relayoutFailed?: boolean;
+    valueArrows?: boolean;
+    foldMotion?: boolean;
+  },
 ): string {
   return (
     `react-flow-container react-flow-container--theme-${theme} react-flow-container--mode-${mode}` +
     (interactive ? "" : " react-flow-container--still") +
     (failed ? " react-flow-container--failed" : "") +
     (relayoutFailed ? " react-flow-container--relayout-failed" : "") +
-    (valueArrows && interactive ? " react-flow-container--value-arrows" : "")
+    (valueArrows && interactive ? " react-flow-container--value-arrows" : "") +
+    // While a fold's rearrangement plays (`FOLD_MOTION_MS`, `graph-core.css`).
+    (foldMotion && interactive ? " graph-fold-motion" : "")
   );
 }
 
@@ -897,6 +968,19 @@ function GraphViewerCanvas(
   // Fold state: tracks which controllers the user has folded into pipe cards.
   // Empty by default. Reset when graphspec changes.
   const [foldedControllers, setFoldedControllers] = React.useState<Set<string>>(new Set());
+  // The group the reader just folded or opened, which the view keeps in place
+  // (`foldViewport`); null for fold-all, expand-all and the reset to the
+  // suggested folds, which re-frame the whole chart.
+  const foldAnchorRef = React.useRef<string | null>(null);
+  // Set while a fold's rearrangement plays (`FOLD_MOTION_MS`).
+  const [foldMotion, setFoldMotion] = React.useState(false);
+  const foldMotionTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  React.useEffect(
+    () => () => {
+      if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
+    },
+    [],
+  );
   // The folds the current style added on its own, as opposed to the host's fold
   // mode and the reader's: a style switch swaps these and keeps the others.
   // Once the reader folds or opens a controller, the choice is theirs, and a
@@ -913,6 +997,8 @@ function GraphViewerCanvas(
 
   const toggleFold = React.useCallback(
     (controllerId: string, options?: FoldToggleOptions) => {
+      // The view keeps this group in place rather than re-framing the chart.
+      foldAnchorRef.current = controllerId;
       setFoldedControllers((prev) => {
         const next = new Set(prev);
         const shouldFold = !next.has(controllerId);
@@ -1431,6 +1517,10 @@ function GraphViewerCanvas(
   // skipNextFoldEffectRef covers the non-empty-seed case where the graphspec
   // effect has already laid out the folded graph and we'd otherwise re-layout.
   React.useEffect(() => {
+    // The group the reader clicked, taken whether or not this run rebuilds, so
+    // a stale anchor never steers a later fold-all or reset.
+    const anchorId = foldAnchorRef.current;
+    foldAnchorRef.current = null;
     if (isFirstFoldEffect.current) {
       isFirstFoldEffect.current = false;
       prevFoldSizeRef.current = foldedControllers.size;
@@ -1455,6 +1545,16 @@ function GraphViewerCanvas(
     // once it settles, as the direction relayout's is.
     let cancelled = false;
     const isStale = () => isLayoutStale(cancelled, currentGraphspec, graphspecRef.current);
+
+    // The clicked group's box and the view before the rebuild.
+    const groupIds = (ids: readonly string[]) =>
+      anchorId ? ids.filter((id) => isWithinGroup(id, anchorId, raw.childToCtrl)) : [];
+    const flowBefore = reactFlowRef.current;
+    const anchorBefore =
+      anchorId && flowBefore
+        ? drawnBoxOf(flowBefore, groupIds(flowBefore.getNodes().map((node) => node.id)))
+        : null;
+    const viewportBefore = flowBefore?.getViewport() ?? null;
 
     const style = graphStyleRef.current;
     const folded = applyFolds(
@@ -1501,14 +1601,42 @@ function GraphViewerCanvas(
           graphStyle: style,
         };
         const withControllers = frameLayout(style, layouted, currentGraphspec, projected.analysis);
-        setNodes(decorateNodes(withControllers.nodes));
+        // A fold rearranges rather than redraws: the steps glide to their new
+        // places, the new ones fade in, the arrows return once the steps have
+        // settled. A reader who asks for less motion gets the jump.
+        const motion = interactiveRef.current && !prefersReducedMotion();
+        const nextNodes = decorateNodes(withControllers.nodes);
+        if (motion) {
+          setFoldMotion(true);
+          if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
+          foldMotionTimerRef.current = setTimeout(() => setFoldMotion(false), FOLD_MOTION_MS * 1.5);
+          setNodes((previous) => markEntering(previous, nextNodes));
+        } else setNodes(nextNodes);
         setEdges(decorateEdges(withControllers.edges));
         drawnSpecRef.current = currentGraphspec;
         setLayoutFailure(null);
         setTimeout(() => {
-          if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-            void reactFlowRef.current.fitView({ padding: 0.1 });
+          const instance = reactFlowRef.current;
+          if (isStale() || !instance || !interactiveRef.current) return;
+          const duration = motion ? { duration: FOLD_MOTION_MS } : {};
+          // One group folded or opened: the view keeps it in place at the same
+          // zoom, with the guardrails of `foldViewport`. Anything else, and a
+          // group that is no longer drawn, re-frames the chart.
+          const anchorAfter = drawnBoxOf(instance, groupIds(nextNodes.map((node) => node.id)));
+          const view = containerRef.current ? visibleFlowSize(containerRef.current) : null;
+          if (anchorBefore && anchorAfter && viewportBefore && view) {
+            const move = foldViewport({
+              before: anchorBefore,
+              after: anchorAfter,
+              viewport: viewportBefore,
+              view,
+              direction: directionRef.current,
+            });
+            if (move.kind === "pan") void instance.setViewport(move.viewport, duration);
+            else void instance.fitBounds(move.box, { padding: 0.1, ...duration });
+            return;
           }
+          void instance.fitView({ padding: 0.1, ...duration });
         }, 50);
       } catch (err) {
         reportLayoutFailure(err, currentGraphspec, isStale());
@@ -1795,6 +1923,7 @@ function GraphViewerCanvas(
         failed,
         relayoutFailed: canvasFailure.overFlow !== null,
         valueArrows: styleCapabilities.valueArrows,
+        foldMotion,
       })}
       // A still error state takes the height of its message, not a drawing's.
       style={interactive || failed ? undefined : { height: stillHeight }}
