@@ -104,6 +104,7 @@ import {
   toolbarClearance,
   type FitFloor,
   type FitPadding,
+  type ScreenScale,
 } from "./fitPadding";
 import { StillFit } from "./StillFit";
 import { STILL_PLACEHOLDER_HEIGHT_PX } from "./stillViewport";
@@ -278,18 +279,19 @@ const FLOW_MAX_ZOOM = 2;
 
 /**
  * The flow's size in layout pixels, the ones ReactFlow fits and pans in, with
- * how many screen pixels each takes: a host that scales the viewer with a CSS
- * `transform` shrinks its box on screen and leaves its layout size alone.
+ * how many screen pixels each takes on each axis: a host that scales the
+ * viewer with a CSS `transform`, on one axis or both, shrinks its box on
+ * screen and leaves its layout size, `offsetWidth` by `offsetHeight`, alone.
  */
 function flowLayout(flow: HTMLElement): {
   box: DOMRect;
   width: number;
   height: number;
-  scale: number;
+  scale: ScreenScale;
 } {
   const box = flow.getBoundingClientRect();
-  const scale = screenScale(box.width, flow.offsetWidth);
-  return { box, width: box.width / scale, height: box.height / scale, scale };
+  const scale = screenScale(box, { width: flow.offsetWidth, height: flow.offsetHeight });
+  return { box, width: box.width / scale.x, height: box.height / scale.y, scale };
 }
 
 /**
@@ -337,7 +339,7 @@ function visibleFlowSize(container: HTMLElement): { width: number; height: numbe
     panelBox && panelBox.top < box.bottom && panelBox.bottom > box.top
       ? Math.min(box.width, Math.max(0, box.right - panelBox.left))
       : 0;
-  return { width: (box.width - covered) / scale, height: box.height / scale };
+  return { width: (box.width - covered) / scale.x, height: box.height / scale.y };
 }
 
 /**

@@ -133,10 +133,42 @@ describe("toolbarClearance", () => {
     // The viewer drawn at half size: 51 screen pixels are 102 layout ones.
     const flow = { left: 0, top: 0, right: 640, bottom: 450 };
     const bar = { left: 500, top: 7.5, right: 632.5, bottom: 51 };
-    expect(toolbarClearance(TOOLBAR_POSITION.TOP_RIGHT, bar, flow, 0.5)).toEqual({
+    expect(toolbarClearance(TOOLBAR_POSITION.TOP_RIGHT, bar, flow, { x: 0.5, y: 0.5 })).toEqual({
       side: "top",
       px: 102,
     });
+  });
+
+  it("converts the reach by the scale of the axis it is measured on", () => {
+    // A host squashing the viewer vertically alone (`scaleY(0.5)`): a top bar's
+    // 51 screen pixels are 102 layout ones, a side bar's width is unscaled.
+    const flow = { left: 0, top: 0, right: 1280, bottom: 450 };
+    const squashed = { x: 1, y: 0.5 };
+    expect(
+      toolbarClearance(
+        TOOLBAR_POSITION.TOP_RIGHT,
+        { left: 1000, top: 7.5, right: 1265, bottom: 51 },
+        flow,
+        squashed,
+      ),
+    ).toEqual({ side: "top", px: 102 });
+    expect(
+      toolbarClearance(
+        TOOLBAR_POSITION.CENTER_LEFT,
+        { left: 15, top: 100, right: 51, bottom: 350 },
+        flow,
+        squashed,
+      ),
+    ).toEqual({ side: "left", px: 51 });
+    // Squashed horizontally alone, the side bar's reach is the one converted.
+    expect(
+      toolbarClearance(
+        TOOLBAR_POSITION.CENTER_LEFT,
+        { left: 7.5, top: 200, right: 25.5, bottom: 700 },
+        { left: 0, top: 0, right: 640, bottom: 900 },
+        { x: 0.5, y: 1 },
+      ),
+    ).toEqual({ side: "left", px: 51 });
   });
 
   it("is null for a toolbar not laid out", () => {
@@ -190,26 +222,42 @@ describe("fitPadding", () => {
 });
 
 describe("screenScale", () => {
-  it("is the flow's box on screen over its layout size", () => {
-    expect(screenScale(640, 1280)).toBe(0.5);
-    expect(screenScale(1280, 1280)).toBe(1);
+  it("is the flow's box on screen over its layout size, on each axis", () => {
+    expect(screenScale({ width: 640, height: 450 }, { width: 1280, height: 900 })).toEqual({
+      x: 0.5,
+      y: 0.5,
+    });
+    expect(screenScale({ width: 1280, height: 900 }, { width: 1280, height: 900 })).toEqual({
+      x: 1,
+      y: 1,
+    });
+    // A host applying `scaleY(0.5)` alone squashes the height, not the width.
+    expect(screenScale({ width: 1280, height: 450 }, { width: 1280, height: 900 })).toEqual({
+      x: 1,
+      y: 0.5,
+    });
   });
 
-  it("is 1 for a flow not laid out", () => {
-    expect(screenScale(0, 0)).toBe(1);
-    expect(screenScale(640, 0)).toBe(1);
+  it("is 1 on an axis not laid out", () => {
+    expect(screenScale({ width: 0, height: 0 }, { width: 0, height: 0 })).toEqual({ x: 1, y: 1 });
+    expect(screenScale({ width: 640, height: 450 }, { width: 0, height: 900 })).toEqual({
+      x: 1,
+      y: 0.5,
+    });
   });
 
-  it("puts a fold's fit back in the canvas under a scale", () => {
-    // A 1280 by 900 flow drawn at half size: fitted in its layout size, the
-    // drawing fills it; fitted in its box on screen, it would fill a quarter.
-    const box = { width: 640, height: 450 };
-    const scale = screenScale(box.width, 1280);
+  it.each([
+    ["at half size", { width: 640, height: 450 }],
+    ["squashed vertically alone", { width: 1280, height: 450 }],
+  ])("puts a fold's fit back in the canvas %s", (_name, box) => {
+    // A 1280 by 900 flow: fitted in its layout size, the drawing fills it;
+    // fitted in its box on screen, it would fill a quarter or a half of it.
+    const scale = screenScale(box, { width: 1280, height: 900 });
     const drawing = { x: 0, y: 0, width: 1200, height: 800 };
     const fit = getViewportForBounds(
       drawing,
-      box.width / scale,
-      box.height / scale,
+      box.width / scale.x,
+      box.height / scale.y,
       0.1,
       2,
       FIT_PADDING,

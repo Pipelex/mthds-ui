@@ -51,31 +51,47 @@ export function toolbarCoveredSide(position: ToolbarPosition): ToolbarClearance[
   }
 }
 
+/** How many screen pixels one layout pixel of the flow takes, on each axis. */
+export interface ScreenScale {
+  x: number;
+  y: number;
+}
+
+/** A size in pixels. */
+export interface BoxSize {
+  width: number;
+  height: number;
+}
+
 /**
- * How many screen pixels one layout pixel of the flow takes: its box on screen
- * (`getBoundingClientRect`) over its layout size (`offsetWidth`), which differ
- * when the host scales the viewer with a CSS `transform`. ReactFlow fits in
- * layout pixels, so a size measured on screen is divided by this first. 1 for
- * a flow not laid out.
+ * How many screen pixels one layout pixel of the flow takes, on each axis: its
+ * box on screen (`getBoundingClientRect`) over its layout size (`offsetWidth`
+ * and `offsetHeight`), which differ when the host scales the viewer with a CSS
+ * `transform`, on one axis alone (`scaleY(0.5)`) as well as on both.
+ * ReactFlow fits in layout pixels, so a size measured on screen is divided by
+ * the scale of its own axis first. 1 on an axis not laid out.
  */
-export function screenScale(screenWidth: number, layoutWidth: number): number {
-  return layoutWidth > 0 && screenWidth > 0 ? screenWidth / layoutWidth : 1;
+export function screenScale(screen: BoxSize, layout: BoxSize): ScreenScale {
+  const axis = (onScreen: number, laidOut: number): number =>
+    laidOut > 0 && onScreen > 0 ? onScreen / laidOut : 1;
+  return { x: axis(screen.width, layout.width), y: axis(screen.height, layout.height) };
 }
 
 /**
  * How far the toolbar reaches into the flow from the side it covers, its
  * margin from the edge included, measured from the two boxes on screen and
- * returned in the flow's layout pixels, the screen's divided by `scale`
- * (`screenScale`). Null when there is no room to make for it: a toolbar not
- * laid out, one that lies wholly outside the flow (a detail panel can push a
- * right-side bar off a narrow canvas), or one reaching across the whole flow
- * on that axis, which no padding could clear.
+ * returned in the flow's layout pixels: a top or bottom bar's reach divided by
+ * the vertical scale, a side bar's by the horizontal one (`screenScale`). Null
+ * when there is no room to make for it: a toolbar not laid out, one that lies
+ * wholly outside the flow (a detail panel can push a right-side bar off a
+ * narrow canvas), or one reaching across the whole flow on that axis, which no
+ * padding could clear.
  */
 export function toolbarClearance(
   position: ToolbarPosition,
   toolbar: ScreenBox,
   flow: ScreenBox,
-  scale: number = 1,
+  scale: ScreenScale = { x: 1, y: 1 },
 ): ToolbarClearance | null {
   if (toolbar.right <= toolbar.left || toolbar.bottom <= toolbar.top) return null;
   const intersects =
@@ -91,10 +107,11 @@ export function toolbarClearance(
     left: toolbar.right - flow.left,
     right: flow.right - toolbar.left,
   }[side];
-  const length =
-    side === "top" || side === "bottom" ? flow.bottom - flow.top : flow.right - flow.left;
+  const vertical = side === "top" || side === "bottom";
+  const length = vertical ? flow.bottom - flow.top : flow.right - flow.left;
   if (reach <= 0 || reach >= length) return null;
-  return { side, px: Math.ceil(reach / (scale > 0 ? scale : 1)) };
+  const axisScale = vertical ? scale.y : scale.x;
+  return { side, px: Math.ceil(reach / (axisScale > 0 ? axisScale : 1)) };
 }
 
 /** The pixels ReactFlow reads a fractional padding as, on one side of a view this long. */
