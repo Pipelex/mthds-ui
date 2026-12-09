@@ -1389,6 +1389,15 @@ export type SimpleNodePayload =
       innerStepCount?: number;
       /** For a folded controller: unfolds it. */
       onExpand?: (options?: FoldToggleOptions) => void;
+      /**
+       * The spec node ids of the steps drawn as part of this one, which the
+       * drawing does not show on their own: the layout step that prints what
+       * this step wrote, every run of it for a step drawn once for several
+       * runs. The node's own id stays this step's, so a host that shows a
+       * selected step's facts (its status, its cost, the file it printed)
+       * reads these nodes too. Absent when the step absorbs none.
+       */
+      absorbed?: readonly string[];
     }
   | {
       kind: "input" | "output";

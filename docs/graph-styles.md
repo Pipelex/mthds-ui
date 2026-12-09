@@ -178,6 +178,8 @@ A link in the panel opens the node it names, as a click on it would, and pans th
 
 The simple panel's content is a pure model, `buildSimpleNodeDetail(input, target)`, exported from the graph entry with its types and drawn by the React view. The projection supplies what the model needs beyond the drawn nodes: `valueFlows`, where each value goes among the drawn nodes; `runs`, every run each drawn node stands for; `absorbedRuns`, the runs of the steps a drawn node is drawn with besides its own, such as the layout step a writer absorbs, which the panel never counts as the node's runs but reads its status and problem from; and, on each arrow, `carries`, the digests of the values it carries.
 
+**A host with its own panel reads the absorbed steps off the drawn step.** When a writing step is drawn together with the layout step that prints what it wrote, the box keeps the writer's id, and the layout step has no node of its own. `onNodeSelect` receives the box's id and its data, and the data's `simple.absorbed` lists the spec node ids of the steps drawn as part of it, every run of the print for a step drawn once for several runs, absent when it absorbs none. A host that shows a selected step's facts, its status, its cost or the file it printed, reads those nodes too, so a failed print never reads as done. `renderDetailExtra` receives the same data.
+
 ## How a style is built
 
 A style is four registrations, all keyed by its `GraphStyleId`:

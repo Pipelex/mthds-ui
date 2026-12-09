@@ -496,7 +496,12 @@ export interface GraphViewerProps {
    * A binding card is never matched: its `pipeCode` is the path it binds, not a pipe's code.
    */
   statusMap?: Record<string, PipeStatus>;
-  /** Called when any node is clicked with full node data. Use for detail/inspector panels. */
+  /**
+   * Called when any node is clicked with full node data. Use for detail/inspector panels.
+   * In the simple style, a step drawn together with the steps it absorbs (a
+   * layout step printing what it wrote) keeps its own id; the absorbed steps'
+   * spec node ids are `nodeData.simple.absorbed`, so a panel reads their facts too.
+   */
   onNodeSelect?: (nodeId: string, nodeData: GraphNodeData, event: React.MouseEvent) => void;
   /** Called when the graph background (pane) is clicked. Use to dismiss detail panels. */
   onPaneClick?: () => void;
