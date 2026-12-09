@@ -87,6 +87,82 @@ prompt = "@z"
   });
 });
 
+describe("the walk back from the deliverables", () => {
+  // A note drafted, then polished into the letter a layout step prints, and a
+  // memo written beside them that nothing printed or returned reads.
+  const meaning = buildMethodMeaning(
+    specOf(`
+domain = "t"
+main_pipe = "main"
+[concept.Note]
+description = "A note"
+[concept.Note.structure]
+body = { type = "text", description = "Body", hints = { part = "body" } }
+[concept.Letter]
+description = "A letter"
+[concept.Letter.structure]
+body = { type = "text", description = "Body", hints = { part = "body" } }
+[concept.Memo]
+description = "A memo"
+[concept.Memo.structure]
+body = { type = "text", description = "Body", hints = { part = "body" } }
+
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { brief = "Text" }
+output = "Document"
+steps = [
+  { pipe = "draft", result = "note" },
+  { pipe = "memo", result = "aside" },
+  { pipe = "polish", result = "letter" },
+  { pipe = "print", result = "file" },
+]
+[pipe.draft]
+type = "PipeLLM"
+description = "Drafts a note"
+inputs = { brief = "Text" }
+output = "Note"
+prompt = "@brief"
+[pipe.memo]
+type = "PipeLLM"
+description = "Writes a memo"
+inputs = { brief = "Text" }
+output = "Memo"
+prompt = "@brief"
+[pipe.polish]
+type = "PipeLLM"
+description = "Polishes the note"
+inputs = { note = "Note" }
+output = "Letter"
+prompt = "@note"
+[pipe.print]
+type = "PipeDocGen"
+description = "Prints"
+inputs = { letter = "Letter" }
+output = "Document"
+format = "docx"
+`),
+  );
+
+  it("follows each step's outputs back to its inputs, however many steps before the delivery", () => {
+    // The polish feeds the layout step directly; the draft reaches it only
+    // through the polish that reads what the draft wrote.
+    expect(step(meaning, "polish").stage).toEqual({
+      value: "drafting",
+      source: { from: "guess", rule: "it writes prose on the way to a deliverable" },
+    });
+    expect(step(meaning, "draft").stage).toEqual({
+      value: "drafting",
+      source: { from: "guess", rule: "it writes prose on the way to a deliverable" },
+    });
+  });
+
+  it("leaves a step whose output reaches no deliverable off the walk", () => {
+    expect(step(meaning, "memo").stage.value).toBe("analysis");
+  });
+});
+
 describe("rules on a small spec", () => {
   const meaning = buildMethodMeaning(
     specOf(`
