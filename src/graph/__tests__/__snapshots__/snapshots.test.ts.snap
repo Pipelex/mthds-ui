@@ -2654,33 +2654,33 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_BATCH_SCREENING matche
     },
     {
       "id": "edge_2",
-      "source": "GID:node_6",
-      "target": "stuff_d7",
+      "source": "GID:node_7",
+      "target": "stuff_d9",
     },
     {
       "id": "edge_3",
-      "source": "GID:node_7",
-      "target": "stuff_d8",
+      "source": "GID:node_8",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_4",
-      "source": "GID:node_8",
-      "target": "stuff_d6",
+      "source": "GID:node_9",
+      "target": "stuff_d11",
     },
     {
       "id": "edge_5",
       "source": "GID:node_10",
-      "target": "stuff_d11",
+      "target": "stuff_d12",
     },
     {
       "id": "edge_6",
       "source": "GID:node_11",
-      "target": "stuff_d12",
+      "target": "stuff_d6",
     },
     {
       "id": "edge_7",
       "source": "GID:node_12",
-      "target": "stuff_d10",
+      "target": "stuff_d8",
     },
     {
       "id": "edge_8",
@@ -2695,37 +2695,37 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_BATCH_SCREENING matche
     {
       "id": "edge_10",
       "source": "stuff_d1-branch-0",
-      "target": "GID:node_6",
-    },
-    {
-      "id": "edge_11",
-      "source": "stuff_d7",
       "target": "GID:node_7",
     },
     {
-      "id": "edge_12",
-      "source": "stuff_d8",
+      "id": "edge_11",
+      "source": "stuff_d1-branch-1",
       "target": "GID:node_8",
+    },
+    {
+      "id": "edge_12",
+      "source": "stuff_d9",
+      "target": "GID:node_9",
     },
     {
       "id": "edge_13",
-      "source": "stuff_d3",
-      "target": "GID:node_8",
-    },
-    {
-      "id": "edge_14",
-      "source": "stuff_d3",
-      "target": "GID:node_12",
-    },
-    {
-      "id": "edge_15",
-      "source": "stuff_d1-branch-1",
+      "source": "stuff_d10",
       "target": "GID:node_10",
     },
     {
-      "id": "edge_16",
+      "id": "edge_14",
       "source": "stuff_d11",
       "target": "GID:node_11",
+    },
+    {
+      "id": "edge_15",
+      "source": "stuff_d3",
+      "target": "GID:node_11",
+    },
+    {
+      "id": "edge_16",
+      "source": "stuff_d3",
+      "target": "GID:node_12",
     },
     {
       "id": "edge_17",
@@ -2759,7 +2759,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_BATCH_SCREENING matche
     },
     {
       "id": "GID:asm_edge_14",
-      "source": "stuff_d10",
+      "source": "stuff_d8",
       "target": "stuff_d2",
     },
   ],
@@ -2805,7 +2805,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_BATCH_SCREENING matche
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_9",
+      "id": "GID:node_6",
       "parentId": "GID:node_4",
       "type": "controllerGroup",
     },
@@ -2835,33 +2835,33 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_BATCH_SCREENING matche
       "type": "default",
     },
     {
-      "id": "GID:node_6",
-      "parentId": "GID:node_5",
-      "type": "pipeCard",
-    },
-    {
       "id": "GID:node_7",
       "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_8",
+      "parentId": "GID:node_6",
+      "type": "pipeCard",
+    },
+    {
+      "id": "GID:node_9",
       "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_10",
-      "parentId": "GID:node_9",
+      "parentId": "GID:node_6",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_11",
-      "parentId": "GID:node_9",
+      "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_12",
-      "parentId": "GID:node_9",
+      "parentId": "GID:node_6",
       "type": "pipeCard",
     },
     {
@@ -2870,28 +2870,28 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_BATCH_SCREENING matche
       "type": "default",
     },
     {
-      "id": "stuff_d7",
-      "parentId": "GID:node_5",
+      "id": "stuff_d8",
+      "parentId": "GID:node_6",
       "type": "default",
     },
     {
-      "id": "stuff_d8",
+      "id": "stuff_d9",
       "parentId": "GID:node_5",
       "type": "default",
     },
     {
       "id": "stuff_d10",
-      "parentId": "GID:node_9",
+      "parentId": "GID:node_6",
       "type": "default",
     },
     {
       "id": "stuff_d11",
-      "parentId": "GID:node_9",
+      "parentId": "GID:node_5",
       "type": "default",
     },
     {
       "id": "stuff_d12",
-      "parentId": "GID:node_9",
+      "parentId": "GID:node_6",
       "type": "default",
     },
   ],
