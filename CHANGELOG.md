@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.67.0] - 2026-12-09
+
+### Added
+
+- **`pictureOrigins` keeps a third party's picture a link**: `RunPanel`'s `env.pictureOrigins` and `MethodForm`'s `pictureOrigins`, a `PictureOrigins` from `@pipelex/mthds-ui/form/react`, name the web origins, beside the page's own, that a file field paints a picture from, `[]` for the page's own alone; an image input's address, or a document's that names a picture, on any other origin is never loaded and shows as a link, so a host whose Content-Security-Policy holds `img-src` to its own origin gets no broken picture and no violation report from a form's file field; a result view is not governed by it. Left unset, every address is painted as before. See [docs/run-form-panel.md](docs/run-form-panel.md).
+- **An `app` list of files takes an address**: where the host offers the link on the item's kind, "Paste a link instead" under the list's drop area opens an input and an "Add link" button, and each address added becomes a file of the list. A host supplying a complete `FieldStrings` adds `openLink`, `listUrlAria` and `addLink`.
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.51.0 (Breaking)**: the form kernel's range moves from `^0.50.0` to `^0.51.0`, so the classes a Tailwind 4 host compiles through `@pipelex/mthds-ui/tailwind.css`, and the sheet a host without Tailwind loads through `@pipelex/mthds-ui/form-kernel.css`, are now the new kernel's. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves to `0.51` with it, or it ends up with a second copy.
+
+### Fixed
+
+- **A filled file in an `app` list row keeps its actions**: a file field of a structure in a list's row, once filled, shows Replace, Remove and, where the link is offered, "Paste a link instead", where it was a bare file line that only removing the whole row could change. A file that fills a collapsed list from the keyboard lands focus on its row, and a disabled "Paste a link instead" or "Upload a file instead" no longer brightens on hover.
+
 ## [v0.66.0] - 2026-12-08
 
 ### Added
