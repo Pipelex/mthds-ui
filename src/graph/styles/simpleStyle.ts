@@ -1410,7 +1410,10 @@ function simpleEdge(
       fontSize: `${EDGE_LABEL_FONT_PX}px`,
       fontFamily: "var(--font-sans)",
       fontWeight: 600,
-      fill: "var(--ctrl-condition-text)",
+      // A decision's outcome in the neutral tone until the marks pass gives
+      // the outcomes that state a tone theirs: one that states none is never
+      // drawn in a tone's colour, the decision's amber included.
+      fill: "var(--simple-tone-neutral)",
     };
     // A variable rather than the surface colour itself, so the still
     // presentation can drop the backing (`SimpleStyle.css`): an inline fill
