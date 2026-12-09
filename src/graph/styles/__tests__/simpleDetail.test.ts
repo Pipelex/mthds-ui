@@ -47,6 +47,7 @@ function drawn(
       edges: projection.edges,
       valueFlows: projection.valueFlows ?? new Map(),
       runs: projection.runs ?? new Map(),
+      absorbedRuns: projection.absorbedRuns ?? new Map(),
       frameContents: projection.analysis?.containmentTree ?? {},
     },
   };
@@ -424,10 +425,88 @@ describe("buildSimpleNodeDetail: an arrow", () => {
     const from = nodeIdByTitle(projection, "Extract pages from document");
     const edge = projection.edges.find((e) => e.source === from);
     const arrow: SimpleArrowDetail = detailOf(input, edge?.id ?? "", "arrow");
-    expect(arrow.from.title).toBe("Extract pages from document");
-    expect(arrow.to.title).toBe("Analyze extracted content");
+    expect(titles(arrow.from)).toEqual(["Extract pages from document"]);
+    expect(titles(arrow.to)).toEqual(["Analyze extracted content"]);
     expect(arrow.outcome).toBeUndefined();
     expect(titles(arrow.values)).toEqual(["Pages"]);
+  });
+});
+
+describe("buildSimpleNodeDetail: an arrow into or out of a junction", () => {
+  // In the bug report triage, the crash's trace and its weighed impact are
+  // combined into one value that meets at a junction on the way to the patch
+  // and the reply; a junction draws nothing a reader can open.
+  const { projection, input } = fixture("BUG_REPORT_TRIAGE", "dry");
+  const junction = projection.nodes.find(
+    (n) => n.id.startsWith("junction:") && n.id.split(":").length === 2,
+  );
+  if (!junction) throw new Error("the fixture no longer combines a value at a junction");
+
+  it("names the readers behind the junction an arrow flows into", () => {
+    const edge = projection.edges.find(
+      (e) =>
+        e.target === junction.id &&
+        e.source === nodeIdByTitle(projection, "Following the stack trace"),
+    );
+    const arrow = detailOf(input, edge?.id ?? "", "arrow");
+    expect(titles(arrow.from)).toEqual(["Following the stack trace"]);
+    expect(titles(arrow.to)).toEqual(["Writing the patch", "Replying on the crash"]);
+    expect(arrow.to.map((l) => l.kind)).toEqual(["step", "step"]);
+  });
+
+  it("names the steps feeding the junction an arrow leaves", () => {
+    const edge = projection.edges.find(
+      (e) =>
+        e.source === junction.id && e.target === nodeIdByTitle(projection, "Writing the patch"),
+    );
+    const arrow = detailOf(input, edge?.id ?? "", "arrow");
+    expect(titles(arrow.from)).toEqual(["Following the stack trace", "Weighing the impact"]);
+    expect(titles(arrow.to)).toEqual(["Writing the patch"]);
+  });
+
+  it("never names a junction itself as an end", () => {
+    for (const edge of projection.edges) {
+      const arrow = detailOf(input, edge.id, "arrow");
+      for (const end of [...arrow.from, ...arrow.to]) {
+        expect(end.nodeId.startsWith("junction:")).toBe(false);
+        expect(end.title).not.toBe("");
+      }
+    }
+  });
+});
+
+describe("buildSimpleNodeDetail: a step drawn with the layout step it absorbs", () => {
+  // The candidate shortlist's ranking step writes what its layout step prints
+  // as a sheet, and the two are drawn as one box.
+  const writerTitle = "Ranking the candidates";
+
+  it("counts the writer's own runs alone, never the absorbed step's", () => {
+    const { projection, input } = fixture("CANDIDATE_SHORTLIST", "dry");
+    const id = nodeIdByTitle(projection, writerTitle);
+    expect(projection.absorbedRuns?.get(id)).toHaveLength(1);
+    expect(projection.runs?.get(id)).toEqual([id]);
+    const step = detailOf(input, id, "step");
+    expect(step.run?.runs).toBe(1);
+    expect(step.run?.tally).toBeUndefined();
+  });
+
+  it("stands failed, with the print's problem, when the absorbed print failed", () => {
+    const spec = structuredClone(reviewSpec("CANDIDATE_SHORTLIST", "dry"));
+    const before = drawn(spec).projection;
+    const writerId = nodeIdByTitle(before, writerTitle);
+    const printId = before.absorbedRuns?.get(writerId)?.[0];
+    const print = spec.nodes.find((n) => n.id === printId);
+    const problem = makeEmptyBindingSpec("failed").nodes.find((n) => n.error)?.error;
+    if (!print || !problem) throw new Error("the fixture no longer absorbs a print step");
+    print.status = "failed";
+    print.error = problem;
+
+    const { input } = drawn(spec);
+    const step = detailOf(input, writerId, "step");
+    expect(spec.nodes.find((n) => n.id === writerId)?.status).not.toBe("failed");
+    expect(step.run?.status).toBe("failed");
+    expect(step.run?.runs).toBe(1);
+    expect(step.problem).toEqual(problem);
   });
 });
 

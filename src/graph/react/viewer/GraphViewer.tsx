@@ -1104,6 +1104,8 @@ function GraphViewerCanvas(
     _valueFlows?: ReadonlyMap<string, SimpleValueFlow>;
     /** Every run each drawn node stands for, for a style that draws several runs as one node. */
     _runs?: ReadonlyMap<string, readonly string[]>;
+    /** The runs of the steps each drawn node is drawn with besides its own. */
+    _absorbedRuns?: ReadonlyMap<string, readonly string[]>;
   } | null>(null);
   /** Un-folded build output, cached so fold-state changes can re-derive without rebuilding. */
   const rawGraphDataRef = React.useRef<{
@@ -1640,6 +1642,7 @@ function GraphViewerCanvas(
       ...(projected.standIns ? { _standIns: projected.standIns } : {}),
       ...(projected.valueFlows ? { _valueFlows: projected.valueFlows } : {}),
       ...(projected.runs ? { _runs: projected.runs } : {}),
+      ...(projected.absorbedRuns ? { _absorbedRuns: projected.absorbedRuns } : {}),
     };
 
     void (async () => {
@@ -1773,6 +1776,7 @@ function GraphViewerCanvas(
       ...(projected.standIns ? { _standIns: projected.standIns } : {}),
       ...(projected.valueFlows ? { _valueFlows: projected.valueFlows } : {}),
       ...(projected.runs ? { _runs: projected.runs } : {}),
+      ...(projected.absorbedRuns ? { _absorbedRuns: projected.absorbedRuns } : {}),
     };
 
     void (async () => {
@@ -2071,6 +2075,7 @@ function GraphViewerCanvas(
             edges: projectedData.edges,
             valueFlows: projectedData._valueFlows,
             runs: projectedData._runs,
+            absorbedRuns: projectedData._absorbedRuns ?? new Map(),
             frameContents: projectedData._analysis?.containmentTree ?? {},
           }
         : null,

@@ -42,6 +42,8 @@ export interface StyleProjection {
   valueFlows?: ReadonlyMap<string, SimpleValueFlow>;
   /** For a style that draws several runs as one node: every run each drawn node stands for. */
   runs?: ReadonlyMap<string, readonly string[]>;
+  /** For a style that draws some steps as part of another: the runs each drawn node absorbs. */
+  absorbedRuns?: ReadonlyMap<string, readonly string[]>;
 }
 
 /** What a style's frame pass receives: the laid-out nodes, and the viewer's frame and fold state. */

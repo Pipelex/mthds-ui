@@ -368,6 +368,14 @@ export interface SimpleProjection {
    * ran once per item. A node drawn for one run maps to itself alone.
    */
   runs: ReadonlyMap<string, readonly string[]>;
+  /**
+   * The runs of the steps each drawn node is drawn with besides its own, by the
+   * drawn node's id: a writing step absorbs the layout step that prints what it
+   * wrote, and the two are one box. They are not more runs of the box, so they
+   * never count as such, but how the box stands, and why it failed, is theirs
+   * as much as its own. A node that absorbs nothing has no entry.
+   */
+  absorbedRuns: ReadonlyMap<string, readonly string[]>;
 }
 
 /** Where one value goes among the nodes the simple style draws. */
@@ -1259,6 +1267,7 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
   }
   const runs = new Map<string, readonly string[]>();
   for (const id of drawnIds) runs.set(id, runIds.get(id) ?? [id]);
+  const absorbedRuns = new Map<string, readonly string[]>();
 
   // The meaning model's marks, laid onto what the projection drew.
   const marked = applySimpleMarks({
@@ -1281,7 +1290,10 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
     }
     for (const [layout, writer] of marked.absorbed) {
       standIns.set(layout, writer);
-      runs.set(writer, [...(runs.get(writer) ?? [writer]), ...(runs.get(layout) ?? [layout])]);
+      absorbedRuns.set(writer, [
+        ...(absorbedRuns.get(writer) ?? []),
+        ...(runs.get(layout) ?? [layout]),
+      ]);
       runs.delete(layout);
     }
     for (const children of Object.values(containmentTree)) {
@@ -1340,6 +1352,7 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
     standIns,
     valueFlows,
     runs,
+    absorbedRuns,
     analysis: {
       stuffRegistry: analysis.stuffRegistry,
       stuffProducers: {},

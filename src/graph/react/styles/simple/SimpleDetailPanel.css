@@ -347,6 +347,15 @@
   font-size: 15px;
   font-weight: 600;
 }
+/* The nodes a junction stands between, one per line. */
+.simple-detail-end-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
 /* ─── What a value's concept contains ──────────────────────────────────── */
 
