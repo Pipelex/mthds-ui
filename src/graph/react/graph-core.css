@@ -869,22 +869,30 @@ button.node-validation-badge {
 /* ─── A fold's rearrangement ───────────────────────────────────────────────
    While a fold or an unfold settles, in every style, the steps glide to their
    new places, the steps that appear fade in, and the arrows, which cannot
-   glide, fade back in once the steps have arrived. `FOLD_MOTION_MS` in
-   GraphViewer.tsx sets the class's lifetime and the view's own pan; a reader
+   glide, fade back in once the steps have arrived. The base duration is the
+   container's `--graph-fold-motion-ms`, which GraphViewer.tsx sets from
+   `FOLD_MOTION_MS`, the duration of the view's own move; the classes stay on
+   for `FOLD_MOTION_LIFETIME_MS`, by when the longest of these has ended. The
+   arrows' fade alternates between two identical animations, `--a` and `--b`,
+   so a fold landing while the last one still plays starts it over. A reader
    who asks for less motion gets the jump. */
 @media (prefers-reduced-motion: no-preference) {
   .graph-fold-motion .react-flow__node {
     transition:
-      transform 400ms ease,
-      width 400ms ease,
-      height 400ms ease;
+      transform var(--graph-fold-motion-ms, 400ms) ease,
+      width var(--graph-fold-motion-ms, 400ms) ease,
+      height var(--graph-fold-motion-ms, 400ms) ease;
   }
   .graph-fold-motion .react-flow__node.graph-node--entering {
-    animation: graph-node-enter 500ms ease both;
+    animation: graph-node-enter calc(var(--graph-fold-motion-ms, 400ms) * 1.25) ease both;
   }
-  .graph-fold-motion .react-flow__edges,
-  .graph-fold-motion .react-flow__edgelabel-renderer {
-    animation: graph-edges-enter 600ms ease both;
+  .graph-fold-motion--a .react-flow__edges,
+  .graph-fold-motion--a .react-flow__edgelabel-renderer {
+    animation: graph-edges-enter-a calc(var(--graph-fold-motion-ms, 400ms) * 1.5) ease both;
+  }
+  .graph-fold-motion--b .react-flow__edges,
+  .graph-fold-motion--b .react-flow__edgelabel-renderer {
+    animation: graph-edges-enter-b calc(var(--graph-fold-motion-ms, 400ms) * 1.5) ease both;
   }
 }
 @keyframes graph-node-enter {
@@ -896,7 +904,16 @@ button.node-validation-badge {
     opacity: 1;
   }
 }
-@keyframes graph-edges-enter {
+@keyframes graph-edges-enter-a {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes graph-edges-enter-b {
   0%,
   60% {
     opacity: 0;

@@ -132,6 +132,22 @@ const STILL_FLOW_PROPS = {
  */
 const FOLD_MOTION_MS = 400;
 
+/**
+ * How long the fold's classes stay on: the steps' glide (`FOLD_MOTION_MS`),
+ * the new steps' fade (1.25 times it) and the arrows' fade (1.5 times it) all
+ * end by then. `graph-core.css` reads the base duration from the container's
+ * `--graph-fold-motion-ms`, set from `FOLD_MOTION_MS`, so both stay in step.
+ */
+const FOLD_MOTION_LIFETIME_MS = FOLD_MOTION_MS * 1.5;
+
+/** The container style that hands `FOLD_MOTION_MS` to `graph-core.css`. */
+const FOLD_MOTION_STYLE = {
+  "--graph-fold-motion-ms": `${FOLD_MOTION_MS}ms`,
+} as React.CSSProperties;
+
+/** No fold's motion playing (0), or the phase of the one that is (1 or 2). */
+type FoldMotionPhase = 0 | 1 | 2;
+
 /** Whether the reader asked for less motion, in which case a fold jumps. */
 function prefersReducedMotion(): boolean {
   return (
@@ -696,13 +712,13 @@ function containerClassName(
     failed,
     relayoutFailed = false,
     valueArrows = false,
-    foldMotion = false,
+    foldMotion = 0,
   }: {
     interactive: boolean;
     failed: boolean;
     relayoutFailed?: boolean;
     valueArrows?: boolean;
-    foldMotion?: boolean;
+    foldMotion?: FoldMotionPhase;
   },
 ): string {
   return (
@@ -712,7 +728,9 @@ function containerClassName(
     (relayoutFailed ? " react-flow-container--relayout-failed" : "") +
     (valueArrows && interactive ? " react-flow-container--value-arrows" : "") +
     // While a fold's rearrangement plays (`FOLD_MOTION_MS`, `graph-core.css`).
-    (foldMotion && interactive ? " graph-fold-motion" : "")
+    (foldMotion !== 0 && interactive
+      ? ` graph-fold-motion graph-fold-motion--${foldMotion === 1 ? "a" : "b"}`
+      : "")
   );
 }
 
@@ -1047,8 +1065,10 @@ function GraphViewerCanvas(
   // (`foldViewport`); null for fold-all, expand-all and the reset to the
   // suggested folds, which re-frame the whole chart.
   const foldAnchorRef = React.useRef<string | null>(null);
-  // Set while a fold's rearrangement plays (`FOLD_MOTION_MS`).
-  const [foldMotion, setFoldMotion] = React.useState(false);
+  // Set while a fold's rearrangement plays (`FOLD_MOTION_LIFETIME_MS`): 0 when
+  // none plays, else 1 or 2, alternating with each fold so a fold landing
+  // while the last one still plays restarts the arrows' fade.
+  const [foldMotion, setFoldMotion] = React.useState<FoldMotionPhase>(0);
   const foldMotionTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   React.useEffect(
     () => () => {
@@ -1681,9 +1701,9 @@ function GraphViewerCanvas(
         const motion = interactiveRef.current && !prefersReducedMotion();
         const nextNodes = decorateNodes(withControllers.nodes);
         if (motion) {
-          setFoldMotion(true);
+          setFoldMotion((phase) => (phase === 1 ? 2 : 1));
           if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
-          foldMotionTimerRef.current = setTimeout(() => setFoldMotion(false), FOLD_MOTION_MS * 1.5);
+          foldMotionTimerRef.current = setTimeout(() => setFoldMotion(0), FOLD_MOTION_LIFETIME_MS);
           setNodes((previous) => markEntering(previous, nextNodes));
         } else setNodes(nextNodes);
         setEdges(decorateEdges(withControllers.edges));
@@ -2043,7 +2063,7 @@ function GraphViewerCanvas(
         foldMotion,
       })}
       // A still error state takes the height of its message, not a drawing's.
-      style={interactive || failed ? undefined : { height: stillHeight }}
+      style={interactive ? FOLD_MOTION_STYLE : failed ? undefined : { height: stillHeight }}
       // A still drawing is inert: the flow's own settings reach only its node
       // wrappers, and a button drawn inside a node (a fold, "N steps inside",
       // a card's expander) would otherwise still take a click or the Tab key
