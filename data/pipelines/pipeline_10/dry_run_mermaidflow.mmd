@@ -1,49 +1,49 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_ce36846395["etl_pipeline"]
-        subgraph sg_n_67f69e5ad5["dual_process"]
-            subgraph sg_n_64dac42705["image_branch"]
-                n_1c61498412["caption_images"]
-                s_594bc0bd1b(["captioned<br/>ProcessedImage"]):::stuff
-                n_3ea8d41813["extract_images"]
-                s_0f74405e26(["described<br/>Text"]):::stuff
+    subgraph sg_n_20dcc05889["etl_pipeline"]
+        subgraph sg_n_d3faec7ebe["dual_process"]
+            subgraph sg_n_40cec85e78["image_branch"]
+                n_0c60d701f1["caption_images"]
+                s_e98b49f898(["captioned<br/>ProcessedImage"]):::stuff
+                n_f37fe6151c["extract_images"]
+                s_87c135fdb9(["described<br/>Text"]):::stuff
             end
-            subgraph sg_n_be407a0b17["text_branch"]
-                n_e40516901e["clean_text"]
-                s_27605eb44c(["clean_text<br/>CleanText"]):::stuff
-                n_4da72ac8bb["enrich_text"]
-                s_289acf94e2(["enriched<br/>EnrichedText"]):::stuff
+            subgraph sg_n_a9a023323f["text_branch"]
+                n_07a1436625["clean_text"]
+                s_30ebbd01d5(["clean_text<br/>CleanText"]):::stuff
+                n_2ae3970dcc["enrich_text"]
+                s_6e250757c4(["enriched<br/>EnrichedText"]):::stuff
             end
-            s_d5449a8d5e(["processed_parts<br/>Composite"]):::stuff
+            s_aa13e1ff69(["processed_parts<br/>Composite"]):::stuff
         end
-        n_66e8235cd3["combine_results"]
-        s_f1da4479dd(["processed<br/>ProcessedContent"]):::stuff
-        n_ad72d467a9["extract_content"]
-        s_e83e89f0f7(["pages<br/>Page#91;#93;"]):::stuff
+        n_e548f09628["combine_results"]
+        s_6a0d2586f3(["processed<br/>ProcessedContent"]):::stuff
+        n_d0d8a5ac5b["extract_content"]
+        s_32a5fb0cc6(["pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_1921b75ac9(["document<br/>Document"]):::stuff
+    s_30da37f971(["document<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_3ea8d41813 --> s_0f74405e26
-    n_4da72ac8bb --> s_289acf94e2
-    n_1c61498412 --> s_594bc0bd1b
-    n_e40516901e --> s_27605eb44c
-    n_66e8235cd3 --> s_f1da4479dd
-    n_ad72d467a9 --> s_e83e89f0f7
-    s_0f74405e26 --> n_1c61498412
-    s_1921b75ac9 --> n_ad72d467a9
-    s_289acf94e2 --> n_66e8235cd3
-    s_594bc0bd1b --> n_66e8235cd3
-    s_27605eb44c --> n_4da72ac8bb
-    s_e83e89f0f7 --> n_e40516901e
-    s_e83e89f0f7 --> n_3ea8d41813
+    n_0c60d701f1 --> s_e98b49f898
+    n_d0d8a5ac5b --> s_32a5fb0cc6
+    n_07a1436625 --> s_30ebbd01d5
+    n_f37fe6151c --> s_87c135fdb9
+    n_e548f09628 --> s_6a0d2586f3
+    n_2ae3970dcc --> s_6e250757c4
+    s_e98b49f898 --> n_e548f09628
+    s_32a5fb0cc6 --> n_07a1436625
+    s_32a5fb0cc6 --> n_f37fe6151c
+    s_30ebbd01d5 --> n_2ae3970dcc
+    s_30da37f971 --> n_d0d8a5ac5b
+    s_87c135fdb9 --> n_0c60d701f1
+    s_6e250757c4 --> n_e548f09628
 
     %% Parallel combine edges: branch outputs → combined output
-    s_289acf94e2 -.-> s_d5449a8d5e
-    s_594bc0bd1b -.-> s_d5449a8d5e
+    s_6e250757c4 -.-> s_aa13e1ff69
+    s_e98b49f898 -.-> s_aa13e1ff69
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -51,7 +51,7 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_64dac42705 fill:#fffde6
-    style sg_n_67f69e5ad5 fill:#e6ffe6
-    style sg_n_be407a0b17 fill:#fffde6
-    style sg_n_ce36846395 fill:#e6f3ff
+    style sg_n_20dcc05889 fill:#e6f3ff
+    style sg_n_40cec85e78 fill:#fffde6
+    style sg_n_a9a023323f fill:#fffde6
+    style sg_n_d3faec7ebe fill:#e6ffe6

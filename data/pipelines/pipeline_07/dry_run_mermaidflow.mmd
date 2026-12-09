@@ -1,29 +1,29 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_c1ef1b5895["translate_pipeline"]
-        subgraph sg_n_46e4a97b9f["route_translation"]
-            n_d22347252e["passthrough"]
-            n_938f04a6cc["translate_french"]
-            n_542d0141dc["translate_other"]
-            s_915a53e369(["translated<br/>TranslatedText"]):::stuff
+    subgraph sg_n_7d41778fc5["translate_pipeline"]
+        subgraph sg_n_ef17891946["route_translation"]
+            n_ce55051382["passthrough"]
+            n_20e8b6102b["translate_french"]
+            n_92e4363506["translate_other"]
+            s_5df1c4c527(["translated<br/>TranslatedText"]):::stuff
         end
-        n_a1147308bb["detect_language"]
-        s_a806b68d5d(["classified<br/>ClassifiedText"]):::stuff
+        n_78584423c2["detect_language"]
+        s_7fbc49fd7c(["classified<br/>ClassifiedText"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_95a7124114(["text<br/>Text"]):::stuff
+    s_fc8b6684a6(["text<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_a1147308bb --> s_a806b68d5d
-    n_d22347252e --> s_915a53e369
-    n_938f04a6cc --> s_915a53e369
-    n_542d0141dc --> s_915a53e369
-    s_a806b68d5d --> n_d22347252e
-    s_a806b68d5d --> n_938f04a6cc
-    s_a806b68d5d --> n_542d0141dc
-    s_95a7124114 --> n_a1147308bb
+    n_78584423c2 --> s_7fbc49fd7c
+    n_ce55051382 --> s_5df1c4c527
+    n_20e8b6102b --> s_5df1c4c527
+    n_92e4363506 --> s_5df1c4c527
+    s_7fbc49fd7c --> n_ce55051382
+    s_7fbc49fd7c --> n_20e8b6102b
+    s_7fbc49fd7c --> n_92e4363506
+    s_fc8b6684a6 --> n_78584423c2
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -31,5 +31,5 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_46e4a97b9f fill:#e6ffe6
-    style sg_n_c1ef1b5895 fill:#e6f3ff
+    style sg_n_7d41778fc5 fill:#e6f3ff
+    style sg_n_ef17891946 fill:#e6ffe6

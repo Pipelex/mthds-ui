@@ -1,6 +1,6 @@
 {
-  "graph_id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9",
-  "created_at": "2026-12-09T19:33:59.892107Z",
+  "graph_id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29",
+  "created_at": "2026-12-09T21:13:00.764171Z",
   "pipeline_ref": {
     "domain": "report_generation",
     "main_pipe": "multi_format_report",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_0",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
       "path": "report_generation.multi_format_report",
       "kind": "controller",
       "pipe_code": "multi_format_report",
@@ -19,9 +19,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.892107Z",
-        "ended_at": "2026-12-09T19:33:59.909803Z",
-        "duration": 0.017696
+        "started_at": "2026-12-09T21:13:00.764171Z",
+        "ended_at": "2026-12-09T21:13:00.781596Z",
+        "duration": 0.017425
       },
       "io": {
         "inputs": [
@@ -31,7 +31,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JhLUt",
+            "digest": "4BEH4",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -44,7 +44,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ChCDp",
+            "digest": "ZZfQK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_1",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
       "path": "report_generation.multi_format_report/step_1",
       "kind": "operator",
       "pipe_code": "analyze_data",
@@ -98,9 +98,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.893381Z",
-        "ended_at": "2026-12-09T19:33:59.895990Z",
-        "duration": 0.002609
+        "started_at": "2026-12-09T21:13:00.765504Z",
+        "ended_at": "2026-12-09T21:13:00.768018Z",
+        "duration": 0.002514
       },
       "io": {
         "inputs": [
@@ -110,7 +110,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JhLUt",
+            "digest": "4BEH4",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -123,7 +123,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n6mi2",
+            "digest": "FvEYM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -175,12 +175,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Analyze the following data and extract key insights:\n\n<data>\nZzmaQSURJnKDwxHXrvVc\n</data>",
+        "rendered_user_prompt": "Analyze the following data and extract key insights:\n\n<data>\nNVklJaPCSuHEMDgHlBst\n</data>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "path": "report_generation.multi_format_report/step_2",
       "kind": "controller",
       "pipe_code": "generate_outputs",
@@ -191,9 +191,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.896154Z",
-        "ended_at": "2026-12-09T19:33:59.906632Z",
-        "duration": 0.010478
+        "started_at": "2026-12-09T21:13:00.768155Z",
+        "ended_at": "2026-12-09T21:13:00.777908Z",
+        "duration": 0.009753
       },
       "io": {
         "inputs": [
@@ -203,7 +203,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n6mi2",
+            "digest": "FvEYM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -216,7 +216,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VdJSW",
+            "digest": "2FG6d",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -227,7 +227,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "fprWf",
+            "digest": "bDzTk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -238,7 +238,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YMJzB",
+            "digest": "GKP84",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -249,7 +249,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ncNSb",
+            "digest": "cN63f",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -294,7 +294,7 @@
       }
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_3",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
       "path": "report_generation.multi_format_report/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "generate_chart",
@@ -305,9 +305,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.897296Z",
-        "ended_at": "2026-12-09T19:33:59.900888Z",
-        "duration": 0.003592
+        "started_at": "2026-12-09T21:13:00.769332Z",
+        "ended_at": "2026-12-09T21:13:00.771452Z",
+        "duration": 0.00212
       },
       "io": {
         "inputs": [
@@ -317,7 +317,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n6mi2",
+            "digest": "FvEYM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -330,7 +330,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VdJSW",
+            "digest": "2FG6d",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -382,12 +382,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nZzmaQSURJnKDwxHXrvVc\n</data>\n    \n</insight>",
+        "rendered_user_prompt": "Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nNVklJaPCSuHEMDgHlBst\n</data>\n    \n</insight>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_4",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
       "path": "report_generation.multi_format_report/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "generate_table",
@@ -398,9 +398,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.900959Z",
-        "ended_at": "2026-12-09T19:33:59.906222Z",
-        "duration": 0.005263
+        "started_at": "2026-12-09T21:13:00.771523Z",
+        "ended_at": "2026-12-09T21:13:00.777479Z",
+        "duration": 0.005956
       },
       "io": {
         "inputs": [
@@ -410,7 +410,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n6mi2",
+            "digest": "FvEYM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -423,7 +423,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "fprWf",
+            "digest": "bDzTk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -475,12 +475,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Create a structured data table summarizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nZzmaQSURJnKDwxHXrvVc\n</data>\n    \n</insight>\n\n---\nThe instance we want to generate will be for the following class:\nclass report_generation__TableData(JSONContent):\n    \"\"\"Structured table data\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Create a structured data table summarizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nNVklJaPCSuHEMDgHlBst\n</data>\n    \n</insight>\n\n---\nThe instance we want to generate will be for the following class:\nclass report_generation__TableData(JSONContent):\n    \"\"\"Structured table data\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_5",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
       "path": "report_generation.multi_format_report/step_2/branch_3",
       "kind": "operator",
       "pipe_code": "write_narrative",
@@ -491,9 +491,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.903353Z",
-        "ended_at": "2026-12-09T19:33:59.905728Z",
-        "duration": 0.002375
+        "started_at": "2026-12-09T21:13:00.774380Z",
+        "ended_at": "2026-12-09T21:13:00.776943Z",
+        "duration": 0.002563
       },
       "io": {
         "inputs": [
@@ -503,7 +503,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n6mi2",
+            "digest": "FvEYM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -516,7 +516,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YMJzB",
+            "digest": "GKP84",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -568,12 +568,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nZzmaQSURJnKDwxHXrvVc\n</data>\n    \n</insight>",
+        "rendered_user_prompt": "Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nNVklJaPCSuHEMDgHlBst\n</data>\n    \n</insight>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "path": "report_generation.multi_format_report/step_3",
       "kind": "operator",
       "pipe_code": "assemble_report",
@@ -584,9 +584,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:59.907036Z",
-        "ended_at": "2026-12-09T19:33:59.909514Z",
-        "duration": 0.002478
+        "started_at": "2026-12-09T21:13:00.778397Z",
+        "ended_at": "2026-12-09T21:13:00.781260Z",
+        "duration": 0.002863
       },
       "io": {
         "inputs": [
@@ -596,7 +596,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VdJSW",
+            "digest": "2FG6d",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -607,7 +607,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "fprWf",
+            "digest": "bDzTk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -618,7 +618,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YMJzB",
+            "digest": "GKP84",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -631,7 +631,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ChCDp",
+            "digest": "ZZfQK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -662,15 +662,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Data Report\n\n## Narrative\n<narrative>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    \n</narrative>\n\n## Data Table\n<table_data>\n{\n    \"WxLAnNVhIxdbavGHHrHq\": \"cf\"\n}\n</table_data>\n\n## Chart\n<chart_spec>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    \n</chart_spec>"
+        "rendered_text": "# Data Report\n\n## Narrative\n<narrative>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    \n</narrative>\n\n## Data Table\n<table_data>\n{\n    \"HPMKGWhWVnghqqAZwUeq\": \"c7ba4c\"\n}\n</table_data>\n\n## Chart\n<chart_spec>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    \n</chart_spec>"
       }
     }
   ],
   "edges": [
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:edge_0",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_0",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_1",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_0",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -679,9 +679,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:edge_1",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_0",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_1",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -690,9 +690,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:edge_2",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_3",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_2",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -701,9 +701,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:edge_3",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_4",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_3",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -712,9 +712,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:edge_4",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_5",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_4",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -723,9 +723,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:edge_5",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_0",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_5",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -734,9 +734,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_0",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_1",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_0",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -745,9 +745,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_1",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_1",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_3",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_1",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -756,9 +756,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_2",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_1",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_4",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_2",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -767,9 +767,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_3",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_1",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_5",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_3",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -778,9 +778,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_4",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_4",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "data",
       "optional": false,
       "label": "chart_spec",
@@ -789,9 +789,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_5",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_5",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "data",
       "optional": false,
       "label": "table_data",
@@ -800,9 +800,9 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_6",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_6",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "data",
       "optional": false,
       "label": "narrative",
@@ -811,36 +811,36 @@
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_7",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_3",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_7",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "VdJSW",
-      "target_stuff_digest": "ncNSb",
+      "source_stuff_digest": "2FG6d",
+      "target_stuff_digest": "cN63f",
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_8",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_4",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_8",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "fprWf",
-      "target_stuff_digest": "ncNSb",
+      "source_stuff_digest": "bDzTk",
+      "target_stuff_digest": "cN63f",
       "meta": {}
     },
     {
-      "id": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:asm_edge_9",
-      "source": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_5",
-      "target": "c9109f2d-406f-48dd-af21-ab3565e0f1f9:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_9",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "YMJzB",
-      "target_stuff_digest": "ncNSb",
+      "source_stuff_digest": "GKP84",
+      "target_stuff_digest": "cN63f",
       "meta": {}
     }
   ],
@@ -1813,38 +1813,38 @@
     }
   },
   "stuff_data": {
-    "JhLUt": {
-      "text": "ZzmaQSURJnKDwxHXrvVc"
+    "4BEH4": {
+      "text": "NVklJaPCSuHEMDgHlBst"
     },
-    "n6mi2": {
-      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nZzmaQSURJnKDwxHXrvVc\n</data>\n    "
+    "FvEYM": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n<data>\nNVklJaPCSuHEMDgHlBst\n</data>\n    "
     },
-    "VdJSW": {
+    "2FG6d": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    "
     },
-    "YMJzB": {
+    "GKP84": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    "
     },
-    "fprWf": {
+    "bDzTk": {
       "json_obj": {
-        "WxLAnNVhIxdbavGHHrHq": "cf"
+        "HPMKGWhWVnghqqAZwUeq": "c7ba4c"
       }
     },
-    "ncNSb": {
+    "cN63f": {
       "chart_spec": {
         "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    "
       },
       "table_data": {
         "json_obj": {
-          "WxLAnNVhIxdbavGHHrHq": "cf"
+          "HPMKGWhWVnghqqAZwUeq": "c7ba4c"
         }
       },
       "narrative": {
         "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    "
       }
     },
-    "ChCDp": {
-      "text": "# Data Report\n\n## Narrative\n<narrative>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    \n</narrative>\n\n## Data Table\n<table_data>\n{\n    \"WxLAnNVhIxdbavGHHrHq\": \"cf\"\n}\n</table_data>\n\n## Chart\n<chart_spec>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    \n</chart_spec>"
+    "ZZfQK": {
+      "text": "# Data Report\n\n## Narrative\n<narrative>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    \n</narrative>\n\n## Data Table\n<table_data>\n{\n    \"HPMKGWhWVnghqqAZwUeq\": \"c7ba4c\"\n}\n</table_data>\n\n## Chart\n<chart_spec>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n<insight>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    \n</chart_spec>"
     }
   }
 }

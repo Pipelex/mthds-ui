@@ -1,6 +1,6 @@
 {
-  "graph_id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b",
-  "created_at": "2026-12-09T19:36:04.418416Z",
+  "graph_id": "72cd417a-d9a9-4932-8844-1e208cfda67a",
+  "created_at": "2026-12-09T21:15:27.218459Z",
   "pipeline_ref": {
     "domain": "door_notice",
     "main_pipe": "write_and_print_notice",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_0",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_0",
       "path": "door_notice.write_and_print_notice",
       "kind": "controller",
       "pipe_code": "write_and_print_notice",
@@ -19,9 +19,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:04.418416Z",
-        "ended_at": "2026-12-09T19:36:04.429581Z",
-        "duration": 0.011165
+        "started_at": "2026-12-09T21:15:27.218459Z",
+        "ended_at": "2026-12-09T21:15:27.228498Z",
+        "duration": 0.010039
       },
       "io": {
         "inputs": [
@@ -31,7 +31,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "DJBbi",
+            "digest": "aZHRj",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -42,7 +42,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ctpNK",
+            "digest": "jT6oA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -55,7 +55,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "XbNQu",
+            "digest": "gnvDS",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_1",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_1",
       "path": "door_notice.write_and_print_notice/step_1",
       "kind": "operator",
       "pipe_code": "write_notice",
@@ -109,9 +109,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:04.420075Z",
-        "ended_at": "2026-12-09T19:36:04.424753Z",
-        "duration": 0.004678
+        "started_at": "2026-12-09T21:15:27.220197Z",
+        "ended_at": "2026-12-09T21:15:27.225878Z",
+        "duration": 0.005681
       },
       "io": {
         "inputs": [
@@ -121,7 +121,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "DJBbi",
+            "digest": "aZHRj",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -132,7 +132,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ctpNK",
+            "digest": "jT6oA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -145,7 +145,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "76Hzw",
+            "digest": "kmBA9",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -197,12 +197,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "A shop wants a notice for its door. Sort its opening hours into the weekdays and the weekend, and add one short friendly sentence for passers-by.\n\nThe shop's name: HgKLlCKAJBvgDoQQMuiN\n\nIts hours, as the owner wrote them:\n<hours>\nwcRFqqvlXIEpLOrqjgoU\n</hours>\n\n---\nThe instance we want to generate will be for the following class:\nclass door_notice__OpeningNotice(StructuredContent):\n    \"\"\"What a shop wants passers-by to know about its opening hours\"\"\"\n    shop_name: str  # The name painted above the shop's door\n    weekdays: str  # The opening hours from Monday to Friday\n    weekend: str  # The opening hours on Saturday and Sunday\n    note: str  # One short friendly sentence for passers-by\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "A shop wants a notice for its door. Sort its opening hours into the weekdays and the weekend, and add one short friendly sentence for passers-by.\n\nThe shop's name: lOAMTVuzjSXxiCKmoSCH\n\nIts hours, as the owner wrote them:\n<hours>\nvSObulyCoFUuqttHWFlv\n</hours>\n\n---\nThe instance we want to generate will be for the following class:\nclass door_notice__OpeningNotice(StructuredContent):\n    \"\"\"What a shop wants passers-by to know about its opening hours\"\"\"\n    shop_name: str  # The name painted above the shop's door\n    weekdays: str  # The opening hours from Monday to Friday\n    weekend: str  # The opening hours on Saturday and Sunday\n    note: str  # One short friendly sentence for passers-by\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_2",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_2",
       "path": "door_notice.write_and_print_notice/step_2",
       "kind": "operator",
       "pipe_code": "print_notice",
@@ -213,9 +213,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:04.425150Z",
-        "ended_at": "2026-12-09T19:36:04.429226Z",
-        "duration": 0.004076
+        "started_at": "2026-12-09T21:15:27.226225Z",
+        "ended_at": "2026-12-09T21:15:27.228133Z",
+        "duration": 0.001908
       },
       "io": {
         "inputs": [
@@ -225,7 +225,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "76Hzw",
+            "digest": "kmBA9",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -238,7 +238,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "XbNQu",
+            "digest": "gnvDS",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -278,16 +278,16 @@
         "cells": null,
         "sheet_range": null,
         "resolved_model": "reportlab-pdf",
-        "filename": "notice-DHActaZSJtLAZTeQuHsH.pdf",
+        "filename": "notice-DCmmMXcuFPZpBFCRQhPe.pdf",
         "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo="
       }
     }
   ],
   "edges": [
     {
-      "id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:edge_0",
-      "source": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_0",
-      "target": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_1",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:edge_0",
+      "source": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_0",
+      "target": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -296,9 +296,9 @@
       "meta": {}
     },
     {
-      "id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:edge_1",
-      "source": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_0",
-      "target": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_2",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:edge_1",
+      "source": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_0",
+      "target": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -307,9 +307,9 @@
       "meta": {}
     },
     {
-      "id": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:asm_edge_0",
-      "source": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_1",
-      "target": "b7b44367-5faf-4fc8-9f29-e0b76c176e5b:node_2",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:asm_edge_0",
+      "source": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_1",
+      "target": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_2",
       "kind": "data",
       "optional": false,
       "label": "notice",
@@ -777,23 +777,23 @@
     }
   },
   "stuff_data": {
-    "DJBbi": {
-      "text": "HgKLlCKAJBvgDoQQMuiN"
+    "aZHRj": {
+      "text": "lOAMTVuzjSXxiCKmoSCH"
     },
-    "ctpNK": {
-      "text": "wcRFqqvlXIEpLOrqjgoU"
+    "jT6oA": {
+      "text": "vSObulyCoFUuqttHWFlv"
     },
-    "76Hzw": {
-      "shop_name": "DHActaZSJtLAZTeQuHsH",
-      "weekdays": "EoKndPNejcDPNBnupKbj",
-      "weekend": "tSXymBSfiSSatcGjmJHy",
-      "note": "VxzBwRJxFuGeaqgTjjDe"
+    "kmBA9": {
+      "shop_name": "DCmmMXcuFPZpBFCRQhPe",
+      "weekdays": "JbuFtxOSzopvFflGYgRZ",
+      "weekend": "QIMEJhnqbvPoBUVyInQN",
+      "note": "DcGoVnbcZzClsmEwsTUT"
     },
-    "XbNQu": {
+    "gnvDS": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
       "public_url": null,
       "mime_type": "application/pdf",
-      "filename": "notice-DHActaZSJtLAZTeQuHsH.pdf",
+      "filename": "notice-DCmmMXcuFPZpBFCRQhPe.pdf",
       "title": null,
       "snippet": null
     }

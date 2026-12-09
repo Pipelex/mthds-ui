@@ -1,6 +1,6 @@
 {
-  "graph_id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0",
-  "created_at": "2026-12-09T19:33:41.845320Z",
+  "graph_id": "7e6a6403-184d-4910-a873-56673fec503b",
+  "created_at": "2026-12-09T21:12:40.398591Z",
   "pipeline_ref": {
     "domain": "document_analysis",
     "main_pipe": "extract_and_analyze",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_0",
+      "id": "7e6a6403-184d-4910-a873-56673fec503b:node_0",
       "path": "document_analysis.extract_and_analyze",
       "kind": "controller",
       "pipe_code": "extract_and_analyze",
@@ -19,19 +19,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:41.845320Z",
-        "ended_at": "2026-12-09T19:33:41.853742Z",
-        "duration": 0.008422
+        "started_at": "2026-12-09T21:12:40.398591Z",
+        "ended_at": "2026-12-09T21:12:40.413418Z",
+        "duration": 0.014827
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "BkYRjyFeoQycZtZcsWnK",
+            "content_type": "RinFQFnloWVAGdUDmKgi",
             "preview": null,
             "size": null,
-            "digest": "fBvtj",
+            "digest": "AhEuo",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -44,7 +44,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "W6juJ",
+            "digest": "VA3Dd",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_1",
+      "id": "7e6a6403-184d-4910-a873-56673fec503b:node_1",
       "path": "document_analysis.extract_and_analyze/step_1",
       "kind": "operator",
       "pipe_code": "extract_document",
@@ -98,19 +98,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:41.846504Z",
-        "ended_at": "2026-12-09T19:33:41.849478Z",
-        "duration": 0.002974
+        "started_at": "2026-12-09T21:12:40.402373Z",
+        "ended_at": "2026-12-09T21:12:40.406281Z",
+        "duration": 0.003908
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "BkYRjyFeoQycZtZcsWnK",
+            "content_type": "RinFQFnloWVAGdUDmKgi",
             "preview": null,
             "size": null,
-            "digest": "fBvtj",
+            "digest": "AhEuo",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -123,7 +123,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ihk3o",
+            "digest": "iWqqm",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -160,7 +160,7 @@
       }
     },
     {
-      "id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_2",
+      "id": "7e6a6403-184d-4910-a873-56673fec503b:node_2",
       "path": "document_analysis.extract_and_analyze/step_2",
       "kind": "operator",
       "pipe_code": "analyze_pages",
@@ -171,9 +171,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:41.849827Z",
-        "ended_at": "2026-12-09T19:33:41.853442Z",
-        "duration": 0.003615
+        "started_at": "2026-12-09T21:12:40.406563Z",
+        "ended_at": "2026-12-09T21:12:40.413021Z",
+        "duration": 0.006458
       },
       "io": {
         "inputs": [
@@ -183,7 +183,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ihk3o",
+            "digest": "iWqqm",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -196,7 +196,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "W6juJ",
+            "digest": "VA3Dd",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -255,9 +255,9 @@
   ],
   "edges": [
     {
-      "id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:edge_0",
-      "source": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_0",
-      "target": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_1",
+      "id": "7e6a6403-184d-4910-a873-56673fec503b:edge_0",
+      "source": "7e6a6403-184d-4910-a873-56673fec503b:node_0",
+      "target": "7e6a6403-184d-4910-a873-56673fec503b:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -266,9 +266,9 @@
       "meta": {}
     },
     {
-      "id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:edge_1",
-      "source": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_0",
-      "target": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_2",
+      "id": "7e6a6403-184d-4910-a873-56673fec503b:edge_1",
+      "source": "7e6a6403-184d-4910-a873-56673fec503b:node_0",
+      "target": "7e6a6403-184d-4910-a873-56673fec503b:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -277,9 +277,9 @@
       "meta": {}
     },
     {
-      "id": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:asm_edge_0",
-      "source": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_1",
-      "target": "e67a17b7-9fca-4c6a-a96f-4e12f5dcf2a0:node_2",
+      "id": "7e6a6403-184d-4910-a873-56673fec503b:asm_edge_0",
+      "source": "7e6a6403-184d-4910-a873-56673fec503b:node_1",
+      "target": "7e6a6403-184d-4910-a873-56673fec503b:node_2",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -950,15 +950,15 @@
     }
   },
   "stuff_data": {
-    "fBvtj": {
+    "AhEuo": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "QxRLYZBMohweWmZQBcia",
-      "mime_type": "BkYRjyFeoQycZtZcsWnK",
-      "filename": "caeTILVGSFuRPKYThHYR",
-      "title": "OknBkHwpSgwSIffUiAWi",
-      "snippet": "uzIFuuztVNzEaJNPmtmW"
+      "public_url": "QoSShVGNZyPSQTSmgTYT",
+      "mime_type": "RinFQFnloWVAGdUDmKgi",
+      "filename": "CYuWYfCChLnhiiitZTYR",
+      "title": "zcAXQrzMhRePfyYnUjNV",
+      "snippet": "ThpGcIiGVXPKykfsxGcn"
     },
-    "ihk3o": {
+    "iWqqm": {
       "items": [
         {
           "text_and_images": {
@@ -1002,7 +1002,7 @@
         }
       ]
     },
-    "W6juJ": {
+    "VA3Dd": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document pages and provide a detailed analysis:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY \n    "
     }
   }

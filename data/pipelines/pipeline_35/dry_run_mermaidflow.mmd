@@ -1,23 +1,23 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_dc8d6bc38e["write_and_print_notice"]
-        n_8279d0cbef["print_notice"]
-        s_9f1e05cc7c(["printed_notice<br/>PrintedNotice"]):::stuff
-        n_f5f16768b9["write_notice"]
-        s_baaacdc350(["notice<br/>OpeningNotice"]):::stuff
+    subgraph sg_n_c3bbc80428["write_and_print_notice"]
+        n_aca8a6bb28["print_notice"]
+        s_ba9500cf17(["printed_notice<br/>PrintedNotice"]):::stuff
+        n_5def8b002c["write_notice"]
+        s_2bcf48012e(["notice<br/>OpeningNotice"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_300bd9228a(["hours<br/>Text"]):::stuff
-    s_f3add5b418(["shop_name<br/>Text"]):::stuff
+    s_8450485634(["hours<br/>Text"]):::stuff
+    s_116fc2f271(["shop_name<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_f5f16768b9 --> s_baaacdc350
-    n_8279d0cbef --> s_9f1e05cc7c
-    s_baaacdc350 --> n_8279d0cbef
-    s_f3add5b418 --> n_f5f16768b9
-    s_300bd9228a --> n_f5f16768b9
+    n_aca8a6bb28 --> s_ba9500cf17
+    n_5def8b002c --> s_2bcf48012e
+    s_116fc2f271 --> n_5def8b002c
+    s_8450485634 --> n_5def8b002c
+    s_2bcf48012e --> n_aca8a6bb28
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -25,4 +25,4 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_dc8d6bc38e fill:#e6f3ff
+    style sg_n_c3bbc80428 fill:#e6f3ff

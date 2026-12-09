@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "84488f51-438d-43f7-b693-f9ed4a37f536",
-  "created_at": "2026-12-09T19:34:48.804329Z",
+  "graph_id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff",
+  "created_at": "2026-12-09T21:13:53.012540Z",
   "pipeline_ref": {
     "domain": "image_catalog",
     "main_pipe": "image_pipeline",
@@ -28,7 +28,7 @@
   },
   "nodes": [
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_0",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_0",
       "path": "image_catalog.image_pipeline",
       "kind": "controller",
       "pipe_code": "image_pipeline",
@@ -39,29 +39,29 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:48.804329Z",
-        "ended_at": "2026-12-09T19:34:48.821351Z",
-        "duration": 0.017022
+        "started_at": "2026-12-09T21:13:53.012540Z",
+        "ended_at": "2026-12-09T21:13:53.028556Z",
+        "duration": 0.016016
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "OpczVUPoOldpEyUnQoLK",
+            "content_type": "WaZBdVyHPRVEVADrkyss",
             "preview": null,
             "size": null,
-            "digest": "V2R6L",
+            "digest": "fA24M",
             "data": {
               "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "jKMPgONOUmBxpSXZyeUd",
-              "source_prompt": "yEqcJtSgaiNIOBwOACda",
-              "source_negative_prompt": "DeoWJIRyhlBygIeEnEjl",
-              "caption": "BdTRnwXTtlGMxqyuGCTn",
-              "mime_type": "OpczVUPoOldpEyUnQoLK",
+              "public_url": "JNmDsLPbEhDaSwGIgxac",
+              "source_prompt": "ELaqdlleyRDUDVSBKsji",
+              "source_negative_prompt": "bfyblQydtpxWRYNdHLkd",
+              "caption": "fzlJxZhcVLNQrVVxiTTy",
+              "mime_type": "WaZBdVyHPRVEVADrkyss",
               "width": 3,
-              "height": 6,
-              "filename": "DPjdbIMtmFDPyotadEUz"
+              "height": 3,
+              "filename": "JckhNbmaYohfaKvwbCHG"
             },
             "multiplicity": null,
             "extra": {}
@@ -74,9 +74,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5rt4N",
+            "digest": "T3fyV",
             "data": {
-              "text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"DtflZpEopDpFDNjputBs\": \"66bb\"\n}\n\u003c/tags>"
+              "text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nfzlJxZhcVLNQrVVxiTTy\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"ZxDtDeeSVTForredYFJv\": \"3\"\n}\n\u003c/tags>"
             },
             "multiplicity": null,
             "extra": {}
@@ -119,7 +119,7 @@
       }
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
       "path": "image_catalog.image_pipeline/step_1",
       "kind": "controller",
       "pipe_code": "parallel_analyze",
@@ -130,19 +130,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:48.805581Z",
-        "ended_at": "2026-12-09T19:34:48.818651Z",
-        "duration": 0.01307
+        "started_at": "2026-12-09T21:13:53.013838Z",
+        "ended_at": "2026-12-09T21:13:53.025592Z",
+        "duration": 0.011754
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "OpczVUPoOldpEyUnQoLK",
+            "content_type": "WaZBdVyHPRVEVADrkyss",
             "preview": null,
             "size": null,
-            "digest": "V2R6L",
+            "digest": "fA24M",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -155,9 +155,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Foiyq",
+            "digest": "GGbvn",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nfzlJxZhcVLNQrVVxiTTy\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -168,10 +168,10 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "neCqq",
+            "digest": "nkGpq",
             "data": {
               "json_obj": {
-                "DtflZpEopDpFDNjputBs": "66bb"
+                "ZxDtDeeSVTForredYFJv": "3"
               }
             },
             "multiplicity": null,
@@ -183,7 +183,7 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "GfVR9",
+            "digest": "2Arf6",
             "data": {
               "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
               "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
@@ -204,14 +204,14 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "kx4az",
+            "digest": "49YN2",
             "data": {
               "description": {
-                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    "
+                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nfzlJxZhcVLNQrVVxiTTy\n    "
               },
               "tags": {
                 "json_obj": {
-                  "DtflZpEopDpFDNjputBs": "66bb"
+                  "ZxDtDeeSVTForredYFJv": "3"
                 }
               },
               "thumbnail": {
@@ -269,7 +269,7 @@
       }
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_2",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_2",
       "path": "image_catalog.image_pipeline/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "describe_image",
@@ -280,19 +280,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:48.807183Z",
-        "ended_at": "2026-12-09T19:34:48.810397Z",
-        "duration": 0.003214
+        "started_at": "2026-12-09T21:13:53.015137Z",
+        "ended_at": "2026-12-09T21:13:53.019103Z",
+        "duration": 0.003966
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "OpczVUPoOldpEyUnQoLK",
+            "content_type": "WaZBdVyHPRVEVADrkyss",
             "preview": null,
             "size": null,
-            "digest": "V2R6L",
+            "digest": "fA24M",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -305,7 +305,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Foiyq",
+            "digest": "GGbvn",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -357,12 +357,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn",
+        "rendered_user_prompt": "Describe this image in detail:\n\nfzlJxZhcVLNQrVVxiTTy",
         "structuring_path": "text"
       }
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_3",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_3",
       "path": "image_catalog.image_pipeline/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "classify_image",
@@ -373,19 +373,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:48.810495Z",
-        "ended_at": "2026-12-09T19:34:48.818215Z",
-        "duration": 0.00772
+        "started_at": "2026-12-09T21:13:53.019185Z",
+        "ended_at": "2026-12-09T21:13:53.025135Z",
+        "duration": 0.00595
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "OpczVUPoOldpEyUnQoLK",
+            "content_type": "WaZBdVyHPRVEVADrkyss",
             "preview": null,
             "size": null,
-            "digest": "V2R6L",
+            "digest": "fA24M",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -398,7 +398,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "neCqq",
+            "digest": "nkGpq",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -450,12 +450,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Classify this image with relevant tags:\n\nBdTRnwXTtlGMxqyuGCTn\n\n---\nThe instance we want to generate will be for the following class:\nclass image_catalog__TagList(JSONContent):\n    \"\"\"List of classification tags\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Classify this image with relevant tags:\n\nfzlJxZhcVLNQrVVxiTTy\n\n---\nThe instance we want to generate will be for the following class:\nclass image_catalog__TagList(JSONContent):\n    \"\"\"List of classification tags\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_4",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_4",
       "path": "image_catalog.image_pipeline/step_1/branch_3",
       "kind": "operator",
       "pipe_code": "generate_thumbnail",
@@ -466,19 +466,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:48.815009Z",
-        "ended_at": "2026-12-09T19:34:48.817637Z",
-        "duration": 0.002628
+        "started_at": "2026-12-09T21:13:53.022028Z",
+        "ended_at": "2026-12-09T21:13:53.024559Z",
+        "duration": 0.002531
       },
       "io": {
         "inputs": [
           {
             "name": "image",
             "concept": "Image",
-            "content_type": "OpczVUPoOldpEyUnQoLK",
+            "content_type": "WaZBdVyHPRVEVADrkyss",
             "preview": null,
             "size": null,
-            "digest": "V2R6L",
+            "digest": "fA24M",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -491,7 +491,7 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "GfVR9",
+            "digest": "2Arf6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -529,7 +529,7 @@
       }
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_5",
       "path": "image_catalog.image_pipeline/step_2",
       "kind": "operator",
       "pipe_code": "build_catalog",
@@ -540,9 +540,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:48.819047Z",
-        "ended_at": "2026-12-09T19:34:48.821074Z",
-        "duration": 0.002027
+        "started_at": "2026-12-09T21:13:53.025982Z",
+        "ended_at": "2026-12-09T21:13:53.028236Z",
+        "duration": 0.002254
       },
       "io": {
         "inputs": [
@@ -552,7 +552,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Foiyq",
+            "digest": "GGbvn",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -563,7 +563,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "neCqq",
+            "digest": "nkGpq",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -576,7 +576,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5rt4N",
+            "digest": "T3fyV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -607,15 +607,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nBdTRnwXTtlGMxqyuGCTn\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"DtflZpEopDpFDNjputBs\": \"66bb\"\n}\n\u003c/tags>"
+        "rendered_text": "## Catalog Entry\n\n### Description\n\u003cdescription>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Describe this image in detail:\n\nfzlJxZhcVLNQrVVxiTTy\n    \n\u003c/description>\n\n### Tags\n\u003ctags>\n{\n    \"ZxDtDeeSVTForredYFJv\": \"3\"\n}\n\u003c/tags>"
       }
     }
   ],
   "edges": [
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_0",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_0",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:edge_0",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_0",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -624,9 +624,9 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_1",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_2",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:edge_1",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -635,9 +635,9 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_2",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_3",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:edge_2",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -646,9 +646,9 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_3",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_4",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:edge_3",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -657,9 +657,9 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:edge_4",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_0",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:edge_4",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_0",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -668,9 +668,9 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_0",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:asm_edge_0",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_5",
       "kind": "data",
       "optional": false,
       "label": "description",
@@ -679,9 +679,9 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_1",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_5",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:asm_edge_1",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_5",
       "kind": "data",
       "optional": false,
       "label": "tags",
@@ -690,36 +690,36 @@
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_2",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_2",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:asm_edge_2",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_2",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "Foiyq",
-      "target_stuff_digest": "kx4az",
+      "source_stuff_digest": "GGbvn",
+      "target_stuff_digest": "49YN2",
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_3",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_3",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:asm_edge_3",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_3",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "neCqq",
-      "target_stuff_digest": "kx4az",
+      "source_stuff_digest": "nkGpq",
+      "target_stuff_digest": "49YN2",
       "meta": {}
     },
     {
-      "id": "84488f51-438d-43f7-b693-f9ed4a37f536:asm_edge_4",
-      "source": "84488f51-438d-43f7-b693-f9ed4a37f536:node_4",
-      "target": "84488f51-438d-43f7-b693-f9ed4a37f536:node_1",
+      "id": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:asm_edge_4",
+      "source": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_4",
+      "target": "eee67fcf-ce4b-4c12-9027-4bad3a5fa1ff:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "GfVR9",
-      "target_stuff_digest": "kx4az",
+      "source_stuff_digest": "2Arf6",
+      "target_stuff_digest": "49YN2",
       "meta": {}
     }
   ],

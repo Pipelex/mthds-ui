@@ -1,85 +1,85 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_c8f8e2cf6f["triage_bug_report"]
-        subgraph sg_n_415b9493ae["handle_report"]
-            subgraph sg_n_b3bef2c9da["investigate_crash"]
-                subgraph sg_n_6bf496c5c7["diagnose_crash"]
-                    n_c6a4e9d333["assess_impact"]
-                    s_62850ff8b5(["impact<br/>ImpactAssessment"]):::stuff
-                    n_8f095539b5["locate_fault"]
-                    s_369b7d4800(["location<br/>FaultLocation"]):::stuff
-                    s_208df9e39a(["diagnosis<br/>CrashDiagnosis"]):::stuff
+    subgraph sg_n_c100dded7d["triage_bug_report"]
+        subgraph sg_n_2e76236d88["handle_report"]
+            subgraph sg_n_c80f9f05dd["investigate_crash"]
+                subgraph sg_n_c34e618fff["diagnose_crash"]
+                    n_4422bbe7df["assess_impact"]
+                    s_aa0a5ea45b(["impact<br/>ImpactAssessment"]):::stuff
+                    n_ca98603986["locate_fault"]
+                    s_aa432778a7(["location<br/>FaultLocation"]):::stuff
+                    s_aebb157022(["diagnosis<br/>CrashDiagnosis"]):::stuff
                 end
-                n_4eeeae3abd["propose_fix"]
-                s_e57e930602(["fix<br/>FixProposal"]):::stuff
-                n_10636ab5a9["reply_on_crash"]
+                n_dbcfdd0b7e["propose_fix"]
+                s_1accbe50b2(["fix<br/>FixProposal"]):::stuff
+                n_8099d010e5["reply_on_crash"]
             end
-            subgraph sg_n_a9021850ec["reproduce_glitch"]
-                n_66d6d8928a["reply_on_glitch"]
-                n_2b4210db70["write_reproduction"]
-                s_e159c63f33(["reproduction<br/>Reproduction"]):::stuff
+            subgraph sg_n_0c3f8abe2f["reproduce_glitch"]
+                n_83433839f6["reply_on_glitch"]
+                n_c68a65c563["write_reproduction"]
+                s_00bdd56c43(["reproduction<br/>Reproduction"]):::stuff
             end
-            n_95b6069ecd["answer_from_docs"]
-            s_0cb6f34997(["ticket_reply<br/>TicketReply"]):::stuff
+            n_a063a1f236["answer_from_docs"]
+            s_a435e54db8(["ticket_reply<br/>TicketReply"]):::stuff
         end
-        n_ba9225d3d3["classify_report"]
-        s_db56423a5a(["triage<br/>Triage"]):::stuff
-        n_c29bc5d7ba["read_docs_page"]
-        s_b270280ec9(["docs_pages<br/>Page#91;#93;"]):::stuff
-        n_5c10db5ad3["read_screenshot"]
-        s_2e59e1b513(["screen<br/>ScreenReading"]):::stuff
+        n_6fafd785da["classify_report"]
+        s_f9f0716a6a(["triage<br/>Triage"]):::stuff
+        n_8d8c80c878["read_docs_page"]
+        s_7a9e98dfde(["docs_pages<br/>Page#91;#93;"]):::stuff
+        n_54be1f939e["read_screenshot"]
+        s_837597f806(["screen<br/>ScreenReading"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_5611932a24(["docs_page<br/>DocsPage"]):::stuff
-    s_a4bbafa045(["reply_language<br/>Text"]):::stuff
-    s_7088063090(["report<br/>Text"]):::stuff
-    s_8e7bac4614(["screenshot<br/>AppScreenshot"]):::stuff
-    s_34fc83082b(["stack_trace<br/>Text"]):::stuff
-    s_06271bcd91(["ticket_id<br/>Text"]):::stuff
+    s_229934d1db(["docs_page<br/>DocsPage"]):::stuff
+    s_8af6f00736(["reply_language<br/>Text"]):::stuff
+    s_c3531719a2(["report<br/>Text"]):::stuff
+    s_a41d0534da(["screenshot<br/>AppScreenshot"]):::stuff
+    s_0647a03106(["stack_trace<br/>Text"]):::stuff
+    s_0068cf486d(["ticket_id<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_2b4210db70 --> s_e159c63f33
-    n_ba9225d3d3 --> s_db56423a5a
-    n_c6a4e9d333 --> s_62850ff8b5
-    n_8f095539b5 --> s_369b7d4800
-    n_c29bc5d7ba --> s_b270280ec9
-    n_4eeeae3abd --> s_e57e930602
-    n_5c10db5ad3 --> s_2e59e1b513
-    n_95b6069ecd --> s_0cb6f34997
-    n_10636ab5a9 --> s_0cb6f34997
-    n_66d6d8928a --> s_0cb6f34997
-    s_34fc83082b --> n_4eeeae3abd
-    s_34fc83082b --> n_ba9225d3d3
-    s_34fc83082b --> n_8f095539b5
-    s_e159c63f33 --> n_66d6d8928a
-    s_7088063090 --> n_2b4210db70
-    s_7088063090 --> n_ba9225d3d3
-    s_7088063090 --> n_95b6069ecd
-    s_db56423a5a --> n_10636ab5a9
-    s_db56423a5a --> n_66d6d8928a
-    s_db56423a5a --> n_c6a4e9d333
-    s_5611932a24 --> n_c29bc5d7ba
-    s_a4bbafa045 --> n_10636ab5a9
-    s_a4bbafa045 --> n_66d6d8928a
-    s_a4bbafa045 --> n_95b6069ecd
-    s_b270280ec9 --> n_95b6069ecd
-    s_e57e930602 --> n_10636ab5a9
-    s_2e59e1b513 --> n_2b4210db70
-    s_2e59e1b513 --> n_ba9225d3d3
-    s_2e59e1b513 --> n_8f095539b5
-    s_2e59e1b513 --> n_c6a4e9d333
-    s_208df9e39a --> n_4eeeae3abd
-    s_208df9e39a --> n_10636ab5a9
-    s_8e7bac4614 --> n_5c10db5ad3
-    s_06271bcd91 --> n_10636ab5a9
-    s_06271bcd91 --> n_66d6d8928a
-    s_06271bcd91 --> n_95b6069ecd
+    n_ca98603986 --> s_aa432778a7
+    n_8d8c80c878 --> s_7a9e98dfde
+    n_c68a65c563 --> s_00bdd56c43
+    n_4422bbe7df --> s_aa0a5ea45b
+    n_6fafd785da --> s_f9f0716a6a
+    n_dbcfdd0b7e --> s_1accbe50b2
+    n_a063a1f236 --> s_a435e54db8
+    n_8099d010e5 --> s_a435e54db8
+    n_83433839f6 --> s_a435e54db8
+    n_54be1f939e --> s_837597f806
+    s_0647a03106 --> n_dbcfdd0b7e
+    s_0647a03106 --> n_6fafd785da
+    s_0647a03106 --> n_ca98603986
+    s_7a9e98dfde --> n_a063a1f236
+    s_00bdd56c43 --> n_83433839f6
+    s_229934d1db --> n_8d8c80c878
+    s_f9f0716a6a --> n_8099d010e5
+    s_f9f0716a6a --> n_83433839f6
+    s_f9f0716a6a --> n_4422bbe7df
+    s_8af6f00736 --> n_8099d010e5
+    s_8af6f00736 --> n_83433839f6
+    s_8af6f00736 --> n_a063a1f236
+    s_1accbe50b2 --> n_8099d010e5
+    s_aebb157022 --> n_dbcfdd0b7e
+    s_aebb157022 --> n_8099d010e5
+    s_c3531719a2 --> n_c68a65c563
+    s_c3531719a2 --> n_6fafd785da
+    s_c3531719a2 --> n_a063a1f236
+    s_a41d0534da --> n_54be1f939e
+    s_0068cf486d --> n_8099d010e5
+    s_0068cf486d --> n_83433839f6
+    s_0068cf486d --> n_a063a1f236
+    s_837597f806 --> n_c68a65c563
+    s_837597f806 --> n_6fafd785da
+    s_837597f806 --> n_ca98603986
+    s_837597f806 --> n_4422bbe7df
 
     %% Parallel combine edges: branch outputs → combined output
-    s_369b7d4800 -.-> s_208df9e39a
-    s_62850ff8b5 -.-> s_208df9e39a
+    s_aa432778a7 -.-> s_aebb157022
+    s_aa0a5ea45b -.-> s_aebb157022
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -87,8 +87,8 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_415b9493ae fill:#e6ffe6
-    style sg_n_6bf496c5c7 fill:#ffe6f0
-    style sg_n_a9021850ec fill:#fffde6
-    style sg_n_b3bef2c9da fill:#fffde6
-    style sg_n_c8f8e2cf6f fill:#e6f3ff
+    style sg_n_0c3f8abe2f fill:#fffde6
+    style sg_n_2e76236d88 fill:#e6ffe6
+    style sg_n_c100dded7d fill:#e6f3ff
+    style sg_n_c34e618fff fill:#ffe6f0
+    style sg_n_c80f9f05dd fill:#fffde6

@@ -1,66 +1,66 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_005cfb2c24["screen_cvs"]
-        subgraph sg_n_b62cbe0013["screen_single_cv_batch"]
-            subgraph sg_n_a5ddf1dfa4["screen_single_cv"]
-                subgraph sg_n_e8cd48c765["route_by_match"]
-                    n_e3686c2b5f["generate_interview_questions"]
-                    n_b4b022cd77["write_refusal_email"]
-                    s_0509ea64a6(["output<br/>Anything"]):::stuff
+    subgraph sg_n_ac3e9f2887["screen_cvs"]
+        subgraph sg_n_b9faf12a87["screen_single_cv_batch"]
+            subgraph sg_n_6d71a8b9a7["screen_single_cv"]
+                subgraph sg_n_352f166322["route_by_match"]
+                    n_4ceb17a792["generate_interview_questions"]
+                    n_d877b21ac3["write_refusal_email"]
+                    s_022111a4bc(["output<br/>Anything"]):::stuff
                 end
-                n_154ade536b["evaluate_cv"]
-                s_90c33fc66d(["evaluation<br/>CvEvaluation"]):::stuff
-                n_d30e7af67a["extract_cv_pages"]
-                s_1c5a7deb3b(["cv<br/>Document"]):::stuff
-                s_85a7ab4bfb(["cv_pages<br/>Page#91;#93;"]):::stuff
+                n_515d1a5db4["evaluate_cv"]
+                s_2e3c98b302(["evaluation<br/>CvEvaluation"]):::stuff
+                n_01739c22c6["extract_cv_pages"]
+                s_4d6ff9c64e(["cv<br/>Document"]):::stuff
+                s_981c02b7ee(["cv_pages<br/>Page#91;#93;"]):::stuff
             end
-            subgraph sg_n_8a4cfe3cce["screen_single_cv"]
-                subgraph sg_n_79ed5db0f4["route_by_match"]
-                    n_38b21107b4["generate_interview_questions"]
-                    n_4239529f46["write_refusal_email"]
-                    s_fe8adb28a0(["output<br/>Anything"]):::stuff
+            subgraph sg_n_dd4203f9d0["screen_single_cv"]
+                subgraph sg_n_9bf45ba4c7["route_by_match"]
+                    n_b347c9d2df["generate_interview_questions"]
+                    n_981ebd415f["write_refusal_email"]
+                    s_af7ffd2380(["output<br/>Anything"]):::stuff
                 end
-                n_6032e1129f["evaluate_cv"]
-                s_487b2d116a(["evaluation<br/>CvEvaluation"]):::stuff
-                n_56d35d40bd["extract_cv_pages"]
-                s_2821853c99(["cv<br/>Document"]):::stuff
-                s_c3012cf69d(["cv_pages<br/>Page#91;#93;"]):::stuff
+                n_5ed538bafe["evaluate_cv"]
+                s_8c25f9315e(["evaluation<br/>CvEvaluation"]):::stuff
+                n_f0968f774d["extract_cv_pages"]
+                s_ab066ef757(["cv<br/>Document"]):::stuff
+                s_c890b88336(["cv_pages<br/>Page#91;#93;"]):::stuff
             end
         end
-        n_801a02131d["extract_job_pages"]
-        s_2adbc2119a(["job_pages<br/>Page#91;#93;"]):::stuff
+        n_9f23298137["extract_job_pages"]
+        s_bfbf989f52(["job_pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_4dd5ab6ccf(["job_offer<br/>Document"]):::stuff
+    s_c5d13f20fc(["job_offer<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_6032e1129f --> s_487b2d116a
-    n_801a02131d --> s_2adbc2119a
-    n_d30e7af67a --> s_85a7ab4bfb
-    n_56d35d40bd --> s_c3012cf69d
-    n_154ade536b --> s_90c33fc66d
-    n_e3686c2b5f --> s_0509ea64a6
-    n_b4b022cd77 --> s_0509ea64a6
-    n_38b21107b4 --> s_fe8adb28a0
-    n_4239529f46 --> s_fe8adb28a0
-    s_487b2d116a --> n_38b21107b4
-    s_487b2d116a --> n_4239529f46
-    s_2adbc2119a --> n_154ade536b
-    s_2adbc2119a --> n_6032e1129f
-    s_85a7ab4bfb --> n_154ade536b
-    s_4dd5ab6ccf --> n_801a02131d
-    s_c3012cf69d --> n_6032e1129f
-    s_90c33fc66d --> n_e3686c2b5f
-    s_90c33fc66d --> n_b4b022cd77
-    s_1c5a7deb3b --> n_d30e7af67a
-    s_2821853c99 --> n_56d35d40bd
+    n_4ceb17a792 --> s_022111a4bc
+    n_d877b21ac3 --> s_022111a4bc
+    n_01739c22c6 --> s_981c02b7ee
+    n_5ed538bafe --> s_8c25f9315e
+    n_515d1a5db4 --> s_2e3c98b302
+    n_b347c9d2df --> s_af7ffd2380
+    n_981ebd415f --> s_af7ffd2380
+    n_f0968f774d --> s_c890b88336
+    n_9f23298137 --> s_bfbf989f52
+    s_981c02b7ee --> n_515d1a5db4
+    s_8c25f9315e --> n_b347c9d2df
+    s_8c25f9315e --> n_981ebd415f
+    s_2e3c98b302 --> n_4ceb17a792
+    s_2e3c98b302 --> n_d877b21ac3
+    s_c890b88336 --> n_5ed538bafe
+    s_4d6ff9c64e --> n_01739c22c6
+    s_ab066ef757 --> n_f0968f774d
+    s_c5d13f20fc --> n_9f23298137
+    s_bfbf989f52 --> n_515d1a5db4
+    s_bfbf989f52 --> n_5ed538bafe
 
     %% Batch edges: list-item relationships
-    s_254a6360cb(["results<br/>Anything#91;#93;"]):::stuff
-    s_0509ea64a6 -."[0]".-> s_254a6360cb
-    s_fe8adb28a0 -."[1]".-> s_254a6360cb
+    s_e3caec1484(["results<br/>Anything#91;#93;"]):::stuff
+    s_022111a4bc -."[0]".-> s_e3caec1484
+    s_af7ffd2380 -."[1]".-> s_e3caec1484
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -68,9 +68,9 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_005cfb2c24 fill:#e6f3ff
-    style sg_n_79ed5db0f4 fill:#ffe6f0
-    style sg_n_8a4cfe3cce fill:#fffde6
-    style sg_n_a5ddf1dfa4 fill:#fffde6
-    style sg_n_b62cbe0013 fill:#e6ffe6
-    style sg_n_e8cd48c765 fill:#ffe6f0
+    style sg_n_352f166322 fill:#ffe6f0
+    style sg_n_6d71a8b9a7 fill:#fffde6
+    style sg_n_9bf45ba4c7 fill:#ffe6f0
+    style sg_n_ac3e9f2887 fill:#e6f3ff
+    style sg_n_b9faf12a87 fill:#e6ffe6
+    style sg_n_dd4203f9d0 fill:#fffde6

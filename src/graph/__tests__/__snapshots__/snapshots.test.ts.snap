@@ -1455,12 +1455,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     {
       "id": "edge_6",
       "source": "GID:node_10",
-      "target": "stuff_d10",
+      "target": "stuff_d12",
     },
     {
       "id": "edge_7",
       "source": "GID:node_11",
-      "target": "stuff_d12",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_8",
@@ -1529,7 +1529,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     },
     {
       "id": "edge_21",
-      "source": "stuff_d15",
+      "source": "stuff_d16",
       "target": "GID:node_10",
     },
     {
@@ -1544,7 +1544,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     },
     {
       "id": "edge_24",
-      "source": "stuff_d16",
+      "source": "stuff_d15",
       "target": "GID:node_11",
     },
     {
@@ -1716,12 +1716,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     },
     {
       "id": "GID:node_10",
-      "parentId": "GID:node_4",
+      "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_11",
-      "parentId": "GID:node_5",
+      "parentId": "GID:node_4",
       "type": "pipeCard",
     },
     {
@@ -2928,7 +2928,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     },
     {
       "id": "edge_5",
-      "source": "GID:node_11",
+      "source": "GID:node_10",
       "target": "stuff_d5",
     },
     {
@@ -2984,7 +2984,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     {
       "id": "edge_16",
       "source": "stuff_d10",
-      "target": "GID:node_11",
+      "target": "GID:node_10",
     },
     {
       "id": "edge_17",
@@ -3094,7 +3094,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
       "type": "controllerGroup",
     },
     {
-      "id": "GID:node_10",
+      "id": "GID:node_11",
       "parentId": "GID:node_4",
       "type": "controllerGroup",
     },
@@ -3139,13 +3139,13 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
       "type": "default",
     },
     {
-      "id": "GID:node_11",
+      "id": "GID:node_10",
       "parentId": "GID:node_9",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_12",
-      "parentId": "GID:node_10",
+      "parentId": "GID:node_11",
       "type": "pipeCard",
     },
     {
@@ -3155,7 +3155,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     },
     {
       "id": "GID:node_14",
-      "parentId": "GID:node_10",
+      "parentId": "GID:node_11",
       "type": "pipeCard",
     },
     {
@@ -3165,7 +3165,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CV_MATCHING matches snaps
     },
     {
       "id": "stuff_d7",
-      "parentId": "GID:node_10",
+      "parentId": "GID:node_11",
       "type": "default",
     },
   ],
@@ -8482,12 +8482,12 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     {
       "id": "edge_6",
       "source": "GID:node_10",
-      "target": "stuff_d10",
+      "target": "stuff_d12",
     },
     {
       "id": "edge_7",
       "source": "GID:node_11",
-      "target": "stuff_d12",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_8",
@@ -8556,7 +8556,7 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     },
     {
       "id": "edge_21",
-      "source": "stuff_d15",
+      "source": "stuff_d16",
       "target": "GID:node_10",
     },
     {
@@ -8571,7 +8571,7 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     },
     {
       "id": "edge_24",
-      "source": "stuff_d16",
+      "source": "stuff_d15",
       "target": "GID:node_11",
     },
     {
@@ -8743,12 +8743,12 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     },
     {
       "id": "GID:node_10",
-      "parentId": "GID:node_4",
+      "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_11",
-      "parentId": "GID:node_5",
+      "parentId": "GID:node_4",
       "type": "pipeCard",
     },
     {

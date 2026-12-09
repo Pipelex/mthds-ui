@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae",
-  "created_at": "2026-12-09T19:33:55.419755Z",
+  "graph_id": "cdf2b006-b400-496e-aeea-1dacb192cbb7",
+  "created_at": "2026-12-09T21:12:55.683361Z",
   "pipeline_ref": {
     "domain": "text_analysis",
     "main_pipe": "dual_analysis_pipeline",
@@ -28,7 +28,7 @@
   },
   "nodes": [
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_0",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_0",
       "path": "text_analysis.dual_analysis_pipeline",
       "kind": "controller",
       "pipe_code": "dual_analysis_pipeline",
@@ -39,9 +39,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:55.419755Z",
-        "ended_at": "2026-12-09T19:33:55.437232Z",
-        "duration": 0.017477
+        "started_at": "2026-12-09T21:12:55.683361Z",
+        "ended_at": "2026-12-09T21:12:55.699162Z",
+        "duration": 0.015801
       },
       "io": {
         "inputs": [
@@ -51,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KBFay",
+            "digest": "L7qiU",
             "data": {
-              "text": "FlDIGdHtbDtCUxNfLZSQ"
+              "text": "vVpFsxxggvrpmAnmknxX"
             },
             "multiplicity": null,
             "extra": {}
@@ -66,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "kg3Sm",
+            "digest": "2NFGZ",
             "data": {
-              "text": "# Text Analysis Report\n\n## Sentiment\n# sentiment: neutral\n\n# confidence: 26705.1565345969\n\n# explanation: ycRMJleZvqOHDOavZTPt.sentiment (confidence: 26705.1565345969)\nycRMJleZvqOHDOavZTPt\n\n## Keywords\n\u003ckeywords>\n\n \u2022 item #1:\n\n# keyword: QmKexBhETAcCobAHlTyA\n\n# relevance: -7881342552.40871\n\n \u2022 item #2:\n\n# keyword: ZJYFHFRYLucHcifXQoov\n\n# relevance: -286895492.999454\n\n \u2022 item #3:\n\n# keyword: IhLddmmWpbMbFLRyGyyo\n\n# relevance: 44941891687452.5\n\n\u003c/keywords>"
+              "text": "# Text Analysis Report\n\n## Sentiment\n# sentiment: negative\n\n# confidence: 70.627526822546\n\n# explanation: HoFUdybmsATFSdJRXkgC.sentiment (confidence: 70.627526822546)\nHoFUdybmsATFSdJRXkgC\n\n## Keywords\n\u003ckeywords>\n\n \u2022 item #1:\n\n# keyword: VkGdWeJjWyxEyhDJXJGK\n\n# relevance: 80.6784432695263\n\n \u2022 item #2:\n\n# keyword: QACXysbzKCAKfVdDOOXd\n\n# relevance: -93.299411419256\n\n \u2022 item #3:\n\n# keyword: CGUQPWbJRLjoxTjqdSha\n\n# relevance: -7.96224214157195\n\n\u003c/keywords>"
             },
             "multiplicity": null,
             "extra": {}
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       "path": "text_analysis.dual_analysis_pipeline/step_1",
       "kind": "controller",
       "pipe_code": "parallel_analyze",
@@ -122,9 +122,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:55.421235Z",
-        "ended_at": "2026-12-09T19:33:55.433328Z",
-        "duration": 0.012093
+        "started_at": "2026-12-09T21:12:55.685509Z",
+        "ended_at": "2026-12-09T21:12:55.695626Z",
+        "duration": 0.010117
       },
       "io": {
         "inputs": [
@@ -134,7 +134,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KBFay",
+            "digest": "L7qiU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -147,11 +147,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCt8Y",
+            "digest": "EC2sh",
             "data": {
-              "sentiment": "neutral",
-              "confidence": 26705.1565345969,
-              "explanation": "ycRMJleZvqOHDOavZTPt"
+              "sentiment": "negative",
+              "confidence": 70.627526822546,
+              "explanation": "HoFUdybmsATFSdJRXkgC"
             },
             "multiplicity": null,
             "extra": {}
@@ -162,20 +162,20 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cftTM",
+            "digest": "MYhtQ",
             "data": {
               "items": [
                 {
-                  "keyword": "QmKexBhETAcCobAHlTyA",
-                  "relevance": -7881342552.40871
+                  "keyword": "VkGdWeJjWyxEyhDJXJGK",
+                  "relevance": 80.6784432695263
                 },
                 {
-                  "keyword": "ZJYFHFRYLucHcifXQoov",
-                  "relevance": -286895492.999454
+                  "keyword": "QACXysbzKCAKfVdDOOXd",
+                  "relevance": -93.299411419256
                 },
                 {
-                  "keyword": "IhLddmmWpbMbFLRyGyyo",
-                  "relevance": 44941891687452.5
+                  "keyword": "CGUQPWbJRLjoxTjqdSha",
+                  "relevance": -7.96224214157195
                 }
               ]
             },
@@ -188,26 +188,26 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "QgGUx",
+            "digest": "4iFZ8",
             "data": {
               "sentiment": {
-                "sentiment": "neutral",
-                "confidence": 26705.1565345969,
-                "explanation": "ycRMJleZvqOHDOavZTPt"
+                "sentiment": "negative",
+                "confidence": 70.627526822546,
+                "explanation": "HoFUdybmsATFSdJRXkgC"
               },
               "keywords": {
                 "items": [
                   {
-                    "keyword": "QmKexBhETAcCobAHlTyA",
-                    "relevance": -7881342552.40871
+                    "keyword": "VkGdWeJjWyxEyhDJXJGK",
+                    "relevance": 80.6784432695263
                   },
                   {
-                    "keyword": "ZJYFHFRYLucHcifXQoov",
-                    "relevance": -286895492.999454
+                    "keyword": "QACXysbzKCAKfVdDOOXd",
+                    "relevance": -93.299411419256
                   },
                   {
-                    "keyword": "IhLddmmWpbMbFLRyGyyo",
-                    "relevance": 44941891687452.5
+                    "keyword": "CGUQPWbJRLjoxTjqdSha",
+                    "relevance": -7.96224214157195
                   }
                 ]
               }
@@ -255,7 +255,7 @@
       }
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_2",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_2",
       "path": "text_analysis.dual_analysis_pipeline/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "analyze_sentiment",
@@ -266,9 +266,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:55.422600Z",
-        "ended_at": "2026-12-09T19:33:55.432310Z",
-        "duration": 0.00971
+        "started_at": "2026-12-09T21:12:55.686612Z",
+        "ended_at": "2026-12-09T21:12:55.694916Z",
+        "duration": 0.008304
       },
       "io": {
         "inputs": [
@@ -278,7 +278,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KBFay",
+            "digest": "L7qiU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -291,7 +291,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCt8Y",
+            "digest": "EC2sh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -343,12 +343,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Analyze the sentiment of the following text. Determine if it is positive, negative, or neutral:\n\n\u003ctext>\nFlDIGdHtbDtCUxNfLZSQ\n\u003c/text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Sentiment(StructuredContent):\n    \"\"\"Sentiment analysis result\"\"\"\n    sentiment: Literal[\n        \"positive\",\n        \"negative\",\n        \"neutral\",\n    ]  # The detected sentiment\n    confidence: float  # Confidence score 0-1\n    explanation: str  # Why this sentiment was detected\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Analyze the sentiment of the following text. Determine if it is positive, negative, or neutral:\n\n\u003ctext>\nvVpFsxxggvrpmAnmknxX\n\u003c/text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Sentiment(StructuredContent):\n    \"\"\"Sentiment analysis result\"\"\"\n    sentiment: Literal[\n        \"positive\",\n        \"negative\",\n        \"neutral\",\n    ]  # The detected sentiment\n    confidence: float  # Confidence score 0-1\n    explanation: str  # Why this sentiment was detected\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_3",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_3",
       "path": "text_analysis.dual_analysis_pipeline/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "extract_keywords",
@@ -359,9 +359,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:55.425631Z",
-        "ended_at": "2026-12-09T19:33:55.432788Z",
-        "duration": 0.007157
+        "started_at": "2026-12-09T21:12:55.691248Z",
+        "ended_at": "2026-12-09T21:12:55.695253Z",
+        "duration": 0.004005
       },
       "io": {
         "inputs": [
@@ -371,7 +371,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KBFay",
+            "digest": "L7qiU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -384,7 +384,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cftTM",
+            "digest": "MYhtQ",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -436,12 +436,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Extract the most relevant keywords from the following text:\n\n\u003ctext>\nFlDIGdHtbDtCUxNfLZSQ\n\u003c/text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Keyword(StructuredContent):\n    \"\"\"An extracted keyword with relevance score\"\"\"\n    keyword: str  # The keyword text\n    relevance: float  # Relevance score 0-1\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Extract the most relevant keywords from the following text:\n\n\u003ctext>\nvVpFsxxggvrpmAnmknxX\n\u003c/text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Keyword(StructuredContent):\n    \"\"\"An extracted keyword with relevance score\"\"\"\n    keyword: str  # The keyword text\n    relevance: float  # Relevance score 0-1\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_4",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       "path": "text_analysis.dual_analysis_pipeline/step_2",
       "kind": "operator",
       "pipe_code": "merge_results",
@@ -452,9 +452,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:33:55.433963Z",
-        "ended_at": "2026-12-09T19:33:55.436860Z",
-        "duration": 0.002897
+        "started_at": "2026-12-09T21:12:55.696139Z",
+        "ended_at": "2026-12-09T21:12:55.698794Z",
+        "duration": 0.002655
       },
       "io": {
         "inputs": [
@@ -464,7 +464,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCt8Y",
+            "digest": "EC2sh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -475,7 +475,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cftTM",
+            "digest": "MYhtQ",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -488,7 +488,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "kg3Sm",
+            "digest": "2NFGZ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -519,15 +519,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Text Analysis Report\n\n## Sentiment\n# sentiment: neutral\n\n# confidence: 26705.1565345969\n\n# explanation: ycRMJleZvqOHDOavZTPt.sentiment (confidence: 26705.1565345969)\nycRMJleZvqOHDOavZTPt\n\n## Keywords\n\u003ckeywords>\n\n \u2022 item #1:\n\n# keyword: QmKexBhETAcCobAHlTyA\n\n# relevance: -7881342552.40871\n\n \u2022 item #2:\n\n# keyword: ZJYFHFRYLucHcifXQoov\n\n# relevance: -286895492.999454\n\n \u2022 item #3:\n\n# keyword: IhLddmmWpbMbFLRyGyyo\n\n# relevance: 44941891687452.5\n\n\u003c/keywords>"
+        "rendered_text": "# Text Analysis Report\n\n## Sentiment\n# sentiment: negative\n\n# confidence: 70.627526822546\n\n# explanation: HoFUdybmsATFSdJRXkgC.sentiment (confidence: 70.627526822546)\nHoFUdybmsATFSdJRXkgC\n\n## Keywords\n\u003ckeywords>\n\n \u2022 item #1:\n\n# keyword: VkGdWeJjWyxEyhDJXJGK\n\n# relevance: 80.6784432695263\n\n \u2022 item #2:\n\n# keyword: QACXysbzKCAKfVdDOOXd\n\n# relevance: -93.299411419256\n\n \u2022 item #3:\n\n# keyword: CGUQPWbJRLjoxTjqdSha\n\n# relevance: -7.96224214157195\n\n\u003c/keywords>"
       }
     }
   ],
   "edges": [
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:edge_0",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_0",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_0",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_0",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -536,9 +536,9 @@
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:edge_1",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_2",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_1",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -547,9 +547,9 @@
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:edge_2",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_3",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_2",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -558,9 +558,9 @@
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:edge_3",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_0",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_4",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_3",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_0",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -569,9 +569,9 @@
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:asm_edge_0",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_4",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_0",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       "kind": "data",
       "optional": false,
       "label": "sentiment",
@@ -580,9 +580,9 @@
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:asm_edge_1",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_4",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_1",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       "kind": "data",
       "optional": false,
       "label": "keywords",
@@ -591,25 +591,25 @@
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:asm_edge_2",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_2",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_2",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_2",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "nCt8Y",
-      "target_stuff_digest": "QgGUx",
+      "source_stuff_digest": "EC2sh",
+      "target_stuff_digest": "4iFZ8",
       "meta": {}
     },
     {
-      "id": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:asm_edge_3",
-      "source": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_3",
-      "target": "35f5507e-8f6c-438d-9367-ad41cb9d37ae:node_1",
+      "id": "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_3",
+      "source": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_3",
+      "target": "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "cftTM",
-      "target_stuff_digest": "QgGUx",
+      "source_stuff_digest": "MYhtQ",
+      "target_stuff_digest": "4iFZ8",
       "meta": {}
     }
   ],

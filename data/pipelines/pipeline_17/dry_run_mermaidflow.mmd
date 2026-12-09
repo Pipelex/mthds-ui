@@ -1,30 +1,30 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_7716a76508["email_triage"]
-        subgraph sg_n_3979f43d7b["route_email"]
-            n_553c8d2f2d["flag_for_review"]
-            n_525815b6a0["generate_auto_reply"]
-            s_4007b5ba32(["digest<br/>InboxDigest"]):::stuff
+    subgraph sg_n_c14e912103["email_triage"]
+        subgraph sg_n_8a92912d66["route_email"]
+            n_d8e34d9115["flag_for_review"]
+            n_0fcb6c2f74["generate_auto_reply"]
+            s_edb7aea9f3(["digest<br/>InboxDigest"]):::stuff
         end
-        n_88fc7dc04c["classify_email"]
-        s_11ff0b08f0(["classified<br/>EmailClassification"]):::stuff
-        n_ae92c73a01["search_inbox"]
-        s_42dd8f9b66(["search_result<br/>SearchResult"]):::stuff
+        n_4e8fa413f1["classify_email"]
+        s_d1566dacfd(["classified<br/>EmailClassification"]):::stuff
+        n_cf11549a7d["search_inbox"]
+        s_64be7bbca8(["search_result<br/>SearchResult"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_51ab1c806a(["query<br/>Text"]):::stuff
+    s_d0efeec92a(["query<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_88fc7dc04c --> s_11ff0b08f0
-    n_525815b6a0 --> s_4007b5ba32
-    n_553c8d2f2d --> s_4007b5ba32
-    n_ae92c73a01 --> s_42dd8f9b66
-    s_11ff0b08f0 --> n_525815b6a0
-    s_11ff0b08f0 --> n_553c8d2f2d
-    s_42dd8f9b66 --> n_88fc7dc04c
-    s_51ab1c806a --> n_ae92c73a01
+    n_4e8fa413f1 --> s_d1566dacfd
+    n_0fcb6c2f74 --> s_edb7aea9f3
+    n_d8e34d9115 --> s_edb7aea9f3
+    n_cf11549a7d --> s_64be7bbca8
+    s_d1566dacfd --> n_0fcb6c2f74
+    s_d1566dacfd --> n_d8e34d9115
+    s_64be7bbca8 --> n_4e8fa413f1
+    s_d0efeec92a --> n_cf11549a7d
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -32,5 +32,5 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_3979f43d7b fill:#e6ffe6
-    style sg_n_7716a76508 fill:#e6f3ff
+    style sg_n_8a92912d66 fill:#e6ffe6
+    style sg_n_c14e912103 fill:#e6f3ff

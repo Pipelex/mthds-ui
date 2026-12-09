@@ -1,6 +1,6 @@
 {
-  "graph_id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b",
-  "created_at": "2026-12-09T19:35:50.913401Z",
+  "graph_id": "08341864-34e8-4162-a92c-21c8ab9574a7",
+  "created_at": "2026-12-09T21:15:09.484620Z",
   "pipeline_ref": {
     "domain": "scheduling",
     "main_pipe": "triage_request",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_0",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
       "path": "scheduling.triage_request",
       "kind": "controller",
       "pipe_code": "triage_request",
@@ -19,9 +19,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:50.913401Z",
-        "ended_at": "2026-12-09T19:35:50.929962Z",
-        "duration": 0.016561
+        "started_at": "2026-12-09T21:15:09.484620Z",
+        "ended_at": "2026-12-09T21:15:09.503328Z",
+        "duration": 0.018708
       },
       "io": {
         "inputs": [
@@ -31,7 +31,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CKhVk",
+            "digest": "5zVcB",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -44,7 +44,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5GtND",
+            "digest": "Mw7aF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_1",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:node_1",
       "path": "scheduling.triage_request/step_1",
       "kind": "operator",
       "pipe_code": "read_dates",
@@ -98,9 +98,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:50.914517Z",
-        "ended_at": "2026-12-09T19:35:50.918390Z",
-        "duration": 0.003873
+        "started_at": "2026-12-09T21:15:09.485975Z",
+        "ended_at": "2026-12-09T21:15:09.491843Z",
+        "duration": 0.005868
       },
       "io": {
         "inputs": [
@@ -110,7 +110,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CKhVk",
+            "digest": "5zVcB",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -123,7 +123,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GBpkc",
+            "digest": "kkNWR",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -175,12 +175,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": true,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "List every meeting date proposed in the request below.\n\n<request>\ncfLHtUhANvCkAXfjIjEt\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass DateContent(StuffContent):\n    \"\"\"A calendar date, optionally with a time of day — as precise as its source states.\n\n    The optional ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). Invalid states are unrepresentable by construction: no time\n    without a date, no offset without a time.\n    \"\"\"\n    date: date  # The calendar date, in ISO 8601 (e.g. 2026-07-07). Always required.\n    time: time | None = None  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset). Include it only when the source states a time — never invent a time. Keep the UTC offset exactly when the source states one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "List every meeting date proposed in the request below.\n\n<request>\nfgEhXsyndNOIZQMxsFAD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass DateContent(StuffContent):\n    \"\"\"A calendar date, optionally with a time of day — as precise as its source states.\n\n    The optional ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). Invalid states are unrepresentable by construction: no time\n    without a date, no offset without a time.\n    \"\"\"\n    date: date  # The calendar date, in ISO 8601 (e.g. 2026-07-07). Always required.\n    time: time | None = None  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset). Include it only when the source states a time — never invent a time. Keep the UTC offset exactly when the source states one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_list"
       }
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_2",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:node_2",
       "path": "scheduling.triage_request/step_2",
       "kind": "operator",
       "pipe_code": "read_slot",
@@ -191,9 +191,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:50.918631Z",
-        "ended_at": "2026-12-09T19:35:50.922842Z",
-        "duration": 0.004211
+        "started_at": "2026-12-09T21:15:09.492147Z",
+        "ended_at": "2026-12-09T21:15:09.495353Z",
+        "duration": 0.003206
       },
       "io": {
         "inputs": [
@@ -203,7 +203,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CKhVk",
+            "digest": "5zVcB",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -216,7 +216,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TB23S",
+            "digest": "V2tuJ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -268,12 +268,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "What time of day does the request below ask for?\n\n<request>\ncfLHtUhANvCkAXfjIjEt\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass TimeContent(StuffContent):\n    \"\"\"A time of day, optionally with a UTC offset — as precise as its source states.\n\n    The ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). A time of day is not an instant: it has no date to\n    attach to, so it never converts to a datetime on its own.\n    \"\"\"\n    time: time  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset).\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "What time of day does the request below ask for?\n\n<request>\nfgEhXsyndNOIZQMxsFAD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass TimeContent(StuffContent):\n    \"\"\"A time of day, optionally with a UTC offset — as precise as its source states.\n\n    The ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). A time of day is not an instant: it has no date to\n    attach to, so it never converts to a datetime on its own.\n    \"\"\"\n    time: time  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset).\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_3",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:node_3",
       "path": "scheduling.triage_request/step_3",
       "kind": "operator",
       "pipe_code": "is_urgent",
@@ -284,9 +284,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:50.923097Z",
-        "ended_at": "2026-12-09T19:35:50.926117Z",
-        "duration": 0.00302
+        "started_at": "2026-12-09T21:15:09.495589Z",
+        "ended_at": "2026-12-09T21:15:09.498656Z",
+        "duration": 0.003067
       },
       "io": {
         "inputs": [
@@ -296,7 +296,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CKhVk",
+            "digest": "5zVcB",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -309,7 +309,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "V499M",
+            "digest": "PaXnk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -361,12 +361,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Is the meeting request below urgent?\n\n<request>\ncfLHtUhANvCkAXfjIjEt\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass YesNoContent(StuffContent):\n    \"\"\"The answer to a yes/no question\"\"\"\n    yes_no: bool  # Whether the answer is yes (true) or no (false).\n    probability: float | None = None  # The probability that the answer is yes, from 0 to 1, when the producer reports one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Is the meeting request below urgent?\n\n<request>\nfgEhXsyndNOIZQMxsFAD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass YesNoContent(StuffContent):\n    \"\"\"The answer to a yes/no question\"\"\"\n    yes_no: bool  # Whether the answer is yes (true) or no (false).\n    probability: float | None = None  # The probability that the answer is yes, from 0 to 1, when the producer reports one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_4",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       "path": "scheduling.triage_request/step_4",
       "kind": "operator",
       "pipe_code": "decide",
@@ -377,9 +377,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:50.926409Z",
-        "ended_at": "2026-12-09T19:35:50.929762Z",
-        "duration": 0.003353
+        "started_at": "2026-12-09T21:15:09.499012Z",
+        "ended_at": "2026-12-09T21:15:09.503122Z",
+        "duration": 0.00411
       },
       "io": {
         "inputs": [
@@ -389,7 +389,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GBpkc",
+            "digest": "kkNWR",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -400,7 +400,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TB23S",
+            "digest": "V2tuJ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -411,7 +411,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "V499M",
+            "digest": "PaXnk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -424,7 +424,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5GtND",
+            "digest": "Mw7aF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -476,16 +476,16 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Decide whether to accept this meeting request. Accept it when it is urgent, or when it proposes at least one workable date.\n\nUrgent: True\n\n## Proposed dates\n\n<dates>\n\n • item #1:\n\n2020-11-26T21:43:10.598275\n\n • item #2:\n\n2020-12-29T14:38:44.467508\n\n • item #3:\n\n2023-11-04T14:34:26.224835\n\n</dates>\n\n## Preferred time\n\n<slot>\n19:12:57.943548\n</slot>\n\n---\nThe instance we want to generate will be for the following class:\nclass scheduling__Verdict(YesNoContent):\n    \"\"\"Whether the meeting request is accepted\"\"\"\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Decide whether to accept this meeting request. Accept it when it is urgent, or when it proposes at least one workable date.\n\nUrgent: False\n\n## Proposed dates\n\n<dates>\n\n • item #1:\n\n2024-10-28T03:23:37.162505\n\n • item #2:\n\n2022-05-20T21:37:00.585408\n\n • item #3:\n\n2023-05-26T00:50:29.013097\n\n</dates>\n\n## Preferred time\n\n<slot>\n06:17:52.877394\n</slot>\n\n---\nThe instance we want to generate will be for the following class:\nclass scheduling__Verdict(YesNoContent):\n    \"\"\"Whether the meeting request is accepted\"\"\"\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     }
   ],
   "edges": [
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:edge_0",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_0",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_1",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:edge_0",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -494,9 +494,9 @@
       "meta": {}
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:edge_1",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_0",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_2",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:edge_1",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -505,9 +505,9 @@
       "meta": {}
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:edge_2",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_0",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_3",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:edge_2",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -516,9 +516,9 @@
       "meta": {}
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:edge_3",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_0",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_4",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:edge_3",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -527,9 +527,9 @@
       "meta": {}
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:asm_edge_0",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_1",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_4",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:asm_edge_0",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_1",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       "kind": "data",
       "optional": false,
       "label": "dates",
@@ -538,9 +538,9 @@
       "meta": {}
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:asm_edge_1",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_2",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_4",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:asm_edge_1",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_2",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       "kind": "data",
       "optional": false,
       "label": "slot",
@@ -549,9 +549,9 @@
       "meta": {}
     },
     {
-      "id": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:asm_edge_2",
-      "source": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_3",
-      "target": "5b1a1b07-26cf-48c5-8b71-9e54aae9272b:node_4",
+      "id": "08341864-34e8-4162-a92c-21c8ab9574a7:asm_edge_2",
+      "source": "08341864-34e8-4162-a92c-21c8ab9574a7:node_3",
+      "target": "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       "kind": "data",
       "optional": false,
       "label": "urgent",
@@ -1156,35 +1156,35 @@
     }
   },
   "stuff_data": {
-    "CKhVk": {
-      "text": "cfLHtUhANvCkAXfjIjEt"
+    "5zVcB": {
+      "text": "fgEhXsyndNOIZQMxsFAD"
     },
-    "GBpkc": {
+    "kkNWR": {
       "items": [
         {
-          "date": "2020-11-26",
-          "time": "21:43:10.598275"
+          "date": "2024-10-28",
+          "time": "03:23:37.162505"
         },
         {
-          "date": "2020-12-29",
-          "time": "14:38:44.467508"
+          "date": "2022-05-20",
+          "time": "21:37:00.585408"
         },
         {
-          "date": "2023-11-04",
-          "time": "14:34:26.224835"
+          "date": "2023-05-26",
+          "time": "00:50:29.013097"
         }
       ]
     },
-    "TB23S": {
-      "time": "19:12:57.943548"
+    "V2tuJ": {
+      "time": "06:17:52.877394"
     },
-    "V499M": {
-      "yes_no": true,
-      "probability": 0.32677943839626833
+    "PaXnk": {
+      "yes_no": false,
+      "probability": 0.8565757857906416
     },
-    "5GtND": {
-      "yes_no": true,
-      "probability": 0.6854734683905634
+    "Mw7aF": {
+      "yes_no": false,
+      "probability": 0.6877449758283807
     }
   }
 }

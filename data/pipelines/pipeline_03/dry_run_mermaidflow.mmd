@@ -1,25 +1,25 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_f578facec2["extract_analyze_report"]
-        n_3b1660307d["analyze_content"]
-        s_ab3c665dc3(["analysis<br/>Analysis"]):::stuff
-        n_2072db04ed["compose_report"]
-        s_e540cf9fa9(["report<br/>Report"]):::stuff
-        n_b3ae59ad34["extract_pages"]
-        s_ebd46d3929(["pages<br/>Page#91;#93;"]):::stuff
+    subgraph sg_n_e9b8b9f1b5["extract_analyze_report"]
+        n_a09d99a1d4["analyze_content"]
+        s_af01bdad9e(["analysis<br/>Analysis"]):::stuff
+        n_b700159227["compose_report"]
+        s_313e1f2cd2(["report<br/>Report"]):::stuff
+        n_1179362ffb["extract_pages"]
+        s_dcf391193f(["pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_37dd05552d(["document<br/>Document"]):::stuff
+    s_cf68bfb540(["document<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_b3ae59ad34 --> s_ebd46d3929
-    n_3b1660307d --> s_ab3c665dc3
-    n_2072db04ed --> s_e540cf9fa9
-    s_37dd05552d --> n_b3ae59ad34
-    s_ebd46d3929 --> n_3b1660307d
-    s_ab3c665dc3 --> n_2072db04ed
+    n_a09d99a1d4 --> s_af01bdad9e
+    n_b700159227 --> s_313e1f2cd2
+    n_1179362ffb --> s_dcf391193f
+    s_cf68bfb540 --> n_1179362ffb
+    s_af01bdad9e --> n_b700159227
+    s_dcf391193f --> n_a09d99a1d4
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -27,4 +27,4 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_f578facec2 fill:#e6f3ff
+    style sg_n_e9b8b9f1b5 fill:#e6f3ff

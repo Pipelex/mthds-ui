@@ -1,6 +1,6 @@
 {
-  "graph_id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c",
-  "created_at": "2026-12-09T19:35:18.258493Z",
+  "graph_id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e",
+  "created_at": "2026-12-09T21:14:25.331085Z",
   "pipeline_ref": {
     "domain": "content_distribution",
     "main_pipe": "fanout_pipeline",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_0",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
       "path": "content_distribution.fanout_pipeline",
       "kind": "controller",
       "pipe_code": "fanout_pipeline",
@@ -19,19 +19,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.258493Z",
-        "ended_at": "2026-12-09T19:35:18.276919Z",
-        "duration": 0.018426
+        "started_at": "2026-12-09T21:14:25.331085Z",
+        "ended_at": "2026-12-09T21:14:25.349244Z",
+        "duration": 0.018159
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "cQkjDCqfUHfJDiWhVBNN",
+            "content_type": "lAKGNrHYTLbYSgMjJWYT",
             "preview": null,
             "size": null,
-            "digest": "UHZNa",
+            "digest": "4iGvu",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -44,7 +44,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LyJtz",
+            "digest": "9DF5J",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_1",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
       "path": "content_distribution.fanout_pipeline/step_1",
       "kind": "operator",
       "pipe_code": "deep_analyze",
@@ -98,19 +98,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.260163Z",
-        "ended_at": "2026-12-09T19:35:18.262544Z",
-        "duration": 0.002381
+        "started_at": "2026-12-09T21:14:25.332487Z",
+        "ended_at": "2026-12-09T21:14:25.335167Z",
+        "duration": 0.00268
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "cQkjDCqfUHfJDiWhVBNN",
+            "content_type": "lAKGNrHYTLbYSgMjJWYT",
             "preview": null,
             "size": null,
-            "digest": "UHZNa",
+            "digest": "4iGvu",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -123,7 +123,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MTuJM",
+            "digest": "QMBBy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -180,7 +180,7 @@
       }
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "path": "content_distribution.fanout_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "distribute",
@@ -191,9 +191,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.262687Z",
-        "ended_at": "2026-12-09T19:35:18.273480Z",
-        "duration": 0.010793
+        "started_at": "2026-12-09T21:14:25.335317Z",
+        "ended_at": "2026-12-09T21:14:25.345295Z",
+        "duration": 0.009978
       },
       "io": {
         "inputs": [
@@ -203,7 +203,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MTuJM",
+            "digest": "QMBBy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -216,7 +216,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ei5pT",
+            "digest": "9cTGT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -227,7 +227,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "BeKYK",
+            "digest": "PQWu8",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -238,7 +238,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2DKG7",
+            "digest": "5bVQv",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -249,7 +249,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "DRVoY",
+            "digest": "YAsRB",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -294,7 +294,7 @@
       }
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_3",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
       "path": "content_distribution.fanout_pipeline/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "store_summary",
@@ -305,9 +305,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.263713Z",
-        "ended_at": "2026-12-09T19:35:18.267434Z",
-        "duration": 0.003721
+        "started_at": "2026-12-09T21:14:25.336529Z",
+        "ended_at": "2026-12-09T21:14:25.338643Z",
+        "duration": 0.002114
       },
       "io": {
         "inputs": [
@@ -317,7 +317,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MTuJM",
+            "digest": "QMBBy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -330,7 +330,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ei5pT",
+            "digest": "9cTGT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -387,7 +387,7 @@
       }
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_4",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
       "path": "content_distribution.fanout_pipeline/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "index_entities",
@@ -398,9 +398,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.267500Z",
-        "ended_at": "2026-12-09T19:35:18.273014Z",
-        "duration": 0.005514
+        "started_at": "2026-12-09T21:14:25.338706Z",
+        "ended_at": "2026-12-09T21:14:25.344829Z",
+        "duration": 0.006123
       },
       "io": {
         "inputs": [
@@ -410,7 +410,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MTuJM",
+            "digest": "QMBBy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -423,7 +423,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "BeKYK",
+            "digest": "PQWu8",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -480,7 +480,7 @@
       }
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_5",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
       "path": "content_distribution.fanout_pipeline/step_2/branch_3",
       "kind": "operator",
       "pipe_code": "log_sentiment",
@@ -491,9 +491,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.269848Z",
-        "ended_at": "2026-12-09T19:35:18.272348Z",
-        "duration": 0.0025
+        "started_at": "2026-12-09T21:14:25.341595Z",
+        "ended_at": "2026-12-09T21:14:25.344216Z",
+        "duration": 0.002621
       },
       "io": {
         "inputs": [
@@ -503,7 +503,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MTuJM",
+            "digest": "QMBBy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -516,7 +516,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2DKG7",
+            "digest": "5bVQv",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -573,7 +573,7 @@
       }
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "path": "content_distribution.fanout_pipeline/step_3",
       "kind": "operator",
       "pipe_code": "report",
@@ -584,9 +584,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:18.273949Z",
-        "ended_at": "2026-12-09T19:35:18.276608Z",
-        "duration": 0.002659
+        "started_at": "2026-12-09T21:14:25.345808Z",
+        "ended_at": "2026-12-09T21:14:25.348878Z",
+        "duration": 0.00307
       },
       "io": {
         "inputs": [
@@ -596,7 +596,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ei5pT",
+            "digest": "9cTGT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -607,7 +607,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "BeKYK",
+            "digest": "PQWu8",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -618,7 +618,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2DKG7",
+            "digest": "5bVQv",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -631,7 +631,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LyJtz",
+            "digest": "9DF5J",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -662,15 +662,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"ZWicVujmYcTTgTsZOaqa\": \"6187df0ea3\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    \n</sentiment_log>"
+        "rendered_text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"zjSoJXUUpinECwMzRqNC\": \"0f0de043\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    \n</sentiment_log>"
       }
     }
   ],
   "edges": [
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:edge_0",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_0",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_1",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_0",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -679,9 +679,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:edge_1",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_0",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_1",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -690,9 +690,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:edge_2",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_3",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_2",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -701,9 +701,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:edge_3",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_4",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_3",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -712,9 +712,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:edge_4",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_5",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_4",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -723,9 +723,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:edge_5",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_0",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_5",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -734,9 +734,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_0",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_1",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_0",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -745,9 +745,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_1",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_1",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_3",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_1",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -756,9 +756,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_2",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_1",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_4",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_2",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -767,9 +767,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_3",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_1",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_5",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_3",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -778,9 +778,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_4",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_4",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "data",
       "optional": false,
       "label": "summary",
@@ -789,9 +789,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_5",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_5",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "data",
       "optional": false,
       "label": "index_entry",
@@ -800,9 +800,9 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_6",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_6",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "data",
       "optional": false,
       "label": "sentiment_log",
@@ -811,36 +811,36 @@
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_7",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_3",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_7",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "ei5pT",
-      "target_stuff_digest": "DRVoY",
+      "source_stuff_digest": "9cTGT",
+      "target_stuff_digest": "YAsRB",
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_8",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_4",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_8",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "BeKYK",
-      "target_stuff_digest": "DRVoY",
+      "source_stuff_digest": "PQWu8",
+      "target_stuff_digest": "YAsRB",
       "meta": {}
     },
     {
-      "id": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:asm_edge_9",
-      "source": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_5",
-      "target": "a3e8f6a3-1d14-4a9e-93c1-2afc9740ad0c:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_9",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "2DKG7",
-      "target_stuff_digest": "DRVoY",
+      "source_stuff_digest": "5bVQv",
+      "target_stuff_digest": "YAsRB",
       "meta": {}
     }
   ],
@@ -1827,43 +1827,43 @@
     }
   },
   "stuff_data": {
-    "UHZNa": {
+    "4iGvu": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "kYRnoADKKqrClcuOBOtn",
-      "mime_type": "cQkjDCqfUHfJDiWhVBNN",
-      "filename": "IQnVGTnhbBCIFUzvNfIx",
-      "title": "rCoDVOzMKpYCYKosgiDE",
-      "snippet": "DfeQqtwleTfgEJdMKJwf"
+      "public_url": "TZlGjpjiOufocyvlwhdP",
+      "mime_type": "lAKGNrHYTLbYSgMjJWYT",
+      "filename": "dcHVjxbvPbIZPbqfJYmQ",
+      "title": "rVIWVGBaZcrVeFaslzKx",
+      "snippet": "tUViNMLhndcuQYbGwVVt"
     },
-    "MTuJM": {
+    "QMBBy": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentBase64(base64_data='JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0g…')\n"
     },
-    "ei5pT": {
+    "9cTGT": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    "
     },
-    "2DKG7": {
+    "5bVQv": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    "
     },
-    "BeKYK": {
+    "PQWu8": {
       "json_obj": {
-        "ZWicVujmYcTTgTsZOaqa": "6187df0ea3"
+        "zjSoJXUUpinECwMzRqNC": "0f0de043"
       }
     },
-    "DRVoY": {
+    "YAsRB": {
       "summary": {
         "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    "
       },
       "index_entry": {
         "json_obj": {
-          "ZWicVujmYcTTgTsZOaqa": "6187df0ea3"
+          "zjSoJXUUpinECwMzRqNC": "0f0de043"
         }
       },
       "sentiment_log": {
         "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    "
       }
     },
-    "LyJtz": {
-      "text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"ZWicVujmYcTTgTsZOaqa\": \"6187df0ea3\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    \n</sentiment_log>"
+    "9DF5J": {
+      "text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"zjSoJXUUpinECwMzRqNC\": \"0f0de043\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    \n</sentiment_log>"
     }
   }
 }

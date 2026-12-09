@@ -1,34 +1,34 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_c40d3a26d3["all_types_chain"]
-        n_27e121a99b["step_compose"]
-        s_d37fc054cf(["output<br/>FinalOutput"]):::stuff
-        n_b36ac55152["step_extract"]
-        s_44eb531d41(["pages<br/>Page#91;#93;"]):::stuff
-        n_a322d79382["step_imggen"]
-        s_0dc4a06740(["visualization<br/>Image"]):::stuff
-        n_4f0038c3c0["step_llm"]
-        s_c9fd7c6b8f(["analysis<br/>Analysis"]):::stuff
-        n_73d4d0de6a["step_search"]
-        s_6e6c2f6118(["search_result<br/>SearchResult"]):::stuff
+    subgraph sg_n_01f81ce6cf["all_types_chain"]
+        n_8dd0704da1["step_compose"]
+        s_c9f0803732(["output<br/>FinalOutput"]):::stuff
+        n_3d72756455["step_extract"]
+        s_91064272f0(["pages<br/>Page#91;#93;"]):::stuff
+        n_079fbf611f["step_imggen"]
+        s_c3743efa3e(["visualization<br/>Image"]):::stuff
+        n_a5c5af613c["step_llm"]
+        s_b485866018(["analysis<br/>Analysis"]):::stuff
+        n_ce0661002d["step_search"]
+        s_d210f1dadd(["search_result<br/>SearchResult"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_851112551c(["document<br/>Document"]):::stuff
+    s_0f3a948377(["document<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_a322d79382 --> s_0dc4a06740
-    n_4f0038c3c0 --> s_c9fd7c6b8f
-    n_b36ac55152 --> s_44eb531d41
-    n_27e121a99b --> s_d37fc054cf
-    n_73d4d0de6a --> s_6e6c2f6118
-    s_c9fd7c6b8f --> n_73d4d0de6a
-    s_c9fd7c6b8f --> n_a322d79382
-    s_c9fd7c6b8f --> n_27e121a99b
-    s_44eb531d41 --> n_4f0038c3c0
-    s_851112551c --> n_b36ac55152
-    s_6e6c2f6118 --> n_27e121a99b
+    n_8dd0704da1 --> s_c9f0803732
+    n_079fbf611f --> s_c3743efa3e
+    n_ce0661002d --> s_d210f1dadd
+    n_a5c5af613c --> s_b485866018
+    n_3d72756455 --> s_91064272f0
+    s_0f3a948377 --> n_3d72756455
+    s_d210f1dadd --> n_8dd0704da1
+    s_b485866018 --> n_ce0661002d
+    s_b485866018 --> n_079fbf611f
+    s_b485866018 --> n_8dd0704da1
+    s_91064272f0 --> n_a5c5af613c
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -36,4 +36,4 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_c40d3a26d3 fill:#e6f3ff
+    style sg_n_01f81ce6cf fill:#e6f3ff

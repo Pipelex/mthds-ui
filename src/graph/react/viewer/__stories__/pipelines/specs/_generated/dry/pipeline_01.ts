@@ -5,12 +5,12 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_SINGLE_PIPE = {
-  graph_id: "01e57161-64c3-4a23-bebe-18b433fd188c",
-  created_at: "2026-12-09T19:33:37.263032Z",
+  graph_id: "873fe83b-5bb6-4b50-a5c6-63c8486b5873",
+  created_at: "2026-12-09T21:12:35.144080Z",
   pipeline_ref: { domain: "text_processing", main_pipe: "summarize", entrypoint: null },
   nodes: [
     {
-      id: "01e57161-64c3-4a23-bebe-18b433fd188c:node_0",
+      id: "873fe83b-5bb6-4b50-a5c6-63c8486b5873:node_0",
       path: "text_processing.summarize",
       kind: "operator",
       pipe_code: "summarize",
@@ -21,9 +21,9 @@ export const DRY_SINGLE_PIPE = {
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-12-09T19:33:37.263032Z",
-        ended_at: "2026-12-09T19:33:37.266349Z",
-        duration: 0.003317,
+        started_at: "2026-12-09T21:12:35.144080Z",
+        ended_at: "2026-12-09T21:12:35.147945Z",
+        duration: 0.003865,
       },
       io: {
         inputs: [
@@ -33,7 +33,7 @@ export const DRY_SINGLE_PIPE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "QnUAV",
+            digest: "oWGs5",
             data: null,
             multiplicity: null,
             extra: {},
@@ -46,7 +46,7 @@ export const DRY_SINGLE_PIPE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZNSmp",
+            digest: "mfpx2",
             data: null,
             multiplicity: null,
             extra: {},
@@ -99,7 +99,7 @@ export const DRY_SINGLE_PIPE = {
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          "Summarize the following text concisely:\n\n<text>\nWkWfHrkmOJkHtjTdeDqZ\n</text>",
+          "Summarize the following text concisely:\n\n<text>\nfInecdZjeFXRfRlepwnx\n</text>",
         structuring_path: "text",
       },
     },
@@ -313,9 +313,9 @@ export const DRY_SINGLE_PIPE = {
     },
   },
   stuff_data: {
-    QnUAV: { text: "WkWfHrkmOJkHtjTdeDqZ" },
-    ZNSmp: {
-      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the following text concisely:\n\n<text>\nWkWfHrkmOJkHtjTdeDqZ\n</text>\n    ",
+    oWGs5: { text: "fInecdZjeFXRfRlepwnx" },
+    mfpx2: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Summarize the following text concisely:\n\n<text>\nfInecdZjeFXRfRlepwnx\n</text>\n    ",
     },
   },
 } as unknown as GraphSpec;

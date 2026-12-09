@@ -1,6 +1,6 @@
 {
-  "graph_id": "e2327f11-eaaa-4d35-b32a-4149881abb6b",
-  "created_at": "2026-12-09T19:34:25.120458Z",
+  "graph_id": "08b8e632-a0ee-4f37-9c61-679ae301343c",
+  "created_at": "2026-12-09T21:13:27.585254Z",
   "pipeline_ref": {
     "domain": "customer_support",
     "main_pipe": "smart_responder",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_0",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_0",
       "path": "customer_support.smart_responder",
       "kind": "controller",
       "pipe_code": "smart_responder",
@@ -19,9 +19,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.120458Z",
-        "ended_at": "2026-12-09T19:34:25.146455Z",
-        "duration": 0.025997
+        "started_at": "2026-12-09T21:13:27.585254Z",
+        "ended_at": "2026-12-09T21:13:27.603412Z",
+        "duration": 0.018158
       },
       "io": {
         "inputs": [
@@ -31,7 +31,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bcTou",
+            "digest": "ZrkVd",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -44,7 +44,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "UChVt",
+            "digest": "JQ4Gp",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
       "path": "customer_support.smart_responder/step_1",
       "kind": "operator",
       "pipe_code": "classify_request",
@@ -98,9 +98,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.121928Z",
-        "ended_at": "2026-12-09T19:34:25.127906Z",
-        "duration": 0.005978
+        "started_at": "2026-12-09T21:13:27.586539Z",
+        "ended_at": "2026-12-09T21:13:27.589771Z",
+        "duration": 0.003232
       },
       "io": {
         "inputs": [
@@ -110,7 +110,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bcTou",
+            "digest": "ZrkVd",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -123,7 +123,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -175,12 +175,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Classify this user request as either a text query or an image request:\n\n<request>\nAzInvIuolhDZHbRwVCdU\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass customer_support__ClassifiedRequest(StructuredContent):\n    \"\"\"User request classified by type\"\"\"\n    request_text: str  # Original request\n    request_type: Literal[\n        \"text_query\",\n        \"image_request\",\n    ]  # Request type\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Classify this user request as either a text query or an image request:\n\n<request>\nxMMtNGnAUqihHsAHaiOD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass customer_support__ClassifiedRequest(StructuredContent):\n    \"\"\"User request classified by type\"\"\"\n    request_text: str  # Original request\n    request_type: Literal[\n        \"text_query\",\n        \"image_request\",\n    ]  # Request type\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_2",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
       "path": "customer_support.smart_responder/step_2",
       "kind": "controller",
       "pipe_code": "route_response",
@@ -191,9 +191,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.128254Z",
-        "ended_at": "2026-12-09T19:34:25.146129Z",
-        "duration": 0.017875
+        "started_at": "2026-12-09T21:13:27.589976Z",
+        "ended_at": "2026-12-09T21:13:27.603097Z",
+        "duration": 0.013121
       },
       "io": {
         "inputs": [
@@ -203,7 +203,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -216,7 +216,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "UChVt",
+            "digest": "JQ4Gp",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -260,7 +260,7 @@
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_3",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
       "path": "customer_support.smart_responder/step_2/outcome_image_request",
       "kind": "controller",
       "pipe_code": "image_response_path",
@@ -271,9 +271,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.130183Z",
-        "ended_at": "2026-12-09T19:34:25.138989Z",
-        "duration": 0.008806
+        "started_at": "2026-12-09T21:13:27.591187Z",
+        "ended_at": "2026-12-09T21:13:27.597543Z",
+        "duration": 0.006356
       },
       "io": {
         "inputs": [
@@ -283,7 +283,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -296,7 +296,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "UChVt",
+            "digest": "JQ4Gp",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -339,7 +339,7 @@
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_4",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
       "path": "customer_support.smart_responder/step_2/outcome_image_request/step_1",
       "kind": "operator",
       "pipe_code": "generate_response_image",
@@ -350,9 +350,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.132007Z",
-        "ended_at": "2026-12-09T19:34:25.134797Z",
-        "duration": 0.00279
+        "started_at": "2026-12-09T21:13:27.592270Z",
+        "ended_at": "2026-12-09T21:13:27.594134Z",
+        "duration": 0.001864
       },
       "io": {
         "inputs": [
@@ -362,7 +362,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -375,7 +375,7 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "8AciA",
+            "digest": "QHXMy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -406,14 +406,14 @@
       },
       "execution_data": {
         "resolved_model": "@default-general",
-        "rendered_prompt": "qapAbWRUMmbkdKgZLXUC",
+        "rendered_prompt": "SWKhFJRnXTaVWWcFjdVQ",
         "rendered_negative_prompt": null,
         "aspect_ratio": "square",
         "nb_images": 1
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_5",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       "path": "customer_support.smart_responder/step_2/outcome_image_request/step_2",
       "kind": "operator",
       "pipe_code": "caption_response",
@@ -424,9 +424,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.135211Z",
-        "ended_at": "2026-12-09T19:34:25.138613Z",
-        "duration": 0.003402
+        "started_at": "2026-12-09T21:13:27.594442Z",
+        "ended_at": "2026-12-09T21:13:27.597210Z",
+        "duration": 0.002768
       },
       "io": {
         "inputs": [
@@ -436,7 +436,7 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "8AciA",
+            "digest": "QHXMy",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -447,7 +447,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -460,7 +460,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "UChVt",
+            "digest": "JQ4Gp",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -512,12 +512,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write a caption and explanation for this generated image, given the original request:\n\nRequest: qapAbWRUMmbkdKgZLXUC\nImage: None",
+        "rendered_user_prompt": "Write a caption and explanation for this generated image, given the original request:\n\nRequest: SWKhFJRnXTaVWWcFjdVQ\nImage: None",
         "structuring_path": "text"
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_6",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
       "path": "customer_support.smart_responder/step_2/outcome_text_query",
       "kind": "controller",
       "pipe_code": "text_response_path",
@@ -528,9 +528,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.139127Z",
-        "ended_at": "2026-12-09T19:34:25.145700Z",
-        "duration": 0.006573
+        "started_at": "2026-12-09T21:13:27.597627Z",
+        "ended_at": "2026-12-09T21:13:27.602712Z",
+        "duration": 0.005085
       },
       "io": {
         "inputs": [
@@ -540,7 +540,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -553,7 +553,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "UChVt",
+            "digest": "JQ4Gp",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -596,7 +596,7 @@
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_7",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
       "path": "customer_support.smart_responder/step_2/outcome_text_query/step_1",
       "kind": "operator",
       "pipe_code": "draft_text",
@@ -607,9 +607,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.139993Z",
-        "ended_at": "2026-12-09T19:34:25.142249Z",
-        "duration": 0.002256
+        "started_at": "2026-12-09T21:13:27.598349Z",
+        "ended_at": "2026-12-09T21:13:27.600089Z",
+        "duration": 0.00174
       },
       "io": {
         "inputs": [
@@ -619,7 +619,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "N5ApR",
+            "digest": "hTcaU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -632,7 +632,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "fJT26",
+            "digest": "FoiY3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -684,12 +684,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Draft a helpful response to this request:\n\nqapAbWRUMmbkdKgZLXUC",
+        "rendered_user_prompt": "Draft a helpful response to this request:\n\nSWKhFJRnXTaVWWcFjdVQ",
         "structuring_path": "text"
       }
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_8",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_8",
       "path": "customer_support.smart_responder/step_2/outcome_text_query/step_2",
       "kind": "operator",
       "pipe_code": "polish_text",
@@ -700,9 +700,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:25.142618Z",
-        "ended_at": "2026-12-09T19:34:25.145276Z",
-        "duration": 0.002658
+        "started_at": "2026-12-09T21:13:27.600308Z",
+        "ended_at": "2026-12-09T21:13:27.602390Z",
+        "duration": 0.002082
       },
       "io": {
         "inputs": [
@@ -712,7 +712,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "fJT26",
+            "digest": "FoiY3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -725,7 +725,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "UChVt",
+            "digest": "JQ4Gp",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -777,16 +777,16 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\nqapAbWRUMmbkdKgZLXUC\n    \n</draft>",
+        "rendered_user_prompt": "Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\nSWKhFJRnXTaVWWcFjdVQ\n    \n</draft>",
         "structuring_path": "text"
       }
     }
   ],
   "edges": [
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_0",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_0",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_0",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_0",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -795,9 +795,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_1",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_0",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_2",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_1",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_0",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -806,9 +806,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_2",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_2",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_3",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_2",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -817,9 +817,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_3",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_3",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_4",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_3",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -828,9 +828,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_4",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_3",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_5",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_4",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -839,9 +839,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_5",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_2",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_6",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_5",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -850,9 +850,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_6",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_6",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_7",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_6",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -861,9 +861,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:edge_7",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_6",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_8",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_7",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -872,9 +872,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_0",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_2",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_0",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -883,9 +883,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_1",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_3",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_1",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -894,9 +894,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_2",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_4",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_2",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -905,9 +905,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_3",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_4",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_5",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_3",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       "kind": "data",
       "optional": false,
       "label": "image",
@@ -916,9 +916,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_4",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_5",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_4",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -927,9 +927,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_5",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_6",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_5",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -938,9 +938,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_6",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_1",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_7",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_6",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -949,9 +949,9 @@
       "meta": {}
     },
     {
-      "id": "e2327f11-eaaa-4d35-b32a-4149881abb6b:asm_edge_7",
-      "source": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_7",
-      "target": "e2327f11-eaaa-4d35-b32a-4149881abb6b:node_8",
+      "id": "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_7",
+      "source": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
+      "target": "08b8e632-a0ee-4f37-9c61-679ae301343c:node_8",
       "kind": "data",
       "optional": false,
       "label": "draft",
@@ -1935,17 +1935,17 @@
     }
   },
   "stuff_data": {
-    "bcTou": {
-      "text": "AzInvIuolhDZHbRwVCdU"
+    "ZrkVd": {
+      "text": "xMMtNGnAUqihHsAHaiOD"
     },
-    "N5ApR": {
-      "request_text": "qapAbWRUMmbkdKgZLXUC",
+    "hTcaU": {
+      "request_text": "SWKhFJRnXTaVWWcFjdVQ",
       "request_type": "text_query"
     },
-    "8AciA": {
+    "QHXMy": {
       "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
       "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-      "source_prompt": "qapAbWRUMmbkdKgZLXUC",
+      "source_prompt": "SWKhFJRnXTaVWWcFjdVQ",
       "source_negative_prompt": null,
       "caption": null,
       "mime_type": "image/jpeg",
@@ -1953,10 +1953,10 @@
       "height": 1024,
       "filename": null
     },
-    "fJT26": {
-      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\nqapAbWRUMmbkdKgZLXUC\n    "
+    "FoiY3": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\nSWKhFJRnXTaVWWcFjdVQ\n    "
     },
-    "UChVt": {
+    "JQ4Gp": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this\n    "
     }
   }

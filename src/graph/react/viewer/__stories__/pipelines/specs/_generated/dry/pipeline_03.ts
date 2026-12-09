@@ -5,8 +5,8 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_SIMPLE_SEQUENCE = {
-  graph_id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7",
-  created_at: "2026-12-09T19:33:46.260459Z",
+  graph_id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e",
+  created_at: "2026-12-09T21:12:45.298088Z",
   pipeline_ref: {
     domain: "document_processing",
     main_pipe: "extract_analyze_report",
@@ -14,7 +14,7 @@ export const DRY_SIMPLE_SEQUENCE = {
   },
   nodes: [
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
       path: "document_processing.extract_analyze_report",
       kind: "controller",
       pipe_code: "extract_analyze_report",
@@ -25,19 +25,19 @@ export const DRY_SIMPLE_SEQUENCE = {
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-12-09T19:33:46.260459Z",
-        ended_at: "2026-12-09T19:33:46.272314Z",
-        duration: 0.011855,
+        started_at: "2026-12-09T21:12:45.298088Z",
+        ended_at: "2026-12-09T21:12:45.312082Z",
+        duration: 0.013994,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "hPYYWUthfPIbVEekLzgf",
+            content_type: "lYJSjUjTtWucshPoEvxa",
             preview: null,
             size: null,
-            digest: "55yac",
+            digest: "5xC9T",
             data: null,
             multiplicity: null,
             extra: {},
@@ -50,7 +50,7 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "mg5jR",
+            digest: "UrfjJ",
             data: null,
             multiplicity: null,
             extra: {},
@@ -91,7 +91,7 @@ export const DRY_SIMPLE_SEQUENCE = {
       execution_data: { step_count: 3 },
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_1",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_1",
       path: "document_processing.extract_analyze_report/step_1",
       kind: "operator",
       pipe_code: "extract_pages",
@@ -102,19 +102,19 @@ export const DRY_SIMPLE_SEQUENCE = {
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-12-09T19:33:46.261751Z",
-        ended_at: "2026-12-09T19:33:46.264608Z",
-        duration: 0.002857,
+        started_at: "2026-12-09T21:12:45.299417Z",
+        ended_at: "2026-12-09T21:12:45.303407Z",
+        duration: 0.00399,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "hPYYWUthfPIbVEekLzgf",
+            content_type: "lYJSjUjTtWucshPoEvxa",
             preview: null,
             size: null,
-            digest: "55yac",
+            digest: "5xC9T",
             data: null,
             multiplicity: null,
             extra: {},
@@ -127,7 +127,7 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "62S2E",
+            digest: "fnrHQ",
             data: null,
             multiplicity: true,
             extra: {},
@@ -164,7 +164,7 @@ export const DRY_SIMPLE_SEQUENCE = {
       },
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
       path: "document_processing.extract_analyze_report/step_2",
       kind: "operator",
       pipe_code: "analyze_content",
@@ -175,9 +175,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-12-09T19:33:46.264927Z",
-        ended_at: "2026-12-09T19:33:46.268530Z",
-        duration: 0.003603,
+        started_at: "2026-12-09T21:12:45.303703Z",
+        ended_at: "2026-12-09T21:12:45.309491Z",
+        duration: 0.005788,
       },
       io: {
         inputs: [
@@ -187,7 +187,7 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "62S2E",
+            digest: "fnrHQ",
             data: null,
             multiplicity: true,
             extra: {},
@@ -200,7 +200,7 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "e9aPS",
+            digest: "G49EQ",
             data: null,
             multiplicity: null,
             extra: {},
@@ -258,7 +258,7 @@ export const DRY_SIMPLE_SEQUENCE = {
       },
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_3",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_3",
       path: "document_processing.extract_analyze_report/step_3",
       kind: "operator",
       pipe_code: "compose_report",
@@ -269,9 +269,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-12-09T19:33:46.268827Z",
-        ended_at: "2026-12-09T19:33:46.272024Z",
-        duration: 0.003197,
+        started_at: "2026-12-09T21:12:45.309810Z",
+        ended_at: "2026-12-09T21:12:45.311753Z",
+        duration: 0.001943,
       },
       io: {
         inputs: [
@@ -281,7 +281,7 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "e9aPS",
+            digest: "G49EQ",
             data: null,
             multiplicity: null,
             extra: {},
@@ -294,7 +294,7 @@ export const DRY_SIMPLE_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "mg5jR",
+            digest: "UrfjJ",
             data: null,
             multiplicity: null,
             extra: {},
@@ -332,9 +332,9 @@ export const DRY_SIMPLE_SEQUENCE = {
   ],
   edges: [
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:edge_0",
-      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
-      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_1",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:edge_0",
+      source: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      target: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -343,9 +343,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:edge_1",
-      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
-      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:edge_1",
+      source: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      target: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -354,9 +354,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:edge_2",
-      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_0",
-      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_3",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:edge_2",
+      source: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      target: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -365,9 +365,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:asm_edge_0",
-      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_1",
-      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:asm_edge_0",
+      source: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_1",
+      target: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
       kind: "data",
       optional: false,
       label: "pages",
@@ -376,9 +376,9 @@ export const DRY_SIMPLE_SEQUENCE = {
       meta: {},
     },
     {
-      id: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:asm_edge_1",
-      source: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_2",
-      target: "1bc92a92-01d2-49ab-a8ce-3a34b70dafe7:node_3",
+      id: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:asm_edge_1",
+      source: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
+      target: "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_3",
       kind: "data",
       optional: false,
       label: "analysis",
@@ -950,15 +950,15 @@ export const DRY_SIMPLE_SEQUENCE = {
     },
   },
   stuff_data: {
-    "55yac": {
+    "5xC9T": {
       url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      public_url: "ljZxIFImAAbwXAigbTGE",
-      mime_type: "hPYYWUthfPIbVEekLzgf",
-      filename: "HmjeyxLsBbuLgdnZVnWa",
-      title: "qixDBbARHPxdcdnBzErz",
-      snippet: "KZEoRCkFTytWrYTSDoVi",
+      public_url: "IRiZFHykzBnHzulffHdT",
+      mime_type: "lYJSjUjTtWucshPoEvxa",
+      filename: "lzcVCArFTfJjxxOJrvit",
+      title: "gzNsafjOgvOAYzCdADdy",
+      snippet: "lxzsTPzygNmSFLiXEhhe",
     },
-    "62S2E": {
+    fnrHQ: {
       items: [
         {
           text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
@@ -978,10 +978,10 @@ export const DRY_SIMPLE_SEQUENCE = {
         },
       ],
     },
-    e9aPS: {
+    G49EQ: {
       text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    ",
     },
-    mg5jR: {
+    UrfjJ: {
       text: "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>",
     },
   },

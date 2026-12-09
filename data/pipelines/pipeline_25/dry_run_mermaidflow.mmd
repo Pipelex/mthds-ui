@@ -1,79 +1,79 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_e3533bbf9f["all_controllers"]
-        subgraph sg_n_ae469afcc1["batch_process_batch"]
-            n_f279934d93["batch_process"]
-            s_4192f41e1a(["page<br/>Page"]):::stuff
-            s_20a5fb1558(["processed_item<br/>ProcessedItem"]):::stuff
-            n_fd538b3d47["batch_process"]
-            s_82be8073d6(["page<br/>Page"]):::stuff
-            s_797fc1c164(["processed_item<br/>ProcessedItem"]):::stuff
-            n_8020ff5249["batch_process"]
-            s_2e134103f5(["page<br/>Page"]):::stuff
-            s_3b0d5fe7ea(["processed_item<br/>ProcessedItem"]):::stuff
-            n_01a247d8db["batch_process"]
-            s_fe3005a091(["page<br/>Page"]):::stuff
-            s_63b66ba957(["processed_item<br/>ProcessedItem"]):::stuff
+    subgraph sg_n_91bd2d309f["all_controllers"]
+        subgraph sg_n_98ffa49a7b["batch_process_batch"]
+            n_5133ab42b7["batch_process"]
+            s_ce46f3c35e(["page<br/>Page"]):::stuff
+            s_b256961b99(["processed_item<br/>ProcessedItem"]):::stuff
+            n_f6ecc0e006["batch_process"]
+            s_45ad90e09c(["page<br/>Page"]):::stuff
+            s_cd0832fa26(["processed_item<br/>ProcessedItem"]):::stuff
+            n_e2764d89c8["batch_process"]
+            s_e8bbf50f8c(["page<br/>Page"]):::stuff
+            s_4f98615930(["processed_item<br/>ProcessedItem"]):::stuff
+            n_fb4015a433["batch_process"]
+            s_d10dc52a8d(["page<br/>Page"]):::stuff
+            s_e5e0e672f7(["processed_item<br/>ProcessedItem"]):::stuff
         end
-        subgraph sg_n_d7c1b0f7a4["parallel_classify"]
-            n_3b043d6d21["analyze_content"]
-            s_21ea1a6091(["analysis<br/>Text"]):::stuff
-            n_4709cfc2c8["search_context"]
-            s_699aac9ba4(["search_result<br/>SearchResult"]):::stuff
-            s_febdd512ad(["classification_bundle<br/>Composite"]):::stuff
+        subgraph sg_n_125181b558["parallel_classify"]
+            n_16800c51a3["analyze_content"]
+            s_202d8edb7c(["analysis<br/>Text"]):::stuff
+            n_109e9ea2e7["search_context"]
+            s_36cc277e08(["search_result<br/>SearchResult"]):::stuff
+            s_7e7d36070a(["classification_bundle<br/>Composite"]):::stuff
         end
-        subgraph sg_n_3b5fb2071e["route_processing"]
-            n_3ace8529fc["process_data"]
-            n_93f89541c8["process_text"]
-            s_56cdce3668(["processed<br/>FinalReport"]):::stuff
+        subgraph sg_n_b3fd8a7e9a["route_processing"]
+            n_340473ca52["process_data"]
+            n_69e8695eb0["process_text"]
+            s_d2aa1ca1d4(["processed<br/>FinalReport"]):::stuff
         end
-        n_c416b6435f["classify_content"]
-        s_e577a188d7(["classified<br/>ClassifiedItem"]):::stuff
-        n_8f42718df3["extract_input"]
-        s_30cdde859b(["pages<br/>Page#91;#93;"]):::stuff
+        n_a7377de4c8["classify_content"]
+        s_ed35da5889(["classified<br/>ClassifiedItem"]):::stuff
+        n_debc9084a1["extract_input"]
+        s_24b1b4ff1a(["pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_9e6513e2a5(["document<br/>Document"]):::stuff
+    s_8f1a77b9ec(["document<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_c416b6435f --> s_e577a188d7
-    n_3ace8529fc --> s_56cdce3668
-    n_93f89541c8 --> s_56cdce3668
-    n_8f42718df3 --> s_30cdde859b
-    n_4709cfc2c8 --> s_699aac9ba4
-    n_3b043d6d21 --> s_21ea1a6091
-    n_f279934d93 --> s_20a5fb1558
-    n_fd538b3d47 --> s_797fc1c164
-    n_8020ff5249 --> s_3b0d5fe7ea
-    n_01a247d8db --> s_63b66ba957
-    s_e577a188d7 --> n_3ace8529fc
-    s_e577a188d7 --> n_93f89541c8
-    s_30cdde859b --> n_3b043d6d21
-    s_30cdde859b --> n_4709cfc2c8
-    s_4192f41e1a --> n_f279934d93
-    s_82be8073d6 --> n_fd538b3d47
-    s_2e134103f5 --> n_8020ff5249
-    s_fe3005a091 --> n_01a247d8db
-    s_699aac9ba4 --> n_c416b6435f
-    s_9e6513e2a5 --> n_8f42718df3
-    s_21ea1a6091 --> n_c416b6435f
+    n_a7377de4c8 --> s_ed35da5889
+    n_340473ca52 --> s_d2aa1ca1d4
+    n_69e8695eb0 --> s_d2aa1ca1d4
+    n_109e9ea2e7 --> s_36cc277e08
+    n_debc9084a1 --> s_24b1b4ff1a
+    n_16800c51a3 --> s_202d8edb7c
+    n_5133ab42b7 --> s_b256961b99
+    n_f6ecc0e006 --> s_cd0832fa26
+    n_e2764d89c8 --> s_4f98615930
+    n_fb4015a433 --> s_e5e0e672f7
+    s_ed35da5889 --> n_340473ca52
+    s_ed35da5889 --> n_69e8695eb0
+    s_36cc277e08 --> n_a7377de4c8
+    s_8f1a77b9ec --> n_debc9084a1
+    s_24b1b4ff1a --> n_16800c51a3
+    s_24b1b4ff1a --> n_109e9ea2e7
+    s_ce46f3c35e --> n_5133ab42b7
+    s_45ad90e09c --> n_f6ecc0e006
+    s_e8bbf50f8c --> n_e2764d89c8
+    s_d10dc52a8d --> n_fb4015a433
+    s_202d8edb7c --> n_a7377de4c8
 
     %% Batch edges: list-item relationships
-    s_30cdde859b -."[0]".-> s_4192f41e1a
-    s_30cdde859b -."[1]".-> s_82be8073d6
-    s_30cdde859b -."[2]".-> s_2e134103f5
-    s_30cdde859b -."[3]".-> s_fe3005a091
-    s_ca919fe508(["page_results<br/>ProcessedItem#91;#93;"]):::stuff
-    s_20a5fb1558 -."[0]".-> s_ca919fe508
-    s_797fc1c164 -."[1]".-> s_ca919fe508
-    s_3b0d5fe7ea -."[2]".-> s_ca919fe508
-    s_63b66ba957 -."[3]".-> s_ca919fe508
+    s_24b1b4ff1a -."[0]".-> s_ce46f3c35e
+    s_24b1b4ff1a -."[1]".-> s_45ad90e09c
+    s_24b1b4ff1a -."[2]".-> s_e8bbf50f8c
+    s_24b1b4ff1a -."[3]".-> s_d10dc52a8d
+    s_e3f0b68cef(["page_results<br/>ProcessedItem#91;#93;"]):::stuff
+    s_b256961b99 -."[0]".-> s_e3f0b68cef
+    s_cd0832fa26 -."[1]".-> s_e3f0b68cef
+    s_4f98615930 -."[2]".-> s_e3f0b68cef
+    s_e5e0e672f7 -."[3]".-> s_e3f0b68cef
 
     %% Parallel combine edges: branch outputs → combined output
-    s_21ea1a6091 -.-> s_febdd512ad
-    s_699aac9ba4 -.-> s_febdd512ad
+    s_202d8edb7c -.-> s_7e7d36070a
+    s_36cc277e08 -.-> s_7e7d36070a
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -81,7 +81,7 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_3b5fb2071e fill:#e6ffe6
-    style sg_n_ae469afcc1 fill:#e6ffe6
-    style sg_n_d7c1b0f7a4 fill:#e6ffe6
-    style sg_n_e3533bbf9f fill:#e6f3ff
+    style sg_n_125181b558 fill:#e6ffe6
+    style sg_n_91bd2d309f fill:#e6f3ff
+    style sg_n_98ffa49a7b fill:#e6ffe6
+    style sg_n_b3fd8a7e9a fill:#e6ffe6

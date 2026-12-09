@@ -1,6 +1,6 @@
 {
-  "graph_id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c",
-  "created_at": "2026-12-09T19:34:20.440674Z",
+  "graph_id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc",
+  "created_at": "2026-12-09T21:13:22.393386Z",
   "pipeline_ref": {
     "domain": "content_etl",
     "main_pipe": "etl_pipeline",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_0",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_0",
       "path": "content_etl.etl_pipeline",
       "kind": "controller",
       "pipe_code": "etl_pipeline",
@@ -19,19 +19,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.440674Z",
-        "ended_at": "2026-12-09T19:34:20.467123Z",
-        "duration": 0.026449
+        "started_at": "2026-12-09T21:13:22.393386Z",
+        "ended_at": "2026-12-09T21:13:22.421654Z",
+        "duration": 0.028268
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "kdDKHPyFmhZwCqsIkclv",
+            "content_type": "VEqDxWgLXVeyveSxERDT",
             "preview": null,
             "size": null,
-            "digest": "Gof8c",
+            "digest": "UYYsM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -44,7 +44,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mjZYE",
+            "digest": "WvF3N",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -87,7 +87,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
       "path": "content_etl.etl_pipeline/step_1",
       "kind": "operator",
       "pipe_code": "extract_content",
@@ -98,19 +98,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.441951Z",
-        "ended_at": "2026-12-09T19:34:20.445030Z",
-        "duration": 0.003079
+        "started_at": "2026-12-09T21:13:22.394663Z",
+        "ended_at": "2026-12-09T21:13:22.398532Z",
+        "duration": 0.003869
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "kdDKHPyFmhZwCqsIkclv",
+            "content_type": "VEqDxWgLXVeyveSxERDT",
             "preview": null,
             "size": null,
-            "digest": "Gof8c",
+            "digest": "UYYsM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -123,7 +123,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n7D99",
+            "digest": "AKv2k",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -160,7 +160,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
       "path": "content_etl.etl_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "dual_process",
@@ -171,9 +171,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.445212Z",
-        "ended_at": "2026-12-09T19:34:20.463888Z",
-        "duration": 0.018676
+        "started_at": "2026-12-09T21:13:22.398683Z",
+        "ended_at": "2026-12-09T21:13:22.418363Z",
+        "duration": 0.01968
       },
       "io": {
         "inputs": [
@@ -183,7 +183,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n7D99",
+            "digest": "AKv2k",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -196,7 +196,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JZfVh",
+            "digest": "geVvF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -207,7 +207,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YBU2D",
+            "digest": "8qev3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -218,7 +218,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "escFG",
+            "digest": "J7W7L",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -263,7 +263,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_3",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_3",
       "path": "content_etl.etl_pipeline/step_2/branch_1",
       "kind": "controller",
       "pipe_code": "text_branch",
@@ -274,9 +274,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.448760Z",
-        "ended_at": "2026-12-09T19:34:20.461506Z",
-        "duration": 0.012746
+        "started_at": "2026-12-09T21:13:22.400912Z",
+        "ended_at": "2026-12-09T21:13:22.415635Z",
+        "duration": 0.014723
       },
       "io": {
         "inputs": [
@@ -286,7 +286,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n7D99",
+            "digest": "AKv2k",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -299,7 +299,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JZfVh",
+            "digest": "geVvF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -342,7 +342,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_4",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_4",
       "path": "content_etl.etl_pipeline/step_2/branch_2",
       "kind": "controller",
       "pipe_code": "image_branch",
@@ -353,9 +353,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.450477Z",
-        "ended_at": "2026-12-09T19:34:20.463479Z",
-        "duration": 0.013002
+        "started_at": "2026-12-09T21:13:22.403028Z",
+        "ended_at": "2026-12-09T21:13:22.417926Z",
+        "duration": 0.014898
       },
       "io": {
         "inputs": [
@@ -365,7 +365,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n7D99",
+            "digest": "AKv2k",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -378,7 +378,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YBU2D",
+            "digest": "8qev3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -421,7 +421,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_5",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_5",
       "path": "content_etl.etl_pipeline/step_2/branch_1/step_1",
       "kind": "operator",
       "pipe_code": "clean_text",
@@ -432,9 +432,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.452068Z",
-        "ended_at": "2026-12-09T19:34:20.455571Z",
-        "duration": 0.003503
+        "started_at": "2026-12-09T21:13:22.405138Z",
+        "ended_at": "2026-12-09T21:13:22.409130Z",
+        "duration": 0.003992
       },
       "io": {
         "inputs": [
@@ -444,7 +444,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n7D99",
+            "digest": "AKv2k",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -457,7 +457,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bp2BX",
+            "digest": "FFVVF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -514,7 +514,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_6",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_6",
       "path": "content_etl.etl_pipeline/step_2/branch_2/step_1",
       "kind": "operator",
       "pipe_code": "extract_images",
@@ -525,9 +525,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.455796Z",
-        "ended_at": "2026-12-09T19:34:20.458971Z",
-        "duration": 0.003175
+        "started_at": "2026-12-09T21:13:22.409352Z",
+        "ended_at": "2026-12-09T21:13:22.412987Z",
+        "duration": 0.003635
       },
       "io": {
         "inputs": [
@@ -537,7 +537,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "n7D99",
+            "digest": "AKv2k",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -550,7 +550,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "69KYe",
+            "digest": "WSb5h",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -607,7 +607,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_7",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_7",
       "path": "content_etl.etl_pipeline/step_2/branch_1/step_2",
       "kind": "operator",
       "pipe_code": "enrich_text",
@@ -618,9 +618,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.459228Z",
-        "ended_at": "2026-12-09T19:34:20.461227Z",
-        "duration": 0.001999
+        "started_at": "2026-12-09T21:13:22.413204Z",
+        "ended_at": "2026-12-09T21:13:22.415298Z",
+        "duration": 0.002094
       },
       "io": {
         "inputs": [
@@ -630,7 +630,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bp2BX",
+            "digest": "FFVVF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -643,7 +643,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JZfVh",
+            "digest": "geVvF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -700,7 +700,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_8",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_8",
       "path": "content_etl.etl_pipeline/step_2/branch_2/step_2",
       "kind": "operator",
       "pipe_code": "caption_images",
@@ -711,9 +711,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.461565Z",
-        "ended_at": "2026-12-09T19:34:20.463209Z",
-        "duration": 0.001644
+        "started_at": "2026-12-09T21:13:22.415692Z",
+        "ended_at": "2026-12-09T21:13:22.417576Z",
+        "duration": 0.001884
       },
       "io": {
         "inputs": [
@@ -723,7 +723,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "69KYe",
+            "digest": "WSb5h",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -736,7 +736,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YBU2D",
+            "digest": "8qev3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -793,7 +793,7 @@
       }
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_9",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_9",
       "path": "content_etl.etl_pipeline/step_3",
       "kind": "operator",
       "pipe_code": "combine_results",
@@ -804,9 +804,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:34:20.464238Z",
-        "ended_at": "2026-12-09T19:34:20.466765Z",
-        "duration": 0.002527
+        "started_at": "2026-12-09T21:13:22.418772Z",
+        "ended_at": "2026-12-09T21:13:22.421322Z",
+        "duration": 0.00255
       },
       "io": {
         "inputs": [
@@ -816,7 +816,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JZfVh",
+            "digest": "geVvF",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -827,7 +827,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YBU2D",
+            "digest": "8qev3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -840,7 +840,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mjZYE",
+            "digest": "WvF3N",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -877,9 +877,9 @@
   ],
   "edges": [
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_0",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_0",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_0",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_0",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -888,9 +888,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_1",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_0",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_1",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_0",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -899,9 +899,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_2",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_3",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_2",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -910,9 +910,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_3",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_4",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_3",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -921,9 +921,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_4",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_3",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_5",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_4",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_3",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -932,9 +932,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_5",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_4",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_6",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_5",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_4",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -943,9 +943,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_6",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_3",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_7",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_6",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_3",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -954,9 +954,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_7",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_4",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_8",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_7",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_4",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -965,9 +965,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:edge_8",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_0",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_9",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:edge_8",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_0",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -976,9 +976,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_0",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_0",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -987,9 +987,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_1",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_3",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_1",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_3",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -998,9 +998,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_2",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_4",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_2",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_4",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1009,9 +1009,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_3",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_5",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_3",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_5",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1020,9 +1020,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_4",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_1",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_6",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_4",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_1",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_6",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1031,9 +1031,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_5",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_5",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_7",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_5",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_5",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_7",
       "kind": "data",
       "optional": false,
       "label": "clean_text",
@@ -1042,9 +1042,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_6",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_6",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_8",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_6",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_6",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_8",
       "kind": "data",
       "optional": false,
       "label": "described",
@@ -1053,9 +1053,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_7",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_9",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_7",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_9",
       "kind": "data",
       "optional": false,
       "label": "clean_text",
@@ -1064,9 +1064,9 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_8",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_9",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_8",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_9",
       "kind": "data",
       "optional": false,
       "label": "processed_image",
@@ -1075,25 +1075,25 @@
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_9",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_3",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_9",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_3",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "JZfVh",
-      "target_stuff_digest": "escFG",
+      "source_stuff_digest": "geVvF",
+      "target_stuff_digest": "J7W7L",
       "meta": {}
     },
     {
-      "id": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:asm_edge_10",
-      "source": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_4",
-      "target": "5f40b38f-c23b-45b1-ac53-4062c7f8712c:node_2",
+      "id": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:asm_edge_10",
+      "source": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_4",
+      "target": "9d3eaabb-9155-4aa2-972a-187ba7ca8bdc:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "YBU2D",
-      "target_stuff_digest": "escFG",
+      "source_stuff_digest": "8qev3",
+      "target_stuff_digest": "J7W7L",
       "meta": {}
     }
   ],
@@ -2480,15 +2480,15 @@
     }
   },
   "stuff_data": {
-    "Gof8c": {
+    "UYYsM": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "MXokTexRRNWGaeyuxjqe",
-      "mime_type": "kdDKHPyFmhZwCqsIkclv",
-      "filename": "jsIezITLiHzPvGEFuBXM",
-      "title": "VPLuJqByKSRhTSjqagDr",
-      "snippet": "NdBGnIMRGEpgboiHDSdR"
+      "public_url": "dqTfNdjgSKEndYFdNnEf",
+      "mime_type": "VEqDxWgLXVeyveSxERDT",
+      "filename": "TYTxxxmUaPeeBWrnjZwS",
+      "title": "AOeatgevxNGXPKzdQazo",
+      "snippet": "wKgFWeVTndWwLqMWDveB"
     },
-    "n7D99": {
+    "AKv2k": {
       "items": [
         {
           "text_and_images": {
@@ -2532,19 +2532,19 @@
         }
       ]
     },
-    "bp2BX": {
+    "FFVVF": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean the following text by removing artifacts, headers, and footers:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY \n    "
     },
-    "69KYe": {
+    "WSb5h": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Identify and describe any images or figures found in these pages:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN:\n    "
     },
-    "JZfVh": {
+    "geVvF": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Add semantic tags and structure to this cleaned text:\n\n<clean_text>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean the following text by removing arti\n    "
     },
-    "YBU2D": {
+    "8qev3": {
       "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Generate concise captions for each image described:\n\n<described>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Identify and describe any images or figures \n    "
     },
-    "escFG": {
+    "J7W7L": {
       "clean_text": {
         "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Add semantic tags and structure to this cleaned text:\n\n<clean_text>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean the following text by removing arti\n    "
       },
@@ -2552,7 +2552,7 @@
         "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Generate concise captions for each image described:\n\n<described>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Identify and describe any images or figures \n    "
       }
     },
-    "mjZYE": {
+    "WvF3N": {
       "text": "# Processed Content\n\n## Text\n<clean_text>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Add semantic tags and structure to this cleaned text:\n\n<clean_text>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean the following text by removing arti\n    \n</clean_text>\n\n## Images\n<processed_image>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Generate concise captions for each image described:\n\n<described>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Identify and describe any images or figures \n    \n</processed_image>"
     }
   }

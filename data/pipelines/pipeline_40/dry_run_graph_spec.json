@@ -1,6 +1,6 @@
 {
-  "graph_id": "5d7e4657-037a-4500-bda7-d22e57459bfa",
-  "created_at": "2026-12-09T19:36:29.159698Z",
+  "graph_id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef",
+  "created_at": "2026-12-09T21:15:50.081548Z",
   "pipeline_ref": {
     "domain": "bug_report_triage",
     "main_pipe": "triage_bug_report",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_0",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
       "path": "bug_report_triage.triage_bug_report",
       "kind": "controller",
       "pipe_code": "triage_bug_report",
@@ -19,19 +19,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.159698Z",
-        "ended_at": "2026-12-09T19:36:29.209609Z",
-        "duration": 0.049911
+        "started_at": "2026-12-09T21:15:50.081548Z",
+        "ended_at": "2026-12-09T21:15:50.140623Z",
+        "duration": 0.059075
       },
       "io": {
         "inputs": [
           {
             "name": "screenshot",
             "concept": "AppScreenshot",
-            "content_type": "FpAVjBVQRQBvdfyNfHAS",
+            "content_type": "LskAYBLsNekwxVOHxkCD",
             "preview": null,
             "size": null,
-            "digest": "ikeKZ",
+            "digest": "kVzS3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -39,10 +39,10 @@
           {
             "name": "docs_page",
             "concept": "DocsPage",
-            "content_type": "VsjPqeTJiTPlJEAyyBWg",
+            "content_type": "aVHeIkbCNGJtouXIGVss",
             "preview": null,
             "size": null,
-            "digest": "EYFzQ",
+            "digest": "T2R8h",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -53,7 +53,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8G7qD",
+            "digest": "kFCuK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -64,7 +64,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -75,7 +75,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nuyH5",
+            "digest": "mVhyh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -86,7 +86,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JUNhz",
+            "digest": "a77KP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -99,7 +99,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -142,7 +142,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
       "path": "bug_report_triage.triage_bug_report/step_1",
       "kind": "operator",
       "pipe_code": "read_screenshot",
@@ -153,19 +153,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.161651Z",
-        "ended_at": "2026-12-09T19:36:29.165616Z",
-        "duration": 0.003965
+        "started_at": "2026-12-09T21:15:50.083789Z",
+        "ended_at": "2026-12-09T21:15:50.088405Z",
+        "duration": 0.004616
       },
       "io": {
         "inputs": [
           {
             "name": "screenshot",
             "concept": "AppScreenshot",
-            "content_type": "FpAVjBVQRQBvdfyNfHAS",
+            "content_type": "LskAYBLsNekwxVOHxkCD",
             "preview": null,
             "size": null,
-            "digest": "ikeKZ",
+            "digest": "kVzS3",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -178,7 +178,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -235,7 +235,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_2",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
       "path": "bug_report_triage.triage_bug_report/step_2",
       "kind": "operator",
       "pipe_code": "read_docs_page",
@@ -246,19 +246,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.165765Z",
-        "ended_at": "2026-12-09T19:36:29.168587Z",
-        "duration": 0.002822
+        "started_at": "2026-12-09T21:15:50.088553Z",
+        "ended_at": "2026-12-09T21:15:50.092526Z",
+        "duration": 0.003973
       },
       "io": {
         "inputs": [
           {
             "name": "docs_page",
             "concept": "DocsPage",
-            "content_type": "VsjPqeTJiTPlJEAyyBWg",
+            "content_type": "aVHeIkbCNGJtouXIGVss",
             "preview": null,
             "size": null,
-            "digest": "EYFzQ",
+            "digest": "T2R8h",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -271,7 +271,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NSTDc",
+            "digest": "Edxap",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -308,7 +308,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
       "path": "bug_report_triage.triage_bug_report/step_3",
       "kind": "operator",
       "pipe_code": "classify_report",
@@ -319,9 +319,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.168939Z",
-        "ended_at": "2026-12-09T19:36:29.172529Z",
-        "duration": 0.00359
+        "started_at": "2026-12-09T21:15:50.092923Z",
+        "ended_at": "2026-12-09T21:15:50.097042Z",
+        "duration": 0.004119
       },
       "io": {
         "inputs": [
@@ -331,7 +331,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8G7qD",
+            "digest": "kFCuK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -342,7 +342,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -353,7 +353,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -366,7 +366,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -418,12 +418,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Is this a crash, a glitch or a how-to question? Title it like a ticket.\n\nThe user wrote: eIKMCehskFolHTEfITqI\n\nThe screen:\n<screen>\n# screen: nxYecsUsdGGMQnjKxBcD\n\n# error_message: RhuqdamZkjaRScWumYAU\n\n# what_is_wrong: eLKMNlIocWFoAjGZvrLA\n</screen>\n\nThe stack trace:\n<stack_trace>\ncPBZzNdITSSSlvKEvXtH\n</stack_trace>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__Triage(StructuredContent):\n    \"\"\"What kind of report this is\"\"\"\n    title: str  # The report in a few words, as a ticket title\n    kind: Literal[\n        \"crash\",\n        \"glitch\",\n        \"how_to\",\n    ]  # What kind of report it is\n    summary: str  # The report in two sentences\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Is this a crash, a glitch or a how-to question? Title it like a ticket.\n\nThe user wrote: DTTNxoUHnNvzBUrAZcvH\n\nThe screen:\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\nThe stack trace:\n<stack_trace>\nxIXijQcTeYdgzwqlVxdw\n</stack_trace>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__Triage(StructuredContent):\n    \"\"\"What kind of report this is\"\"\"\n    title: str  # The report in a few words, as a ticket title\n    kind: Literal[\n        \"crash\",\n        \"glitch\",\n        \"how_to\",\n    ]  # What kind of report it is\n    summary: str  # The report in two sentences\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
       "path": "bug_report_triage.triage_bug_report/step_4",
       "kind": "controller",
       "pipe_code": "handle_report",
@@ -434,9 +434,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.172717Z",
-        "ended_at": "2026-12-09T19:36:29.209407Z",
-        "duration": 0.03669
+        "started_at": "2026-12-09T21:15:50.097249Z",
+        "ended_at": "2026-12-09T21:15:50.140408Z",
+        "duration": 0.043159
       },
       "io": {
         "inputs": [
@@ -446,51 +446,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
-            "data": null,
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "report",
-            "concept": "Text",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "8G7qD",
-            "data": null,
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "screen",
-            "concept": "ScreenReading",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "RxYYn",
-            "data": null,
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "ticket_id",
-            "concept": "Text",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "nuyH5",
-            "data": null,
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "reply_language",
-            "concept": "Text",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "JUNhz",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -501,7 +457,51 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -512,7 +512,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NSTDc",
+            "digest": "Edxap",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -525,7 +525,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -569,7 +569,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_5",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_5",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_how_to",
       "kind": "operator",
       "pipe_code": "answer_from_docs",
@@ -580,9 +580,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.175562Z",
-        "ended_at": "2026-12-09T19:36:29.180491Z",
-        "duration": 0.004929
+        "started_at": "2026-12-09T21:15:50.100947Z",
+        "ended_at": "2026-12-09T21:15:50.107133Z",
+        "duration": 0.006186
       },
       "io": {
         "inputs": [
@@ -592,7 +592,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8G7qD",
+            "digest": "kFCuK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -603,7 +603,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NSTDc",
+            "digest": "Edxap",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -614,7 +614,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nuyH5",
+            "digest": "mVhyh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -625,7 +625,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JUNhz",
+            "digest": "a77KP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -638,7 +638,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -690,12 +690,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Answer, in oYAfsGZcnaPbLjNdFPcm, the question on ticket wxuMlXgcwNkQBeqaMrWr from the documentation.\n\nThe user wrote: eIKMCehskFolHTEfITqI\n\n<docs_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</docs_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Answer, in sNzGOfqRhBFZACUzcBdN, the question on ticket VeDwQizojQZBTVIyPHia from the documentation.\n\nThe user wrote: DTTNxoUHnNvzBUrAZcvH\n\n<docs_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</docs_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash",
       "kind": "controller",
       "pipe_code": "investigate_crash",
@@ -706,9 +706,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.180807Z",
-        "ended_at": "2026-12-09T19:36:29.200792Z",
-        "duration": 0.019985
+        "started_at": "2026-12-09T21:15:50.107526Z",
+        "ended_at": "2026-12-09T21:15:50.130333Z",
+        "duration": 0.022807
       },
       "io": {
         "inputs": [
@@ -718,7 +718,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -729,7 +729,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -740,7 +740,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -751,7 +751,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nuyH5",
+            "digest": "mVhyh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -762,7 +762,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JUNhz",
+            "digest": "a77KP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -775,7 +775,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -818,7 +818,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_1",
       "kind": "controller",
       "pipe_code": "diagnose_crash",
@@ -829,9 +829,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.181693Z",
-        "ended_at": "2026-12-09T19:36:29.191770Z",
-        "duration": 0.010077
+        "started_at": "2026-12-09T21:15:50.108608Z",
+        "ended_at": "2026-12-09T21:15:50.120349Z",
+        "duration": 0.011741
       },
       "io": {
         "inputs": [
@@ -841,7 +841,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -852,7 +852,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -863,7 +863,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -876,7 +876,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Jq3Yv",
+            "digest": "9gsrY",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -887,7 +887,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "A9JYC",
+            "digest": "SVwYr",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -898,7 +898,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "U5X4Y",
+            "digest": "fd24n",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -943,7 +943,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_8",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "locate_fault",
@@ -954,9 +954,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.183601Z",
-        "ended_at": "2026-12-09T19:36:29.190704Z",
-        "duration": 0.007103
+        "started_at": "2026-12-09T21:15:50.110962Z",
+        "ended_at": "2026-12-09T21:15:50.119172Z",
+        "duration": 0.00821
       },
       "io": {
         "inputs": [
@@ -966,7 +966,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -977,7 +977,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -990,7 +990,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Jq3Yv",
+            "digest": "9gsrY",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1042,12 +1042,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Follow this stack trace to the source file and the lines that most likely fail, and say why.\n\n<stack_trace>\ncPBZzNdITSSSlvKEvXtH\n</stack_trace>\n\nWhat the user saw:\n<screen>\n# screen: nxYecsUsdGGMQnjKxBcD\n\n# error_message: RhuqdamZkjaRScWumYAU\n\n# what_is_wrong: eLKMNlIocWFoAjGZvrLA\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__FaultLocation(StructuredContent):\n    \"\"\"Where in the code the crash most likely comes from\"\"\"\n    file_path: str  # The source file\n    suspect_code: str  # The lines that most likely fail\n    explanation: str  # Why these lines fail on this input\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Follow this stack trace to the source file and the lines that most likely fail, and say why.\n\n<stack_trace>\nxIXijQcTeYdgzwqlVxdw\n</stack_trace>\n\nWhat the user saw:\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__FaultLocation(StructuredContent):\n    \"\"\"Where in the code the crash most likely comes from\"\"\"\n    file_path: str  # The source file\n    suspect_code: str  # The lines that most likely fail\n    explanation: str  # Why these lines fail on this input\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_9",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "assess_impact",
@@ -1058,9 +1058,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.186192Z",
-        "ended_at": "2026-12-09T19:36:29.191064Z",
-        "duration": 0.004872
+        "started_at": "2026-12-09T21:15:50.114814Z",
+        "ended_at": "2026-12-09T21:15:50.119568Z",
+        "duration": 0.004754
       },
       "io": {
         "inputs": [
@@ -1070,7 +1070,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1081,7 +1081,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1094,7 +1094,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "A9JYC",
+            "digest": "SVwYr",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1146,12 +1146,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Rate how severe this crash is from 1 to 5, estimate how many users hit it each day, and suggest a workaround.\n\n<triage>\n# title: oBTsnVsfCdzFujwRXpmV\n\n# kind: crash\n\n# summary: MfkLiuwsfDZiYXnMVQXf\n</triage>\n\n<screen>\n# screen: nxYecsUsdGGMQnjKxBcD\n\n# error_message: RhuqdamZkjaRScWumYAU\n\n# what_is_wrong: eLKMNlIocWFoAjGZvrLA\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__ImpactAssessment(StructuredContent):\n    \"\"\"How badly the crash hurts users\"\"\"\n    severity: int  # How severe the crash is, from 1 to 5\n    users_affected: int | None = None  # An estimate of how many users hit it each day\n    workaround: str | None = None  # What a user can do meanwhile\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Rate how severe this crash is from 1 to 5, estimate how many users hit it each day, and suggest a workaround.\n\n<triage>\n# title: imUCczhbXHwtZuUIVRIe\n\n# kind: glitch\n\n# summary: bOWESTEaJyPphwTEPtQI\n</triage>\n\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__ImpactAssessment(StructuredContent):\n    \"\"\"How badly the crash hurts users\"\"\"\n    severity: int  # How severe the crash is, from 1 to 5\n    users_affected: int | None = None  # An estimate of how many users hit it each day\n    workaround: str | None = None  # What a user can do meanwhile\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_10",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_2",
       "kind": "operator",
       "pipe_code": "propose_fix",
@@ -1162,9 +1162,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.192056Z",
-        "ended_at": "2026-12-09T19:36:29.195849Z",
-        "duration": 0.003793
+        "started_at": "2026-12-09T21:15:50.120657Z",
+        "ended_at": "2026-12-09T21:15:50.124757Z",
+        "duration": 0.0041
       },
       "io": {
         "inputs": [
@@ -1174,7 +1174,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "U5X4Y",
+            "digest": "fd24n",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1185,7 +1185,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3SnyD",
+            "digest": "3PRtk",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1198,7 +1198,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NqHVe",
+            "digest": "cY7ek",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1250,12 +1250,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write a patch, as a unified diff, for this fault, and say how sure you are it is right.\n\n<diagnosis>\n# location\n\n## file_path: eVCFEEuSxsFZzSRPuNvP\n\n## suspect_code: ZSgeKpBkQneqBbtTEhGH\n\n## explanation: wAlcvRyxenhGHwZJFLyP\n\n# impact\n\n## severity: 4\n\n## users_affected: 4134\n\n## workaround: pTuRzLYzRAJAgDOvUtjn\n</diagnosis>\n\n<stack_trace>\ncPBZzNdITSSSlvKEvXtH\n</stack_trace>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__FixProposal(StructuredContent):\n    \"\"\"The patch proposed for the crash\"\"\"\n    title: str  # The fix in a few words, as a commit title\n    patch: str  # The proposed change, as a unified diff\n    confidence: int  # How sure the fix is right, from 1 to 5\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write a patch, as a unified diff, for this fault, and say how sure you are it is right.\n\n<diagnosis>\n# location\n\n## file_path: qzmYyXqLGqPKltcNDTGH\n\n## suspect_code: BqxhNIqMijHMHtnzUnGK\n\n## explanation: fUkbYbmpNtEaTbZkLXnj\n\n# impact\n\n## severity: 2\n\n## users_affected: 9823\n\n## workaround: fnzKScoYGIzVertdTbgI\n</diagnosis>\n\n<stack_trace>\nxIXijQcTeYdgzwqlVxdw\n</stack_trace>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__FixProposal(StructuredContent):\n    \"\"\"The patch proposed for the crash\"\"\"\n    title: str  # The fix in a few words, as a commit title\n    patch: str  # The proposed change, as a unified diff\n    confidence: int  # How sure the fix is right, from 1 to 5\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_11",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_3",
       "kind": "operator",
       "pipe_code": "reply_on_crash",
@@ -1266,9 +1266,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.196216Z",
-        "ended_at": "2026-12-09T19:36:29.200578Z",
-        "duration": 0.004362
+        "started_at": "2026-12-09T21:15:50.125154Z",
+        "ended_at": "2026-12-09T21:15:50.130110Z",
+        "duration": 0.004956
       },
       "io": {
         "inputs": [
@@ -1278,7 +1278,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1289,7 +1289,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "U5X4Y",
+            "digest": "fd24n",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1300,7 +1300,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NqHVe",
+            "digest": "cY7ek",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1311,7 +1311,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nuyH5",
+            "digest": "mVhyh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1322,7 +1322,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JUNhz",
+            "digest": "a77KP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1335,7 +1335,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1387,12 +1387,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write, in oYAfsGZcnaPbLjNdFPcm, the reply on ticket wxuMlXgcwNkQBeqaMrWr: the crash is known, here is the workaround.\nAdd an internal note for engineering with the proposed patch.\n\n<triage>\n# title: oBTsnVsfCdzFujwRXpmV\n\n# kind: crash\n\n# summary: MfkLiuwsfDZiYXnMVQXf\n</triage>\n\n<diagnosis>\n# location\n\n## file_path: eVCFEEuSxsFZzSRPuNvP\n\n## suspect_code: ZSgeKpBkQneqBbtTEhGH\n\n## explanation: wAlcvRyxenhGHwZJFLyP\n\n# impact\n\n## severity: 4\n\n## users_affected: 4134\n\n## workaround: pTuRzLYzRAJAgDOvUtjn\n</diagnosis>\n\n<fix>\n# title: hTjLJGhzXDGeDlYRckit\n\n# patch: isbFHtwizdxazYhecSFp\n\n# confidence: 2\n</fix>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write, in sNzGOfqRhBFZACUzcBdN, the reply on ticket VeDwQizojQZBTVIyPHia: the crash is known, here is the workaround.\nAdd an internal note for engineering with the proposed patch.\n\n<triage>\n# title: imUCczhbXHwtZuUIVRIe\n\n# kind: glitch\n\n# summary: bOWESTEaJyPphwTEPtQI\n</triage>\n\n<diagnosis>\n# location\n\n## file_path: qzmYyXqLGqPKltcNDTGH\n\n## suspect_code: BqxhNIqMijHMHtnzUnGK\n\n## explanation: fUkbYbmpNtEaTbZkLXnj\n\n# impact\n\n## severity: 2\n\n## users_affected: 9823\n\n## workaround: fnzKScoYGIzVertdTbgI\n</diagnosis>\n\n<fix>\n# title: DrYiRSMArKiexoOXwxRg\n\n# patch: ITGgkgFhwmcwcuCmsfJs\n\n# confidence: 2\n</fix>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_12",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_glitch",
       "kind": "controller",
       "pipe_code": "reproduce_glitch",
@@ -1403,9 +1403,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.200891Z",
-        "ended_at": "2026-12-09T19:36:29.209115Z",
-        "duration": 0.008224
+        "started_at": "2026-12-09T21:15:50.130429Z",
+        "ended_at": "2026-12-09T21:15:50.140098Z",
+        "duration": 0.009669
       },
       "io": {
         "inputs": [
@@ -1415,7 +1415,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8G7qD",
+            "digest": "kFCuK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1426,7 +1426,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1437,7 +1437,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1448,7 +1448,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nuyH5",
+            "digest": "mVhyh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1459,7 +1459,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JUNhz",
+            "digest": "a77KP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1472,7 +1472,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1515,7 +1515,7 @@
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_13",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_glitch/step_1",
       "kind": "operator",
       "pipe_code": "write_reproduction",
@@ -1526,9 +1526,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.201921Z",
-        "ended_at": "2026-12-09T19:36:29.205034Z",
-        "duration": 0.003113
+        "started_at": "2026-12-09T21:15:50.131548Z",
+        "ended_at": "2026-12-09T21:15:50.135123Z",
+        "duration": 0.003575
       },
       "io": {
         "inputs": [
@@ -1538,7 +1538,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "8G7qD",
+            "digest": "kFCuK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1549,7 +1549,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RxYYn",
+            "digest": "mvrZ6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1562,7 +1562,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3rpwZ",
+            "digest": "JmBbU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1614,12 +1614,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "From the user's report and the screen, write the steps that make this glitch show again.\n\nThe user wrote: eIKMCehskFolHTEfITqI\n\n<screen>\n# screen: nxYecsUsdGGMQnjKxBcD\n\n# error_message: RhuqdamZkjaRScWumYAU\n\n# what_is_wrong: eLKMNlIocWFoAjGZvrLA\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__Reproduction(StructuredContent):\n    \"\"\"How to make the glitch show again\"\"\"\n    steps: List[str]  # The steps, in order\n    expected: str  # What should happen\n    actual: str  # What happens instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "From the user's report and the screen, write the steps that make this glitch show again.\n\nThe user wrote: DTTNxoUHnNvzBUrAZcvH\n\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__Reproduction(StructuredContent):\n    \"\"\"How to make the glitch show again\"\"\"\n    steps: List[str]  # The steps, in order\n    expected: str  # What should happen\n    actual: str  # What happens instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_14",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
       "path": "bug_report_triage.triage_bug_report/step_4/outcome_glitch/step_2",
       "kind": "operator",
       "pipe_code": "reply_on_glitch",
@@ -1630,9 +1630,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:36:29.205330Z",
-        "ended_at": "2026-12-09T19:36:29.208916Z",
-        "duration": 0.003586
+        "started_at": "2026-12-09T21:15:50.135519Z",
+        "ended_at": "2026-12-09T21:15:50.139872Z",
+        "duration": 0.004353
       },
       "io": {
         "inputs": [
@@ -1642,7 +1642,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9SiKv",
+            "digest": "Tg5pi",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1653,7 +1653,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3rpwZ",
+            "digest": "JmBbU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1664,7 +1664,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nuyH5",
+            "digest": "mVhyh",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1675,7 +1675,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JUNhz",
+            "digest": "a77KP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1688,7 +1688,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "bdqeu",
+            "digest": "kTSge",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1740,16 +1740,16 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write, in oYAfsGZcnaPbLjNdFPcm, the reply on ticket wxuMlXgcwNkQBeqaMrWr: the glitch is reproduced and queued.\n\n<triage>\n# title: oBTsnVsfCdzFujwRXpmV\n\n# kind: crash\n\n# summary: MfkLiuwsfDZiYXnMVQXf\n</triage>\n\n<reproduction>\n# steps: - IHuSZsTbPySMuEUOxnKT\n\n# expected: oLckeuIJxiINYvZtGDzv\n\n# actual: wglxyAfmAyYsOkQrgDmp\n</reproduction>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write, in sNzGOfqRhBFZACUzcBdN, the reply on ticket VeDwQizojQZBTVIyPHia: the glitch is reproduced and queued.\n\n<triage>\n# title: imUCczhbXHwtZuUIVRIe\n\n# kind: glitch\n\n# summary: bOWESTEaJyPphwTEPtQI\n</triage>\n\n<reproduction>\n# steps: - mjiRjjKkefrluqDfiCEc\n\n# expected: WQhvlGBmamrGyMNfWMUr\n\n# actual: sWiRUnPyCKcLjhjmEcLA\n</reproduction>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     }
   ],
   "edges": [
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_0",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_0",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_0",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1758,9 +1758,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_1",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_0",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_2",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_1",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1769,9 +1769,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_2",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_0",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_2",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1780,9 +1780,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_3",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_0",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_3",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1791,9 +1791,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_4",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_5",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_4",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1802,9 +1802,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_5",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_5",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1813,9 +1813,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_6",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_6",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1824,9 +1824,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_7",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_8",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_7",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1835,9 +1835,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_8",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_9",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_8",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1846,9 +1846,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_9",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_10",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_9",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1857,9 +1857,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_10",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_11",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_10",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1868,9 +1868,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_11",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_12",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_11",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1879,9 +1879,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_12",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_12",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_13",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_12",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1890,9 +1890,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:edge_13",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_12",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_14",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_13",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1901,9 +1901,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_0",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_0",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -1912,9 +1912,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_1",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_1",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -1923,9 +1923,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_2",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_2",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -1934,9 +1934,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_3",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_2",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_4",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_3",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
       "kind": "data",
       "optional": false,
       "label": "docs_pages",
@@ -1945,9 +1945,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_4",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_2",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_5",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_4",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_5",
       "kind": "data",
       "optional": false,
       "label": "docs_pages",
@@ -1956,9 +1956,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_5",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_5",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -1967,9 +1967,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_6",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_6",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_6",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -1978,9 +1978,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_7",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_7",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -1989,9 +1989,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_8",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_8",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -2000,9 +2000,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_9",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_8",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_9",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -2011,9 +2011,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_10",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_9",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_10",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -2022,9 +2022,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_11",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_9",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_11",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -2033,9 +2033,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_12",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_10",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_12",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
       "kind": "data",
       "optional": false,
       "label": "diagnosis",
@@ -2044,9 +2044,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_13",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_11",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_13",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -2055,9 +2055,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_14",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_11",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_14",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
       "kind": "data",
       "optional": false,
       "label": "diagnosis",
@@ -2066,9 +2066,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_15",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_10",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_11",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_15",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
       "kind": "data",
       "optional": false,
       "label": "fix",
@@ -2077,9 +2077,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_16",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_12",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_16",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -2088,9 +2088,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_17",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_12",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_17",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -2099,9 +2099,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_18",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_1",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_13",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_18",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
       "kind": "data",
       "optional": false,
       "label": "screen",
@@ -2110,9 +2110,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_19",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_3",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_14",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_19",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
       "kind": "data",
       "optional": false,
       "label": "triage",
@@ -2121,9 +2121,9 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_20",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_13",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_14",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_20",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
       "kind": "data",
       "optional": false,
       "label": "reproduction",
@@ -2132,25 +2132,25 @@
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_21",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_8",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_21",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "Jq3Yv",
-      "target_stuff_digest": "U5X4Y",
+      "source_stuff_digest": "9gsrY",
+      "target_stuff_digest": "fd24n",
       "meta": {}
     },
     {
-      "id": "5d7e4657-037a-4500-bda7-d22e57459bfa:asm_edge_22",
-      "source": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_9",
-      "target": "5d7e4657-037a-4500-bda7-d22e57459bfa:node_7",
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_22",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "A9JYC",
-      "target_stuff_digest": "U5X4Y",
+      "source_stuff_digest": "SVwYr",
+      "target_stuff_digest": "fd24n",
       "meta": {}
     }
   ],
@@ -4680,43 +4680,43 @@
     }
   },
   "stuff_data": {
-    "ikeKZ": {
-      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-      "public_url": "rbewmkdLNPfjHcGCfTjC",
-      "source_prompt": "ihofiDlKALvrBAeKuquY",
-      "source_negative_prompt": "VvPeovDdLzbCrMsSpENl",
-      "caption": "AtbXOtpBMUAGPELtoGPt",
-      "mime_type": "FpAVjBVQRQBvdfyNfHAS",
-      "width": 4,
-      "height": 8,
-      "filename": "OOfQNNkGZzSAKHFdPcCU"
+    "kVzS3": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "lYuxHNEOksEIAbtiqiAc",
+      "source_prompt": "THbkCzGFFlOPBzOeRRoF",
+      "source_negative_prompt": "VaTQoczAEnWYbgPLFpnj",
+      "caption": "vCmVNvihfCLrwKrBBCkA",
+      "mime_type": "LskAYBLsNekwxVOHxkCD",
+      "width": 2,
+      "height": 1,
+      "filename": "eQGGPNTkYRBNygzZMsvh"
     },
-    "EYFzQ": {
+    "T2R8h": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "CqzVZcBaidcNkVLuuItZ",
-      "mime_type": "VsjPqeTJiTPlJEAyyBWg",
-      "filename": "HRvrsviVDHLQojNqOXBg",
-      "title": "RciJNzxOCyRgOwZelssL",
-      "snippet": "OyKesibFAuqAmtxAsLlC"
+      "public_url": "oRfGSJvvsWZhxMwcoqfK",
+      "mime_type": "aVHeIkbCNGJtouXIGVss",
+      "filename": "OvKDdSPoQEjspMZwbPxJ",
+      "title": "tvhInjhnHAgvjUmtQeuB",
+      "snippet": "EcMAqasQZSVNlkVnaCXQ"
     },
-    "8G7qD": {
-      "text": "eIKMCehskFolHTEfITqI"
+    "kFCuK": {
+      "text": "DTTNxoUHnNvzBUrAZcvH"
     },
-    "3SnyD": {
-      "text": "cPBZzNdITSSSlvKEvXtH"
+    "3PRtk": {
+      "text": "xIXijQcTeYdgzwqlVxdw"
     },
-    "nuyH5": {
-      "text": "wxuMlXgcwNkQBeqaMrWr"
+    "mVhyh": {
+      "text": "VeDwQizojQZBTVIyPHia"
     },
-    "JUNhz": {
-      "text": "oYAfsGZcnaPbLjNdFPcm"
+    "a77KP": {
+      "text": "sNzGOfqRhBFZACUzcBdN"
     },
-    "RxYYn": {
-      "screen": "nxYecsUsdGGMQnjKxBcD",
-      "error_message": "RhuqdamZkjaRScWumYAU",
-      "what_is_wrong": "eLKMNlIocWFoAjGZvrLA"
+    "mvrZ6": {
+      "screen": "YIqHPfZgthWkNjUKsoVN",
+      "error_message": "DHORdhwcErJdgETtZdsK",
+      "what_is_wrong": "rmLvnqrnInEmLMgJrdtB"
     },
-    "NSTDc": {
+    "Edxap": {
       "items": [
         {
           "text_and_images": {
@@ -4760,49 +4760,49 @@
         }
       ]
     },
-    "9SiKv": {
-      "title": "oBTsnVsfCdzFujwRXpmV",
-      "kind": "crash",
-      "summary": "MfkLiuwsfDZiYXnMVQXf"
+    "Tg5pi": {
+      "title": "imUCczhbXHwtZuUIVRIe",
+      "kind": "glitch",
+      "summary": "bOWESTEaJyPphwTEPtQI"
     },
-    "Jq3Yv": {
-      "file_path": "eVCFEEuSxsFZzSRPuNvP",
-      "suspect_code": "ZSgeKpBkQneqBbtTEhGH",
-      "explanation": "wAlcvRyxenhGHwZJFLyP"
+    "9gsrY": {
+      "file_path": "qzmYyXqLGqPKltcNDTGH",
+      "suspect_code": "BqxhNIqMijHMHtnzUnGK",
+      "explanation": "fUkbYbmpNtEaTbZkLXnj"
     },
-    "A9JYC": {
-      "severity": 4,
-      "users_affected": 4134,
-      "workaround": "pTuRzLYzRAJAgDOvUtjn"
+    "SVwYr": {
+      "severity": 2,
+      "users_affected": 9823,
+      "workaround": "fnzKScoYGIzVertdTbgI"
     },
-    "U5X4Y": {
+    "fd24n": {
       "location": {
-        "file_path": "eVCFEEuSxsFZzSRPuNvP",
-        "suspect_code": "ZSgeKpBkQneqBbtTEhGH",
-        "explanation": "wAlcvRyxenhGHwZJFLyP"
+        "file_path": "qzmYyXqLGqPKltcNDTGH",
+        "suspect_code": "BqxhNIqMijHMHtnzUnGK",
+        "explanation": "fUkbYbmpNtEaTbZkLXnj"
       },
       "impact": {
-        "severity": 4,
-        "users_affected": 4134,
-        "workaround": "pTuRzLYzRAJAgDOvUtjn"
+        "severity": 2,
+        "users_affected": 9823,
+        "workaround": "fnzKScoYGIzVertdTbgI"
       }
     },
-    "NqHVe": {
-      "title": "hTjLJGhzXDGeDlYRckit",
-      "patch": "isbFHtwizdxazYhecSFp",
+    "cY7ek": {
+      "title": "DrYiRSMArKiexoOXwxRg",
+      "patch": "ITGgkgFhwmcwcuCmsfJs",
       "confidence": 2
     },
-    "3rpwZ": {
+    "JmBbU": {
       "steps": [
-        "IHuSZsTbPySMuEUOxnKT"
+        "mjiRjjKkefrluqDfiCEc"
       ],
-      "expected": "oLckeuIJxiINYvZtGDzv",
-      "actual": "wglxyAfmAyYsOkQrgDmp"
+      "expected": "WQhvlGBmamrGyMNfWMUr",
+      "actual": "sWiRUnPyCKcLjhjmEcLA"
     },
-    "bdqeu": {
-      "headline": "plOMzDZUkyJEyfSzcQrz",
-      "reply": "bZcheCsEIhwMQNbQPrDe",
-      "internal_note": "LrmtxAvaVErZMfPRcajo"
+    "kTSge": {
+      "headline": "HEikqcWnbaJYSwGMWhEf",
+      "reply": "aAFMRfvHEnqzCUkgytFk",
+      "internal_note": "URwiQsAvObnnwOhCRKur"
     }
   }
 }

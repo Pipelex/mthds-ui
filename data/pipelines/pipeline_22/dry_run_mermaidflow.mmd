@@ -1,43 +1,43 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_7d572c1c30["fanout_pipeline"]
-        subgraph sg_n_74cee1ed5e["distribute"]
-            n_6335bef6e2["index_entities"]
-            s_0c4c62361d(["index_entry<br/>IndexEntry"]):::stuff
-            n_edfc3339f9["log_sentiment"]
-            s_0a08eb2f48(["sentiment_log<br/>SentimentLog"]):::stuff
-            n_896e301b38["store_summary"]
-            s_4a60bb0675(["summary<br/>Summary"]):::stuff
-            s_be6e092fb9(["distribution_bundle<br/>Composite"]):::stuff
+    subgraph sg_n_7bcc6fe646["fanout_pipeline"]
+        subgraph sg_n_1247c9d126["distribute"]
+            n_63bf2731af["index_entities"]
+            s_7a9bd99e10(["index_entry<br/>IndexEntry"]):::stuff
+            n_f450659390["log_sentiment"]
+            s_38eadcdd2f(["sentiment_log<br/>SentimentLog"]):::stuff
+            n_7b748a53fc["store_summary"]
+            s_8884fbf11e(["summary<br/>Summary"]):::stuff
+            s_e63bbc0cad(["distribution_bundle<br/>Composite"]):::stuff
         end
-        n_10b7bad41d["deep_analyze"]
-        s_35d82ffcbb(["analysis<br/>Analysis"]):::stuff
-        n_e5d4019593["report"]
-        s_ae0a1da014(["distribution_report<br/>DistributionReport"]):::stuff
+        n_f22efc0f80["deep_analyze"]
+        s_6683bf5cbb(["analysis<br/>Analysis"]):::stuff
+        n_058155ae6d["report"]
+        s_b8cf572195(["distribution_report<br/>DistributionReport"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_d3a93085b8(["document<br/>Document"]):::stuff
+    s_df80e6250d(["document<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_edfc3339f9 --> s_0a08eb2f48
-    n_6335bef6e2 --> s_0c4c62361d
-    n_e5d4019593 --> s_ae0a1da014
-    n_10b7bad41d --> s_35d82ffcbb
-    n_896e301b38 --> s_4a60bb0675
-    s_0a08eb2f48 --> n_e5d4019593
-    s_0c4c62361d --> n_e5d4019593
-    s_35d82ffcbb --> n_896e301b38
-    s_35d82ffcbb --> n_6335bef6e2
-    s_35d82ffcbb --> n_edfc3339f9
-    s_d3a93085b8 --> n_10b7bad41d
-    s_4a60bb0675 --> n_e5d4019593
+    n_f450659390 --> s_38eadcdd2f
+    n_058155ae6d --> s_b8cf572195
+    n_7b748a53fc --> s_8884fbf11e
+    n_63bf2731af --> s_7a9bd99e10
+    n_f22efc0f80 --> s_6683bf5cbb
+    s_df80e6250d --> n_f22efc0f80
+    s_38eadcdd2f --> n_058155ae6d
+    s_8884fbf11e --> n_058155ae6d
+    s_7a9bd99e10 --> n_058155ae6d
+    s_6683bf5cbb --> n_7b748a53fc
+    s_6683bf5cbb --> n_63bf2731af
+    s_6683bf5cbb --> n_f450659390
 
     %% Parallel combine edges: branch outputs → combined output
-    s_4a60bb0675 -.-> s_be6e092fb9
-    s_0c4c62361d -.-> s_be6e092fb9
-    s_0a08eb2f48 -.-> s_be6e092fb9
+    s_8884fbf11e -.-> s_e63bbc0cad
+    s_7a9bd99e10 -.-> s_e63bbc0cad
+    s_38eadcdd2f -.-> s_e63bbc0cad
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -45,5 +45,5 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_74cee1ed5e fill:#e6ffe6
-    style sg_n_7d572c1c30 fill:#e6f3ff
+    style sg_n_1247c9d126 fill:#e6ffe6
+    style sg_n_7bcc6fe646 fill:#e6f3ff

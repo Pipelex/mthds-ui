@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79",
-  "created_at": "2026-12-09T19:35:02.540697Z",
+  "graph_id": "2d902ae9-2de9-4966-965d-4213c22e685e",
+  "created_at": "2026-12-09T21:14:08.685451Z",
   "pipeline_ref": {
     "domain": "content_moderation",
     "main_pipe": "moderation_pipeline",
@@ -28,7 +28,7 @@
   },
   "nodes": [
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_0",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_0",
       "path": "content_moderation.moderation_pipeline",
       "kind": "controller",
       "pipe_code": "moderation_pipeline",
@@ -39,9 +39,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.540697Z",
-        "ended_at": "2026-12-09T19:35:02.559985Z",
-        "duration": 0.019288
+        "started_at": "2026-12-09T21:14:08.685451Z",
+        "ended_at": "2026-12-09T21:14:08.704885Z",
+        "duration": 0.019434
       },
       "io": {
         "inputs": [
@@ -51,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ngWRx",
+            "digest": "cb9hH",
             "data": {
-              "text": "zpnTxnyHnmRnyxQwuboc"
+              "text": "ECPiHbcMsENtjWWVBPKl"
             },
             "multiplicity": null,
             "extra": {}
@@ -66,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KSE8U",
+            "digest": "WVupH",
             "data": {
-              "text": "REJECTED: UhPytxJDmqmiTXNnbpSX"
+              "text": "REJECTED: KIoTJtTRLxEfHRanbREd"
             },
             "multiplicity": null,
             "extra": {}
@@ -111,7 +111,7 @@
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
       "path": "content_moderation.moderation_pipeline/step_1",
       "kind": "controller",
       "pipe_code": "parallel_checks",
@@ -122,9 +122,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.541753Z",
-        "ended_at": "2026-12-09T19:35:02.550802Z",
-        "duration": 0.009049
+        "started_at": "2026-12-09T21:14:08.686683Z",
+        "ended_at": "2026-12-09T21:14:08.694835Z",
+        "duration": 0.008152
       },
       "io": {
         "inputs": [
@@ -134,7 +134,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ngWRx",
+            "digest": "cb9hH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -147,11 +147,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5DuhT",
+            "digest": "nSCAN",
             "data": {
-              "score": -1787073963.33693,
+              "score": 951.261432655295,
               "flagged_categories": [
-                "6524cc5b"
+                "c16ccc"
               ],
               "safe": false
             },
@@ -164,11 +164,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X5dMc",
+            "digest": "kAWXJ",
             "data": {
-              "score": 701205859.969654,
+              "score": -57079.6223089109,
               "flagged_categories": [
-                "3d52"
+                "f9ba"
               ],
               "safe": false
             },
@@ -181,19 +181,19 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2mXsk",
+            "digest": "Vm2ss",
             "data": {
               "text_score": {
-                "score": -1787073963.33693,
+                "score": 951.261432655295,
                 "flagged_categories": [
-                  "6524cc5b"
+                  "c16ccc"
                 ],
                 "safe": false
               },
               "image_score": {
-                "score": 701205859.969654,
+                "score": -57079.6223089109,
                 "flagged_categories": [
-                  "3d52"
+                  "f9ba"
                 ],
                 "safe": false
               }
@@ -241,7 +241,7 @@
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_2",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_2",
       "path": "content_moderation.moderation_pipeline/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "check_text_safety",
@@ -252,9 +252,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.542657Z",
-        "ended_at": "2026-12-09T19:35:02.550083Z",
-        "duration": 0.007426
+        "started_at": "2026-12-09T21:14:08.687717Z",
+        "ended_at": "2026-12-09T21:14:08.694105Z",
+        "duration": 0.006388
       },
       "io": {
         "inputs": [
@@ -264,7 +264,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ngWRx",
+            "digest": "cb9hH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -277,7 +277,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5DuhT",
+            "digest": "nSCAN",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -329,12 +329,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Assess the safety of this text content. Check for hate speech, violence, explicit content:\n\n\u003ccontent>\nzpnTxnyHnmRnyxQwuboc\n\u003c/content>\n\n---\nThe instance we want to generate will be for the following class:\nclass content_moderation__SafetyScore(StructuredContent):\n    \"\"\"Content safety assessment score\"\"\"\n    score: float  # Safety score 0-1\n    flagged_categories: List[Any] | None = None  # Categories flagged\n    safe: bool  # Whether content is safe\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Assess the safety of this text content. Check for hate speech, violence, explicit content:\n\n\u003ccontent>\nECPiHbcMsENtjWWVBPKl\n\u003c/content>\n\n---\nThe instance we want to generate will be for the following class:\nclass content_moderation__SafetyScore(StructuredContent):\n    \"\"\"Content safety assessment score\"\"\"\n    score: float  # Safety score 0-1\n    flagged_categories: List[Any] | None = None  # Categories flagged\n    safe: bool  # Whether content is safe\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_3",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_3",
       "path": "content_moderation.moderation_pipeline/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "check_image_safety",
@@ -345,9 +345,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.546515Z",
-        "ended_at": "2026-12-09T19:35:02.550438Z",
-        "duration": 0.003923
+        "started_at": "2026-12-09T21:14:08.690286Z",
+        "ended_at": "2026-12-09T21:14:08.694474Z",
+        "duration": 0.004188
       },
       "io": {
         "inputs": [
@@ -357,7 +357,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ngWRx",
+            "digest": "cb9hH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -370,7 +370,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X5dMc",
+            "digest": "kAWXJ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -422,12 +422,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Assess the safety of any images referenced in this content:\n\n\u003ccontent>\nzpnTxnyHnmRnyxQwuboc\n\u003c/content>\n\n---\nThe instance we want to generate will be for the following class:\nclass content_moderation__SafetyScore(StructuredContent):\n    \"\"\"Content safety assessment score\"\"\"\n    score: float  # Safety score 0-1\n    flagged_categories: List[Any] | None = None  # Categories flagged\n    safe: bool  # Whether content is safe\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Assess the safety of any images referenced in this content:\n\n\u003ccontent>\nECPiHbcMsENtjWWVBPKl\n\u003c/content>\n\n---\nThe instance we want to generate will be for the following class:\nclass content_moderation__SafetyScore(StructuredContent):\n    \"\"\"Content safety assessment score\"\"\"\n    score: float  # Safety score 0-1\n    flagged_categories: List[Any] | None = None  # Categories flagged\n    safe: bool  # Whether content is safe\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
       "path": "content_moderation.moderation_pipeline/step_2",
       "kind": "operator",
       "pipe_code": "make_decision",
@@ -438,9 +438,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.551186Z",
-        "ended_at": "2026-12-09T19:35:02.554817Z",
-        "duration": 0.003631
+        "started_at": "2026-12-09T21:14:08.695232Z",
+        "ended_at": "2026-12-09T21:14:08.699440Z",
+        "duration": 0.004208
       },
       "io": {
         "inputs": [
@@ -450,7 +450,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "5DuhT",
+            "digest": "nSCAN",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -461,7 +461,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X5dMc",
+            "digest": "kAWXJ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -474,10 +474,10 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AWf5U",
+            "digest": "Yp52n",
             "data": {
               "approved": true,
-              "reason": "UhPytxJDmqmiTXNnbpSX",
+              "reason": "KIoTJtTRLxEfHRanbREd",
               "action": "approve"
             },
             "multiplicity": null,
@@ -530,12 +530,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Based on these safety assessments, make a moderation decision:\n\nText safety: score=-1787073963.33693, safe=False\nImage safety: score=701205859.969654, safe=False\n\nFlagged categories:\nText: ['6524cc5b']\nImage: ['3d52']\n\n---\nThe instance we want to generate will be for the following class:\nclass content_moderation__Decision(StructuredContent):\n    \"\"\"Moderation decision\"\"\"\n    approved: bool  # Whether content is approved\n    reason: str  # Reason for decision\n    action: Literal[\n        \"approve\",\n        \"reject\",\n    ]  # Action to take\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Based on these safety assessments, make a moderation decision:\n\nText safety: score=951.261432655295, safe=False\nImage safety: score=-57079.6223089109, safe=False\n\nFlagged categories:\nText: ['c16ccc']\nImage: ['f9ba']\n\n---\nThe instance we want to generate will be for the following class:\nclass content_moderation__Decision(StructuredContent):\n    \"\"\"Moderation decision\"\"\"\n    approved: bool  # Whether content is approved\n    reason: str  # Reason for decision\n    action: Literal[\n        \"approve\",\n        \"reject\",\n    ]  # Action to take\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_5",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_5",
       "path": "content_moderation.moderation_pipeline/step_3",
       "kind": "controller",
       "pipe_code": "route_action",
@@ -546,9 +546,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.555012Z",
-        "ended_at": "2026-12-09T19:35:02.559715Z",
-        "duration": 0.004703
+        "started_at": "2026-12-09T21:14:08.699625Z",
+        "ended_at": "2026-12-09T21:14:08.704570Z",
+        "duration": 0.004945
       },
       "io": {
         "inputs": [
@@ -558,7 +558,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AWf5U",
+            "digest": "Yp52n",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -571,7 +571,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KSE8U",
+            "digest": "WVupH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -606,7 +606,7 @@
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_6",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_6",
       "path": "content_moderation.moderation_pipeline/step_3/outcome_approve",
       "kind": "operator",
       "pipe_code": "approve_content",
@@ -617,9 +617,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.556303Z",
-        "ended_at": "2026-12-09T19:35:02.557747Z",
-        "duration": 0.001444
+        "started_at": "2026-12-09T21:14:08.700911Z",
+        "ended_at": "2026-12-09T21:14:08.702418Z",
+        "duration": 0.001507
       },
       "io": {
         "inputs": [
@@ -629,7 +629,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AWf5U",
+            "digest": "Yp52n",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -642,7 +642,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KSE8U",
+            "digest": "WVupH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -673,11 +673,11 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "APPROVED: UhPytxJDmqmiTXNnbpSX"
+        "rendered_text": "APPROVED: KIoTJtTRLxEfHRanbREd"
       }
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_7",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:node_7",
       "path": "content_moderation.moderation_pipeline/step_3/outcome_reject",
       "kind": "operator",
       "pipe_code": "reject_content",
@@ -688,9 +688,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T19:35:02.557836Z",
-        "ended_at": "2026-12-09T19:35:02.559378Z",
-        "duration": 0.001542
+        "started_at": "2026-12-09T21:14:08.702503Z",
+        "ended_at": "2026-12-09T21:14:08.704178Z",
+        "duration": 0.001675
       },
       "io": {
         "inputs": [
@@ -700,7 +700,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AWf5U",
+            "digest": "Yp52n",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -713,7 +713,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "KSE8U",
+            "digest": "WVupH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -744,15 +744,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "REJECTED: UhPytxJDmqmiTXNnbpSX"
+        "rendered_text": "REJECTED: KIoTJtTRLxEfHRanbREd"
       }
     }
   ],
   "edges": [
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_0",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_0",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_0",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_0",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -761,9 +761,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_1",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_2",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_1",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -772,9 +772,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_2",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_3",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_2",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -783,9 +783,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_3",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_0",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_3",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_0",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -794,9 +794,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_4",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_0",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_5",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_4",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_0",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -805,9 +805,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_5",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_5",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_6",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_5",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_5",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -816,9 +816,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:edge_6",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_5",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_7",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:edge_6",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_5",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -827,9 +827,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_0",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_0",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
       "kind": "data",
       "optional": false,
       "label": "text_score",
@@ -838,9 +838,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_1",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_1",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
       "kind": "data",
       "optional": false,
       "label": "image_score",
@@ -849,9 +849,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_2",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_5",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_2",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_5",
       "kind": "data",
       "optional": false,
       "label": "decision",
@@ -860,9 +860,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_3",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_6",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_3",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_6",
       "kind": "data",
       "optional": false,
       "label": "decision",
@@ -871,9 +871,9 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_4",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_4",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_7",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_4",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_4",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_7",
       "kind": "data",
       "optional": false,
       "label": "decision",
@@ -882,25 +882,25 @@
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_5",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_2",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_5",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_2",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "5DuhT",
-      "target_stuff_digest": "2mXsk",
+      "source_stuff_digest": "nSCAN",
+      "target_stuff_digest": "Vm2ss",
       "meta": {}
     },
     {
-      "id": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:asm_edge_6",
-      "source": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_3",
-      "target": "f538bf3f-2298-46aa-b3e3-9d5352f89b79:node_1",
+      "id": "2d902ae9-2de9-4966-965d-4213c22e685e:asm_edge_6",
+      "source": "2d902ae9-2de9-4966-965d-4213c22e685e:node_3",
+      "target": "2d902ae9-2de9-4966-965d-4213c22e685e:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "X5dMc",
-      "target_stuff_digest": "2mXsk",
+      "source_stuff_digest": "kAWXJ",
+      "target_stuff_digest": "Vm2ss",
       "meta": {}
     }
   ],

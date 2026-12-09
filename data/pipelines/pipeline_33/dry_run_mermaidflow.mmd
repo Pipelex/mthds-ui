@@ -1,56 +1,56 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_dc596be522["route_availability"]
-        subgraph sg_n_76eac07ee6["check_day_batch"]
-            n_f3b6c20246["check_day"]
-            s_aa4cfa4d67(["day<br/>Date"]):::stuff
-            s_94c4c402a2(["slot_check<br/>SlotCheck"]):::stuff
-            n_76592364c9["check_day"]
-            s_1ffa2d94d0(["day<br/>Date"]):::stuff
-            s_828f6a5f69(["slot_check<br/>SlotCheck"]):::stuff
-            n_2197d8716d["check_day"]
-            s_cf566be567(["day<br/>Date"]):::stuff
-            s_4d51c09261(["slot_check<br/>SlotCheck"]):::stuff
+    subgraph sg_n_a4142da515["route_availability"]
+        subgraph sg_n_421e4b5724["check_day_batch"]
+            n_260f60a3e7["check_day"]
+            s_86ddba6044(["day<br/>Date"]):::stuff
+            s_694a8300f5(["slot_check<br/>SlotCheck"]):::stuff
+            n_d1cca89b1f["check_day"]
+            s_624469bf23(["day<br/>Date"]):::stuff
+            s_785cc484eb(["slot_check<br/>SlotCheck"]):::stuff
+            n_199fe3701a["check_day"]
+            s_f209b529c2(["day<br/>Date"]):::stuff
+            s_b2dfe8261f(["slot_check<br/>SlotCheck"]):::stuff
         end
-        subgraph sg_n_e3696eaf3e["route_reply"]
-            n_0dc099c236["reply_now"]
-            n_f674611c0a["reply_with_options"]
-            s_b0a15403c3(["reply<br/>Reply"]):::stuff
+        subgraph sg_n_b92ad931aa["route_reply"]
+            n_a3aa1f38bd["reply_now"]
+            n_70b645a44c["reply_with_options"]
+            s_436625a898(["reply<br/>Reply"]):::stuff
         end
-        n_d5abbc3a7b["is_urgent"]
-        s_25850dbb60(["urgent<br/>YesNo"]):::stuff
-        n_f54a1fe24f["read_dates"]
-        s_c7fc539790(["dates<br/>Date#91;#93;"]):::stuff
+        n_ff9d6d571d["is_urgent"]
+        s_f6fdbe3f09(["urgent<br/>YesNo"]):::stuff
+        n_7ccbe27d63["read_dates"]
+        s_a819500e48(["dates<br/>Date#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_3d60f294fd(["checks<br/>SlotCheck#91;#93;"]):::stuff
-    s_bb693ab117(["request<br/>Text"]):::stuff
+    s_934105d407(["checks<br/>SlotCheck#91;#93;"]):::stuff
+    s_4502e45307(["request<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_0dc099c236 --> s_b0a15403c3
-    n_f674611c0a --> s_b0a15403c3
-    n_f54a1fe24f --> s_c7fc539790
-    n_f3b6c20246 --> s_94c4c402a2
-    n_76592364c9 --> s_828f6a5f69
-    n_2197d8716d --> s_4d51c09261
-    n_d5abbc3a7b --> s_25850dbb60
-    s_3d60f294fd --> n_0dc099c236
-    s_3d60f294fd --> n_f674611c0a
-    s_aa4cfa4d67 --> n_f3b6c20246
-    s_1ffa2d94d0 --> n_76592364c9
-    s_cf566be567 --> n_2197d8716d
-    s_bb693ab117 --> n_f54a1fe24f
-    s_bb693ab117 --> n_d5abbc3a7b
+    n_260f60a3e7 --> s_694a8300f5
+    n_d1cca89b1f --> s_785cc484eb
+    n_199fe3701a --> s_b2dfe8261f
+    n_ff9d6d571d --> s_f6fdbe3f09
+    n_7ccbe27d63 --> s_a819500e48
+    n_a3aa1f38bd --> s_436625a898
+    n_70b645a44c --> s_436625a898
+    s_4502e45307 --> n_7ccbe27d63
+    s_4502e45307 --> n_ff9d6d571d
+    s_86ddba6044 --> n_260f60a3e7
+    s_624469bf23 --> n_d1cca89b1f
+    s_f209b529c2 --> n_199fe3701a
+    s_934105d407 --> n_a3aa1f38bd
+    s_934105d407 --> n_70b645a44c
 
     %% Batch edges: list-item relationships
-    s_c7fc539790 -."[0]".-> s_aa4cfa4d67
-    s_c7fc539790 -."[1]".-> s_1ffa2d94d0
-    s_c7fc539790 -."[2]".-> s_cf566be567
-    s_94c4c402a2 -."[0]".-> s_3d60f294fd
-    s_828f6a5f69 -."[1]".-> s_3d60f294fd
-    s_4d51c09261 -."[2]".-> s_3d60f294fd
+    s_a819500e48 -."[0]".-> s_86ddba6044
+    s_a819500e48 -."[1]".-> s_624469bf23
+    s_a819500e48 -."[2]".-> s_f209b529c2
+    s_694a8300f5 -."[0]".-> s_934105d407
+    s_785cc484eb -."[1]".-> s_934105d407
+    s_b2dfe8261f -."[2]".-> s_934105d407
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -58,6 +58,6 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_76eac07ee6 fill:#e6ffe6
-    style sg_n_dc596be522 fill:#e6f3ff
-    style sg_n_e3696eaf3e fill:#e6ffe6
+    style sg_n_421e4b5724 fill:#e6ffe6
+    style sg_n_a4142da515 fill:#e6f3ff
+    style sg_n_b92ad931aa fill:#e6ffe6

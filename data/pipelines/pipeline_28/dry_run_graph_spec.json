@@ -1,6 +1,6 @@
 {
-  "graph_id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94",
-  "created_at": "2026-12-09T20:24:28.884180Z",
+  "graph_id": "7e1a6065-b221-4e1f-bfda-99834200c03e",
+  "created_at": "2026-12-09T21:14:52.453684Z",
   "pipeline_ref": {
     "domain": "cv_batch_screening",
     "main_pipe": "batch_analyze_cvs_for_job_offer",
@@ -8,7 +8,7 @@
   },
   "nodes": [
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_0",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_0",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer",
       "kind": "controller",
       "pipe_code": "batch_analyze_cvs_for_job_offer",
@@ -19,19 +19,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.884180Z",
-        "ended_at": "2026-12-09T20:24:28.921671Z",
-        "duration": 0.037491
+        "started_at": "2026-12-09T21:14:52.453684Z",
+        "ended_at": "2026-12-09T21:14:52.500442Z",
+        "duration": 0.046758
       },
       "io": {
         "inputs": [
           {
             "name": "job_offer_pdf",
             "concept": "Document",
-            "content_type": "jcRDaSIjaFJWmGXvPdXH",
+            "content_type": "XBpdRIbdsdcIkVFptzAO",
             "preview": null,
             "size": null,
-            "digest": "JSFJs",
+            "digest": "b75fD",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -42,7 +42,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "b4Nt7",
+            "digest": "e9fCM",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -55,7 +55,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "BhnVG",
+            "digest": "Zgvoa",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_1",
       "kind": "controller",
       "pipe_code": "prepare_job_offer",
@@ -109,19 +109,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.885263Z",
-        "ended_at": "2026-12-09T20:24:28.896603Z",
-        "duration": 0.01134
+        "started_at": "2026-12-09T21:14:52.454865Z",
+        "ended_at": "2026-12-09T21:14:52.468629Z",
+        "duration": 0.013764
       },
       "io": {
         "inputs": [
           {
             "name": "job_offer_pdf",
             "concept": "Document",
-            "content_type": "jcRDaSIjaFJWmGXvPdXH",
+            "content_type": "XBpdRIbdsdcIkVFptzAO",
             "preview": null,
             "size": null,
-            "digest": "JSFJs",
+            "digest": "b75fD",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -134,7 +134,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mRy5A",
+            "digest": "EPLZA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -177,7 +177,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_2",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_2",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_1/step_1",
       "kind": "operator",
       "pipe_code": "extract_one_job_offer",
@@ -188,19 +188,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.886170Z",
-        "ended_at": "2026-12-09T20:24:28.889064Z",
-        "duration": 0.002894
+        "started_at": "2026-12-09T21:14:52.457505Z",
+        "ended_at": "2026-12-09T21:14:52.461760Z",
+        "duration": 0.004255
       },
       "io": {
         "inputs": [
           {
             "name": "job_offer_pdf",
             "concept": "Document",
-            "content_type": "jcRDaSIjaFJWmGXvPdXH",
+            "content_type": "XBpdRIbdsdcIkVFptzAO",
             "preview": null,
             "size": null,
-            "digest": "JSFJs",
+            "digest": "b75fD",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -213,7 +213,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "eHDxW",
+            "digest": "2sGED",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -250,7 +250,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_3",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_3",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_1/step_2",
       "kind": "operator",
       "pipe_code": "analyze_job_requirements",
@@ -261,9 +261,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.889430Z",
-        "ended_at": "2026-12-09T20:24:28.896406Z",
-        "duration": 0.006976
+        "started_at": "2026-12-09T21:14:52.462163Z",
+        "ended_at": "2026-12-09T21:14:52.468360Z",
+        "duration": 0.006197
       },
       "io": {
         "inputs": [
@@ -273,7 +273,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "eHDxW",
+            "digest": "2sGED",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -286,7 +286,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mRy5A",
+            "digest": "EPLZA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -343,7 +343,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2",
       "kind": "controller",
       "pipe_code": "process_cv_batch",
@@ -354,9 +354,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.896729Z",
-        "ended_at": "2026-12-09T20:24:28.921507Z",
-        "duration": 0.024778
+        "started_at": "2026-12-09T21:14:52.468783Z",
+        "ended_at": "2026-12-09T21:14:52.500246Z",
+        "duration": 0.031463
       },
       "io": {
         "inputs": [
@@ -366,7 +366,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "b4Nt7",
+            "digest": "e9fCM",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -379,7 +379,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "BhnVG",
+            "digest": "Zgvoa",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -423,7 +423,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1",
       "kind": "controller",
       "pipe_code": "process_cv",
@@ -434,19 +434,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.897597Z",
-        "ended_at": "2026-12-09T20:24:28.920690Z",
-        "duration": 0.023093
+        "started_at": "2026-12-09T21:14:52.469906Z",
+        "ended_at": "2026-12-09T21:14:52.499326Z",
+        "duration": 0.02942
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "zqLsFdhVUyqFQzLsjtAC",
+            "content_type": "QnHHvvKBguDCIUKOZYKZ",
             "preview": null,
             "size": null,
-            "digest": "b4Nt7-branch-0",
+            "digest": "e9fCM-branch-0",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -457,7 +457,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mRy5A",
+            "digest": "EPLZA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -470,7 +470,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "b3XBM-branch-0",
+            "digest": "YtXmV-branch-0",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -513,7 +513,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2",
       "kind": "controller",
       "pipe_code": "process_cv",
@@ -524,19 +524,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.898253Z",
-        "ended_at": "2026-12-09T20:24:28.921171Z",
-        "duration": 0.022918
+        "started_at": "2026-12-09T21:14:52.470721Z",
+        "ended_at": "2026-12-09T21:14:52.499850Z",
+        "duration": 0.029129
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "sbhzwWHxrlSGAawrguiQ",
+            "content_type": "xuxfhnFOeSunvbYQqjQC",
             "preview": null,
             "size": null,
-            "digest": "b4Nt7-branch-1",
+            "digest": "e9fCM-branch-1",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -547,7 +547,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mRy5A",
+            "digest": "EPLZA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -560,7 +560,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "b3XBM-branch-1",
+            "digest": "YtXmV-branch-1",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -603,7 +603,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_7",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1/step_1",
       "kind": "operator",
       "pipe_code": "extract_one_cv",
@@ -614,19 +614,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.898888Z",
-        "ended_at": "2026-12-09T20:24:28.901664Z",
-        "duration": 0.002776
+        "started_at": "2026-12-09T21:14:52.471527Z",
+        "ended_at": "2026-12-09T21:14:52.475587Z",
+        "duration": 0.00406
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "zqLsFdhVUyqFQzLsjtAC",
+            "content_type": "QnHHvvKBguDCIUKOZYKZ",
             "preview": null,
             "size": null,
-            "digest": "b4Nt7-branch-0",
+            "digest": "e9fCM-branch-0",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -639,7 +639,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7y9Xm",
+            "digest": "Z5kMd",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -676,7 +676,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_8",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2/step_1",
       "kind": "operator",
       "pipe_code": "extract_one_cv",
@@ -687,19 +687,19 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.901942Z",
-        "ended_at": "2026-12-09T20:24:28.904624Z",
-        "duration": 0.002682
+        "started_at": "2026-12-09T21:14:52.475927Z",
+        "ended_at": "2026-12-09T21:14:52.479622Z",
+        "duration": 0.003695
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "sbhzwWHxrlSGAawrguiQ",
+            "content_type": "xuxfhnFOeSunvbYQqjQC",
             "preview": null,
             "size": null,
-            "digest": "b4Nt7-branch-1",
+            "digest": "e9fCM-branch-1",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -712,7 +712,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "j9piM",
+            "digest": "SZtah",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -749,7 +749,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_9",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1/step_2",
       "kind": "operator",
       "pipe_code": "analyze_one_cv",
@@ -760,9 +760,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.904900Z",
-        "ended_at": "2026-12-09T20:24:28.913059Z",
-        "duration": 0.008159
+        "started_at": "2026-12-09T21:14:52.479926Z",
+        "ended_at": "2026-12-09T21:14:52.490419Z",
+        "duration": 0.010493
       },
       "io": {
         "inputs": [
@@ -772,7 +772,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7y9Xm",
+            "digest": "Z5kMd",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -785,7 +785,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dxdbV",
+            "digest": "YYdqn",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -842,7 +842,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_10",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2/step_2",
       "kind": "operator",
       "pipe_code": "analyze_one_cv",
@@ -853,9 +853,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.908501Z",
-        "ended_at": "2026-12-09T20:24:28.916824Z",
-        "duration": 0.008323
+        "started_at": "2026-12-09T21:14:52.484641Z",
+        "ended_at": "2026-12-09T21:14:52.494958Z",
+        "duration": 0.010317
       },
       "io": {
         "inputs": [
@@ -865,7 +865,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "j9piM",
+            "digest": "SZtah",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -878,7 +878,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "M9Wfj",
+            "digest": "JMkk4",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -935,7 +935,7 @@
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1/step_3",
       "kind": "operator",
       "pipe_code": "analyze_match",
@@ -946,9 +946,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.913391Z",
-        "ended_at": "2026-12-09T20:24:28.920494Z",
-        "duration": 0.007103
+        "started_at": "2026-12-09T21:14:52.490811Z",
+        "ended_at": "2026-12-09T21:14:52.499127Z",
+        "duration": 0.008316
       },
       "io": {
         "inputs": [
@@ -958,7 +958,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dxdbV",
+            "digest": "YYdqn",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -969,7 +969,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mRy5A",
+            "digest": "EPLZA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -982,7 +982,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "b3XBM-branch-0",
+            "digest": "YtXmV-branch-0",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1034,12 +1034,12 @@
         "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are an expert HR analyst specializing in candidate-job fit evaluation. Your task is to produce a structured match analysis comparing a candidate's profile against job requirements.",
-        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n<candidate_profile>\n# skills: CHYHEEClEhdAxAiViDfq\n\n# experience: BGBsOtzXaBDaapmuoucX\n\n# education: wVQsDExQJDaEgnOPekCk\n\n# achievements: UETyKpogwxakoHoMaKeX\n</candidate_profile>\n\n<job_requirements>\n# required_skills: CIacikJUGFMzSFiXGvth\n\n# responsibilities: ovAaxgRypwTcfIHWXkLD\n\n# qualifications: xhwviaTQepSZtSmRjbVz\n\n# nice_to_haves: eqgJcxlRsPcORhzZDeek\n</job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n<candidate_profile>\n# skills: TpaQincCLpuIxyVAniwA\n\n# experience: EAqOiWzWmlSkYDZJvKhq\n\n# education: DRHLvNDGNxUepLrLPZeV\n\n# achievements: ZpptVPtCbkjCnvMnaSnn\n</candidate_profile>\n\n<job_requirements>\n# required_skills: xcdwILzNUEfbsvcgwTgI\n\n# responsibilities: hueWIHGUqhUsIMzyHmph\n\n# qualifications: REvZONZKzRpcKeKlFsCc\n\n# nice_to_haves: DQgtIceveOrGwkOCLFPI\n</job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
       "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2/step_3",
       "kind": "operator",
       "pipe_code": "analyze_match",
@@ -1050,9 +1050,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T20:24:28.917147Z",
-        "ended_at": "2026-12-09T20:24:28.921013Z",
-        "duration": 0.003866
+        "started_at": "2026-12-09T21:14:52.495324Z",
+        "ended_at": "2026-12-09T21:14:52.499666Z",
+        "duration": 0.004342
       },
       "io": {
         "inputs": [
@@ -1062,7 +1062,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "M9Wfj",
+            "digest": "JMkk4",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1073,7 +1073,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mRy5A",
+            "digest": "EPLZA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1086,7 +1086,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "b3XBM-branch-1",
+            "digest": "YtXmV-branch-1",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1138,16 +1138,16 @@
         "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are an expert HR analyst specializing in candidate-job fit evaluation. Your task is to produce a structured match analysis comparing a candidate's profile against job requirements.",
-        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n<candidate_profile>\n# skills: KDDAhexQFGMSyQBbEJbz\n\n# experience: ZbqOviZafwRJBegwlMZS\n\n# education: ItrBZyUFyPOvCJnPbvMn\n\n# achievements: WisVXyZdFDcVMtVzTBry\n</candidate_profile>\n\n<job_requirements>\n# required_skills: CIacikJUGFMzSFiXGvth\n\n# responsibilities: ovAaxgRypwTcfIHWXkLD\n\n# qualifications: xhwviaTQepSZtSmRjbVz\n\n# nice_to_haves: eqgJcxlRsPcORhzZDeek\n</job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n<candidate_profile>\n# skills: KAOJYYhlpqIBZcbuGBZg\n\n# experience: hEmwngDISTHYGnJCWXim\n\n# education: urVNMvIJobJTiMMgEyiu\n\n# achievements: SCuOdBCTDPhaOmdICmNx\n</candidate_profile>\n\n<job_requirements>\n# required_skills: xcdwILzNUEfbsvcgwTgI\n\n# responsibilities: hueWIHGUqhUsIMzyHmph\n\n# qualifications: REvZONZKzRpcKeKlFsCc\n\n# nice_to_haves: DQgtIceveOrGwkOCLFPI\n</job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     }
   ],
   "edges": [
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_0",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_0",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_0",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_0",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1156,9 +1156,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_1",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_2",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_1",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1167,9 +1167,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_2",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_3",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_2",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1178,9 +1178,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_3",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_0",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_3",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_0",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1189,9 +1189,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_4",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_4",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1200,9 +1200,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_5",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_5",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1211,9 +1211,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_6",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_7",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_6",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1222,9 +1222,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_7",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_8",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_7",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1233,9 +1233,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_8",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_9",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_8",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1244,9 +1244,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_9",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_10",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_9",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1255,9 +1255,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_10",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_10",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1266,9 +1266,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:edge_11",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_11",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1277,9 +1277,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_0",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_2",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_3",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_0",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_2",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_3",
       "kind": "data",
       "optional": false,
       "label": "job_offer_pages",
@@ -1288,9 +1288,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_1",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_1",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "kind": "data",
       "optional": false,
       "label": "job_requirements",
@@ -1299,9 +1299,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_2",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_2",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
       "kind": "data",
       "optional": false,
       "label": "job_requirements",
@@ -1310,9 +1310,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_3",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_7",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_9",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_3",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
       "kind": "data",
       "optional": false,
       "label": "cv_pages",
@@ -1321,9 +1321,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_4",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_8",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_10",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_4",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
       "kind": "data",
       "optional": false,
       "label": "cv_pages",
@@ -1332,9 +1332,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_5",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_9",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_5",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "kind": "data",
       "optional": false,
       "label": "candidate_profile",
@@ -1343,9 +1343,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_6",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_6",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "kind": "data",
       "optional": false,
       "label": "job_requirements",
@@ -1354,9 +1354,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_7",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_10",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_7",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
       "kind": "data",
       "optional": false,
       "label": "candidate_profile",
@@ -1365,9 +1365,9 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_8",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_1",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_8",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
       "kind": "data",
       "optional": false,
       "label": "job_requirements",
@@ -1376,69 +1376,69 @@
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_9",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_9",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "b4Nt7",
-      "target_stuff_digest": "b4Nt7-branch-0",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-0",
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_10",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_7",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_10",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "b4Nt7",
-      "target_stuff_digest": "b4Nt7-branch-0",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-0",
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_11",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_11",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "b4Nt7",
-      "target_stuff_digest": "b4Nt7-branch-1",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-1",
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_12",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_8",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_12",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "b4Nt7",
-      "target_stuff_digest": "b4Nt7-branch-1",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-1",
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_13",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_5",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_13",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "b3XBM-branch-0",
-      "target_stuff_digest": "BhnVG",
+      "source_stuff_digest": "YtXmV-branch-0",
+      "target_stuff_digest": "Zgvoa",
       "meta": {}
     },
     {
-      "id": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:asm_edge_14",
-      "source": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_6",
-      "target": "90432c3a-a5f5-4c85-b8a6-c5b5ba8c1c94:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_14",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "b3XBM-branch-1",
-      "target_stuff_digest": "BhnVG",
+      "source_stuff_digest": "YtXmV-branch-1",
+      "target_stuff_digest": "Zgvoa",
       "meta": {}
     }
   ],
@@ -2532,35 +2532,35 @@
     }
   },
   "stuff_data": {
-    "JSFJs": {
+    "b75fD": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "GZABpEIhKEunOToEYRbx",
-      "mime_type": "jcRDaSIjaFJWmGXvPdXH",
-      "filename": "WDorfyJwnMOXzEvaZVEM",
-      "title": "kheyLOfCDrULeiuTdBoR",
-      "snippet": "vhZyxDAIAUYMSNqEiHVi"
+      "public_url": "gHuujCdGtWVijcNSotoi",
+      "mime_type": "XBpdRIbdsdcIkVFptzAO",
+      "filename": "QeNeflFKCUEMwxloXKPM",
+      "title": "KkxOrzZNpafflYZRIAlK",
+      "snippet": "IvxkkdhBUpWtfhCsiouG"
     },
-    "b4Nt7": {
+    "e9fCM": {
       "items": [
         {
           "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-          "public_url": "XnqdfluuYUUEfpIbNcZs",
-          "mime_type": "zqLsFdhVUyqFQzLsjtAC",
-          "filename": "ftowtNUfTZFNzRxxQjeK",
-          "title": "ZxAtlosrnXgZjDHOmvKJ",
-          "snippet": "YjcMbpVzjlhZfXeTZAWb"
+          "public_url": "ZPncXHSwkUyEaLEQjScX",
+          "mime_type": "QnHHvvKBguDCIUKOZYKZ",
+          "filename": "TbmFjhIANGqFDAMVCIlR",
+          "title": "sbxwkkqLkfHUxlPwTmXR",
+          "snippet": "oiYhfEwdiQxFGLAiCtnC"
         },
         {
           "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-          "public_url": "uhhEZZoPTFdDhIiPtoDa",
-          "mime_type": "sbhzwWHxrlSGAawrguiQ",
-          "filename": "LTQrWRlZeEOKJRKBhqcI",
-          "title": "sNARoqGXEDXbKsVAxwkA",
-          "snippet": "ghuhowStCDsIuoGDvtxl"
+          "public_url": "xfKKaitXbVxaAGnQWtoM",
+          "mime_type": "xuxfhnFOeSunvbYQqjQC",
+          "filename": "wxgBgLOpoAzMDrZYDOtv",
+          "title": "WILtCJIqmlhQzJXbZFqX",
+          "snippet": "IXwBZtaxrIBbopMYSUKj"
         }
       ]
     },
-    "eHDxW": {
+    "2sGED": {
       "items": [
         {
           "text_and_images": {
@@ -2604,29 +2604,29 @@
         }
       ]
     },
-    "mRy5A": {
-      "required_skills": "CIacikJUGFMzSFiXGvth",
-      "responsibilities": "ovAaxgRypwTcfIHWXkLD",
-      "qualifications": "xhwviaTQepSZtSmRjbVz",
-      "nice_to_haves": "eqgJcxlRsPcORhzZDeek"
+    "EPLZA": {
+      "required_skills": "xcdwILzNUEfbsvcgwTgI",
+      "responsibilities": "hueWIHGUqhUsIMzyHmph",
+      "qualifications": "REvZONZKzRpcKeKlFsCc",
+      "nice_to_haves": "DQgtIceveOrGwkOCLFPI"
     },
-    "b4Nt7-branch-0": {
+    "e9fCM-branch-0": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "XnqdfluuYUUEfpIbNcZs",
-      "mime_type": "zqLsFdhVUyqFQzLsjtAC",
-      "filename": "ftowtNUfTZFNzRxxQjeK",
-      "title": "ZxAtlosrnXgZjDHOmvKJ",
-      "snippet": "YjcMbpVzjlhZfXeTZAWb"
+      "public_url": "ZPncXHSwkUyEaLEQjScX",
+      "mime_type": "QnHHvvKBguDCIUKOZYKZ",
+      "filename": "TbmFjhIANGqFDAMVCIlR",
+      "title": "sbxwkkqLkfHUxlPwTmXR",
+      "snippet": "oiYhfEwdiQxFGLAiCtnC"
     },
-    "b4Nt7-branch-1": {
+    "e9fCM-branch-1": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "uhhEZZoPTFdDhIiPtoDa",
-      "mime_type": "sbhzwWHxrlSGAawrguiQ",
-      "filename": "LTQrWRlZeEOKJRKBhqcI",
-      "title": "sNARoqGXEDXbKsVAxwkA",
-      "snippet": "ghuhowStCDsIuoGDvtxl"
+      "public_url": "xfKKaitXbVxaAGnQWtoM",
+      "mime_type": "xuxfhnFOeSunvbYQqjQC",
+      "filename": "wxgBgLOpoAzMDrZYDOtv",
+      "title": "WILtCJIqmlhQzJXbZFqX",
+      "snippet": "IXwBZtaxrIBbopMYSUKj"
     },
-    "7y9Xm": {
+    "Z5kMd": {
       "items": [
         {
           "text_and_images": {
@@ -2670,7 +2670,7 @@
         }
       ]
     },
-    "j9piM": {
+    "SZtah": {
       "items": [
         {
           "text_and_images": {
@@ -2714,43 +2714,43 @@
         }
       ]
     },
-    "dxdbV": {
-      "skills": "CHYHEEClEhdAxAiViDfq",
-      "experience": "BGBsOtzXaBDaapmuoucX",
-      "education": "wVQsDExQJDaEgnOPekCk",
-      "achievements": "UETyKpogwxakoHoMaKeX"
+    "YYdqn": {
+      "skills": "TpaQincCLpuIxyVAniwA",
+      "experience": "EAqOiWzWmlSkYDZJvKhq",
+      "education": "DRHLvNDGNxUepLrLPZeV",
+      "achievements": "ZpptVPtCbkjCnvMnaSnn"
     },
-    "M9Wfj": {
-      "skills": "KDDAhexQFGMSyQBbEJbz",
-      "experience": "ZbqOviZafwRJBegwlMZS",
-      "education": "ItrBZyUFyPOvCJnPbvMn",
-      "achievements": "WisVXyZdFDcVMtVzTBry"
+    "JMkk4": {
+      "skills": "KAOJYYhlpqIBZcbuGBZg",
+      "experience": "hEmwngDISTHYGnJCWXim",
+      "education": "urVNMvIJobJTiMMgEyiu",
+      "achievements": "SCuOdBCTDPhaOmdICmNx"
     },
-    "b3XBM-branch-0": {
-      "match_score": -9193169347.34986,
-      "strengths": "xUUvrRpJtbFOKzEUIyVX",
-      "gaps": "gGZFccgFScAJxNjFbDtZ",
-      "overall_assessment": "wjdnEzqLQcGwNPsLXjVq"
+    "YtXmV-branch-0": {
+      "match_score": -5.15021522305355,
+      "strengths": "StoFywSaosImcbirdWwS",
+      "gaps": "zuITcPAaOqqhprGvxNzf",
+      "overall_assessment": "bUbScSBTBNpwQEfkjDvH"
     },
-    "b3XBM-branch-1": {
-      "match_score": -179.694376244795,
-      "strengths": "gyZlkEYaSdwtsLokyBiV",
-      "gaps": "jBipfzOJfXOdFEwnuoop",
-      "overall_assessment": "CoeXWfdwrEPlLMFKBsux"
+    "YtXmV-branch-1": {
+      "match_score": -826.506438524,
+      "strengths": "nANMtxGRfDiruDplOixC",
+      "gaps": "jjgqSOidMGPYwzXMEumN",
+      "overall_assessment": "BIDmscBBFGxSVUxjONai"
     },
-    "BhnVG": {
+    "Zgvoa": {
       "items": [
         {
-          "match_score": -9193169347.34986,
-          "strengths": "xUUvrRpJtbFOKzEUIyVX",
-          "gaps": "gGZFccgFScAJxNjFbDtZ",
-          "overall_assessment": "wjdnEzqLQcGwNPsLXjVq"
+          "match_score": -5.15021522305355,
+          "strengths": "StoFywSaosImcbirdWwS",
+          "gaps": "zuITcPAaOqqhprGvxNzf",
+          "overall_assessment": "bUbScSBTBNpwQEfkjDvH"
         },
         {
-          "match_score": -179.694376244795,
-          "strengths": "gyZlkEYaSdwtsLokyBiV",
-          "gaps": "jBipfzOJfXOdFEwnuoop",
-          "overall_assessment": "CoeXWfdwrEPlLMFKBsux"
+          "match_score": -826.506438524,
+          "strengths": "nANMtxGRfDiruDplOixC",
+          "gaps": "jjgqSOidMGPYwzXMEumN",
+          "overall_assessment": "BIDmscBBFGxSVUxjONai"
         }
       ]
     }
