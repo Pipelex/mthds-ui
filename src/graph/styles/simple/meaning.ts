@@ -1015,9 +1015,13 @@ interface RoutedVerdict {
 const IDENTIFIER = "[A-Za-z_][A-Za-z0-9_]*";
 /** A bare path, as an `expression` is written: `assessment.decision`. */
 const BARE_PATH = new RegExp(`^\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*$`);
-/** The same path as a template, as a run holds an `expression`: `{{ assessment.decision }}`. */
+/**
+ * The same path as a template, `{{ assessment.decision }}`, with the text
+ * around it captured: the whitespace before (1), the whitespace-control
+ * markers (2, 5) and the whitespace after (6).
+ */
 const TEMPLATED_PATH = new RegExp(
-  `^\\s*\\{\\{-?\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*-?\\}\\}\\s*$`,
+  `^(\\s*)\\{\\{(-?)\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*(-?)\\}\\}(\\s*)$`,
 );
 
 /**
@@ -1026,15 +1030,30 @@ const TEMPLATED_PATH = new RegExp(
  * builder holds an `expression`, or wrapped in `{{ … }}`, as a run holds it and
  * as an `expression_template` may write it; a bare path in an
  * `expression_template` is literal text, which reads no field.
+ *
+ * An `expression_template` is rendered as written, and its outcome looked up
+ * verbatim, so whitespace around its `{{ … }}` is part of the verdict
+ * (`" approve"`) and the template routes on no option: it is read only where
+ * Jinja drops that whitespace, a `{{-` before and a `-}}` after, or the single
+ * trailing newline Jinja drops by default. An `expression` is wrapped in
+ * `{{ … }}` by the runner, which reads its path alone, so it is trimmed.
  */
 export function routedPath(
   pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
 ): { inputName: string; field: string } | null {
+  const isTemplate = pipe.expression_field === "expression_template";
   const templated = TEMPLATED_PATH.exec(pipe.expression);
-  const match =
-    templated ??
-    (pipe.expression_field === "expression_template" ? null : BARE_PATH.exec(pipe.expression));
-  return match ? { inputName: match[1], field: match[2] } : null;
+  if (templated) {
+    const [, before, stripBefore, inputName, field, stripAfter, after] = templated;
+    if (isTemplate) {
+      if (before !== "" && stripBefore !== "-") return null;
+      if (stripAfter !== "-" && !/^(?:\r?\n|\r)?$/.test(after)) return null;
+    }
+    return { inputName, field };
+  }
+  if (isTemplate) return null;
+  const bare = BARE_PATH.exec(pipe.expression);
+  return bare ? { inputName: bare[1], field: bare[2] } : null;
 }
 
 /** The verdict field a condition's expression routes on (`assessment.decision`), or null. */

@@ -675,6 +675,24 @@ describe("conditions ask a question (drawing v02)", () => {
       "assessment",
       "decision",
     ],
+    // Jinja's whitespace control strips the whitespace outside the markers.
+    [
+      { expression: "  {{- assessment.decision -}}  ", expression_field: "expression_template" },
+      "assessment",
+      "decision",
+    ],
+    // Jinja drops a template's single trailing newline by default.
+    [
+      { expression: "{{ assessment.decision }}\n", expression_field: "expression_template" },
+      "assessment",
+      "decision",
+    ],
+    // The runner wraps an `expression` in `{{ … }}` itself, so it is trimmed.
+    [
+      { expression: " {{ assessment.decision }} ", expression_field: "expression" },
+      "assessment",
+      "decision",
+    ],
   ] as const)("routedPath(%j) reads %s.%s", (pipe, inputName, field) => {
     expect(routedPath(pipe)).toEqual({ inputName, field });
   });
@@ -683,6 +701,12 @@ describe("conditions ask a question (drawing v02)", () => {
     // In a template, text outside `{{ … }}` is literal: it reads no field.
     { expression: "assessment.decision", expression_field: "expression_template" },
     { expression: "Route on {{ assessment.decision }}", expression_field: "expression_template" },
+    // A template renders the whitespace around `{{ … }}`, and the outcome is
+    // looked up with it (" approve"), so it routes on no option.
+    { expression: " {{ assessment.decision }}", expression_field: "expression_template" },
+    { expression: "{{ assessment.decision }} ", expression_field: "expression_template" },
+    { expression: "{{ assessment.decision }}\n\n", expression_field: "expression_template" },
+    { expression: " {{ assessment.decision -}}", expression_field: "expression_template" },
     { expression: "{{ assessment.decision | lower }}", expression_field: "expression" },
     { expression: "assessment.score > 5" },
     { expression: "{{ assessment }}" },
