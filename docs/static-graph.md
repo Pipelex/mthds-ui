@@ -163,7 +163,7 @@ title = "BookTitle"
 notes = { concept = "Text?", hints = { intent = "prose" } }
 ```
 
-`concept` is required and carries exactly the same grammar as the string form — ref, then multiplicity, then presence — so `{ concept = "Text?" }` resolves optional just as `"Text?"` does. `parseInputSlot` unwraps the table and hands `concept` to `parseConceptRef`, which means the resulting `StuffSpecInfo` is identical whichever form authored the slot. That identity is the point: a hinted input is an ordinary edge in the graph, and nothing downstream can tell how it was written.
+`concept` is required and carries exactly the same grammar as the string form — ref, then multiplicity, then presence — so `{ concept = "Text?" }` resolves optional just as `"Text?"` does. `parseInputSlot` unwraps the table and hands `concept` to `parseConceptRef`, which means the resulting `StuffSpecInfo` is identical whichever form authored the slot, apart from the `hints` the table may carry. That identity is the point: a hinted input is an ordinary edge in the graph, and only a renderer drawing meaning reads its hints.
 
 The expanded form is **inputs only**. `output` is always a string, so `output = { concept = "Text" }` does not parse and falls back to `native.Anything` with the usual `missing-pipe-output` warning.
 
@@ -173,25 +173,30 @@ An input name is a plain name (`^[a-z][a-z0-9_]*$` in the schema), and a field o
 
 A name a step stores a value under is held to the same grammar, because a pipe reads the stored value through an input: a `PipeSequence` step's or a `PipeParallel` branch's `result` and `batch_as`, and a `PipeBatch`'s `input_item_name`. The schema carries the plain-name pattern on each of those fields, and the runtime refuses any other name there with `invalid_input_name`, one taking the reserved `_bound_` prefix among them. The builder reports such a name with an `invalid-input-name` warning at the field (`pipe.<code>.steps[<i>].result`, `pipe.<code>.branches[<i>].batch_as`, `pipe.<code>.input_item_name`) and draws the step as written, since unlike an input the name belongs to a step that still runs a pipe the graph has to show. A parallel branch skipped for batching over a dotted path reports only that, as the runtime refuses it before reading its names. A binding step's `result` is a stored name too, refused as a malformed binding step instead (see [Binding Steps](#binding-steps)). Two names a batch reads get the same warning at their field and are drawn the same way: a `PipeBatch`'s `input_list_name`, which names one of the batch's own inputs and so is a plain input name, a dotted one being told to declare the list under a plain name that the calling sequence binds the field to, or to batch over the field in a step instead; and a `batch_over` with no dot that takes the `_bound_` prefix, which the runtime keeps for the list a dotted `batch_over` binds. A dotted `batch_over` is a path, so one with an underscore-led segment stays a malformed binding step.
 
-`hints` is read as a known key and then dropped. Its shape is not checked here either, and both of those are the same decision: **intent hints do not travel on the GraphSpec.**
+`hints` is read and carried on the slot's `StuffSpecInfo.hints`, as described under [Meaning facts](#meaning-facts) below.
 
 The keys MTHDS 9.2.0 adds to the slot table are read past the same way: the slot's own `description`, its `choices`, and the contract facts a value-valued slot may state (`minimum`, `maximum`, `exclusive_minimum`, `exclusive_maximum`, `min_length`, `max_length`, `pattern`, `format`, `unit`, `examples`; `aggregate` is a field's alone, so the runtime refuses it on a slot and the builder still reports it as an unknown key). Each says how the slot is filled in, which is the input-form descriptor's to carry, and none changes the edge the slot draws, so the builder knows them, reports nothing for them and checks neither their shape nor whether the slot's concept admits them.
 
-### Why hints are parsed and dropped
+### Meaning facts
 
-Intent hints (`docs/spec/intent-hints.md`) are non-normative presentation intent, and they exist for renderers to honor — so a rendering library dropping them looks like a gap. It is not, and the reason is that the standard already routes them somewhere else.
+A GraphSpec carries the meaning a method states about its values, for a renderer to draw (the simple style draws them, `docs/graph-styles.md`, "The meaning the simple style draws"). They live in two places, and every key is absent when the method states nothing: never `null`, `{}` or `[]`.
 
-- **The GraphSpec has no place to put them.** pipelex's runtime `StuffSpec` and `Concept` carry no `hints` field — hints live on the _blueprints_ (`ConceptBlueprint`, the structure-field blueprint, `InputSlotBlueprint`), and a GraphSpec's `pipe_registry` is serialized from the runtime objects. Adding a `hints` member to `StuffSpecInfo` would put a field in a static spec that a dry or live spec can never carry, which is exactly what `parity.test.ts` exists to prevent.
-- **The artifact that carries them is the input-form descriptor.** `docs/spec/input-form-descriptor.md` gives every field descriptor an optional `hints` object holding the node's _effective_ hints — the key-by-key merge along the refinement chain and then the site layer — so a consumer reads one map and walks nothing. That merge needs the concept registry and the refinement chain, which is producer work, not something a graph renderer should be re-deriving from bundle text.
-- **This library already reads that channel.** `src/form/` renders the descriptor through `@pipelex/mthds-form`, so the hint an author writes on a slot reaches this repo's form panel by the route the standard designed for it — carried onto the field descriptor the panel is given. Honoring it in a control is the kernel's side of that seam and is not yet rendered at the pinned version, so an author testing this today sees the hint arrive and change nothing. See `docs/run-form-panel.md`.
+| Where                                      | Key      | What it holds                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An input slot (`StuffSpecInfo`)            | `hints`  | The slot's own hints table, a map of word to word with its keys sorted (`{ role: "subject", intent: "photo" }`).                                                                                                                                                                                                                                                 |
+| A `concept_registry` entry (`ConceptInfo`) | `hints`  | The concept's own hints as written, keys sorted, never inherited from the concepts it refines.                                                                                                                                                                                                                                                                   |
+| A `concept_registry` entry                 | `unit`   | The concept's unit, resolved through `refines`: its own, else the nearest one its refinement chain declares.                                                                                                                                                                                                                                                     |
+| A `concept_registry` entry                 | `fields` | Its structure's fields in declaration order, each carrying what it states: its `hints`, its `unit` and its `choices` (`{ value, label?, description?, tone? }`). A concept refining a structured concept reports its base's fields. A field takes the unit of the concept it holds only when its `type` is `"concept"`, so a list of number concepts takes none. |
 
-So a hint changes how a slot is _filled in_, never how it is _drawn_, and the static builder is the drawing half. If a graph card ever wants to honor `intent`, the change is to feed the viewer a descriptor beside the spec — not to widen `StuffSpecInfo`.
+Concepts embedded in a pipe's inputs and output carry none of these: a renderer looks a concept up in `concept_registry` by its reference. The static builder fills them from the bundle's TOML (`readConceptFacts` and `resolveMeaningFacts` in `src/static-graph/meaningFacts.ts`) and pipelex fills them from its blueprints, so the two agree, which the parity sweep checks on every fixture with a generated spec: its `meaning` signature compares each registry concept's hints, unit and fields, each slot's hints, and any fact found on an embedded concept. `validateGraphSpec` refuses a spec whose meaning facts have the wrong shape.
+
+A pipe's own `hints` table and `action`, and a slot's `file_formats`, are not carried yet, and no renderer reads them.
 
 ### Unknown slot keys
 
 The slot table is closed: the spec says an unknown key MUST be rejected, and pipelex implements that as `extra="forbid"` on `InputSlotBlueprint`. This module renders rather than adjudicates, so it does neither of the two extremes. It reports the key with an `unknown-input-slot-key` warning naming it, and still resolves the slot from its `concept` — dropping the edge would lose more than the unknown key was worth, and staying silent would draw a clean graph for a bundle the runtime refuses.
 
-That is also the line between a key and a malformed `hints` table — and the line is not "what the runtime refuses", because the runtime refuses both (`hints` is typed `dict[str, str] | None`, so `hints = "prose"` is as invalid as an unknown key). The line is what could change the graph. An unknown key may be where a future version of the standard puts something that changes the slot, so it is named. A malformed `hints` cannot be: it is content this module never reads under any future reading, so reporting it belongs to a validating implementation, not to the renderer.
+That is also the line between a key and a malformed `hints` table — and the line is not "what the runtime refuses", because the runtime refuses both (`hints` is typed `dict[str, str] | None`, so `hints = "prose"` is as invalid as an unknown key). The line is what could change the graph. An unknown key may be where a future version of the standard puts something that changes the slot, so it is named. A malformed `hints` cannot be: it is dropped without a warning, since at worst it costs a drawing a mark, and reporting it belongs to a validating implementation, not to the renderer.
 
 ## Native Concepts
 
@@ -252,32 +257,32 @@ A dry run does not emit this shape yet. pipelex runs every outcome into the same
 
 A sequence step written `{ from = "invoice.total", result = "total_amount" }` runs no pipe: it stores the value at a path under a new name, for the steps after it to read. The static builder draws it as a run graph does, as a node of its own:
 
-| Field | Value |
-| --- | --- |
-| `kind` | `"binding"` |
-| `pipe_type` | `"BindingStep"` (`BINDING_STEP_TYPE`), the step's own class, never a pipe's |
-| `pipe_code` | the `from` path |
-| `description` | `Binds '<from>' to '<result>'` |
-| `domain_code` | the sequence's domain |
-| `execution_data` | `{ from, result }` |
-| `io.inputs` | the root's stuff, under the root's name |
-| `io.outputs` | the bound stuff, under the `result` name, at `<node id>:<result>` |
+| Field            | Value                                                                       |
+| ---------------- | --------------------------------------------------------------------------- |
+| `kind`           | `"binding"`                                                                 |
+| `pipe_type`      | `"BindingStep"` (`BINDING_STEP_TYPE`), the step's own class, never a pipe's |
+| `pipe_code`      | the `from` path                                                             |
+| `description`    | `Binds '<from>' to '<result>'`                                              |
+| `domain_code`    | the sequence's domain                                                       |
+| `execution_data` | `{ from, result }`                                                          |
+| `io.inputs`      | the root's stuff, under the root's name                                     |
+| `io.outputs`     | the bound stuff, under the `result` name, at `<node id>:<result>`           |
 
 A `contains` edge joins it to its sequence, and the registry holds no entry for it, since no pipe declares it. The bound stuff is written into scope under its `result` name, so a later step reading that name is wired to the binding, and a binding that ends its sequence is the sequence's output, as the runtime stores it as the main stuff. A root nothing in scope holds draws a dangling input, as any unbound name does. Working memory is matched by exact name: an input is satisfied by a stuff of the same name, and by nothing else.
 
 **What a binding binds is derived, never declared.** `src/static-graph/bindingWalk.ts` walks the path through the structures the method's concepts declare, as the runtime does, one segment at a time:
 
-| The segment names a field declared as | The walk continues into, or the result is |
-| --- | --- |
-| `concept`, `concept_ref = X` | `X`, whose structure the next segment walks |
-| `list`, `item_type = "concept"`, `item_concept_ref = X` | `X`, crossing a list |
-| `text`, or no `type` (a field of `choices`), or a shorthand string | `native.Text`, a leaf |
-| `number` or `integer` | `native.Number`, a leaf |
-| `boolean` | `native.YesNo`, a leaf |
-| `date` or `datetime` | `native.Date`, a leaf |
-| `time` | `native.Time`, a leaf |
-| `dict` | `native.JSON`, a leaf |
-| `list` with a scalar `item_type` | that scalar's native, a leaf, crossing a list |
+| The segment names a field declared as                              | The walk continues into, or the result is     |
+| ------------------------------------------------------------------ | --------------------------------------------- |
+| `concept`, `concept_ref = X`                                       | `X`, whose structure the next segment walks   |
+| `list`, `item_type = "concept"`, `item_concept_ref = X`            | `X`, crossing a list                          |
+| `text`, or no `type` (a field of `choices`), or a shorthand string | `native.Text`, a leaf                         |
+| `number` or `integer`                                              | `native.Number`, a leaf                       |
+| `boolean`                                                          | `native.YesNo`, a leaf                        |
+| `date` or `datetime`                                               | `native.Date`, a leaf                         |
+| `time`                                                             | `native.Time`, a leaf                         |
+| `dict`                                                             | `native.JSON`, a leaf                         |
+| `list` with a scalar `item_type`                                   | that scalar's native, a leaf, crossing a list |
 
 Crossing any list, or starting from a plural root, makes the result a list (`true`); a bare name keeps its root's concept and multiplicity. A refinement inherits the structure it refines. Natives are walked through their pinned fields, read off the [native concept catalog](#native-concepts): a single-field native (`Text`, `Number`, `Time`, `JSON`, `Markdown`) is a leaf a path may end on but never enter, and `Dynamic`, `Anything` and `Composite` have no structure. A concept declared with a description alone, one whose `structure` names a Python class, and one of a dependency have nothing a bundle shows, so a path cannot walk into them. A path the walk cannot follow binds `native.Anything` and reports a `binding-path-unresolved` warning naming the segment that failed and, where there is one, the fields available there.
 
@@ -350,6 +355,18 @@ Three bundles exist specifically to give the native concepts fixture coverage, s
 | `pipeline_34` | `ALL_NATIVE_CONCEPTS`  | One `PipeLLM` per remaining native output — `Number`, `Html`, `TextAndImages`, `JSON` — to lift the corpus oracle's coverage.               |
 
 `pipeline_32` and `pipeline_33` carry real LIVE fixtures. They briefly could not: a `PipeLLM` outputting `Date`, `Date[]`, or `Time` failed validation because structured output delivers a date as a JSON string, so both shipped a placeholder LIVE spec (the DRY spec re-tagged). Fixed upstream in [pipelex#1089](https://github.com/Pipelex/pipelex/pull/1089) and regenerated; `make fixtures-live ONLY=pipeline_32` remains the end-to-end check that the temporal natives survive a live run.
+
+Five bundles carry the meaning a flowchart draws, the methods the simple style's meaning marks were designed on, each written to state input roles, value intents, record parts, units, choice and outcome tones, activities and document formats, and each stressing a different pattern:
+
+| Directory     | Catalog entry           | What it stresses                                                                                           |
+| ------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pipeline_36` | `CLAIM_TRIAGE`          | Photos and a scan in, a three-way decision in tones, a different file out of each branch.                  |
+| `pipeline_37` | `CANDIDATE_SHORTLIST`   | A batch over every CV as the method's heart, with a rating and a verdict per candidate, a spreadsheet out. |
+| `pipeline_38` | `NDA_REDLINE`           | A three-step core among reference reading, template and binding steps.                                     |
+| `pipeline_39` | `QUARTERLY_REVIEW_DECK` | A workbook in, three analyses side by side, a four-tone verdict, a deck and a spreadsheet out.             |
+| `pipeline_40` | `BUG_REPORT_TRIAGE`     | The richest intent icons, and a decision whose deep branch nests a parallel inside a sequence.             |
+
+Four of them print a Word, Excel or PowerPoint file, which a stock pipelex cannot lay out, so the generator runs them through `PIPELEX_DOCGEN_BIN`, a pipelex CLI whose environment has the document generation plugin installed, with `PIPELEX_DOCGEN_PYTHON` (defaulting to the interpreter beside it) for the contracts dump. It decides per bundle, from the formats its `PipeDocGen` steps print, and refuses up front, naming the bundles, when such a bundle is selected and the variable is unset. The other bundles keep going through `PIPELEX_BIN`. The generator passes `--local` to every run, so a pipelex whose run configuration defaults to a hosted runner still runs the fixture on the machine.
 
 ## The vendored MTHDS Test Corpus
 
