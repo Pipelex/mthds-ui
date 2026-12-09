@@ -321,16 +321,62 @@ export const FoldAllReframesWholeChart: Story = {
  * Every node of the drawing lies below the toolbar, which covers the top of
  * the canvas: the fit left room for it (`fitPadding.ts`).
  */
-async function expectDrawingClearOfToolbar(canvasElement: HTMLElement): Promise<void> {
+async function expectDrawingClearOfToolbar(
+  canvasElement: HTMLElement,
+  after: string,
+): Promise<void> {
   const toolbar = canvasElement.querySelector<HTMLElement>(".graph-toolbar-panel");
   if (!toolbar) throw new Error("no toolbar");
   const toolbarBottom = toolbar.getBoundingClientRect().bottom;
   const nodes = Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"));
   await expect(nodes.length).toBeGreaterThan(0);
   for (const node of nodes) {
-    await expect(node.getBoundingClientRect().top).toBeGreaterThanOrEqual(toolbarBottom);
+    await expect(
+      node.getBoundingClientRect().top,
+      `${node.dataset.id} after ${after}`,
+    ).toBeGreaterThanOrEqual(toolbarBottom);
   }
   await expectWholeChartInView(canvasElement);
+}
+
+/** Where the view and every drawn node stand on screen, as one string. */
+function drawingSignature(canvasElement: HTMLElement): string {
+  const nodes = Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"));
+  return [
+    viewportTransform(canvasElement),
+    ...nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      return `${node.dataset.id}:${Math.round(box.left)},${Math.round(box.top)}`;
+    }),
+  ].join("|");
+}
+
+/**
+ * Click a toolbar button and wait until the drawing it changes has landed:
+ * first a change (the layout runs before anything moves, and the view stays
+ * still meanwhile), then the view and every node still on several reads, the
+ * glide included.
+ */
+async function clickAndSettle(canvasElement: HTMLElement, button: HTMLElement): Promise<void> {
+  const before = drawingSignature(canvasElement);
+  await userEvent.click(button);
+  await waitFor(
+    () => {
+      if (drawingSignature(canvasElement) === before) throw new Error("nothing moved yet");
+    },
+    { timeout: 8000, interval: 100 },
+  );
+  let previous = "";
+  let stableReads = 0;
+  await waitFor(
+    () => {
+      const current = drawingSignature(canvasElement);
+      stableReads = current === previous ? stableReads + 1 : 0;
+      previous = current;
+      if (stableReads < 4) throw new Error("the drawing is still moving");
+    },
+    { timeout: 10000, interval: 150 },
+  );
 }
 
 /**
@@ -354,7 +400,7 @@ export const ToolbarClearsDrawingInShortCanvas: Story = {
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     await waitForSettledView(canvasElement);
-    await expectDrawingClearOfToolbar(canvasElement);
+    await expectDrawingClearOfToolbar(canvasElement, "the first fit");
     const canvas = within(canvasElement);
 
     for (const label of [
@@ -364,9 +410,8 @@ export const ToolbarClearsDrawingInShortCanvas: Story = {
     ]) {
       const button = canvas.getByLabelText(label);
       if ((button as HTMLButtonElement).disabled) continue;
-      await userEvent.click(button);
-      await waitForSettledView(canvasElement);
-      await expectDrawingClearOfToolbar(canvasElement);
+      await clickAndSettle(canvasElement, button);
+      await expectDrawingClearOfToolbar(canvasElement, String(label));
     }
   },
 };
