@@ -1887,23 +1887,58 @@ function GraphViewerCanvas(
       return {
         onFoldAll: undefined as undefined | (() => void),
         onExpandAll: undefined as undefined | (() => void),
+        onResetFolds: undefined as undefined | (() => void),
         foldAllDisabled: false,
         expandAllDisabled: false,
+        resetFoldsDisabled: false,
       };
     }
+    // The suggested folds, the ones a fresh drawing opens with: the host's fold
+    // mode, plus what the style folds on its own. The reset returns to them and
+    // forgets the reader's choices, so a later style switch treats the style's
+    // folds as the style's again. Fold-all, expand-all and the reset re-frame
+    // the whole chart, so none of them leaves a fold anchor behind.
+    const graphspecNow = rawGraphDataRef.current?.graphspec;
+    const hostFolds = seedFoldedControllers(foldModeRef.current, allControllerIds);
+    const styleFolds = new Set<string>();
+    if (graphspecNow && rawAnalysis) {
+      for (const id of GRAPH_STYLE_PIPELINES[graphStyle].defaultFolds(graphspecNow, rawAnalysis)) {
+        if (!hostFolds.has(id)) styleFolds.add(id);
+      }
+    }
+    const suggestedFolds = new Set([...hostFolds, ...styleFolds]);
+    const atSuggested =
+      suggestedFolds.size === foldedControllers.size &&
+      [...suggestedFolds].every((id) => foldedControllers.has(id));
     return {
       onFoldAll: () => {
         markReaderFolds(allControllerIds, true);
+        foldAnchorRef.current = null;
         setFoldedControllers(new Set(allControllerIds));
       },
       onExpandAll: () => {
         markReaderFolds(allControllerIds, false);
+        foldAnchorRef.current = null;
         setFoldedControllers(new Set());
+      },
+      onResetFolds: () => {
+        readerOpenedRef.current = new Set();
+        styleDefaultFoldsRef.current = new Set(styleFolds);
+        foldAnchorRef.current = null;
+        setFoldedControllers(new Set(suggestedFolds));
       },
       foldAllDisabled: foldedControllers.size === allControllerIds.size,
       expandAllDisabled: foldedControllers.size === 0,
+      resetFoldsDisabled: atSuggested,
     };
-  }, [foldControlsAvailable, allControllerIds, foldedControllers, markReaderFolds]);
+  }, [
+    foldControlsAvailable,
+    allControllerIds,
+    rawAnalysis,
+    graphStyle,
+    foldedControllers,
+    markReaderFolds,
+  ]);
 
   const styleMenuOptions = React.useMemo(() => resolveStyleMenu(styleMenu), [styleMenu]);
 
@@ -2006,6 +2041,8 @@ function GraphViewerCanvas(
                 onExpandAll={foldAllProps.onExpandAll}
                 foldAllDisabled={foldAllProps.foldAllDisabled}
                 expandAllDisabled={foldAllProps.expandAllDisabled}
+                onResetFolds={foldAllProps.onResetFolds}
+                resetFoldsDisabled={foldAllProps.resetFoldsDisabled}
                 themeMode={showThemeToggle ? mode : undefined}
                 onThemeModeChange={showThemeToggle ? setMode : undefined}
                 rightOffset={detailOpen ? panelWidth : 0}
