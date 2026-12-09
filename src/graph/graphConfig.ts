@@ -94,8 +94,9 @@ export const DARK_PALETTE_COLORS: Record<string, string> = {
   "--color-warning": "#FFB86C",
 
   // The simple style's colours (SimpleStyle.css): the subject's thread, a
-  // plain arrow, a step whose model makes something, and the tones of a
-  // verdict and of a decision's branches, which follow the shared tone roles.
+  // plain arrow, a step whose model makes something, the tones of a verdict
+  // and of a decision's branches, which follow the shared tone roles, and its
+  // two shadows.
   "--simple-thread": "hsl(213 94% 68%)",
   "--simple-edge": "hsl(220 9% 52%)",
   "--simple-ai-accent": "var(--color-accent)",
@@ -105,6 +106,10 @@ export const DARK_PALETTE_COLORS: Record<string, string> = {
   "--simple-tone-caution": "var(--caution)",
   "--simple-tone-negative": "var(--negative)",
   "--simple-tone-neutral": "var(--neutral)",
+  // The key step's glow and the colour icons' faint shadow, so a host whose
+  // design casts no shadow maps them to `none`.
+  "--simple-focus-shadow": "0 2px 10px color-mix(in srgb, var(--simple-thread) 22%, transparent)",
+  "--simple-icon-shadow": "drop-shadow(0 0.5px 0.5px rgb(15 23 42 / 0.12))",
 
   // Controller-group palette (tinted borders/backgrounds per controller type)
   "--ctrl-sequence-border": "rgba(148, 163, 184, 0.25)",
@@ -188,8 +193,9 @@ export const LIGHT_PALETTE_COLORS: Record<string, string> = {
   "--color-warning": "#d97706",
 
   // The simple style's colours (SimpleStyle.css): the subject's thread, a
-  // plain arrow, a step whose model makes something, and the tones of a
-  // verdict and of a decision's branches, which follow the shared tone roles.
+  // plain arrow, a step whose model makes something, the tones of a verdict
+  // and of a decision's branches, which follow the shared tone roles, and its
+  // two shadows.
   "--simple-thread": "hsl(221 83% 53%)",
   "--simple-edge": "hsl(220 9% 62%)",
   "--simple-ai-accent": "var(--color-accent)",
@@ -199,6 +205,10 @@ export const LIGHT_PALETTE_COLORS: Record<string, string> = {
   "--simple-tone-caution": "var(--caution)",
   "--simple-tone-negative": "var(--negative)",
   "--simple-tone-neutral": "var(--neutral)",
+  // The key step's glow and the colour icons' faint shadow, so a host whose
+  // design casts no shadow maps them to `none`.
+  "--simple-focus-shadow": "0 2px 10px color-mix(in srgb, var(--simple-thread) 22%, transparent)",
+  "--simple-icon-shadow": "drop-shadow(0 0.5px 0.5px rgb(15 23 42 / 0.12))",
 
   // Controller-group palette
   "--ctrl-sequence-border": "rgba(71, 85, 105, 0.3)",

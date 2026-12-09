@@ -12,6 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { AiSparkle } from "@graph/react/styles/simple/simpleColorIcons";
+import { DARK_PALETTE_COLORS, LIGHT_PALETTE_COLORS } from "@graph/graphConfig";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 import { MEANING_METHOD_DIRS, projectStyle } from "@graph/styles/__tests__/styleTestUtils";
 
@@ -102,6 +103,40 @@ describe("the simple style's arrows", () => {
         expect(colour, `${edge.id}: ${colour}`).toMatch(/^var\(--/);
         expect(literalColours(colour), `${edge.id}: ${colour}`).toEqual([]);
       }
+    }
+  });
+});
+
+describe("the simple style's stylesheet", () => {
+  it("writes no literal colour, its shadows included", () => {
+    expect(literalColours(SIMPLE_CSS)).toEqual([]);
+  });
+
+  it("reads the key step's glow and the icons' shadow from the palette", () => {
+    const rule = (selector: string) =>
+      new RegExp(`${selector.replace(/[.[\]]/g, "\\$&")}\\s*\\{([^}]*)\\}`).exec(
+        withoutComments(SIMPLE_CSS),
+      )?.[1] ?? "";
+    expect(rule(".simple-step--focus-key")).toMatch(/box-shadow:\s*var\(--simple-focus-shadow\);/);
+    expect(withoutComments(SIMPLE_CSS)).toMatch(
+      /\.simple-color-icon,\s*\.simple-file-badge\s*\{\s*filter:\s*var\(--simple-icon-shadow\);\s*\}/,
+    );
+  });
+
+  it("reads every --simple-* variable from both palettes, unless it sets the variable itself", () => {
+    const source = withoutComments(SIMPLE_CSS);
+    const read = new Set([...source.matchAll(/var\((--simple-[\w-]+)/g)].map((match) => match[1]));
+    const setHere = new Set(
+      [...source.matchAll(/(--simple-[\w-]+)\s*:/g)].map((match) => match[1]),
+    );
+    const unmapped = [...read].filter(
+      (name) =>
+        !setHere.has(name) && !(name in DARK_PALETTE_COLORS && name in LIGHT_PALETTE_COLORS),
+    );
+    expect(unmapped).toEqual([]);
+    for (const name of ["--simple-focus-shadow", "--simple-icon-shadow"]) {
+      expect(DARK_PALETTE_COLORS[name], name).toBeDefined();
+      expect(LIGHT_PALETTE_COLORS[name], name).toBeDefined();
     }
   });
 });

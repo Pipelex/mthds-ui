@@ -139,14 +139,16 @@ A group (a sequence, a parallel or a batch) opens on a fresh drawing by an inter
 
 ### The colours a host maps
 
-The marks are coloured through CSS variables the viewer sets from its palette, so a host recolours them with `paletteColors` like any other colour of the graph, per theme:
+The marks are coloured, and their two shadows cast, through CSS variables the viewer sets from its palette, so a host recolours them with `paletteColors` like any other colour of the graph, per theme, and a host whose design casts no shadow maps the shadows to `none`:
 
-| Variable                                                                                             | What it colours                                         | Default                                                                  |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `--simple-thread`                                                                                    | The subject's thread: its arrows and the steps on it    | A blue, lighter in the dark theme                                        |
-| `--simple-edge`                                                                                      | Every other arrow                                       | A grey                                                                   |
-| `--simple-ai-accent`, `--simple-ai-border`, `--simple-ai-fill`                                       | A step that calls a model: its sparkle, border and fill | Mixed from `--color-accent`                                              |
-| `--simple-tone-positive`, `--simple-tone-caution`, `--simple-tone-negative`, `--simple-tone-neutral` | Outcome arrows and verdict chips by tone                | `var(--positive)`, `var(--caution)`, `var(--negative)`, `var(--neutral)` |
+| Variable                                                                                             | What it colours                                                        | Default                                                                  |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `--simple-thread`                                                                                    | The subject's thread: its arrows and the steps on it                   | A blue, lighter in the dark theme                                        |
+| `--simple-edge`                                                                                      | Every other arrow                                                      | A grey                                                                   |
+| `--simple-ai-accent`, `--simple-ai-border`, `--simple-ai-fill`                                       | A step that calls a model: its sparkle, border and fill                | Mixed from `--color-accent`                                              |
+| `--simple-tone-positive`, `--simple-tone-caution`, `--simple-tone-negative`, `--simple-tone-neutral` | Outcome arrows and verdict chips by tone                               | `var(--positive)`, `var(--caution)`, `var(--negative)`, `var(--neutral)` |
+| `--simple-focus-shadow`                                                                              | The glow around a key step                                             | A soft shadow in the thread's colour                                     |
+| `--simple-icon-shadow`                                                                               | The faint shadow under the colour icons and file badges, as a `filter` | `drop-shadow(…)` in a translucent slate                                  |
 
 No colour of these roles is written as a literal: the AI sparkle is drawn in `currentColor`, which its stylesheet sets to `--simple-ai-accent`, and the arrows, their heads and their labels name a variable alone. The file and intent icons are the exception, being Fluent's full-colour set by design. `src/graph/react/__tests__/simplePalette.test.ts` looks for literal colours where the style draws a role, an SVG fill, a gradient stop or a `var(--x, #hex)` fallback alike.
 
