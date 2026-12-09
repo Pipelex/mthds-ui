@@ -6,7 +6,8 @@ import React from "react";
 
 import type { ChoiceOptionWords } from "@graph/types";
 import { isOutcomeTone } from "@graph/types";
-import type { FileFormat, PipeTask } from "@graph/styles/simple/vocabularies";
+import type { FileFormat, IntentWord, PipeTask } from "@graph/styles/simple/vocabularies";
+import { hasIntentIcon } from "@graph/styles/simple/vocabularies";
 import type { MetricKind } from "@graph/styles/simple/meaning";
 import { ICON_PX } from "@graph/styles/simple/simpleMarks";
 import { ColorIcon } from "./simpleColorIcons";
@@ -300,7 +301,7 @@ export function FileBadges({ formats, size }: { formats: readonly FileFormat[]; 
 
 // ─── Intent and task icons ──────────────────────────────────────────────────
 
-const INTENT_ICONS: Record<string, { label: string; icon: FluentColorIconName }> = {
+const INTENT_ICONS: Record<IntentWord, { label: string; icon: FluentColorIconName }> = {
   photo: { label: "a photo", icon: "camera" },
   scan: { label: "a scan", icon: "scan_type" },
   screenshot: { label: "a screenshot", icon: "content_view" },
@@ -314,10 +315,14 @@ const INTENT_ICONS: Record<string, { label: string; icon: FluentColorIconName }>
   quantity: { label: "a quantity", icon: "data_bar_vertical_ascending" },
 };
 
-/** The icon of a value's intent, or nothing for an intent without one. */
+/**
+ * The icon of a value's intent, or nothing for an intent without one. The
+ * word is the author's, so it is checked against the vocabulary before it is
+ * looked up: a word such as `constructor` must not reach an object's prototype.
+ */
 export function IntentIcon({ intent, size = 18 }: { intent: string | null; size?: number }) {
-  const look = intent ? INTENT_ICONS[intent] : undefined;
-  if (!look) return null;
+  if (!hasIntentIcon(intent)) return null;
+  const look = INTENT_ICONS[intent];
   return <ColorIcon name={look.icon} size={size} label={look.label} />;
 }
 

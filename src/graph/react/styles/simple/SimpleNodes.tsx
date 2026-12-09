@@ -37,6 +37,7 @@ import {
 import { NodeValidationBadge, validationRingClass } from "@graph/react/nodes/NodeValidationBadge";
 import type { JunctionMarks } from "@graph/styles/simple/junctions";
 import type { StageBandMarks } from "@graph/styles/simple/stageBands";
+import { hasIntentIcon } from "@graph/styles/simple/vocabularies";
 
 const EXPAND_ICON = (
   <Icon size={12}>
@@ -290,9 +291,9 @@ export function SimpleTerminalNode({ data, sourcePosition, targetPosition }: Sim
         )}
         <DocumentShape className="simple-terminal-shape" />
         <div className="simple-terminal-text">
-          {marks && (marks.fileFormats || marks.intent) && (
+          {marks && (marks.fileFormats || hasIntentIcon(marks.intent)) && (
             <span className="simple-terminal-icons">
-              {marks.intent && (
+              {hasIntentIcon(marks.intent) && (
                 <IntentIcon
                   intent={marks.intent}
                   size={marks.weight === "primary" ? ICON_PX.primaryIntent : ICON_PX.terminalIntent}
@@ -427,7 +428,6 @@ export const simpleNodeTypes = {
   [NODE_TYPE_SIMPLE_FRAME]: SimpleFrameNode,
 };
 
-/** A field name in words: `fit_score` → "fit score". */
 /** How a metric's tooltip names the kind of number it holds. */
 const METRIC_KIND_WORDS: Record<MetricKind, string | null> = {
   rating: "a rating",

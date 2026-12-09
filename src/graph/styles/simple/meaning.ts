@@ -60,6 +60,18 @@ const guessed = <T>(value: T, rule: string): Sourced<T> => ({
   source: { from: "guess", rule },
 });
 
+/**
+ * A record's own entry under a key the author wrote (an outcome, a slot, a
+ * field), or undefined. A plain lookup would reach the object's prototype, so
+ * an outcome named `constructor` would read as a function.
+ */
+export function ownEntry<T>(
+  record: Readonly<Record<string, T>> | null | undefined,
+  key: string,
+): T | undefined {
+  return record && Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
 // ─── The vocabularies the model answers in ───────────────────────────────────
 
 export type InputRole = RoleWord;
@@ -335,9 +347,41 @@ function fieldSchema(
   const properties = concept?.json_schema?.properties;
   const schema =
     properties && typeof properties === "object"
-      ? (properties as Record<string, unknown>)[field]
+      ? ownEntry(properties as Record<string, unknown>, field)
       : undefined;
-  return schema && typeof schema === "object" ? schema : {};
+  return schema && typeof schema === "object"
+    ? nonNullBranch(schema as Record<string, unknown>)
+    : {};
+}
+
+/**
+ * The schema of a field's value when it is present. An optional field is
+ * declared as either its value or null (`anyOf: [{type: integer}, {type:
+ * null}]`, or `type: ["integer", "null"]`), the runtime's shape for one, and
+ * its kind of number and its bounds are those of the non-null branch. A field
+ * that may be one of several non-null shapes says no one kind, so it is read
+ * as it stands.
+ */
+function nonNullBranch(schema: Record<string, unknown>): {
+  type?: unknown;
+  minimum?: unknown;
+  maximum?: unknown;
+} {
+  const isNull = (branch: unknown) =>
+    typeof branch === "object" && branch !== null && (branch as { type?: unknown }).type === "null";
+  for (const key of ["anyOf", "oneOf"] as const) {
+    const branches = schema[key];
+    if (!Array.isArray(branches)) continue;
+    const present = branches.filter((branch) => !isNull(branch));
+    if (present.length === 1 && typeof present[0] === "object" && present[0] !== null) {
+      return nonNullBranch(present[0] as Record<string, unknown>);
+    }
+  }
+  if (Array.isArray(schema.type)) {
+    const types = schema.type.filter((type) => type !== "null");
+    if (types.length === 1) return { ...schema, type: types[0] };
+  }
+  return schema;
 }
 
 /** A rating's scale, when its field declares both bounds. */
@@ -356,8 +400,7 @@ function metricFact(concept: ConceptInfo | null, field: string): MetricFact {
 
 /** What one structure field of a concept states, when it states anything. */
 function fieldFacts(concept: ConceptInfo | null, field: string): ConceptFieldFacts | undefined {
-  const fields = concept?.fields;
-  return fields && Object.hasOwn(fields, field) ? fields[field] : undefined;
+  return ownEntry(concept?.fields, field);
 }
 
 /** The fields of a concept whose hint `key` is one of `words`, in declaration order. */
@@ -405,6 +448,38 @@ const WORKING_NATIVES = ["Page", "TextAndImages", "SearchResult", "Html", "JSON"
 
 // ─── Titles ──────────────────────────────────────────────────────────────────
 
+/** The words a sentence does not end after, though a full stop follows them, in lower case. */
+const ABBREVIATIONS: ReadonlySet<string> = new Set([
+  "vs",
+  "e.g",
+  "i.e",
+  "etc",
+  "dr",
+  "mr",
+  "mrs",
+  "ms",
+  "st",
+  "no",
+]);
+
+/**
+ * A description's first sentence: up to the first `.`, `!` or `?` that a space
+ * and an upper-case letter follow, a full stop after a common abbreviation
+ * ("vs.", "e.g.", "Dr.") not counting, so "Score the CV vs. the job." stays whole.
+ */
+export function firstSentence(text: string): string {
+  const end = /[.!?](?=\s+\p{Lu})/gu;
+  for (let match = end.exec(text); match; match = end.exec(text)) {
+    if (match[0] === ".") {
+      const word = /(\S+)$/.exec(text.slice(0, match.index))?.[1] ?? "";
+      const bare = word.replace(/^[^\p{L}]+/u, "").toLowerCase();
+      if (ABBREVIATIONS.has(bare)) continue;
+    }
+    return text.slice(0, match.index + 1);
+  }
+  return text;
+}
+
 /**
  * A step's title: its `activity`, else the first sentence of its description,
  * else its code in words. Neither is rewritten: a title is the author's words,
@@ -418,8 +493,7 @@ export function stepTitle(
   if (activity && activity.trim() !== "") return { text: activity.trim(), source: "activity" };
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
-    const firstSentence = description.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, "");
-    return { text: firstSentence, source: "description" };
+    return { text: firstSentence(description.trim()).replace(/[.]$/, ""), source: "description" };
   }
   return { text: sentenceCase(humanizeIdentifier(node.pipe_code ?? node.id)), source: "code" };
 }
@@ -542,10 +616,13 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const inputs: InputMeaning[] = [];
   const rootInputs = root?.io.inputs ?? [];
   const fileInputNames = rootInputs
-    .filter((item) => isFileValuedOutput(rootPipe?.inputs[item.name] ?? null, ctx.lookup) === true)
+    .filter(
+      (item) =>
+        isFileValuedOutput(ownEntry(rootPipe?.inputs, item.name) ?? null, ctx.lookup) === true,
+    )
     .map((item) => item.name);
   for (const [index, item] of rootInputs.entries()) {
-    const slot: StuffSpecInfo | undefined = rootPipe?.inputs[item.name];
+    const slot: StuffSpecInfo | undefined = ownEntry(rootPipe?.inputs, item.name);
     const concept = fullConcept(ctx, slot?.concept);
     const slotRole = hintedRole(slot);
     const role: Sourced<InputRole> = slotRole
@@ -758,7 +835,10 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       outcomes:
         pipe?.type === "PipeCondition"
           ? Object.fromEntries(
-              Object.keys(pipe.outcome_map).map((key) => [key, pipe.outcome_words?.[key] ?? {}]),
+              Object.keys(pipe.outcome_map).map((key) => [
+                key,
+                ownEntry(pipe.outcome_words, key) ?? {},
+              ]),
             )
           : {},
       defaultOutcome: pipe?.type === "PipeCondition" ? (pipe.default_outcome_words ?? null) : null,
@@ -798,12 +878,19 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   pairWritingWithLayout(ctx, steps, mainOutputDigests);
 
   // ── A batch with no words of its own is titled by the step it runs for each item ──
-  for (const step of Object.values(steps)) {
-    if (step.pipeType !== "PipeBatch") continue;
-    if (step.title.source === "activity") continue;
+  // Deepest first: a batch whose branch is itself a batch takes that batch's
+  // title once it has been resolved, never the description it started with.
+  const batchTitled = new Set<string>();
+  const titleBatch = (step: StepMeaning): void => {
+    if (batchTitled.has(step.nodeId)) return;
+    batchTitled.add(step.nodeId);
+    if (step.title.source === "activity") return;
     const branch = (ctx.children.get(step.nodeId) ?? []).map((id) => steps[id]).find(Boolean);
-    if (branch) step.title = { ...branch.title };
-  }
+    if (!branch) return;
+    if (branch.pipeType === "PipeBatch") titleBatch(branch);
+    step.title = { ...branch.title };
+  };
+  for (const step of Object.values(steps)) if (step.pipeType === "PipeBatch") titleBatch(step);
 
   // ── The groups, top down, so a group knows whether its parent opens ──
   const groups: Record<string, GroupMeaning> = {};
@@ -923,12 +1010,12 @@ function routedVerdict(
   const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(pipe.expression);
   if (!match) return null;
   const [, inputName, field] = match;
-  const concept = fullConcept(ctx, pipe.inputs[inputName]?.concept);
+  const concept = fullConcept(ctx, ownEntry(pipe.inputs, inputName)?.concept);
   if (!concept || fieldFacts(concept, field)?.hints?.part !== "verdict") return null;
   const properties = concept.json_schema?.properties as
     | Record<string, { description?: unknown }>
     | undefined;
-  const description = properties?.[field]?.description;
+  const description = ownEntry(properties, field)?.description;
   return {
     inputName,
     field,

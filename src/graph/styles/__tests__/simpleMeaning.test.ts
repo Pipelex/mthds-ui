@@ -7,12 +7,14 @@ import type { GraphSpec } from "@graph/types";
 import {
   authorSpellings,
   buildMethodMeaning,
+  firstSentence,
   spellAsAuthor,
   questionOf,
   type MethodMeaning,
   type StepMeaning,
 } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
+import { reviewSpec } from "@graph/react/viewer/__stories__/styleReviewFixtures";
 
 // The simple style's meaning model,
 // rule by rule on small specs, then each of the five meaning methods against what the
@@ -84,6 +86,71 @@ prompt = "@z"
     expect(step(meaning, "b").title).toEqual({ text: "Writing a y", source: "activity" });
     expect(step(meaning, "c").title).toEqual({ text: "Checks the y", source: "description" });
     expect(step(meaning, "write_d").title).toEqual({ text: "Write d", source: "code" });
+  });
+
+  it.each([
+    ["Score the CV vs. the job.", "Score the CV vs. the job."],
+    ["Reads the forms, e.g. the claim. Then files them.", "Reads the forms, e.g. the claim."],
+    ["Checks i.e. the totals. Then more.", "Checks i.e. the totals."],
+    ["Sends it to Dr. Smith. Then waits.", "Sends it to Dr. Smith."],
+    ["Lists apples, pears, etc. and nothing else.", "Lists apples, pears, etc. and nothing else."],
+    ["Files form No. 7 today. Then rests.", "Files form No. 7 today."],
+    ["Stops here. then goes on.", "Stops here. then goes on."],
+    ["Asks why? Then answers.", "Asks why?"],
+    ["Checks the y.\n\nThen more.", "Checks the y."],
+  ])("keeps %j to its first sentence, %j", (text, sentence) => {
+    expect(firstSentence(text)).toBe(sentence);
+  });
+
+  it("titles a step by a first sentence that runs past an abbreviation", () => {
+    const spec = specOf(`
+domain = "t"
+main_pipe = "score"
+[pipe.score]
+type = "PipeLLM"
+description = "Score the CV vs. the job. Then explain."
+inputs = { cv = "Text" }
+output = "Text"
+prompt = "@cv"
+`);
+    expect(step(buildMethodMeaning(spec), "score").title).toEqual({
+      text: "Score the CV vs. the job",
+      source: "description",
+    });
+  });
+
+  it("titles nested batches with no words of their own by the step they run, deepest first", () => {
+    const spec = specOf(`
+domain = "t"
+main_pipe = "every_book"
+[pipe.every_book]
+type = "PipeBatch"
+description = "Outer batch's own sentence"
+inputs = { books = "Text[]" }
+output = "Text[]"
+branch_pipe_code = "every_page"
+input_list_name = "books"
+input_item_name = "book"
+[pipe.every_page]
+type = "PipeBatch"
+description = "Inner batch's own sentence"
+inputs = { book = "Text" }
+output = "Text[]"
+branch_pipe_code = "read_page"
+input_list_name = "book"
+input_item_name = "page"
+[pipe.read_page]
+type = "PipeLLM"
+description = "Reads a page"
+activity = "Reading a page"
+inputs = { page = "Text" }
+output = "Text"
+prompt = "@page"
+`);
+    const meaning = buildMethodMeaning(spec);
+    const reading = { text: "Reading a page", source: "activity" };
+    expect(step(meaning, "every_page").title).toEqual(reading);
+    expect(step(meaning, "every_book").title).toEqual(reading);
   });
 });
 
@@ -662,6 +729,51 @@ prompt = "Measure @note"
       distance: "number",
       ratio: "number",
     });
+  });
+
+  it("reads an optional field's kind and bounds off the branch that is not null", () => {
+    // The runtime's schema for an optional field: its value or null.
+    const spec = specOf(`
+domain = "kinds"
+main_pipe = "measure"
+[concept.Measures]
+description = "Two numbers"
+[concept.Measures.structure]
+stars     = { type = "integer", description = "Stars", hints = { intent = "rating", part = "metric" } }
+headcount = { type = "integer", description = "People", hints = { part = "metric" } }
+[pipe.measure]
+type = "PipeLLM"
+description = "Measure"
+inputs = { note = "Text" }
+output = "Measures"
+prompt = "Measure @note"
+`);
+    const concept = spec.concept_registry?.["kinds.Measures"];
+    if (!concept?.json_schema) throw new Error("no schema for the concept");
+    concept.json_schema = {
+      ...concept.json_schema,
+      properties: {
+        stars: {
+          anyOf: [{ type: "integer", minimum: 1, maximum: 5 }, { type: "null" }],
+          default: null,
+        },
+        headcount: { type: ["integer", "null"], default: null },
+      },
+    };
+    const metrics = step(buildMethodMeaning(spec), "measure").metrics;
+    expect(metrics).toEqual([
+      { field: "stars", kind: "rating", scale: { min: 1, max: 5 } },
+      { field: "headcount", kind: "count", scale: null },
+    ]);
+  });
+
+  it("reads the same kind of number in a run's graph as in the static one", () => {
+    const kindOf = (spec: GraphSpec) =>
+      step(buildMethodMeaning(spec), "assess_impact").metrics.find(
+        (metric) => metric.field === "users_affected",
+      )?.kind;
+    expect(kindOf(reviewSpec("BUG_REPORT_TRIAGE", "static"))).toBe("count");
+    expect(kindOf(reviewSpec("BUG_REPORT_TRIAGE", "dry"))).toBe("count");
   });
 
   it("reads the corpus's metrics as their kinds", () => {

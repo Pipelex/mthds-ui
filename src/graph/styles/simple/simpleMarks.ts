@@ -25,7 +25,8 @@ import type {
   VerdictMeaning,
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabularies";
-import { authorSpellings, spellAsAuthor } from "./meaning";
+import { hasIntentIcon } from "./vocabularies";
+import { authorSpellings, ownEntry, spellAsAuthor } from "./meaning";
 import type { MetricFact } from "./meaning";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
@@ -149,13 +150,28 @@ export function fieldWords(field: string): string {
   return field.replaceAll("_", " ");
 }
 
-/** The step a folded batch is drawn as speaks for its branch's single step. */
+/**
+ * The meaning a drawn step box speaks with. A batch drawn as one step, folded
+ * or as the single step of its branch marked "for each", is worded by the
+ * batch's own `activity` when the author wrote one, which words the whole
+ * batch (MTHDS, "What a Run Shows"), and otherwise by the inner step's words;
+ * the other marks are the inner step's.
+ */
 function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
   const step = meaning.steps[id];
   if (!step) return null;
-  if (step.pipeType !== "PipeBatch") return step;
+  if (step.pipeType !== "PipeBatch") {
+    const parent = spec.edges.find(
+      (edge) => edge.kind === "contains" && edge.target === id,
+    )?.source;
+    const batch = parent ? meaning.steps[parent] : undefined;
+    return batch?.pipeType === "PipeBatch" && batch.title.source === "activity"
+      ? { ...step, title: batch.title }
+      : step;
+  }
   const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
   const inner = branch ? meaning.steps[branch] : undefined;
+  // A batch with no activity already carries its branch's title (`buildMethodMeaning`).
   return inner && !inner.isGroup ? { ...inner, nodeId: id, title: step.title } : step;
 }
 
@@ -298,7 +314,9 @@ export function applySimpleMarks(args: {
     nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),
   );
   // A decision's arrow answers its question, labelled with the verdict's
-  // option, once: a branch with several first steps gets one label, on its first arrow.
+  // option, once per branch: a branch with several first steps gets one label,
+  // on its first arrow. A branch is known by the outcomes it is taken on, never
+  // by its label, which two branches' options could share.
   const labelled = new Set<string>();
   const kept = args.edges.flatMap((edge): GraphEdge[] => {
     if (absorbed.get(edge.target) === edge.source) return [];
@@ -313,7 +331,7 @@ export function applySimpleMarks(args: {
         next.label = answer;
         next.labelSize = simpleEdgeLabelSize(answer);
       }
-      const key = `${edge.source}\u0000${String(next.label)}`;
+      const key = `${edge.source}\u0000${branchKey(edge) ?? `label:${String(next.label)}`}`;
       if (next.label !== undefined && labelled.has(key)) {
         delete next.label;
         delete next.labelSize;
@@ -336,7 +354,15 @@ export function applySimpleMarks(args: {
       if (next.labelStyle) next.labelStyle = { ...next.labelStyle, fill: stroke };
       return next;
     }
-    if (onThreadById.get(edge.source) && onThreadById.get(edge.target)) {
+    // On the thread when it carries a value derived from the subject: its ends
+    // being on the thread is not enough, since a folded group on the thread can
+    // also hand out a value an unrelated inner step wrote.
+    const carries = edge.carries ?? [];
+    const threaded =
+      carries.length > 0
+        ? carries.some((digest) => meaning.thread.has(digest))
+        : onThreadById.get(edge.source) === true && onThreadById.get(edge.target) === true;
+    if (threaded) {
       next.style = { ...edge.style, stroke: THREAD_STROKE, strokeWidth: 2.25 };
       next.markerEnd =
         typeof edge.markerEnd === "object"
@@ -350,6 +376,20 @@ export function applySimpleMarks(args: {
 }
 
 /**
+ * The branch a decision's arrow is taken on, as a key: its outcomes, in a
+ * stable order, the default outcome included; null for an arrow that names none.
+ */
+function branchKey(edge: GraphEdge): string | null {
+  const outcomes = edge.outcomes ?? [];
+  if (outcomes.length === 0) return null;
+  // The default outcome is the empty key, and every named one starts with `=`.
+  return outcomes
+    .map((key) => (key === null ? "" : `=${key}`))
+    .sort()
+    .join("\u0000");
+}
+
+/**
  * The words a decision's arrow answers its question with: the verdict
  * option it is taken on, when the condition routes on a verdict and every
  * outcome the arrow carries is one option; null otherwise.
@@ -359,7 +399,7 @@ function answerLabel(meaning: MethodMeaning, edge: GraphEdge): string | null {
   const keys = edge.outcomes ?? [];
   if (!decision?.question || keys.length === 0) return null;
   const labels = keys.map((key) => {
-    const option = key === null ? undefined : decision.answers[key];
+    const option = key === null ? undefined : ownEntry(decision.answers, key);
     return option ? (option.label ?? sentenceCase(humanizeIdentifier(option.value))) : null;
   });
   return labels.every((label) => label !== null) ? [...new Set(labels)].join(" or ") : null;
@@ -377,7 +417,7 @@ function arrowTone(meaning: MethodMeaning, edge: GraphEdge): OutcomeTone | null 
   const tones = keys.map((key) =>
     key === null
       ? (decision.defaultOutcome?.tone ?? null)
-      : (decision.outcomes[key]?.tone ?? decision.answers[key]?.tone ?? null),
+      : (ownEntry(decision.outcomes, key)?.tone ?? ownEntry(decision.answers, key)?.tone ?? null),
   );
   const first = tones[0];
   return isOutcomeTone(first) && tones.every((tone) => tone === first) ? first : null;
@@ -532,7 +572,7 @@ function terminalLayoutSize(
 ): { width: number; height: number } {
   const base = simpleTerminalSize(title, hasSubtitle);
   const iconPx = marks.weight === "primary" ? ICON_PX.primaryFile : ICON_PX.terminalFile;
-  const icons = marks.fileFormats || marks.intent ? iconPx + ICON_ROW_GAP_PX : 0;
+  const icons = marks.fileFormats || hasIntentIcon(marks.intent) ? iconPx + ICON_ROW_GAP_PX : 0;
   if (marks.weight === "primary") {
     return { width: base.width + 40, height: base.height + 18 + icons };
   }

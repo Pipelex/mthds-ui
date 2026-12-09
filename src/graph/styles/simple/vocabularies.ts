@@ -36,6 +36,16 @@ export const INTENT_WORDS = [
 ] as const;
 export type IntentWord = (typeof INTENT_WORDS)[number];
 
+/**
+ * Whether a value's intent is one the style draws an icon for: every standard
+ * word has one, and any other word an author writes has none, so it is kept in
+ * the model but takes no icon row. The layout and the terminal's component both
+ * ask this, so a box never reserves a row its icon does not fill.
+ */
+export function hasIntentIcon(intent: string | null | undefined): intent is IntentWord {
+  return inVocabulary(INTENT_WORDS, intent);
+}
+
 /** The `part` words: what part of its record a structure field is. */
 export const PART_WORDS = [
   "title",

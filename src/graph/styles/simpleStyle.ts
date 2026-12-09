@@ -1011,7 +1011,9 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
    * What a step box says: its `activity`, else its description. A batch is
    * worded by its own `activity` when it states one, which words the whole
    * batch (MTHDS, "What a Run Shows"): on its folded step, and on the one step
-   * of its branch it is drawn as; without one, either reads as its branch. A
+   * of its branch it is drawn as; without one, either reads as its branch. The
+   * marks pass words the box again from the meaning model by the same rule
+   * (`speakingStep` in `simple/simpleMarks.ts`), so the two agree. A
    * binding step, drawn only when it failed, names the field it was picking,
    * the last segment of its path, since its description is the runtime's own
    * sentence about names.
