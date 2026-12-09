@@ -5,6 +5,7 @@ import {
   useEdgesState,
   Background,
   BackgroundVariant,
+  getViewportForBounds,
   type ReactFlowProps,
 } from "@xyflow/react";
 
@@ -96,6 +97,7 @@ import {
 } from "./graphFailure";
 import { GraphErrorState, GraphFailureBoundary, GraphRelayoutFailure } from "./GraphErrorState";
 import { GraphToolbar } from "./GraphToolbar";
+import { FIT_PADDING, fitPadding, toolbarClearance, type FitPadding } from "./fitPadding";
 import { StillFit } from "./StillFit";
 import { STILL_PLACEHOLDER_HEIGHT_PX } from "./stillViewport";
 import { controllerNodeTypes } from "../nodes/controller/ControllerGroupNode";
@@ -262,6 +264,28 @@ function isInsideGroup(id: string, groupId: string, childToCtrl: Record<string, 
     current = childToCtrl[current];
   }
   return false;
+}
+
+/** The canvas's zoom ceiling, ReactFlow's default, named so a fit computed here uses the same one. */
+const FLOW_MAX_ZOOM = 2;
+
+/**
+ * The padding of a fit in this viewer, with room for its toolbar on the side
+ * it covers, measured as the fit is made: the toolbar wraps onto more rows in
+ * a narrow canvas, so its size is read, never assumed (`fitPadding.ts`).
+ * `base` alone when no toolbar is drawn.
+ */
+function measuredFitPadding(
+  container: HTMLElement | null,
+  position: ToolbarPosition,
+  base: number = FIT_PADDING,
+): FitPadding {
+  const flow = container?.querySelector<HTMLElement>(".react-flow");
+  const toolbar = flow?.querySelector<HTMLElement>(".graph-toolbar-panel");
+  if (!flow || !toolbar) return base;
+  const flowBox = flow.getBoundingClientRect();
+  const clearance = toolbarClearance(position, toolbar.getBoundingClientRect(), flowBox);
+  return fitPadding(clearance, { width: flowBox.width, height: flowBox.height }, base);
 }
 
 /**
@@ -1238,6 +1262,17 @@ function GraphViewerCanvas(
   // follows each layout would otherwise undo it a moment later.
   const interactiveRef = React.useRef(interactive);
   interactiveRef.current = interactive;
+  // Every fit the viewer makes leaves room for its toolbar, measured when the
+  // fit is made; the position is read through a ref, since fits run late.
+  const toolbarPositionRef = React.useRef<ToolbarPosition>(
+    resolveToolbarPosition(toolbarPositionProp, config.toolbarPosition),
+  );
+  toolbarPositionRef.current = resolveToolbarPosition(toolbarPositionProp, config.toolbarPosition);
+  const fitPaddingNow = React.useCallback(
+    (base: number = FIT_PADDING): FitPadding =>
+      measuredFitPadding(containerRef.current, toolbarPositionRef.current, base),
+    [],
+  );
   const expandedRef = React.useRef(expandedControllers);
   expandedRef.current = expandedControllers;
   const toggleCollapseRef = React.useRef(toggleCollapse);
@@ -1399,7 +1434,7 @@ function GraphViewerCanvas(
       void reactFlowRef.current?.fitView({
         nodes: [{ id: targetId }],
         duration: 500,
-        padding: 0.4,
+        padding: fitPaddingNow(0.4),
       });
       if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
       setNodes((nds) =>
@@ -1492,7 +1527,7 @@ function GraphViewerCanvas(
         setLayoutFailure(null);
         setTimeout(() => {
           if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-            void reactFlowRef.current.fitView({ padding: 0.1 });
+            void reactFlowRef.current.fitView({ padding: fitPaddingNow() });
           }
         }, 50);
       } catch (err) {
@@ -1690,7 +1725,7 @@ function GraphViewerCanvas(
         // Fit view after render, then apply zoom/pan overrides
         setTimeout(() => {
           if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-            void reactFlowRef.current.fitView({ padding: 0.1 });
+            void reactFlowRef.current.fitView({ padding: fitPaddingNow() });
             if (initialZoomRef.current !== undefined && initialZoomRef.current !== null) {
               void reactFlowRef.current.zoomTo(initialZoomRef.current);
             }
@@ -1881,11 +1916,24 @@ function GraphViewerCanvas(
         void instance.setViewport(next.viewport, move);
         return;
       }
-      if (request.drawing) void instance.fitBounds(request.drawing, { padding: 0.1, ...move });
-      else void instance.fitView({ padding: 0.1, ...move });
+      const padding = fitPaddingNow();
+      const flowBox = container?.querySelector(".react-flow")?.getBoundingClientRect();
+      if (request.drawing && flowBox) {
+        // `fitBounds` as ReactFlow computes it, with the toolbar's padding on
+        // its side, which `fitBounds`'s options do not take.
+        const next = getViewportForBounds(
+          request.drawing,
+          flowBox.width,
+          flowBox.height,
+          FOLD_VIEW_MIN_ZOOM,
+          FLOW_MAX_ZOOM,
+          padding,
+        );
+        void instance.setViewport(next, move);
+      } else void instance.fitView({ padding, ...move });
     });
     return () => cancelAnimationFrame(frame);
-  }, [foldViewRequest]);
+  }, [foldViewRequest, fitPaddingNow]);
 
   // Apply Layer 2 execution state when statusMap changes (reuses cached layout).
   // On mount, statusMap is applied inline by the graphspec build effect above.
@@ -2006,11 +2054,11 @@ function GraphViewerCanvas(
       void flow.fitView({
         nodes: [{ id: nodeId }],
         duration: 400,
-        padding: 0.4,
+        padding: fitPaddingNow(0.4),
         maxZoom: flow.getZoom(),
       });
     },
-    [onNodeClick],
+    [onNodeClick, fitPaddingNow],
   );
 
   const onInit = React.useCallback(
@@ -2036,7 +2084,7 @@ function GraphViewerCanvas(
       return;
     }
     const timer = setTimeout(() => {
-      void reactFlowRef.current?.fitView({ padding: 0.1 });
+      void reactFlowRef.current?.fitView({ padding: fitPaddingNow() });
     }, 50);
     return () => clearTimeout(timer);
   }, [interactive]);
@@ -2117,6 +2165,19 @@ function GraphViewerCanvas(
     toolbarPositionProp,
     config.toolbarPosition,
   );
+
+  // The fit ReactFlow makes when the nodes first appear takes its options from
+  // a prop, read before any of the viewer's own fits: the toolbar's room is
+  // measured once it is laid out, before the browser paints.
+  const [initialFitOptions, setInitialFitOptions] = React.useState<{ padding: FitPadding }>({
+    padding: FIT_PADDING,
+  });
+  React.useLayoutEffect(() => {
+    const padding = fitPaddingNow();
+    setInitialFitOptions((current) =>
+      JSON.stringify(current.padding) === JSON.stringify(padding) ? current : { padding },
+    );
+  }, [fitPaddingNow, interactive, hideToolbar, effectiveToolbarPosition]);
 
   // ─── Fold-all / Expand-all toolbar wiring ────────────────────────────
   // Use the RAW analysis (pre-fold) so we can refold already-folded controllers.
@@ -2231,12 +2292,13 @@ function GraphViewerCanvas(
             onPaneClick={interactive ? handlePaneClick : undefined}
             onInit={onInit}
             fitView={interactive}
-            fitViewOptions={{ padding: 0.1 }}
+            fitViewOptions={initialFitOptions}
             defaultEdgeOptions={{ type: edgeType }}
             panOnScroll={interactive}
             // A still drawing wider than its container is scaled down to fit it,
             // as far as it takes (`StillFit`).
             minZoom={interactive ? FOLD_VIEW_MIN_ZOOM : 0.01}
+            maxZoom={FLOW_MAX_ZOOM}
             proOptions={{ hideAttribution: true }}
             // Disable pan-on-space: the default Space activation key attaches a
             // window-level keydown handler that can swallow spacebar input in
@@ -2285,7 +2347,7 @@ function GraphViewerCanvas(
                   void reactFlowRef.current?.zoomOut();
                 }}
                 onFitView={() => {
-                  void reactFlowRef.current?.fitView({ padding: 0.1 });
+                  void reactFlowRef.current?.fitView({ padding: fitPaddingNow() });
                 }}
                 onFoldAll={foldAllProps.onFoldAll}
                 onExpandAll={foldAllProps.onExpandAll}

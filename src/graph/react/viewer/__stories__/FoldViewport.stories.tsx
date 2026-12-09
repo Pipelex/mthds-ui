@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { GraphViewer } from "../GraphViewer";
 import {
+  STATIC_CLAIM_TRIAGE,
   STATIC_CV_BATCH_SCREENING,
   STATIC_CV_SCREENING,
   STATIC_WIDE_PARALLEL,
@@ -313,5 +314,59 @@ export const FoldAllReframesWholeChart: Story = {
     );
     await waitForSettledView(canvasElement);
     await expectWholeChartInView(canvasElement);
+  },
+};
+
+/**
+ * Every node of the drawing lies below the toolbar, which covers the top of
+ * the canvas: the fit left room for it (`fitPadding.ts`).
+ */
+async function expectDrawingClearOfToolbar(canvasElement: HTMLElement): Promise<void> {
+  const toolbar = canvasElement.querySelector<HTMLElement>(".graph-toolbar-panel");
+  if (!toolbar) throw new Error("no toolbar");
+  const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+  const nodes = Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"));
+  await expect(nodes.length).toBeGreaterThan(0);
+  for (const node of nodes) {
+    await expect(node.getBoundingClientRect().top).toBeGreaterThanOrEqual(toolbarBottom);
+  }
+  await expectWholeChartInView(canvasElement);
+}
+
+/**
+ * A short canvas, as an inline explorer draws one about 300 pixels tall: the
+ * first fit, fold-all, expand-all and "Back to the suggested folds" each fit
+ * the drawing below the toolbar, so no step and no stage band's label sits
+ * under its buttons.
+ */
+export const ToolbarClearsDrawingInShortCanvas: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ width: "100%", height: 300, position: "relative" }}>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    graph: { graphSpec: STATIC_CLAIM_TRIAGE },
+    graphStyle: "simple",
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await waitForSettledView(canvasElement);
+    await expectDrawingClearOfToolbar(canvasElement);
+    const canvas = within(canvasElement);
+
+    for (const label of [
+      "Fold all controllers",
+      /^Expand all controllers/,
+      /^Back to the suggested folds/,
+    ]) {
+      const button = canvas.getByLabelText(label);
+      if ((button as HTMLButtonElement).disabled) continue;
+      await userEvent.click(button);
+      await waitForSettledView(canvasElement);
+      await expectDrawingClearOfToolbar(canvasElement);
+    }
   },
 };
