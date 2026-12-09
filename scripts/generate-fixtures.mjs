@@ -309,6 +309,21 @@ function needsDocGenPlugin(pipelineDir) {
   );
 }
 
+/** Whether a fixture runs through the stock pipelex, the one `PIPELEX_BIN` and `PIPELEX_PYTHON` name. */
+function runsOnStockPipelex(pipelineDir) {
+  return !needsDocGenPlugin(pipelineDir);
+}
+
+/**
+ * Whether this invocation re-sources the corpus entries' contracts, which go
+ * through the stock interpreter (`writeFormFixture`): a full run that writes
+ * them, never a partial one, a `--from-disk` one, a `--check` or a LIVE pass.
+ */
+function regeneratesCorpusContracts() {
+  if (FROM_DISK || PARTIAL) return false;
+  return CONTRACTS_ONLY || (!CHECK && !LIVE);
+}
+
 /** The pipelex CLI and interpreter a fixture runs through. */
 function pipelexFor(pipelineDir) {
   if (!needsDocGenPlugin(pipelineDir)) return { bin: PIPELEX_BIN, python: PIPELEX_PYTHON };
@@ -831,8 +846,11 @@ async function main() {
     // rather than re-sourcing them through pipelex.
     if (!FROM_DISK) {
       // The interpreter, not the CLI: this whole branch runs through
-      // `dumpViews`, which never invokes `pipelex`.
-      assertPipelexPythonAvailable();
+      // `dumpViews`, which never invokes `pipelex`. The stock one only when a
+      // selected pipeline or a corpus entry is dumped through it.
+      if (selected.some(runsOnStockPipelex) || regeneratesCorpusContracts()) {
+        assertPipelexPythonAvailable();
+      }
       assertDocGenPipelexAvailable(selected, { cli: false, python: true });
       for (const pipelineDir of selected) {
         process.stdout.write(`  ${pipelineDir} ... `);
@@ -871,14 +889,20 @@ async function main() {
       `${CHECK ? " [check — no files written]" : ""}` +
       `${FROM_DISK ? " [from disk]" : ""}`,
   );
-  // Pure-disk flows (--from-disk, or --missing with nothing missing) never
-  // invoke pipelex, so only require the CLI when something will be generated.
-  if (toProcess.length > 0) {
+  // Each executable is demanded only when this selection, in this mode, will
+  // invoke it: the stock CLI when a selected pipeline runs on the stock
+  // pipelex, the document generation one when a selected pipeline prints a
+  // Word, Excel or PowerPoint file. Pure-disk flows (--from-disk, or --missing
+  // with nothing missing) invoke neither.
+  const stockRuns = toProcess.filter(runsOnStockPipelex);
+  if (stockRuns.length > 0) {
     assertPipelexCliAvailable();
-    assertDocGenPipelexAvailable(toProcess, { cli: true, python: !CHECK && !LIVE });
     console.log(`  using pipelex CLI: ${path.relative(REPO, PIPELEX_BIN)}`);
+  }
+  if (toProcess.length > 0) {
+    assertDocGenPipelexAvailable(toProcess, { cli: true, python: !CHECK && !LIVE });
     if (toProcess.some(needsDocGenPlugin)) {
-      console.log(`  and for Word, Excel and PowerPoint steps: ${PIPELEX_DOCGEN_BIN}`);
+      console.log(`  for Word, Excel and PowerPoint steps: ${PIPELEX_DOCGEN_BIN}`);
     }
   }
   // A DRY pass also refreshes the contracts, and those go through the venv
@@ -888,7 +912,9 @@ async function main() {
   // `!CHECK` included: --check writes nothing, so it never reaches the
   // interpreter, and a guard that outruns the call it protects turns a
   // validate-only smoke test into one that needs a sibling venv it will not use.
-  if (toProcess.length > 0 && !CHECK && !LIVE) {
+  // The stock interpreter dumps the stock pipelines' contracts, and the
+  // corpus entries' when this run re-sources them (`regeneratesCorpusContracts`).
+  if ((stockRuns.length > 0 && !CHECK && !LIVE) || regeneratesCorpusContracts()) {
     assertPipelexPythonAvailable();
   }
 
