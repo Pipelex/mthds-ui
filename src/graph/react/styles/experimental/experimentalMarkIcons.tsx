@@ -7,6 +7,7 @@ import React from "react";
 import type { ChoiceOptionWords } from "@graph/types";
 import { isOutcomeTone } from "@graph/types";
 import type { FileFormat, PipeTask } from "@graph/styles/experimental/vocabulary";
+import type { MetricKind } from "@graph/styles/experimental/meaning";
 import { ICON_PX } from "@graph/styles/experimental/experimentalMarks";
 import { ColorIcon } from "./experimentalColorIcons";
 import type { FluentColorIconName } from "./fluentColorIcons";
@@ -411,6 +412,81 @@ export function MetricIcon() {
       <path d="m12 17 4-5" />
     </Line>
   );
+}
+
+/** A rating: an outlined star. */
+function RatingIcon() {
+  return (
+    <Line label="rating" size={ICON_PX.foot}>
+      <path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" />
+    </Line>
+  );
+}
+
+function PercentIcon() {
+  return (
+    <Line label="percentage" size={ICON_PX.foot}>
+      <path d="M19 5 5 19" />
+      <circle cx="6.5" cy="6.5" r="2.5" />
+      <circle cx="17.5" cy="17.5" r="2.5" />
+    </Line>
+  );
+}
+
+function DollarIcon() {
+  return (
+    <Line label="amount in dollars" size={ICON_PX.foot}>
+      <path d="M12 2v20" />
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </Line>
+  );
+}
+
+function EuroIcon() {
+  return (
+    <Line label="amount in euros" size={ICON_PX.foot}>
+      <path d="M4 10h11" />
+      <path d="M4 14h9" />
+      <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" />
+    </Line>
+  );
+}
+
+/** Money in another currency: a coin, its rim and its face. */
+function CoinIcon() {
+  return (
+    <Line label="amount of money" size={ICON_PX.foot}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+    </Line>
+  );
+}
+
+function CountIcon() {
+  return (
+    <Line label="count" size={ICON_PX.foot}>
+      <path d="M4 9h16" />
+      <path d="M4 15h16" />
+      <path d="M10 3 8 21" />
+      <path d="m16 3-2 18" />
+    </Line>
+  );
+}
+
+const METRIC_ICONS: Record<MetricKind, () => React.ReactElement> = {
+  rating: RatingIcon,
+  percent: PercentIcon,
+  usd: DollarIcon,
+  eur: EuroIcon,
+  money: CoinIcon,
+  count: CountIcon,
+  number: MetricIcon,
+};
+
+/** A metric's icon by the kind of number it holds; the gauge when it says no more. */
+export function MetricKindIcon({ kind }: { kind: MetricKind }) {
+  const Glyph = METRIC_ICONS[kind];
+  return <Glyph />;
 }
 
 export function EvidenceIcon() {

@@ -27,6 +27,7 @@ import type {
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabulary";
 import { authorSpellings, spellAsAuthor } from "./meaning";
+import type { MetricFact } from "./meaning";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
 import {
@@ -47,8 +48,13 @@ export interface ExperimentalStepMarks {
   callsModel: boolean;
   onThread: boolean;
   verdict: VerdictMeaning | null;
-  metrics: string[];
+  metrics: MetricFact[];
   evidence: string[];
+  /** The words at the foot beside the metric and evidence icons, when there are any. */
+  metricWords: string | null;
+  evidenceWords: string | null;
+  /** Whether the metric and evidence marks take a row each, their words being too long for one. */
+  footSplit: boolean;
   fileOut: FileFormat | null;
   /** Plumbing, drawn as a small dot on the arrow (`support` steps). */
   dot: boolean;
@@ -110,9 +116,29 @@ function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): Experimenta
     verdict: step.verdictRouted ? null : step.verdict,
     metrics: step.metrics,
     evidence: step.evidence,
+    metricWords: metricWords(step.metrics),
+    evidenceWords: evidenceWords(step.evidence),
+    footSplit: false,
     fileOut: step.fileOut,
     dot: step.stage.value === "support" && !step.isGroup,
   };
+}
+
+/** A metric says its name; several say how many. */
+function metricWords(metrics: readonly MetricFact[]): string | null {
+  if (metrics.length === 0) return null;
+  return metrics.length === 1 ? fieldWords(metrics[0].field) : `${metrics.length} metrics`;
+}
+
+/** One piece of evidence says what it is; several say "evidence". */
+function evidenceWords(evidence: readonly string[]): string | null {
+  if (evidence.length === 0) return null;
+  return evidence.length === 1 ? fieldWords(evidence[0]) : "evidence";
+}
+
+/** A field's name in words, as the foot and its tooltips show it. */
+export function fieldWords(field: string): string {
+  return field.replaceAll("_", " ");
 }
 
 /** The step a folded batch is drawn as speaks for its branch's single step. */
@@ -172,9 +198,16 @@ export function applyExperimentalMarks(args: {
       data.experimental = marks;
       data.labelText = title;
       data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
-      data.layoutSize = marks.dot
-        ? { ...DOT_SIZE }
-        : stepLayoutSize(title, marks, simple.forEach !== undefined, simple.innerStepCount);
+      if (!marks.dot) {
+        const size = stepLayoutSize(
+          title,
+          marks,
+          simple.forEach !== undefined,
+          simple.innerStepCount,
+        );
+        marks.footSplit = size.footSplit;
+        data.layoutSize = { width: size.width, height: size.height };
+      } else data.layoutSize = { ...DOT_SIZE };
       onThreadById.set(node.id, marks.onThread);
       return { ...node, data };
     }
@@ -372,6 +405,29 @@ const CHIP_FONT_PX = 10.5;
 const CHIP_INSET_PX = 16;
 const CHIP_GAP_PX = 4;
 
+/** The foot's type size, and the gap between its marks and after each mark's icon. */
+const FOOT_FONT_PX = 11;
+const FOOT_GAP_PX = 8;
+const FOOT_ICON_GAP_PX = 4;
+
+/** A foot mark's width: its icon, the gap after it, its words. */
+function footMarkWidth(words: string): number {
+  return ICON_PX.foot + FOOT_ICON_GAP_PX + textWidthPx(words, FOOT_FONT_PX);
+}
+
+/**
+ * Whether the metric and evidence marks, side by side with the file a step
+ * produces, overflow the foot: then each takes its own row, and the file the
+ * second, rather than either name being cut short.
+ */
+function footSplits(marks: ExperimentalStepMarks, innerWidth: number, folded: boolean): boolean {
+  if (marks.metricWords === null || marks.evidenceWords === null) return false;
+  const file = marks.fileOut && !folded ? (ICON_PX.stepFile * 28) / 32 + FOOT_GAP_PX : 0;
+  const both =
+    footMarkWidth(marks.metricWords) + FOOT_GAP_PX + footMarkWidth(marks.evidenceWords) + file;
+  return both > innerWidth;
+}
+
 /** The rows a verdict's chips wrap to in a width, as the browser's flex wrap lays them. */
 function chipRows(options: readonly ChoiceOptionWords[], innerWidth: number): number {
   let rows = 1;
@@ -392,7 +448,7 @@ function stepLayoutSize(
   marks: ExperimentalStepMarks,
   forEach: boolean,
   innerStepCount: number | undefined,
-): { width: number; height: number } {
+): { width: number; height: number; footSplit: boolean } {
   const key = marks.focus === "key";
   // A key step's title is bold and its box wider; the fit is the simple one's, so
   // the width grows rather than the title shrinking.
@@ -418,6 +474,12 @@ function stepLayoutSize(
   }
   const measures = marks.metrics.length > 0 || marks.evidence.length > 0;
   if (measures) height += MARK_ROW_PX;
+  const footSplit = footSplits(
+    marks,
+    width - 2 * (STEP_INSET_PX + KEY_BORDER_PX),
+    innerStepCount !== undefined,
+  );
+  if (footSplit) height += MARK_ROW_PX;
   if (marks.fileOut) {
     // The file sits on the open button's row when the step holds others, and
     // on the measures' row otherwise: the row grows to the badge's height.
@@ -425,7 +487,7 @@ function stepLayoutSize(
     else if (measures) height += ICON_PX.stepFile - (MARK_ROW_PX - ROW_GAP_PX);
     else height += ROW_GAP_PX + ICON_PX.stepFile;
   }
-  return { width, height };
+  return { width, height, footSplit };
 }
 
 /** The gap under a terminal's icon row. */

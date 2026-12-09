@@ -18,7 +18,8 @@ import {
 import { STEP_CATEGORY_WORDS } from "@graph/styles/experimental/experimentalStyle";
 import { CATEGORY_ICONS, Icon, STATUS_LABELS } from "./experimentalIcons";
 import { AiSparkle, CategoryIcon, ColorIcon, StatusIcon } from "./experimentalColorIcons";
-import { ICON_PX, marksOf } from "@graph/styles/experimental/experimentalMarks";
+import { fieldWords, ICON_PX, marksOf } from "@graph/styles/experimental/experimentalMarks";
+import type { MetricKind } from "@graph/styles/experimental/meaning";
 import type {
   ExperimentalStepMarks,
   ExperimentalTerminalMarks,
@@ -28,7 +29,7 @@ import {
   FileBadge,
   FileBadges,
   IntentIcon,
-  MetricIcon,
+  MetricKindIcon,
   StakesMark,
   TASK_WORDS,
   TaskIcon,
@@ -211,28 +212,16 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
         {marks?.verdict && marks.verdict.options.length > 0 && (
           <VerdictChips options={marks.verdict.options} />
         )}
+        {hasFootRow && marks && marks.footSplit && (
+          // Names too long to share a row: the metric on one, the evidence and the file below.
+          <div className="experimental-step-foot">
+            <MetricMark marks={marks} />
+          </div>
+        )}
         {hasFootRow && marks && (
           <div className="experimental-step-foot">
-            {marks.metrics.length > 0 && (
-              <span
-                className="experimental-foot-mark"
-                title={`Measures: ${marks.metrics.join(", ")}`}
-              >
-                <MetricIcon />
-                {marks.metrics.length === 1
-                  ? humanWords(marks.metrics[0])
-                  : `${marks.metrics.length} metrics`}
-              </span>
-            )}
-            {marks.evidence.length > 0 && (
-              <span
-                className="experimental-foot-mark"
-                title={`Backed by: ${marks.evidence.join(", ")}`}
-              >
-                <EvidenceIcon />
-                evidence
-              </span>
-            )}
+            {!marks.footSplit && <MetricMark marks={marks} />}
+            <EvidenceMark marks={marks} />
             {!folded && fileMark}
           </div>
         )}
@@ -440,6 +429,51 @@ export const experimentalNodeTypes = {
 };
 
 /** A field name in words: `fit_score` → "fit score". */
-function humanWords(field: string): string {
-  return field.replaceAll("_", " ");
+/** How a metric's tooltip names the kind of number it holds. */
+const METRIC_KIND_WORDS: Record<MetricKind, string | null> = {
+  rating: "a rating",
+  percent: "a percentage",
+  usd: "in dollars",
+  eur: "in euros",
+  money: "an amount of money",
+  count: "a count",
+  number: null,
+};
+
+/**
+ * The metrics at a step's foot: one shows its name beside the icon of its kind
+ * of number; several show how many, under their shared kind's icon, or under
+ * the gauge when their kinds differ.
+ */
+function MetricMark({ marks }: { marks: ExperimentalStepMarks }) {
+  const { metrics, metricWords } = marks;
+  if (metricWords === null) return null;
+  const kinds = new Set(metrics.map((metric) => metric.kind));
+  const kind: MetricKind = kinds.size === 1 ? metrics[0].kind : "number";
+  const title = `Measures: ${metrics
+    .map((metric) => {
+      const words = METRIC_KIND_WORDS[metric.kind];
+      return words ? `${fieldWords(metric.field)} (${words})` : fieldWords(metric.field);
+    })
+    .join(", ")}`;
+  return (
+    <span className="experimental-foot-mark" title={title}>
+      <MetricKindIcon kind={kind} />
+      <span className="experimental-foot-words">{metricWords}</span>
+    </span>
+  );
+}
+
+/** The evidence at a step's foot: one piece shows its name; several show "evidence". */
+function EvidenceMark({ marks }: { marks: ExperimentalStepMarks }) {
+  if (marks.evidenceWords === null) return null;
+  return (
+    <span
+      className="experimental-foot-mark"
+      title={`Backed by: ${marks.evidence.map(fieldWords).join(", ")}`}
+    >
+      <EvidenceIcon />
+      <span className="experimental-foot-words">{marks.evidenceWords}</span>
+    </span>
+  );
 }

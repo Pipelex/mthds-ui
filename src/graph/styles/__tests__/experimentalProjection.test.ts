@@ -256,3 +256,35 @@ describe("the AI mark", () => {
     expect(marksOf(assess?.data ?? {})).toMatchObject({ kind: "step", callsModel: true });
   });
 });
+
+describe("the foot's metric and evidence marks", () => {
+  const stepMarksOf = (name: string, pipe: string) => {
+    const spec = method(name);
+    const projected = projectStyle(spec, "experimental");
+    const node = projected.nodes.find((candidate) => candidate.id === idOf(spec, pipe));
+    return { marks: marksOf(node?.data ?? {}), size: node?.data.layoutSize };
+  };
+
+  it("names a lone metric and a lone piece of evidence, side by side when they fit", () => {
+    const { marks } = stepMarksOf("claim_triage", "extract_claim_details");
+    expect(marks).toMatchObject({ metricWords: "amount claimed", footSplit: false });
+  });
+
+  it("gives each its own row, and the step its height, when the names do not fit on one", () => {
+    const { marks, size } = stepMarksOf("claim_triage", "assess_coverage");
+    expect(marks).toMatchObject({
+      metricWords: "covered amount",
+      evidenceWords: "clauses cited",
+      footSplit: true,
+    });
+    const { size: oneRow } = stepMarksOf("claim_triage", "extract_claim_details");
+    expect((size as { height: number }).height).toBeGreaterThan(
+      (oneRow as { height: number }).height,
+    );
+  });
+
+  it("says how many metrics there are when there are several", () => {
+    const { marks } = stepMarksOf("quarterly_review_deck", "extract_figures");
+    expect(marks).toMatchObject({ metricWords: "4 metrics" });
+  });
+});

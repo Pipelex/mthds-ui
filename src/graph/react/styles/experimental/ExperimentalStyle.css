@@ -550,6 +550,15 @@
   align-items: center;
   gap: 4px;
   white-space: nowrap;
+  min-width: 0;
+}
+.experimental-foot-mark > svg {
+  flex-shrink: 0;
+}
+/* A long field name gives way before the card does. */
+.experimental-foot-words {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 /* The file a step produces: at the foot's right, centred on its row. */
 .experimental-foot-file {

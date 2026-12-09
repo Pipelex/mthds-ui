@@ -106,8 +106,8 @@ export interface StepMeaning {
   /** Whether it reads a subject input or a value derived from one. */
   onThread: boolean;
   verdict: VerdictMeaning | null;
-  /** The fields of its output a reader measures by. */
-  metrics: string[];
+  /** The fields of its output a reader measures by, each with the kind of number it holds. */
+  metrics: MetricFact[];
   /** The fields of its output that back its answer up. */
   evidence: string[];
   /** The file it produces, by format, when it produces one. */
@@ -264,6 +264,56 @@ function narrowFormats(raw: readonly string[] | null | undefined): FileFormat[] 
     inVocabulary(FILE_FORMATS, token),
   );
   return formats.length > 0 ? formats : null;
+}
+
+// ─── Metrics and the kind of number they hold ───────────────────────────────
+
+/**
+ * The kind of number a metric holds, read off the field's own declaration: a
+ * rating (`intent = "rating"`), a percentage (`unit = "percent"`), an amount
+ * of money (a currency unit), a count (an integer with no unit), or a plain
+ * number when none of these says more.
+ */
+export type MetricKind = "rating" | "percent" | "usd" | "eur" | "money" | "count" | "number";
+
+export interface MetricFact {
+  field: string;
+  kind: MetricKind;
+}
+
+const PERCENT_UNITS = new Set(["percent", "%", "pct"]);
+const USD_UNITS = new Set(["USD", "US$", "$", "DOLLAR", "DOLLARS"]);
+const EUR_UNITS = new Set(["EUR", "€", "EURO", "EUROS"]);
+
+/** The ISO 4217 codes the runtime knows, so `GBP` or `JPY` reads as money and `kWh` does not. */
+const CURRENCY_CODES: ReadonlySet<string> = (() => {
+  try {
+    return new Set(Intl.supportedValuesOf("currency"));
+  } catch {
+    return new Set<string>();
+  }
+})();
+
+/** The kind of number a field holds, from its intent, its unit and its JSON type. */
+export function metricKind(concept: ConceptInfo | null, field: string): MetricKind {
+  const hints = concept?.field_hints?.[field];
+  if (hints?.intent === "rating") return "rating";
+  const unit = concept?.field_units?.[field]?.trim();
+  if (unit) {
+    const upper = unit.toUpperCase();
+    if (PERCENT_UNITS.has(unit.toLowerCase())) return "percent";
+    if (USD_UNITS.has(upper)) return "usd";
+    if (EUR_UNITS.has(upper)) return "eur";
+    if (CURRENCY_CODES.has(upper)) return "money";
+    return "number";
+  }
+  const properties = concept?.json_schema?.properties;
+  const schema =
+    properties && typeof properties === "object"
+      ? (properties as Record<string, unknown>)[field]
+      : undefined;
+  const type = schema && typeof schema === "object" ? (schema as { type?: unknown }).type : null;
+  return type === "integer" ? "count" : "number";
 }
 
 /** The fields of a concept whose `part` hint is one of `parts`. */
@@ -867,7 +917,10 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       verdict: verdictField
         ? { field: verdictField, options: output?.field_choices?.[verdictField] ?? [] }
         : null,
-      metrics: fieldsWithPart(output, "metric"),
+      metrics: fieldsWithPart(output, "metric").map((field) => ({
+        field,
+        kind: metricKind(output, field),
+      })),
       evidence: fieldsWithPart(output, "evidence"),
       fileOut:
         docFormat ??

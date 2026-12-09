@@ -585,3 +585,55 @@ prompt = "Tidy @note"
     expect(step(meaning, "tidy").task.value).toBeNull();
   });
 });
+
+describe("the kind of number a metric holds", () => {
+  const meaning = () =>
+    buildMethodMeaning(
+      specOf(`
+domain = "kinds"
+main_pipe = "measure"
+
+[concept.Measures]
+description = "Every kind of number"
+[concept.Measures.structure]
+stars    = { type = "integer", description = "Stars", minimum = 1, maximum = 5, hints = { intent = "rating", part = "metric" } }
+share    = { type = "number", description = "Share", unit = "percent", hints = { part = "metric" } }
+dollars  = { type = "number", description = "Dollars", unit = "USD", hints = { part = "metric" } }
+euros    = { type = "number", description = "Euros", unit = "eur", hints = { part = "metric" } }
+yen      = { type = "number", description = "Yen", unit = "JPY", hints = { part = "metric" } }
+headcount = { type = "integer", description = "People", hints = { part = "metric" } }
+distance = { type = "number", description = "Distance", unit = "km", hints = { part = "metric" } }
+ratio    = { type = "number", description = "Ratio", hints = { part = "metric" } }
+
+[pipe.measure]
+type = "PipeLLM"
+description = "Measure"
+inputs = { note = "Text" }
+output = "Measures"
+prompt = "Measure @note"
+`),
+    );
+
+  it("reads each metric's kind off its intent, unit and type", () => {
+    const kinds = Object.fromEntries(
+      step(meaning(), "measure").metrics.map((metric) => [metric.field, metric.kind]),
+    );
+    expect(kinds).toEqual({
+      stars: "rating",
+      share: "percent",
+      dollars: "usd",
+      euros: "eur",
+      yen: "money",
+      headcount: "count",
+      distance: "number",
+      ratio: "number",
+    });
+  });
+
+  it("reads the corpus's metrics as their kinds", () => {
+    const fit = step(methodMeaning("candidate_shortlist"), "score_candidate").metrics;
+    expect(fit.find((metric) => metric.field === "fit_score")?.kind).toBe("rating");
+    const claim = step(methodMeaning("claim_triage"), "extract_claim_details").metrics;
+    expect(claim.find((metric) => metric.field === "amount_claimed")?.kind).toBe("eur");
+  });
+});
