@@ -52,16 +52,38 @@ export function toolbarCoveredSide(position: ToolbarPosition): ToolbarClearance[
 }
 
 /**
+ * How many screen pixels one layout pixel of the flow takes: its box on screen
+ * (`getBoundingClientRect`) over its layout size (`offsetWidth`), which differ
+ * when the host scales the viewer with a CSS `transform`. ReactFlow fits in
+ * layout pixels, so a size measured on screen is divided by this first. 1 for
+ * a flow not laid out.
+ */
+export function screenScale(screenWidth: number, layoutWidth: number): number {
+  return layoutWidth > 0 && screenWidth > 0 ? screenWidth / layoutWidth : 1;
+}
+
+/**
  * How far the toolbar reaches into the flow from the side it covers, its
- * margin from the edge included, measured from the two boxes on screen; null
- * when it reaches nothing (a toolbar not laid out, or outside the flow).
+ * margin from the edge included, measured from the two boxes on screen and
+ * returned in the flow's layout pixels, the screen's divided by `scale`
+ * (`screenScale`). Null when there is no room to make for it: a toolbar not
+ * laid out, one that lies wholly outside the flow (a detail panel can push a
+ * right-side bar off a narrow canvas), or one reaching across the whole flow
+ * on that axis, which no padding could clear.
  */
 export function toolbarClearance(
   position: ToolbarPosition,
   toolbar: ScreenBox,
   flow: ScreenBox,
+  scale: number = 1,
 ): ToolbarClearance | null {
   if (toolbar.right <= toolbar.left || toolbar.bottom <= toolbar.top) return null;
+  const intersects =
+    toolbar.left < flow.right &&
+    toolbar.right > flow.left &&
+    toolbar.top < flow.bottom &&
+    toolbar.bottom > flow.top;
+  if (!intersects) return null;
   const side = toolbarCoveredSide(position);
   const reach = {
     top: toolbar.bottom - flow.top,
@@ -69,7 +91,10 @@ export function toolbarClearance(
     left: toolbar.right - flow.left,
     right: flow.right - toolbar.left,
   }[side];
-  return reach > 0 ? { side, px: Math.ceil(reach) } : null;
+  const length =
+    side === "top" || side === "bottom" ? flow.bottom - flow.top : flow.right - flow.left;
+  if (reach <= 0 || reach >= length) return null;
+  return { side, px: Math.ceil(reach / (scale > 0 ? scale : 1)) };
 }
 
 /** The pixels ReactFlow reads a fractional padding as, on one side of a view this long. */
@@ -78,19 +103,43 @@ export function fractionPx(fraction: number, length: number): number {
 }
 
 /**
+ * What a fit is made over, so the toolbar's padding can be held to what it
+ * leaves room for: the size of the drawing being fitted, in the chart's
+ * coordinates, and the least zoom the fit may take.
+ */
+export interface FitFloor {
+  bounds: { width: number; height: number };
+  minZoom: number;
+}
+
+/**
  * The padding of a fit: `base` on every side, a fraction of the view as
  * ReactFlow reads a number, and on the side the toolbar covers, the toolbar's
  * reach plus a gap, in pixels, or `base` there when the view is large enough
  * for `base` to clear the toolbar already. The drawing is so fitted into the
  * part of the canvas the toolbar leaves free. With no toolbar, `base` alone.
+ *
+ * A drawing too long for the view even at the least zoom is drawn at that zoom,
+ * centred, and ReactFlow then shifts it away from a side whose padding it does
+ * not leave, past the opposite edge. So when `floor` says what is fitted, the
+ * toolbar's side takes no more than the room the drawing leaves at the least
+ * zoom beside the opposite side's `base`, and never less than `base`: the
+ * toolbar's room is given up before any of the drawing is pushed out.
  */
 export function fitPadding(
   clearance: ToolbarClearance | null,
   view: { width: number; height: number },
   base: number = FIT_PADDING,
+  floor?: FitFloor,
 ): FitPadding {
   if (!clearance) return base;
-  const length = clearance.side === "top" || clearance.side === "bottom" ? view.height : view.width;
-  const px = Math.max(clearance.px + TOOLBAR_FIT_GAP_PX, fractionPx(base, length));
+  const vertical = clearance.side === "top" || clearance.side === "bottom";
+  const length = vertical ? view.height : view.width;
+  const basePx = fractionPx(base, length);
+  let px = Math.max(clearance.px + TOOLBAR_FIT_GAP_PX, basePx);
+  if (floor) {
+    const drawn = (vertical ? floor.bounds.height : floor.bounds.width) * floor.minZoom;
+    px = Math.max(basePx, Math.min(px, Math.floor(length - drawn - basePx)));
+  }
   return { top: base, right: base, bottom: base, left: base, [clearance.side]: `${px}px` };
 }
