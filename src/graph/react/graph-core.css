@@ -865,3 +865,63 @@ button.node-validation-badge {
     outline-offset: 5px;
   }
 }
+
+/* ─── A fold's rearrangement ───────────────────────────────────────────────
+   While a fold or an unfold settles, in every style, the steps glide to their
+   new places, the steps that appear fade in, and the arrows, which cannot
+   glide, fade back in once the steps have arrived. The base duration is the
+   container's `--graph-fold-motion-ms` and the glide's curve its
+   `--graph-fold-motion-ease`, which GraphViewer.tsx sets from `FOLD_MOTION_MS`
+   and `FOLD_MOTION_CSS_EASE` (`foldMotion.ts`), the duration and the curve of
+   the view's own move, so the clicked group holds still while both run; the
+   fallback `ease` is the same curve. The classes stay on
+   for `FOLD_MOTION_LIFETIME_MS`, by when the longest of these has ended. The
+   arrows' fade alternates between two identical animations, `--a` and `--b`,
+   so a fold landing while the last one still plays starts it over. A reader
+   who asks for less motion gets the jump. */
+@media (prefers-reduced-motion: no-preference) {
+  .graph-fold-motion .react-flow__node {
+    transition:
+      transform var(--graph-fold-motion-ms, 400ms) var(--graph-fold-motion-ease, ease),
+      width var(--graph-fold-motion-ms, 400ms) var(--graph-fold-motion-ease, ease),
+      height var(--graph-fold-motion-ms, 400ms) var(--graph-fold-motion-ease, ease);
+  }
+  .graph-fold-motion .react-flow__node.graph-node--entering {
+    animation: graph-node-enter calc(var(--graph-fold-motion-ms, 400ms) * 1.25) ease both;
+  }
+  .graph-fold-motion--a .react-flow__edges,
+  .graph-fold-motion--a .react-flow__edgelabel-renderer {
+    animation: graph-edges-enter-a calc(var(--graph-fold-motion-ms, 400ms) * 1.5) ease both;
+  }
+  .graph-fold-motion--b .react-flow__edges,
+  .graph-fold-motion--b .react-flow__edgelabel-renderer {
+    animation: graph-edges-enter-b calc(var(--graph-fold-motion-ms, 400ms) * 1.5) ease both;
+  }
+}
+@keyframes graph-node-enter {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes graph-edges-enter-a {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes graph-edges-enter-b {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

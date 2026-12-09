@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **"Back to the suggested folds" in the graph toolbar**: beside fold-all and expand-all, `GraphViewer`'s toolbar offers a button that returns every controller to the folds a fresh drawing opens with, those the host's `foldMode` gave the spec when it was first drawn plus the active style's own folds, and forgets what the reader folded and opened; it is disabled when the folds are already the suggested ones, and like the other two it re-frames the whole chart. See [docs/graph-styles.md](docs/graph-styles.md#what-a-fold-does-to-the-view).
+
+### Changed
+
+- **A fold keeps the reader's place**: folding or opening one group, in the detailed and the simple style alike, no longer re-frames the whole chart: the zoom stays and the clicked group keeps its place on screen, the view panning only when the group would spill past an edge and zooming out onto it only when it is larger than the part of the canvas the reader sees, a detail panel's share left out. The steps glide to their new places and the new ones fade in, unless the reader's system asks for reduced motion, and the view moves with them on the same curve and the same clock, so the clicked group holds still all through the glide; when no canvas is visible, the view keeps that place alone, at the same zoom. See [docs/graph-styles.md](docs/graph-styles.md#what-a-fold-does-to-the-view).
+- **`toAppNodes` declares each node's size to ReactFlow**: a node whose style gives its width or height in pixels (`"240px"` or `240`) now also carries them as ReactFlow's `width` and `height`, so ReactFlow draws a node handed to it anew at its place and size at once, rather than hidden for a frame with its children pressed into its group's corner until it has measured them.
+
 ## [v0.67.0] - 2026-12-09
 
 ### Added

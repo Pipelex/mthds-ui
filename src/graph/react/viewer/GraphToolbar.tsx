@@ -62,6 +62,14 @@ export interface GraphToolbarProps {
   foldAllDisabled?: boolean;
   /** Disable the expand-all button (e.g. nothing currently folded). */
   expandAllDisabled?: boolean;
+  /**
+   * Return every controller to the folds the drawing opened with: the host's
+   * fold mode and the style's own suggestion, forgetting the reader's folds.
+   * Renders the "Back to the suggested folds" button when set.
+   */
+  onResetFolds?: () => void;
+  /** Disable the reset button (the folds are already the suggested ones). */
+  resetFoldsDisabled?: boolean;
   /** Current theme mode. Renders the theme toggle when both this and `onThemeModeChange` are set. */
   themeMode?: GraphThemeMode;
   /** Theme mode change handler. Renders the theme toggle when both this and `themeMode` are set. */
@@ -236,6 +244,22 @@ const EXPAND_ALL_ICON = (
     <polyline points="21 3 17 7 21 7" />
     <polyline points="3 21 7 17 3 17" />
     <polyline points="21 21 17 17 21 17" />
+  </svg>
+);
+
+const RESET_FOLDS_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M3 12a9 9 0 1 0 3-6.7" />
+    <polyline points="3 3 3 8 8 8" />
   </svg>
 );
 
@@ -448,6 +472,8 @@ export function GraphToolbar({
   onExpandAll,
   foldAllDisabled = false,
   expandAllDisabled = false,
+  onResetFolds,
+  resetFoldsDisabled = false,
   themeMode,
   onThemeModeChange,
   rightOffset = 0,
@@ -501,7 +527,10 @@ export function GraphToolbar({
     ? "Hide pipe controllers"
     : "Show pipe controllers — groups pipes by their controlling pipe";
 
-  const foldAllSection = onFoldAll || onExpandAll;
+  const foldAllSection = onFoldAll || onExpandAll || onResetFolds;
+  const resetFoldsTitle = resetFoldsDisabled
+    ? "Back to the suggested folds (already there)"
+    : "Back to the suggested folds";
   const foldAllTitle = foldAllDisabled
     ? "Fold all controllers (nothing to fold)"
     : "Fold all controllers";
@@ -589,6 +618,19 @@ export function GraphToolbar({
             aria-label={expandAllTitle}
           >
             {EXPAND_ALL_ICON}
+          </button>
+        )}
+
+        {onResetFolds && (
+          <button
+            type="button"
+            className="graph-toolbar-btn"
+            onClick={onResetFolds}
+            disabled={resetFoldsDisabled}
+            title={resetFoldsTitle}
+            aria-label={resetFoldsTitle}
+          >
+            {RESET_FOLDS_ICON}
           </button>
         )}
 
