@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [v0.68.0] - 2026-12-09
 
 ### Added
 
@@ -16,6 +16,10 @@
 - **The simple style draws the meaning a method states**: steps are coloured along the subject's thread, and arrows by the values they carry, inputs weighted by their role, values marked by their intent (an icon for each word the standard has, none for any other), verdicts drawn as chips in their tones and asked by the decision that routes on them, metrics and evidence at a step's foot, an optional field read off its non-null schema, printed files as their Office or PDF icon, support steps shrunk to a dot, stage bands drawn under the steps in every flow direction, and arrows that flow in curves and meet at junctions, where the detail panel names the steps on the far side; where the method states nothing, the style guesses, by tables written down in [docs/graph-styles.md](docs/graph-styles.md#the-meaning-the-simple-style-draws). A sequence, a parallel or a batch now opens on a fresh drawing by what it holds, a verdict, a decision or a file, and is folded otherwise, at any depth, where only sequences three levels down were folded before; a step with no `activity` is titled by its description's first sentence, never cut at an abbreviation, a batch's single step by the batch's activity when it states one, else by its own words, and a writing step drawn with the layout step that prints its file counts its own runs only, its detail panel showing the worse status of the two.
 - **A fold keeps the reader's place**: folding or opening one group, in the detailed and the simple style alike, no longer re-frames the whole chart: the zoom stays and the clicked group keeps its place on screen, the view panning only when the group would spill past an edge and zooming out onto it only when it is larger than the part of the canvas the reader sees, a detail panel's share left out. The steps glide to their new places and the new ones fade in, unless the reader's system asks for reduced motion, and the view moves with them on the same curve and the same clock, so the clicked group holds still all through the glide; when no canvas is visible, the view keeps that place alone, at the same zoom. See [docs/graph-styles.md](docs/graph-styles.md#what-a-fold-does-to-the-view).
 - **`toAppNodes` declares each node's size to ReactFlow**: a node whose style gives its width or height in pixels (`"240px"` or `240`) now also carries them as ReactFlow's `width` and `height`, so ReactFlow draws a node handed to it anew at its place and size at once, rather than hidden for a frame with its children pressed into its group's corner until it has measured them.
+
+### Removed
+
+- **`SIMPLE_FOLD_DEPTH` (Breaking)**: the constant is gone from `./graph`, since the simple style no longer folds a group by how deep it sits but by what it holds; a host that read it asks `simpleDefaultFolds` which groups a fresh drawing folds.
 
 ## [v0.67.0] - 2026-12-09
 
