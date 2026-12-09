@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { FOLD_MODE, GRAPH_DIRECTION, GRAPH_THEME_MODE } from "@graph/types";
+import { FOLD_MODE, GRAPH_DIRECTION, GRAPH_STYLE, GRAPH_THEME_MODE } from "@graph/types";
 import { DEFAULT_GRAPH_CONFIG } from "@graph/graphConfig";
 import { buildViewerProps } from "../viewerProps";
 
@@ -115,6 +115,55 @@ describe("buildViewerProps", () => {
       const props = buildViewerProps({}, graphspec);
       expect(props.graphspec).toBe(graphspec);
     });
+  });
+
+  describe("styleMenu", () => {
+    it("offers no menu when styleMenu is missing from rawConfig", () => {
+      const props = buildViewerProps({}, null);
+      expect(props.styleMenu).toBeUndefined();
+    });
+
+    it("offers no menu when rawConfig itself is null", () => {
+      expect(buildViewerProps(null, null).styleMenu).toBeUndefined();
+    });
+
+    it("treats a null styleMenu as absent", () => {
+      expect(buildViewerProps({ styleMenu: null }, null).styleMenu).toBeUndefined();
+    });
+
+    it.each([true, false])("passes the boolean %s through as a top-level prop", (styleMenu) => {
+      expect(buildViewerProps({ styleMenu }, null).styleMenu).toBe(styleMenu);
+    });
+
+    it("passes a list of known style ids through in its order", () => {
+      const props = buildViewerProps(
+        { styleMenu: [GRAPH_STYLE.SIMPLE, GRAPH_STYLE.DETAILED] },
+        null,
+      );
+      expect(props.styleMenu).toEqual([GRAPH_STYLE.SIMPLE, GRAPH_STYLE.DETAILED]);
+    });
+
+    it("passes an empty list through", () => {
+      expect(buildViewerProps({ styleMenu: [] }, null).styleMenu).toEqual([]);
+    });
+
+    it("keeps styleMenu out of config, since GraphViewer reads it as a prop", () => {
+      const { config } = buildViewerProps({ styleMenu: true }, null);
+      expect(config).not.toHaveProperty("styleMenu");
+    });
+
+    it("throws on a list naming a style this version does not know", () => {
+      expect(() => buildViewerProps({ styleMenu: ["simple", "fancy"] }, null)).toThrow(
+        /Invalid styleMenu/,
+      );
+    });
+
+    it.each(["simple", "true", 1, {}, [1]])(
+      "throws on a present but invalid styleMenu %j instead of silently dropping the menu",
+      (styleMenu) => {
+        expect(() => buildViewerProps({ styleMenu }, null)).toThrow(/Invalid styleMenu/);
+      },
+    );
   });
 
   describe("GraphConfig key parity (regression guard)", () => {
