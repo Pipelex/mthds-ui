@@ -95,6 +95,10 @@ function lookupConcept(
  * its nearest structured base declares, and a field's unit is its own, else
  * the unit of the concept a `concept` field holds. A field that states
  * nothing is left out, and the rest keep their declaration order.
+ * A concept that declares no structure and refines a structured one has its
+ * base's structure, so its `json_schema` is its base's, under its own title
+ * and description, as the runtime emits it: an inherited rating keeps its
+ * scale, and a verdict field its choices.
  */
 export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): void {
   const units = new Map<ConceptInfo, string | null>();
@@ -162,6 +166,19 @@ export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): v
     }
     return { concept, unit, fields };
   });
+  const inheritedSchemas = concepts.flatMap((concept) => {
+    if (concept.json_schema !== undefined || structureOf(concept) !== undefined) return [];
+    const base = effectiveStructure(concept)?.declaring.json_schema;
+    if (base === undefined) return [];
+    // A copy, so no merge shares a schema object with another concept or a parsed file.
+    const schema: Record<string, unknown> = {
+      ...structuredClone(base),
+      title: concept.structure_class_name,
+      description: concept.description,
+    };
+    return [{ concept, schema }];
+  });
+  for (const { concept, schema } of inheritedSchemas) concept.json_schema = schema;
   for (const { concept, unit, fields } of resolved) {
     if (unit !== null) concept.unit = unit;
     if (Object.keys(fields).length > 0) concept.fields = { ...fields };

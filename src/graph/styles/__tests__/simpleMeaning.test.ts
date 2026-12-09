@@ -493,6 +493,79 @@ prompt = "@x"
   });
 });
 
+describe("a refinement of a structured concept, in a static graph", () => {
+  // The refinement declares no structure: its fields, and their schema, are its base's.
+  const meaning = () =>
+    buildMethodMeaning(
+      specOf(`
+domain = "fit"
+main_pipe = "main"
+
+[concept.Assessment]
+description = "How well a candidate fits"
+[concept.Assessment.structure]
+score   = { type = "integer", description = "Fit", minimum = 1, maximum = 10, required = true, hints = { intent = "rating", part = "metric" } }
+verdict = { description = "What to do with the candidate", required = true, hints = { part = "verdict" }, choices = [
+  { value = "hire", label = "Hire", tone = "positive" },
+  { value = "pass", label = "Pass", tone = "negative" },
+] }
+
+[concept.TechnicalAssessment]
+description = "How well a candidate fits a technical role"
+refines = "Assessment"
+
+[pipe.main]
+type = "PipeSequence"
+description = "Assess, then answer"
+inputs = { cv = "Text" }
+output = "Text"
+steps = [{ pipe = "assess", result = "assessment" }, { pipe = "answer", result = "reply" }]
+
+[pipe.assess]
+type = "PipeLLM"
+description = "Assess the candidate"
+inputs = { cv = "Text" }
+output = "TechnicalAssessment"
+prompt = "Assess @cv"
+
+[pipe.answer]
+type = "PipeCondition"
+description = "Answer the candidate"
+inputs = { assessment = "TechnicalAssessment" }
+output = "Text"
+expression = "assessment.verdict"
+outcomes = { hire = "offer", pass = "decline" }
+default_outcome = "fail"
+
+[pipe.offer]
+type = "PipeLLM"
+description = "Write the offer"
+inputs = { assessment = "TechnicalAssessment" }
+output = "Text"
+prompt = "Offer @assessment"
+
+[pipe.decline]
+type = "PipeLLM"
+description = "Write the decline"
+inputs = { assessment = "TechnicalAssessment" }
+output = "Text"
+prompt = "Decline @assessment"
+`),
+    );
+
+  it("keeps an inherited rating's scale", () => {
+    expect(step(meaning(), "assess").metrics).toEqual([
+      { field: "score", kind: "rating", scale: { min: 1, max: 10 } },
+    ]);
+  });
+
+  it("asks the question of an inherited verdict a condition routes on", () => {
+    const condition = step(meaning(), "answer");
+    expect(condition.routesOnVerdict).toBe("verdict");
+    expect(condition.question).toBe("What to do with the candidate?");
+  });
+});
+
 describe("the five meaning methods", () => {
   it("claim_triage: the verdict is assess_coverage's, and the decision opens", () => {
     const meaning = methodMeaning("claim_triage");
@@ -787,7 +860,10 @@ output = "Measures"
 prompt = "Measure @note"
 `);
     const kinds = Object.fromEntries(
-      step(buildMethodMeaning(spec), "measure").metrics.map((metric) => [metric.field, metric.kind]),
+      step(buildMethodMeaning(spec), "measure").metrics.map((metric) => [
+        metric.field,
+        metric.kind,
+      ]),
     );
     expect(kinds).toEqual({
       flour: "number",

@@ -323,4 +323,40 @@ ${field} = { type = "number", description = "The value", unit = "${unit}" }
     expect(refinement.concepts.Fee).not.toHaveProperty("unit");
     expect(refinement.concepts.Fee).not.toHaveProperty("fields");
   });
+
+  it("gives a refinement its structured base's schema, under its own title and description", () => {
+    const before = structuredClone(refinement.concepts);
+    const amount = base("USD", "dollars");
+    const merged = mergeBundles([refinement, amount]);
+    const fee = merged.domains.d.concepts.Fee;
+    const baseSchema = merged.domains.d.concepts.Amount.json_schema;
+    expect(fee.json_schema).toEqual({
+      ...baseSchema,
+      title: "d__Fee",
+      description: "A fee",
+    });
+    expect(fee.json_schema?.properties).toEqual({
+      dollars: { type: "number", description: "The value" },
+    });
+    // A copy: changing the refinement's schema leaves its base's alone.
+    expect(fee.json_schema?.properties).not.toBe(baseSchema?.properties);
+    expect(refinement.concepts).toEqual(before);
+    expect(refinement.concepts.Fee.json_schema).toBeUndefined();
+  });
+
+  it("leaves a refinement of a native, or of an unknown base, with no schema", () => {
+    const merged = mergeBundles([
+      parsed(`
+domain = "d"
+[concept.Memo]
+description = "A memo"
+refines = "Text"
+[concept.Orphan]
+description = "Refines nothing the method declares"
+refines = "Elsewhere"
+`),
+    ]);
+    expect(merged.domains.d.concepts.Memo.json_schema).toBeUndefined();
+    expect(merged.domains.d.concepts.Orphan.json_schema).toBeUndefined();
+  });
 });

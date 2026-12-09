@@ -190,6 +190,8 @@ A GraphSpec carries the meaning a method states about its values, for a renderer
 
 Concepts embedded in a pipe's inputs and output carry none of these: a renderer looks a concept up in `concept_registry` by its reference. The static builder fills them from the bundle's TOML (`readConceptFacts` and `resolveMeaningFacts` in `src/static-graph/meaningFacts.ts`; the resolution writes on the merge's own copies of the concepts, so merging one parsed bundle with two different bases gives each merge its own inherited facts) and pipelex fills them from its blueprints, so the two agree, which the parity sweep checks on every fixture with a generated spec: its `meaning` signature compares each registry concept's hints, unit and fields, each slot's hints, and any fact found on an embedded concept. `validateGraphSpec` refuses a spec whose meaning facts have the wrong shape.
 
+A field's bounds stay in the concept's `json_schema`, beside these facts, so a concept refining a structured concept carries its base's `json_schema` too, under its own `title` (its structure class name) and `description`, as pipelex emits it: an inherited rating keeps its scale, and a condition routing on an inherited verdict field keeps its question. The static builder copies the schema of the nearest base along `refines` that declares a structure, on the merge's own copies, for a concept that declares none; a concept refining a native, or a base the method does not declare, has none.
+
 A pipe's own `hints` table and `action`, and a slot's `file_formats`, are not carried yet, and no renderer reads them.
 
 ### Unknown slot keys
