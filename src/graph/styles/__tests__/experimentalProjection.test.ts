@@ -245,3 +245,14 @@ describe("stage bands", () => {
     expect(stageBands([], "y").bands).toEqual([]);
   });
 });
+
+describe("the AI mark", () => {
+  it("stays on a model step while the steps without a model are folded away", () => {
+    // Folded by default, the claim triage draws only steps that call a model;
+    // its layout steps, which do not, still count, so the sparkle stays.
+    const spec = method("claim_triage");
+    const projected = projectStyle(spec, "experimental");
+    const assess = projected.nodes.find((node) => node.id === idOf(spec, "assess_coverage"));
+    expect(marksOf(assess?.data ?? {})).toMatchObject({ kind: "step", callsModel: true });
+  });
+});

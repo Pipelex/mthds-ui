@@ -283,6 +283,18 @@ function isNative(concept: ConceptInfo | null, ...codes: string[]): boolean {
   return concept?.domain_code === "native" && codes.includes(concept.code);
 }
 
+/** The natives that hold a document, or the pages read off one. */
+const DOCUMENT_NATIVES = ["Document", "PDF", "Page", "TextAndImages"];
+
+/** A concept of the method's own with fields: what an extraction fills in. */
+function isStructure(concept: ConceptInfo | null): boolean {
+  if (!concept || concept.domain_code === "native") return false;
+  const properties = concept.json_schema?.properties;
+  return (
+    typeof properties === "object" && properties !== null && Object.keys(properties).length > 0
+  );
+}
+
 /** Working-material natives: what a step reads off a file on the way to the content. */
 const WORKING_NATIVES = ["Page", "TextAndImages", "SearchResult", "Html", "JSON"];
 
@@ -548,6 +560,8 @@ interface StepFacts {
   output: ConceptInfo | null;
   readsReference: boolean;
   readsImage: boolean;
+  /** Whether it reads a document: a file, a PDF, or the pages read off one. */
+  readsDocument: boolean;
   verdictField: string | null;
   isMainOutput: boolean;
   /** Whether its output reaches a deliverable: a PipeDocGen step, or the main output. */
@@ -608,6 +622,9 @@ function guessTask(facts: StepFacts): Sourced<PipeTask | null> {
     return guessed("summarization", "its output holds a summary field");
   }
   if (isNative(output, "Text", "Markdown")) return guessed("writing", "it writes a text");
+  if (facts.readsDocument && isStructure(output)) {
+    return guessed("extraction", "it turns a document into a structure");
+  }
   return guessed(null, "nothing in the semantics says which");
 }
 
@@ -794,6 +811,11 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     const readsImage = Object.values(pipe?.inputs ?? {}).some((slot) =>
       refinementChain(ctx, fullConcept(ctx, slot.concept)).some((link) => isNative(link, "Image")),
     );
+    const readsDocument = Object.values(pipe?.inputs ?? {}).some((slot) =>
+      refinementChain(ctx, fullConcept(ctx, slot.concept)).some((link) =>
+        isNative(link, ...DOCUMENT_NATIVES),
+      ),
+    );
     const routed = pipe?.type === "PipeCondition" ? routedVerdict(ctx, pipe) : null;
     const routesOnVerdict = routed?.field ?? null;
     const facts: StepFacts = {
@@ -802,6 +824,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       output,
       readsReference,
       readsImage,
+      readsDocument,
       verdictField,
       isMainOutput: node.io.outputs.some(
         (item) => item.digest !== undefined && mainOutputDigests.has(item.digest),

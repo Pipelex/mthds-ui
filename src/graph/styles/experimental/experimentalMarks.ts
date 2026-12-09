@@ -140,13 +140,13 @@ export function applyExperimentalMarks(args: {
   const spell = (text: string) => spellAsAuthor(text, spellings);
   const inputByDigest = new Map(meaning.inputs.map((input) => [input.digest, input]));
   const onThreadById = new Map<string, boolean>();
-  const drawnSteps = args.nodes
-    .filter((node) => node.type === NODE_TYPE_EXPERIMENTAL_STEP)
-    .flatMap((node) => {
-      const step = speakingStep(meaning, graphspec, node.id);
-      return step && !step.isGroup && step.stage.value !== "support" ? [step] : [];
-    });
-  const everyStepCallsModel = drawnSteps.length > 1 && drawnSteps.every((step) => step.callsModel);
+  // Read off every working step of the method, not the drawn ones, so folding
+  // a group never makes the sparkles come and go.
+  const workingSteps = Object.values(meaning.steps).filter(
+    (step) => !step.isGroup && step.pipeType !== "PipeCondition" && step.stage.value !== "support",
+  );
+  const everyStepCallsModel =
+    workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
 
   const nodes = args.nodes.map((node): GraphNode => {
     const data = { ...node.data };

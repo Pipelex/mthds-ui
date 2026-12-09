@@ -555,3 +555,33 @@ prompt = "Say $cv"
     expect(spellAsAuthor("Anything", new Map())).toBe("Anything");
   });
 });
+
+describe("the extraction guess", () => {
+  it("guesses extraction for an AI step that turns a document's pages into a structure", () => {
+    const profile = step(methodMeaning("candidate_shortlist"), "profile_candidate");
+    expect(profile.task.value).toBe("extraction");
+    expect(profile.task.source.from).not.toBe("hint");
+  });
+
+  it("guesses nothing for an AI step that makes a structure from plain text", () => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "notes"
+main_pipe = "tidy"
+
+[concept.Contact]
+description = "A contact"
+[concept.Contact.structure]
+name = { type = "text", description = "The name" }
+
+[pipe.tidy]
+type = "PipeLLM"
+description = "Tidy"
+inputs = { note = "Text" }
+output = "Contact"
+prompt = "Tidy @note"
+`),
+    );
+    expect(step(meaning, "tidy").task.value).toBeNull();
+  });
+});

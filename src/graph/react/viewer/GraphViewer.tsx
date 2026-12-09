@@ -1788,11 +1788,34 @@ function GraphViewerCanvas(
       return {
         onFoldAll: undefined as undefined | (() => void),
         onExpandAll: undefined as undefined | (() => void),
+        onResetFolds: undefined as undefined | (() => void),
         foldAllDisabled: false,
         expandAllDisabled: false,
+        resetFoldsDisabled: false,
       };
     }
+    // The folds the drawing opened with: the host's fold mode, plus what the
+    // style folds on its own. The reset returns to them and forgets the
+    // reader's choices, so a later style switch treats them as the style's.
+    const graphspec = rawGraphDataRef.current?.graphspec;
+    const hostFolds = seedFoldedControllers(foldModeRef.current, allControllerIds);
+    const styleFolds = new Set<string>();
+    if (graphspec && rawAnalysis) {
+      for (const id of GRAPH_STYLE_PIPELINES[graphStyle].defaultFolds(graphspec, rawAnalysis)) {
+        if (!hostFolds.has(id)) styleFolds.add(id);
+      }
+    }
+    const openingFolds = new Set([...hostFolds, ...styleFolds]);
+    const atOpening =
+      openingFolds.size === foldedControllers.size &&
+      [...openingFolds].every((id) => foldedControllers.has(id));
     return {
+      onResetFolds: () => {
+        readerOpenedRef.current = new Set();
+        styleDefaultFoldsRef.current = new Set(styleFolds);
+        setFoldedControllers(new Set(openingFolds));
+      },
+      resetFoldsDisabled: atOpening,
       onFoldAll: () => {
         markReaderFolds(allControllerIds, true);
         setFoldedControllers(new Set(allControllerIds));
@@ -1804,7 +1827,14 @@ function GraphViewerCanvas(
       foldAllDisabled: foldedControllers.size === allControllerIds.size,
       expandAllDisabled: foldedControllers.size === 0,
     };
-  }, [foldControlsAvailable, allControllerIds, foldedControllers, markReaderFolds]);
+  }, [
+    foldControlsAvailable,
+    allControllerIds,
+    rawAnalysis,
+    graphStyle,
+    foldedControllers,
+    markReaderFolds,
+  ]);
 
   const styleMenuOptions = React.useMemo(() => resolveStyleMenu(styleMenu), [styleMenu]);
 
@@ -1910,6 +1940,8 @@ function GraphViewerCanvas(
                 onExpandAll={foldAllProps.onExpandAll}
                 foldAllDisabled={foldAllProps.foldAllDisabled}
                 expandAllDisabled={foldAllProps.expandAllDisabled}
+                onResetFolds={foldAllProps.onResetFolds}
+                resetFoldsDisabled={foldAllProps.resetFoldsDisabled}
                 themeMode={showThemeToggle ? mode : undefined}
                 onThemeModeChange={showThemeToggle ? setMode : undefined}
                 rightOffset={detailOpen ? panelWidth : 0}

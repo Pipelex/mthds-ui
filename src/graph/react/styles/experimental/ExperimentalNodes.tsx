@@ -175,6 +175,10 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
                 <TaskIcon task={marks.task} size={ICON_PX.header} />
                 {TASK_WORDS[marks.task]}
               </>
+            ) : step.category === "ai" && marks ? (
+              // An AI step whose task nobody knows: the sparkle says "AI" on
+              // the right, as on every card, so the left only names it.
+              "AI step"
             ) : (
               <>
                 <CategoryIcon category={step.category} size={ICON_PX.header} />
@@ -182,12 +186,14 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
               </>
             )}
           </span>
-          {marks?.task && marks.callsModel && (
+          {/* The stakes say what the step is, so the flag stands with its task, on the left. */}
+          {marks?.stakes === "high" && <StakesMark />}
+          {/* The sparkle marks the steps that think: a task's, or an AI step's. */}
+          {marks?.callsModel && (marks.task || step.category === "ai") && (
             <span className="experimental-ai-mark" title="Calls an AI model">
               <AiSparkle size={ICON_PX.header} label="Calls an AI model" />
             </span>
           )}
-          {marks?.stakes === "high" && <StakesMark />}
           <StatusMark status={step.status} graphMode={step.graphMode} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
