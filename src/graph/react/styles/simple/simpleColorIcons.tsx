@@ -1,6 +1,7 @@
 // The full-colour icons the simple style draws, in the look of a current desktop. Most are Fluent UI System
 // Icons' colour set (vendored in fluentColorIcons.ts); the few that set has no
 // drawing for are drawn here in the same manner: soft gradients, no outline.
+// The AI sparkle is the exception: a palette role, drawn in the host's colour.
 
 import React from "react";
 
@@ -51,37 +52,28 @@ export function ColorIcon({
 
 // ─── Drawn here, in the same manner ─────────────────────────────────────────
 
-/** The AI mark: a warm sparkle, as the desktop's assistants draw it. */
+/**
+ * The AI mark: a sparkle, as the desktop's assistants draw it, in one colour,
+ * the host's: drawn in `currentColor`, which the stylesheet sets to
+ * `--simple-ai-accent` (`.simple-ai-sparkle`), so a host's palette colours it
+ * as it colours the model step's border and fill. The small star is lighter.
+ */
 export function AiSparkle({ size, label }: { size: number; label?: string }) {
-  const p = useGradientPrefix();
   return (
     <svg
-      className="simple-color-icon"
+      className="simple-ai-sparkle"
       width={size}
       height={size}
       viewBox="0 0 24 24"
+      fill="currentColor"
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
       {label && <title>{label}</title>}
-      <defs>
-        <linearGradient id={`${p}a`} x1="4" y1="3" x2="18" y2="21" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffcd0f" />
-          <stop offset="0.55" stopColor="#fe8401" />
-          <stop offset="1" stopColor="#e3426f" />
-        </linearGradient>
-        <linearGradient id={`${p}b`} x1="17" y1="1" x2="22" y2="8" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffe06b" />
-          <stop offset="1" stopColor="#fb9d1d" />
-        </linearGradient>
-      </defs>
+      <path d="M10.3 3.6a.75.75 0 0 1 1.4 0l1.55 4.17a3 3 0 0 0 1.78 1.78l4.17 1.55a.75.75 0 0 1 0 1.4l-4.17 1.55a3 3 0 0 0-1.78 1.78l-1.55 4.17a.75.75 0 0 1-1.4 0l-1.55-4.17a3 3 0 0 0-1.78-1.78L2.8 12.5a.75.75 0 0 1 0-1.4l4.17-1.55a3 3 0 0 0 1.78-1.78z" />
       <path
-        fill={`url(#${p}a)`}
-        d="M10.3 3.6a.75.75 0 0 1 1.4 0l1.55 4.17a3 3 0 0 0 1.78 1.78l4.17 1.55a.75.75 0 0 1 0 1.4l-4.17 1.55a3 3 0 0 0-1.78 1.78l-1.55 4.17a.75.75 0 0 1-1.4 0l-1.55-4.17a3 3 0 0 0-1.78-1.78L2.8 12.5a.75.75 0 0 1 0-1.4l4.17-1.55a3 3 0 0 0 1.78-1.78z"
-      />
-      <path
-        fill={`url(#${p}b)`}
+        fillOpacity="0.65"
         d="M19.2 1.4a.4.4 0 0 1 .75 0l.5 1.36c.1.27.31.48.58.58l1.36.5a.4.4 0 0 1 0 .75l-1.36.5a1 1 0 0 0-.58.58l-.5 1.36a.4.4 0 0 1-.75 0l-.5-1.36a1 1 0 0 0-.58-.58l-1.36-.5a.4.4 0 0 1 0-.75l1.36-.5a1 1 0 0 0 .58-.58z"
       />
     </svg>

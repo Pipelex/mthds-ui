@@ -502,6 +502,13 @@
   margin-left: auto;
   color: var(--text-muted);
 }
+/* The AI sparkle is drawn in `currentColor`: the host's AI accent, never a
+   colour of its own (`AiSparkle` in simpleColorIcons.tsx). */
+.simple-ai-sparkle {
+  flex: none;
+  display: block;
+  color: var(--simple-ai-accent);
+}
 
 /* A verdict's options, in their tones. */
 .simple-verdict {

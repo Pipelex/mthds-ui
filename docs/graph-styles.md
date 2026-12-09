@@ -148,6 +148,8 @@ The marks are coloured through CSS variables the viewer sets from its palette, s
 | `--simple-ai-accent`, `--simple-ai-border`, `--simple-ai-fill`                                       | A step that calls a model: its sparkle, border and fill | Mixed from `--color-accent`                                              |
 | `--simple-tone-positive`, `--simple-tone-caution`, `--simple-tone-negative`, `--simple-tone-neutral` | Outcome arrows and verdict chips by tone                | `var(--positive)`, `var(--caution)`, `var(--negative)`, `var(--neutral)` |
 
+No colour of these roles is written as a literal: the AI sparkle is drawn in `currentColor`, which its stylesheet sets to `--simple-ai-accent`, and the arrows, their heads and their labels name a variable alone. The file and intent icons are the exception, being Fluent's full-colour set by design. `src/graph/react/__tests__/simplePalette.test.ts` looks for literal colours where the style draws a role, an SVG fill, a gradient stop or a `var(--x, #hex)` fallback alike.
+
 The vocabularies these answers are written in are `src/graph/styles/simple/vocabularies.ts`. The standard's words, the `role`, `intent` and `part` hint words, the tones and the `PipeDocGen` formats, are held by `vocabularies.test.ts` to the copied MTHDS schema's enums and to the MTHDS protocol package's tuples, in both directions; the renderer's own words, the stages, tasks, focuses, stakes and file kinds above, are this renderer's until the standard states them.
 
 ### Legibility
