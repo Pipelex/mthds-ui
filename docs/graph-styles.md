@@ -39,6 +39,17 @@ A style declares what it supports, and the toolbar hides the controls it does no
 
 A switch redraws the same graph, so it keeps what the reader folded and opened. Only the folds a style adds by itself are swapped for the new style's: the simple style's folded sub-methods are unfolded again on a switch to the detailed style, and a controller the reader folded stays folded in both. A new spec starts afresh, from the host's `foldMode` and the style's own folds.
 
+## What a fold does to the view
+
+Folding or opening a group works the same way in every style, whether the reader clicks a detailed controller group's fold button, a folded card's expander, a simple frame's fold button, a folded step's "steps inside" or the open button in a step's detail panel.
+
+- **The chart rearranges rather than redraws.** Every fold reruns the whole layout, and the steps glide from their old places to their new ones while the steps that were not drawn before fade in and the arrows fade back once the steps have arrived. The glide plays only when the reader's system does not ask for reduced motion (`prefers-reduced-motion: no-preference`); otherwise the chart jumps to its new layout. It lasts `FOLD_MOTION_MS` in `GraphViewer.tsx`, the same duration as the view's own move, and the classes that drive it are `graph-fold-motion` on the container and `graph-node--entering` on a step that appears, in `graph-core.css`.
+- **The zoom stays and the clicked group keeps its place on screen.** The view does not re-frame the whole chart. It keeps the middle of the edge the group grows from where it was: the top edge in a top-to-bottom chart, the left edge in a left-to-right one, and the opposite edges in the two reversed directions. When the group is cousin-folded with others that share its pipe, the one clicked is the one kept.
+- **Two guardrails follow.** When the redrawn group would spill past an edge of the view, the view pans by as little as it takes to bring it back inside, keeping a margin of `FOLD_VIEW_MARGIN_PX`; the part of the canvas an open detail panel covers counts as outside. When the group is larger than the view at the current zoom, the view zooms out onto the group, and only then does the zoom change.
+- **Far branches may move.** Since the whole layout reruns, steps away from the clicked group can shift and two branches can even swap sides; only the clicked group is held in place.
+
+The rule is the pure `foldViewport` (`src/graph/react/viewer/foldViewport.ts`), tested on its own. The toolbar's three fold buttons act on the whole chart and re-frame it: "Fold all controllers", "Expand all controllers", and "Back to the suggested folds", which returns every controller to the folds a fresh drawing opens with, the host's `foldMode` plus the active style's own folds, forgets what the reader folded and opened, and is disabled when the folds are already the suggested ones. The `Misc/FoldViewport` stories fold and open a group in each style and check that the zoom has not changed.
+
 ## What the simple style draws
 
 The simple style is a projection of the same `GraphSpec`: it shows only what the method declares, in the words its author wrote, and guesses nothing.

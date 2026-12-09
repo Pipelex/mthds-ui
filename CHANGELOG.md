@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **"Back to the suggested folds" in the graph toolbar**: beside fold-all and expand-all, `GraphViewer`'s toolbar offers a button that returns every controller to the folds a fresh drawing opens with, the host's `foldMode` plus the active style's own folds, and forgets what the reader folded and opened; it is disabled when the folds are already the suggested ones, and like the other two it re-frames the whole chart. See [docs/graph-styles.md](docs/graph-styles.md#what-a-fold-does-to-the-view).
+
+### Changed
+
+- **A fold keeps the reader's place**: folding or opening one group, in the detailed and the simple style alike, no longer re-frames the whole chart: the zoom stays and the clicked group keeps its place on screen, the view panning only when the group would spill past an edge and zooming out onto it only when it is larger than the view. The steps glide to their new places and the new ones fade in, unless the reader's system asks for reduced motion. See [docs/graph-styles.md](docs/graph-styles.md#what-a-fold-does-to-the-view).
+
 ## [v0.67.0] - 2026-12-09
 
 ### Added
