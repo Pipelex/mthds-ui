@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { GraphViewer } from "../GraphViewer";
-import { STATIC_CV_BATCH_SCREENING, STATIC_CV_SCREENING } from "./staticGraphSpec";
+import {
+  STATIC_CV_BATCH_SCREENING,
+  STATIC_CV_SCREENING,
+  STATIC_WIDE_PARALLEL,
+} from "./staticGraphSpec";
 import { waitForGraphRender } from "./storyTestUtils";
 
 /**
@@ -196,5 +200,55 @@ export const SimpleFoldKeepsZoom: Story = {
     });
     await expect(frames()).toBeGreaterThan(0);
     await expect(reset()).toBeDisabled();
+  },
+};
+
+/** Expect every node of the drawing to lie inside the canvas, as a fit leaves it. */
+async function expectWholeChartInView(canvasElement: HTMLElement): Promise<void> {
+  const flow = canvasElement.querySelector<HTMLElement>(".react-flow");
+  if (!flow) throw new Error("no canvas");
+  const bounds = flow.getBoundingClientRect();
+  const nodes = Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"));
+  await expect(nodes.length).toBeGreaterThan(0);
+  for (const node of nodes) {
+    const box = node.getBoundingClientRect();
+    await expect(box.left).toBeGreaterThanOrEqual(bounds.left - 1);
+    await expect(box.right).toBeLessThanOrEqual(bounds.right + 1);
+    await expect(box.top).toBeGreaterThanOrEqual(bounds.top - 1);
+    await expect(box.bottom).toBeLessThanOrEqual(bounds.bottom + 1);
+  }
+}
+
+export const FoldAllReframesWholeChart: Story = {
+  args: {
+    graph: { graphSpec: STATIC_WIDE_PARALLEL },
+    graphStyle: "detailed",
+    initialDirection: "TB",
+    initialShowControllers: true,
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await waitForSettledView(canvasElement);
+    const canvas = within(canvasElement);
+
+    // Fold all shrinks the chart to one card, framed whole.
+    await userEvent.click(canvas.getByLabelText("Fold all controllers"));
+    await waitFor(
+      () => expect(canvasElement.querySelectorAll(".controller-group-node").length).toBe(0),
+      { timeout: 5000 },
+    );
+    await waitForSettledView(canvasElement);
+    await expectWholeChartInView(canvasElement);
+
+    // Expand all grows it back, and the fit frames the grown chart, not the
+    // sizes the glide had reached when it was measured.
+    await userEvent.click(canvas.getByLabelText(/Expand all controllers/));
+    await waitFor(
+      () =>
+        expect(canvasElement.querySelectorAll(".controller-group-node").length).toBeGreaterThan(0),
+      { timeout: 5000 },
+    );
+    await waitForSettledView(canvasElement);
+    await expectWholeChartInView(canvasElement);
   },
 };

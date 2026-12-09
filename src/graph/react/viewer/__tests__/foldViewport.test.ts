@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   FOLD_VIEW_MARGIN_PX,
+  FOLD_VIEW_MIN_ZOOM,
   foldAnchorPoint,
   foldViewport,
 } from "@graph/react/viewer/foldViewport";
@@ -21,61 +22,49 @@ describe("foldAnchorPoint", () => {
 });
 
 describe("foldViewport", () => {
-  it("keeps the top middle of the group in place in a vertical chart", () => {
-    // Opened, the group's top middle moved 40 to the right and it grew downward.
-    const move = foldViewport({
+  it.each([
+    {
+      // Opened, the group's top middle moved 40 to the right and it grew downward.
+      name: "keeps the top middle of the group in place in a vertical chart",
+      direction: "TB",
       before: { x: 300, y: 400, width: 160, height: 100 },
       after: { x: 250, y: 400, width: 340, height: 250 },
-      viewport,
-      view,
+      expected: { x: 100 - 40, y: 50, zoom: 1 },
+    },
+    {
+      name: "keeps the anchor in place when a group folds and shrinks",
       direction: "TB",
-    });
-    expect(move).toEqual({ kind: "pan", viewport: { x: 100 - 40, y: 50, zoom: 1 } });
-  });
-
-  it("keeps the anchor in place when a group folds and shrinks", () => {
-    const move = foldViewport({
       before: { x: 250, y: 400, width: 340, height: 250 },
       after: { x: 300, y: 400, width: 160, height: 100 },
-      viewport,
-      view,
-      direction: "TB",
-    });
-    expect(move).toEqual({ kind: "pan", viewport: { x: 100 + 40, y: 50, zoom: 1 } });
-  });
-
-  it("keeps the left middle in place in a horizontal chart", () => {
-    const move = foldViewport({
+      expected: { x: 100 + 40, y: 50, zoom: 1 },
+    },
+    {
+      name: "keeps the left middle in place in a horizontal chart",
+      direction: "LR",
       before: { x: 300, y: 300, width: 160, height: 100 },
       after: { x: 320, y: 250, width: 300, height: 200 },
-      viewport,
-      view,
-      direction: "LR",
-    });
-    expect(move).toEqual({ kind: "pan", viewport: { x: 100 - 20, y: 50, zoom: 1 } });
-  });
-
-  it("keeps the bottom middle in place in a bottom-to-top chart", () => {
-    // The group grew upward from its bottom edge, which stayed where it was.
-    const move = foldViewport({
+      expected: { x: 100 - 20, y: 50, zoom: 1 },
+    },
+    {
+      // The group grew upward from its bottom edge, which stayed where it was.
+      name: "keeps the bottom middle in place in a bottom-to-top chart",
+      direction: "BT",
       before: { x: 300, y: 300, width: 160, height: 100 },
       after: { x: 300, y: 200, width: 160, height: 200 },
-      viewport,
-      view,
-      direction: "BT",
-    });
-    expect(move).toEqual({ kind: "pan", viewport });
-  });
-
-  it("keeps the right middle in place in a right-to-left chart", () => {
-    const move = foldViewport({
+      expected: viewport,
+    },
+    {
+      name: "keeps the right middle in place in a right-to-left chart",
+      direction: "RL",
       before: { x: 300, y: 300, width: 160, height: 100 },
       after: { x: 200, y: 300, width: 260, height: 100 },
-      viewport,
-      view,
-      direction: "RL",
+      expected: viewport,
+    },
+  ] as const)("$name", ({ direction, before, after, expected }) => {
+    expect(foldViewport({ before, after, viewport, view, direction })).toEqual({
+      kind: "pan",
+      viewport: expected,
     });
-    expect(move).toEqual({ kind: "pan", viewport });
   });
 
   it("keeps the zoom and scales the pan by it", () => {
@@ -132,27 +121,76 @@ describe("foldViewport", () => {
     expect(move).toEqual({ kind: "pan", viewport });
   });
 
-  it("zooms out onto the group when it is taller than the view", () => {
-    const after = { x: 0, y: 0, width: 400, height: 900 };
-    const move = foldViewport({
-      before: { x: 0, y: 0, width: 160, height: 100 },
-      after,
-      viewport,
-      view,
+  it.each([
+    {
+      name: "zooms out onto the group when it is taller than the view",
       direction: "TB",
-    });
-    expect(move).toEqual({ kind: "fit", box: after });
-  });
-
-  it("zooms out onto the group when it is wider than the view", () => {
-    const after = { x: 0, y: 0, width: 1000, height: 100 };
+      after: { x: 0, y: 0, width: 400, height: 900 },
+      viewport,
+      view,
+      zoom: (800 - 2 * FOLD_VIEW_MARGIN_PX) / 900,
+    },
+    {
+      name: "zooms out onto the group when it is wider than the view",
+      direction: "LR",
+      after: { x: 0, y: 0, width: 1000, height: 100 },
+      viewport,
+      view,
+      zoom: (1000 - 2 * FOLD_VIEW_MARGIN_PX) / 1000,
+    },
+    {
+      // A detail panel covers the right 380 px: the group fits the 620 px left
+      // of it, not the whole canvas, and so never sits behind the panel.
+      name: "fits the part of the canvas the reader sees",
+      direction: "LR",
+      after: { x: 200, y: 100, width: 600, height: 100 },
+      viewport,
+      view: { width: 620, height: 800 },
+      zoom: (620 - 2 * FOLD_VIEW_MARGIN_PX) / 600,
+    },
+    {
+      // Already zoomed out, the group still outgrows the view: zoom out further.
+      name: "zooms out from a zoom below one",
+      direction: "TB",
+      after: { x: 0, y: 0, width: 2000, height: 100 },
+      viewport: { x: 0, y: 0, zoom: 0.5 },
+      view,
+      zoom: (1000 - 2 * FOLD_VIEW_MARGIN_PX) / 2000,
+    },
+    {
+      // A group too large for the zoom floor stops at the floor.
+      name: "stops at the viewer's zoom floor",
+      direction: "TB",
+      after: { x: 0, y: 0, width: 100000, height: 100 },
+      viewport,
+      view,
+      zoom: FOLD_VIEW_MIN_ZOOM,
+    },
+  ] as const)("$name", ({ direction, after, viewport: from, view: seen, zoom }) => {
     const move = foldViewport({
       before: { x: 0, y: 0, width: 160, height: 100 },
       after,
-      viewport,
-      view,
-      direction: "LR",
+      viewport: from,
+      view: seen,
+      direction,
     });
-    expect(move).toEqual({ kind: "fit", box: after });
+    expect(move.kind).toBe("fit");
+    expect(move.viewport.zoom).toBeCloseTo(zoom, 9);
+    // Never closer than before.
+    expect(move.viewport.zoom).toBeLessThanOrEqual(from.zoom);
+    // Centred in the view, and inside its margin whenever the floor allows.
+    const { x, y, zoom: z } = move.viewport;
+    expect(x + (after.x + after.width / 2) * z).toBeCloseTo(seen.width / 2, 6);
+    expect(y + (after.y + after.height / 2) * z).toBeCloseTo(seen.height / 2, 6);
+    if (z > FOLD_VIEW_MIN_ZOOM) {
+      expect(x + after.x * z).toBeGreaterThanOrEqual(FOLD_VIEW_MARGIN_PX - 1e-6);
+      expect(x + (after.x + after.width) * z).toBeLessThanOrEqual(
+        seen.width - FOLD_VIEW_MARGIN_PX + 1e-6,
+      );
+      expect(y + after.y * z).toBeGreaterThanOrEqual(FOLD_VIEW_MARGIN_PX - 1e-6);
+      expect(y + (after.y + after.height) * z).toBeLessThanOrEqual(
+        seen.height - FOLD_VIEW_MARGIN_PX + 1e-6,
+      );
+    }
   });
 });

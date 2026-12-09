@@ -210,6 +210,26 @@ function groupBoxOf(
     : nodes
         .map((node) => node.id)
         .filter((id) => !isStuffNodeId(id) && isInsideGroup(id, groupId, childToCtrl));
+  return drawnBoxOf(container, nodes, ids);
+}
+
+/**
+ * The box the whole drawing takes, read the same way as `groupBoxOf`: its
+ * top-level nodes, each group holding what it frames. A re-framing fit reads
+ * it rather than letting `fitView` read ReactFlow's measurements, which lag a
+ * rebuild and, under the glide, catch a group's size mid-transition.
+ */
+function drawingBoxOf(container: HTMLElement | null, nodes: readonly AppNode[]): Box | null {
+  const ids = nodes.filter((node) => !node.parentId && !node.hidden).map((node) => node.id);
+  return drawnBoxOf(container, nodes, ids);
+}
+
+/** The box of the nodes among `nodes` named by `ids`, in the chart's coordinates. */
+function drawnBoxOf(
+  container: HTMLElement | null,
+  nodes: readonly AppNode[],
+  ids: readonly string[],
+): Box | null {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   let left = Infinity;
   let top = Infinity;
@@ -1601,13 +1621,14 @@ function GraphViewerCanvas(
     let cancelled = false;
     const isStale = () => isLayoutStale(cancelled, currentGraphspec, graphspecRef.current);
 
-    // The clicked group's box and the view before the rebuild.
+    // The clicked group's box before the rebuild. The viewport is read only
+    // once the new layout is drawn, so a pan or zoom the reader makes while it
+    // is computed is kept.
     const flowBefore = reactFlowRef.current;
     const anchorBefore =
       anchorId && flowBefore
         ? groupBoxOf(containerRef.current, flowBefore.getNodes(), anchorId, raw.childToCtrl)
         : null;
-    const viewportBefore = flowBefore?.getViewport() ?? null;
 
     const style = graphStyleRef.current;
     const folded = applyFolds(
@@ -1671,27 +1692,33 @@ function GraphViewerCanvas(
         setTimeout(() => {
           const instance = reactFlowRef.current;
           if (isStale() || !instance || !interactiveRef.current) return;
-          const duration = motion ? { duration: FOLD_MOTION_MS } : {};
+          // A straight move: d3's default path between two views zooms out
+          // and back in on the way, which a move that keeps the zoom must not.
+          const move = motion
+            ? { duration: FOLD_MOTION_MS, interpolate: "linear" as const }
+            : { interpolate: "linear" as const };
           // One group folded or opened: the view keeps it in place at the same
           // zoom, with the guardrails of `foldViewport`. Anything else, and a
           // group that is no longer drawn, re-frames the chart.
+          const container = containerRef.current;
           const anchorAfter = anchorId
-            ? groupBoxOf(containerRef.current, nextNodes, anchorId, raw.childToCtrl)
+            ? groupBoxOf(container, nextNodes, anchorId, raw.childToCtrl)
             : null;
-          const view = containerRef.current ? visibleFlowSize(containerRef.current) : null;
-          if (anchorBefore && anchorAfter && viewportBefore && view) {
-            const move = foldViewport({
+          const view = container ? visibleFlowSize(container) : null;
+          if (anchorBefore && anchorAfter && view) {
+            const next = foldViewport({
               before: anchorBefore,
               after: anchorAfter,
-              viewport: viewportBefore,
+              viewport: instance.getViewport(),
               view,
               direction: directionRef.current,
             });
-            if (move.kind === "pan") void instance.setViewport(move.viewport, duration);
-            else void instance.fitBounds(move.box, { padding: 0.1, ...duration });
+            void instance.setViewport(next.viewport, move);
             return;
           }
-          void instance.fitView({ padding: 0.1, ...duration });
+          const drawing = drawingBoxOf(container, nextNodes);
+          if (drawing) void instance.fitBounds(drawing, { padding: 0.1, ...move });
+          else void instance.fitView({ padding: 0.1, ...move });
         }, 50);
       } catch (err) {
         reportLayoutFailure(err, currentGraphspec, isStale());

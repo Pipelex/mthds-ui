@@ -1,5 +1,6 @@
 // Where the view goes when the reader folds or opens one group.
-// Pure: no React, no ReactFlow instance, so the rule is tested on its own.
+// No React and no ReactFlow instance, so the rule is tested on its own; the fit
+// is ReactFlow's own pure `getViewportForBounds`.
 //
 // The view does not re-frame the whole chart, and it keeps its zoom. The group
 // the reader clicked keeps its place on screen: the middle of the edge the
@@ -7,8 +8,12 @@
 // edge in a left-to-right one, and the opposite edges in the two reversed
 // directions. Two guardrails follow: when the group, once redrawn, would spill
 // past an edge of the view, the view pans just enough to bring it back; when it
-// is larger than the view at the current zoom, the view zooms out to fit it.
+// is larger than the view at the current zoom, the view zooms out to fit it,
+// never in. "The view" is the part of the canvas the reader sees, so a caller
+// with a detail panel over the canvas's right side passes the width it leaves.
 // See docs/graph-styles.md, "What a fold does to the view".
+
+import { getViewportForBounds } from "@xyflow/react";
 
 import type { GraphDirection } from "@graph/types";
 
@@ -30,8 +35,14 @@ export interface Viewport {
 /** The room kept between the group and the view's edges, in screen pixels. */
 export const FOLD_VIEW_MARGIN_PX = 32;
 
-/** Either a pan at the same zoom, or a fit onto the group's box. */
-export type FoldViewMove = { kind: "pan"; viewport: Viewport } | { kind: "fit"; box: Box };
+/** The viewer's zoom floor, ReactFlow's `minZoom` on the interactive canvas. */
+export const FOLD_VIEW_MIN_ZOOM = 0.1;
+
+/**
+ * Either a pan at the same zoom, or a fit onto the group's box at a zoom no
+ * closer than before; both are the viewport to move to.
+ */
+export type FoldViewMove = { kind: "pan" | "fit"; viewport: Viewport };
 
 /** The point of a box that stays put: the middle of the edge the group grows from. */
 export function foldAnchorPoint(box: Box, direction: GraphDirection): { x: number; y: number } {
@@ -49,8 +60,9 @@ export function foldAnchorPoint(box: Box, direction: GraphDirection): { x: numbe
 
 /**
  * The view after one group was folded or opened: `before` and `after` are the
- * group's box in the chart's coordinates, `viewport` the view before the fold,
- * `view` the size of the view on screen.
+ * group's box in the chart's coordinates, `viewport` the view as it stands when
+ * the new layout is drawn, `view` the size of the part of the canvas the reader
+ * sees, from the canvas's top left corner.
  */
 export function foldViewport(args: {
   before: Box;
@@ -59,16 +71,22 @@ export function foldViewport(args: {
   view: { width: number; height: number };
   direction: GraphDirection;
   margin?: number;
+  minZoom?: number;
 }): FoldViewMove {
   const { before, after, viewport, view, direction } = args;
   const margin = args.margin ?? FOLD_VIEW_MARGIN_PX;
   const { zoom } = viewport;
-  // Too large to show whole at this zoom: zoom out onto the group.
+  // Too large to show whole at this zoom: zoom out onto the group, centred in
+  // the view with the margin around it, and never closer than before.
   if (
     after.width * zoom > view.width - 2 * margin ||
     after.height * zoom > view.height - 2 * margin
   ) {
-    return { kind: "fit", box: after };
+    const minZoom = Math.min(args.minZoom ?? FOLD_VIEW_MIN_ZOOM, zoom);
+    return {
+      kind: "fit",
+      viewport: getViewportForBounds(after, view.width, view.height, minZoom, zoom, `${margin}px`),
+    };
   }
   // Keep the anchor where it was on screen.
   const was = foldAnchorPoint(before, direction);
