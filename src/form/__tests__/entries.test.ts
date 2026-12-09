@@ -57,6 +57,7 @@ import type {
   OpenExternal,
   PdfWorkerConfig,
   PdfWorkerSource,
+  PictureOrigins,
   RenditionRequest,
   ResolveDocumentPdf,
   ResolveRendition,
@@ -437,6 +438,22 @@ describe("the ./form/react entry", () => {
     for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
       expect(strings.uploadFileInstead).toBeTypeOf("string");
       expect(strings.webpageUrlAria("Source")).toBeTypeOf("string");
+    }
+  });
+
+  it("carries the origins a host lets a file field paint a picture from, and the list's link strings", () => {
+    // Kernel 0.51.0. `pictureOrigins` names the web origins, beside the page's
+    // own, a file field paints a picture from, on `FieldEnv`, which `RunPanel`'s
+    // `env` passes through to every control, and on `MethodForm`. A host
+    // supplying a complete `FieldStrings` adds the strings of the `app` list's
+    // link input and of a picture shown as a link.
+    expectTypeOf<PictureOrigins>().toEqualTypeOf<readonly string[]>();
+    expectTypeOf<FieldEnv["pictureOrigins"]>().toEqualTypeOf<PictureOrigins | undefined>();
+    expectTypeOf<MethodFormProps["pictureOrigins"]>().toEqualTypeOf<PictureOrigins | undefined>();
+    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
+      expect(strings.openLink).toBeTypeOf("string");
+      expect(strings.addLink).toBeTypeOf("string");
+      expect(strings.listUrlAria("Sources")).toBeTypeOf("string");
     }
   });
 
