@@ -313,7 +313,11 @@ const EUR_UNITS = new Set(["EUR", "€", "EURO", "EUROS"]);
 /** Sterling by its code or its sign; "pounds" alone could be a weight, so it stays a number. */
 const GBP_UNITS = new Set(["GBP", "£"]);
 
-/** The ISO 4217 codes the runtime knows, so `GBP` or `JPY` reads as money and `kWh` does not. */
+/**
+ * The ISO 4217 codes the runtime knows, so `GBP` or `JPY` reads as money and `kWh` does not.
+ * A code counts only as the author wrote it, in capitals: many codes are also words
+ * (`ALL`, `CUP`, `TOP`, `MOP`), and a unit of "cup" or "top" is a measure, not a currency.
+ */
 const CURRENCY_CODES: ReadonlySet<string> = (() => {
   try {
     return new Set(Intl.supportedValuesOf("currency"));
@@ -333,7 +337,7 @@ export function metricKind(concept: ConceptInfo | null, field: string): MetricKi
     if (USD_UNITS.has(upper)) return "usd";
     if (EUR_UNITS.has(upper)) return "eur";
     if (GBP_UNITS.has(upper)) return "gbp";
-    if (CURRENCY_CODES.has(upper)) return "money";
+    if (unit === upper && CURRENCY_CODES.has(unit)) return "money";
     return "number";
   }
   return fieldSchema(concept, field).type === "integer" ? "count" : "number";
@@ -449,18 +453,24 @@ const WORKING_NATIVES = ["Page", "TextAndImages", "SearchResult", "Html", "JSON"
 // ─── Titles ──────────────────────────────────────────────────────────────────
 
 /** The words a sentence does not end after, though a full stop follows them, in lower case. */
-const ABBREVIATIONS: ReadonlySet<string> = new Set([
-  "vs",
-  "e.g",
-  "i.e",
-  "etc",
-  "dr",
-  "mr",
-  "mrs",
-  "ms",
-  "st",
-  "no",
-]);
+const ABBREVIATIONS: ReadonlySet<string> = new Set(["vs", "e.g", "i.e", "etc"]);
+
+/**
+ * The titles a sentence does not end after, in lower case, counted only when
+ * capitalised ("Dr. Smith", "St. Paul"): in lower case, "dr", "st" or "ms" may be
+ * a unit that ends a sentence. "No." is no title: before a number ("No. 7") a full
+ * stop never looks like a sentence's end, and before a word ("Answer yes or no.
+ * Then explain.") it is one.
+ */
+const TITLE_ABBREVIATIONS: ReadonlySet<string> = new Set(["dr", "mr", "mrs", "ms", "st"]);
+
+/** Whether a full stop after `word` is an abbreviation's rather than a sentence's end. */
+function endsAbbreviation(word: string): boolean {
+  const bare = word.replace(/^[^\p{L}]+/u, "");
+  const lower = bare.toLowerCase();
+  if (ABBREVIATIONS.has(lower)) return true;
+  return TITLE_ABBREVIATIONS.has(lower) && /^\p{Lu}/u.test(bare);
+}
 
 /**
  * A description's first sentence: up to the first `.`, `!` or `?` that a space
@@ -472,8 +482,7 @@ export function firstSentence(text: string): string {
   for (let match = end.exec(text); match; match = end.exec(text)) {
     if (match[0] === ".") {
       const word = /(\S+)$/.exec(text.slice(0, match.index))?.[1] ?? "";
-      const bare = word.replace(/^[^\p{L}]+/u, "").toLowerCase();
-      if (ABBREVIATIONS.has(bare)) continue;
+      if (endsAbbreviation(word)) continue;
     }
     return text.slice(0, match.index + 1);
   }

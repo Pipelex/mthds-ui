@@ -95,6 +95,10 @@ prompt = "@z"
     ["Sends it to Dr. Smith. Then waits.", "Sends it to Dr. Smith."],
     ["Lists apples, pears, etc. and nothing else.", "Lists apples, pears, etc. and nothing else."],
     ["Files form No. 7 today. Then rests.", "Files form No. 7 today."],
+    ["Answer yes or no. Then explain why.", "Answer yes or no."],
+    ["Walk down the main st. Then turn left.", "Walk down the main st."],
+    ["Waits 20 ms. Then retries.", "Waits 20 ms."],
+    ["Meets Mr. Jones and St. Paul. Then leaves.", "Meets Mr. Jones and St. Paul."],
     ["Stops here. then goes on.", "Stops here. then goes on."],
     ["Asks why? Then answers.", "Asks why?"],
     ["Checks the y.\n\nThen more.", "Checks the y."],
@@ -728,6 +732,38 @@ prompt = "Measure @note"
       headcount: "count",
       distance: "number",
       ratio: "number",
+    });
+  });
+
+  it("reads a currency code only as the author wrote it, in capitals", () => {
+    // Many ISO 4217 codes are also words: a unit of "cup" or "top" is a measure.
+    const spec = specOf(`
+domain = "kinds"
+main_pipe = "measure"
+[concept.Measures]
+description = "Words that are also currency codes"
+[concept.Measures.structure]
+flour  = { type = "number", description = "Flour", unit = "cup", hints = { part = "metric" } }
+spin   = { type = "number", description = "Spin", unit = "top", hints = { part = "metric" } }
+shares = { type = "number", description = "Shares", unit = "all", hints = { part = "metric" } }
+lek    = { type = "number", description = "Lek", unit = "ALL", hints = { part = "metric" } }
+pesos  = { type = "number", description = "Pesos", unit = "CUP", hints = { part = "metric" } }
+[pipe.measure]
+type = "PipeLLM"
+description = "Measure"
+inputs = { note = "Text" }
+output = "Measures"
+prompt = "Measure @note"
+`);
+    const kinds = Object.fromEntries(
+      step(buildMethodMeaning(spec), "measure").metrics.map((metric) => [metric.field, metric.kind]),
+    );
+    expect(kinds).toEqual({
+      flour: "number",
+      spin: "number",
+      shares: "number",
+      lek: "money",
+      pesos: "money",
     });
   });
 
