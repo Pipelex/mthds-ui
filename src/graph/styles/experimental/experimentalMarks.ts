@@ -55,6 +55,8 @@ export interface ExperimentalStepMarks {
   evidenceWords: string | null;
   /** Whether the metric and evidence marks take a row each, their words being too long for one. */
   footSplit: boolean;
+  /** For a folded group: whether a step inside it thinks, so it takes the AI step's look. */
+  thinksInside: boolean;
   fileOut: FileFormat | null;
   /** Plumbing, drawn as a small dot on the arrow (`support` steps). */
   dot: boolean;
@@ -119,6 +121,7 @@ function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): Experimenta
     metricWords: metricWords(step.metrics),
     evidenceWords: evidenceWords(step.evidence),
     footSplit: false,
+    thinksInside: step.isGroup && step.thinksInside,
     fileOut: step.fileOut,
     dot: step.stage.value === "support" && !step.isGroup,
   };
@@ -127,7 +130,16 @@ function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): Experimenta
 /** A metric says its name; several say how many. */
 function metricWords(metrics: readonly MetricFact[]): string | null {
   if (metrics.length === 0) return null;
-  return metrics.length === 1 ? fieldWords(metrics[0].field) : `${metrics.length} metrics`;
+  if (metrics.length > 1) return `${metrics.length} metrics`;
+  const [metric] = metrics;
+  return metric.scale
+    ? `${fieldWords(metric.field)} ${scaleWords(metric.scale)}`
+    : fieldWords(metric.field);
+}
+
+/** A rating's scale in words: "/10" from 0 or 1, else its range. */
+function scaleWords(scale: { min: number; max: number }): string {
+  return scale.min === 0 || scale.min === 1 ? `/${scale.max}` : `${scale.min}–${scale.max}`;
 }
 
 /** One piece of evidence says what it is; several say "evidence". */
@@ -272,9 +284,17 @@ export function applyExperimentalMarks(args: {
   for (const node of nodes) {
     const writer =
       node.type === NODE_TYPE_EXPERIMENTAL_STEP ? meaning.steps[node.id]?.laysOut : null;
-    // Only when every arrow into the layout step comes from its writer.
+    // Only when every arrow into the layout step comes from its writer, and
+    // not when the pair is a group's whole content: that group, folded, is the
+    // merged step, and opened, it shows the two.
     const fed = args.edges.filter((edge) => edge.target === node.id);
-    if (writer && drawnIds.has(writer) && fed.every((edge) => edge.source === writer)) {
+    const inPairGroup = meaning.steps[node.id]?.pairGroup != null;
+    if (
+      writer &&
+      !inPairGroup &&
+      drawnIds.has(writer) &&
+      fed.every((edge) => edge.source === writer)
+    ) {
       absorbed.set(node.id, writer);
     }
   }

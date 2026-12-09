@@ -288,3 +288,27 @@ describe("the foot's metric and evidence marks", () => {
     expect(marks).toMatchObject({ metricWords: "4 metrics" });
   });
 });
+
+describe("a write-and-layout pair that is its group's whole content", () => {
+  const spec = method("claim_triage");
+  const group = idOf(spec, "send_adjuster");
+  const writer = idOf(spec, "brief_adjuster");
+  const layout = idOf(spec, "print_adjuster_brief");
+  const nodeOf = (nodes: readonly GraphNode[], id: string) => nodes.find((node) => node.id === id);
+
+  it("folds as one step showing the file, on the thread its inside runs on", () => {
+    const { nodes } = projectStyle(spec, "experimental");
+    expect(nodeOf(nodes, writer)).toBeUndefined();
+    expect(marksOf(nodeOf(nodes, group)?.data ?? {})).toMatchObject({
+      fileOut: "pdf",
+      onThread: true,
+      thinksInside: true,
+    });
+  });
+
+  it("opens on both steps, the file on the layout step alone", () => {
+    const { nodes } = projectStyle(spec, "experimental", [], [group]);
+    expect(marksOf(nodeOf(nodes, writer)?.data ?? {})).toMatchObject({ fileOut: null });
+    expect(marksOf(nodeOf(nodes, layout)?.data ?? {})).toMatchObject({ fileOut: "pdf" });
+  });
+});

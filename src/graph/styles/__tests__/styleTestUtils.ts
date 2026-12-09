@@ -16,6 +16,7 @@ export function projectStyle(
   spec: GraphSpec,
   style: GraphStyleId,
   extraFolds: readonly string[] = [],
+  opened: readonly string[] = [],
 ): StyleProjection {
   const { graphData, analysis } = buildGraph(spec, EDGE_TYPE.DEFAULT);
   const pipeline = GRAPH_STYLE_PIPELINES[style];
@@ -23,6 +24,7 @@ export function projectStyle(
     ...(analysis ? pipeline.defaultFolds(spec, analysis) : []),
     ...extraFolds,
   ]);
+  for (const id of opened) folds.delete(id);
   const folded =
     analysis && folds.size > 0
       ? applyFolds(graphData, analysis, spec, folds)

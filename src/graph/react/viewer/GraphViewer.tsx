@@ -115,6 +115,32 @@ const edgeTypes = {
 // The still presentation's flow settings: nothing pans, zooms, drags, connects,
 // selects or takes focus, and the wheel scrolls the page the drawing sits in.
 // `panOnScroll` and the zoom floor are set beside the canvas's own values.
+/**
+ * How long a fold's rearrangement takes: the steps glide to their new places,
+ * the steps that appear fade in, and the arrows fade back once they settle
+ * (`.graph-fold-motion` in `graph-core.css`). Spike branch: a fold used to
+ * redraw the whole chart in one jump.
+ */
+const FOLD_MOTION_MS = 400;
+
+/** Whether the reader asked for less motion, in which case a fold jumps as before. */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  );
+}
+
+/** The nodes of a rebuild, the ones that were not drawn before marked as entering. */
+function markEntering(previous: readonly AppNode[], next: AppNode[]): AppNode[] {
+  const drawn = new Set(previous.map((node) => node.id));
+  return next.map((node) =>
+    drawn.has(node.id)
+      ? node
+      : { ...node, className: [node.className, "graph-node--entering"].filter(Boolean).join(" ") },
+  );
+}
+
 const STILL_FLOW_PROPS = {
   panOnDrag: false,
   zoomOnScroll: false,
@@ -922,6 +948,15 @@ function GraphViewerCanvas(
   // Fold state: tracks which controllers the user has folded into pipe cards.
   // Empty by default. Reset when graphspec changes.
   const [foldedControllers, setFoldedControllers] = React.useState<Set<string>>(new Set());
+  // Set while a fold's rearrangement plays (`FOLD_MOTION_MS`).
+  const [foldMotion, setFoldMotion] = React.useState(false);
+  const foldMotionTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  React.useEffect(
+    () => () => {
+      if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
+    },
+    [],
+  );
   // The folds the current style added on its own, as opposed to the host's fold
   // mode and the reader's: a style switch swaps these and keeps the others.
   // Once the reader folds or opens a controller, the choice is theirs, and a
@@ -1526,13 +1561,25 @@ function GraphViewerCanvas(
           graphStyle: style,
         };
         const withControllers = frameLayout(style, layouted, currentGraphspec, projected.analysis);
-        setNodes(decorateNodes(withControllers.nodes));
+        // A fold rearranges rather than redraws: the steps glide, the new ones
+        // fade in, the arrows return once the steps have settled.
+        const motion = interactiveRef.current && !prefersReducedMotion();
+        const nextNodes = decorateNodes(withControllers.nodes);
+        if (motion) {
+          setFoldMotion(true);
+          if (foldMotionTimerRef.current) clearTimeout(foldMotionTimerRef.current);
+          foldMotionTimerRef.current = setTimeout(() => setFoldMotion(false), FOLD_MOTION_MS * 1.5);
+          setNodes((previous) => markEntering(previous, nextNodes));
+        } else setNodes(nextNodes);
         setEdges(decorateEdges(withControllers.edges));
         drawnSpecRef.current = currentGraphspec;
         setLayoutFailure(null);
         setTimeout(() => {
           if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-            void reactFlowRef.current.fitView({ padding: 0.1 });
+            void reactFlowRef.current.fitView({
+              padding: 0.1,
+              ...(motion ? { duration: FOLD_MOTION_MS } : {}),
+            });
           }
         }, 50);
       } catch (err) {
@@ -1849,12 +1896,12 @@ function GraphViewerCanvas(
   return (
     <div
       ref={containerRef}
-      className={containerClassName(resolvedTheme, mode, {
+      className={`${containerClassName(resolvedTheme, mode, {
         interactive,
         failed,
         relayoutFailed: canvasFailure.overFlow !== null,
         valueArrows: styleCapabilities.valueArrows,
-      })}
+      })}${foldMotion ? " graph-fold-motion" : ""}`}
       // A still error state takes the height of its message, not a drawing's.
       style={interactive || failed ? undefined : { height: stillHeight }}
       // A still drawing is inert: the flow's own settings reach only its node

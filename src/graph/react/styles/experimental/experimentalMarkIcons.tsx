@@ -405,20 +405,12 @@ function Line({
   );
 }
 
+/** A rating: a gauge, its needle on the dial. */
 export function MetricIcon() {
   return (
-    <Line label="metrics" size={ICON_PX.foot}>
+    <Line label="rating" size={ICON_PX.foot}>
       <path d="M4 17a8 8 0 1 1 16 0" />
       <path d="m12 17 4-5" />
-    </Line>
-  );
-}
-
-/** A rating: an outlined star. */
-function RatingIcon() {
-  return (
-    <Line label="rating" size={ICON_PX.foot}>
-      <path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" />
     </Line>
   );
 }
@@ -452,6 +444,25 @@ function EuroIcon() {
   );
 }
 
+function PoundIcon() {
+  return (
+    <Line label="amount in pounds sterling" size={ICON_PX.foot}>
+      <path d="M18 7a4 4 0 0 0-8 0v6.5c0 2.6-1.2 4.4-3 5.5h12" />
+      <path d="M6.5 12.5H15" />
+    </Line>
+  );
+}
+
+/** A plain number, or metrics of several kinds: a ruler, for "measured". */
+function RulerIcon() {
+  return (
+    <Line label="measure" size={ICON_PX.foot}>
+      <rect x="2.5" y="7.5" width="19" height="9" rx="1.5" />
+      <path d="M6.5 7.5v3M10.5 7.5v4.5M14.5 7.5v3M18 7.5v4.5" />
+    </Line>
+  );
+}
+
 /** Money in another currency: a coin, its rim and its face. */
 function CoinIcon() {
   return (
@@ -473,17 +484,20 @@ function CountIcon() {
   );
 }
 
+// The gauge is a reading on a dial: a rating on its scale (v10; the star of
+// v09 read as a favourite). A plain number gets the ruler.
 const METRIC_ICONS: Record<MetricKind, () => React.ReactElement> = {
-  rating: RatingIcon,
+  rating: MetricIcon,
   percent: PercentIcon,
   usd: DollarIcon,
   eur: EuroIcon,
+  gbp: PoundIcon,
   money: CoinIcon,
   count: CountIcon,
-  number: MetricIcon,
+  number: RulerIcon,
 };
 
-/** A metric's icon by the kind of number it holds; the gauge when it says no more. */
+/** A metric's icon by the kind of number it holds; the ruler when it says no more. */
 export function MetricKindIcon({ kind }: { kind: MetricKind }) {
   const Glyph = METRIC_ICONS[kind];
   return <Glyph />;

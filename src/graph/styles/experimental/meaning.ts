@@ -135,6 +135,17 @@ export interface StepMeaning {
   laidOutBy: string | null;
   /** For a layout step that only lays out what one step wrote: that step's node id. */
   laysOut: string | null;
+  /**
+   * For a writing or layout step of a pair that is its group's whole content:
+   * that group's node id. The group folds the pair into one step, so opening
+   * it draws the two apart rather than merging them again.
+   */
+  pairGroup: string | null;
+  /**
+   * For a group: whether a step inside it thinks (an AI or a judging step), so
+   * the group, folded, looks like one rather than like plumbing.
+   */
+  thinksInside: boolean;
 }
 
 export interface InputMeaning {
@@ -183,6 +194,13 @@ const CONTROLLER_TYPES: ReadonlySet<string> = new Set<PipeControllerType>([
   "PipeParallel",
   "PipeCondition",
   "PipeBatch",
+]);
+
+/** The steps that think: they write, structure or judge with a model. */
+const THINKING_TYPES: ReadonlySet<string> = new Set<PipeOperatorType>([
+  "PipeLLM",
+  "PipeStructure",
+  "PipeJudge",
 ]);
 
 const MODEL_TYPES: ReadonlySet<string> = new Set<PipeOperatorType>([
@@ -274,16 +292,28 @@ function narrowFormats(raw: readonly string[] | null | undefined): FileFormat[] 
  * of money (a currency unit), a count (an integer with no unit), or a plain
  * number when none of these says more.
  */
-export type MetricKind = "rating" | "percent" | "usd" | "eur" | "money" | "count" | "number";
+export type MetricKind =
+  | "rating"
+  | "percent"
+  | "usd"
+  | "eur"
+  | "gbp"
+  | "money"
+  | "count"
+  | "number";
 
 export interface MetricFact {
   field: string;
   kind: MetricKind;
+  /** A rating's scale, from the field's declared bounds, when it declares both. */
+  scale: { min: number; max: number } | null;
 }
 
 const PERCENT_UNITS = new Set(["percent", "%", "pct"]);
 const USD_UNITS = new Set(["USD", "US$", "$", "DOLLAR", "DOLLARS"]);
 const EUR_UNITS = new Set(["EUR", "€", "EURO", "EUROS"]);
+/** Sterling by its code or its sign; "pounds" alone could be a weight, so it stays a number. */
+const GBP_UNITS = new Set(["GBP", "£"]);
 
 /** The ISO 4217 codes the runtime knows, so `GBP` or `JPY` reads as money and `kWh` does not. */
 const CURRENCY_CODES: ReadonlySet<string> = (() => {
@@ -304,16 +334,38 @@ export function metricKind(concept: ConceptInfo | null, field: string): MetricKi
     if (PERCENT_UNITS.has(unit.toLowerCase())) return "percent";
     if (USD_UNITS.has(upper)) return "usd";
     if (EUR_UNITS.has(upper)) return "eur";
+    if (GBP_UNITS.has(upper)) return "gbp";
     if (CURRENCY_CODES.has(upper)) return "money";
     return "number";
   }
+  return fieldSchema(concept, field).type === "integer" ? "count" : "number";
+}
+
+/** A field's JSON schema, as far as the metrics read it. */
+function fieldSchema(
+  concept: ConceptInfo | null,
+  field: string,
+): { type?: unknown; minimum?: unknown; maximum?: unknown } {
   const properties = concept?.json_schema?.properties;
   const schema =
     properties && typeof properties === "object"
       ? (properties as Record<string, unknown>)[field]
       : undefined;
-  const type = schema && typeof schema === "object" ? (schema as { type?: unknown }).type : null;
-  return type === "integer" ? "count" : "number";
+  return schema && typeof schema === "object" ? schema : {};
+}
+
+/** A rating's scale, when its field declares both bounds. */
+function ratingScale(concept: ConceptInfo | null, field: string): MetricFact["scale"] {
+  const { minimum, maximum } = fieldSchema(concept, field);
+  return typeof minimum === "number" && typeof maximum === "number"
+    ? { min: minimum, max: maximum }
+    : null;
+}
+
+/** A metric field's facts: its kind of number, and a rating's scale. */
+function metricFact(concept: ConceptInfo | null, field: string): MetricFact {
+  const kind = metricKind(concept, field);
+  return { field, kind, scale: kind === "rating" ? ratingScale(concept, field) : null };
 }
 
 /** The fields of a concept whose `part` hint is one of `parts`. */
@@ -917,10 +969,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       verdict: verdictField
         ? { field: verdictField, options: output?.field_choices?.[verdictField] ?? [] }
         : null,
-      metrics: fieldsWithPart(output, "metric").map((field) => ({
-        field,
-        kind: metricKind(output, field),
-      })),
+      metrics: fieldsWithPart(output, "metric").map((field) => metricFact(output, field)),
       evidence: fieldsWithPart(output, "evidence"),
       fileOut:
         docFormat ??
@@ -945,6 +994,8 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       verdictRouted: false,
       laidOutBy: null,
       laysOut: null,
+      pairGroup: null,
+      thinksInside: false,
     };
     if (routed) routedInputs.push({ node, inputName: routed.inputName });
   }
@@ -989,18 +1040,38 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   };
   if (root) visit(root.id, true);
 
-  // ── A folded pair speaks as its writing step, with the layout step's file ──
+  // ── A pair that is its group's whole content: the group does the merging ──
+  // Folded, the group speaks as the writing step, with the layout step's file;
+  // opened, the two are drawn apart, the file on the layout step alone.
   for (const group of Object.values(groups)) {
-    if (group.open.value) continue;
     const direct = (ctx.children.get(group.nodeId) ?? []).map((id) => steps[id]).filter(Boolean);
     const writer = direct.find((step) => step.laidOutBy !== null);
     const layout = writer?.laidOutBy ? steps[writer.laidOutBy] : undefined;
     if (direct.length !== 2 || !writer || !layout || !direct.includes(layout)) continue;
+    writer.pairGroup = group.nodeId;
+    layout.pairGroup = group.nodeId;
+    // The writer carried the file only to be drawn as the pair; drawn alone, it makes none.
+    writer.fileOut = null;
     const step = steps[group.nodeId];
     step.fileOut = layout.fileOut;
     step.callsModel = writer.callsModel;
     if (step.task.source.from !== "hint") step.task = writer.task;
     if (step.stage.source.from !== "hint") step.stage = layout.stage;
+  }
+
+  // ── A folded group looks like what it holds ──
+  // A group on whose inside the subject's thread runs is drawn on the thread
+  // too, so its colour does not change when it is opened. Set after scoring,
+  // which reads the group's own inputs.
+  // Likewise a group holding a step that thinks looks like one.
+  for (const group of Object.values(groups)) {
+    const step = steps[group.nodeId];
+    if (!step) continue;
+    const inside = descendants(ctx, group.nodeId)
+      .map((id) => steps[id])
+      .filter((child) => child && !child.isGroup);
+    if (!step.onThread) step.onThread = inside.some((child) => child.onThread);
+    step.thinksInside = inside.some((child) => THINKING_TYPES.has(child.pipeType));
   }
 
   return { rootId: root?.id ?? null, steps, inputs, values, groups, thread };

@@ -142,8 +142,10 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
       </Handles>
     );
   }
+  // A folded group holding a step that thinks takes the AI step's colours,
+  // keeping its stack: it looks the same folded as opened.
   const markClasses = marks
-    ? `${marks.onThread ? " experimental-step--thread" : ""} experimental-step--focus-${marks.focus}${marks.stakes === "high" ? " experimental-step--stakes" : ""}${marks.verdict ? " experimental-step--verdict" : ""}`
+    ? `${marks.thinksInside && step.category !== "ai" ? " experimental-step--ai" : ""}${marks.onThread ? " experimental-step--thread" : ""} experimental-step--focus-${marks.focus}${marks.stakes === "high" ? " experimental-step--stakes" : ""}${marks.verdict ? " experimental-step--verdict" : ""}`
     : "";
   const hasMeasures =
     marks !== undefined && (marks.metrics.length > 0 || marks.evidence.length > 0);
@@ -435,6 +437,7 @@ const METRIC_KIND_WORDS: Record<MetricKind, string | null> = {
   percent: "a percentage",
   usd: "in dollars",
   eur: "in euros",
+  gbp: "in pounds sterling",
   money: "an amount of money",
   count: "a count",
   number: null,

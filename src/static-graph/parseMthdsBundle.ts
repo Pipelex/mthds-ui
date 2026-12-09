@@ -73,6 +73,9 @@ function fieldSchema(spec: Record<string, unknown>): Record<string, unknown> {
   if (spec.default_value !== undefined && spec.default_value !== null) {
     schema.default = spec.default_value;
   }
+  // A number's bounds, as JSON Schema states them: what a rating's scale is read from.
+  if (typeof spec.minimum === "number") schema.minimum = spec.minimum;
+  if (typeof spec.maximum === "number") schema.maximum = spec.maximum;
   return schema;
 }
 

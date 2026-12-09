@@ -507,7 +507,11 @@ describe("write-and-lay-out pairs", () => {
     const print = step(claim, "print_payout_letter");
     expect(write.laidOutBy).toBe(print.nodeId);
     expect(print.laysOut).toBe(write.nodeId);
-    expect(write.fileOut).toBe("docx");
+    // The pair is its group's whole content: the group carries the file, and
+    // opened, the writer is drawn without one beside the layout step.
+    expect(write.pairGroup).toBe(step(claim, "pay_out").nodeId);
+    expect(write.fileOut).toBeNull();
+    expect(print.fileOut).toBe("docx");
   });
 
   it("folds a group that is nothing but the pair, speaking with its file", () => {
@@ -600,6 +604,7 @@ stars    = { type = "integer", description = "Stars", minimum = 1, maximum = 5, 
 share    = { type = "number", description = "Share", unit = "percent", hints = { part = "metric" } }
 dollars  = { type = "number", description = "Dollars", unit = "USD", hints = { part = "metric" } }
 euros    = { type = "number", description = "Euros", unit = "eur", hints = { part = "metric" } }
+pounds   = { type = "number", description = "Pounds", unit = "GBP", hints = { part = "metric" } }
 yen      = { type = "number", description = "Yen", unit = "JPY", hints = { part = "metric" } }
 headcount = { type = "integer", description = "People", hints = { part = "metric" } }
 distance = { type = "number", description = "Distance", unit = "km", hints = { part = "metric" } }
@@ -623,6 +628,7 @@ prompt = "Measure @note"
       share: "percent",
       dollars: "usd",
       euros: "eur",
+      pounds: "gbp",
       yen: "money",
       headcount: "count",
       distance: "number",
@@ -632,7 +638,10 @@ prompt = "Measure @note"
 
   it("reads the corpus's metrics as their kinds", () => {
     const fit = step(methodMeaning("candidate_shortlist"), "score_candidate").metrics;
-    expect(fit.find((metric) => metric.field === "fit_score")?.kind).toBe("rating");
+    expect(fit.find((metric) => metric.field === "fit_score")).toMatchObject({
+      kind: "rating",
+      scale: { min: 1, max: 10 },
+    });
     const claim = step(methodMeaning("claim_triage"), "extract_claim_details").metrics;
     expect(claim.find((metric) => metric.field === "amount_claimed")?.kind).toBe("eur");
   });
