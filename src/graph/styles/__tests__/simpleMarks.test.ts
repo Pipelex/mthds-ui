@@ -10,17 +10,17 @@ import {
   NODE_TYPE_SIMPLE_STEP,
 } from "@graph/types";
 import { applySimpleMarks, marksOf } from "@graph/styles/simple/simpleMarks";
-import {
-  simpleDecisionSize,
-  simpleEdgeLabelSize,
-} from "@graph/styles/simpleStyle";
+import { simpleDecisionSize, simpleEdgeLabelSize } from "@graph/styles/simpleStyle";
 import { buildMethodMeaning } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 
 // What the marks pass lays onto projected nodes.
 
 const spec = buildStaticGraphSpecFromToml(
-  readFileSync(join(__dirname, "../../../../data/pipelines", MEANING_METHOD_DIRS.claim_triage, "bundle.mthds"), "utf8"),
+  readFileSync(
+    join(__dirname, "../../../../data/pipelines", MEANING_METHOD_DIRS.claim_triage, "bundle.mthds"),
+    "utf8",
+  ),
 ).spec;
 const meaning = buildMethodMeaning(spec);
 const idOf = (pipeCode: string) => {
@@ -125,7 +125,12 @@ describe("the AI mark", () => {
   it("is dropped when every drawn step calls a model", () => {
     const bug = buildStaticGraphSpecFromToml(
       readFileSync(
-        join(__dirname, "../../../../data/pipelines", MEANING_METHOD_DIRS.bug_report_triage, "bundle.mthds"),
+        join(
+          __dirname,
+          "../../../../data/pipelines",
+          MEANING_METHOD_DIRS.bug_report_triage,
+          "bundle.mthds",
+        ),
         "utf8",
       ),
     ).spec;

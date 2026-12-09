@@ -20,7 +20,9 @@ import { projectStyle, MEANING_METHOD_DIRS, type MeaningMethodName } from "./sty
 const ROOT = join(__dirname, "../../../../data/pipelines");
 
 function method(name: MeaningMethodName): GraphSpec {
-  return buildStaticGraphSpecFromToml(readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8")).spec;
+  return buildStaticGraphSpecFromToml(
+    readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8"),
+  ).spec;
 }
 
 function idOf(spec: GraphSpec, pipeCode: string): string {

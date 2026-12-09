@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { waitFor } from "storybook/test";
 
-import { GRAPH_STYLE, type ConceptInfo, type GraphSpec } from "@graph/types";
+import { GRAPH_STYLE, type GraphSpec } from "@graph/types";
 import { GraphViewer } from "../GraphViewer";
 import {
   STATIC_BUG_REPORT_TRIAGE,
@@ -13,6 +13,7 @@ import {
   STATIC_QUARTERLY_REVIEW_DECK,
   STATIC_WIDE_PARALLEL,
 } from "./staticGraphSpec";
+import { withoutMeaningFacts } from "./styleReviewFixtures";
 
 // The five methods the simple style's meaning marks were designed on
 // (pipeline_36 to pipeline_40): each written to carry the meaning a flowchart
@@ -42,37 +43,9 @@ function graphOf(spec: GraphSpec) {
   return { graphSpec: spec };
 }
 
-/** A concept without the meaning facts the method states for it. */
-function withoutFacts({ hints: _hints, unit: _unit, fields: _fields, ...concept }: ConceptInfo) {
-  return concept;
-}
-
-/**
- * The same method with every meaning fact removed (its hints, units, and its
- * fields' hints and choices), so the drawing shows what the guesses give on
- * their own.
- */
+/** The same method with every meaning fact removed: what the guesses give on their own. */
 function guessedGraphOf(spec: GraphSpec) {
-  const concepts = Object.fromEntries(
-    Object.entries(spec.concept_registry ?? {}).map(([ref, concept]) => [
-      ref,
-      withoutFacts(concept),
-    ]),
-  );
-  const pipes = Object.fromEntries(
-    Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [
-      ref,
-      {
-        ...pipe,
-        inputs: Object.fromEntries(
-          Object.entries(pipe.inputs).map(([name, { hints: _hints, ...slot }]) => [name, slot]),
-        ),
-      },
-    ]),
-  );
-  return {
-    graphSpec: { ...spec, concept_registry: concepts, pipe_registry: pipes } as GraphSpec,
-  };
+  return { graphSpec: withoutMeaningFacts(spec) };
 }
 
 /** The graph has drawn at least one node. */

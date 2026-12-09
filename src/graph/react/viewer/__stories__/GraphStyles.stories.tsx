@@ -59,6 +59,21 @@ export const AllControllerTypes: Story = { args: { fixture: "ALL_CONTROLLER_TYPE
 export const AllPipeTypes: Story = { args: { fixture: "ALL_PIPE_TYPES" } };
 export const AllNativeConcepts: Story = { args: { fixture: "ALL_NATIVE_CONCEPTS" } };
 export const CatalogReview: Story = { args: { fixture: "CATALOG_REVIEW" } };
+// The five methods the meaning marks were designed on, with their facts and guessed.
+export const ClaimTriage: Story = { args: { fixture: "CLAIM_TRIAGE" } };
+export const CandidateShortlist: Story = { args: { fixture: "CANDIDATE_SHORTLIST" } };
+export const NdaRedline: Story = { args: { fixture: "NDA_REDLINE" } };
+export const QuarterlyReviewDeck: Story = { args: { fixture: "QUARTERLY_REVIEW_DECK" } };
+export const BugReportTriage: Story = { args: { fixture: "BUG_REPORT_TRIAGE" } };
+export const ClaimTriageGuessed: Story = { args: { fixture: "CLAIM_TRIAGE_GUESSED" } };
+export const CandidateShortlistGuessed: Story = {
+  args: { fixture: "CANDIDATE_SHORTLIST_GUESSED" },
+};
+export const NdaRedlineGuessed: Story = { args: { fixture: "NDA_REDLINE_GUESSED" } };
+export const QuarterlyReviewDeckGuessed: Story = {
+  args: { fixture: "QUARTERLY_REVIEW_DECK_GUESSED" },
+};
+export const BugReportTriageGuessed: Story = { args: { fixture: "BUG_REPORT_TRIAGE_GUESSED" } };
 
 /** A run caught midway: steps done, running and failed. */
 export const CvScreeningLive: Story = { args: { fixture: "CV_SCREENING", mode: "live" } };

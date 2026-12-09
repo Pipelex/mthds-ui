@@ -25,7 +25,9 @@ function specOf(toml: string): GraphSpec {
 }
 
 function methodMeaning(name: MeaningMethodName): MethodMeaning {
-  return buildMethodMeaning(specOf(readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8")));
+  return buildMethodMeaning(
+    specOf(readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8")),
+  );
 }
 
 /** The step of a pipe code (the first one, for a pipe called in several places). */

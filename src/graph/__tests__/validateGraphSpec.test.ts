@@ -1163,10 +1163,7 @@ describe("validateGraphSpec — meaning facts", () => {
       withConcept({ hints: { intent: 3 } }),
       "concept_registry.demo.Assessment.hints.intent",
     );
-    expectInvalid(
-      withSlot({ hints: "subject" }),
-      "pipe_registry.demo.summarize.inputs.text.hints",
-    );
+    expectInvalid(withSlot({ hints: "subject" }), "pipe_registry.demo.summarize.inputs.text.hints");
   });
 
   it("refuses a unit that is not a string", () => {

@@ -486,9 +486,7 @@ describe("the simple projection: loops", () => {
       if (batch.type === "PipeBatch") batch.batch_params.input_item_stuff_name = "";
     }
     spec.edges = spec.edges.filter((e) => e.kind !== "batch_item");
-    const marked = ofKind(projectOpen(spec).nodes, "step").filter(
-      (s) => s.simple.forEach,
-    );
+    const marked = ofKind(projectOpen(spec).nodes, "step").filter((s) => s.simple.forEach);
     expect(marked.map((s) => s.simple.forEach)).toEqual(["For each item"]);
   });
 });
