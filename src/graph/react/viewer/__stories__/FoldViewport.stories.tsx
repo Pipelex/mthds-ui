@@ -1,0 +1,177 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+
+import { GraphViewer } from "../GraphViewer";
+import { STATIC_CV_BATCH_SCREENING, STATIC_CV_SCREENING } from "./staticGraphSpec";
+import { waitForGraphRender } from "./storyTestUtils";
+
+/**
+ * What a fold does to the view (docs/graph-styles.md, "What a fold does to the
+ * view"): folding or opening one group keeps the zoom and the group's place,
+ * the steps glide, and "Back to the suggested folds" returns to the folds the
+ * drawing opened with, in the detailed and the simple style alike.
+ */
+const meta: Meta<typeof GraphViewer> = {
+  title: "Misc/FoldViewport",
+  component: GraphViewer,
+  decorators: [
+    (Story) => (
+      <div style={{ width: "100%", height: "100vh", position: "relative" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<typeof GraphViewer>;
+
+/** The flow's viewport transform, as ReactFlow writes it. */
+function viewportTransform(canvasElement: HTMLElement): string {
+  return canvasElement.querySelector<HTMLElement>(".react-flow__viewport")?.style.transform ?? "";
+}
+
+/** The zoom read off the viewport's transform. */
+function viewportZoom(canvasElement: HTMLElement): number {
+  const match = /scale\(([\d.]+)\)/.exec(viewportTransform(canvasElement));
+  return match ? Number.parseFloat(match[1]) : Number.NaN;
+}
+
+/**
+ * Wait until the view has stopped moving: the same transform on consecutive
+ * reads, well after the fit or the pan that follows a layout has played.
+ */
+async function waitForSettledView(canvasElement: HTMLElement): Promise<void> {
+  let previous = "";
+  let stableReads = 0;
+  await waitFor(
+    () => {
+      const current = viewportTransform(canvasElement);
+      stableReads = current !== "" && current === previous ? stableReads + 1 : 0;
+      previous = current;
+      if (stableReads < 3) throw new Error("the view is still moving");
+    },
+    { timeout: 8000, interval: 150 },
+  );
+}
+
+/** Whether this browser asks for less motion, in which case a fold jumps. */
+function reducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export const DetailedFoldKeepsZoom: Story = {
+  args: {
+    graph: { graphSpec: STATIC_CV_SCREENING },
+    graphStyle: "detailed",
+    initialDirection: "TB",
+    initialShowControllers: true,
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await waitForSettledView(canvasElement);
+    const zoom = viewportZoom(canvasElement);
+    await expect(zoom).toBeGreaterThan(0);
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText(/Back to the suggested folds/)).toBeDisabled();
+
+    // Fold the innermost group the drawing shows: the zoom stays.
+    const groups = Array.from(
+      canvasElement.querySelectorAll<HTMLElement>(".controller-group-node"),
+    );
+    const inner = groups[groups.length - 1];
+    const foldButton = inner.querySelector<HTMLElement>(".controller-group-fold");
+    if (!foldButton) throw new Error("no fold button on the group");
+    const foldedBefore = canvasElement.querySelectorAll(".pipe-card--controller").length;
+    await userEvent.click(foldButton);
+    await waitFor(
+      () =>
+        expect(canvasElement.querySelectorAll(".pipe-card--controller").length).toBeGreaterThan(
+          foldedBefore,
+        ),
+      { timeout: 5000 },
+    );
+    await waitForSettledView(canvasElement);
+    await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
+    await expect(canvas.getByLabelText("Back to the suggested folds")).not.toBeDisabled();
+
+    // Open it again: the zoom still stays, and the steps that reappear are
+    // marked as entering, which fades them in unless the reader asks for less
+    // motion.
+    const expandButton = canvasElement.querySelector<HTMLElement>(".pipe-card-expand");
+    if (!expandButton) throw new Error("no expand button on the folded group");
+    await userEvent.click(expandButton);
+    await waitFor(
+      () =>
+        expect(canvasElement.querySelectorAll(".pipe-card--controller").length).toBe(foldedBefore),
+      { timeout: 5000 },
+    );
+    await waitForSettledView(canvasElement);
+    await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
+    if (!reducedMotion()) {
+      await expect(
+        canvasElement.querySelectorAll(".react-flow__node.graph-node--entering").length,
+      ).toBeGreaterThan(0);
+    }
+    // The class that drives the glide is dropped once it has played.
+    await waitFor(
+      () =>
+        expect(canvasElement.querySelector(".react-flow-container.graph-fold-motion")).toBeNull(),
+      { timeout: 3000 },
+    );
+  },
+};
+
+export const SimpleFoldKeepsZoom: Story = {
+  args: {
+    graph: { graphSpec: STATIC_CV_BATCH_SCREENING },
+    graphStyle: "simple",
+    initialDirection: "LR",
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await waitForSettledView(canvasElement);
+    const zoom = viewportZoom(canvasElement);
+    await expect(zoom).toBeGreaterThan(0);
+    const canvas = within(canvasElement);
+    const reset = () => canvas.getByLabelText(/Back to the suggested folds/);
+    const frames = () => canvasElement.querySelectorAll(".simple-frame").length;
+    const foldFrame = async () => {
+      const fold = canvasElement.querySelector<HTMLElement>(".simple-frame-fold");
+      if (!fold) throw new Error('no "for each" frame to fold');
+      await userEvent.click(fold);
+      await waitFor(() => expect(canvasElement.querySelector(".simple-step-open")).not.toBeNull(), {
+        timeout: 5000,
+      });
+      await waitForSettledView(canvasElement);
+    };
+    await expect(frames()).toBeGreaterThan(0);
+    await expect(reset()).toBeDisabled();
+
+    // Fold the "for each" frame into one step: the zoom stays.
+    await foldFrame();
+    await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
+    await expect(reset()).not.toBeDisabled();
+
+    // Open it again from its "steps inside" button: the zoom still stays.
+    const open = canvasElement.querySelector<HTMLElement>(".simple-step-open");
+    if (!open) throw new Error("no folded step to open");
+    await userEvent.click(open);
+    await waitFor(() => expect(canvasElement.querySelector(".simple-step-open")).toBeNull(), {
+      timeout: 5000,
+    });
+    await waitForSettledView(canvasElement);
+    await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
+    await expect(reset()).toBeDisabled();
+
+    // Fold it once more, then go back to the suggested folds: the frame
+    // returns and the button says the folds are already the suggested ones.
+    await foldFrame();
+    await userEvent.click(reset());
+    await waitFor(() => expect(canvasElement.querySelector(".simple-step-open")).toBeNull(), {
+      timeout: 5000,
+    });
+    await expect(frames()).toBeGreaterThan(0);
+    await expect(reset()).toBeDisabled();
+  },
+};
