@@ -483,14 +483,20 @@
   opacity: 0.72;
 }
 
-/* High stakes: a red mark in the header, a red edge on the left. */
+/*
+ * High stakes: a flag in the header and a double border, a second line drawn
+ * a few pixels outside the card in its own border colour. Neither is red or a
+ * warning: the step is not in trouble, it is where a mistake costs most. The
+ * outline leaves the gap transparent, so it reads the same on a stage band,
+ * and it stays apart from the thick ring a selected card gets.
+ */
 .experimental-stakes {
   display: inline-flex;
   align-items: center;
-  color: var(--negative);
 }
 .experimental-step--stakes {
-  border-left: 5px solid var(--negative);
+  outline: 1.5px solid var(--experimental-step-border);
+  outline-offset: 3px;
 }
 .experimental-ai-mark {
   display: inline-flex;

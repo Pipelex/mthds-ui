@@ -38,6 +38,7 @@ const NAMES = [
   "dismiss_circle",
   "document_text",
   "drafts",
+  "flag",
   "form",
   "gauge",
   "globe",

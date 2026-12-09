@@ -1579,6 +1579,10 @@ function GraphViewerCanvas(
   // Handle node click — opens detail panel + fires external callbacks
   const onNodeClick = React.useCallback(
     (event: React.MouseEvent, node: AppNode) => {
+      // A node the style made unselectable (a stage band, a junction) is
+      // scenery: ReactFlow still reports a click on it, which must neither
+      // select it nor close what is open.
+      if (node.selectable === false) return;
       const nodeData = node.data;
 
       // Fire external callbacks

@@ -82,6 +82,7 @@ import { NATIVE_DOMAIN } from "@graph/styles/nativeConcepts";
 import { applyExperimentalMarks } from "./experimentalMarks";
 import { bundleCombinedValues, bundleSharedReaders } from "./junctions";
 import { stageBands } from "./stageBands";
+import { separateSharedRuns } from "./sharedRuns";
 import { buildMethodMeaning } from "./meaning";
 
 // ─── Metrics (keep in sync with SimpleStyle.css) ────────────────────────────
@@ -1447,7 +1448,7 @@ export function applyExperimentalFrames(args: {
   controllerPositions?: Record<string, ControllerRect>;
   onToggleFold?: (controllerId: string, options?: FoldToggleOptions) => void;
 }): { nodes: GraphNode[]; edges: GraphEdge[] } {
-  const { nodes, edges, graphspec, analysis, controllerPositions, onToggleFold } = args;
+  const { nodes, graphspec, analysis, controllerPositions, onToggleFold } = args;
   const placeholders = new Map<string, GraphNode>();
   const content: GraphNode[] = [];
   for (const node of nodes) {
@@ -1456,7 +1457,10 @@ export function applyExperimentalFrames(args: {
   }
   // Spike: the stage bands, read off the laid-out steps before the frames make their positions relative.
   const side = content[0]?.sourcePosition;
-  const banded = stageBands(content, side === "left" || side === "right" ? "x" : "y");
+  const axis = side === "left" || side === "right" ? "x" : "y";
+  const banded = stageBands(content, axis);
+  // Spike: two unrelated arrows the layout ran down one line are moved apart.
+  const edges = separateSharedRuns(content, args.edges, axis);
   const bands = banded.bands;
   // A step in a band of another stage says its own stage on its card.
   for (const [index, node] of content.entries()) {

@@ -413,7 +413,7 @@ function stepLayoutSize(
   }
   const options = marks.verdict?.options ?? [];
   if (options.length > 0) {
-    const inner = width - 2 * (STEP_INSET_PX + KEY_BORDER_PX) - (marks.stakes === "high" ? 5 : 0);
+    const inner = width - 2 * (STEP_INSET_PX + KEY_BORDER_PX);
     height += chipRows(options, inner) * (MARK_ROW_PX + 2);
   }
   const measures = marks.metrics.length > 0 || marks.evidence.length > 0;

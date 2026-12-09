@@ -169,7 +169,10 @@ export function stageBands(nodes: readonly GraphNode[], axis: FlowAxis): StageBa
       id: `stage-band:${index}:${band.stage}`,
       type: NODE_TYPE_EXPERIMENTAL_BAND,
       position: axis === "y" ? { x: bandCrossStart, y: from } : { x: from, y: bandCrossStart },
-      style: { width: `${width}px`, height: `${height}px` },
+      // Scenery: a click or a drag goes through it to the canvas. ReactFlow
+      // turns pointer events on for every node once the viewer listens for
+      // clicks, so the node's own style turns them off again.
+      style: { width: `${width}px`, height: `${height}px`, pointerEvents: "none" },
       data: {
         isPipe: false,
         isStuff: false,

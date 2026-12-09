@@ -362,11 +362,11 @@ export const TASK_WORDS: Record<PipeTask, string> = {
   inspection: "Inspect",
 };
 
-/** The high-stakes mark: where a mistake costs most. */
+/** The high-stakes mark, a flag: where a mistake costs most, not a problem. */
 export function StakesMark() {
   return (
     <span className="experimental-stakes" title="High stakes: a mistake here costs most">
-      <ColorIcon name="warning" size={ICON_PX.header} label="high stakes" />
+      <ColorIcon name="flag" size={ICON_PX.header} label="high stakes" />
     </span>
   );
 }
