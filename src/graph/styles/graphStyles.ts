@@ -26,6 +26,8 @@ export interface GraphStyleCapabilities {
    * click and opens the values it carries in the detail panel.
    */
   valueArrows: boolean;
+  /** Whether the toolbar's show and hide stage bands toggle applies, since the style draws bands under its steps. */
+  stageBandToggle: boolean;
 }
 
 /** What the registry says of one style: what it is called, what it is for, and what it supports. */
@@ -51,13 +53,23 @@ export const GRAPH_STYLES: Record<GraphStyleId, GraphStyleDescriptor> = {
     id: GRAPH_STYLE.DETAILED,
     name: "Detailed",
     description: "Every pipe with its inputs, outputs and settings",
-    capabilities: { controllerFrameToggle: true, foldAll: true, valueArrows: false },
+    capabilities: {
+      controllerFrameToggle: true,
+      foldAll: true,
+      valueArrows: false,
+      stageBandToggle: false,
+    },
   },
   [GRAPH_STYLE.SIMPLE]: {
     id: GRAPH_STYLE.SIMPLE,
     name: "Simple",
     description: "The method's steps in plain words",
-    capabilities: { controllerFrameToggle: false, foldAll: true, valueArrows: true },
+    capabilities: {
+      controllerFrameToggle: false,
+      foldAll: true,
+      valueArrows: true,
+      stageBandToggle: true,
+    },
     layout: {
       nodesep: 28,
       ranksep: 44,

@@ -1,23 +1,33 @@
-// The simple style: a flowchart of the method's steps in the words its author
-// declared. A projection of the same GraphSpec the detailed style draws — no
-// new facts, and nothing guessed:
+// The simple style: a flowchart of what the method means, for a reader who
+// does not write methods. A projection of the same GraphSpec the detailed
+// style draws, in two layers.
 //
-// - every operator is a step, titled by its pipe's `activity`, else its
-//   description;
+// This file is the first layer, the projection, which decides what is drawn:
+//
+// - every operator is a step;
 // - the method's inputs and its final outputs are the only data drawn as nodes;
 //   every other value becomes the arrows from the step that produced it to each
 //   step that reads it;
-// - a condition is a decision whose arrows carry its outcomes, by the labels
-//   its outcome tables give them;
+// - a condition is a decision whose arrows carry its outcomes;
 // - a batch runs "for each" item: its branch is drawn once, in a frame when it
-//   has several steps, as one marked step when it has one, either titled by
-//   the batch's own `activity` when it states one;
+//   has several steps, as one marked step when it has one;
 // - sequences and parallels have no frame: the arrows are the order, and
 //   parallel branches are side by side because nothing joins them until a step
 //   reads both;
 // - a binding step is plumbing: the arrow passes through it, unless it failed,
 //   when it is a step, so a run that stopped there shows where;
-// - a folded controller is one step, saying how many it holds.
+// - a folded controller is one step, saying how many it holds, and looks like
+//   what it holds.
+//
+// The second layer says how each piece is drawn, from what the method means:
+// the meaning model (`simple/meaning.ts`) answers, for every step, value and
+// group, what it is, from the method's own facts or a guess (docs/graph-styles.md,
+// "What the simple style draws" and its guess tables), and the marks pass
+// (`simple/simpleMarks.ts`) lays those answers onto the projected nodes and
+// arrows. Then the junctions (`simple/junctions.ts`) join the arrows of one
+// value; after the layout, the stage bands (`simple/stageBands.ts`) are read
+// off the laid-out steps and two unrelated arrows sharing a line are moved
+// apart (`simple/sharedRuns.ts`).
 //
 // Pure and React-free. It runs on the dataflow graph after the folds, so the
 // fold machinery stays the detailed style's, and its output feeds the same
@@ -32,6 +42,7 @@ import type {
   GraphSpecNode,
   GraphSpecNodeIoItem,
   NodePipeType,
+  PipeControllerType,
   PipeStatus,
   SimpleNodePayload,
   SimpleTitleFit,
@@ -40,7 +51,7 @@ import type {
 import {
   ARROW_CLOSED_MARKER,
   BINDING_STEP_TYPE,
-  EDGE_TYPE_ROUTED,
+  EDGE_TYPE_SIMPLE_FLOW,
   NODE_TYPE_PIPE_CARD,
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_FRAME,
@@ -49,6 +60,7 @@ import {
   STEP_CATEGORY,
   graphSpecMode,
   isPluralMultiplicity,
+  isStuffNodeId,
   stuffNodeId,
 } from "@graph/types";
 import { getPipeBlueprint, resolveConceptRef } from "@graph/graphAnalysis";
@@ -60,7 +72,7 @@ import {
   humanizeIdentifier,
   humanizeInSentence,
   isGenericConcept,
-} from "./humanize";
+} from "@graph/styles/humanize";
 import {
   activityTitle,
   conditionBranches,
@@ -68,9 +80,14 @@ import {
   outcomeKeysFromTag,
   stepWording,
   type OutcomeKey,
-} from "./methodWords";
-import { estimateWrap, textWidthPx, type WrapEstimate } from "./textMetrics";
-import { NATIVE_DOMAIN } from "./nativeConcepts";
+} from "@graph/styles/methodWords";
+import { estimateWrap, textWidthPx, type WrapEstimate } from "@graph/styles/textMetrics";
+import { NATIVE_DOMAIN } from "@graph/styles/nativeConcepts";
+import { applySimpleMarks } from "./simple/simpleMarks";
+import { bundleCombinedValues, bundleSharedReaders } from "./simple/junctions";
+import { stageBands } from "./simple/stageBands";
+import { separateSharedRuns } from "./simple/sharedRuns";
+import { buildMethodMeaning } from "./simple/meaning";
 
 // ─── Metrics (keep in sync with SimpleStyle.css) ────────────────────────────
 // The layout sizes every node before the DOM exists, so these mirror the
@@ -86,7 +103,8 @@ export const SIMPLE_STEP_WIDE_WIDTH = 200;
 const STEP_PADDING_X = 12;
 const STEP_PADDING_Y = 10;
 const STEP_BORDER = 1.5;
-const STEP_HEADER_HEIGHT = 16;
+/** The header row: its icons are `ICON_PX.header` (`simple/simpleMarks.ts`). */
+const STEP_HEADER_HEIGHT = 20;
 const STEP_GAP = 6;
 /**
  * The ways a step title may be set, in order of preference: a title takes the
@@ -159,15 +177,6 @@ const TERMINAL_TITLE_WIDTH = SIMPLE_TERMINAL_WIDTH - 2 * TERMINAL_PADDING_X - WR
 function decisionTextWidth(diamondWidth: number): number {
   return Math.floor(diamondWidth * DECISION_TEXT_WIDTH_SHARE) - WRAP_SLACK_PX;
 }
-
-/**
- * The controller depth from which the simple style folds a sub-method by
- * default (the method's own controller is depth 0). Deep nesting is where a
- * flowchart stops reading as one; a folded sub-method is one step a reader
- * can open. Only sequences fold this way: a decision, a loop or a parallel is
- * structure the reader came to see, however deep it sits.
- */
-export const SIMPLE_FOLD_DEPTH = 3;
 
 // ─── Step categories ────────────────────────────────────────────────────────
 
@@ -1249,9 +1258,83 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
   const runs = new Map<string, readonly string[]>();
   for (const id of drawnIds) runs.set(id, runIds.get(id) ?? [id]);
 
-  return {
+  // The meaning model's marks, laid onto what the projection drew.
+  const marked = applySimpleMarks({
+    graphspec,
+    meaning: buildMethodMeaning(graphspec),
     nodes: simpleNodes,
     edges: [...edges.values()],
+  });
+  // A layout step drawn as part of its writer: whatever pointed at it points at the writer.
+  const absorbedInto = (id: string) => marked.absorbed.get(id) ?? id;
+  if (marked.absorbed.size > 0) {
+    for (const [id, standIn] of standIns) standIns.set(id, absorbedInto(standIn));
+    for (const [digest, flow] of valueFlows) {
+      valueFlows.set(digest, {
+        from: unique(flow.from.map(absorbedInto)),
+        to: unique(flow.to.map(absorbedInto)).filter(
+          (id) => !flow.from.map(absorbedInto).includes(id),
+        ),
+      });
+    }
+    for (const [layout, writer] of marked.absorbed) {
+      standIns.set(layout, writer);
+      runs.set(writer, [...(runs.get(writer) ?? [writer]), ...(runs.get(layout) ?? [layout])]);
+      runs.delete(layout);
+    }
+    for (const children of Object.values(containmentTree)) {
+      const kept = children.filter((id) => !marked.absorbed.has(id));
+      children.splice(0, children.length, ...kept);
+    }
+    for (const id of marked.absorbed.keys()) childNodeIds.delete(id);
+  }
+  // A value combined from several branches and read by several steps meets at a junction.
+  const onThread = new Map(
+    marked.nodes.map((node) => [
+      node.id,
+      (node.data.marks as { onThread?: boolean } | undefined)?.onThread === true,
+    ]),
+  );
+  const bundled = bundleCombinedValues({
+    graphspec,
+    nodes: marked.nodes,
+    edges: marked.edges,
+    onThread: (id) => onThread.get(id) ?? false,
+  });
+  const shared = bundleSharedReaders({
+    nodes: bundled.nodes,
+    edges: bundled.edges,
+    onThread: (id) => onThread.get(id) ?? false,
+  });
+  // The frames around a drawn node, innermost first; a value sits in none.
+  const framesAround = (id: string): string[] => {
+    if (isStuffNodeId(id)) return [];
+    const frames: string[] = [];
+    let frame = frameSet.has(id) ? id : nearestFrame(id);
+    while (frame) {
+      frames.push(frame);
+      frame = nearestFrame(frame);
+    }
+    return frames;
+  };
+  for (const junction of [...bundled.junctions, ...shared.junctions]) {
+    // Beside the controller combining the value, in the frame that holds it;
+    // else in the innermost frame holding every node its arrows join.
+    let frameId: string | undefined;
+    if (junction.combinedBy) frameId = nearestFrame(junction.combinedBy);
+    else if (junction.joins && junction.joins.length > 0) {
+      const [first, ...rest] = junction.joins.map(framesAround);
+      frameId = first.find((frame) => rest.every((frames) => frames.includes(frame)));
+    }
+    if (frameId) {
+      containmentTree[frameId].push(junction.id);
+      childNodeIds.add(junction.id);
+    }
+  }
+
+  return {
+    nodes: shared.nodes,
+    edges: shared.edges,
     standIns,
     valueFlows,
     runs,
@@ -1279,9 +1362,13 @@ export function simpleEdgeLabelSize(label: string): { width: number; height: num
   };
 }
 
-// The simple style draws every arrow along the layout's route (`EDGE_TYPE_ROUTED`),
-// whatever curve the host picked for the detailed style: a flowchart's arrows
-// go around the steps between their ends, never through them.
+// The simple style draws every arrow along the layout's route, whatever curve
+// the host picked for the detailed style, with each jog of the route curved
+// (`EDGE_TYPE_SIMPLE_FLOW`): a flowchart's arrows go around the steps between
+// their ends, never through them.
+/** A plain arrow's colour: the style's own neutral, falling back to the host's edge colour. */
+const SIMPLE_EDGE_STROKE = "var(--simple-edge, var(--color-edge))";
+
 function simpleEdge(
   id: string,
   source: string,
@@ -1292,10 +1379,10 @@ function simpleEdge(
     id,
     source,
     target,
-    type: EDGE_TYPE_ROUTED,
+    type: EDGE_TYPE_SIMPLE_FLOW,
     animated: false,
-    style: { stroke: "var(--color-edge)", strokeWidth: 1.5 },
-    markerEnd: { type: ARROW_CLOSED_MARKER, color: "var(--color-edge)" },
+    style: { stroke: SIMPLE_EDGE_STROKE, strokeWidth: 1.5 },
+    markerEnd: { type: ARROW_CLOSED_MARKER, color: SIMPLE_EDGE_STROKE },
   };
   if (label) {
     edge.label = label;
@@ -1317,27 +1404,26 @@ function simpleEdge(
 }
 
 /**
- * The controllers the simple style folds when a graph is first drawn: every
- * sub-method (a sequence) from `SIMPLE_FOLD_DEPTH` levels down. The host's own fold mode
- * still applies on top.
+ * The controllers the simple style folds when a graph is first
+ * drawn: every sequence, parallel and batch the meaning model leaves closed
+ * (`meaning.ts`, "Unfolding by interest"), at any depth. A condition is never
+ * folded. The host's own fold mode still applies on top.
  */
 export function simpleDefaultFolds(
   graphspec: GraphSpec,
   rawAnalysis: DataflowAnalysis,
 ): Set<string> {
-  const parentOf = parentMap(rawAnalysis.containmentTree);
-  const sequenceIds = new Set(
-    graphspec.nodes.filter((n) => n.pipe_type === "PipeSequence").map((n) => n.id),
-  );
+  const meaning = buildMethodMeaning(graphspec);
+  const foldable: ReadonlySet<string> = new Set<PipeControllerType>([
+    "PipeSequence",
+    "PipeParallel",
+    "PipeBatch",
+  ]);
   const folded = new Set<string>();
   for (const ctrlId of rawAnalysis.controllerNodeIds) {
-    let depth = 0;
-    let current = parentOf[ctrlId];
-    while (current) {
-      depth += 1;
-      current = parentOf[current];
-    }
-    if (depth >= SIMPLE_FOLD_DEPTH && sequenceIds.has(ctrlId)) folded.add(ctrlId);
+    const group = meaning.groups[ctrlId];
+    const step = meaning.steps[ctrlId];
+    if (group && step && foldable.has(step.pipeType) && !group.open.value) folded.add(ctrlId);
   }
   return folded;
 }
@@ -1357,14 +1443,26 @@ export function applySimpleFrames(args: {
   controllerPositions?: Record<string, ControllerRect>;
   onToggleFold?: (controllerId: string, options?: FoldToggleOptions) => void;
 }): { nodes: GraphNode[]; edges: GraphEdge[] } {
-  const { nodes, edges, graphspec, analysis, controllerPositions, onToggleFold } = args;
+  const { nodes, graphspec, analysis, controllerPositions, onToggleFold } = args;
   const placeholders = new Map<string, GraphNode>();
   const content: GraphNode[] = [];
   for (const node of nodes) {
     if (node.type === NODE_TYPE_SIMPLE_FRAME) placeholders.set(node.id, node);
     else content.push(node);
   }
-  if (analysis.controllerNodeIds.size === 0) return { nodes: content, edges };
+  // The stage bands, read off the laid-out steps before the frames make their positions relative.
+  const side = content[0]?.sourcePosition;
+  const axis = side === "left" || side === "right" ? "x" : "y";
+  const banded = stageBands(content, axis);
+  // Two unrelated arrows the layout ran down one line are moved apart.
+  const edges = separateSharedRuns(content, args.edges, axis);
+  const bands = banded.bands;
+  // A step in a band of another stage says its own stage on its card.
+  for (const [index, node] of content.entries()) {
+    const stray = banded.strays.get(node.id);
+    if (stray) content[index] = { ...node, data: { ...node.data, stageStray: stray } };
+  }
+  if (analysis.controllerNodeIds.size === 0) return { nodes: [...bands, ...content], edges };
   const groups = buildControllerNodes(graphspec, analysis, content, controllerPositions);
   const frames = groups.map((group): GraphNode => {
     const placeholder = placeholders.get(group.id);
@@ -1380,5 +1478,5 @@ export function applySimpleFrames(args: {
       data: { ...(placeholder?.data ?? group.data), simple: withFold },
     };
   });
-  return { nodes: sortParentsFirst([...frames, ...content]), edges };
+  return { nodes: [...bands, ...sortParentsFirst([...frames, ...content])], edges };
 }

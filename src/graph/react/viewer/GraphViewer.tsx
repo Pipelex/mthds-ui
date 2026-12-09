@@ -33,10 +33,12 @@ import {
   stuffDigestFromId,
   EDGE_TYPE,
   EDGE_TYPE_ROUTED,
+  EDGE_TYPE_SIMPLE_FLOW,
   FOLD_MODE,
   GRAPH_DIRECTION,
   GRAPH_THEME_MODE,
   isStuffNodeId,
+  NODE_TYPE_SIMPLE_BAND,
 } from "@graph/types";
 import { useSystemTheme } from "./useSystemTheme";
 import { buildChildToControllerMap, resolveConceptRef } from "@graph/graphAnalysis";
@@ -100,6 +102,7 @@ import { controllerNodeTypes } from "../nodes/controller/ControllerGroupNode";
 import { PipeCardRFNode } from "../nodes/pipe/PipeCardNode";
 import { simpleNodeTypes } from "../styles/simple/SimpleNodes";
 import { RoutedEdge } from "../edges/RoutedEdge";
+import { SimpleFlowEdge } from "../styles/simple/SimpleFlowEdge";
 
 // Stable reference — must be declared outside the component to avoid ReactFlow
 // re-mounts. Every style's node components are registered once, here.
@@ -111,7 +114,7 @@ const nodeTypes = {
 
 // Likewise for edge components: the built-in curves, plus the edge drawn along
 // the layout's route, for the styles that ask the layout to route edges.
-const edgeTypes = { [EDGE_TYPE_ROUTED]: RoutedEdge };
+const edgeTypes = { [EDGE_TYPE_ROUTED]: RoutedEdge, [EDGE_TYPE_SIMPLE_FLOW]: SimpleFlowEdge };
 
 // The still presentation's flow settings: nothing pans, zooms, drags, connects,
 // selects or takes focus, and the wheel scrolls the page the drawing sits in.
@@ -1022,6 +1025,9 @@ function GraphViewerCanvas(
       false
     );
   });
+  // The stage bands are drawn after the layout (`stageBandToggle`), so hiding
+  // them filters their nodes out and lays nothing out again.
+  const [showStageBands, setShowStageBands] = React.useState(true);
   const foldModeRef = React.useRef(effectiveFoldMode);
   foldModeRef.current = effectiveFoldMode;
 
@@ -1069,6 +1075,20 @@ function GraphViewerCanvas(
   const [stillHeight, setStillHeight] = React.useState<number>(STILL_PLACEHOLDER_HEIGHT_PX);
 
   const [nodes, setNodes, onNodesChange] = useNodesState<AppNode>([]);
+  const shownNodes = React.useMemo(
+    () =>
+      showStageBands
+        ? nodes
+        : nodes
+            .filter((node) => node.type !== NODE_TYPE_SIMPLE_BAND)
+            // A step's stage tab speaks of its band, so it goes with the bands.
+            .map((node) =>
+              node.data.stageStray === undefined
+                ? node
+                : { ...node, data: { ...node.data, stageStray: undefined } },
+            ),
+    [nodes, showStageBands],
+  );
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>([]);
   const reactFlowRef = React.useRef<AppRFInstance | null>(null);
   const initialDataRef = React.useRef<{
@@ -1894,6 +1914,10 @@ function GraphViewerCanvas(
   // Handle node click — opens detail panel + fires external callbacks
   const onNodeClick = React.useCallback(
     (event: React.MouseEvent, node: AppNode) => {
+      // A node the style made unselectable (a stage band, a junction) is
+      // scenery: ReactFlow still reports a click on it, which must neither
+      // select it nor close what is open.
+      if (node.selectable === false) return;
       const nodeData = node.data;
 
       // Fire external callbacks
@@ -2188,7 +2212,7 @@ function GraphViewerCanvas(
       ) : (
         <>
           <ReactFlow
-            nodes={nodes}
+            nodes={shownNodes}
             edges={edges}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
@@ -2238,6 +2262,10 @@ function GraphViewerCanvas(
                 showControllers={showControllers}
                 onShowControllersChange={
                   styleCapabilities.controllerFrameToggle ? setShowControllers : undefined
+                }
+                showStageBands={showStageBands}
+                onShowStageBandsChange={
+                  styleCapabilities.stageBandToggle ? setShowStageBands : undefined
                 }
                 graphStyle={graphStyle}
                 styleMenuOptions={styleMenuOptions}
