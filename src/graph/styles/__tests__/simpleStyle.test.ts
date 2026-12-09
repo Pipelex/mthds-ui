@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { GraphNode, GraphSpec, SimpleNodePayload } from "@graph/types";
 import {
   BINDING_STEP_TYPE,
-  EDGE_TYPE_ROUTED,
+  EDGE_TYPE_SIMPLE_FLOW,
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_FRAME,
   NODE_TYPE_SIMPLE_STEP,
@@ -20,6 +20,7 @@ import {
 } from "@graph/__tests__/testUtils";
 import { reviewSpec } from "@graph/react/viewer/__stories__/styleReviewFixtures";
 import { sentenceCase } from "../humanize";
+import { marksOf } from "../simple/simpleMarks";
 import {
   SIMPLE_DECISION_WIDTHS,
   SIMPLE_STEP_TITLE_FITS,
@@ -34,7 +35,21 @@ import {
   simpleTerminalSize,
   simpleTitleFit,
 } from "../simpleStyle";
-import { layoutStyle, projectStyle } from "./styleTestUtils";
+import { everyGroup, layoutStyle, projectStyle } from "./styleTestUtils";
+
+/**
+ * The simple style drawn with every group unfolded, less `folded`: the style
+ * folds by interest on a fresh graph, and these tests are about what an
+ * unfolded group draws.
+ */
+function projectOpen(spec: GraphSpec, folded: readonly string[] = []) {
+  return projectStyle(
+    spec,
+    "simple",
+    folded,
+    everyGroup(spec).filter((id) => !folded.includes(id)),
+  );
+}
 
 type Kind = SimpleNodePayload["kind"];
 
@@ -122,7 +137,13 @@ describe("the simple projection: steps", () => {
   it("falls back to the humanized pipe code when a pipe has no description", () => {
     const bare: GraphSpec = {
       ...spec,
-      nodes: spec.nodes.map((n) => ({ ...n, description: undefined })),
+      nodes: spec.nodes.map((n) => ({ ...n, description: undefined, activity: undefined })),
+      pipe_registry: Object.fromEntries(
+        Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [
+          ref,
+          { ...pipe, description: "", activity: null },
+        ]),
+      ),
     };
     const titles = ofKind(projectStyle(bare, "simple").nodes, "step").map((s) => s.simple.title);
     expect(titles).toContain("Extract CV");
@@ -232,14 +253,14 @@ describe("the simple projection: data", () => {
 
   it("names, for each node it does not draw, the drawn node standing for it", () => {
     // A batch of one step is drawn as that step, marked "for each".
-    const batch = projectStyle(makeBatchSpec(3), "simple");
+    const batch = projectOpen(makeBatchSpec(3));
     expect(batch.standIns?.get("batch")).toBe("iter_0");
     // A sub-method drawn as its steps stands for the first it contains, which
     // in this spec is the batch.
     expect(batch.standIns?.get("root_seq")).toBe("iter_0");
 
     // A later item's run of a sub-method stands for the first run's first step.
-    const nested = projectStyle(makeNestedBatchSpec(), "simple");
+    const nested = projectOpen(makeNestedBatchSpec());
     expect(nested.standIns?.get("read_2_2")).toBe("read_1_1");
     expect(nested.standIns?.get("doc_2")).toBe("split_1");
 
@@ -265,7 +286,7 @@ describe("the simple projection: data", () => {
   it("routes every arrow around the steps in its way", () => {
     const { edges } = projectStyle(reviewSpec("CV_SCREENING", "static"), "simple");
     expect(edges.length).toBeGreaterThan(0);
-    for (const edge of edges) expect(edge.type).toBe(EDGE_TYPE_ROUTED);
+    for (const edge of edges) expect(edge.type).toBe(EDGE_TYPE_SIMPLE_FLOW);
   });
 
   it("passes a value between top-level pipes as an arrow, not as an input or an output", () => {
@@ -365,7 +386,7 @@ describe("the simple projection: loops", () => {
   });
 
   it("gives a step inside a batch inside a batch the statuses of every outer item's runs", () => {
-    const { nodes } = projectStyle(makeNestedBatchSpec("read_2_2"), "simple");
+    const { nodes } = projectOpen(makeNestedBatchSpec("read_2_2"));
     const steps = ofKind(nodes, "step");
     expect(steps.map((s) => s.node.id).sort()).toEqual(["read_1_1", "split_1", "summarize_1"]);
     expect(steps.find((s) => s.node.id === "read_1_1")?.simple.status).toBe("failed");
@@ -386,7 +407,7 @@ describe("the simple projection: loops", () => {
       );
     spec.edges = spec.edges.filter((e) => !gone.has(e.source) && !gone.has(e.target));
 
-    const { nodes, edges } = projectStyle(spec, "simple");
+    const { nodes, edges } = projectOpen(spec);
     const steps = ofKind(nodes, "step");
     expect(steps.map((s) => s.node.id).sort()).toEqual(["read_2_1", "split_2", "summarize_2"]);
     expect(steps.find((s) => s.node.id === "split_2")?.simple.status).toBe(
@@ -418,7 +439,7 @@ describe("the simple projection: loops", () => {
   });
 
   it("keeps two domains' pipes of one code two steps when different items take them", () => {
-    const { nodes, edges } = projectStyle(twoDomainBranchesSpec(), "simple");
+    const { nodes, edges } = projectOpen(twoDomainBranchesSpec());
     expect(ofKind(nodes, "step").map((s) => s.node.id)).toEqual([
       "assess_1",
       "write_refusal_1",
@@ -437,7 +458,7 @@ describe("the simple projection: loops", () => {
         ? { ...n, status: "skipped" as const, io: { inputs: [], outputs: [] } }
         : n,
     );
-    const steps = ofKind(projectStyle(spec, "simple").nodes, "step");
+    const steps = ofKind(projectOpen(spec).nodes, "step");
     const read = steps.find((s) => s.node.id === "read_1_2");
     expect(read?.simple.forEach).toBe("For each page");
   });
@@ -449,7 +470,7 @@ describe("the simple projection: loops", () => {
     spec.nodes = spec.nodes.filter((n) => !gone.has(n.id));
     spec.edges = spec.edges.filter((e) => !gone.has(e.source) && !gone.has(e.target));
 
-    const { nodes } = projectStyle(spec, "simple");
+    const { nodes } = projectOpen(spec);
     const steps = ofKind(nodes, "step");
     expect(steps.map((s) => s.node.id).sort()).toEqual(["read_2_1", "split_1", "summarize_1"]);
     expect(steps.find((s) => s.node.id === "read_2_1")?.simple.forEach).toBe("For each page");
@@ -465,7 +486,7 @@ describe("the simple projection: loops", () => {
       if (batch.type === "PipeBatch") batch.batch_params.input_item_stuff_name = "";
     }
     spec.edges = spec.edges.filter((e) => e.kind !== "batch_item");
-    const marked = ofKind(projectStyle(spec, "simple").nodes, "step").filter(
+    const marked = ofKind(projectOpen(spec).nodes, "step").filter(
       (s) => s.simple.forEach,
     );
     expect(marked.map((s) => s.simple.forEach)).toEqual(["For each item"]);
@@ -473,15 +494,28 @@ describe("the simple projection: loops", () => {
 });
 
 describe("the simple projection: folds", () => {
-  it("folds sub-methods from the fold depth down, and nothing else", () => {
+  it("folds every sub-method the meaning model leaves closed, at any depth, never a condition", () => {
+    // Nested sequences of plain steps hold nothing of interest: each one under
+    // the method folds, whatever its depth.
     const spec = makeNestedSpec(5);
     const { analysis } = buildGraph(spec, "default");
     if (!analysis) throw new Error("no analysis");
-    expect([...simpleDefaultFolds(spec, analysis)].sort()).toEqual(["seq_3", "seq_4"]);
-    const shallow = makeNestedSpec(2);
-    const shallowAnalysis = buildGraph(shallow, "default").analysis;
-    if (!shallowAnalysis) throw new Error("no analysis");
-    expect(simpleDefaultFolds(shallow, shallowAnalysis).size).toBe(0);
+    expect([...simpleDefaultFolds(spec, analysis)].sort()).toEqual([
+      "seq_1",
+      "seq_2",
+      "seq_3",
+      "seq_4",
+    ]);
+    const routed = reviewSpec("EMAIL_TRIAGE", "static");
+    const routedAnalysis = buildGraph(routed, "default").analysis;
+    if (!routedAnalysis) throw new Error("no analysis");
+    const conditions = new Set(
+      routed.nodes.filter((n) => n.pipe_type === "PipeCondition").map((n) => n.id),
+    );
+    expect(conditions.size).toBeGreaterThan(0);
+    for (const id of simpleDefaultFolds(routed, routedAnalysis)) {
+      expect(conditions.has(id)).toBe(false);
+    }
   });
 
   it("draws a folded sub-method as one step saying how many it holds", () => {
@@ -499,7 +533,7 @@ describe("the simple projection: folds", () => {
 
   it("hides what a fold of the drawn run alone holds in every item", () => {
     // Folding the first document's page loop alone leaves the second's open.
-    const pages = projectStyle(makeNestedBatchSpec(), "simple", ["pages_1"]);
+    const pages = projectOpen(makeNestedBatchSpec(), ["pages_1"]);
     const pageSteps = ofKind(pages.nodes, "step");
     expect(pageSteps.map((s) => s.node.id).sort()).toEqual(["pages_1", "split_1", "summarize_1"]);
     expect(pageSteps.find((s) => s.node.id === "pages_1")?.simple.forEach).toBe("For each page");
@@ -510,7 +544,7 @@ describe("the simple projection: folds", () => {
     expect(pages.standIns?.get("read_2_1")).toBe("pages_1");
 
     // Folding the first document alone draws the loop over documents as one step.
-    const docs = projectStyle(makeNestedBatchSpec(), "simple", ["doc_1"]);
+    const docs = projectOpen(makeNestedBatchSpec(), ["doc_1"]);
     const docSteps = ofKind(docs.nodes, "step");
     expect(docSteps.map((s) => s.node.id)).toEqual(["doc_1"]);
     expect(docSteps[0].simple.forEach).toBe("For each document");
@@ -577,7 +611,11 @@ describe("the simple style's sizes", () => {
     expect(steps.length).toBeGreaterThan(0);
     for (const { node, simple } of steps) {
       expect(simple.titleFit).toBe(simpleTitleFit(simple.title).fit);
-      expect(node.data.layoutSize?.width).toBe(simple.titleFit.boxWidth);
+      // A key step's box is wider and a minor one's narrower than its title's fit.
+      const marks = marksOf(node.data);
+      if (marks?.kind === "step" && marks.focus === "standard") {
+        expect(node.data.layoutSize?.width).toBe(simple.titleFit.boxWidth);
+      }
     }
     expect(new Set(steps.map((s) => s.simple.titleFit.fontPx)).size).toBeGreaterThan(1);
   });
@@ -599,7 +637,7 @@ describe("the simple style's sizes", () => {
 describe("applySimpleFrames", () => {
   it("turns each frame placeholder into a sized group, holding its steps, parents first", async () => {
     const spec = makeNestedBatchSpec();
-    const laid = await layoutStyle(spec, "simple");
+    const laid = await layoutStyle(spec, "simple", "LR", everyGroup(spec));
     const analysis = laid.analysis;
     if (!analysis) throw new Error("no analysis");
     const folded: string[] = [];

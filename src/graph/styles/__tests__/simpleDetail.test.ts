@@ -28,11 +28,17 @@ import type {
   SimpleValueDetail,
 } from "../simpleDetail";
 import type { StyleProjection } from "../stylePipelines";
-import { projectStyle } from "./styleTestUtils";
+import { everyGroup, projectStyle } from "./styleTestUtils";
 
-/** A spec drawn in the simple style, and what the panel reads from it. */
-function drawn(spec: GraphSpec): { projection: StyleProjection; input: SimpleDetailInput } {
-  const projection = projectStyle(spec, "simple");
+/**
+ * A spec drawn in the simple style with every group unfolded, and what the
+ * panel reads from it: these tests are about what an unfolded group shows.
+ */
+function drawn(
+  spec: GraphSpec,
+  opened: readonly string[] = everyGroup(spec),
+): { projection: StyleProjection; input: SimpleDetailInput } {
+  const projection = projectStyle(spec, "simple", [], opened);
   return {
     projection,
     input: {
@@ -231,7 +237,8 @@ describe("buildSimpleNodeDetail: a step", () => {
   });
 
   it("names the steps a folded sub-method holds", () => {
-    const { projection, input } = drawn(makeNestedSpec(5));
+    // As the style first draws it: the nested sub-methods start folded.
+    const { projection, input } = drawn(makeNestedSpec(5), []);
     const folded = projection.nodes.find(
       (n) => n.data.simple?.kind === "step" && n.data.simple.innerStepCount !== undefined,
     );
