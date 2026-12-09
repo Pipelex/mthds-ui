@@ -47,6 +47,8 @@ import {
 } from "./methodWords";
 import { STORED_VALUE_REFERENCE_MEMBERS, isStoredValueConcept } from "./nativeConcepts";
 import { aggregateStatus, simpleValueTitle } from "./simpleStyle";
+import { buildMethodMeaning } from "./simple/meaning";
+import { answerLabel } from "./simple/simpleMarks";
 import type { SimpleValueFlow } from "./simpleStyle";
 
 // ─── The model ──────────────────────────────────────────────────────────────
@@ -225,7 +227,11 @@ export interface SimpleArrowDetail {
    */
   from: SimpleNodeLink[];
   to: SimpleNodeLink[];
-  /** The outcome it stands for, when it leaves a decision. */
+  /**
+   * The outcome it stands for, when it leaves a decision, as the canvas words
+   * its branch: said by every arrow of the branch, though the canvas labels
+   * only one of them.
+   */
   outcome?: string;
   values: SimpleValue[];
 }
@@ -386,6 +392,31 @@ export function buildSimpleNodeDetail(
   }
 
   /**
+   * What a step's box hands out. A box drawn with the layout step that prints
+   * what it wrote hands out the layout step's files, not what it wrote for
+   * them, which no longer leaves the box: the writer's values that only the
+   * layout step read are left out, and the layout step's outputs, the runs
+   * of it that read the drawn writer's values, are added.
+   */
+  function producedBy(nodeId: string, spec: GraphSpecNode): GraphSpecNodeIoItem[] {
+    const own = spec.io.outputs;
+    const written = new Set(own.map((item) => item.digest).filter((d) => d !== undefined));
+    const layouts = absorbedSpecs(nodeId).filter((layout) =>
+      layout.io.inputs.some((item) => item.digest !== undefined && written.has(item.digest)),
+    );
+    if (layouts.length === 0) return own;
+    const laidOut = new Set(
+      layouts.flatMap((layout) => layout.io.inputs.map((item) => item.digest)),
+    );
+    const leaves = (item: GraphSpecNodeIoItem) => {
+      const digest = item.digest;
+      if (!digest || !laidOut.has(digest)) return true;
+      return finalOutputs.has(digest) || (valueFlows.get(digest)?.to.length ?? 0) > 0;
+    };
+    return [...own.filter(leaves), ...layouts.flatMap((layout) => layout.io.outputs)];
+  }
+
+  /**
    * The drawn nodes at one end of an arrow: the node itself, or, for a
    * junction, which draws nothing a reader can open, the nodes behind it on
    * that side, so the panel names the steps the values really travel between.
@@ -397,6 +428,28 @@ export function buildSimpleNodeDetail(
     return side === "from"
       ? edges.filter((e) => e.target === nodeId).flatMap((e) => endsAt(e.source, side, seen))
       : edges.filter((e) => e.source === nodeId).flatMap((e) => endsAt(e.target, side, seen));
+  }
+
+  /**
+   * The outcome a decision's arrow stands for, read off the outcomes it is
+   * taken on, never off its label, which the canvas draws on one arrow of a
+   * branch alone: the verdict option it answers, as the canvas words it, else
+   * the branch's words. An arrow that leaves no decision keeps its label.
+   */
+  function arrowOutcome(edge: Pick<GraphEdge, "source" | "label" | "outcomes">) {
+    const keys = edge.outcomes ?? [];
+    const decision = specById.get(edge.source);
+    if (keys.length === 0 || nodeById.get(edge.source)?.type !== NODE_TYPE_SIMPLE_DECISION) {
+      return edge.label || undefined;
+    }
+    const answer = answerLabel(buildMethodMeaning(graphspec), edge);
+    if (answer) return answer;
+    const blueprint = decision ? resolveNodeBlueprint(graphspec, decision) : null;
+    const branch =
+      blueprint?.type === "PipeCondition"
+        ? conditionBranches(blueprint).find((b) => sameOutcomes(b.outcomes, keys))
+        : undefined;
+    return branch?.label ?? (edge.label || undefined);
   }
 
   if (target.kind === "arrow") {
@@ -414,7 +467,8 @@ export function buildSimpleNodeDetail(
         .map((digest) => valueOfDigest(digest))
         .filter((v): v is SimpleValue => v !== null),
     };
-    if (edge.label) detail.outcome = edge.label;
+    const outcome = arrowOutcome(edge);
+    if (outcome) detail.outcome = outcome;
     return detail;
   }
 
@@ -447,7 +501,7 @@ export function buildSimpleNodeDetail(
       kind: "step",
       category: simple.category,
       uses: spec.io.inputs.map((item) => value(item, node.id)),
-      produces: spec.io.outputs.map((item) => value(item, node.id)),
+      produces: producedBy(node.id, spec).map((item) => value(item, node.id)),
     };
     // A folded sub-method is described by what it holds, not by a prompt.
     if (simple.innerStepCount !== undefined) {

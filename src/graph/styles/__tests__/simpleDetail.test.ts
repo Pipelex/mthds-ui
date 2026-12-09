@@ -30,6 +30,14 @@ import type {
 import type { StyleProjection } from "../stylePipelines";
 import { everyGroup, projectStyle } from "./styleTestUtils";
 
+function unique<T>(items: readonly T[]): T[] {
+  return [...new Set(items)];
+}
+
+function sameOutcomeKeys(a: readonly (string | null)[], b: readonly (string | null)[]): boolean {
+  return a.length === b.length && a.every((key) => b.includes(key));
+}
+
 /**
  * A spec drawn in the simple style with every group unfolded, and what the
  * panel reads from it: these tests are about what an unfolded group shows.
@@ -432,6 +440,33 @@ describe("buildSimpleNodeDetail: an arrow", () => {
   });
 });
 
+describe("buildSimpleNodeDetail: a decision's arrow", () => {
+  it("says the outcome on every arrow of a branch, though the canvas labels only one", () => {
+    const { projection, input } = fixture("BUG_REPORT_TRIAGE", "static");
+    const decisions = new Set(
+      projection.nodes.filter((n) => n.type === NODE_TYPE_SIMPLE_DECISION).map((n) => n.id),
+    );
+    const branchArrows = projection.edges.filter(
+      (e) => decisions.has(e.source) && (e.outcomes?.length ?? 0) > 0,
+    );
+    const unlabelled = branchArrows.filter((e) => e.label === undefined);
+    expect(unlabelled.length).toBeGreaterThan(0);
+    for (const edge of unlabelled) {
+      const labelled = branchArrows.find(
+        (e) =>
+          e.source === edge.source &&
+          e.label !== undefined &&
+          sameOutcomeKeys(e.outcomes ?? [], edge.outcomes ?? []),
+      );
+      expect(labelled).toBeDefined();
+      expect(detailOf(input, edge.id, "arrow").outcome).toBe(labelled?.label);
+    }
+    for (const edge of branchArrows.filter((e) => e.label !== undefined)) {
+      expect(detailOf(input, edge.id, "arrow").outcome).toBe(edge.label);
+    }
+  });
+});
+
 describe("buildSimpleNodeDetail: an arrow into or out of a junction", () => {
   // In the bug report triage, the crash's trace and its weighed impact are
   // combined into one value that meets at a junction on the way to the patch
@@ -508,6 +543,30 @@ describe("buildSimpleNodeDetail: a step drawn with the layout step it absorbs", 
     expect(step.run?.runs).toBe(1);
     expect(step.problem).toEqual(problem);
   });
+
+  it.each(["static", "dry"] as const)(
+    "produces, in a %s graph, the file its arrow carries and not the value only the print read",
+    (mode) => {
+      const spec = reviewSpec("CANDIDATE_SHORTLIST", mode);
+      const { projection, input } = drawn(spec);
+      const writerId = nodeIdByTitle(projection, writerTitle);
+      const digestOf = (pipeCode: string) => {
+        const digest = spec.nodes.find((n) => n.pipe_code === pipeCode)?.io.outputs[0]?.digest;
+        if (!digest) throw new Error(`no output for ${pipeCode}`);
+        return digest;
+      };
+      const step = detailOf(input, writerId, "step");
+      expect(step.produces.map((v) => v.digest)).toEqual([digestOf("print_shortlist")]);
+      // Where the file goes: the arrow leaving the box carries it there.
+      const leaving = projection.edges.filter((e) => e.source === writerId);
+      expect(leaving.length).toBeGreaterThan(0);
+      expect(leaving.flatMap((e) => e.carries ?? [])).toContain(digestOf("print_shortlist"));
+      expect(step.produces[0].to.map((l) => l.nodeId).sort()).toEqual(
+        unique(leaving.map((e) => e.target)).sort(),
+      );
+      expect(step.produces[0].from).toEqual([]);
+    },
+  );
 });
 
 describe("buildSimpleNodeDetail: what it does not draw", () => {

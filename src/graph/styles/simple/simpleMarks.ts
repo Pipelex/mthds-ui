@@ -392,9 +392,14 @@ function branchKey(edge: GraphEdge): string | null {
 /**
  * The words a decision's arrow answers its question with: the verdict
  * option it is taken on, when the condition routes on a verdict and every
- * outcome the arrow carries is one option; null otherwise.
+ * outcome the arrow carries is one option; null otherwise. The detail panel
+ * reads it too, so an arrow whose label went to another arrow of its branch
+ * still says its outcome.
  */
-function answerLabel(meaning: MethodMeaning, edge: GraphEdge): string | null {
+export function answerLabel(
+  meaning: MethodMeaning,
+  edge: Pick<GraphEdge, "source" | "outcomes">,
+): string | null {
   const decision = meaning.steps[edge.source];
   const keys = edge.outcomes ?? [];
   if (!decision?.question || keys.length === 0) return null;
