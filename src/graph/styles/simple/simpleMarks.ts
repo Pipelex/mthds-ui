@@ -28,7 +28,7 @@ import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./v
 import { hasIntentIcon } from "./vocabularies";
 import { authorSpellings, ownEntry, spellAsAuthor } from "./meaning";
 import type { MetricFact } from "./meaning";
-import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
+import { humanizeName, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
 import {
   simpleDecisionSize,
@@ -405,7 +405,7 @@ export function answerLabel(
   if (!decision?.question || keys.length === 0) return null;
   const labels = keys.map((key) => {
     const option = key === null ? undefined : ownEntry(decision.answers, key);
-    return option ? (option.label ?? sentenceCase(humanizeIdentifier(option.value))) : null;
+    return option ? (option.label ?? sentenceCase(humanizeName(option.value))) : null;
   });
   return labels.every((label) => label !== null) ? [...new Set(labels)].join(" or ") : null;
 }

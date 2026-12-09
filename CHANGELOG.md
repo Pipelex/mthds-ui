@@ -5,6 +5,7 @@
 ### Fixed
 
 - **A run graph's decision asks its verdict's question**: the simple style read the verdict a condition routes on only from a bare path (`assessment.decision`), and a run's graph holds a condition's `expression` as the template the run renders, `{{ assessment.decision }}`, so the same method drew its decision differently once run: the diamond titled by its activity, its arrows by the outcome words, and the verdict's chips on the step that fills it. A path written as a template is now read too, and `PipeConditionBlueprint` gains `expression_field`, which pipelex sends and the static builder now fills, so a bare path in an `expression_template`, which is literal text, routes on nothing. See [docs/graph-styles.md](docs/graph-styles.md#the-meaning-the-simple-style-draws).
+- **An outcome named with dots keeps all its words**: `outcomeKeyLabel` humanized a condition's outcome key as a code with a domain, dropping everything up to its last dot, so the branches `claude-5.5-opus` and `gemini-3.5-flash` read "5 opus" and "5 flash". It now humanizes the whole key, a dot separating words and a number written with dots kept whole ("Claude 5.5 opus"), through `humanizeName`, new in `./graph`, which the simple style also reads a verdict option's value with when the option gives no label. See [docs/graph-styles.md](docs/graph-styles.md#what-the-simple-style-draws).
 
 ## [v0.68.0] - 2026-12-09
 

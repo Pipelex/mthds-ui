@@ -5,6 +5,7 @@ import {
   humanizeInSentence,
   wordsInSentence,
   isGenericConcept,
+  humanizeName,
   outcomeKeyLabel,
   sentenceCase,
   stripDomain,
@@ -115,5 +116,26 @@ describe("outcomeKeyLabel", () => {
     expect(outcomeKeyLabel("high_priority")).toBe("High priority");
     expect(outcomeKeyLabel("TRUE")).toBe("Yes");
     expect(outcomeKeyLabel("default")).toBe("Default");
+  });
+
+  it("keeps every word of a key named with dots, and its version numbers whole", () => {
+    // Was "5 opus" and "5 flash": the key was cut at its last dot, as a domain.
+    expect(outcomeKeyLabel("claude-5.5-opus")).toBe("Claude 5.5 opus");
+    expect(outcomeKeyLabel("gemini-3.5-flash")).toBe("Gemini 3.5 flash");
+    expect(outcomeKeyLabel("gpt-4.1")).toBe("GPT 4.1");
+    expect(outcomeKeyLabel("tier.gold")).toBe("Tier gold");
+  });
+});
+
+describe("humanizeName", () => {
+  it("humanizes a whole name, a dot separating words", () => {
+    expect(humanizeName("claude-5.5-opus")).toBe("Claude 5.5 opus");
+    expect(humanizeName("v2.0.1_release")).toBe("V 2.0.1 release");
+    expect(humanizeName("review.needs_lawyer")).toBe("Review needs lawyer");
+    expect(humanizeName("  ")).toBe("");
+  });
+
+  it("leaves humanizeIdentifier's domain rule alone", () => {
+    expect(humanizeIdentifier("recruitment.CandidateProfile")).toBe("Candidate profile");
   });
 });
