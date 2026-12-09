@@ -535,7 +535,9 @@ output = "Text"
 prompt = "@item"
 ${branchSteps}`;
 
-  it("titles the one step of its branch by the batch's activity", () => {
+  it("titles the one step of its branch by the batch's activity, marked for each item", () => {
+    // The standard has a batch's activity word the whole batch, so the one
+    // step its branch is drawn as reads it rather than its own description.
     const { spec } = buildStaticGraphSpecFromToml(batch(""));
     const steps = projectStyle(spec, "simple").nodes.filter(
       (n) => n.type === NODE_TYPE_SIMPLE_STEP,

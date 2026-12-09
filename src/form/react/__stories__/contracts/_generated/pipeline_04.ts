@@ -15,13 +15,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
           items: {
             description: "Vector embedding of text",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "data_pipeline.Embedding",
             type: "object",
           },
@@ -38,13 +99,75 @@ export const CONTRACTS_LONG_SEQUENCE = {
         description: "An indexed collection of vectors",
         properties: {
           json_obj: {
-            additionalProperties: true,
+            anyOf: [
+              {
+                additionalProperties: true,
+                type: "object",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The JSON object",
             title: "Json Obj",
-            type: "object",
+          },
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored JSON object: application/json",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The length of the stored JSON object's serialized form, in bytes as stored",
+            title: "Size",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["json_obj"],
         title: "data_pipeline.VectorIndex",
         type: "object",
       },
@@ -60,13 +183,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
         json_schema: {
           description: "Text that has been cleaned and normalized",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "data_pipeline.CleanText",
           type: "object",
         },
@@ -82,13 +266,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
           data_pipeline__TextChunk: {
             description: "A segment of text split for processing",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "data_pipeline__TextChunk",
             type: "object",
           },
@@ -288,13 +533,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
               TextContent: {
                 description: "A text",
                 properties: {
+                  mime_type: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The MIME type of the stored text: text/plain or text/markdown",
+                    title: "Mime Type",
+                  },
+                  preview: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description:
+                      "The first few hundred characters of the stored text, always its true start",
+                    title: "Preview",
+                  },
+                  size: {
+                    anyOf: [
+                      {
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The length of the stored text, in bytes as stored",
+                    title: "Size",
+                  },
                   text: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
                     description: "The text",
                     title: "Text",
-                    type: "string",
+                  },
+                  url: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description:
+                      "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    title: "Url",
                   },
                 },
-                required: ["text"],
                 title: "TextContent",
                 type: "object",
               },
@@ -335,13 +641,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
       json_schema: {
         description: "Text that has been cleaned and normalized",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "data_pipeline.CleanText",
         type: "object",
       },
@@ -358,13 +725,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
           items: {
             description: "A segment of text split for processing",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "data_pipeline.TextChunk",
             type: "object",
           },
@@ -382,13 +810,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
           data_pipeline__Embedding: {
             description: "Vector embedding of text",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "data_pipeline__Embedding",
             type: "object",
           },
@@ -696,13 +1185,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
           TextContent: {
             description: "A text",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "TextContent",
             type: "object",
           },
@@ -817,13 +1367,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
       json_schema: {
         description: "Report validating the index quality",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "data_pipeline.ValidationReport",
         type: "object",
       },
@@ -840,13 +1451,75 @@ export const CONTRACTS_LONG_SEQUENCE = {
           description: "An indexed collection of vectors",
           properties: {
             json_obj: {
-              additionalProperties: true,
+              anyOf: [
+                {
+                  additionalProperties: true,
+                  type: "object",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The JSON object",
               title: "Json Obj",
-              type: "object",
+            },
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored JSON object: application/json",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The length of the stored JSON object's serialized form, in bytes as stored",
+              title: "Size",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["json_obj"],
           title: "data_pipeline.VectorIndex",
           type: "object",
         },
@@ -860,13 +1533,74 @@ export const CONTRACTS_LONG_SEQUENCE = {
       json_schema: {
         description: "Report validating the index quality",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "data_pipeline.ValidationReport",
         type: "object",
       },

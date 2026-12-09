@@ -1,0 +1,104 @@
+flowchart LR
+
+    %% Pipe and stuff nodes within controller subgraphs
+    subgraph sg_n_38dd005a38["triage_claim"]
+        subgraph sg_n_4c6e2065a9["answer_claim"]
+            subgraph sg_n_89d04afd67["decline_claim"]
+                n_bf58c35c65["print_decline_letter"]
+                n_1968cf58e6["write_decline_letter"]
+                s_37b67cb199(["letter<br/>LetterContent"]):::stuff
+            end
+            subgraph sg_n_2fd527e513["pay_out"]
+                n_b6e6fd31ee["print_payout_letter"]
+                n_ea3d698ac4["write_payout_letter"]
+                s_ab20eb01fe(["letter<br/>LetterContent"]):::stuff
+            end
+            subgraph sg_n_57f5ad8d28["send_adjuster"]
+                n_7b8b5be0d4["brief_adjuster"]
+                s_c29c3a75a5(["brief<br/>LetterContent"]):::stuff
+                n_5add6bee7d["print_adjuster_brief"]
+            end
+            s_681d315691(["response<br/>ClaimResponse"]):::stuff
+        end
+        subgraph sg_n_8556424455["inspect_photo_batch"]
+            n_b30fbe6d84["inspect_photo"]
+            s_0fa94bc30c(["photo<br/>DamagePhoto"]):::stuff
+            s_42fafbfffb(["damage_observation<br/>DamageObservation"]):::stuff
+            n_013eb53a9c["inspect_photo"]
+            s_e36bfc779e(["photo<br/>DamagePhoto"]):::stuff
+            s_8f126923e0(["damage_observation<br/>DamageObservation"]):::stuff
+        end
+        n_d613f74c50["assess_coverage"]
+        s_6de51d3286(["assessment<br/>CoverageAssessment"]):::stuff
+        n_980925eee6["extract_claim_details"]
+        s_422e00b0db(["details<br/>ClaimDetails"]):::stuff
+        n_77295e108f["read_claim_form"]
+        s_edacc8c653(["claim_pages<br/>Page#91;#93;"]):::stuff
+        n_d748b05d26["read_policy"]
+        s_c0814515cd(["policy_pages<br/>Page#91;#93;"]):::stuff
+    end
+
+    %% Pipeline input stuff nodes (no producer)
+    s_10e66b48e2(["adjuster_notes<br/>Text"]):::stuff
+    s_f3299fcd0d(["claim_form<br/>ClaimForm"]):::stuff
+    s_32b137cea1(["claimant_name<br/>Text"]):::stuff
+    s_d8d4c8460e(["observations<br/>DamageObservation#91;#93;"]):::stuff
+    s_7e2fa63272(["policy<br/>Policy"]):::stuff
+    s_326c043e29(["reply_language<br/>Text"]):::stuff
+
+    %% Data flow edges: producer -> stuff -> consumer
+    n_1968cf58e6 --> s_37b67cb199
+    n_bf58c35c65 --> s_681d315691
+    n_b6e6fd31ee --> s_681d315691
+    n_5add6bee7d --> s_681d315691
+    n_b30fbe6d84 --> s_42fafbfffb
+    n_013eb53a9c --> s_8f126923e0
+    n_d748b05d26 --> s_c0814515cd
+    n_ea3d698ac4 --> s_ab20eb01fe
+    n_77295e108f --> s_edacc8c653
+    n_d613f74c50 --> s_6de51d3286
+    n_980925eee6 --> s_422e00b0db
+    n_7b8b5be0d4 --> s_c29c3a75a5
+    s_0fa94bc30c --> n_b30fbe6d84
+    s_e36bfc779e --> n_013eb53a9c
+    s_37b67cb199 --> n_bf58c35c65
+    s_10e66b48e2 --> n_d613f74c50
+    s_d8d4c8460e --> n_d613f74c50
+    s_c0814515cd --> n_d613f74c50
+    s_f3299fcd0d --> n_77295e108f
+    s_326c043e29 --> n_1968cf58e6
+    s_326c043e29 --> n_ea3d698ac4
+    s_326c043e29 --> n_7b8b5be0d4
+    s_7e2fa63272 --> n_d748b05d26
+    s_32b137cea1 --> n_1968cf58e6
+    s_32b137cea1 --> n_ea3d698ac4
+    s_32b137cea1 --> n_7b8b5be0d4
+    s_ab20eb01fe --> n_b6e6fd31ee
+    s_edacc8c653 --> n_980925eee6
+    s_6de51d3286 --> n_1968cf58e6
+    s_6de51d3286 --> n_ea3d698ac4
+    s_6de51d3286 --> n_7b8b5be0d4
+    s_422e00b0db --> n_1968cf58e6
+    s_422e00b0db --> n_ea3d698ac4
+    s_422e00b0db --> n_7b8b5be0d4
+    s_422e00b0db --> n_b30fbe6d84
+    s_422e00b0db --> n_013eb53a9c
+    s_422e00b0db --> n_d613f74c50
+    s_c29c3a75a5 --> n_5add6bee7d
+
+    %% Batch edges: list-item relationships
+    s_42fafbfffb -."[0]".-> s_d8d4c8460e
+    s_8f126923e0 -."[1]".-> s_d8d4c8460e
+
+    %% Style definitions
+    classDef failed fill:#ffcccc,stroke:#cc0000
+    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px
+    classDef controller fill:#e6f3ff,stroke:#0066cc
+
+    %% Subgraph depth-based coloring
+    style sg_n_2fd527e513 fill:#fffde6
+    style sg_n_38dd005a38 fill:#e6f3ff
+    style sg_n_4c6e2065a9 fill:#e6ffe6
+    style sg_n_57f5ad8d28 fill:#fffde6
+    style sg_n_8556424455 fill:#e6ffe6
+    style sg_n_89d04afd67 fill:#fffde6

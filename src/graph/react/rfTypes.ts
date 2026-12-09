@@ -31,26 +31,50 @@ export type AppEdge = Edge<Record<string, unknown>>;
 /** ReactFlow instance typed with our app node/edge types. */
 export type AppRFInstance = ReactFlowInstance<AppNode, AppEdge>;
 
+/** A length a node's style declares (`"240px"` or `240`), in pixels, or undefined. */
+export function declaredLength(value: string | number | undefined): number | undefined {
+  if (typeof value === "number") return Number.isFinite(value) ? value : undefined;
+  if (typeof value !== "string" || !/^\s*-?[\d.]+(px)?\s*$/.test(value)) return undefined;
+  const parsed = Number.parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
 /**
  * Convert domain GraphNode[] to ReactFlow AppNode[].
  *
  * Style fields use Record<string, string | number> in the domain layer but
  * CSSProperties in React. The cast is safe because graph builders only set
  * valid CSS properties (width, height, background, border, etc.).
+ *
+ * The size a node's style declares (the one the layout gave it) is also handed
+ * to ReactFlow as the node's `width` and `height`. Every rebuild hands ReactFlow
+ * new node objects, which carry no measurement, and a node ReactFlow knows no
+ * size for is drawn hidden for a frame, its children clamped to its top left
+ * corner (`extent: "parent"`), until its resize observer reports. A fold's
+ * glide would start from there rather than from where each step was drawn.
  */
 export function toAppNodes(nodes: GraphNode[]): AppNode[] {
-  return nodes.map((n) => ({
-    id: n.id,
-    type: n.type,
-    data: n.data,
-    position: n.position,
-    style: n.style as CSSProperties | undefined,
-    sourcePosition: n.sourcePosition as Position | undefined,
-    targetPosition: n.targetPosition as Position | undefined,
-    parentId: n.parentId,
-    extent: n.extent,
-    selected: n.selected,
-  }));
+  return nodes.map((n) => {
+    const width = declaredLength(n.style?.width);
+    const height = declaredLength(n.style?.height);
+    return {
+      id: n.id,
+      type: n.type,
+      data: n.data,
+      position: n.position,
+      style: n.style as CSSProperties | undefined,
+      sourcePosition: n.sourcePosition as Position | undefined,
+      targetPosition: n.targetPosition as Position | undefined,
+      parentId: n.parentId,
+      extent: n.extent,
+      selected: n.selected,
+      ...(n.zIndex !== undefined ? { zIndex: n.zIndex } : {}),
+      ...(n.selectable !== undefined ? { selectable: n.selectable } : {}),
+      ...(n.draggable !== undefined ? { draggable: n.draggable } : {}),
+      ...(width !== undefined ? { width } : {}),
+      ...(height !== undefined ? { height } : {}),
+    };
+  });
 }
 
 /**
@@ -76,11 +100,20 @@ export function toAppEdges(edges: GraphEdge[]): AppEdge[] {
     labelBgBorderRadius: e.labelBgBorderRadius,
     style: e.style as CSSProperties | undefined,
     markerEnd: e.markerEnd as EdgeMarkerType | undefined,
-    ...(e.route ? { data: { route: e.route } satisfies RoutedEdgeData } : {}),
+    ...(e.route || e.flowPulse
+      ? {
+          data: {
+            ...(e.route ? { route: e.route } : {}),
+            ...(e.flowPulse ? { flowPulse: true } : {}),
+          } satisfies RoutedEdgeData,
+        }
+      : {}),
   }));
 }
 
 /** What a routed edge carries in its ReactFlow `data`. */
 export interface RoutedEdgeData extends Record<string, unknown> {
   route?: EdgeRoute;
+  /** `GraphEdge.flowPulse`: a pulse travels along the arrow. */
+  flowPulse?: boolean;
 }

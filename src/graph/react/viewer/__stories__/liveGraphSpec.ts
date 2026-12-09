@@ -37,6 +37,11 @@ import {
   LIVE_AVAILABILITY_ROUTING,
   LIVE_ALL_NATIVE_CONCEPTS,
   LIVE_DOOR_NOTICE,
+  LIVE_CLAIM_TRIAGE,
+  LIVE_CANDIDATE_SHORTLIST,
+  LIVE_NDA_REDLINE,
+  LIVE_QUARTERLY_REVIEW_DECK,
+  LIVE_BUG_REPORT_TRIAGE,
 } from "./pipelines/specs/_generated.live";
 
 export {
@@ -73,6 +78,11 @@ export {
   LIVE_AVAILABILITY_ROUTING,
   LIVE_ALL_NATIVE_CONCEPTS,
   LIVE_DOOR_NOTICE,
+  LIVE_CLAIM_TRIAGE,
+  LIVE_CANDIDATE_SHORTLIST,
+  LIVE_NDA_REDLINE,
+  LIVE_QUARTERLY_REVIEW_DECK,
+  LIVE_BUG_REPORT_TRIAGE,
 };
 
 export const LIVE_RUN_CATALOG: Record<string, { label: string; spec: GraphSpec }> = {
@@ -138,5 +148,25 @@ export const LIVE_RUN_CATALOG: Record<string, { label: string; spec: GraphSpec }
   LIVE_DOOR_NOTICE: {
     label: "35 - Door Notice (PipeDocGen)",
     spec: LIVE_DOOR_NOTICE,
+  },
+  LIVE_CLAIM_TRIAGE: {
+    label: "36 - Claim Triage",
+    spec: LIVE_CLAIM_TRIAGE,
+  },
+  LIVE_CANDIDATE_SHORTLIST: {
+    label: "37 - Candidate Shortlist",
+    spec: LIVE_CANDIDATE_SHORTLIST,
+  },
+  LIVE_NDA_REDLINE: {
+    label: "38 - NDA Redline",
+    spec: LIVE_NDA_REDLINE,
+  },
+  LIVE_QUARTERLY_REVIEW_DECK: {
+    label: "39 - Quarterly Review Deck",
+    spec: LIVE_QUARTERLY_REVIEW_DECK,
+  },
+  LIVE_BUG_REPORT_TRIAGE: {
+    label: "40 - Bug Report Triage",
+    spec: LIVE_BUG_REPORT_TRIAGE,
   },
 };

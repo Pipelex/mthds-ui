@@ -310,10 +310,10 @@ h1 {
 </div>
     <script nonce="PIPELEX_CSP_NONCE">
 // Embedded stuff data from graph
-const stuffDataJson = {"s_22d421de67": {"yes_no": true}, "s_51f124c4d5": {"text": "ldHemgzxxnuhEFeAYOoL"}, "s_4996781779": {"items": [{"date": "2025-05-16", "time": "03:48:46.936485"}, {"date": "2022-02-07", "time": "04:11:00.049107"}, {"date": "2022-11-20", "time": "10:52:34.612546"}]}, "s_682bfab42b": {"time": "00:24:33.345943"}, "s_2e99c54aac": {"yes_no": true}};
-const stuffMetadata = {"s_22d421de67": {"name": "verdict", "concept": "Verdict"}, "s_51f124c4d5": {"name": "request", "concept": "Text"}, "s_4996781779": {"name": "dates", "concept": "Date[]"}, "s_682bfab42b": {"name": "slot", "concept": "Time"}, "s_2e99c54aac": {"name": "urgent", "concept": "YesNo"}};
+const stuffDataJson = {"s_fbc51a78b4": {"yes_no": false, "probability": 0.6877449758283807}, "s_b3956d50f3": {"text": "fgEhXsyndNOIZQMxsFAD"}, "s_95d281a171": {"items": [{"date": "2024-10-28", "time": "03:23:37.162505"}, {"date": "2022-05-20", "time": "21:37:00.585408"}, {"date": "2023-05-26", "time": "00:50:29.013097"}]}, "s_47591e4712": {"time": "06:17:52.877394"}, "s_2ba9953aac": {"yes_no": false, "probability": 0.8565757857906416}};
+const stuffMetadata = {"s_fbc51a78b4": {"name": "verdict", "concept": "Verdict"}, "s_b3956d50f3": {"name": "request", "concept": "Text"}, "s_95d281a171": {"name": "dates", "concept": "Date[]"}, "s_47591e4712": {"name": "slot", "concept": "Time"}, "s_2ba9953aac": {"name": "urgent", "concept": "YesNo"}};
 const stuffContentType = {};
-const mermaidCode = "flowchart LR\n\n    %% Pipe and stuff nodes within controller subgraphs\n    subgraph sg_n_9724357103[\"triage_request\"]\n        n_065518d347[\"decide\"]\n        s_22d421de67([\"verdict\u003cbr/\u003eVerdict\"]):::stuff\n        n_f1f23b0287[\"is_urgent\"]\n        s_2e99c54aac([\"urgent\u003cbr/\u003eYesNo\"]):::stuff\n        n_26f5e2e6f8[\"read_dates\"]\n        s_4996781779([\"dates\u003cbr/\u003eDate#91;#93;\"]):::stuff\n        n_4ad31e397f[\"read_slot\"]\n        s_682bfab42b([\"slot\u003cbr/\u003eTime\"]):::stuff\n    end\n\n    %% Pipeline input stuff nodes (no producer)\n    s_51f124c4d5([\"request\u003cbr/\u003eText\"]):::stuff\n\n    %% Data flow edges: producer -\u003e stuff -\u003e consumer\n    n_f1f23b0287 --\u003e s_2e99c54aac\n    n_4ad31e397f --\u003e s_682bfab42b\n    n_065518d347 --\u003e s_22d421de67\n    n_26f5e2e6f8 --\u003e s_4996781779\n    s_2e99c54aac --\u003e n_065518d347\n    s_682bfab42b --\u003e n_065518d347\n    s_4996781779 --\u003e n_065518d347\n    s_51f124c4d5 --\u003e n_26f5e2e6f8\n    s_51f124c4d5 --\u003e n_4ad31e397f\n    s_51f124c4d5 --\u003e n_f1f23b0287\n\n    %% Style definitions\n    classDef failed fill:#ffcccc,stroke:#cc0000\n    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px\n    classDef controller fill:#e6f3ff,stroke:#0066cc\n\n    %% Subgraph depth-based coloring\n    style sg_n_9724357103 fill:#e6f3ff";
+const mermaidCode = "flowchart LR\n\n    %% Pipe and stuff nodes within controller subgraphs\n    subgraph sg_n_fe86a28f9e[\"triage_request\"]\n        n_352abb8b01[\"decide\"]\n        s_fbc51a78b4([\"verdict\u003cbr/\u003eVerdict\"]):::stuff\n        n_ccb1dda7b8[\"is_urgent\"]\n        s_2ba9953aac([\"urgent\u003cbr/\u003eYesNo\"]):::stuff\n        n_3b1efcdeeb[\"read_dates\"]\n        s_95d281a171([\"dates\u003cbr/\u003eDate#91;#93;\"]):::stuff\n        n_a82bcfb668[\"read_slot\"]\n        s_47591e4712([\"slot\u003cbr/\u003eTime\"]):::stuff\n    end\n\n    %% Pipeline input stuff nodes (no producer)\n    s_b3956d50f3([\"request\u003cbr/\u003eText\"]):::stuff\n\n    %% Data flow edges: producer -\u003e stuff -\u003e consumer\n    n_352abb8b01 --\u003e s_fbc51a78b4\n    n_ccb1dda7b8 --\u003e s_2ba9953aac\n    n_a82bcfb668 --\u003e s_47591e4712\n    n_3b1efcdeeb --\u003e s_95d281a171\n    s_b3956d50f3 --\u003e n_3b1efcdeeb\n    s_b3956d50f3 --\u003e n_a82bcfb668\n    s_b3956d50f3 --\u003e n_ccb1dda7b8\n    s_2ba9953aac --\u003e n_352abb8b01\n    s_47591e4712 --\u003e n_352abb8b01\n    s_95d281a171 --\u003e n_352abb8b01\n\n    %% Style definitions\n    classDef failed fill:#ffcccc,stroke:#cc0000\n    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px\n    classDef controller fill:#e6f3ff,stroke:#0066cc\n\n    %% Subgraph depth-based coloring\n    style sg_n_fe86a28f9e fill:#e6f3ff";
 
 // Track current state
 let currentStuffId = null;
@@ -326,11 +326,16 @@ let currentTheme = "dark";
 // Used by both mermaidflow and reactflow implementations
 // ============================================================
 
-// XSS-safe HTML escaping
+// Escape text for use in HTML text or a quoted attribute. null and undefined become the empty string.
+// A url meant for an attribute is better set as a property of an element built with createElement.
 function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    if (text === null || text === undefined) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 // Make all links in a container open in new windows

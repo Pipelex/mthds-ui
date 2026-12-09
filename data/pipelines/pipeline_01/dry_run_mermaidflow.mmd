@@ -1,15 +1,15 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    n_d9a205bdc8["summarize"]
-    s_5334b0bd7e(["summary<br/>Summary"]):::stuff
+    n_f3df3d4619["summarize"]
+    s_1bc3d78f05(["summary<br/>Summary"]):::stuff
 
     %% Pipeline input stuff nodes (no producer)
-    s_7dd37895f2(["text<br/>Text"]):::stuff
+    s_0ebc740ffd(["text<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_d9a205bdc8 --> s_5334b0bd7e
-    s_7dd37895f2 --> n_d9a205bdc8
+    n_f3df3d4619 --> s_1bc3d78f05
+    s_0ebc740ffd --> n_f3df3d4619
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000

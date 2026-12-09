@@ -39,6 +39,10 @@
  * DRY runs need none: pipelex 0.75.0 and later boot a dry run without credentials
  * and still load every enabled backend with its models.
  * Both resolve config from the repo-local .pipelex/ directory.
+ * A fixture that prints a Word, Excel or PowerPoint file runs through
+ * PIPELEX_DOCGEN_BIN instead, a pipelex with the document generation plugin
+ * installed, which a stock pipelex lacks; the generator refuses a selection
+ * holding such a fixture when that variable is unset, naming the fixtures.
  * --check is a smoke test: useful with --live --only to confirm the live path
  * works before committing to a full regeneration. It is rejected with
  * --contracts, which is already offline and fast — a no-write variant of that
@@ -72,6 +76,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import prettier from "prettier";
+import { parse as parseToml } from "smol-toml";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PIPELEX_REPO = path.resolve(REPO, "../pipelex");
@@ -90,6 +95,26 @@ const PIPELEX_BIN =
 const PIPELEX_PYTHON =
   process.env.PIPELEX_PYTHON ??
   path.join(PIPELEX_REPO, ".venv", VENV_BIN_DIR, `python${EXE_SUFFIX}`);
+/**
+ * A pipelex that can lay out Word, Excel and PowerPoint files, for the
+ * fixtures that make one. Those engines come with a document generation
+ * plugin a stock pipelex does not ship, and a stock pipelex refuses such a
+ * bundle outright, so every fixture with a `PipeDocGen` step printing one of
+ * those formats runs through this executable instead of `PIPELEX_BIN`, its
+ * contracts through the interpreter beside it (`PIPELEX_DOCGEN_PYTHON` to
+ * name another). There is no default: a machine either has such a pipelex or
+ * cannot regenerate those fixtures, and the generator says which fixtures
+ * wait on it rather than failing inside pipelex (`docs/static-graph.md`,
+ * "Regenerating the fixtures").
+ */
+const PIPELEX_DOCGEN_BIN = process.env.PIPELEX_DOCGEN_BIN || null;
+const PIPELEX_DOCGEN_PYTHON =
+  process.env.PIPELEX_DOCGEN_PYTHON ||
+  (PIPELEX_DOCGEN_BIN === null
+    ? null
+    : path.join(path.dirname(PIPELEX_DOCGEN_BIN), `python${EXE_SUFFIX}`));
+/** The formats only the document generation plugin lays out. */
+const DOCGEN_PLUGIN_FORMATS = new Set(["docx", "xlsx", "pptx"]);
 const PIPELINES_DIR = path.join(REPO, "data/pipelines");
 const SPECS_DIR = path.join(REPO, "src/graph/react/viewer/__stories__/pipelines/specs");
 /**
@@ -137,6 +162,11 @@ const NAME_MAP = {
   pipeline_33: "AVAILABILITY_ROUTING",
   pipeline_34: "ALL_NATIVE_CONCEPTS",
   pipeline_35: "DOOR_NOTICE",
+  pipeline_36: "CLAIM_TRIAGE",
+  pipeline_37: "CANDIDATE_SHORTLIST",
+  pipeline_38: "NDA_REDLINE",
+  pipeline_39: "QUARTERLY_REVIEW_DECK",
+  pipeline_40: "BUG_REPORT_TRIAGE",
 };
 
 /**
@@ -268,6 +298,65 @@ function assertPipelexCliAvailable() {
 }
 
 /**
+ * Whether a fixture's bundle prints a file only the document generation
+ * plugin lays out, read off the bundle itself so the list never drifts.
+ */
+function needsDocGenPlugin(pipelineDir) {
+  const bundle = path.join(PIPELINES_DIR, pipelineDir, "bundle.mthds");
+  const pipes = parseToml(readFileSync(bundle, "utf-8")).pipe ?? {};
+  return Object.values(pipes).some(
+    (pipe) => pipe?.type === "PipeDocGen" && DOCGEN_PLUGIN_FORMATS.has(pipe.format),
+  );
+}
+
+/** Whether a fixture runs through the stock pipelex, the one `PIPELEX_BIN` and `PIPELEX_PYTHON` name. */
+function runsOnStockPipelex(pipelineDir) {
+  return !needsDocGenPlugin(pipelineDir);
+}
+
+/**
+ * Whether this invocation re-sources the corpus entries' contracts, which go
+ * through the stock interpreter (`writeFormFixture`): a full run that writes
+ * them, never a partial one, a `--from-disk` one, a `--check` or a LIVE pass.
+ */
+function regeneratesCorpusContracts() {
+  if (FROM_DISK || PARTIAL) return false;
+  return CONTRACTS_ONLY || (!CHECK && !LIVE);
+}
+
+/** The pipelex CLI and interpreter a fixture runs through. */
+function pipelexFor(pipelineDir) {
+  if (!needsDocGenPlugin(pipelineDir)) return { bin: PIPELEX_BIN, python: PIPELEX_PYTHON };
+  return { bin: PIPELEX_DOCGEN_BIN, python: PIPELEX_DOCGEN_PYTHON };
+}
+
+/**
+ * Refuse up front, naming every fixture that waits, when a selection holds a
+ * fixture that prints a Word, Excel or PowerPoint file and no pipelex that
+ * can lay one out is named. `needs` is the executables this mode invokes.
+ */
+function assertDocGenPipelexAvailable(pipelineDirs, needs) {
+  const waiting = pipelineDirs.filter(needsDocGenPlugin);
+  if (waiting.length === 0) return;
+  if (PIPELEX_DOCGEN_BIN === null) {
+    die(
+      `these fixtures print a Word, Excel or PowerPoint file, which a stock pipelex ` +
+        `cannot lay out: ${waiting.join(", ")}. Set PIPELEX_DOCGEN_BIN to a pipelex CLI that has the document ` +
+        `generation plugin installed, or leave these fixtures out with --only.`,
+    );
+  }
+  if (needs.cli && !existsSync(PIPELEX_DOCGEN_BIN)) {
+    die(`cannot find the pipelex CLI PIPELEX_DOCGEN_BIN names, ${PIPELEX_DOCGEN_BIN}.`);
+  }
+  if (needs.python && !existsSync(PIPELEX_DOCGEN_PYTHON)) {
+    die(
+      `cannot find the interpreter beside PIPELEX_DOCGEN_BIN, ${PIPELEX_DOCGEN_PYTHON}. ` +
+        `Set PIPELEX_DOCGEN_PYTHON to the interpreter of that pipelex's venv.`,
+    );
+  }
+}
+
+/**
  * The contracts pass needs the venv INTERPRETER, not the CLI.
  *
  * No pipelex CLI surfaces the validate views, so `dumpViews` runs
@@ -305,7 +394,9 @@ function runBundle(pipelineDir) {
   const tmp = mkdtempSync(path.join(tmpdir(), `fixtures-${pipelineDir}-`));
   const cleanup = () => rmSync(tmp, { recursive: true, force: true });
   try {
-    const args = ["run", "bundle", bundle, "--graph", "-o", tmp];
+    // `--local`: a fixture is this machine's run, whatever the user's own
+    // configuration says about where runs execute.
+    const args = ["run", "bundle", bundle, "--local", "--graph", "-o", tmp];
     if (LIVE) {
       const inputs = path.join(PIPELINES_DIR, pipelineDir, "inputs.json");
       if (!existsSync(inputs)) die(`${pipelineDir}: missing inputs.json (required for a LIVE run)`);
@@ -319,7 +410,7 @@ function runBundle(pipelineDir) {
     }
 
     try {
-      execFileSync(PIPELEX_BIN, args, {
+      execFileSync(pipelexFor(pipelineDir).bin, args, {
         cwd: REPO,
         env: { ...process.env, PIPELEX_NO_DECK_NOTICE: "1" },
         stdio: ["ignore", "pipe", "pipe"],
@@ -386,7 +477,7 @@ function writeInputsTemplate(pipelineDir) {
   const out = path.join(PIPELINES_DIR, pipelineDir, INPUTS_TEMPLATE_NAME);
   try {
     execFileSync(
-      PIPELEX_BIN,
+      pipelexFor(pipelineDir).bin,
       ["codegen", "inputs", path.join(PIPELINES_DIR, pipelineDir), "--explicit", "-o", out],
       {
         cwd: REPO,
@@ -415,11 +506,11 @@ function writeInputsTemplate(pipelineDir) {
  * window: the builders iterate the same loaded pipes and therefore share one
  * key set, which separate dumps could not promise.
  */
-function dumpViews(bundle, label) {
+function dumpViews(bundle, label, python) {
   let raw;
   try {
     raw = execFileSync(
-      PIPELEX_PYTHON,
+      python,
       [path.join(REPO, "scripts/dump_validate_views.py"), bundle],
       {
         cwd: REPO,
@@ -452,7 +543,9 @@ function serializeViews(views) {
 
 function writeValidateViews(pipelineDir) {
   const bundle = path.join(PIPELINES_DIR, pipelineDir, "bundle.mthds");
-  const { contracts, inputForm, outputForm } = serializeViews(dumpViews(bundle, pipelineDir));
+  const { contracts, inputForm, outputForm } = serializeViews(
+    dumpViews(bundle, pipelineDir, pipelexFor(pipelineDir).python),
+  );
   writeFileSync(path.join(PIPELINES_DIR, pipelineDir, PIPE_IO_CONTRACTS_NAME), contracts);
   writeFileSync(path.join(PIPELINES_DIR, pipelineDir, INPUT_FORM_NAME), inputForm);
   writeFileSync(path.join(PIPELINES_DIR, pipelineDir, OUTPUT_FORM_NAME), outputForm);
@@ -632,7 +725,9 @@ async function writeFormFixture(allPipelines, prettierConfig) {
       : Object.entries(CORPUS_CONTRACTS).map(([entry, name]) => ({
           slug: entry,
           name,
-          ...serializeViews(dumpViews(path.join(CORPUS_DIR, entry, "bundle.mthds"), entry)),
+          ...serializeViews(
+            dumpViews(path.join(CORPUS_DIR, entry, "bundle.mthds"), entry, PIPELEX_PYTHON),
+          ),
         }))),
   ];
 
@@ -751,8 +846,12 @@ async function main() {
     // rather than re-sourcing them through pipelex.
     if (!FROM_DISK) {
       // The interpreter, not the CLI: this whole branch runs through
-      // `dumpViews`, which never invokes `pipelex`.
-      assertPipelexPythonAvailable();
+      // `dumpViews`, which never invokes `pipelex`. The stock one only when a
+      // selected pipeline or a corpus entry is dumped through it.
+      if (selected.some(runsOnStockPipelex) || regeneratesCorpusContracts()) {
+        assertPipelexPythonAvailable();
+      }
+      assertDocGenPipelexAvailable(selected, { cli: false, python: true });
       for (const pipelineDir of selected) {
         process.stdout.write(`  ${pipelineDir} ... `);
         writeValidateViews(pipelineDir);
@@ -790,11 +889,21 @@ async function main() {
       `${CHECK ? " [check — no files written]" : ""}` +
       `${FROM_DISK ? " [from disk]" : ""}`,
   );
-  // Pure-disk flows (--from-disk, or --missing with nothing missing) never
-  // invoke pipelex, so only require the CLI when something will be generated.
-  if (toProcess.length > 0) {
+  // Each executable is demanded only when this selection, in this mode, will
+  // invoke it: the stock CLI when a selected pipeline runs on the stock
+  // pipelex, the document generation one when a selected pipeline prints a
+  // Word, Excel or PowerPoint file. Pure-disk flows (--from-disk, or --missing
+  // with nothing missing) invoke neither.
+  const stockRuns = toProcess.filter(runsOnStockPipelex);
+  if (stockRuns.length > 0) {
     assertPipelexCliAvailable();
     console.log(`  using pipelex CLI: ${path.relative(REPO, PIPELEX_BIN)}`);
+  }
+  if (toProcess.length > 0) {
+    assertDocGenPipelexAvailable(toProcess, { cli: true, python: !CHECK && !LIVE });
+    if (toProcess.some(needsDocGenPlugin)) {
+      console.log(`  for Word, Excel and PowerPoint steps: ${PIPELEX_DOCGEN_BIN}`);
+    }
   }
   // A DRY pass also refreshes the contracts, and those go through the venv
   // interpreter rather than the CLI — so demand it up front instead of dying
@@ -803,7 +912,9 @@ async function main() {
   // `!CHECK` included: --check writes nothing, so it never reaches the
   // interpreter, and a guard that outruns the call it protects turns a
   // validate-only smoke test into one that needs a sibling venv it will not use.
-  if (toProcess.length > 0 && !CHECK && !LIVE) {
+  // The stock interpreter dumps the stock pipelines' contracts, and the
+  // corpus entries' when this run re-sources them (`regeneratesCorpusContracts`).
+  if ((stockRuns.length > 0 && !CHECK && !LIVE) || regeneratesCorpusContracts()) {
     assertPipelexPythonAvailable();
   }
 

@@ -1,0 +1,1302 @@
+{
+  "quarterly_review_deck.analyse_churn": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "region",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.analyse_quarter": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "region",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "quarter",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.analyse_revenue": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "region",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.build_quarterly_review": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.SalesWorkbook",
+        "description": "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline",
+        "gating": true,
+        "hints": {
+          "role": "subject"
+        },
+        "kind": "document",
+        "name": "sales_workbook",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      },
+      {
+        "concept_ref": "quarterly_review_deck.PreviousDeck",
+        "description": "Last quarter's review deck, whose slides the new deck is built on",
+        "gating": true,
+        "hints": {
+          "role": "reference"
+        },
+        "kind": "document",
+        "name": "previous_deck",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "hints": {
+          "intent": "label",
+          "role": "context"
+        },
+        "kind": "text",
+        "name": "region",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "hints": {
+          "intent": "identifier",
+          "role": "context"
+        },
+        "kind": "text",
+        "name": "quarter",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "hints": {
+          "intent": "prose",
+          "role": "guidance"
+        },
+        "kind": "prose",
+        "name": "audience_notes",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.draft_outlook": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.SearchResult",
+        "description": "A search result with answer and sources",
+        "fields": [
+          {
+            "description": "The answer to the search query",
+            "kind": "text",
+            "name": "answer",
+            "required": true
+          },
+          {
+            "concept_ref": "native.Document",
+            "description": "The source documents supporting the answer",
+            "item": {
+              "concept_ref": "native.Document",
+              "description": "A document",
+              "kind": "document",
+              "required": true
+            },
+            "kind": "list",
+            "name": "sources",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "market_news",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.extract_figures": {
+    "fields": [
+      {
+        "concept_ref": "native.Page",
+        "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+        "gating": false,
+        "item": {
+          "concept_ref": "native.Page",
+          "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+          "fields": [
+            {
+              "concept_ref": "native.TextAndImages",
+              "description": "The text and images content extracted from the page",
+              "fields": [
+                {
+                  "concept_ref": "native.Text",
+                  "description": "A text content",
+                  "kind": "prose",
+                  "name": "text",
+                  "required": false
+                },
+                {
+                  "concept_ref": "native.Image",
+                  "description": "A list of images that were extracted from the text",
+                  "item": {
+                    "concept_ref": "native.Image",
+                    "description": "An image",
+                    "kind": "image",
+                    "required": true
+                  },
+                  "kind": "list",
+                  "name": "images",
+                  "required": false
+                },
+                {
+                  "description": "The raw HTML of the fetched page, if requested",
+                  "kind": "text",
+                  "name": "raw_html",
+                  "required": false
+                }
+              ],
+              "kind": "object",
+              "name": "text_and_images",
+              "required": true
+            },
+            {
+              "concept_ref": "native.Image",
+              "description": "The screenshot of the page",
+              "kind": "image",
+              "name": "page_view",
+              "required": false
+            }
+          ],
+          "kind": "object",
+          "required": true
+        },
+        "kind": "list",
+        "name": "workbook_pages",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "quarter",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.forecast_outlook": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "region",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "quarter",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.judge_quarter": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "quarterly_review_deck.QuarterAnalyses",
+        "description": "The three sections of the review, written side by side",
+        "fields": [
+          {
+            "concept_ref": "quarterly_review_deck.SectionDraft",
+            "description": "Where the revenue came from",
+            "fields": [
+              {
+                "description": "The section's title",
+                "hints": {
+                  "intent": "label",
+                  "part": "title"
+                },
+                "kind": "text",
+                "name": "title",
+                "required": true
+              },
+              {
+                "description": "The one thing to remember from the section",
+                "hints": {
+                  "part": "summary"
+                },
+                "kind": "text",
+                "name": "takeaway",
+                "required": true
+              },
+              {
+                "description": "The points on the slide",
+                "hints": {
+                  "part": "body"
+                },
+                "item": {
+                  "hints": {
+                    "part": "body"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "bullets",
+                "required": true
+              },
+              {
+                "description": "The workbook tabs or articles the section rests on",
+                "hints": {
+                  "part": "evidence"
+                },
+                "item": {
+                  "hints": {
+                    "part": "evidence"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "sources",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "revenue_section",
+            "required": true
+          },
+          {
+            "concept_ref": "quarterly_review_deck.SectionDraft",
+            "description": "Which accounts were lost and why",
+            "fields": [
+              {
+                "description": "The section's title",
+                "hints": {
+                  "intent": "label",
+                  "part": "title"
+                },
+                "kind": "text",
+                "name": "title",
+                "required": true
+              },
+              {
+                "description": "The one thing to remember from the section",
+                "hints": {
+                  "part": "summary"
+                },
+                "kind": "text",
+                "name": "takeaway",
+                "required": true
+              },
+              {
+                "description": "The points on the slide",
+                "hints": {
+                  "part": "body"
+                },
+                "item": {
+                  "hints": {
+                    "part": "body"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "bullets",
+                "required": true
+              },
+              {
+                "description": "The workbook tabs or articles the section rests on",
+                "hints": {
+                  "part": "evidence"
+                },
+                "item": {
+                  "hints": {
+                    "part": "evidence"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "sources",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "churn_section",
+            "required": true
+          },
+          {
+            "concept_ref": "quarterly_review_deck.SectionDraft",
+            "description": "What next quarter looks like",
+            "fields": [
+              {
+                "description": "The section's title",
+                "hints": {
+                  "intent": "label",
+                  "part": "title"
+                },
+                "kind": "text",
+                "name": "title",
+                "required": true
+              },
+              {
+                "description": "The one thing to remember from the section",
+                "hints": {
+                  "part": "summary"
+                },
+                "kind": "text",
+                "name": "takeaway",
+                "required": true
+              },
+              {
+                "description": "The points on the slide",
+                "hints": {
+                  "part": "body"
+                },
+                "item": {
+                  "hints": {
+                    "part": "body"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "bullets",
+                "required": true
+              },
+              {
+                "description": "The workbook tabs or articles the section rests on",
+                "hints": {
+                  "part": "evidence"
+                },
+                "item": {
+                  "hints": {
+                    "part": "evidence"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "sources",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "outlook_section",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "analyses",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "audience_notes",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.print_appendix": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "description": "The quarter's headline numbers, read off the workbook",
+        "fields": [
+          {
+            "description": "Revenue booked in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "revenue",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Growth against the same quarter last year",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "growth_rate",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "Accounts lost in the quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": true,
+            "kind": "number",
+            "name": "churned_accounts",
+            "required": true
+          },
+          {
+            "description": "Value of the open pipeline for next quarter",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "pipeline_value",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "The quarter's largest deals",
+            "hints": {
+              "part": "detail"
+            },
+            "item": {
+              "hints": {
+                "part": "detail"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "top_deals",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "figures",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.print_deck": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.QuarterVerdict",
+        "description": "How the quarter went, in one word and one number",
+        "fields": [
+          {
+            "description": "The quarter in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "ahead",
+              "on_track",
+              "at_risk",
+              "behind"
+            ],
+            "description": "How the region is doing against plan",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "health",
+            "options": [
+              {
+                "label": "Ahead of plan",
+                "tone": "positive",
+                "value": "ahead"
+              },
+              {
+                "label": "On track",
+                "tone": "neutral",
+                "value": "on_track"
+              },
+              {
+                "label": "At risk",
+                "tone": "caution",
+                "value": "at_risk"
+              },
+              {
+                "label": "Behind plan",
+                "tone": "negative",
+                "value": "behind"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "Revenue as a share of plan",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "attainment",
+            "required": true,
+            "unit": "percent"
+          },
+          {
+            "description": "The quarter in three sentences, for the leadership team",
+            "hints": {
+              "intent": "prose",
+              "part": "summary"
+            },
+            "kind": "prose",
+            "name": "executive_summary",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "verdict",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "quarterly_review_deck.QuarterAnalyses",
+        "description": "The three sections of the review, written side by side",
+        "fields": [
+          {
+            "concept_ref": "quarterly_review_deck.SectionDraft",
+            "description": "Where the revenue came from",
+            "fields": [
+              {
+                "description": "The section's title",
+                "hints": {
+                  "intent": "label",
+                  "part": "title"
+                },
+                "kind": "text",
+                "name": "title",
+                "required": true
+              },
+              {
+                "description": "The one thing to remember from the section",
+                "hints": {
+                  "part": "summary"
+                },
+                "kind": "text",
+                "name": "takeaway",
+                "required": true
+              },
+              {
+                "description": "The points on the slide",
+                "hints": {
+                  "part": "body"
+                },
+                "item": {
+                  "hints": {
+                    "part": "body"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "bullets",
+                "required": true
+              },
+              {
+                "description": "The workbook tabs or articles the section rests on",
+                "hints": {
+                  "part": "evidence"
+                },
+                "item": {
+                  "hints": {
+                    "part": "evidence"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "sources",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "revenue_section",
+            "required": true
+          },
+          {
+            "concept_ref": "quarterly_review_deck.SectionDraft",
+            "description": "Which accounts were lost and why",
+            "fields": [
+              {
+                "description": "The section's title",
+                "hints": {
+                  "intent": "label",
+                  "part": "title"
+                },
+                "kind": "text",
+                "name": "title",
+                "required": true
+              },
+              {
+                "description": "The one thing to remember from the section",
+                "hints": {
+                  "part": "summary"
+                },
+                "kind": "text",
+                "name": "takeaway",
+                "required": true
+              },
+              {
+                "description": "The points on the slide",
+                "hints": {
+                  "part": "body"
+                },
+                "item": {
+                  "hints": {
+                    "part": "body"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "bullets",
+                "required": true
+              },
+              {
+                "description": "The workbook tabs or articles the section rests on",
+                "hints": {
+                  "part": "evidence"
+                },
+                "item": {
+                  "hints": {
+                    "part": "evidence"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "sources",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "churn_section",
+            "required": true
+          },
+          {
+            "concept_ref": "quarterly_review_deck.SectionDraft",
+            "description": "What next quarter looks like",
+            "fields": [
+              {
+                "description": "The section's title",
+                "hints": {
+                  "intent": "label",
+                  "part": "title"
+                },
+                "kind": "text",
+                "name": "title",
+                "required": true
+              },
+              {
+                "description": "The one thing to remember from the section",
+                "hints": {
+                  "part": "summary"
+                },
+                "kind": "text",
+                "name": "takeaway",
+                "required": true
+              },
+              {
+                "description": "The points on the slide",
+                "hints": {
+                  "part": "body"
+                },
+                "item": {
+                  "hints": {
+                    "part": "body"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "bullets",
+                "required": true
+              },
+              {
+                "description": "The workbook tabs or articles the section rests on",
+                "hints": {
+                  "part": "evidence"
+                },
+                "item": {
+                  "hints": {
+                    "part": "evidence"
+                  },
+                  "kind": "text",
+                  "required": true
+                },
+                "kind": "list",
+                "name": "sources",
+                "required": false
+              }
+            ],
+            "kind": "object",
+            "name": "outlook_section",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "analyses",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "quarterly_review_deck.PreviousDeck",
+        "description": "Last quarter's review deck, whose slides the new deck is built on",
+        "gating": true,
+        "kind": "document",
+        "name": "previous_deck",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.read_workbook": {
+    "fields": [
+      {
+        "concept_ref": "quarterly_review_deck.SalesWorkbook",
+        "description": "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline",
+        "gating": true,
+        "kind": "document",
+        "name": "sales_workbook",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "quarterly_review_deck.search_market_news": {
+    "fields": [
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "region",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "quarter",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  }
+}

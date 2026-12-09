@@ -14,13 +14,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -88,13 +149,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
       json_schema: {
         description: "Text translated to English",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "translation.TranslatedText",
         type: "object",
       },
@@ -136,13 +258,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
       json_schema: {
         description: "Text translated to English",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "translation.TranslatedText",
         type: "object",
       },
@@ -184,13 +367,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
       json_schema: {
         description: "Text translated to English",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "translation.TranslatedText",
         type: "object",
       },
@@ -232,13 +476,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
       json_schema: {
         description: "Text translated to English",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "translation.TranslatedText",
         type: "object",
       },
@@ -254,13 +559,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -274,13 +640,74 @@ export const CONTRACTS_SIMPLE_CONDITION = {
       json_schema: {
         description: "Text translated to English",
         properties: {
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
           text: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The text",
             title: "Text",
-            type: "string",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["text"],
         title: "translation.TranslatedText",
         type: "object",
       },

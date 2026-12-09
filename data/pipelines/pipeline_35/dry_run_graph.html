@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4",
-  "created_at": "2026-10-09T14:55:36.719062Z",
+  "graph_id": "72cd417a-d9a9-4932-8844-1e208cfda67a",
+  "created_at": "2026-12-09T21:15:27.218459Z",
   "pipeline_ref": {
     "domain": "door_notice",
     "main_pipe": "write_and_print_notice",
@@ -28,18 +28,20 @@
   },
   "nodes": [
     {
-      "id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_0",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_0",
+      "path": "door_notice.write_and_print_notice",
       "kind": "controller",
       "pipe_code": "write_and_print_notice",
       "pipe_type": "PipeSequence",
       "description": "Writes the shop's hours up as a notice, then prints it as a page",
+      "activity": null,
       "domain_code": "door_notice",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-10-09T14:55:36.719062Z",
-        "ended_at": "2026-10-09T14:55:36.727885Z",
-        "duration": 0.008823
+        "started_at": "2026-12-09T21:15:27.218459Z",
+        "ended_at": "2026-12-09T21:15:27.228498Z",
+        "duration": 0.010039
       },
       "io": {
         "inputs": [
@@ -49,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mJH82",
+            "digest": "aZHRj",
             "data": {
-              "text": "HhAEEtXcJpRfrbrywNlC"
+              "text": "lOAMTVuzjSXxiCKmoSCH"
             },
             "multiplicity": null,
             "extra": {}
@@ -62,9 +64,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HBj92",
+            "digest": "jT6oA",
             "data": {
-              "text": "LCBwoTcCEQbmWPsypePs"
+              "text": "vSObulyCoFUuqttHWFlv"
             },
             "multiplicity": null,
             "extra": {}
@@ -77,12 +79,12 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "6AjHE",
+            "digest": "gnvDS",
             "data": {
               "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
               "public_url": null,
               "mime_type": "application/pdf",
-              "filename": "notice-qiXXaQNhEGZYeRsNLaUz.pdf",
+              "filename": "notice-DCmmMXcuFPZpBFCRQhPe.pdf",
               "title": null,
               "snippet": null
             },
@@ -92,6 +94,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -126,18 +129,20 @@
       }
     },
     {
-      "id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_1",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_1",
+      "path": "door_notice.write_and_print_notice/step_1",
       "kind": "operator",
       "pipe_code": "write_notice",
       "pipe_type": "PipeLLM",
       "description": "Sorts the shop's hours into weekdays and weekend, with a short note",
+      "activity": null,
       "domain_code": "door_notice",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-10-09T14:55:36.720992Z",
-        "ended_at": "2026-10-09T14:55:36.725042Z",
-        "duration": 0.00405
+        "started_at": "2026-12-09T21:15:27.220197Z",
+        "ended_at": "2026-12-09T21:15:27.225878Z",
+        "duration": 0.005681
       },
       "io": {
         "inputs": [
@@ -147,10 +152,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "mJH82",
-            "data": {
-              "text": "HhAEEtXcJpRfrbrywNlC"
-            },
+            "digest": "aZHRj",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -160,10 +163,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HBj92",
-            "data": {
-              "text": "LCBwoTcCEQbmWPsypePs"
-            },
+            "digest": "jT6oA",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -175,12 +176,12 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6UPre",
+            "digest": "kmBA9",
             "data": {
-              "shop_name": "qiXXaQNhEGZYeRsNLaUz",
-              "weekdays": "dwEfgmZfYUWTHjKaQgMR",
-              "weekend": "WjAIWlsNGLrJKjFRcYvg",
-              "note": "fwyFGNFmoVmNDIEQzbOi"
+              "shop_name": "DCmmMXcuFPZpBFCRQhPe",
+              "weekdays": "JbuFtxOSzopvFflGYgRZ",
+              "weekend": "QIMEJhnqbvPoBUVyInQN",
+              "note": "DcGoVnbcZzClsmEwsTUT"
             },
             "multiplicity": null,
             "extra": {}
@@ -188,6 +189,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -231,23 +233,25 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "A shop wants a notice for its door. Sort its opening hours into the weekdays and the weekend, and add one short friendly sentence for passers-by.\n\nThe shop's name: HhAEEtXcJpRfrbrywNlC\n\nIts hours, as the owner wrote them:\n\u003chours>\nLCBwoTcCEQbmWPsypePs\n\u003c/hours>\n\n---\nThe instance we want to generate will be for the following class:\nclass door_notice__OpeningNotice(StructuredContent):\n    \"\"\"What a shop wants passers-by to know about its opening hours\"\"\"\n    shop_name: str  # The name painted above the shop's door\n    weekdays: str  # The opening hours from Monday to Friday\n    weekend: str  # The opening hours on Saturday and Sunday\n    note: str  # One short friendly sentence for passers-by\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "A shop wants a notice for its door. Sort its opening hours into the weekdays and the weekend, and add one short friendly sentence for passers-by.\n\nThe shop's name: lOAMTVuzjSXxiCKmoSCH\n\nIts hours, as the owner wrote them:\n\u003chours>\nvSObulyCoFUuqttHWFlv\n\u003c/hours>\n\n---\nThe instance we want to generate will be for the following class:\nclass door_notice__OpeningNotice(StructuredContent):\n    \"\"\"What a shop wants passers-by to know about its opening hours\"\"\"\n    shop_name: str  # The name painted above the shop's door\n    weekdays: str  # The opening hours from Monday to Friday\n    weekend: str  # The opening hours on Saturday and Sunday\n    note: str  # One short friendly sentence for passers-by\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_2",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_2",
+      "path": "door_notice.write_and_print_notice/step_2",
       "kind": "operator",
       "pipe_code": "print_notice",
       "pipe_type": "PipeDocGen",
       "description": "Lays the notice out as a page to print",
+      "activity": null,
       "domain_code": "door_notice",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-10-09T14:55:36.725355Z",
-        "ended_at": "2026-10-09T14:55:36.727519Z",
-        "duration": 0.002164
+        "started_at": "2026-12-09T21:15:27.226225Z",
+        "ended_at": "2026-12-09T21:15:27.228133Z",
+        "duration": 0.001908
       },
       "io": {
         "inputs": [
@@ -257,13 +261,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6UPre",
-            "data": {
-              "shop_name": "qiXXaQNhEGZYeRsNLaUz",
-              "weekdays": "dwEfgmZfYUWTHjKaQgMR",
-              "weekend": "WjAIWlsNGLrJKjFRcYvg",
-              "note": "fwyFGNFmoVmNDIEQzbOi"
-            },
+            "digest": "kmBA9",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -275,21 +274,15 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "6AjHE",
-            "data": {
-              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-              "public_url": null,
-              "mime_type": "application/pdf",
-              "filename": "notice-qiXXaQNhEGZYeRsNLaUz.pdf",
-              "title": null,
-              "snippet": null
-            },
+            "digest": "gnvDS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -313,17 +306,24 @@
       "execution_data": {
         "format": "pdf",
         "source": "layout",
+        "template_input": null,
+        "template_role": null,
+        "table_fill": "replace",
+        "match_on": null,
+        "match_row": null,
+        "cells": null,
+        "sheet_range": null,
         "resolved_model": "reportlab-pdf",
-        "filename": "notice-qiXXaQNhEGZYeRsNLaUz.pdf",
+        "filename": "notice-DCmmMXcuFPZpBFCRQhPe.pdf",
         "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo="
       }
     }
   ],
   "edges": [
     {
-      "id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:edge_0",
-      "source": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_0",
-      "target": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_1",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:edge_0",
+      "source": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_0",
+      "target": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -332,9 +332,9 @@
       "meta": {}
     },
     {
-      "id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:edge_1",
-      "source": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_0",
-      "target": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_2",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:edge_1",
+      "source": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_0",
+      "target": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -343,9 +343,9 @@
       "meta": {}
     },
     {
-      "id": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:asm_edge_0",
-      "source": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_1",
-      "target": "50c891fa-c89d-4969-8e89-1f23c9fbfeb4:node_2",
+      "id": "72cd417a-d9a9-4932-8844-1e208cfda67a:asm_edge_0",
+      "source": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_1",
+      "target": "72cd417a-d9a9-4932-8844-1e208cfda67a:node_2",
       "kind": "data",
       "optional": false,
       "label": "notice",
@@ -421,6 +421,9 @@
       "code": "write_and_print_notice",
       "domain_code": "door_notice",
       "description": "Writes the shop's hours up as a notice, then prints it as a page",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "shop_name": {
           "concept": {
@@ -431,7 +434,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "hours": {
           "concept": {
@@ -442,7 +447,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -454,7 +461,9 @@
           "refines": "native.Document"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -477,6 +486,9 @@
       "code": "write_notice",
       "domain_code": "door_notice",
       "description": "Sorts the shop's hours into weekdays and weekend, with a short note",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "shop_name": {
           "concept": {
@@ -487,7 +499,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "hours": {
           "concept": {
@@ -498,7 +512,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -510,7 +526,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -538,6 +556,9 @@
       "code": "print_notice",
       "domain_code": "door_notice",
       "description": "Lays the notice out as a page to print",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "notice": {
           "concept": {
@@ -548,7 +569,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -560,13 +583,24 @@
           "refines": "native.Document"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "doc_gen_format": "pdf",
       "doc_gen_choice": null,
       "template": null,
       "template_file": null,
-      "template_path": null,
+      "template_file_ref": null,
+      "template_bundle_ref": null,
+      "template_tree_is_one_file": false,
+      "template_input": null,
+      "template_role": null,
+      "table_fill": "replace",
+      "match_on": null,
+      "match_row": null,
+      "cells": null,
+      "sheet_range": null,
       "filename": "notice-{{ notice.shop_name }}"
     }
   },
@@ -668,14 +702,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }

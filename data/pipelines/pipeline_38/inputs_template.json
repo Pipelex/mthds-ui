@@ -1,0 +1,32 @@
+{
+  "nda": {
+    "concept": "nda_redline.Nda",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "counterparty": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "deal_value": {
+    "concept": "native.Number",
+    "content": {
+      "number": 1
+    }
+  },
+  "request": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "playbook": {
+    "concept": "nda_redline.Playbook",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  }
+}

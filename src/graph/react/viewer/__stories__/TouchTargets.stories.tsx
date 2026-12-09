@@ -238,8 +238,9 @@ function phoneToolbarStory(position: ToolbarPosition, viewerHeight?: number): St
       await waitForGraphRender(canvasElement);
       expect(window.innerWidth).toBe(375);
       const buttons = toolbarButtons(canvasElement);
-      // Validation, style, fold, expand, frames, direction, out, in, fit, theme.
-      expect(buttons).toHaveLength(10);
+      // Validation, style, fold, expand, back to the suggested folds, frames,
+      // direction, out, in, fit, theme.
+      expect(buttons).toHaveLength(11);
       const viewer = canvasElement.querySelector<HTMLElement>(".react-flow")!;
       const bounds = viewer.getBoundingClientRect();
 

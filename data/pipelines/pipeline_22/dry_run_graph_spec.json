@@ -1,6 +1,6 @@
 {
-  "graph_id": "846d50cd-692c-44b1-ac09-35e9c8c3226f",
-  "created_at": "2026-09-27T08:51:07.051911Z",
+  "graph_id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e",
+  "created_at": "2026-12-09T21:14:25.331085Z",
   "pipeline_ref": {
     "domain": "content_distribution",
     "main_pipe": "fanout_pipeline",
@@ -8,36 +8,31 @@
   },
   "nodes": [
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_0",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "path": "content_distribution.fanout_pipeline",
       "kind": "controller",
       "pipe_code": "fanout_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Analyze then distribute to 3 parallel consumers",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.051911Z",
-        "ended_at": "2026-09-27T08:51:07.062823Z",
-        "duration": 0.010912
+        "started_at": "2026-12-09T21:14:25.331085Z",
+        "ended_at": "2026-12-09T21:14:25.349244Z",
+        "duration": 0.018159
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "WLDAoiyiuzuONytKFGgU",
+            "content_type": "lAKGNrHYTLbYSgMjJWYT",
             "preview": null,
             "size": null,
-            "digest": "XRP68",
-            "data": {
-              "url": "AbFOJTbbXKtqgcTvWmhO",
-              "public_url": "IxMTwVWMUWSSiHKzWlfM",
-              "mime_type": "WLDAoiyiuzuONytKFGgU",
-              "filename": "sArcRwCcDYAZRcaZlAMC",
-              "title": "ypiauzJBZnWJLkOKisXe",
-              "snippet": "uyUjvdImRogJgVMWbJZM"
-            },
+            "digest": "4iGvu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -49,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HQCt6",
-            "data": {
-              "text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"nmPPLRJIMNDDCtdbbuMR\": \"bf1398a389\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    \n</sentiment_log>"
-            },
+            "digest": "9DF5J",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -93,36 +87,31 @@
       }
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_1",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "path": "content_distribution.fanout_pipeline/step_1",
       "kind": "operator",
       "pipe_code": "deep_analyze",
       "pipe_type": "PipeLLM",
       "description": "Perform deep content analysis",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.053443Z",
-        "ended_at": "2026-09-27T08:51:07.055099Z",
-        "duration": 0.001656
+        "started_at": "2026-12-09T21:14:25.332487Z",
+        "ended_at": "2026-12-09T21:14:25.335167Z",
+        "duration": 0.00268
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "WLDAoiyiuzuONytKFGgU",
+            "content_type": "lAKGNrHYTLbYSgMjJWYT",
             "preview": null,
             "size": null,
-            "digest": "XRP68",
-            "data": {
-              "url": "AbFOJTbbXKtqgcTvWmhO",
-              "public_url": "IxMTwVWMUWSSiHKzWlfM",
-              "mime_type": "WLDAoiyiuzuONytKFGgU",
-              "filename": "sArcRwCcDYAZRcaZlAMC",
-              "title": "ypiauzJBZnWJLkOKisXe",
-              "snippet": "uyUjvdImRogJgVMWbJZM"
-            },
+            "digest": "4iGvu",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -134,16 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2Knte",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n"
-            },
+            "digest": "QMBBy",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -183,8 +171,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>",
@@ -192,18 +180,20 @@
       }
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "path": "content_distribution.fanout_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "distribute",
       "pipe_type": "PipeParallel",
       "description": "Distribute analysis to 3 consumers",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.055189Z",
-        "ended_at": "2026-09-27T08:51:07.060913Z",
-        "duration": 0.005724
+        "started_at": "2026-12-09T21:14:25.335317Z",
+        "ended_at": "2026-12-09T21:14:25.345295Z",
+        "duration": 0.009978
       },
       "io": {
         "inputs": [
@@ -213,10 +203,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2Knte",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n"
-            },
+            "digest": "QMBBy",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -228,10 +216,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SdumW",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    "
-            },
+            "digest": "9cTGT",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -241,12 +227,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LjUnE",
-            "data": {
-              "json_obj": {
-                "nmPPLRJIMNDDCtdbbuMR": "bf1398a389"
-              }
-            },
+            "digest": "PQWu8",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -256,10 +238,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AX32c",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    "
-            },
+            "digest": "5bVQv",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -269,26 +249,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hmde7",
-            "data": {
-              "summary": {
-                "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    "
-              },
-              "index_entry": {
-                "json_obj": {
-                  "nmPPLRJIMNDDCtdbbuMR": "bf1398a389"
-                }
-              },
-              "sentiment_log": {
-                "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    "
-              }
-            },
+            "digest": "YAsRB",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -325,18 +294,20 @@
       }
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_3",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
+      "path": "content_distribution.fanout_pipeline/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "store_summary",
       "pipe_type": "PipeLLM",
       "description": "Generate and store executive summary",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.055881Z",
-        "ended_at": "2026-09-27T08:51:07.056925Z",
-        "duration": 0.001044
+        "started_at": "2026-12-09T21:14:25.336529Z",
+        "ended_at": "2026-12-09T21:14:25.338643Z",
+        "duration": 0.002114
       },
       "io": {
         "inputs": [
@@ -346,10 +317,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2Knte",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n"
-            },
+            "digest": "QMBBy",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -361,16 +330,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SdumW",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    "
-            },
+            "digest": "9cTGT",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -410,27 +378,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n\n</analysis>",
+        "rendered_user_prompt": "Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentBase64(base64_data='JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0g…')\n\n</analysis>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_4",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
+      "path": "content_distribution.fanout_pipeline/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "index_entities",
       "pipe_type": "PipeLLM",
       "description": "Extract and index named entities",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.057136Z",
-        "ended_at": "2026-09-27T08:51:07.059139Z",
-        "duration": 0.002003
+        "started_at": "2026-12-09T21:14:25.338706Z",
+        "ended_at": "2026-12-09T21:14:25.344829Z",
+        "duration": 0.006123
       },
       "io": {
         "inputs": [
@@ -440,10 +410,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2Knte",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n"
-            },
+            "digest": "QMBBy",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -455,18 +423,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LjUnE",
-            "data": {
-              "json_obj": {
-                "nmPPLRJIMNDDCtdbbuMR": "bf1398a389"
-              }
-            },
+            "digest": "PQWu8",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -506,27 +471,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Extract named entities for indexing:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n\n</analysis>\n\n---\nThe instance we want to generate will be for the following class:\nclass content_distribution__IndexEntry(JSONContent):\n    \"\"\"Search index entry\"\"\"\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Extract named entities for indexing:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentBase64(base64_data='JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0g…')\n\n</analysis>\n\n---\nThe instance we want to generate will be for the following class:\nclass content_distribution__IndexEntry(JSONContent):\n    \"\"\"Search index entry\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_5",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
+      "path": "content_distribution.fanout_pipeline/step_2/branch_3",
       "kind": "operator",
       "pipe_code": "log_sentiment",
       "pipe_type": "PipeLLM",
       "description": "Track sentiment for analytics",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.059341Z",
-        "ended_at": "2026-09-27T08:51:07.060263Z",
-        "duration": 0.000922
+        "started_at": "2026-12-09T21:14:25.341595Z",
+        "ended_at": "2026-12-09T21:14:25.344216Z",
+        "duration": 0.002621
       },
       "io": {
         "inputs": [
@@ -536,10 +503,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2Knte",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n"
-            },
+            "digest": "QMBBy",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -551,16 +516,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AX32c",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    "
-            },
+            "digest": "5bVQv",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -600,27 +564,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentUri(uri='AbFOJTbbXKtqgcTvWmhO')\n\n</analysis>",
+        "rendered_user_prompt": "Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentBase64(base64_data='JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0g…')\n\n</analysis>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
+      "path": "content_distribution.fanout_pipeline/step_3",
       "kind": "operator",
       "pipe_code": "report",
       "pipe_type": "PipeCompose",
       "description": "Report on all distribution actions",
+      "activity": null,
       "domain_code": "content_distribution",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:07.061218Z",
-        "ended_at": "2026-09-27T08:51:07.062670Z",
-        "duration": 0.001452
+        "started_at": "2026-12-09T21:14:25.345808Z",
+        "ended_at": "2026-12-09T21:14:25.348878Z",
+        "duration": 0.00307
       },
       "io": {
         "inputs": [
@@ -630,10 +596,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SdumW",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    "
-            },
+            "digest": "9cTGT",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -643,12 +607,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "LjUnE",
-            "data": {
-              "json_obj": {
-                "nmPPLRJIMNDDCtdbbuMR": "bf1398a389"
-              }
-            },
+            "digest": "PQWu8",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -658,10 +618,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AX32c",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    "
-            },
+            "digest": "5bVQv",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -673,16 +631,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HQCt6",
-            "data": {
-              "text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"nmPPLRJIMNDDCtdbbuMR\": \"bf1398a389\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    \n</sentiment_log>"
-            },
+            "digest": "9DF5J",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -705,15 +662,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"nmPPLRJIMNDDCtdbbuMR\": \"bf1398a389\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities\n    \n</sentiment_log>"
+        "rendered_text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"zjSoJXUUpinECwMzRqNC\": \"0f0de043\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    \n</sentiment_log>"
       }
     }
   ],
   "edges": [
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:edge_0",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_0",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_1",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_0",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -722,9 +679,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:edge_1",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_0",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_1",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -733,9 +690,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:edge_2",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_3",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_2",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -744,9 +701,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:edge_3",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_4",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_3",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -755,9 +712,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:edge_4",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_5",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_4",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -766,9 +723,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:edge_5",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_0",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:edge_5",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_0",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -777,9 +734,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_0",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_1",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_0",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -788,9 +745,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_1",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_1",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_3",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_1",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -799,9 +756,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_2",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_1",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_4",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_2",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -810,9 +767,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_3",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_1",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_5",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_3",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_1",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -821,9 +778,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_4",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_4",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "data",
       "optional": false,
       "label": "summary",
@@ -832,9 +789,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_5",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_5",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "data",
       "optional": false,
       "label": "index_entry",
@@ -843,9 +800,9 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_6",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_6",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_6",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_6",
       "kind": "data",
       "optional": false,
       "label": "sentiment_log",
@@ -854,36 +811,36 @@
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_7",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_3",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_7",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_3",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "SdumW",
-      "target_stuff_digest": "hmde7",
+      "source_stuff_digest": "9cTGT",
+      "target_stuff_digest": "YAsRB",
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_8",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_4",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_8",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_4",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "LjUnE",
-      "target_stuff_digest": "hmde7",
+      "source_stuff_digest": "PQWu8",
+      "target_stuff_digest": "YAsRB",
       "meta": {}
     },
     {
-      "id": "846d50cd-692c-44b1-ac09-35e9c8c3226f:asm_edge_9",
-      "source": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_5",
-      "target": "846d50cd-692c-44b1-ac09-35e9c8c3226f:node_2",
+      "id": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:asm_edge_9",
+      "source": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_5",
+      "target": "b72bdc19-12ef-4351-a27d-91ab7b44c32e:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "AX32c",
-      "target_stuff_digest": "hmde7",
+      "source_stuff_digest": "5bVQv",
+      "target_stuff_digest": "YAsRB",
       "meta": {}
     }
   ],
@@ -954,6 +911,9 @@
       "code": "fanout_pipeline",
       "domain_code": "content_distribution",
       "description": "Analyze then distribute to 3 parallel consumers",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -964,7 +924,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -976,7 +938,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1005,6 +969,9 @@
       "code": "deep_analyze",
       "domain_code": "content_distribution",
       "description": "Perform deep content analysis",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -1015,7 +982,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1027,7 +996,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1041,7 +1012,8 @@
         "user_document_references": [
           {
             "variable_path": "document",
-            "kind": "direct"
+            "kind": "direct",
+            "is_optional": false
           }
         ],
         "system_image_references": null,
@@ -1060,6 +1032,9 @@
       "code": "distribute",
       "domain_code": "content_distribution",
       "description": "Distribute analysis to 3 consumers",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "analysis": {
           "concept": {
@@ -1070,7 +1045,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1082,7 +1059,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1112,6 +1091,9 @@
       "code": "store_summary",
       "domain_code": "content_distribution",
       "description": "Generate and store executive summary",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "analysis": {
           "concept": {
@@ -1122,7 +1104,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1134,7 +1118,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1162,6 +1148,9 @@
       "code": "index_entities",
       "domain_code": "content_distribution",
       "description": "Extract and index named entities",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "analysis": {
           "concept": {
@@ -1172,7 +1161,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1184,7 +1175,9 @@
           "refines": "native.JSON"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1212,6 +1205,9 @@
       "code": "log_sentiment",
       "domain_code": "content_distribution",
       "description": "Track sentiment for analytics",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "analysis": {
           "concept": {
@@ -1222,7 +1218,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1234,7 +1232,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1262,6 +1262,9 @@
       "code": "report",
       "domain_code": "content_distribution",
       "description": "Report on all distribution actions",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "summary": {
           "concept": {
@@ -1272,7 +1275,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "index_entry": {
           "concept": {
@@ -1283,7 +1288,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "sentiment_log": {
           "concept": {
@@ -1294,7 +1301,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1306,9 +1315,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Distribution Report\n\n## Summary Stored\n@summary\n\n## Entities Indexed\n@index_entry\n\n## Sentiment Logged\n@sentiment_log\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1326,14 +1338,71 @@
         "description": "Report of all distribution actions",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "content_distribution__DistributionReport",
         "type": "object"
       }
@@ -1435,14 +1504,71 @@
         "description": "Deep content analysis",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "content_distribution__Analysis",
         "type": "object"
       }
@@ -1471,14 +1597,71 @@
         "description": "Executive summary",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "content_distribution__Summary",
         "type": "object"
       }
@@ -1493,15 +1676,72 @@
         "description": "Search index entry",
         "properties": {
           "json_obj": {
-            "additionalProperties": true,
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The JSON object",
-            "title": "Json Obj",
-            "type": "object"
+            "title": "Json Obj"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored JSON object's serialized form, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored JSON object: application/json",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "json_obj"
-        ],
         "title": "content_distribution__IndexEntry",
         "type": "object"
       }
@@ -1516,17 +1756,114 @@
         "description": "Sentiment tracking log",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "content_distribution__SentimentLog",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "4iGvu": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "TZlGjpjiOufocyvlwhdP",
+      "mime_type": "lAKGNrHYTLbYSgMjJWYT",
+      "filename": "dcHVjxbvPbIZPbqfJYmQ",
+      "title": "rVIWVGBaZcrVeFaslzKx",
+      "snippet": "tUViNMLhndcuQYbGwVVt"
+    },
+    "QMBBy": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, and sentiment:\n\n<document>\n[Document 1]\n</document>\n    \nuser_documents:\n  PromptDocumentBase64(base64_data='JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0g…')\n"
+    },
+    "9cTGT": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    "
+    },
+    "5bVQv": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    "
+    },
+    "PQWu8": {
+      "json_obj": {
+        "zjSoJXUUpinECwMzRqNC": "0f0de043"
+      }
+    },
+    "YAsRB": {
+      "summary": {
+        "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    "
+      },
+      "index_entry": {
+        "json_obj": {
+          "zjSoJXUUpinECwMzRqNC": "0f0de043"
+        }
+      },
+      "sentiment_log": {
+        "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    "
+      }
+    },
+    "9DF5J": {
+      "text": "# Distribution Report\n\n## Summary Stored\n<summary>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Create a concise executive summary:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, en\n    \n</summary>\n\n## Entities Indexed\n<index_entry>\n{\n    \"zjSoJXUUpinECwMzRqNC\": \"0f0de043\"\n}\n</index_entry>\n\n## Sentiment Logged\n<sentiment_log>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Log the sentiment trends:\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform a deep analysis of this document covering summary, entities, an\n    \n</sentiment_log>"
     }
   }
 }

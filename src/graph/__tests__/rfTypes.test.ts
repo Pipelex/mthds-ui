@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toAppNodes, toAppEdges } from "@graph/react/rfTypes";
+import { declaredLength, toAppNodes, toAppEdges } from "@graph/react/rfTypes";
 import { makeGraphNode, makeStuffNode, makePipeCardNode, makeGraphEdge } from "./testUtils";
 
 describe("toAppNodes", () => {
@@ -16,6 +16,24 @@ describe("toAppNodes", () => {
     const node = makeGraphNode("n1", { style: { width: 200, background: "red" } });
     const [appNode] = toAppNodes([node]);
     expect(appNode.style).toEqual({ width: 200, background: "red" });
+  });
+
+  it("hands ReactFlow the size the style declares, so it draws the node before measuring it", () => {
+    const node = makeGraphNode("n1", { style: { width: "240px", height: 96 } });
+    const [appNode] = toAppNodes([node]);
+    expect(appNode.width).toBe(240);
+    expect(appNode.height).toBe(96);
+  });
+
+  it("declares no size the style leaves out or gives in another unit", () => {
+    const [bare, relative] = toAppNodes([
+      makeGraphNode("n1"),
+      makeGraphNode("n2", { style: { width: "50%", height: "auto" } }),
+    ]);
+    expect(bare).not.toHaveProperty("width");
+    expect(bare).not.toHaveProperty("height");
+    expect(relative).not.toHaveProperty("width");
+    expect(relative).not.toHaveProperty("height");
   });
 
   it("preserves sourcePosition and targetPosition", () => {
@@ -61,6 +79,22 @@ describe("toAppNodes", () => {
     expect(appNodes[0].id).toBe("pipe1");
     expect(appNodes[1].id).toBe("stuff_d1");
     expect(appNodes[2].id).toBe("pipe2");
+  });
+});
+
+describe("declaredLength", () => {
+  it.each([
+    ["240px", 240],
+    ["12.5px", 12.5],
+    ["80", 80],
+    [64, 64],
+    ["50%", undefined],
+    ["auto", undefined],
+    ["", undefined],
+    [undefined, undefined],
+    [Number.NaN, undefined],
+  ] as const)("reads %j as %j", (value, expected) => {
+    expect(declaredLength(value)).toBe(expected);
   });
 });
 

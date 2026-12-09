@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf",
-  "created_at": "2026-09-27T08:51:21.460087Z",
+  "graph_id": "556ad578-ec7f-4bf3-8a72-11b411f035a2",
+  "created_at": "2026-12-09T21:14:40.648438Z",
   "pipeline_ref": {
     "domain": "controller_showcase",
     "main_pipe": "all_controllers",
@@ -28,35 +28,37 @@
   },
   "nodes": [
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_0",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_0",
+      "path": "controller_showcase.all_controllers",
       "kind": "controller",
       "pipe_code": "all_controllers",
       "pipe_type": "PipeSequence",
       "description": "Showcase all controller types in one pipeline",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.460087Z",
-        "ended_at": "2026-09-27T08:51:21.491702Z",
-        "duration": 0.031615
+        "started_at": "2026-12-09T21:14:40.648438Z",
+        "ended_at": "2026-12-09T21:14:40.694321Z",
+        "duration": 0.045883
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "OyZgyIsLDekTDaBpkKdG",
+            "content_type": "RloutTtxDXntkuejqzWr",
             "preview": null,
             "size": null,
-            "digest": "n7eXz",
+            "digest": "akTWX",
             "data": {
-              "url": "QkPBXdPUcQuzpVsxQJdn",
-              "public_url": "dBNiPGobJKyOImpVlhBV",
-              "mime_type": "OyZgyIsLDekTDaBpkKdG",
-              "filename": "pLzIdBgBMzqVCjcvbqxM",
-              "title": "hgPBjqlPFBsQyYVJOOvw",
-              "snippet": "oYURWujniNaTkGbLuOuc"
+              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+              "public_url": "hRRbbZPmNEpfPYARgZpQ",
+              "mime_type": "RloutTtxDXntkuejqzWr",
+              "filename": "YWJKiRyTPgKphBvDRLjA",
+              "title": "xYzyTDJKEJJRXETUCoWW",
+              "snippet": "MrmzTSMnhdmWZbLmvMzB"
             },
             "multiplicity": null,
             "extra": {}
@@ -69,9 +71,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X4BnN",
+            "digest": "DpGbD",
             "data": {
-              "text": "# Text Report\n\nKpxhYtrTWTXMgxduGFuM"
+              "text": "# Text Report\n\nsEONmrdQyPcfuAxQtgds"
             },
             "multiplicity": null,
             "extra": {}
@@ -79,6 +81,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -113,36 +116,31 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_1",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_1",
+      "path": "controller_showcase.all_controllers/step_1",
       "kind": "operator",
       "pipe_code": "extract_input",
       "pipe_type": "PipeExtract",
       "description": "Extract content from document",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.461304Z",
-        "ended_at": "2026-09-27T08:51:21.464319Z",
-        "duration": 0.003015
+        "started_at": "2026-12-09T21:14:40.649724Z",
+        "ended_at": "2026-12-09T21:14:40.653918Z",
+        "duration": 0.004194
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "OyZgyIsLDekTDaBpkKdG",
+            "content_type": "RloutTtxDXntkuejqzWr",
             "preview": null,
             "size": null,
-            "digest": "n7eXz",
-            "data": {
-              "url": "QkPBXdPUcQuzpVsxQJdn",
-              "public_url": "dBNiPGobJKyOImpVlhBV",
-              "mime_type": "OyZgyIsLDekTDaBpkKdG",
-              "filename": "pLzIdBgBMzqVCjcvbqxM",
-              "title": "hgPBjqlPFBsQyYVJOOvw",
-              "snippet": "oYURWujniNaTkGbLuOuc"
-            },
+            "digest": "akTWX",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -154,7 +152,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU",
+            "digest": "bRXm2",
             "data": {
               "items": [
                 {
@@ -205,6 +203,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -226,25 +225,27 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "document",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
+      "path": "controller_showcase.all_controllers/step_2",
       "kind": "controller",
       "pipe_code": "parallel_classify",
       "pipe_type": "PipeParallel",
       "description": "Parallel: analyze and search simultaneously",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.464417Z",
-        "ended_at": "2026-09-27T08:51:21.474164Z",
-        "duration": 0.009747
+        "started_at": "2026-12-09T21:14:40.654079Z",
+        "ended_at": "2026-12-09T21:14:40.666870Z",
+        "duration": 0.012791
       },
       "io": {
         "inputs": [
@@ -254,51 +255,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "bRXm2",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -310,9 +268,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3xMqm",
+            "digest": "iFGEo",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -323,33 +281,33 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NKXEE",
+            "digest": "U87nz",
             "data": {
-              "answer": "QlpQlvbpoKxjDxzCusGk",
+              "answer": "oDXmvPTFYVqlLnIEaiat",
               "sources": [
                 {
-                  "url": "nMovHmqWJIHizTQTpUZU",
-                  "public_url": "KlcZPagpnfSSvEdFISkC",
-                  "mime_type": "PjVisBwymgJgMYVhrPTB",
-                  "filename": "RRbjiaIZQHKWyKizXhwU",
-                  "title": "tJvozfoCZblzvfxoATWb",
-                  "snippet": "wqBwojIuegGDBBslyCGk"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "kgWSylsUYqXQkDGNTDPU",
+                  "mime_type": "BZbZzhOHLLhxjAkziXZp",
+                  "filename": "JDPnbukEVNeCFWcuXQYA",
+                  "title": "rZvfJHmZUMJMXgyNFGPs",
+                  "snippet": "UWKsWUSQidArPOYahApO"
                 },
                 {
-                  "url": "mQyTNknicJpmRXbiGPWN",
-                  "public_url": "IiChQfBostSveTtCBaRG",
-                  "mime_type": "LxEattrgrsuJcChdyjpB",
-                  "filename": "iGUfNTmWevAdxpfUiOjv",
-                  "title": "lxsZKJsiTEryJwBBAhNA",
-                  "snippet": "wlFeFBcVQjsFbStNDcRd"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "IyCxrnxYRVgoKTCdIeOH",
+                  "mime_type": "PxXhxkpKYkDRAsZmohTl",
+                  "filename": "vOcctQmgqqtuiZPwgxly",
+                  "title": "uKgRFKkJVskNzojNlMDO",
+                  "snippet": "zSFVCHtctzhJnJJFrMSY"
                 },
                 {
-                  "url": "tVDYGnAQAqHFtRzTrGsT",
-                  "public_url": "OuvbosToOzDDDeUWwNNz",
-                  "mime_type": "AXBemJmJfeeqWVayZwDS",
-                  "filename": "loeuSOVPOgTXdHEjLAes",
-                  "title": "ZLfNEcuBFjMepgDCtylg",
-                  "snippet": "rttYRvdINRlCBSKUGBrM"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "XiBeeRvCgjJRZfHDbnrD",
+                  "mime_type": "sCgknvoBmhWPeLFpaEvC",
+                  "filename": "ahTnIAdoMldEeBNNfugQ",
+                  "title": "qvNtJLVhObPeHcNTgmHk",
+                  "snippet": "traDfLZaabHivGECkcde"
                 }
               ]
             },
@@ -362,37 +320,37 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "fGELX",
+            "digest": "CxMFx",
             "data": {
               "analysis": {
-                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    "
+                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    "
               },
               "search_result": {
-                "answer": "QlpQlvbpoKxjDxzCusGk",
+                "answer": "oDXmvPTFYVqlLnIEaiat",
                 "sources": [
                   {
-                    "url": "nMovHmqWJIHizTQTpUZU",
-                    "public_url": "KlcZPagpnfSSvEdFISkC",
-                    "mime_type": "PjVisBwymgJgMYVhrPTB",
-                    "filename": "RRbjiaIZQHKWyKizXhwU",
-                    "title": "tJvozfoCZblzvfxoATWb",
-                    "snippet": "wqBwojIuegGDBBslyCGk"
+                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                    "public_url": "kgWSylsUYqXQkDGNTDPU",
+                    "mime_type": "BZbZzhOHLLhxjAkziXZp",
+                    "filename": "JDPnbukEVNeCFWcuXQYA",
+                    "title": "rZvfJHmZUMJMXgyNFGPs",
+                    "snippet": "UWKsWUSQidArPOYahApO"
                   },
                   {
-                    "url": "mQyTNknicJpmRXbiGPWN",
-                    "public_url": "IiChQfBostSveTtCBaRG",
-                    "mime_type": "LxEattrgrsuJcChdyjpB",
-                    "filename": "iGUfNTmWevAdxpfUiOjv",
-                    "title": "lxsZKJsiTEryJwBBAhNA",
-                    "snippet": "wlFeFBcVQjsFbStNDcRd"
+                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                    "public_url": "IyCxrnxYRVgoKTCdIeOH",
+                    "mime_type": "PxXhxkpKYkDRAsZmohTl",
+                    "filename": "vOcctQmgqqtuiZPwgxly",
+                    "title": "uKgRFKkJVskNzojNlMDO",
+                    "snippet": "zSFVCHtctzhJnJJFrMSY"
                   },
                   {
-                    "url": "tVDYGnAQAqHFtRzTrGsT",
-                    "public_url": "OuvbosToOzDDDeUWwNNz",
-                    "mime_type": "AXBemJmJfeeqWVayZwDS",
-                    "filename": "loeuSOVPOgTXdHEjLAes",
-                    "title": "ZLfNEcuBFjMepgDCtylg",
-                    "snippet": "rttYRvdINRlCBSKUGBrM"
+                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                    "public_url": "XiBeeRvCgjJRZfHDbnrD",
+                    "mime_type": "sCgknvoBmhWPeLFpaEvC",
+                    "filename": "ahTnIAdoMldEeBNNfugQ",
+                    "title": "qvNtJLVhObPeHcNTgmHk",
+                    "snippet": "traDfLZaabHivGECkcde"
                   }
                 ]
               }
@@ -403,6 +361,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -439,18 +398,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_3",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_3",
+      "path": "controller_showcase.all_controllers/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "analyze_content",
       "pipe_type": "PipeLLM",
       "description": "Analyze document content",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.466429Z",
-        "ended_at": "2026-09-27T08:51:21.468866Z",
-        "duration": 0.002437
+        "started_at": "2026-12-09T21:14:40.656533Z",
+        "ended_at": "2026-12-09T21:14:40.660515Z",
+        "duration": 0.003982
       },
       "io": {
         "inputs": [
@@ -460,51 +421,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "bRXm2",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -516,16 +434,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3xMqm",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    "
-            },
+            "digest": "iFGEo",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -565,8 +482,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/pages>",
@@ -574,18 +491,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_4",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_4",
+      "path": "controller_showcase.all_controllers/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "search_context",
       "pipe_type": "PipeSearch",
       "description": "Search for related context",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.469000Z",
-        "ended_at": "2026-09-27T08:51:21.473832Z",
-        "duration": 0.004832
+        "started_at": "2026-12-09T21:14:40.660587Z",
+        "ended_at": "2026-12-09T21:14:40.666393Z",
+        "duration": 0.005806
       },
       "io": {
         "inputs": [
@@ -595,51 +514,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "bRXm2",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -651,42 +527,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NKXEE",
-            "data": {
-              "answer": "QlpQlvbpoKxjDxzCusGk",
-              "sources": [
-                {
-                  "url": "nMovHmqWJIHizTQTpUZU",
-                  "public_url": "KlcZPagpnfSSvEdFISkC",
-                  "mime_type": "PjVisBwymgJgMYVhrPTB",
-                  "filename": "RRbjiaIZQHKWyKizXhwU",
-                  "title": "tJvozfoCZblzvfxoATWb",
-                  "snippet": "wqBwojIuegGDBBslyCGk"
-                },
-                {
-                  "url": "mQyTNknicJpmRXbiGPWN",
-                  "public_url": "IiChQfBostSveTtCBaRG",
-                  "mime_type": "LxEattrgrsuJcChdyjpB",
-                  "filename": "iGUfNTmWevAdxpfUiOjv",
-                  "title": "lxsZKJsiTEryJwBBAhNA",
-                  "snippet": "wlFeFBcVQjsFbStNDcRd"
-                },
-                {
-                  "url": "tVDYGnAQAqHFtRzTrGsT",
-                  "public_url": "OuvbosToOzDDDeUWwNNz",
-                  "mime_type": "AXBemJmJfeeqWVayZwDS",
-                  "filename": "loeuSOVPOgTXdHEjLAes",
-                  "title": "ZLfNEcuBFjMepgDCtylg",
-                  "snippet": "rttYRvdINRlCBSKUGBrM"
-                }
-              ]
-            },
+            "digest": "U87nz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -714,18 +563,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "path": "controller_showcase.all_controllers/step_3",
       "kind": "controller",
       "pipe_code": "batch_process_batch",
       "pipe_type": "PipeBatch",
       "description": "Batch processing for controller_showcase.batch_process",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.474355Z",
-        "ended_at": "2026-09-27T08:51:21.485489Z",
-        "duration": 0.011134
+        "started_at": "2026-12-09T21:14:40.667012Z",
+        "ended_at": "2026-12-09T21:14:40.684102Z",
+        "duration": 0.01709
       },
       "io": {
         "inputs": [
@@ -735,51 +586,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "bRXm2",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -791,20 +599,20 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hTD2C",
+            "digest": "j7me2",
             "data": {
               "items": [
                 {
-                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
                 },
                 {
-                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
                 },
                 {
-                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
                 },
                 {
-                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+                  "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
                 }
               ]
             },
@@ -814,6 +622,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -849,18 +658,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_6",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_6",
+      "path": "controller_showcase.all_controllers/step_3/item_1",
       "kind": "operator",
       "pipe_code": "batch_process",
       "pipe_type": "PipeLLM",
       "description": "Process a single page",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.476136Z",
-        "ended_at": "2026-09-27T08:51:21.478450Z",
-        "duration": 0.002314
+        "started_at": "2026-12-09T21:14:40.669875Z",
+        "ended_at": "2026-12-09T21:14:40.673411Z",
+        "duration": 0.003536
       },
       "io": {
         "inputs": [
@@ -870,7 +681,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU-branch-0",
+            "digest": "bRXm2-branch-0",
             "data": {
               "text_and_images": {
                 "text": {
@@ -892,9 +703,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ju9vb-branch-0",
+            "digest": "nXvit-branch-0",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -902,6 +713,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -941,8 +753,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>",
@@ -950,18 +762,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_7",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_7",
+      "path": "controller_showcase.all_controllers/step_3/item_2",
       "kind": "operator",
       "pipe_code": "batch_process",
       "pipe_type": "PipeLLM",
       "description": "Process a single page",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.478706Z",
-        "ended_at": "2026-09-27T08:51:21.480733Z",
-        "duration": 0.002027
+        "started_at": "2026-12-09T21:14:40.673483Z",
+        "ended_at": "2026-12-09T21:14:40.676715Z",
+        "duration": 0.003232
       },
       "io": {
         "inputs": [
@@ -971,7 +785,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU-branch-1",
+            "digest": "bRXm2-branch-1",
             "data": {
               "text_and_images": {
                 "text": {
@@ -993,9 +807,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ju9vb-branch-1",
+            "digest": "nXvit-branch-1",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -1003,6 +817,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1042,8 +857,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>",
@@ -1051,18 +866,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_8",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_8",
+      "path": "controller_showcase.all_controllers/step_3/item_3",
       "kind": "operator",
       "pipe_code": "batch_process",
       "pipe_type": "PipeLLM",
       "description": "Process a single page",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.480983Z",
-        "ended_at": "2026-09-27T08:51:21.482963Z",
-        "duration": 0.00198
+        "started_at": "2026-12-09T21:14:40.676783Z",
+        "ended_at": "2026-12-09T21:14:40.680143Z",
+        "duration": 0.00336
       },
       "io": {
         "inputs": [
@@ -1072,7 +889,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU-branch-2",
+            "digest": "bRXm2-branch-2",
             "data": {
               "text_and_images": {
                 "text": {
@@ -1094,9 +911,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ju9vb-branch-2",
+            "digest": "nXvit-branch-2",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -1104,6 +921,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1143,8 +961,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>",
@@ -1152,18 +970,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_9",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_9",
+      "path": "controller_showcase.all_controllers/step_3/item_4",
       "kind": "operator",
       "pipe_code": "batch_process",
       "pipe_type": "PipeLLM",
       "description": "Process a single page",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.483204Z",
-        "ended_at": "2026-09-27T08:51:21.485212Z",
-        "duration": 0.002008
+        "started_at": "2026-12-09T21:14:40.680209Z",
+        "ended_at": "2026-12-09T21:14:40.683509Z",
+        "duration": 0.0033
       },
       "io": {
         "inputs": [
@@ -1173,7 +993,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "VxzpU-branch-3",
+            "digest": "bRXm2-branch-3",
             "data": {
               "text_and_images": {
                 "text": {
@@ -1195,9 +1015,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ju9vb-branch-3",
+            "digest": "nXvit-branch-3",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -1205,6 +1025,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1244,8 +1065,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Summarize this page:\n\n\u003cpage>\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\u003c/page>",
@@ -1253,18 +1074,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
+      "path": "controller_showcase.all_controllers/step_4",
       "kind": "operator",
       "pipe_code": "classify_content",
       "pipe_type": "PipeLLM",
       "description": "Classify content for routing",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.485796Z",
-        "ended_at": "2026-09-27T08:51:21.488186Z",
-        "duration": 0.00239
+        "started_at": "2026-12-09T21:14:40.684385Z",
+        "ended_at": "2026-12-09T21:14:40.688325Z",
+        "duration": 0.00394
       },
       "io": {
         "inputs": [
@@ -1274,10 +1097,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3xMqm",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    "
-            },
+            "digest": "iFGEo",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1287,36 +1108,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NKXEE",
-            "data": {
-              "answer": "QlpQlvbpoKxjDxzCusGk",
-              "sources": [
-                {
-                  "url": "nMovHmqWJIHizTQTpUZU",
-                  "public_url": "KlcZPagpnfSSvEdFISkC",
-                  "mime_type": "PjVisBwymgJgMYVhrPTB",
-                  "filename": "RRbjiaIZQHKWyKizXhwU",
-                  "title": "tJvozfoCZblzvfxoATWb",
-                  "snippet": "wqBwojIuegGDBBslyCGk"
-                },
-                {
-                  "url": "mQyTNknicJpmRXbiGPWN",
-                  "public_url": "IiChQfBostSveTtCBaRG",
-                  "mime_type": "LxEattrgrsuJcChdyjpB",
-                  "filename": "iGUfNTmWevAdxpfUiOjv",
-                  "title": "lxsZKJsiTEryJwBBAhNA",
-                  "snippet": "wlFeFBcVQjsFbStNDcRd"
-                },
-                {
-                  "url": "tVDYGnAQAqHFtRzTrGsT",
-                  "public_url": "OuvbosToOzDDDeUWwNNz",
-                  "mime_type": "AXBemJmJfeeqWVayZwDS",
-                  "filename": "loeuSOVPOgTXdHEjLAes",
-                  "title": "ZLfNEcuBFjMepgDCtylg",
-                  "snippet": "rttYRvdINRlCBSKUGBrM"
-                }
-              ]
-            },
+            "digest": "U87nz",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1328,9 +1121,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "THKsQ",
+            "digest": "6MjFJ",
             "data": {
-              "content": "KpxhYtrTWTXMgxduGFuM",
+              "content": "sEONmrdQyPcfuAxQtgds",
               "category": "data"
             },
             "multiplicity": null,
@@ -1339,6 +1132,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1378,27 +1172,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Classify this content as either 'text' or 'data':\n\nAnalysis:\n\u003canalysis>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    \n\u003c/analysis>\nContext:\n\u003csearch_result>\nQlpQlvbpoKxjDxzCusGk\n\nSources:\n- tJvozfoCZblzvfxoATWb: nMovHmqWJIHizTQTpUZU\n  wqBwojIuegGDBBslyCGk\n- lxsZKJsiTEryJwBBAhNA: mQyTNknicJpmRXbiGPWN\n  wlFeFBcVQjsFbStNDcRd\n- ZLfNEcuBFjMepgDCtylg: tVDYGnAQAqHFtRzTrGsT\n  rttYRvdINRlCBSKUGBrM\n\u003c/search_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass controller_showcase__ClassifiedItem(StructuredContent):\n    \"\"\"Item classified for routing\"\"\"\n    content: str  # Item content\n    category: Literal[\n        \"text\",\n        \"data\",\n    ]  # Item category\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Classify this content as either 'text' or 'data':\n\nAnalysis:\n\u003canalysis>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze this content:\n\n\u003cpages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n#\n    \n\u003c/analysis>\nContext:\n\u003csearch_result>\noDXmvPTFYVqlLnIEaiat\n\nSources:\n- rZvfJHmZUMJMXgyNFGPs: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  UWKsWUSQidArPOYahApO\n- uKgRFKkJVskNzojNlMDO: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  zSFVCHtctzhJnJJFrMSY\n- qvNtJLVhObPeHcNTgmHk: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  traDfLZaabHivGECkcde\n\u003c/search_result>\n\n---\nThe instance we want to generate will be for the following class:\nclass controller_showcase__ClassifiedItem(StructuredContent):\n    \"\"\"Item classified for routing\"\"\"\n    content: str  # Item content\n    category: Literal[\n        \"text\",\n        \"data\",\n    ]  # Item category\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_11",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_11",
+      "path": "controller_showcase.all_controllers/step_5",
       "kind": "controller",
       "pipe_code": "route_processing",
       "pipe_type": "PipeCondition",
       "description": "Condition: route by category",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.488245Z",
-        "ended_at": "2026-09-27T08:51:21.491573Z",
-        "duration": 0.003328
+        "started_at": "2026-12-09T21:14:40.688547Z",
+        "ended_at": "2026-12-09T21:14:40.693986Z",
+        "duration": 0.005439
       },
       "io": {
         "inputs": [
@@ -1408,11 +1204,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "THKsQ",
-            "data": {
-              "content": "KpxhYtrTWTXMgxduGFuM",
-              "category": "data"
-            },
+            "digest": "6MjFJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1424,16 +1217,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X4BnN",
-            "data": {
-              "text": "# Text Report\n\nKpxhYtrTWTXMgxduGFuM"
-            },
+            "digest": "DpGbD",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1460,18 +1252,20 @@
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_12",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_12",
+      "path": "controller_showcase.all_controllers/step_5/outcome_data",
       "kind": "operator",
       "pipe_code": "process_data",
       "pipe_type": "PipeCompose",
       "description": "Format as data report",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.489153Z",
-        "ended_at": "2026-09-27T08:51:21.489920Z",
-        "duration": 0.000767
+        "started_at": "2026-12-09T21:14:40.689981Z",
+        "ended_at": "2026-12-09T21:14:40.691866Z",
+        "duration": 0.001885
       },
       "io": {
         "inputs": [
@@ -1481,11 +1275,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "THKsQ",
-            "data": {
-              "content": "KpxhYtrTWTXMgxduGFuM",
-              "category": "data"
-            },
+            "digest": "6MjFJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1497,16 +1288,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "QHuuy",
-            "data": {
-              "text": "# Data Report\n\nKpxhYtrTWTXMgxduGFuM"
-            },
+            "digest": "DpGbD",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1529,22 +1319,24 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Data Report\n\nKpxhYtrTWTXMgxduGFuM"
+        "rendered_text": "# Data Report\n\nsEONmrdQyPcfuAxQtgds"
       }
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_13",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_13",
+      "path": "controller_showcase.all_controllers/step_5/outcome_text",
       "kind": "operator",
       "pipe_code": "process_text",
       "pipe_type": "PipeCompose",
       "description": "Format as text report",
+      "activity": null,
       "domain_code": "controller_showcase",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:21.489949Z",
-        "ended_at": "2026-09-27T08:51:21.491435Z",
-        "duration": 0.001486
+        "started_at": "2026-12-09T21:14:40.691962Z",
+        "ended_at": "2026-12-09T21:14:40.693564Z",
+        "duration": 0.001602
       },
       "io": {
         "inputs": [
@@ -1554,11 +1346,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "THKsQ",
-            "data": {
-              "content": "KpxhYtrTWTXMgxduGFuM",
-              "category": "data"
-            },
+            "digest": "6MjFJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1570,16 +1359,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X4BnN",
-            "data": {
-              "text": "# Text Report\n\nKpxhYtrTWTXMgxduGFuM"
-            },
+            "digest": "DpGbD",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1602,15 +1390,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Text Report\n\nKpxhYtrTWTXMgxduGFuM"
+        "rendered_text": "# Text Report\n\nsEONmrdQyPcfuAxQtgds"
       }
     }
   ],
   "edges": [
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_0",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_0",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_1",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_0",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_0",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1619,9 +1407,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_1",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_0",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_1",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_0",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1630,9 +1418,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_2",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_3",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_2",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1641,9 +1429,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_3",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_4",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_3",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1652,9 +1440,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_4",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_0",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_4",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_0",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1663,9 +1451,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_5",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_6",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_5",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1674,9 +1462,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_6",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_7",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_6",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1685,9 +1473,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_7",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_8",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_7",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1696,9 +1484,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_8",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_9",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_8",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1707,9 +1495,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_9",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_0",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_9",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_0",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1718,9 +1506,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_10",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_0",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_11",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_10",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_0",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1729,9 +1517,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_11",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_11",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_12",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_11",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_11",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1740,9 +1528,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:edge_12",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_11",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_13",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:edge_12",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_11",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_13",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1751,9 +1539,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_0",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_1",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_0",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_1",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1762,9 +1550,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_1",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_1",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_3",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_1",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_1",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_3",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1773,9 +1561,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_2",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_1",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_4",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_2",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_1",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_4",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1784,9 +1572,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_3",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_1",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_3",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_1",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -1795,9 +1583,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_4",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_4",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -1806,9 +1594,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_5",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_5",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
       "kind": "data",
       "optional": false,
       "label": "search_result",
@@ -1817,9 +1605,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_6",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_11",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_6",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_11",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -1828,9 +1616,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_7",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_12",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_7",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_12",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -1839,9 +1627,9 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_8",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_10",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_13",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_8",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_10",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_13",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -1850,113 +1638,113 @@
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_9",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_6",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_9",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "VxzpU",
-      "target_stuff_digest": "VxzpU-branch-0",
+      "source_stuff_digest": "bRXm2",
+      "target_stuff_digest": "bRXm2-branch-0",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_10",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_7",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_10",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_7",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "VxzpU",
-      "target_stuff_digest": "VxzpU-branch-1",
+      "source_stuff_digest": "bRXm2",
+      "target_stuff_digest": "bRXm2-branch-1",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_11",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_8",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_11",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_8",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "VxzpU",
-      "target_stuff_digest": "VxzpU-branch-2",
+      "source_stuff_digest": "bRXm2",
+      "target_stuff_digest": "bRXm2-branch-2",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_12",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_9",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_12",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_9",
       "kind": "batch_item",
       "optional": false,
       "label": "[3]",
-      "source_stuff_digest": "VxzpU",
-      "target_stuff_digest": "VxzpU-branch-3",
+      "source_stuff_digest": "bRXm2",
+      "target_stuff_digest": "bRXm2-branch-3",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_13",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_6",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_13",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_6",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "ju9vb-branch-0",
-      "target_stuff_digest": "hTD2C",
+      "source_stuff_digest": "nXvit-branch-0",
+      "target_stuff_digest": "j7me2",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_14",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_7",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_14",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_7",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "ju9vb-branch-1",
-      "target_stuff_digest": "hTD2C",
+      "source_stuff_digest": "nXvit-branch-1",
+      "target_stuff_digest": "j7me2",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_15",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_8",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_15",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_8",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "ju9vb-branch-2",
-      "target_stuff_digest": "hTD2C",
+      "source_stuff_digest": "nXvit-branch-2",
+      "target_stuff_digest": "j7me2",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_16",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_9",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_5",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_16",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_9",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[3]",
-      "source_stuff_digest": "ju9vb-branch-3",
-      "target_stuff_digest": "hTD2C",
+      "source_stuff_digest": "nXvit-branch-3",
+      "target_stuff_digest": "j7me2",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_17",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_3",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_17",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_3",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "3xMqm",
-      "target_stuff_digest": "fGELX",
+      "source_stuff_digest": "iFGEo",
+      "target_stuff_digest": "CxMFx",
       "meta": {}
     },
     {
-      "id": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:asm_edge_18",
-      "source": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_4",
-      "target": "bc5f9947-d8f5-4a54-8224-ba20d524f8bf:node_2",
+      "id": "556ad578-ec7f-4bf3-8a72-11b411f035a2:asm_edge_18",
+      "source": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_4",
+      "target": "556ad578-ec7f-4bf3-8a72-11b411f035a2:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "NKXEE",
-      "target_stuff_digest": "fGELX",
+      "source_stuff_digest": "U87nz",
+      "target_stuff_digest": "CxMFx",
       "meta": {}
     }
   ],
@@ -2027,6 +1815,9 @@
       "code": "all_controllers",
       "domain_code": "controller_showcase",
       "description": "Showcase all controller types in one pipeline",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -2037,7 +1828,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2049,7 +1842,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -2070,7 +1865,8 @@
           "output_multiplicity": true,
           "batch_params": {
             "input_list_stuff_name": "pages",
-            "input_item_stuff_name": "page"
+            "input_item_stuff_name": "page",
+            "batch_over_path": null
           }
         },
         {
@@ -2093,6 +1889,9 @@
       "code": "extract_input",
       "domain_code": "controller_showcase",
       "description": "Extract content from document",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -2103,7 +1902,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2115,7 +1916,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": null,
       "should_caption_images": false,
@@ -2133,6 +1936,9 @@
       "code": "parallel_classify",
       "domain_code": "controller_showcase",
       "description": "Parallel: analyze and search simultaneously",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pages": {
           "concept": {
@@ -2143,7 +1949,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2155,7 +1963,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -2179,6 +1989,9 @@
       "code": "analyze_content",
       "domain_code": "controller_showcase",
       "description": "Analyze document content",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pages": {
           "concept": {
@@ -2189,7 +2002,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2201,7 +2016,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -2229,6 +2046,9 @@
       "code": "search_context",
       "domain_code": "controller_showcase",
       "description": "Search for related context",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pages": {
           "concept": {
@@ -2239,7 +2059,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2251,7 +2073,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -2274,6 +2098,9 @@
       "code": "batch_process_batch",
       "domain_code": "controller_showcase",
       "description": "Batch processing for controller_showcase.batch_process",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pages": {
           "concept": {
@@ -2284,7 +2111,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2296,12 +2125,15 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "branch_pipe_code": "controller_showcase.batch_process",
       "batch_params": {
         "input_list_stuff_name": "pages",
-        "input_item_stuff_name": "page"
+        "input_item_stuff_name": "page",
+        "batch_over_path": null
       }
     },
     "controller_showcase.batch_process": {
@@ -2310,6 +2142,9 @@
       "code": "batch_process",
       "domain_code": "controller_showcase",
       "description": "Process a single page",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "page": {
           "concept": {
@@ -2320,7 +2155,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2332,7 +2169,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -2360,6 +2199,9 @@
       "code": "classify_content",
       "domain_code": "controller_showcase",
       "description": "Classify content for routing",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "analysis": {
           "concept": {
@@ -2370,7 +2212,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "search_result": {
           "concept": {
@@ -2381,7 +2225,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2393,7 +2239,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -2421,6 +2269,9 @@
       "code": "route_processing",
       "domain_code": "controller_showcase",
       "description": "Condition: route by category",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -2431,7 +2282,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2443,14 +2296,19 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "expression": "{{ classified.category }}",
+      "expression_field": "expression",
       "outcome_map": {
         "text": "controller_showcase.process_text",
         "data": "controller_showcase.process_data"
       },
       "default_outcome": "controller_showcase.process_text",
+      "outcome_words": {},
+      "default_outcome_words": null,
       "add_alias_from_expression_to": null
     },
     "controller_showcase.process_data": {
@@ -2459,6 +2317,9 @@
       "code": "process_data",
       "domain_code": "controller_showcase",
       "description": "Format as data report",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -2469,7 +2330,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2481,9 +2344,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Data Report\n\n$classified.content",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -2495,6 +2361,9 @@
       "code": "process_text",
       "domain_code": "controller_showcase",
       "description": "Format as text report",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -2505,7 +2374,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2517,9 +2388,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Text Report\n\n$classified.content",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -2537,14 +2411,71 @@
         "description": "Final report of all processing",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "controller_showcase__FinalReport",
         "type": "object"
       }
@@ -2816,14 +2747,71 @@
             "description": "A text",
             "properties": {
               "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "The text",
-                "title": "Text",
-                "type": "string"
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
               }
             },
-            "required": [
-              "text"
-            ],
             "title": "TextContent",
             "type": "object"
           }
@@ -2878,14 +2866,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -3012,14 +3057,71 @@
         "description": "A fully processed item",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "controller_showcase__ProcessedItem",
         "type": "object"
       }
@@ -3054,6 +3156,18 @@
         ],
         "title": "controller_showcase__ClassifiedItem",
         "type": "object"
+      },
+      "fields": {
+        "category": {
+          "choices": [
+            {
+              "value": "text"
+            },
+            {
+              "value": "data"
+            }
+          ]
+        }
       }
     }
   }

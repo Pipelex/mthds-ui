@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { GraphSpec } from "@graph/types";
 import { GraphSpecValidationError } from "@graph/validateGraphSpec";
 import { makeFailedRunSpec, makeMinimalSpec } from "@graph/__tests__/testUtils";
+import { reviewSpec } from "@graph/react/viewer/__stories__/styleReviewFixtures";
 import { GraphViewer, type GraphViewerProps } from "../GraphViewer";
 import {
   GRAPH_ERROR_STATE_TITLE,
@@ -45,6 +46,29 @@ function legacyErrorSpec(): GraphSpec {
       caller_facing: false,
     };
   }
+  return spec;
+}
+
+/**
+ * A method that states its meaning, with one of its facts in the wrong shape,
+ * as a host relaying a spec from another producer could hand it over: a
+ * field's `choices` as a string, or a slot's hint as a number.
+ */
+function malformedMeaningSpec(where: "choices" | "slot-hint"): GraphSpec {
+  const spec = structuredClone(reviewSpec("CLAIM_TRIAGE", "static"));
+  if (where === "choices") {
+    const [ref, concept] = Object.entries(spec.concept_registry ?? {}).find(([, entry]) =>
+      Object.values(entry.fields ?? {}).some((field) => field.choices),
+    )!;
+    const [name] = Object.entries(concept.fields!).find(([, field]) => field.choices)!;
+    (concept.fields![name] as { choices: unknown }).choices = "approve";
+    return { ...spec, concept_registry: { ...spec.concept_registry, [ref]: concept } };
+  }
+  const pipe = Object.values(spec.pipe_registry ?? {}).find((entry) =>
+    Object.values(entry.inputs).some((slot) => slot.hints),
+  )!;
+  const slot = Object.values(pipe.inputs).find((entry) => entry.hints)!;
+  (slot as { hints: unknown }).hints = { role: 1 };
   return spec;
 }
 
@@ -125,6 +149,29 @@ describe("GraphViewer, given a spec the validator refuses", () => {
     }).not.toThrow();
     expect(markup).toContain('role="alert"');
     expect(markup).toContain(LEGACY_ERROR_FAILURE);
+  });
+
+  it("draws the error state in the simple style for malformed meaning facts, and does not throw", () => {
+    for (const where of ["choices", "slot-hint"] as const) {
+      const graphSpec = malformedMeaningSpec(where);
+      expect(readGraphSpec(graphSpec).failure).not.toBeNull();
+      let markup = "";
+      expect(() => {
+        markup = render({ graph: { graphSpec }, graphStyle: "simple" });
+      }).not.toThrow();
+      expect(markup).toContain('role="alert"');
+      expect(markup).toContain(GRAPH_ERROR_STATE_TITLE);
+      expect(markup).toContain(where === "choices" ? ".choices" : ".hints.role");
+      expect(markup).not.toContain("react-flow__renderer");
+    }
+  });
+
+  it("draws the same method, its facts well formed, with no error state", () => {
+    const markup = render({
+      graph: { graphSpec: reviewSpec("CLAIM_TRIAGE", "static") },
+      graphStyle: "simple",
+    });
+    expect(markup).not.toContain('role="alert"');
   });
 
   it("themes the error state like the graph it replaces", () => {

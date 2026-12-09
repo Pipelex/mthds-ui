@@ -38,6 +38,11 @@ import {
   DRY_AVAILABILITY_ROUTING,
   DRY_ALL_NATIVE_CONCEPTS,
   DRY_DOOR_NOTICE,
+  DRY_CLAIM_TRIAGE,
+  DRY_CANDIDATE_SHORTLIST,
+  DRY_NDA_REDLINE,
+  DRY_QUARTERLY_REVIEW_DECK,
+  DRY_BUG_REPORT_TRIAGE,
 } from "./pipelines/specs/_generated.dry";
 
 export {
@@ -74,6 +79,11 @@ export {
   DRY_AVAILABILITY_ROUTING,
   DRY_ALL_NATIVE_CONCEPTS,
   DRY_DOOR_NOTICE,
+  DRY_CLAIM_TRIAGE,
+  DRY_CANDIDATE_SHORTLIST,
+  DRY_NDA_REDLINE,
+  DRY_QUARTERLY_REVIEW_DECK,
+  DRY_BUG_REPORT_TRIAGE,
 };
 
 export const DRY_RUN_CATALOG: Record<string, { label: string; spec: GraphSpec }> = {
@@ -130,5 +140,25 @@ export const DRY_RUN_CATALOG: Record<string, { label: string; spec: GraphSpec }>
   DRY_DOOR_NOTICE: {
     label: "35 - Door Notice (PipeDocGen)",
     spec: DRY_DOOR_NOTICE,
+  },
+  DRY_CLAIM_TRIAGE: {
+    label: "36 - Claim Triage",
+    spec: DRY_CLAIM_TRIAGE,
+  },
+  DRY_CANDIDATE_SHORTLIST: {
+    label: "37 - Candidate Shortlist",
+    spec: DRY_CANDIDATE_SHORTLIST,
+  },
+  DRY_NDA_REDLINE: {
+    label: "38 - NDA Redline",
+    spec: DRY_NDA_REDLINE,
+  },
+  DRY_QUARTERLY_REVIEW_DECK: {
+    label: "39 - Quarterly Review Deck",
+    spec: DRY_QUARTERLY_REVIEW_DECK,
+  },
+  DRY_BUG_REPORT_TRIAGE: {
+    label: "40 - Bug Report Triage",
+    spec: DRY_BUG_REPORT_TRIAGE,
   },
 };

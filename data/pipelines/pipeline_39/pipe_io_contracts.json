@@ -1,0 +1,3427 @@
+{
+  "quarterly_review_deck.analyse_churn": {
+    "inputs": {
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "region": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.SectionDraft",
+      "item_count": null,
+      "json_schema": {
+        "description": "One section of the review, ready to go on a slide",
+        "properties": {
+          "bullets": {
+            "description": "The points on the slide",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The workbook tabs or articles the section rests on",
+            "title": "Sources"
+          },
+          "takeaway": {
+            "description": "The one thing to remember from the section",
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "description": "The section's title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "takeaway",
+          "bullets"
+        ],
+        "title": "quarterly_review_deck.SectionDraft",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.analyse_quarter": {
+    "inputs": {
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "quarter": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "region": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.QuarterAnalyses",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "quarterly_review_deck__SectionDraft": {
+            "description": "One section of the review, ready to go on a slide",
+            "properties": {
+              "bullets": {
+                "description": "The points on the slide",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Bullets",
+                "type": "array"
+              },
+              "sources": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The workbook tabs or articles the section rests on",
+                "title": "Sources"
+              },
+              "takeaway": {
+                "description": "The one thing to remember from the section",
+                "title": "Takeaway",
+                "type": "string"
+              },
+              "title": {
+                "description": "The section's title",
+                "title": "Title",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "takeaway",
+              "bullets"
+            ],
+            "title": "quarterly_review_deck__SectionDraft",
+            "type": "object"
+          }
+        },
+        "description": "The three sections of the review, written side by side",
+        "properties": {
+          "churn_section": {
+            "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+            "description": "Which accounts were lost and why"
+          },
+          "outlook_section": {
+            "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+            "description": "What next quarter looks like"
+          },
+          "revenue_section": {
+            "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+            "description": "Where the revenue came from"
+          }
+        },
+        "required": [
+          "revenue_section",
+          "churn_section",
+          "outlook_section"
+        ],
+        "title": "quarterly_review_deck.QuarterAnalyses",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.analyse_revenue": {
+    "inputs": {
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "region": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.SectionDraft",
+      "item_count": null,
+      "json_schema": {
+        "description": "One section of the review, ready to go on a slide",
+        "properties": {
+          "bullets": {
+            "description": "The points on the slide",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The workbook tabs or articles the section rests on",
+            "title": "Sources"
+          },
+          "takeaway": {
+            "description": "The one thing to remember from the section",
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "description": "The section's title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "takeaway",
+          "bullets"
+        ],
+        "title": "quarterly_review_deck.SectionDraft",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.build_quarterly_review": {
+    "inputs": {
+      "audience_notes": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "previous_deck": {
+        "concept_ref": "quarterly_review_deck.PreviousDeck",
+        "item_count": null,
+        "json_schema": {
+          "description": "Last quarter's review deck, whose slides the new deck is built on",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "quarterly_review_deck.PreviousDeck",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "quarter": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "region": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "sales_workbook": {
+        "concept_ref": "quarterly_review_deck.SalesWorkbook",
+        "item_count": null,
+        "json_schema": {
+          "description": "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "quarterly_review_deck.SalesWorkbook",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.ReviewDeck",
+      "item_count": null,
+      "json_schema": {
+        "description": "The quarterly review as a PowerPoint deck",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "quarterly_review_deck.ReviewDeck",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.draft_outlook": {
+    "inputs": {
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "market_news": {
+        "concept_ref": "native.SearchResult",
+        "item_count": null,
+        "json_schema": {
+          "$defs": {
+            "DocumentContent": {
+              "description": "A document",
+              "properties": {
+                "filename": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The original filename of the document",
+                  "title": "Filename"
+                },
+                "mime_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The MIME type of the document",
+                  "title": "Mime Type"
+                },
+                "public_url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The public HTTPS URL of the document",
+                  "title": "Public Url"
+                },
+                "snippet": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "A text snippet or excerpt from the document",
+                  "title": "Snippet"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The title of the document or source",
+                  "title": "Title"
+                },
+                "url": {
+                  "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                  "title": "Url",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "title": "DocumentContent",
+              "type": "object"
+            }
+          },
+          "description": "A search result with answer and sources",
+          "properties": {
+            "answer": {
+              "description": "The answer to the search query",
+              "title": "Answer",
+              "type": "string"
+            },
+            "sources": {
+              "description": "The source documents supporting the answer",
+              "items": {
+                "$ref": "#/$defs/DocumentContent"
+              },
+              "title": "Sources",
+              "type": "array"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "title": "native.SearchResult",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.SectionDraft",
+      "item_count": null,
+      "json_schema": {
+        "description": "One section of the review, ready to go on a slide",
+        "properties": {
+          "bullets": {
+            "description": "The points on the slide",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The workbook tabs or articles the section rests on",
+            "title": "Sources"
+          },
+          "takeaway": {
+            "description": "The one thing to remember from the section",
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "description": "The section's title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "takeaway",
+          "bullets"
+        ],
+        "title": "quarterly_review_deck.SectionDraft",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.extract_figures": {
+    "inputs": {
+      "quarter": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "workbook_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.QuarterFigures",
+      "item_count": null,
+      "json_schema": {
+        "description": "The quarter's headline numbers, read off the workbook",
+        "properties": {
+          "churned_accounts": {
+            "description": "Accounts lost in the quarter",
+            "title": "Churned Accounts",
+            "type": "integer"
+          },
+          "growth_rate": {
+            "description": "Growth against the same quarter last year",
+            "title": "Growth Rate",
+            "type": "number"
+          },
+          "pipeline_value": {
+            "description": "Value of the open pipeline for next quarter",
+            "title": "Pipeline Value",
+            "type": "number"
+          },
+          "revenue": {
+            "description": "Revenue booked in the quarter",
+            "title": "Revenue",
+            "type": "number"
+          },
+          "top_deals": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The quarter's largest deals",
+            "title": "Top Deals"
+          }
+        },
+        "required": [
+          "revenue",
+          "growth_rate",
+          "churned_accounts",
+          "pipeline_value"
+        ],
+        "title": "quarterly_review_deck.QuarterFigures",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.forecast_outlook": {
+    "inputs": {
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "quarter": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "region": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.SectionDraft",
+      "item_count": null,
+      "json_schema": {
+        "description": "One section of the review, ready to go on a slide",
+        "properties": {
+          "bullets": {
+            "description": "The points on the slide",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The workbook tabs or articles the section rests on",
+            "title": "Sources"
+          },
+          "takeaway": {
+            "description": "The one thing to remember from the section",
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "description": "The section's title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "takeaway",
+          "bullets"
+        ],
+        "title": "quarterly_review_deck.SectionDraft",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.judge_quarter": {
+    "inputs": {
+      "analyses": {
+        "concept_ref": "quarterly_review_deck.QuarterAnalyses",
+        "item_count": null,
+        "json_schema": {
+          "$defs": {
+            "quarterly_review_deck__SectionDraft": {
+              "description": "One section of the review, ready to go on a slide",
+              "properties": {
+                "bullets": {
+                  "description": "The points on the slide",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Bullets",
+                  "type": "array"
+                },
+                "sources": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The workbook tabs or articles the section rests on",
+                  "title": "Sources"
+                },
+                "takeaway": {
+                  "description": "The one thing to remember from the section",
+                  "title": "Takeaway",
+                  "type": "string"
+                },
+                "title": {
+                  "description": "The section's title",
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "takeaway",
+                "bullets"
+              ],
+              "title": "quarterly_review_deck__SectionDraft",
+              "type": "object"
+            }
+          },
+          "description": "The three sections of the review, written side by side",
+          "properties": {
+            "churn_section": {
+              "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+              "description": "Which accounts were lost and why"
+            },
+            "outlook_section": {
+              "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+              "description": "What next quarter looks like"
+            },
+            "revenue_section": {
+              "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+              "description": "Where the revenue came from"
+            }
+          },
+          "required": [
+            "revenue_section",
+            "churn_section",
+            "outlook_section"
+          ],
+          "title": "quarterly_review_deck.QuarterAnalyses",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "audience_notes": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.QuarterVerdict",
+      "item_count": null,
+      "json_schema": {
+        "description": "How the quarter went, in one word and one number",
+        "properties": {
+          "attainment": {
+            "description": "Revenue as a share of plan",
+            "title": "Attainment",
+            "type": "number"
+          },
+          "executive_summary": {
+            "description": "The quarter in three sentences, for the leadership team",
+            "title": "Executive Summary",
+            "type": "string"
+          },
+          "headline": {
+            "description": "The quarter in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "health": {
+            "description": "How the region is doing against plan",
+            "enum": [
+              "ahead",
+              "on_track",
+              "at_risk",
+              "behind"
+            ],
+            "title": "Health",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "health",
+          "attainment",
+          "executive_summary"
+        ],
+        "title": "quarterly_review_deck.QuarterVerdict",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.print_appendix": {
+    "inputs": {
+      "figures": {
+        "concept_ref": "quarterly_review_deck.QuarterFigures",
+        "item_count": null,
+        "json_schema": {
+          "description": "The quarter's headline numbers, read off the workbook",
+          "properties": {
+            "churned_accounts": {
+              "description": "Accounts lost in the quarter",
+              "title": "Churned Accounts",
+              "type": "integer"
+            },
+            "growth_rate": {
+              "description": "Growth against the same quarter last year",
+              "title": "Growth Rate",
+              "type": "number"
+            },
+            "pipeline_value": {
+              "description": "Value of the open pipeline for next quarter",
+              "title": "Pipeline Value",
+              "type": "number"
+            },
+            "revenue": {
+              "description": "Revenue booked in the quarter",
+              "title": "Revenue",
+              "type": "number"
+            },
+            "top_deals": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The quarter's largest deals",
+              "title": "Top Deals"
+            }
+          },
+          "required": [
+            "revenue",
+            "growth_rate",
+            "churned_accounts",
+            "pipeline_value"
+          ],
+          "title": "quarterly_review_deck.QuarterFigures",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.FiguresAppendix",
+      "item_count": null,
+      "json_schema": {
+        "description": "The quarter's figures as a spreadsheet, for the appendix",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "quarterly_review_deck.FiguresAppendix",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.print_deck": {
+    "inputs": {
+      "analyses": {
+        "concept_ref": "quarterly_review_deck.QuarterAnalyses",
+        "item_count": null,
+        "json_schema": {
+          "$defs": {
+            "quarterly_review_deck__SectionDraft": {
+              "description": "One section of the review, ready to go on a slide",
+              "properties": {
+                "bullets": {
+                  "description": "The points on the slide",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Bullets",
+                  "type": "array"
+                },
+                "sources": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "The workbook tabs or articles the section rests on",
+                  "title": "Sources"
+                },
+                "takeaway": {
+                  "description": "The one thing to remember from the section",
+                  "title": "Takeaway",
+                  "type": "string"
+                },
+                "title": {
+                  "description": "The section's title",
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "takeaway",
+                "bullets"
+              ],
+              "title": "quarterly_review_deck__SectionDraft",
+              "type": "object"
+            }
+          },
+          "description": "The three sections of the review, written side by side",
+          "properties": {
+            "churn_section": {
+              "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+              "description": "Which accounts were lost and why"
+            },
+            "outlook_section": {
+              "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+              "description": "What next quarter looks like"
+            },
+            "revenue_section": {
+              "$ref": "#/$defs/quarterly_review_deck__SectionDraft",
+              "description": "Where the revenue came from"
+            }
+          },
+          "required": [
+            "revenue_section",
+            "churn_section",
+            "outlook_section"
+          ],
+          "title": "quarterly_review_deck.QuarterAnalyses",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "previous_deck": {
+        "concept_ref": "quarterly_review_deck.PreviousDeck",
+        "item_count": null,
+        "json_schema": {
+          "description": "Last quarter's review deck, whose slides the new deck is built on",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "quarterly_review_deck.PreviousDeck",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "verdict": {
+        "concept_ref": "quarterly_review_deck.QuarterVerdict",
+        "item_count": null,
+        "json_schema": {
+          "description": "How the quarter went, in one word and one number",
+          "properties": {
+            "attainment": {
+              "description": "Revenue as a share of plan",
+              "title": "Attainment",
+              "type": "number"
+            },
+            "executive_summary": {
+              "description": "The quarter in three sentences, for the leadership team",
+              "title": "Executive Summary",
+              "type": "string"
+            },
+            "headline": {
+              "description": "The quarter in a few words",
+              "title": "Headline",
+              "type": "string"
+            },
+            "health": {
+              "description": "How the region is doing against plan",
+              "enum": [
+                "ahead",
+                "on_track",
+                "at_risk",
+                "behind"
+              ],
+              "title": "Health",
+              "type": "string"
+            }
+          },
+          "required": [
+            "headline",
+            "health",
+            "attainment",
+            "executive_summary"
+          ],
+          "title": "quarterly_review_deck.QuarterVerdict",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "quarterly_review_deck.ReviewDeck",
+      "item_count": null,
+      "json_schema": {
+        "description": "The quarterly review as a PowerPoint deck",
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "quarterly_review_deck.ReviewDeck",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.read_workbook": {
+    "inputs": {
+      "sales_workbook": {
+        "concept_ref": "quarterly_review_deck.SalesWorkbook",
+        "item_count": null,
+        "json_schema": {
+          "description": "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "quarterly_review_deck.SalesWorkbook",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.Page",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "PageContent": {
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "PageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PageContent"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ListContent[PageContent]",
+        "type": "object"
+      },
+      "multiplicity": "variable",
+      "optional": false
+    }
+  },
+  "quarterly_review_deck.search_market_news": {
+    "inputs": {
+      "quarter": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "region": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.SearchResult",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "DocumentContent": {
+            "description": "A document",
+            "properties": {
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the document",
+                "title": "Filename"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the document",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public HTTPS URL of the document",
+                "title": "Public Url"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text snippet or excerpt from the document",
+                "title": "Snippet"
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The title of the document or source",
+                "title": "Title"
+              },
+              "url": {
+                "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "DocumentContent",
+            "type": "object"
+          }
+        },
+        "description": "A search result with answer and sources",
+        "properties": {
+          "answer": {
+            "description": "The answer to the search query",
+            "title": "Answer",
+            "type": "string"
+          },
+          "sources": {
+            "description": "The source documents supporting the answer",
+            "items": {
+              "$ref": "#/$defs/DocumentContent"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "native.SearchResult",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  }
+}

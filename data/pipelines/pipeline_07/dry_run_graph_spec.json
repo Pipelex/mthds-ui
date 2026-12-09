@@ -1,6 +1,6 @@
 {
-  "graph_id": "ba5dc880-db21-416f-806d-4b68ce2fc19a",
-  "created_at": "2026-09-27T08:49:51.813411Z",
+  "graph_id": "8e257600-fd9a-47a9-a54f-6becef74c6f0",
+  "created_at": "2026-12-09T21:13:06.009129Z",
   "pipeline_ref": {
     "domain": "translation",
     "main_pipe": "translate_pipeline",
@@ -8,18 +8,20 @@
   },
   "nodes": [
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_0",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_0",
+      "path": "translation.translate_pipeline",
       "kind": "controller",
       "pipe_code": "translate_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Detect language and translate if needed",
+      "activity": null,
       "domain_code": "translation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:51.813411Z",
-        "ended_at": "2026-09-27T08:49:51.822336Z",
-        "duration": 0.008925
+        "started_at": "2026-12-09T21:13:06.009129Z",
+        "ended_at": "2026-12-09T21:13:06.027128Z",
+        "duration": 0.017999
       },
       "io": {
         "inputs": [
@@ -29,10 +31,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "QDrfp",
-            "data": {
-              "text": "svabJVvsbLUFViKRxVer"
-            },
+            "digest": "AQQY4",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -44,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Robhy",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Translate the following text from english to English:\n\nDZtyJghDgDMMLNDNeBHK\n    "
-            },
+            "digest": "LixPL",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -88,18 +87,20 @@
       }
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_1",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_1",
+      "path": "translation.translate_pipeline/step_1",
       "kind": "operator",
       "pipe_code": "detect_language",
       "pipe_type": "PipeLLM",
       "description": "Detect the language of input text",
+      "activity": null,
       "domain_code": "translation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:51.814593Z",
-        "ended_at": "2026-09-27T08:49:51.816662Z",
-        "duration": 0.002069
+        "started_at": "2026-12-09T21:13:06.010802Z",
+        "ended_at": "2026-12-09T21:13:06.016800Z",
+        "duration": 0.005998
       },
       "io": {
         "inputs": [
@@ -109,10 +110,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "QDrfp",
-            "data": {
-              "text": "svabJVvsbLUFViKRxVer"
-            },
+            "digest": "AQQY4",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -124,17 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TwAu2",
-            "data": {
-              "text": "DZtyJghDgDMMLNDNeBHK",
-              "language": "english"
-            },
+            "digest": "AGP9c",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -174,27 +171,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Detect the language of the following text and classify it:\n\n<text>\nsvabJVvsbLUFViKRxVer\n</text>\n\n---\nThe instance we want to generate will be for the following class:\nclass translation__ClassifiedText(StructuredContent):\n    \"\"\"Text with detected language\"\"\"\n    text: str  # The original text\n    language: Literal[\n        \"english\",\n        \"french\",\n        \"spanish\",\n        \"german\",\n        \"other\",\n    ]  # Detected language code\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Detect the language of the following text and classify it:\n\n<text>\nXnKoEmrgUuyxqvjEGGrF\n</text>\n\n---\nThe instance we want to generate will be for the following class:\nclass translation__ClassifiedText(StructuredContent):\n    \"\"\"Text with detected language\"\"\"\n    text: str  # The original text\n    language: Literal[\n        \"english\",\n        \"french\",\n        \"spanish\",\n        \"german\",\n        \"other\",\n    ]  # Detected language code\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_2",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_2",
+      "path": "translation.translate_pipeline/step_2",
       "kind": "controller",
       "pipe_code": "route_translation",
       "pipe_type": "PipeCondition",
       "description": "Route based on detected language",
+      "activity": null,
       "domain_code": "translation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:51.816744Z",
-        "ended_at": "2026-09-27T08:49:51.822182Z",
-        "duration": 0.005438
+        "started_at": "2026-12-09T21:13:06.017060Z",
+        "ended_at": "2026-12-09T21:13:06.026810Z",
+        "duration": 0.00975
       },
       "io": {
         "inputs": [
@@ -204,11 +203,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TwAu2",
-            "data": {
-              "text": "DZtyJghDgDMMLNDNeBHK",
-              "language": "english"
-            },
+            "digest": "AGP9c",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -220,16 +216,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Robhy",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Translate the following text from english to English:\n\nDZtyJghDgDMMLNDNeBHK\n    "
-            },
+            "digest": "LixPL",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -265,18 +260,20 @@
       }
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_3",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_3",
+      "path": "translation.translate_pipeline/step_2/outcome_english",
       "kind": "operator",
       "pipe_code": "passthrough",
       "pipe_type": "PipeCompose",
       "description": "Pass English text through unchanged",
+      "activity": null,
       "domain_code": "translation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:51.817511Z",
-        "ended_at": "2026-09-27T08:49:51.818337Z",
-        "duration": 0.000826
+        "started_at": "2026-12-09T21:13:06.018815Z",
+        "ended_at": "2026-12-09T21:13:06.020718Z",
+        "duration": 0.001903
       },
       "io": {
         "inputs": [
@@ -286,11 +283,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TwAu2",
-            "data": {
-              "text": "DZtyJghDgDMMLNDNeBHK",
-              "language": "english"
-            },
+            "digest": "AGP9c",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -302,16 +296,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6bAzN",
-            "data": {
-              "text": "DZtyJghDgDMMLNDNeBHK"
-            },
+            "digest": "LixPL",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -334,22 +327,24 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "DZtyJghDgDMMLNDNeBHK"
+        "rendered_text": "bgsBVNwRRMIJDJianOQi"
       }
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_4",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_4",
+      "path": "translation.translate_pipeline/step_2/outcome_french",
       "kind": "operator",
       "pipe_code": "translate_french",
       "pipe_type": "PipeLLM",
       "description": "Translate French text to English",
+      "activity": null,
       "domain_code": "translation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:51.818369Z",
-        "ended_at": "2026-09-27T08:49:51.820181Z",
-        "duration": 0.001812
+        "started_at": "2026-12-09T21:13:06.020915Z",
+        "ended_at": "2026-12-09T21:13:06.023447Z",
+        "duration": 0.002532
       },
       "io": {
         "inputs": [
@@ -359,11 +354,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TwAu2",
-            "data": {
-              "text": "DZtyJghDgDMMLNDNeBHK",
-              "language": "english"
-            },
+            "digest": "AGP9c",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -375,16 +367,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "gvwko",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Translate the following French text to English:\n\nDZtyJghDgDMMLNDNeBHK\n    "
-            },
+            "digest": "LixPL",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -424,27 +415,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Translate the following French text to English:\n\nDZtyJghDgDMMLNDNeBHK",
+        "rendered_user_prompt": "Translate the following French text to English:\n\nbgsBVNwRRMIJDJianOQi",
         "structuring_path": "text"
       }
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_5",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_5",
+      "path": "translation.translate_pipeline/step_2/default",
       "kind": "operator",
       "pipe_code": "translate_other",
       "pipe_type": "PipeLLM",
       "description": "Translate any language to English",
+      "activity": null,
       "domain_code": "translation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:51.820220Z",
-        "ended_at": "2026-09-27T08:49:51.822031Z",
-        "duration": 0.001811
+        "started_at": "2026-12-09T21:13:06.023567Z",
+        "ended_at": "2026-12-09T21:13:06.026393Z",
+        "duration": 0.002826
       },
       "io": {
         "inputs": [
@@ -454,11 +447,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TwAu2",
-            "data": {
-              "text": "DZtyJghDgDMMLNDNeBHK",
-              "language": "english"
-            },
+            "digest": "AGP9c",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -470,16 +460,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Robhy",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Translate the following text from english to English:\n\nDZtyJghDgDMMLNDNeBHK\n    "
-            },
+            "digest": "LixPL",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -519,20 +508,20 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Translate the following text from english to English:\n\nDZtyJghDgDMMLNDNeBHK",
+        "rendered_user_prompt": "Translate the following text from german to English:\n\nbgsBVNwRRMIJDJianOQi",
         "structuring_path": "text"
       }
     }
   ],
   "edges": [
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:edge_0",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_0",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_1",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:edge_0",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_0",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -541,9 +530,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:edge_1",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_0",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_2",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:edge_1",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_0",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -552,9 +541,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:edge_2",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_2",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_3",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:edge_2",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_2",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -563,9 +552,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:edge_3",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_2",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_4",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:edge_3",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_2",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -574,9 +563,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:edge_4",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_2",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_5",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:edge_4",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_2",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -585,9 +574,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:asm_edge_0",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_1",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_2",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:asm_edge_0",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_1",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_2",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -596,9 +585,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:asm_edge_1",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_1",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_3",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:asm_edge_1",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_1",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_3",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -607,9 +596,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:asm_edge_2",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_1",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_4",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:asm_edge_2",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_1",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_4",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -618,9 +607,9 @@
       "meta": {}
     },
     {
-      "id": "ba5dc880-db21-416f-806d-4b68ce2fc19a:asm_edge_3",
-      "source": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_1",
-      "target": "ba5dc880-db21-416f-806d-4b68ce2fc19a:node_5",
+      "id": "8e257600-fd9a-47a9-a54f-6becef74c6f0:asm_edge_3",
+      "source": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_1",
+      "target": "8e257600-fd9a-47a9-a54f-6becef74c6f0:node_5",
       "kind": "data",
       "optional": false,
       "label": "classified",
@@ -696,6 +685,9 @@
       "code": "translate_pipeline",
       "domain_code": "translation",
       "description": "Detect language and translate if needed",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "text": {
           "concept": {
@@ -706,7 +698,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -718,7 +712,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -741,6 +737,9 @@
       "code": "detect_language",
       "domain_code": "translation",
       "description": "Detect the language of input text",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "text": {
           "concept": {
@@ -751,7 +750,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -763,7 +764,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -791,6 +794,9 @@
       "code": "route_translation",
       "domain_code": "translation",
       "description": "Route based on detected language",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -801,7 +807,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -813,14 +821,19 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "expression": "{{ classified.language }}",
+      "expression_field": "expression",
       "outcome_map": {
         "english": "translation.passthrough",
         "french": "translation.translate_french"
       },
       "default_outcome": "translation.translate_other",
+      "outcome_words": {},
+      "default_outcome_words": null,
       "add_alias_from_expression_to": null
     },
     "translation.passthrough": {
@@ -829,6 +842,9 @@
       "code": "passthrough",
       "domain_code": "translation",
       "description": "Pass English text through unchanged",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -839,7 +855,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -851,9 +869,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "$classified.text",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -865,6 +886,9 @@
       "code": "translate_french",
       "domain_code": "translation",
       "description": "Translate French text to English",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -875,7 +899,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -887,7 +913,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -915,6 +943,9 @@
       "code": "translate_other",
       "domain_code": "translation",
       "description": "Translate any language to English",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "classified": {
           "concept": {
@@ -925,7 +956,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -937,7 +970,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -971,14 +1006,71 @@
         "description": "Text translated to English",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "translation__TranslatedText",
         "type": "object"
       }
@@ -993,14 +1085,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1038,7 +1187,40 @@
         ],
         "title": "translation__ClassifiedText",
         "type": "object"
+      },
+      "fields": {
+        "language": {
+          "choices": [
+            {
+              "value": "english"
+            },
+            {
+              "value": "french"
+            },
+            {
+              "value": "spanish"
+            },
+            {
+              "value": "german"
+            },
+            {
+              "value": "other"
+            }
+          ]
+        }
       }
+    }
+  },
+  "stuff_data": {
+    "AQQY4": {
+      "text": "XnKoEmrgUuyxqvjEGGrF"
+    },
+    "AGP9c": {
+      "text": "bgsBVNwRRMIJDJianOQi",
+      "language": "german"
+    },
+    "LixPL": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Translate the following text from german to English:\n\nbgsBVNwRRMIJDJianOQi\n    "
     }
   }
 }

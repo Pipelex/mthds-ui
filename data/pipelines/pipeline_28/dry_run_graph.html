@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "50179426-5d20-4fe7-90be-e28fd85a0148",
-  "created_at": "2026-09-27T08:51:31.299494Z",
+  "graph_id": "7e1a6065-b221-4e1f-bfda-99834200c03e",
+  "created_at": "2026-12-09T21:14:52.453684Z",
   "pipeline_ref": {
     "domain": "cv_batch_screening",
     "main_pipe": "batch_analyze_cvs_for_job_offer",
@@ -28,35 +28,37 @@
   },
   "nodes": [
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_0",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_0",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer",
       "kind": "controller",
       "pipe_code": "batch_analyze_cvs_for_job_offer",
       "pipe_type": "PipeSequence",
       "description": "Main orchestrator pipe that takes a bunch of CVs and a job offer in PDF format,\nand analyzes how they match.\n",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.299494Z",
-        "ended_at": "2026-09-27T08:51:31.335702Z",
-        "duration": 0.036208
+        "started_at": "2026-12-09T21:14:52.453684Z",
+        "ended_at": "2026-12-09T21:14:52.500442Z",
+        "duration": 0.046758
       },
       "io": {
         "inputs": [
           {
             "name": "job_offer_pdf",
             "concept": "Document",
-            "content_type": "jqRcHQDIxAPWgUuSBkED",
+            "content_type": "XBpdRIbdsdcIkVFptzAO",
             "preview": null,
             "size": null,
-            "digest": "gTq2B",
+            "digest": "b75fD",
             "data": {
-              "url": "qYwpWTOhYUwLOeUpjldP",
-              "public_url": "aOvlwMryzuMVxnNsPVFS",
-              "mime_type": "jqRcHQDIxAPWgUuSBkED",
-              "filename": "DBrwZOXTCumivFTXRJBJ",
-              "title": "reNObnLdPNkoDPWDfLvs",
-              "snippet": "XCNGEXFGTTuSJQZhlXVh"
+              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+              "public_url": "gHuujCdGtWVijcNSotoi",
+              "mime_type": "XBpdRIbdsdcIkVFptzAO",
+              "filename": "QeNeflFKCUEMwxloXKPM",
+              "title": "KkxOrzZNpafflYZRIAlK",
+              "snippet": "IvxkkdhBUpWtfhCsiouG"
             },
             "multiplicity": null,
             "extra": {}
@@ -67,24 +69,24 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6BR5D",
+            "digest": "e9fCM",
             "data": {
               "items": [
                 {
-                  "url": "JIJdqiaaBclYfZUzMpOh",
-                  "public_url": "eUCIHAyZLDraMfzoMVpD",
-                  "mime_type": "ugoLEprULjKukVJYRPor",
-                  "filename": "vzhYbzEXJmbPlsWeEKXS",
-                  "title": "mEVRFDKcbOlNXTiiWXjq",
-                  "snippet": "bCdMPxEkStWBoXVYQbjr"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "ZPncXHSwkUyEaLEQjScX",
+                  "mime_type": "QnHHvvKBguDCIUKOZYKZ",
+                  "filename": "TbmFjhIANGqFDAMVCIlR",
+                  "title": "sbxwkkqLkfHUxlPwTmXR",
+                  "snippet": "oiYhfEwdiQxFGLAiCtnC"
                 },
                 {
-                  "url": "PaCQnNoymADCDlhmzazL",
-                  "public_url": "GYxJqUykpFpLmMQiieSg",
-                  "mime_type": "BuYlCJNogmwZAAztRXLY",
-                  "filename": "okVddiqenubzUGNOsNjm",
-                  "title": "CnmdYEQGaiyEpxCTcKVh",
-                  "snippet": "cTEpLbMGPoLQrzRYHUrU"
+                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+                  "public_url": "xfKKaitXbVxaAGnQWtoM",
+                  "mime_type": "xuxfhnFOeSunvbYQqjQC",
+                  "filename": "wxgBgLOpoAzMDrZYDOtv",
+                  "title": "WILtCJIqmlhQzJXbZFqX",
+                  "snippet": "IXwBZtaxrIBbopMYSUKj"
                 }
               ]
             },
@@ -99,20 +101,20 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MFyej",
+            "digest": "Zgvoa",
             "data": {
               "items": [
                 {
-                  "match_score": -36532.59857289,
-                  "strengths": "AtaokYmviWOwKcyrbTMO",
-                  "gaps": "UTvgUENEtLCQFeXHSHeQ",
-                  "overall_assessment": "GRdwXwsFjPDdKIoJBMGv"
+                  "match_score": -5.15021522305355,
+                  "strengths": "StoFywSaosImcbirdWwS",
+                  "gaps": "zuITcPAaOqqhprGvxNzf",
+                  "overall_assessment": "bUbScSBTBNpwQEfkjDvH"
                 },
                 {
-                  "match_score": -197463043.252896,
-                  "strengths": "bBMPxetAoAhSrbBIiXVZ",
-                  "gaps": "gipocSpKDGEBdTrSThfv",
-                  "overall_assessment": "nPIxXcjISMBaVtVXpVXh"
+                  "match_score": -826.506438524,
+                  "strengths": "nANMtxGRfDiruDplOixC",
+                  "gaps": "jjgqSOidMGPYwzXMEumN",
+                  "overall_assessment": "BIDmscBBFGxSVUxjONai"
                 }
               ]
             },
@@ -122,6 +124,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -156,36 +159,31 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_1",
       "kind": "controller",
       "pipe_code": "prepare_job_offer",
       "pipe_type": "PipeSequence",
       "description": "Prepares the job offer by extracting text content and analyzing the job requirements.\n",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.300741Z",
-        "ended_at": "2026-09-27T08:51:31.309539Z",
-        "duration": 0.008798
+        "started_at": "2026-12-09T21:14:52.454865Z",
+        "ended_at": "2026-12-09T21:14:52.468629Z",
+        "duration": 0.013764
       },
       "io": {
         "inputs": [
           {
             "name": "job_offer_pdf",
             "concept": "Document",
-            "content_type": "jqRcHQDIxAPWgUuSBkED",
+            "content_type": "XBpdRIbdsdcIkVFptzAO",
             "preview": null,
             "size": null,
-            "digest": "gTq2B",
-            "data": {
-              "url": "qYwpWTOhYUwLOeUpjldP",
-              "public_url": "aOvlwMryzuMVxnNsPVFS",
-              "mime_type": "jqRcHQDIxAPWgUuSBkED",
-              "filename": "DBrwZOXTCumivFTXRJBJ",
-              "title": "reNObnLdPNkoDPWDfLvs",
-              "snippet": "XCNGEXFGTTuSJQZhlXVh"
-            },
+            "digest": "b75fD",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -197,12 +195,12 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dV2H7",
+            "digest": "EPLZA",
             "data": {
-              "required_skills": "aUGvLrvEcaveKGClMqLG",
-              "responsibilities": "fLogYNHmJlZZPqqNpBKK",
-              "qualifications": "xpTViOwtjGwKcTgWUpDN",
-              "nice_to_haves": "tQOegKApZiQdIPxNjbVC"
+              "required_skills": "xcdwILzNUEfbsvcgwTgI",
+              "responsibilities": "hueWIHGUqhUsIMzyHmph",
+              "qualifications": "REvZONZKzRpcKeKlFsCc",
+              "nice_to_haves": "DQgtIceveOrGwkOCLFPI"
             },
             "multiplicity": null,
             "extra": {}
@@ -210,6 +208,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -244,36 +243,31 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_2",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_2",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_1/step_1",
       "kind": "operator",
       "pipe_code": "extract_one_job_offer",
       "pipe_type": "PipeExtract",
       "description": "Extracts text content from the job offer PDF document",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.301380Z",
-        "ended_at": "2026-09-27T08:51:31.304472Z",
-        "duration": 0.003092
+        "started_at": "2026-12-09T21:14:52.457505Z",
+        "ended_at": "2026-12-09T21:14:52.461760Z",
+        "duration": 0.004255
       },
       "io": {
         "inputs": [
           {
             "name": "job_offer_pdf",
             "concept": "Document",
-            "content_type": "jqRcHQDIxAPWgUuSBkED",
+            "content_type": "XBpdRIbdsdcIkVFptzAO",
             "preview": null,
             "size": null,
-            "digest": "gTq2B",
-            "data": {
-              "url": "qYwpWTOhYUwLOeUpjldP",
-              "public_url": "aOvlwMryzuMVxnNsPVFS",
-              "mime_type": "jqRcHQDIxAPWgUuSBkED",
-              "filename": "DBrwZOXTCumivFTXRJBJ",
-              "title": "reNObnLdPNkoDPWDfLvs",
-              "snippet": "XCNGEXFGTTuSJQZhlXVh"
-            },
+            "digest": "b75fD",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -285,7 +279,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "DaqtC",
+            "digest": "2sGED",
             "data": {
               "items": [
                 {
@@ -336,6 +330,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -357,25 +352,27 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "job_offer_pdf",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_3",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_3",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_1/step_2",
       "kind": "operator",
       "pipe_code": "analyze_job_requirements",
       "pipe_type": "PipeLLM",
       "description": "Parses and summarizes the job requirements from the extracted job offer content, identifying required skills, responsibilities, qualifications, and nice-to-haves\n",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.304836Z",
-        "ended_at": "2026-09-27T08:51:31.309300Z",
-        "duration": 0.004464
+        "started_at": "2026-12-09T21:14:52.462163Z",
+        "ended_at": "2026-12-09T21:14:52.468360Z",
+        "duration": 0.006197
       },
       "io": {
         "inputs": [
@@ -385,51 +382,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "DaqtC",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "2sGED",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -441,19 +395,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dV2H7",
-            "data": {
-              "required_skills": "aUGvLrvEcaveKGClMqLG",
-              "responsibilities": "fLogYNHmJlZZPqqNpBKK",
-              "qualifications": "xpTViOwtjGwKcTgWUpDN",
-              "nice_to_haves": "tQOegKApZiQdIPxNjbVC"
-            },
+            "digest": "EPLZA",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -493,8 +443,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are an expert HR analyst specializing in parsing job descriptions. Your task is to extract and summarize job requirements into a structured format.",
         "rendered_user_prompt": "Analyze the following job offer content and extract the key requirements for the position.\n\n\u003cjob_offer_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/job_offer_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__JobRequirements(StructuredContent):\n    \"\"\"A structured summary of what a job position requires from candidates.\"\"\"\n    required_skills: str  # Skills that are mandatory for the position\n    responsibilities: str  # Main duties and tasks of the role\n    qualifications: str  # Required education, certifications, or experience levels\n    nice_to_haves: str | None = None  # Preferred but not mandatory qualifications\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
@@ -502,18 +452,20 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2",
       "kind": "controller",
       "pipe_code": "process_cv_batch",
       "pipe_type": "PipeBatch",
       "description": "Batch processing for cv_batch_screening.process_cv",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.309748Z",
-        "ended_at": "2026-09-27T08:51:31.335452Z",
-        "duration": 0.025704
+        "started_at": "2026-12-09T21:14:52.468783Z",
+        "ended_at": "2026-12-09T21:14:52.500246Z",
+        "duration": 0.031463
       },
       "io": {
         "inputs": [
@@ -523,27 +475,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6BR5D",
-            "data": {
-              "items": [
-                {
-                  "url": "JIJdqiaaBclYfZUzMpOh",
-                  "public_url": "eUCIHAyZLDraMfzoMVpD",
-                  "mime_type": "ugoLEprULjKukVJYRPor",
-                  "filename": "vzhYbzEXJmbPlsWeEKXS",
-                  "title": "mEVRFDKcbOlNXTiiWXjq",
-                  "snippet": "bCdMPxEkStWBoXVYQbjr"
-                },
-                {
-                  "url": "PaCQnNoymADCDlhmzazL",
-                  "public_url": "GYxJqUykpFpLmMQiieSg",
-                  "mime_type": "BuYlCJNogmwZAAztRXLY",
-                  "filename": "okVddiqenubzUGNOsNjm",
-                  "title": "CnmdYEQGaiyEpxCTcKVh",
-                  "snippet": "cTEpLbMGPoLQrzRYHUrU"
-                }
-              ]
-            },
+            "digest": "e9fCM",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -555,29 +488,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MFyej",
-            "data": {
-              "items": [
-                {
-                  "match_score": -36532.59857289,
-                  "strengths": "AtaokYmviWOwKcyrbTMO",
-                  "gaps": "UTvgUENEtLCQFeXHSHeQ",
-                  "overall_assessment": "GRdwXwsFjPDdKIoJBMGv"
-                },
-                {
-                  "match_score": -197463043.252896,
-                  "strengths": "bBMPxetAoAhSrbBIiXVZ",
-                  "gaps": "gipocSpKDGEBdTrSThfv",
-                  "overall_assessment": "nPIxXcjISMBaVtVXpVXh"
-                }
-              ]
-            },
+            "digest": "Zgvoa",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -613,35 +532,37 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1",
       "kind": "controller",
       "pipe_code": "process_cv",
       "pipe_type": "PipeSequence",
       "description": "Processes one application",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.310614Z",
-        "ended_at": "2026-09-27T08:51:31.323188Z",
-        "duration": 0.012574
+        "started_at": "2026-12-09T21:14:52.469906Z",
+        "ended_at": "2026-12-09T21:14:52.499326Z",
+        "duration": 0.02942
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "ugoLEprULjKukVJYRPor",
+            "content_type": "QnHHvvKBguDCIUKOZYKZ",
             "preview": null,
             "size": null,
-            "digest": "6BR5D-branch-0",
+            "digest": "e9fCM-branch-0",
             "data": {
-              "url": "JIJdqiaaBclYfZUzMpOh",
-              "public_url": "eUCIHAyZLDraMfzoMVpD",
-              "mime_type": "ugoLEprULjKukVJYRPor",
-              "filename": "vzhYbzEXJmbPlsWeEKXS",
-              "title": "mEVRFDKcbOlNXTiiWXjq",
-              "snippet": "bCdMPxEkStWBoXVYQbjr"
+              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+              "public_url": "ZPncXHSwkUyEaLEQjScX",
+              "mime_type": "QnHHvvKBguDCIUKOZYKZ",
+              "filename": "TbmFjhIANGqFDAMVCIlR",
+              "title": "sbxwkkqLkfHUxlPwTmXR",
+              "snippet": "oiYhfEwdiQxFGLAiCtnC"
             },
             "multiplicity": null,
             "extra": {}
@@ -652,13 +573,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dV2H7",
-            "data": {
-              "required_skills": "aUGvLrvEcaveKGClMqLG",
-              "responsibilities": "fLogYNHmJlZZPqqNpBKK",
-              "qualifications": "xpTViOwtjGwKcTgWUpDN",
-              "nice_to_haves": "tQOegKApZiQdIPxNjbVC"
-            },
+            "digest": "EPLZA",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -670,12 +586,12 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "keSUs-branch-0",
+            "digest": "YtXmV-branch-0",
             "data": {
-              "match_score": -36532.59857289,
-              "strengths": "AtaokYmviWOwKcyrbTMO",
-              "gaps": "UTvgUENEtLCQFeXHSHeQ",
-              "overall_assessment": "GRdwXwsFjPDdKIoJBMGv"
+              "match_score": -5.15021522305355,
+              "strengths": "StoFywSaosImcbirdWwS",
+              "gaps": "zuITcPAaOqqhprGvxNzf",
+              "overall_assessment": "bUbScSBTBNpwQEfkjDvH"
             },
             "multiplicity": null,
             "extra": {}
@@ -683,6 +599,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -717,409 +634,37 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_6",
-      "kind": "operator",
-      "pipe_code": "extract_one_cv",
-      "pipe_type": "PipeExtract",
-      "description": "Extracts text content from the CV PDF document",
-      "domain_code": "cv_batch_screening",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:51:31.311397Z",
-        "ended_at": "2026-09-27T08:51:31.314680Z",
-        "duration": 0.003283
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "cv_pdf",
-            "concept": "Document",
-            "content_type": "ugoLEprULjKukVJYRPor",
-            "preview": null,
-            "size": null,
-            "digest": "6BR5D-branch-0",
-            "data": {
-              "url": "JIJdqiaaBclYfZUzMpOh",
-              "public_url": "eUCIHAyZLDraMfzoMVpD",
-              "mime_type": "ugoLEprULjKukVJYRPor",
-              "filename": "vzhYbzEXJmbPlsWeEKXS",
-              "title": "mEVRFDKcbOlNXTiiWXjq",
-              "snippet": "bCdMPxEkStWBoXVYQbjr"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "cv_pages",
-            "concept": "Page",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "k4bso",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
-            "multiplicity": true,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 0,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [],
-        "subtree_inference_calls": 0,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": []
-      },
-      "execution_data": {
-        "resolved_model": "azure-document-intelligence",
-        "document_stuff_name": "cv_pdf",
-        "should_caption_images": false,
-        "should_include_page_views": false
-      }
-    },
-    {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_7",
-      "kind": "operator",
-      "pipe_code": "analyze_one_cv",
-      "pipe_type": "PipeLLM",
-      "description": "Parses and summarizes the candidate's professional profile from the extracted CV content, identifying skills, experience, education, and achievements\n",
-      "domain_code": "cv_batch_screening",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:51:31.315078Z",
-        "ended_at": "2026-09-27T08:51:31.318808Z",
-        "duration": 0.00373
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "cv_pages",
-            "concept": "Page",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "k4bso",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
-            "multiplicity": true,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "candidate_profile",
-            "concept": "CandidateProfile",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "PkG3H",
-            "data": {
-              "skills": "kTaugzmAeLuLCVKTVubp",
-              "experience": "pXuLSgGtRoLGmHWYgmmW",
-              "education": "wBRsWBxbBFJpdzQAxCTQ",
-              "achievements": "wovVDRcpalltfmxHjpkD"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 1,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [
-          {
-            "inference_model_name": "dry_run",
-            "inference_model_id": "dry_run",
-            "model_type": "llm",
-            "inference_calls": 1,
-            "rated_inference_calls": 0,
-            "cost": null
-          }
-        ],
-        "subtree_inference_calls": 1,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": [
-          {
-            "inference_model_name": "dry_run",
-            "inference_model_id": "dry_run",
-            "model_type": "llm",
-            "inference_calls": 1,
-            "rated_inference_calls": 0,
-            "cost": null
-          }
-        ]
-      },
-      "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
-        "is_multiple_output": false,
-        "rendered_system_prompt": "You are an expert HR analyst specializing in parsing and summarizing candidate CVs. Your task is to extract and structure the candidate's professional profile into a structured format.",
-        "rendered_user_prompt": "Analyze the following CV content and extract the candidate's professional profile.\n\n\u003ccv_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/cv_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateProfile(StructuredContent):\n    \"\"\"A structured summary of a job candidate's professional background extracted from their CV.\"\"\"\n    skills: str  # Technical and soft skills possessed by the candidate\n    experience: str  # Work history and professional experience\n    education: str  # Educational background and qualifications\n    achievements: str | None = None  # Notable accomplishments and certifications\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
-        "structuring_path": "object_direct"
-      }
-    },
-    {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_8",
-      "kind": "operator",
-      "pipe_code": "analyze_match",
-      "pipe_type": "PipeLLM",
-      "description": "Evaluates how well the candidate matches the job requirements, calculating a match score and identifying strengths and gaps\n",
-      "domain_code": "cv_batch_screening",
-      "status": "succeeded",
-      "skip_reason": null,
-      "timing": {
-        "started_at": "2026-09-27T08:51:31.319296Z",
-        "ended_at": "2026-09-27T08:51:31.322955Z",
-        "duration": 0.003659
-      },
-      "io": {
-        "inputs": [
-          {
-            "name": "candidate_profile",
-            "concept": "CandidateProfile",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "PkG3H",
-            "data": {
-              "skills": "kTaugzmAeLuLCVKTVubp",
-              "experience": "pXuLSgGtRoLGmHWYgmmW",
-              "education": "wBRsWBxbBFJpdzQAxCTQ",
-              "achievements": "wovVDRcpalltfmxHjpkD"
-            },
-            "multiplicity": null,
-            "extra": {}
-          },
-          {
-            "name": "job_requirements",
-            "concept": "JobRequirements",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "dV2H7",
-            "data": {
-              "required_skills": "aUGvLrvEcaveKGClMqLG",
-              "responsibilities": "fLogYNHmJlZZPqqNpBKK",
-              "qualifications": "xpTViOwtjGwKcTgWUpDN",
-              "nice_to_haves": "tQOegKApZiQdIPxNjbVC"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ],
-        "outputs": [
-          {
-            "name": "match_analysis",
-            "concept": "CandidateMatch",
-            "content_type": null,
-            "preview": null,
-            "size": null,
-            "digest": "keSUs-branch-0",
-            "data": {
-              "match_score": -36532.59857289,
-              "strengths": "AtaokYmviWOwKcyrbTMO",
-              "gaps": "UTvgUENEtLCQFeXHSHeQ",
-              "overall_assessment": "GRdwXwsFjPDdKIoJBMGv"
-            },
-            "multiplicity": null,
-            "extra": {}
-          }
-        ]
-      },
-      "error": null,
-      "tags": {},
-      "metrics": {},
-      "usage": {
-        "inference_calls": 1,
-        "rated_inference_calls": 0,
-        "nb_tokens_by_category": {},
-        "total_tokens": 0,
-        "cost": null,
-        "cost_input": null,
-        "cost_output": null,
-        "by_model": [
-          {
-            "inference_model_name": "dry_run",
-            "inference_model_id": "dry_run",
-            "model_type": "llm",
-            "inference_calls": 1,
-            "rated_inference_calls": 0,
-            "cost": null
-          }
-        ],
-        "subtree_inference_calls": 1,
-        "subtree_rated_inference_calls": 0,
-        "subtree_nb_tokens_by_category": {},
-        "subtree_total_tokens": 0,
-        "subtree_cost": null,
-        "subtree_cost_input": null,
-        "subtree_cost_output": null,
-        "subtree_by_model": [
-          {
-            "inference_model_name": "dry_run",
-            "inference_model_id": "dry_run",
-            "model_type": "llm",
-            "inference_calls": 1,
-            "rated_inference_calls": 0,
-            "cost": null
-          }
-        ]
-      },
-      "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
-        "is_multiple_output": false,
-        "rendered_system_prompt": "You are an expert HR analyst specializing in candidate-job fit evaluation. Your task is to produce a structured match analysis comparing a candidate's profile against job requirements.",
-        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n\u003ccandidate_profile>\n# skills: kTaugzmAeLuLCVKTVubp\n\n# experience: pXuLSgGtRoLGmHWYgmmW\n\n# education: wBRsWBxbBFJpdzQAxCTQ\n\n# achievements: wovVDRcpalltfmxHjpkD\n\u003c/candidate_profile>\n\n\u003cjob_requirements>\n# required_skills: aUGvLrvEcaveKGClMqLG\n\n# responsibilities: fLogYNHmJlZZPqqNpBKK\n\n# qualifications: xpTViOwtjGwKcTgWUpDN\n\n# nice_to_haves: tQOegKApZiQdIPxNjbVC\n\u003c/job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
-        "structuring_path": "object_direct"
-      }
-    },
-    {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2",
       "kind": "controller",
       "pipe_code": "process_cv",
       "pipe_type": "PipeSequence",
       "description": "Processes one application",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.323420Z",
-        "ended_at": "2026-09-27T08:51:31.334909Z",
-        "duration": 0.011489
+        "started_at": "2026-12-09T21:14:52.470721Z",
+        "ended_at": "2026-12-09T21:14:52.499850Z",
+        "duration": 0.029129
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "BuYlCJNogmwZAAztRXLY",
+            "content_type": "xuxfhnFOeSunvbYQqjQC",
             "preview": null,
             "size": null,
-            "digest": "6BR5D-branch-1",
+            "digest": "e9fCM-branch-1",
             "data": {
-              "url": "PaCQnNoymADCDlhmzazL",
-              "public_url": "GYxJqUykpFpLmMQiieSg",
-              "mime_type": "BuYlCJNogmwZAAztRXLY",
-              "filename": "okVddiqenubzUGNOsNjm",
-              "title": "CnmdYEQGaiyEpxCTcKVh",
-              "snippet": "cTEpLbMGPoLQrzRYHUrU"
+              "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+              "public_url": "xfKKaitXbVxaAGnQWtoM",
+              "mime_type": "xuxfhnFOeSunvbYQqjQC",
+              "filename": "wxgBgLOpoAzMDrZYDOtv",
+              "title": "WILtCJIqmlhQzJXbZFqX",
+              "snippet": "IXwBZtaxrIBbopMYSUKj"
             },
             "multiplicity": null,
             "extra": {}
@@ -1130,13 +675,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dV2H7",
-            "data": {
-              "required_skills": "aUGvLrvEcaveKGClMqLG",
-              "responsibilities": "fLogYNHmJlZZPqqNpBKK",
-              "qualifications": "xpTViOwtjGwKcTgWUpDN",
-              "nice_to_haves": "tQOegKApZiQdIPxNjbVC"
-            },
+            "digest": "EPLZA",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1148,12 +688,12 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "keSUs-branch-1",
+            "digest": "YtXmV-branch-1",
             "data": {
-              "match_score": -197463043.252896,
-              "strengths": "bBMPxetAoAhSrbBIiXVZ",
-              "gaps": "gipocSpKDGEBdTrSThfv",
-              "overall_assessment": "nPIxXcjISMBaVtVXpVXh"
+              "match_score": -826.506438524,
+              "strengths": "nANMtxGRfDiruDplOixC",
+              "gaps": "jjgqSOidMGPYwzXMEumN",
+              "overall_assessment": "BIDmscBBFGxSVUxjONai"
             },
             "multiplicity": null,
             "extra": {}
@@ -1161,6 +701,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1195,36 +736,31 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_10",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1/step_1",
       "kind": "operator",
       "pipe_code": "extract_one_cv",
       "pipe_type": "PipeExtract",
       "description": "Extracts text content from the CV PDF document",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.324440Z",
-        "ended_at": "2026-09-27T08:51:31.327642Z",
-        "duration": 0.003202
+        "started_at": "2026-12-09T21:14:52.471527Z",
+        "ended_at": "2026-12-09T21:14:52.475587Z",
+        "duration": 0.00406
       },
       "io": {
         "inputs": [
           {
             "name": "cv_pdf",
             "concept": "Document",
-            "content_type": "BuYlCJNogmwZAAztRXLY",
+            "content_type": "QnHHvvKBguDCIUKOZYKZ",
             "preview": null,
             "size": null,
-            "digest": "6BR5D-branch-1",
-            "data": {
-              "url": "PaCQnNoymADCDlhmzazL",
-              "public_url": "GYxJqUykpFpLmMQiieSg",
-              "mime_type": "BuYlCJNogmwZAAztRXLY",
-              "filename": "okVddiqenubzUGNOsNjm",
-              "title": "CnmdYEQGaiyEpxCTcKVh",
-              "snippet": "cTEpLbMGPoLQrzRYHUrU"
-            },
+            "digest": "e9fCM-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1236,7 +772,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7wgMv",
+            "digest": "Z5kMd",
             "data": {
               "items": [
                 {
@@ -1287,6 +823,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1308,35 +845,50 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "cv_pdf",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2/step_1",
       "kind": "operator",
-      "pipe_code": "analyze_one_cv",
-      "pipe_type": "PipeLLM",
-      "description": "Parses and summarizes the candidate's professional profile from the extracted CV content, identifying skills, experience, education, and achievements\n",
+      "pipe_code": "extract_one_cv",
+      "pipe_type": "PipeExtract",
+      "description": "Extracts text content from the CV PDF document",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.328008Z",
-        "ended_at": "2026-09-27T08:51:31.331637Z",
-        "duration": 0.003629
+        "started_at": "2026-12-09T21:14:52.475927Z",
+        "ended_at": "2026-12-09T21:14:52.479622Z",
+        "duration": 0.003695
       },
       "io": {
         "inputs": [
+          {
+            "name": "cv_pdf",
+            "concept": "Document",
+            "content_type": "xuxfhnFOeSunvbYQqjQC",
+            "preview": null,
+            "size": null,
+            "digest": "e9fCM-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
           {
             "name": "cv_pages",
             "concept": "Page",
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7wgMv",
+            "digest": "SZtah",
             "data": {
               "items": [
                 {
@@ -1384,6 +936,66 @@
             "multiplicity": true,
             "extra": {}
           }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "resolved_model": "~document-extractor",
+        "document_stuff_name": "cv_pdf",
+        "should_caption_images": false,
+        "should_include_page_views": false
+      }
+    },
+    {
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1/step_2",
+      "kind": "operator",
+      "pipe_code": "analyze_one_cv",
+      "pipe_type": "PipeLLM",
+      "description": "Parses and summarizes the candidate's professional profile from the extracted CV content, identifying skills, experience, education, and achievements\n",
+      "activity": null,
+      "domain_code": "cv_batch_screening",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:14:52.479926Z",
+        "ended_at": "2026-12-09T21:14:52.490419Z",
+        "duration": 0.010493
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "cv_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Z5kMd",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
         ],
         "outputs": [
           {
@@ -1392,12 +1004,12 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MrSsC",
+            "digest": "YYdqn",
             "data": {
-              "skills": "FjxVvmlBVIoPuOANyWDl",
-              "experience": "hlzsGkaEYNxcqlnGceyo",
-              "education": "GnLNzxzdkxKAmGsnrVSV",
-              "achievements": "eWZJpuFArzYZOLyOgBjL"
+              "skills": "TpaQincCLpuIxyVAniwA",
+              "experience": "EAqOiWzWmlSkYDZJvKhq",
+              "education": "DRHLvNDGNxUepLrLPZeV",
+              "achievements": "ZpptVPtCbkjCnvMnaSnn"
             },
             "multiplicity": null,
             "extra": {}
@@ -1405,6 +1017,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1444,8 +1057,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are an expert HR analyst specializing in parsing and summarizing candidate CVs. Your task is to extract and structure the candidate's professional profile into a structured format.",
         "rendered_user_prompt": "Analyze the following CV content and extract the candidate's professional profile.\n\n\u003ccv_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/cv_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateProfile(StructuredContent):\n    \"\"\"A structured summary of a job candidate's professional background extracted from their CV.\"\"\"\n    skills: str  # Technical and soft skills possessed by the candidate\n    experience: str  # Work history and professional experience\n    education: str  # Educational background and qualifications\n    achievements: str | None = None  # Notable accomplishments and certifications\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
@@ -1453,18 +1066,118 @@
       }
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2/step_2",
       "kind": "operator",
-      "pipe_code": "analyze_match",
+      "pipe_code": "analyze_one_cv",
       "pipe_type": "PipeLLM",
-      "description": "Evaluates how well the candidate matches the job requirements, calculating a match score and identifying strengths and gaps\n",
+      "description": "Parses and summarizes the candidate's professional profile from the extracted CV content, identifying skills, experience, education, and achievements\n",
+      "activity": null,
       "domain_code": "cv_batch_screening",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:51:31.332094Z",
-        "ended_at": "2026-09-27T08:51:31.334721Z",
-        "duration": 0.002627
+        "started_at": "2026-12-09T21:14:52.484641Z",
+        "ended_at": "2026-12-09T21:14:52.494958Z",
+        "duration": 0.010317
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "cv_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "SZtah",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "candidate_profile",
+            "concept": "CandidateProfile",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "JMkk4",
+            "data": {
+              "skills": "KAOJYYhlpqIBZcbuGBZg",
+              "experience": "hEmwngDISTHYGnJCWXim",
+              "education": "urVNMvIJobJTiMMgEyiu",
+              "achievements": "SCuOdBCTDPhaOmdICmNx"
+            },
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
+        "is_multiple_output": false,
+        "rendered_system_prompt": "You are an expert HR analyst specializing in parsing and summarizing candidate CVs. Your task is to extract and structure the candidate's professional profile into a structured format.",
+        "rendered_user_prompt": "Analyze the following CV content and extract the candidate's professional profile.\n\n\u003ccv_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/cv_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateProfile(StructuredContent):\n    \"\"\"A structured summary of a job candidate's professional background extracted from their CV.\"\"\"\n    skills: str  # Technical and soft skills possessed by the candidate\n    experience: str  # Work history and professional experience\n    education: str  # Educational background and qualifications\n    achievements: str | None = None  # Notable accomplishments and certifications\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_1/step_3",
+      "kind": "operator",
+      "pipe_code": "analyze_match",
+      "pipe_type": "PipeLLM",
+      "description": "Evaluates how well the candidate matches the job requirements, calculating a match score and identifying strengths and gaps\n",
+      "activity": null,
+      "domain_code": "cv_batch_screening",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:14:52.490811Z",
+        "ended_at": "2026-12-09T21:14:52.499127Z",
+        "duration": 0.008316
       },
       "io": {
         "inputs": [
@@ -1474,13 +1187,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "MrSsC",
-            "data": {
-              "skills": "FjxVvmlBVIoPuOANyWDl",
-              "experience": "hlzsGkaEYNxcqlnGceyo",
-              "education": "GnLNzxzdkxKAmGsnrVSV",
-              "achievements": "eWZJpuFArzYZOLyOgBjL"
-            },
+            "digest": "YYdqn",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -1490,13 +1198,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dV2H7",
-            "data": {
-              "required_skills": "aUGvLrvEcaveKGClMqLG",
-              "responsibilities": "fLogYNHmJlZZPqqNpBKK",
-              "qualifications": "xpTViOwtjGwKcTgWUpDN",
-              "nice_to_haves": "tQOegKApZiQdIPxNjbVC"
-            },
+            "digest": "EPLZA",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -1508,19 +1211,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "keSUs-branch-1",
-            "data": {
-              "match_score": -197463043.252896,
-              "strengths": "bBMPxetAoAhSrbBIiXVZ",
-              "gaps": "gipocSpKDGEBdTrSThfv",
-              "overall_assessment": "nPIxXcjISMBaVtVXpVXh"
-            },
+            "digest": "YtXmV-branch-0",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -1560,20 +1259,124 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.8-opus",
-        "resolved_model_for_object": "claude-4.8-opus",
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
         "is_multiple_output": false,
         "rendered_system_prompt": "You are an expert HR analyst specializing in candidate-job fit evaluation. Your task is to produce a structured match analysis comparing a candidate's profile against job requirements.",
-        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n\u003ccandidate_profile>\n# skills: FjxVvmlBVIoPuOANyWDl\n\n# experience: hlzsGkaEYNxcqlnGceyo\n\n# education: GnLNzxzdkxKAmGsnrVSV\n\n# achievements: eWZJpuFArzYZOLyOgBjL\n\u003c/candidate_profile>\n\n\u003cjob_requirements>\n# required_skills: aUGvLrvEcaveKGClMqLG\n\n# responsibilities: fLogYNHmJlZZPqqNpBKK\n\n# qualifications: xpTViOwtjGwKcTgWUpDN\n\n# nice_to_haves: tQOegKApZiQdIPxNjbVC\n\u003c/job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n\u003ccandidate_profile>\n# skills: TpaQincCLpuIxyVAniwA\n\n# experience: EAqOiWzWmlSkYDZJvKhq\n\n# education: DRHLvNDGNxUepLrLPZeV\n\n# achievements: ZpptVPtCbkjCnvMnaSnn\n\u003c/candidate_profile>\n\n\u003cjob_requirements>\n# required_skills: xcdwILzNUEfbsvcgwTgI\n\n# responsibilities: hueWIHGUqhUsIMzyHmph\n\n# qualifications: REvZONZKzRpcKeKlFsCc\n\n# nice_to_haves: DQgtIceveOrGwkOCLFPI\n\u003c/job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
+      "path": "cv_batch_screening.batch_analyze_cvs_for_job_offer/step_2/item_2/step_3",
+      "kind": "operator",
+      "pipe_code": "analyze_match",
+      "pipe_type": "PipeLLM",
+      "description": "Evaluates how well the candidate matches the job requirements, calculating a match score and identifying strengths and gaps\n",
+      "activity": null,
+      "domain_code": "cv_batch_screening",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:14:52.495324Z",
+        "ended_at": "2026-12-09T21:14:52.499666Z",
+        "duration": 0.004342
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "candidate_profile",
+            "concept": "CandidateProfile",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "JMkk4",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "job_requirements",
+            "concept": "JobRequirements",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "EPLZA",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "match_analysis",
+            "concept": "CandidateMatch",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "YtXmV-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-sol",
+        "resolved_model_for_object": "gpt-5.6-sol",
+        "is_multiple_output": false,
+        "rendered_system_prompt": "You are an expert HR analyst specializing in candidate-job fit evaluation. Your task is to produce a structured match analysis comparing a candidate's profile against job requirements.",
+        "rendered_user_prompt": "Analyze how well the candidate matches the job requirements. Evaluate their fit by comparing their skills, experience, and qualifications against what the position demands.\n\n\u003ccandidate_profile>\n# skills: KAOJYYhlpqIBZcbuGBZg\n\n# experience: hEmwngDISTHYGnJCWXim\n\n# education: urVNMvIJobJTiMMgEyiu\n\n# achievements: SCuOdBCTDPhaOmdICmNx\n\u003c/candidate_profile>\n\n\u003cjob_requirements>\n# required_skills: xcdwILzNUEfbsvcgwTgI\n\n# responsibilities: hueWIHGUqhUsIMzyHmph\n\n# qualifications: REvZONZKzRpcKeKlFsCc\n\n# nice_to_haves: DQgtIceveOrGwkOCLFPI\n\u003c/job_requirements>\n\nProvide a comprehensive match analysis including a numerical score, identified strengths, gaps, and an overall assessment.\n\n---\nThe instance we want to generate will be for the following class:\nclass cv_batch_screening__CandidateMatch(StructuredContent):\n    \"\"\"An evaluation of how well a candidate fits a job position.\"\"\"\n    match_score: float  # Numerical score representing overall fit percentage between 0 and 100\n    strengths: str  # Areas where the candidate meets or exceeds requirements\n    gaps: str  # Areas where the candidate falls short of requirements\n    overall_assessment: str  # Summary evaluation of the candidate's suitability\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     }
   ],
   "edges": [
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_0",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_0",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_0",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_0",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1582,9 +1385,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_1",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_2",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_1",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1593,9 +1396,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_2",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_3",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_2",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1604,9 +1407,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_3",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_0",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_3",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_0",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1615,9 +1418,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_4",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_4",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1626,9 +1429,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_5",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_6",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_5",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1637,9 +1440,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_6",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_7",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_6",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1648,9 +1451,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_7",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_8",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_7",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1659,9 +1462,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_8",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_8",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1670,9 +1473,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_9",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_10",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_9",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1681,9 +1484,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_10",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_10",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1692,9 +1495,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:edge_11",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:edge_11",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1703,9 +1506,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_0",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_2",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_3",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_0",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_2",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_3",
       "kind": "data",
       "optional": false,
       "label": "job_offer_pages",
@@ -1714,9 +1517,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_1",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_1",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "kind": "data",
       "optional": false,
       "label": "job_requirements",
@@ -1725,9 +1528,20 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_2",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_6",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_7",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_2",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "kind": "data",
+      "optional": false,
+      "label": "job_requirements",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_3",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
       "kind": "data",
       "optional": false,
       "label": "cv_pages",
@@ -1736,42 +1550,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_3",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_7",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_8",
-      "kind": "data",
-      "optional": false,
-      "label": "candidate_profile",
-      "source_stuff_digest": null,
-      "target_stuff_digest": null,
-      "meta": {}
-    },
-    {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_4",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_8",
-      "kind": "data",
-      "optional": false,
-      "label": "job_requirements",
-      "source_stuff_digest": null,
-      "target_stuff_digest": null,
-      "meta": {}
-    },
-    {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_5",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
-      "kind": "data",
-      "optional": false,
-      "label": "job_requirements",
-      "source_stuff_digest": null,
-      "target_stuff_digest": null,
-      "meta": {}
-    },
-    {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_6",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_10",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_11",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_4",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
       "kind": "data",
       "optional": false,
       "label": "cv_pages",
@@ -1780,9 +1561,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_7",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_11",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_5",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_9",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "kind": "data",
       "optional": false,
       "label": "candidate_profile",
@@ -1791,9 +1572,9 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_8",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_1",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_12",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_6",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_11",
       "kind": "data",
       "optional": false,
       "label": "job_requirements",
@@ -1802,69 +1583,91 @@
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_9",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_7",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_10",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
+      "kind": "data",
+      "optional": false,
+      "label": "candidate_profile",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_8",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_1",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_12",
+      "kind": "data",
+      "optional": false,
+      "label": "job_requirements",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_9",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "6BR5D",
-      "target_stuff_digest": "6BR5D-branch-0",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-0",
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_10",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_6",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_10",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_7",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "6BR5D",
-      "target_stuff_digest": "6BR5D-branch-0",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-0",
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_11",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_11",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "6BR5D",
-      "target_stuff_digest": "6BR5D-branch-1",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-1",
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_12",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_10",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_12",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_8",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "6BR5D",
-      "target_stuff_digest": "6BR5D-branch-1",
+      "source_stuff_digest": "e9fCM",
+      "target_stuff_digest": "e9fCM-branch-1",
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_13",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_5",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_13",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_5",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "keSUs-branch-0",
-      "target_stuff_digest": "MFyej",
+      "source_stuff_digest": "YtXmV-branch-0",
+      "target_stuff_digest": "Zgvoa",
       "meta": {}
     },
     {
-      "id": "50179426-5d20-4fe7-90be-e28fd85a0148:asm_edge_14",
-      "source": "50179426-5d20-4fe7-90be-e28fd85a0148:node_9",
-      "target": "50179426-5d20-4fe7-90be-e28fd85a0148:node_4",
+      "id": "7e1a6065-b221-4e1f-bfda-99834200c03e:asm_edge_14",
+      "source": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_6",
+      "target": "7e1a6065-b221-4e1f-bfda-99834200c03e:node_4",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "keSUs-branch-1",
-      "target_stuff_digest": "MFyej",
+      "source_stuff_digest": "YtXmV-branch-1",
+      "target_stuff_digest": "Zgvoa",
       "meta": {}
     }
   ],
@@ -1935,6 +1738,9 @@
       "code": "batch_analyze_cvs_for_job_offer",
       "domain_code": "cv_batch_screening",
       "description": "Main orchestrator pipe that takes a bunch of CVs and a job offer in PDF format,\nand analyzes how they match.\n",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cvs": {
           "concept": {
@@ -1945,7 +1751,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "job_offer_pdf": {
           "concept": {
@@ -1956,7 +1764,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1968,7 +1778,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1983,7 +1795,8 @@
           "output_multiplicity": true,
           "batch_params": {
             "input_list_stuff_name": "cvs",
-            "input_item_stuff_name": "cv_pdf"
+            "input_item_stuff_name": "cv_pdf",
+            "batch_over_path": null
           }
         }
       ]
@@ -1994,6 +1807,9 @@
       "code": "prepare_job_offer",
       "domain_code": "cv_batch_screening",
       "description": "Prepares the job offer by extracting text content and analyzing the job requirements.\n",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "job_offer_pdf": {
           "concept": {
@@ -2004,7 +1820,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2016,7 +1834,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -2039,6 +1859,9 @@
       "code": "extract_one_job_offer",
       "domain_code": "cv_batch_screening",
       "description": "Extracts text content from the job offer PDF document",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "job_offer_pdf": {
           "concept": {
@@ -2049,7 +1872,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2061,7 +1886,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": "@default-extract-document",
       "should_caption_images": false,
@@ -2079,6 +1906,9 @@
       "code": "analyze_job_requirements",
       "domain_code": "cv_batch_screening",
       "description": "Parses and summarizes the job requirements from the extracted job offer content, identifying required skills, responsibilities, qualifications, and nice-to-haves\n",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "job_offer_pages": {
           "concept": {
@@ -2088,8 +1918,10 @@
             "structure_class_name": "PageContent",
             "refines": null
           },
-          "multiplicity": null,
-          "presence": "plain"
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2101,7 +1933,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2134,6 +1968,9 @@
       "code": "process_cv_batch",
       "domain_code": "cv_batch_screening",
       "description": "Batch processing for cv_batch_screening.process_cv",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cvs": {
           "concept": {
@@ -2144,7 +1981,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2156,12 +1995,15 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "branch_pipe_code": "cv_batch_screening.process_cv",
       "batch_params": {
         "input_list_stuff_name": "cvs",
-        "input_item_stuff_name": "cv_pdf"
+        "input_item_stuff_name": "cv_pdf",
+        "batch_over_path": null
       }
     },
     "cv_batch_screening.process_cv": {
@@ -2170,6 +2012,9 @@
       "code": "process_cv",
       "domain_code": "cv_batch_screening",
       "description": "Processes one application",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cv_pdf": {
           "concept": {
@@ -2180,7 +2025,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "job_requirements": {
           "concept": {
@@ -2191,7 +2038,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2203,7 +2052,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -2232,6 +2083,9 @@
       "code": "extract_one_cv",
       "domain_code": "cv_batch_screening",
       "description": "Extracts text content from the CV PDF document",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cv_pdf": {
           "concept": {
@@ -2242,7 +2096,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2254,7 +2110,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": "@default-extract-document",
       "should_caption_images": false,
@@ -2272,6 +2130,9 @@
       "code": "analyze_one_cv",
       "domain_code": "cv_batch_screening",
       "description": "Parses and summarizes the candidate's professional profile from the extracted CV content, identifying skills, experience, education, and achievements\n",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "cv_pages": {
           "concept": {
@@ -2281,8 +2142,10 @@
             "structure_class_name": "PageContent",
             "refines": null
           },
-          "multiplicity": null,
-          "presence": "plain"
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2294,7 +2157,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2327,6 +2192,9 @@
       "code": "analyze_match",
       "domain_code": "cv_batch_screening",
       "description": "Evaluates how well the candidate matches the job requirements, calculating a match score and identifying strengths and gaps\n",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "candidate_profile": {
           "concept": {
@@ -2337,7 +2205,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "job_requirements": {
           "concept": {
@@ -2348,7 +2218,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -2360,7 +2232,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": {
@@ -2743,14 +2617,71 @@
             "description": "A text",
             "properties": {
               "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "The text",
-                "title": "Text",
-                "type": "string"
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
               }
             },
-            "required": [
-              "text"
-            ],
             "title": "TextContent",
             "type": "object"
           }

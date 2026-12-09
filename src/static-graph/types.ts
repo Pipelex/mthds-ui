@@ -5,7 +5,7 @@
 // directly. Parsing is lenient: half-written bundles produce partial results
 // plus non-fatal diagnostics, never exceptions.
 
-import type { ConceptInfo, PipeBlueprintUnion } from "@graph/types";
+import type { ConceptInfo, PipeBlueprintUnion, ValueHints } from "@graph/types";
 
 // ─── Diagnostics ─────────────────────────────────────────────────────────────
 
@@ -175,6 +175,22 @@ export function isPlainObject(value: unknown): value is Record<string, unknown> 
  */
 export function authoredRecord<T>(): Record<string, T> {
   return Object.create(null) as Record<string, T>;
+}
+
+/**
+ * A hints table's words as written, unknown keys and words kept, its keys in
+ * sorted order as the runtime emits them; null when it holds none. A value
+ * that is not a string is passed over: the standard types every hint word as
+ * a string.
+ */
+export function readHints(raw: unknown): ValueHints | null {
+  if (!isPlainObject(raw)) return null;
+  const hints = authoredRecord<string>();
+  for (const key of Object.keys(raw).sort()) {
+    const word = raw[key];
+    if (typeof word === "string") hints[key] = word;
+  }
+  return Object.keys(hints).length > 0 ? { ...hints } : null;
 }
 
 export function strOrNull(value: unknown): string | null {

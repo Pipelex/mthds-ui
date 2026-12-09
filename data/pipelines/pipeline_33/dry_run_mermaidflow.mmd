@@ -1,57 +1,56 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_e12cc4d227["route_availability"]
-        subgraph sg_n_3560013eaf["check_day_batch"]
-            n_d1ad93ee02["check_day"]
-            s_e60ecc9789(["day<br/>Date"]):::stuff
-            s_7014635a68(["slot_check<br/>SlotCheck"]):::stuff
-            n_c645d6d496["check_day"]
-            s_3137cd6fe5(["day<br/>Date"]):::stuff
-            s_8d5d974347(["slot_check<br/>SlotCheck"]):::stuff
-            n_dfa593fb18["check_day"]
-            s_399bfaed15(["day<br/>Date"]):::stuff
-            s_0f2b2a2bf8(["slot_check<br/>SlotCheck"]):::stuff
+    subgraph sg_n_a4142da515["route_availability"]
+        subgraph sg_n_421e4b5724["check_day_batch"]
+            n_260f60a3e7["check_day"]
+            s_86ddba6044(["day<br/>Date"]):::stuff
+            s_694a8300f5(["slot_check<br/>SlotCheck"]):::stuff
+            n_d1cca89b1f["check_day"]
+            s_624469bf23(["day<br/>Date"]):::stuff
+            s_785cc484eb(["slot_check<br/>SlotCheck"]):::stuff
+            n_199fe3701a["check_day"]
+            s_f209b529c2(["day<br/>Date"]):::stuff
+            s_b2dfe8261f(["slot_check<br/>SlotCheck"]):::stuff
         end
-        subgraph sg_n_38a1dbd3c8["route_reply"]
-            n_f43c8a57eb["reply_now"]
-            s_0760025825(["reply<br/>Reply"]):::stuff
-            n_9489784708["reply_with_options"]
-            s_d9054301e9(["reply<br/>Reply"]):::stuff
+        subgraph sg_n_b92ad931aa["route_reply"]
+            n_a3aa1f38bd["reply_now"]
+            n_70b645a44c["reply_with_options"]
+            s_436625a898(["reply<br/>Reply"]):::stuff
         end
-        n_d2dc0429e7["is_urgent"]
-        s_de5d5011ca(["urgent<br/>YesNo"]):::stuff
-        n_5022d0a746["read_dates"]
-        s_5db681f2f5(["dates<br/>Date#91;#93;"]):::stuff
+        n_ff9d6d571d["is_urgent"]
+        s_f6fdbe3f09(["urgent<br/>YesNo"]):::stuff
+        n_7ccbe27d63["read_dates"]
+        s_a819500e48(["dates<br/>Date#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_1b87c9521c(["checks<br/>SlotCheck#91;#93;"]):::stuff
-    s_3b023d579a(["request<br/>Text"]):::stuff
+    s_934105d407(["checks<br/>SlotCheck#91;#93;"]):::stuff
+    s_4502e45307(["request<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_5022d0a746 --> s_5db681f2f5
-    n_9489784708 --> s_d9054301e9
-    n_d1ad93ee02 --> s_7014635a68
-    n_c645d6d496 --> s_8d5d974347
-    n_dfa593fb18 --> s_0f2b2a2bf8
-    n_f43c8a57eb --> s_0760025825
-    n_d2dc0429e7 --> s_de5d5011ca
-    s_e60ecc9789 --> n_d1ad93ee02
-    s_3137cd6fe5 --> n_c645d6d496
-    s_399bfaed15 --> n_dfa593fb18
-    s_3b023d579a --> n_5022d0a746
-    s_3b023d579a --> n_d2dc0429e7
-    s_1b87c9521c --> n_f43c8a57eb
-    s_1b87c9521c --> n_9489784708
+    n_260f60a3e7 --> s_694a8300f5
+    n_d1cca89b1f --> s_785cc484eb
+    n_199fe3701a --> s_b2dfe8261f
+    n_ff9d6d571d --> s_f6fdbe3f09
+    n_7ccbe27d63 --> s_a819500e48
+    n_a3aa1f38bd --> s_436625a898
+    n_70b645a44c --> s_436625a898
+    s_4502e45307 --> n_7ccbe27d63
+    s_4502e45307 --> n_ff9d6d571d
+    s_86ddba6044 --> n_260f60a3e7
+    s_624469bf23 --> n_d1cca89b1f
+    s_f209b529c2 --> n_199fe3701a
+    s_934105d407 --> n_a3aa1f38bd
+    s_934105d407 --> n_70b645a44c
 
     %% Batch edges: list-item relationships
-    s_5db681f2f5 -."[0]".-> s_e60ecc9789
-    s_5db681f2f5 -."[1]".-> s_3137cd6fe5
-    s_5db681f2f5 -."[2]".-> s_399bfaed15
-    s_7014635a68 -."[0]".-> s_1b87c9521c
-    s_8d5d974347 -."[1]".-> s_1b87c9521c
-    s_0f2b2a2bf8 -."[2]".-> s_1b87c9521c
+    s_a819500e48 -."[0]".-> s_86ddba6044
+    s_a819500e48 -."[1]".-> s_624469bf23
+    s_a819500e48 -."[2]".-> s_f209b529c2
+    s_694a8300f5 -."[0]".-> s_934105d407
+    s_785cc484eb -."[1]".-> s_934105d407
+    s_b2dfe8261f -."[2]".-> s_934105d407
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -59,6 +58,6 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_3560013eaf fill:#e6ffe6
-    style sg_n_38a1dbd3c8 fill:#e6ffe6
-    style sg_n_e12cc4d227 fill:#e6f3ff
+    style sg_n_421e4b5724 fill:#e6ffe6
+    style sg_n_a4142da515 fill:#e6f3ff
+    style sg_n_b92ad931aa fill:#e6ffe6

@@ -1,0 +1,4897 @@
+{
+  "bug_report_triage.answer_from_docs": {
+    "inputs": {
+      "docs_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "report": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.assess_impact": {
+    "inputs": {
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.ImpactAssessment",
+      "item_count": null,
+      "json_schema": {
+        "description": "How badly the crash hurts users",
+        "properties": {
+          "severity": {
+            "description": "How severe the crash is, from 1 to 5",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Severity",
+            "type": "integer"
+          },
+          "users_affected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An estimate of how many users hit it each day",
+            "title": "Users Affected"
+          },
+          "workaround": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What a user can do meanwhile",
+            "title": "Workaround"
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "title": "bug_report_triage.ImpactAssessment",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.classify_report": {
+    "inputs": {
+      "report": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.Triage",
+      "item_count": null,
+      "json_schema": {
+        "description": "What kind of report this is",
+        "properties": {
+          "kind": {
+            "description": "What kind of report it is",
+            "enum": [
+              "crash",
+              "glitch",
+              "how_to"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "summary": {
+            "description": "The report in two sentences",
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "description": "The report in a few words, as a ticket title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "kind",
+          "summary"
+        ],
+        "title": "bug_report_triage.Triage",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.diagnose_crash": {
+    "inputs": {
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.CrashDiagnosis",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "bug_report_triage__FaultLocation": {
+            "description": "Where in the code the crash most likely comes from",
+            "properties": {
+              "explanation": {
+                "description": "Why these lines fail on this input",
+                "title": "Explanation",
+                "type": "string"
+              },
+              "file_path": {
+                "description": "The source file",
+                "title": "File Path",
+                "type": "string"
+              },
+              "suspect_code": {
+                "description": "The lines that most likely fail",
+                "title": "Suspect Code",
+                "type": "string"
+              }
+            },
+            "required": [
+              "file_path",
+              "suspect_code",
+              "explanation"
+            ],
+            "title": "bug_report_triage__FaultLocation",
+            "type": "object"
+          },
+          "bug_report_triage__ImpactAssessment": {
+            "description": "How badly the crash hurts users",
+            "properties": {
+              "severity": {
+                "description": "How severe the crash is, from 1 to 5",
+                "maximum": 5,
+                "minimum": 1,
+                "title": "Severity",
+                "type": "integer"
+              },
+              "users_affected": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An estimate of how many users hit it each day",
+                "title": "Users Affected"
+              },
+              "workaround": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "What a user can do meanwhile",
+                "title": "Workaround"
+              }
+            },
+            "required": [
+              "severity"
+            ],
+            "title": "bug_report_triage__ImpactAssessment",
+            "type": "object"
+          }
+        },
+        "description": "Where the crash comes from, and how much it hurts",
+        "properties": {
+          "impact": {
+            "$ref": "#/$defs/bug_report_triage__ImpactAssessment",
+            "description": "How badly it hurts users"
+          },
+          "location": {
+            "$ref": "#/$defs/bug_report_triage__FaultLocation",
+            "description": "Where the fault is"
+          }
+        },
+        "required": [
+          "location",
+          "impact"
+        ],
+        "title": "bug_report_triage.CrashDiagnosis",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.handle_report": {
+    "inputs": {
+      "docs_pages": {
+        "concept_ref": "native.Page",
+        "item_count": null,
+        "json_schema": {
+          "items": {
+            "$defs": {
+              "ImageContent": {
+                "description": "An image",
+                "properties": {
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The caption of the image",
+                    "title": "Caption"
+                  },
+                  "filename": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The original filename of the image",
+                    "title": "Filename"
+                  },
+                  "height": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The height of the image, in pixels",
+                    "title": "Height"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the image",
+                    "title": "Mime Type"
+                  },
+                  "public_url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The public URL of the image",
+                    "title": "Public Url"
+                  },
+                  "source_negative_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source negative prompt of the image",
+                    "title": "Source Negative Prompt"
+                  },
+                  "source_prompt": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The source prompt of the image",
+                    "title": "Source Prompt"
+                  },
+                  "url": {
+                    "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url",
+                    "type": "string"
+                  },
+                  "width": {
+                    "anyOf": [
+                      {
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The width of the image, in pixels",
+                    "title": "Width"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "title": "ImageContent",
+                "type": "object"
+              },
+              "TextAndImagesContent": {
+                "properties": {
+                  "images": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/ImageContent"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A list of images that were extracted from the text",
+                    "title": "Images"
+                  },
+                  "raw_html": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The raw HTML of the fetched page, if requested",
+                    "title": "Raw Html"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TextContent"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "A text content"
+                  }
+                },
+                "title": "TextAndImagesContent",
+                "type": "object"
+              },
+              "TextContent": {
+                "description": "A text",
+                "properties": {
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The MIME type of the stored text: text/plain or text/markdown",
+                    "title": "Mime Type"
+                  },
+                  "preview": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The first few hundred characters of the stored text, always its true start",
+                    "title": "Preview"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The length of the stored text, in bytes as stored",
+                    "title": "Size"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The text",
+                    "title": "Text"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    "title": "Url"
+                  }
+                },
+                "title": "TextContent",
+                "type": "object"
+              }
+            },
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "native.Page",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "multiplicity": "variable",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "report": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.investigate_crash": {
+    "inputs": {
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.locate_fault": {
+    "inputs": {
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.FaultLocation",
+      "item_count": null,
+      "json_schema": {
+        "description": "Where in the code the crash most likely comes from",
+        "properties": {
+          "explanation": {
+            "description": "Why these lines fail on this input",
+            "title": "Explanation",
+            "type": "string"
+          },
+          "file_path": {
+            "description": "The source file",
+            "title": "File Path",
+            "type": "string"
+          },
+          "suspect_code": {
+            "description": "The lines that most likely fail",
+            "title": "Suspect Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path",
+          "suspect_code",
+          "explanation"
+        ],
+        "title": "bug_report_triage.FaultLocation",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.propose_fix": {
+    "inputs": {
+      "diagnosis": {
+        "concept_ref": "bug_report_triage.CrashDiagnosis",
+        "item_count": null,
+        "json_schema": {
+          "$defs": {
+            "bug_report_triage__FaultLocation": {
+              "description": "Where in the code the crash most likely comes from",
+              "properties": {
+                "explanation": {
+                  "description": "Why these lines fail on this input",
+                  "title": "Explanation",
+                  "type": "string"
+                },
+                "file_path": {
+                  "description": "The source file",
+                  "title": "File Path",
+                  "type": "string"
+                },
+                "suspect_code": {
+                  "description": "The lines that most likely fail",
+                  "title": "Suspect Code",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "suspect_code",
+                "explanation"
+              ],
+              "title": "bug_report_triage__FaultLocation",
+              "type": "object"
+            },
+            "bug_report_triage__ImpactAssessment": {
+              "description": "How badly the crash hurts users",
+              "properties": {
+                "severity": {
+                  "description": "How severe the crash is, from 1 to 5",
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Severity",
+                  "type": "integer"
+                },
+                "users_affected": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "An estimate of how many users hit it each day",
+                  "title": "Users Affected"
+                },
+                "workaround": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "What a user can do meanwhile",
+                  "title": "Workaround"
+                }
+              },
+              "required": [
+                "severity"
+              ],
+              "title": "bug_report_triage__ImpactAssessment",
+              "type": "object"
+            }
+          },
+          "description": "Where the crash comes from, and how much it hurts",
+          "properties": {
+            "impact": {
+              "$ref": "#/$defs/bug_report_triage__ImpactAssessment",
+              "description": "How badly it hurts users"
+            },
+            "location": {
+              "$ref": "#/$defs/bug_report_triage__FaultLocation",
+              "description": "Where the fault is"
+            }
+          },
+          "required": [
+            "location",
+            "impact"
+          ],
+          "title": "bug_report_triage.CrashDiagnosis",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.FixProposal",
+      "item_count": null,
+      "json_schema": {
+        "description": "The patch proposed for the crash",
+        "properties": {
+          "confidence": {
+            "description": "How sure the fix is right, from 1 to 5",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Confidence",
+            "type": "integer"
+          },
+          "patch": {
+            "description": "The proposed change, as a unified diff",
+            "title": "Patch",
+            "type": "string"
+          },
+          "title": {
+            "description": "The fix in a few words, as a commit title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "patch",
+          "confidence"
+        ],
+        "title": "bug_report_triage.FixProposal",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.read_docs_page": {
+    "inputs": {
+      "docs_page": {
+        "concept_ref": "bug_report_triage.DocsPage",
+        "item_count": null,
+        "json_schema": {
+          "description": "The page of the product documentation about the feature involved",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "bug_report_triage.DocsPage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "native.Page",
+      "item_count": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "PageContent": {
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "properties": {
+              "page_view": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ImageContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The screenshot of the page"
+              },
+              "text_and_images": {
+                "$ref": "#/$defs/TextAndImagesContent",
+                "description": "The text and images content extracted from the page"
+              }
+            },
+            "required": [
+              "text_and_images"
+            ],
+            "title": "PageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PageContent"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ListContent[PageContent]",
+        "type": "object"
+      },
+      "multiplicity": "variable",
+      "optional": false
+    }
+  },
+  "bug_report_triage.read_screenshot": {
+    "inputs": {
+      "screenshot": {
+        "concept_ref": "bug_report_triage.AppScreenshot",
+        "item_count": null,
+        "json_schema": {
+          "description": "A capture of the user's screen when the problem showed",
+          "properties": {
+            "caption": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The caption of the image",
+              "title": "Caption"
+            },
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the image",
+              "title": "Filename"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The height of the image, in pixels",
+              "title": "Height"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the image",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public URL of the image",
+              "title": "Public Url"
+            },
+            "source_negative_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The source negative prompt of the image",
+              "title": "Source Negative Prompt"
+            },
+            "source_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The source prompt of the image",
+              "title": "Source Prompt"
+            },
+            "url": {
+              "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The width of the image, in pixels",
+              "title": "Width"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "bug_report_triage.AppScreenshot",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.ScreenReading",
+      "item_count": null,
+      "json_schema": {
+        "description": "What the screenshot shows",
+        "properties": {
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The error message on screen, word for word, if there is one",
+            "title": "Error Message"
+          },
+          "screen": {
+            "description": "Which screen of the product it is",
+            "title": "Screen",
+            "type": "string"
+          },
+          "what_is_wrong": {
+            "description": "What looks wrong, in one sentence",
+            "title": "What Is Wrong",
+            "type": "string"
+          }
+        },
+        "required": [
+          "screen",
+          "what_is_wrong"
+        ],
+        "title": "bug_report_triage.ScreenReading",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.reply_on_crash": {
+    "inputs": {
+      "diagnosis": {
+        "concept_ref": "bug_report_triage.CrashDiagnosis",
+        "item_count": null,
+        "json_schema": {
+          "$defs": {
+            "bug_report_triage__FaultLocation": {
+              "description": "Where in the code the crash most likely comes from",
+              "properties": {
+                "explanation": {
+                  "description": "Why these lines fail on this input",
+                  "title": "Explanation",
+                  "type": "string"
+                },
+                "file_path": {
+                  "description": "The source file",
+                  "title": "File Path",
+                  "type": "string"
+                },
+                "suspect_code": {
+                  "description": "The lines that most likely fail",
+                  "title": "Suspect Code",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "suspect_code",
+                "explanation"
+              ],
+              "title": "bug_report_triage__FaultLocation",
+              "type": "object"
+            },
+            "bug_report_triage__ImpactAssessment": {
+              "description": "How badly the crash hurts users",
+              "properties": {
+                "severity": {
+                  "description": "How severe the crash is, from 1 to 5",
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Severity",
+                  "type": "integer"
+                },
+                "users_affected": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "An estimate of how many users hit it each day",
+                  "title": "Users Affected"
+                },
+                "workaround": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "What a user can do meanwhile",
+                  "title": "Workaround"
+                }
+              },
+              "required": [
+                "severity"
+              ],
+              "title": "bug_report_triage__ImpactAssessment",
+              "type": "object"
+            }
+          },
+          "description": "Where the crash comes from, and how much it hurts",
+          "properties": {
+            "impact": {
+              "$ref": "#/$defs/bug_report_triage__ImpactAssessment",
+              "description": "How badly it hurts users"
+            },
+            "location": {
+              "$ref": "#/$defs/bug_report_triage__FaultLocation",
+              "description": "Where the fault is"
+            }
+          },
+          "required": [
+            "location",
+            "impact"
+          ],
+          "title": "bug_report_triage.CrashDiagnosis",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "fix": {
+        "concept_ref": "bug_report_triage.FixProposal",
+        "item_count": null,
+        "json_schema": {
+          "description": "The patch proposed for the crash",
+          "properties": {
+            "confidence": {
+              "description": "How sure the fix is right, from 1 to 5",
+              "maximum": 5,
+              "minimum": 1,
+              "title": "Confidence",
+              "type": "integer"
+            },
+            "patch": {
+              "description": "The proposed change, as a unified diff",
+              "title": "Patch",
+              "type": "string"
+            },
+            "title": {
+              "description": "The fix in a few words, as a commit title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "patch",
+            "confidence"
+          ],
+          "title": "bug_report_triage.FixProposal",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.reply_on_glitch": {
+    "inputs": {
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reproduction": {
+        "concept_ref": "bug_report_triage.Reproduction",
+        "item_count": null,
+        "json_schema": {
+          "description": "How to make the glitch show again",
+          "properties": {
+            "actual": {
+              "description": "What happens instead",
+              "title": "Actual",
+              "type": "string"
+            },
+            "expected": {
+              "description": "What should happen",
+              "title": "Expected",
+              "type": "string"
+            },
+            "steps": {
+              "description": "The steps, in order",
+              "items": {
+                "type": "string"
+              },
+              "title": "Steps",
+              "type": "array"
+            }
+          },
+          "required": [
+            "steps",
+            "expected",
+            "actual"
+          ],
+          "title": "bug_report_triage.Reproduction",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.reproduce_glitch": {
+    "inputs": {
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "report": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "triage": {
+        "concept_ref": "bug_report_triage.Triage",
+        "item_count": null,
+        "json_schema": {
+          "description": "What kind of report this is",
+          "properties": {
+            "kind": {
+              "description": "What kind of report it is",
+              "enum": [
+                "crash",
+                "glitch",
+                "how_to"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "summary": {
+              "description": "The report in two sentences",
+              "title": "Summary",
+              "type": "string"
+            },
+            "title": {
+              "description": "The report in a few words, as a ticket title",
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "kind",
+            "summary"
+          ],
+          "title": "bug_report_triage.Triage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.triage_bug_report": {
+    "inputs": {
+      "docs_page": {
+        "concept_ref": "bug_report_triage.DocsPage",
+        "item_count": null,
+        "json_schema": {
+          "description": "The page of the product documentation about the feature involved",
+          "properties": {
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the document",
+              "title": "Filename"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the document",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public HTTPS URL of the document",
+              "title": "Public Url"
+            },
+            "snippet": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "A text snippet or excerpt from the document",
+              "title": "Snippet"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The title of the document or source",
+              "title": "Title"
+            },
+            "url": {
+              "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "bug_report_triage.DocsPage",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "reply_language": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "report": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "screenshot": {
+        "concept_ref": "bug_report_triage.AppScreenshot",
+        "item_count": null,
+        "json_schema": {
+          "description": "A capture of the user's screen when the problem showed",
+          "properties": {
+            "caption": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The caption of the image",
+              "title": "Caption"
+            },
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The original filename of the image",
+              "title": "Filename"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The height of the image, in pixels",
+              "title": "Height"
+            },
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the image",
+              "title": "Mime Type"
+            },
+            "public_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The public URL of the image",
+              "title": "Public Url"
+            },
+            "source_negative_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The source negative prompt of the image",
+              "title": "Source Negative Prompt"
+            },
+            "source_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The source prompt of the image",
+              "title": "Source Prompt"
+            },
+            "url": {
+              "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url",
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The width of the image, in pixels",
+              "title": "Width"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "bug_report_triage.AppScreenshot",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "stack_trace": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "ticket_id": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.TicketReply",
+      "item_count": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage.TicketReply",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  },
+  "bug_report_triage.write_reproduction": {
+    "inputs": {
+      "report": {
+        "concept_ref": "native.Text",
+        "item_count": null,
+        "json_schema": {
+          "description": "A text",
+          "properties": {
+            "mime_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The MIME type of the stored text: text/plain or text/markdown",
+              "title": "Mime Type"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The first few hundred characters of the stored text, always its true start",
+              "title": "Preview"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The length of the stored text, in bytes as stored",
+              "title": "Size"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The text",
+              "title": "Text"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              "title": "Url"
+            }
+          },
+          "title": "native.Text",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      },
+      "screen": {
+        "concept_ref": "bug_report_triage.ScreenReading",
+        "item_count": null,
+        "json_schema": {
+          "description": "What the screenshot shows",
+          "properties": {
+            "error_message": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The error message on screen, word for word, if there is one",
+              "title": "Error Message"
+            },
+            "screen": {
+              "description": "Which screen of the product it is",
+              "title": "Screen",
+              "type": "string"
+            },
+            "what_is_wrong": {
+              "description": "What looks wrong, in one sentence",
+              "title": "What Is Wrong",
+              "type": "string"
+            }
+          },
+          "required": [
+            "screen",
+            "what_is_wrong"
+          ],
+          "title": "bug_report_triage.ScreenReading",
+          "type": "object"
+        },
+        "multiplicity": "single",
+        "presence": "plain"
+      }
+    },
+    "output": {
+      "concept_ref": "bug_report_triage.Reproduction",
+      "item_count": null,
+      "json_schema": {
+        "description": "How to make the glitch show again",
+        "properties": {
+          "actual": {
+            "description": "What happens instead",
+            "title": "Actual",
+            "type": "string"
+          },
+          "expected": {
+            "description": "What should happen",
+            "title": "Expected",
+            "type": "string"
+          },
+          "steps": {
+            "description": "The steps, in order",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "steps",
+          "expected",
+          "actual"
+        ],
+        "title": "bug_report_triage.Reproduction",
+        "type": "object"
+      },
+      "multiplicity": "single",
+      "optional": false
+    }
+  }
+}

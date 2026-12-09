@@ -5,23 +5,25 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_MEETING_TRIAGE = {
-  graph_id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf",
-  created_at: "2026-09-27T08:51:46.240927Z",
+  graph_id: "08341864-34e8-4162-a92c-21c8ab9574a7",
+  created_at: "2026-12-09T21:15:09.484620Z",
   pipeline_ref: { domain: "scheduling", main_pipe: "triage_request", entrypoint: null },
   nodes: [
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_0",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      path: "scheduling.triage_request",
       kind: "controller",
       pipe_code: "triage_request",
       pipe_type: "PipeSequence",
       description: "Read a meeting request and decide whether to accept it",
+      activity: null,
       domain_code: "scheduling",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:46.240927Z",
-        ended_at: "2026-09-27T08:51:46.252762Z",
-        duration: 0.011835,
+        started_at: "2026-12-09T21:15:09.484620Z",
+        ended_at: "2026-12-09T21:15:09.503328Z",
+        duration: 0.018708,
       },
       io: {
         inputs: [
@@ -31,8 +33,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "eeEtQ",
-            data: { text: "ldHemgzxxnuhEFeAYOoL" },
+            digest: "5zVcB",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -44,14 +46,15 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Kww3x",
-            data: { yes_no: true },
+            digest: "Mw7aF",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -84,18 +87,20 @@ export const DRY_MEETING_TRIAGE = {
       execution_data: { step_count: 4 },
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_1",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:node_1",
+      path: "scheduling.triage_request/step_1",
       kind: "operator",
       pipe_code: "read_dates",
       pipe_type: "PipeLLM",
       description: "Read the dates the request proposes",
+      activity: null,
       domain_code: "scheduling",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:46.242371Z",
-        ended_at: "2026-09-27T08:51:46.245320Z",
-        duration: 0.002949,
+        started_at: "2026-12-09T21:15:09.485975Z",
+        ended_at: "2026-12-09T21:15:09.491843Z",
+        duration: 0.005868,
       },
       io: {
         inputs: [
@@ -105,8 +110,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "eeEtQ",
-            data: { text: "ldHemgzxxnuhEFeAYOoL" },
+            digest: "5zVcB",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -118,20 +123,15 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Sbdmm",
-            data: {
-              items: [
-                { date: "2025-05-16", time: "03:48:46.936485" },
-                { date: "2022-02-07", time: "04:11:00.049107" },
-                { date: "2022-11-20", time: "10:52:34.612546" },
-              ],
-            },
+            digest: "kkNWR",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -171,28 +171,30 @@ export const DRY_MEETING_TRIAGE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: true,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'List every meeting date proposed in the request below.\n\n<request>\nldHemgzxxnuhEFeAYOoL\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass DateContent(StuffContent):\n    """A calendar date, optionally with a time of day — as precise as its source states.\n\n    The optional ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). Invalid states are unrepresentable by construction: no time\n    without a date, no offset without a time.\n    """\n    date: date  # The calendar date, in ISO 8601 (e.g. 2026-07-07). Always required.\n    time: time | None = None  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset). Include it only when the source states a time — never invent a time. Keep the UTC offset exactly when the source states one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'List every meeting date proposed in the request below.\n\n<request>\nfgEhXsyndNOIZQMxsFAD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass DateContent(StuffContent):\n    """A calendar date, optionally with a time of day — as precise as its source states.\n\n    The optional ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). Invalid states are unrepresentable by construction: no time\n    without a date, no offset without a time.\n    """\n    date: date  # The calendar date, in ISO 8601 (e.g. 2026-07-07). Always required.\n    time: time | None = None  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset). Include it only when the source states a time — never invent a time. Keep the UTC offset exactly when the source states one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_list",
       },
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_2",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:node_2",
+      path: "scheduling.triage_request/step_2",
       kind: "operator",
       pipe_code: "read_slot",
       pipe_type: "PipeLLM",
       description: "Read the time of day the request prefers",
+      activity: null,
       domain_code: "scheduling",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:46.245580Z",
-        ended_at: "2026-09-27T08:51:46.247571Z",
-        duration: 0.001991,
+        started_at: "2026-12-09T21:15:09.492147Z",
+        ended_at: "2026-12-09T21:15:09.495353Z",
+        duration: 0.003206,
       },
       io: {
         inputs: [
@@ -202,8 +204,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "eeEtQ",
-            data: { text: "ldHemgzxxnuhEFeAYOoL" },
+            digest: "5zVcB",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -215,14 +217,15 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "HHmha",
-            data: { time: "00:24:33.345943" },
+            digest: "V2tuJ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -262,28 +265,30 @@ export const DRY_MEETING_TRIAGE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'What time of day does the request below ask for?\n\n<request>\nldHemgzxxnuhEFeAYOoL\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass TimeContent(StuffContent):\n    """A time of day, optionally with a UTC offset — as precise as its source states.\n\n    The ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). A time of day is not an instant: it has no date to\n    attach to, so it never converts to a datetime on its own.\n    """\n    time: time  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset).\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'What time of day does the request below ask for?\n\n<request>\nfgEhXsyndNOIZQMxsFAD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass TimeContent(StuffContent):\n    """A time of day, optionally with a UTC offset — as precise as its source states.\n\n    The ``time`` carries the UTC offset on its ``tzinfo`` when the source states one\n    (fidelity, not normalization). A time of day is not an instant: it has no date to\n    attach to, so it never converts to a datetime on its own.\n    """\n    time: time  # The time of day, in ISO 8601 (e.g. 15:40:00, or 15:40:00+02:00 with a UTC offset).\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_3",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:node_3",
+      path: "scheduling.triage_request/step_3",
       kind: "operator",
       pipe_code: "is_urgent",
       pipe_type: "PipeLLM",
       description: "Judge whether the request is urgent",
+      activity: null,
       domain_code: "scheduling",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:46.247866Z",
-        ended_at: "2026-09-27T08:51:46.249557Z",
-        duration: 0.001691,
+        started_at: "2026-12-09T21:15:09.495589Z",
+        ended_at: "2026-12-09T21:15:09.498656Z",
+        duration: 0.003067,
       },
       io: {
         inputs: [
@@ -293,8 +298,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "eeEtQ",
-            data: { text: "ldHemgzxxnuhEFeAYOoL" },
+            digest: "5zVcB",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -306,14 +311,15 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Dha7L",
-            data: { yes_no: true },
+            digest: "PaXnk",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -353,28 +359,30 @@ export const DRY_MEETING_TRIAGE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Is the meeting request below urgent?\n\n<request>\nldHemgzxxnuhEFeAYOoL\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass YesNoContent(StuffContent):\n    """The answer to a yes/no question"""\n    yes_no: bool  # Whether the answer is yes (true) or no (false).\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Is the meeting request below urgent?\n\n<request>\nfgEhXsyndNOIZQMxsFAD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass YesNoContent(StuffContent):\n    """The answer to a yes/no question"""\n    yes_no: bool  # Whether the answer is yes (true) or no (false).\n    probability: float | None = None  # The probability that the answer is yes, from 0 to 1, when the producer reports one.\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_4",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
+      path: "scheduling.triage_request/step_4",
       kind: "operator",
       pipe_code: "decide",
       pipe_type: "PipeLLM",
       description: "Decide whether to accept the meeting request",
+      activity: null,
       domain_code: "scheduling",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:51:46.249939Z",
-        ended_at: "2026-09-27T08:51:46.252599Z",
-        duration: 0.00266,
+        started_at: "2026-12-09T21:15:09.499012Z",
+        ended_at: "2026-12-09T21:15:09.503122Z",
+        duration: 0.00411,
       },
       io: {
         inputs: [
@@ -384,14 +392,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Sbdmm",
-            data: {
-              items: [
-                { date: "2025-05-16", time: "03:48:46.936485" },
-                { date: "2022-02-07", time: "04:11:00.049107" },
-                { date: "2022-11-20", time: "10:52:34.612546" },
-              ],
-            },
+            digest: "kkNWR",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -401,8 +403,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "HHmha",
-            data: { time: "00:24:33.345943" },
+            digest: "V2tuJ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -412,8 +414,8 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Dha7L",
-            data: { yes_no: true },
+            digest: "PaXnk",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -425,14 +427,15 @@ export const DRY_MEETING_TRIAGE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "Kww3x",
-            data: { yes_no: true },
+            digest: "Mw7aF",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -472,21 +475,21 @@ export const DRY_MEETING_TRIAGE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Decide whether to accept this meeting request. Accept it when it is urgent, or when it proposes at least one workable date.\n\nUrgent: True\n\n## Proposed dates\n\n<dates>\n\n • item #1:\n\n2025-05-16T03:48:46.936485\n\n • item #2:\n\n2022-02-07T04:11:00.049107\n\n • item #3:\n\n2022-11-20T10:52:34.612546\n\n</dates>\n\n## Preferred time\n\n<slot>\n00:24:33.345943\n</slot>\n\n---\nThe instance we want to generate will be for the following class:\nclass scheduling__Verdict(YesNoContent):\n    """Whether the meeting request is accepted"""\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Decide whether to accept this meeting request. Accept it when it is urgent, or when it proposes at least one workable date.\n\nUrgent: False\n\n## Proposed dates\n\n<dates>\n\n • item #1:\n\n2024-10-28T03:23:37.162505\n\n • item #2:\n\n2022-05-20T21:37:00.585408\n\n • item #3:\n\n2023-05-26T00:50:29.013097\n\n</dates>\n\n## Preferred time\n\n<slot>\n06:17:52.877394\n</slot>\n\n---\nThe instance we want to generate will be for the following class:\nclass scheduling__Verdict(YesNoContent):\n    """Whether the meeting request is accepted"""\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
   ],
   edges: [
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:edge_0",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_0",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_1",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:edge_0",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -495,9 +498,9 @@ export const DRY_MEETING_TRIAGE = {
       meta: {},
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:edge_1",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_0",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_2",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:edge_1",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -506,9 +509,9 @@ export const DRY_MEETING_TRIAGE = {
       meta: {},
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:edge_2",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_0",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_3",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:edge_2",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -517,9 +520,9 @@ export const DRY_MEETING_TRIAGE = {
       meta: {},
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:edge_3",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_0",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_4",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:edge_3",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_0",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -528,9 +531,9 @@ export const DRY_MEETING_TRIAGE = {
       meta: {},
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:asm_edge_0",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_1",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_4",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:asm_edge_0",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_1",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       kind: "data",
       optional: false,
       label: "dates",
@@ -539,9 +542,9 @@ export const DRY_MEETING_TRIAGE = {
       meta: {},
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:asm_edge_1",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_2",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_4",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:asm_edge_1",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_2",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       kind: "data",
       optional: false,
       label: "slot",
@@ -550,9 +553,9 @@ export const DRY_MEETING_TRIAGE = {
       meta: {},
     },
     {
-      id: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:asm_edge_2",
-      source: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_3",
-      target: "b97c65e6-4324-47ee-94e3-4b4b04122ddf:node_4",
+      id: "08341864-34e8-4162-a92c-21c8ab9574a7:asm_edge_2",
+      source: "08341864-34e8-4162-a92c-21c8ab9574a7:node_3",
+      target: "08341864-34e8-4162-a92c-21c8ab9574a7:node_4",
       kind: "data",
       optional: false,
       label: "urgent",
@@ -625,6 +628,9 @@ export const DRY_MEETING_TRIAGE = {
       code: "triage_request",
       domain_code: "scheduling",
       description: "Read a meeting request and decide whether to accept it",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         request: {
           concept: {
@@ -636,6 +642,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -648,6 +656,8 @@ export const DRY_MEETING_TRIAGE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -682,6 +692,9 @@ export const DRY_MEETING_TRIAGE = {
       code: "read_dates",
       domain_code: "scheduling",
       description: "Read the dates the request proposes",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         request: {
           concept: {
@@ -693,6 +706,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -706,6 +721,8 @@ export const DRY_MEETING_TRIAGE = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -730,6 +747,9 @@ export const DRY_MEETING_TRIAGE = {
       code: "read_slot",
       domain_code: "scheduling",
       description: "Read the time of day the request prefers",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         request: {
           concept: {
@@ -741,6 +761,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -754,6 +776,8 @@ export const DRY_MEETING_TRIAGE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -778,6 +802,9 @@ export const DRY_MEETING_TRIAGE = {
       code: "is_urgent",
       domain_code: "scheduling",
       description: "Judge whether the request is urgent",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         request: {
           concept: {
@@ -789,6 +816,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -801,6 +830,8 @@ export const DRY_MEETING_TRIAGE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -825,6 +856,9 @@ export const DRY_MEETING_TRIAGE = {
       code: "decide",
       domain_code: "scheduling",
       description: "Decide whether to accept the meeting request",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         dates: {
           concept: {
@@ -837,6 +871,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         slot: {
           concept: {
@@ -849,6 +885,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         urgent: {
           concept: {
@@ -860,6 +898,8 @@ export const DRY_MEETING_TRIAGE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -872,6 +912,8 @@ export const DRY_MEETING_TRIAGE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -907,6 +949,13 @@ export const DRY_MEETING_TRIAGE = {
             title: "Yes No",
             type: "boolean",
           },
+          probability: {
+            anyOf: [{ maximum: 1, minimum: 0, type: "number" }, { type: "null" }],
+            default: null,
+            description:
+              "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+            title: "Probability",
+          },
         },
         required: ["yes_no"],
         title: "scheduling__Verdict",
@@ -921,8 +970,40 @@ export const DRY_MEETING_TRIAGE = {
       refines: null,
       json_schema: {
         description: "A text",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "TextContent",
         type: "object",
       },
@@ -994,11 +1075,31 @@ export const DRY_MEETING_TRIAGE = {
             title: "Yes No",
             type: "boolean",
           },
+          probability: {
+            anyOf: [{ maximum: 1, minimum: 0, type: "number" }, { type: "null" }],
+            default: null,
+            description:
+              "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+            title: "Probability",
+          },
         },
         required: ["yes_no"],
         title: "YesNoContent",
         type: "object",
       },
     },
+  },
+  stuff_data: {
+    "5zVcB": { text: "fgEhXsyndNOIZQMxsFAD" },
+    kkNWR: {
+      items: [
+        { date: "2024-10-28", time: "03:23:37.162505" },
+        { date: "2022-05-20", time: "21:37:00.585408" },
+        { date: "2023-05-26", time: "00:50:29.013097" },
+      ],
+    },
+    V2tuJ: { time: "06:17:52.877394" },
+    PaXnk: { yes_no: false, probability: 0.8565757857906416 },
+    Mw7aF: { yes_no: false, probability: 0.6877449758283807 },
   },
 } as unknown as GraphSpec;

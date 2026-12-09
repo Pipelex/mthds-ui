@@ -1,0 +1,40 @@
+{
+  "claim_form": {
+    "concept": "claim_triage.ClaimForm",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "photos": {
+    "concept": "claim_triage.DamagePhoto",
+    "content": [
+      {
+        "url": "https://mock.invalid/url"
+      }
+    ]
+  },
+  "policy": {
+    "concept": "claim_triage.Policy",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "claimant_name": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "adjuster_notes": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "reply_language": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  }
+}

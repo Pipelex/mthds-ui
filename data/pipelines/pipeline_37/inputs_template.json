@@ -1,0 +1,34 @@
+{
+  "cvs": {
+    "concept": "candidate_shortlist.CandidateCV",
+    "content": [
+      {
+        "url": "https://mock.invalid/url"
+      }
+    ]
+  },
+  "job_description": {
+    "concept": "candidate_shortlist.JobDescription",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "role_title": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "priorities": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "shortlist_size": {
+    "concept": "native.Number",
+    "content": {
+      "number": 1
+    }
+  }
+}

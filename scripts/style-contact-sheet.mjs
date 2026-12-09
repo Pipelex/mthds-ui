@@ -18,7 +18,9 @@ import path from "node:path";
 
 const dir = process.argv[2];
 if (!dir || !fs.existsSync(dir)) {
-  process.stderr.write("usage: node scripts/style-contact-sheet.mjs .style-review/<iteration> [out.html]\n");
+  process.stderr.write(
+    "usage: node scripts/style-contact-sheet.mjs .style-review/<iteration> [out.html]\n",
+  );
   process.exit(1);
 }
 const out = process.argv[3] ?? path.join(dir, "contact-sheet.html");
@@ -59,11 +61,18 @@ function capturesOf(style) {
 const detailed = capturesOf("detailed");
 const simple = capturesOf("simple");
 
-const VARIANT_ORDER = ["static-LR-light", "static-TB-light", "static-LR-dark", "live-LR-light"];
+const VARIANT_ORDER = [
+  "static-LR-light",
+  "static-TB-light",
+  "static-LR-dark",
+  "static-TB-dark",
+  "live-LR-light",
+];
 const VARIANT_LABEL = {
   "static-LR-light": "Static, left to right",
   "static-TB-light": "Top to bottom",
   "static-LR-dark": "Dark theme",
+  "static-TB-dark": "Top to bottom, dark",
   "live-LR-light": "Live run, caught midway",
 };
 const GROUP_LABEL = {
@@ -74,6 +83,8 @@ const GROUP_LABEL = {
   realistic: "Realistic methods",
   nesting: "Nesting and folding",
   catalog: "Catalog",
+  meaning: "Methods that state their meaning",
+  guessed: "The same methods, guessed",
 };
 const LEGIBLE_PX = 11;
 
@@ -123,7 +134,9 @@ for (const fixture of manifest.fixtures) {
   if (variants.length === 0) continue;
   if (fixture.group !== currentGroup) {
     currentGroup = fixture.group;
-    sections.push(`<h2 class="group" id="group-${currentGroup}">${GROUP_LABEL[currentGroup] ?? currentGroup}</h2>`);
+    sections.push(
+      `<h2 class="group" id="group-${currentGroup}">${GROUP_LABEL[currentGroup] ?? currentGroup}</h2>`,
+    );
   }
   const note = review.notes?.[fixture.id];
   const pairs = variants
@@ -157,13 +170,14 @@ const interactions = fs.existsSync(interactionsDir)
 
 const coldReads = (review.coldReads ?? [])
   .map(
-    (c) => `<tr><th scope="row">${escapeHtml(c.fixture)}</th>${["detailed", "simple"]
-      .map((style) => {
-        const r = c[style];
-        if (!r) return "<td>–</td>";
-        return `<td><span class="verdict verdict--${r.pass ? "pass" : "fail"}">${r.pass ? "Pass" : "Fail"}</span> ${escapeHtml(r.reading)}</td>`;
-      })
-      .join("")}</tr>`,
+    (c) =>
+      `<tr><th scope="row">${escapeHtml(c.fixture)}</th>${["detailed", "simple"]
+        .map((style) => {
+          const r = c[style];
+          if (!r) return "<td>–</td>";
+          return `<td><span class="verdict verdict--${r.pass ? "pass" : "fail"}">${r.pass ? "Pass" : "Fail"}</span> ${escapeHtml(r.reading)}</td>`;
+        })
+        .join("")}</tr>`,
   )
   .join("");
 
@@ -248,7 +262,9 @@ thead th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; c
     <div class="summary">${summary}</div>
     <nav aria-label="Groups">${[...new Set(manifest.fixtures.map((f) => f.group))]
       .map((g) => `<a href="#group-${g}">${GROUP_LABEL[g] ?? g}</a>`)
-      .join("")}${coldReads ? '<a href="#cold-read">Cold read</a>' : ""}${interactions.length ? '<a href="#interactions">Menu and detail panel</a>' : ""}</nav>
+      .join(
+        "",
+      )}${coldReads ? '<a href="#cold-read">Cold read</a>' : ""}${interactions.length ? '<a href="#interactions">Menu and detail panel</a>' : ""}</nav>
   </header>
   ${
     coldReads

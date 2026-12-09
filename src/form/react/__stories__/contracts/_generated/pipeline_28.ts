@@ -12,212 +12,277 @@ export const CONTRACTS_CV_BATCH_SCREENING = {
         concept_ref: "native.Page",
         item_count: null,
         json_schema: {
-          $defs: {
-            ImageContent: {
-              description: "An image",
-              properties: {
-                caption: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The caption of the image",
-                  title: "Caption",
-                },
-                filename: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The original filename of the image",
-                  title: "Filename",
-                },
-                height: {
-                  anyOf: [
-                    {
-                      exclusiveMinimum: 0,
-                      type: "integer",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The height of the image, in pixels",
-                  title: "Height",
-                },
-                mime_type: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The MIME type of the image",
-                  title: "Mime Type",
-                },
-                public_url: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The public URL of the image",
-                  title: "Public Url",
-                },
-                source_negative_prompt: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The source negative prompt of the image",
-                  title: "Source Negative Prompt",
-                },
-                source_prompt: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The source prompt of the image",
-                  title: "Source Prompt",
-                },
-                url: {
-                  description: "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
-                  title: "Url",
-                  type: "string",
-                },
-                width: {
-                  anyOf: [
-                    {
-                      exclusiveMinimum: 0,
-                      type: "integer",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The width of the image, in pixels",
-                  title: "Width",
-                },
-              },
-              required: ["url"],
-              title: "ImageContent",
-              type: "object",
-            },
-            TextAndImagesContent: {
-              properties: {
-                images: {
-                  anyOf: [
-                    {
-                      items: {
-                        $ref: "#/$defs/ImageContent",
+          items: {
+            $defs: {
+              ImageContent: {
+                description: "An image",
+                properties: {
+                  caption: {
+                    anyOf: [
+                      {
+                        type: "string",
                       },
-                      type: "array",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "A list of images that were extracted from the text",
-                  title: "Images",
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The caption of the image",
+                    title: "Caption",
+                  },
+                  filename: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The original filename of the image",
+                    title: "Filename",
+                  },
+                  height: {
+                    anyOf: [
+                      {
+                        exclusiveMinimum: 0,
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The height of the image, in pixels",
+                    title: "Height",
+                  },
+                  mime_type: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The MIME type of the image",
+                    title: "Mime Type",
+                  },
+                  public_url: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The public URL of the image",
+                    title: "Public Url",
+                  },
+                  source_negative_prompt: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The source negative prompt of the image",
+                    title: "Source Negative Prompt",
+                  },
+                  source_prompt: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The source prompt of the image",
+                    title: "Source Prompt",
+                  },
+                  url: {
+                    description:
+                      "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    title: "Url",
+                    type: "string",
+                  },
+                  width: {
+                    anyOf: [
+                      {
+                        exclusiveMinimum: 0,
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The width of the image, in pixels",
+                    title: "Width",
+                  },
                 },
-                raw_html: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The raw HTML of the fetched page, if requested",
-                  title: "Raw Html",
-                },
-                text: {
-                  anyOf: [
-                    {
-                      $ref: "#/$defs/TextContent",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "A text content",
-                },
+                required: ["url"],
+                title: "ImageContent",
+                type: "object",
               },
-              title: "TextAndImagesContent",
-              type: "object",
-            },
-            TextContent: {
-              description: "A text",
-              properties: {
-                text: {
-                  description: "The text",
-                  title: "Text",
-                  type: "string",
+              TextAndImagesContent: {
+                properties: {
+                  images: {
+                    anyOf: [
+                      {
+                        items: {
+                          $ref: "#/$defs/ImageContent",
+                        },
+                        type: "array",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "A list of images that were extracted from the text",
+                    title: "Images",
+                  },
+                  raw_html: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The raw HTML of the fetched page, if requested",
+                    title: "Raw Html",
+                  },
+                  text: {
+                    anyOf: [
+                      {
+                        $ref: "#/$defs/TextContent",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "A text content",
+                  },
                 },
+                title: "TextAndImagesContent",
+                type: "object",
               },
-              required: ["text"],
-              title: "TextContent",
-              type: "object",
-            },
-          },
-          description:
-            "The content of a page of a document, comprising text and linked images and an optional page view image",
-          properties: {
-            page_view: {
-              anyOf: [
-                {
-                  $ref: "#/$defs/ImageContent",
+              TextContent: {
+                description: "A text",
+                properties: {
+                  mime_type: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The MIME type of the stored text: text/plain or text/markdown",
+                    title: "Mime Type",
+                  },
+                  preview: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description:
+                      "The first few hundred characters of the stored text, always its true start",
+                    title: "Preview",
+                  },
+                  size: {
+                    anyOf: [
+                      {
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The length of the stored text, in bytes as stored",
+                    title: "Size",
+                  },
+                  text: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The text",
+                    title: "Text",
+                  },
+                  url: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description:
+                      "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    title: "Url",
+                  },
                 },
-                {
-                  type: "null",
-                },
-              ],
-              default: null,
-              description: "The screenshot of the page",
+                title: "TextContent",
+                type: "object",
+              },
             },
-            text_and_images: {
-              $ref: "#/$defs/TextAndImagesContent",
-              description: "The text and images content extracted from the page",
+            description:
+              "The content of a page of a document, comprising text and linked images and an optional page view image",
+            properties: {
+              page_view: {
+                anyOf: [
+                  {
+                    $ref: "#/$defs/ImageContent",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The screenshot of the page",
+              },
+              text_and_images: {
+                $ref: "#/$defs/TextAndImagesContent",
+                description: "The text and images content extracted from the page",
+              },
             },
+            required: ["text_and_images"],
+            title: "native.Page",
+            type: "object",
           },
-          required: ["text_and_images"],
-          title: "native.Page",
-          type: "object",
+          type: "array",
         },
-        multiplicity: "single",
+        multiplicity: "variable",
         presence: "plain",
       },
     },
@@ -393,212 +458,277 @@ export const CONTRACTS_CV_BATCH_SCREENING = {
         concept_ref: "native.Page",
         item_count: null,
         json_schema: {
-          $defs: {
-            ImageContent: {
-              description: "An image",
-              properties: {
-                caption: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The caption of the image",
-                  title: "Caption",
-                },
-                filename: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The original filename of the image",
-                  title: "Filename",
-                },
-                height: {
-                  anyOf: [
-                    {
-                      exclusiveMinimum: 0,
-                      type: "integer",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The height of the image, in pixels",
-                  title: "Height",
-                },
-                mime_type: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The MIME type of the image",
-                  title: "Mime Type",
-                },
-                public_url: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The public URL of the image",
-                  title: "Public Url",
-                },
-                source_negative_prompt: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The source negative prompt of the image",
-                  title: "Source Negative Prompt",
-                },
-                source_prompt: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The source prompt of the image",
-                  title: "Source Prompt",
-                },
-                url: {
-                  description: "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
-                  title: "Url",
-                  type: "string",
-                },
-                width: {
-                  anyOf: [
-                    {
-                      exclusiveMinimum: 0,
-                      type: "integer",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The width of the image, in pixels",
-                  title: "Width",
-                },
-              },
-              required: ["url"],
-              title: "ImageContent",
-              type: "object",
-            },
-            TextAndImagesContent: {
-              properties: {
-                images: {
-                  anyOf: [
-                    {
-                      items: {
-                        $ref: "#/$defs/ImageContent",
+          items: {
+            $defs: {
+              ImageContent: {
+                description: "An image",
+                properties: {
+                  caption: {
+                    anyOf: [
+                      {
+                        type: "string",
                       },
-                      type: "array",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "A list of images that were extracted from the text",
-                  title: "Images",
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The caption of the image",
+                    title: "Caption",
+                  },
+                  filename: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The original filename of the image",
+                    title: "Filename",
+                  },
+                  height: {
+                    anyOf: [
+                      {
+                        exclusiveMinimum: 0,
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The height of the image, in pixels",
+                    title: "Height",
+                  },
+                  mime_type: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The MIME type of the image",
+                    title: "Mime Type",
+                  },
+                  public_url: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The public URL of the image",
+                    title: "Public Url",
+                  },
+                  source_negative_prompt: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The source negative prompt of the image",
+                    title: "Source Negative Prompt",
+                  },
+                  source_prompt: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The source prompt of the image",
+                    title: "Source Prompt",
+                  },
+                  url: {
+                    description:
+                      "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    title: "Url",
+                    type: "string",
+                  },
+                  width: {
+                    anyOf: [
+                      {
+                        exclusiveMinimum: 0,
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The width of the image, in pixels",
+                    title: "Width",
+                  },
                 },
-                raw_html: {
-                  anyOf: [
-                    {
-                      type: "string",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "The raw HTML of the fetched page, if requested",
-                  title: "Raw Html",
-                },
-                text: {
-                  anyOf: [
-                    {
-                      $ref: "#/$defs/TextContent",
-                    },
-                    {
-                      type: "null",
-                    },
-                  ],
-                  default: null,
-                  description: "A text content",
-                },
+                required: ["url"],
+                title: "ImageContent",
+                type: "object",
               },
-              title: "TextAndImagesContent",
-              type: "object",
-            },
-            TextContent: {
-              description: "A text",
-              properties: {
-                text: {
-                  description: "The text",
-                  title: "Text",
-                  type: "string",
+              TextAndImagesContent: {
+                properties: {
+                  images: {
+                    anyOf: [
+                      {
+                        items: {
+                          $ref: "#/$defs/ImageContent",
+                        },
+                        type: "array",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "A list of images that were extracted from the text",
+                    title: "Images",
+                  },
+                  raw_html: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The raw HTML of the fetched page, if requested",
+                    title: "Raw Html",
+                  },
+                  text: {
+                    anyOf: [
+                      {
+                        $ref: "#/$defs/TextContent",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "A text content",
+                  },
                 },
+                title: "TextAndImagesContent",
+                type: "object",
               },
-              required: ["text"],
-              title: "TextContent",
-              type: "object",
-            },
-          },
-          description:
-            "The content of a page of a document, comprising text and linked images and an optional page view image",
-          properties: {
-            page_view: {
-              anyOf: [
-                {
-                  $ref: "#/$defs/ImageContent",
+              TextContent: {
+                description: "A text",
+                properties: {
+                  mime_type: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The MIME type of the stored text: text/plain or text/markdown",
+                    title: "Mime Type",
+                  },
+                  preview: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description:
+                      "The first few hundred characters of the stored text, always its true start",
+                    title: "Preview",
+                  },
+                  size: {
+                    anyOf: [
+                      {
+                        type: "integer",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The length of the stored text, in bytes as stored",
+                    title: "Size",
+                  },
+                  text: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description: "The text",
+                    title: "Text",
+                  },
+                  url: {
+                    anyOf: [
+                      {
+                        type: "string",
+                      },
+                      {
+                        type: "null",
+                      },
+                    ],
+                    default: null,
+                    description:
+                      "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                    title: "Url",
+                  },
                 },
-                {
-                  type: "null",
-                },
-              ],
-              default: null,
-              description: "The screenshot of the page",
+                title: "TextContent",
+                type: "object",
+              },
             },
-            text_and_images: {
-              $ref: "#/$defs/TextAndImagesContent",
-              description: "The text and images content extracted from the page",
+            description:
+              "The content of a page of a document, comprising text and linked images and an optional page view image",
+            properties: {
+              page_view: {
+                anyOf: [
+                  {
+                    $ref: "#/$defs/ImageContent",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The screenshot of the page",
+              },
+              text_and_images: {
+                $ref: "#/$defs/TextAndImagesContent",
+                description: "The text and images content extracted from the page",
+              },
             },
+            required: ["text_and_images"],
+            title: "native.Page",
+            type: "object",
           },
-          required: ["text_and_images"],
-          title: "native.Page",
-          type: "object",
+          type: "array",
         },
-        multiplicity: "single",
+        multiplicity: "variable",
         presence: "plain",
       },
     },
@@ -1159,13 +1289,74 @@ export const CONTRACTS_CV_BATCH_SCREENING = {
           TextContent: {
             description: "A text",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "TextContent",
             type: "object",
           },
@@ -1473,13 +1664,74 @@ export const CONTRACTS_CV_BATCH_SCREENING = {
           TextContent: {
             description: "A text",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "TextContent",
             type: "object",
           },
@@ -1804,52 +2056,59 @@ export const INPUT_FORM_CV_BATCH_SCREENING = {
         concept_ref: "native.Page",
         description:
           "The content of a page of a document, comprising text and linked images and an optional page view image",
-        fields: [
-          {
-            concept_ref: "native.TextAndImages",
-            description: "The text and images content extracted from the page",
-            fields: [
-              {
-                concept_ref: "native.Text",
-                description: "A text content",
-                kind: "prose",
-                name: "text",
-                required: false,
-              },
-              {
-                concept_ref: "native.Image",
-                description: "A list of images that were extracted from the text",
-                item: {
-                  concept_ref: "native.Image",
-                  description: "An image",
-                  kind: "image",
-                  required: true,
+        gating: false,
+        item: {
+          concept_ref: "native.Page",
+          description:
+            "The content of a page of a document, comprising text and linked images and an optional page view image",
+          fields: [
+            {
+              concept_ref: "native.TextAndImages",
+              description: "The text and images content extracted from the page",
+              fields: [
+                {
+                  concept_ref: "native.Text",
+                  description: "A text content",
+                  kind: "prose",
+                  name: "text",
+                  required: false,
                 },
-                kind: "list",
-                name: "images",
-                required: false,
-              },
-              {
-                description: "The raw HTML of the fetched page, if requested",
-                kind: "text",
-                name: "raw_html",
-                required: false,
-              },
-            ],
-            kind: "object",
-            name: "text_and_images",
-            required: true,
-          },
-          {
-            concept_ref: "native.Image",
-            description: "The screenshot of the page",
-            kind: "image",
-            name: "page_view",
-            required: false,
-          },
-        ],
-        gating: true,
-        kind: "object",
+                {
+                  concept_ref: "native.Image",
+                  description: "A list of images that were extracted from the text",
+                  item: {
+                    concept_ref: "native.Image",
+                    description: "An image",
+                    kind: "image",
+                    required: true,
+                  },
+                  kind: "list",
+                  name: "images",
+                  required: false,
+                },
+                {
+                  description: "The raw HTML of the fetched page, if requested",
+                  kind: "text",
+                  name: "raw_html",
+                  required: false,
+                },
+              ],
+              kind: "object",
+              name: "text_and_images",
+              required: true,
+            },
+            {
+              concept_ref: "native.Image",
+              description: "The screenshot of the page",
+              kind: "image",
+              name: "page_view",
+              required: false,
+            },
+          ],
+          kind: "object",
+          required: true,
+        },
+        kind: "list",
         name: "job_offer_pages",
         presence: "plain",
         required: true,
@@ -1937,52 +2196,59 @@ export const INPUT_FORM_CV_BATCH_SCREENING = {
         concept_ref: "native.Page",
         description:
           "The content of a page of a document, comprising text and linked images and an optional page view image",
-        fields: [
-          {
-            concept_ref: "native.TextAndImages",
-            description: "The text and images content extracted from the page",
-            fields: [
-              {
-                concept_ref: "native.Text",
-                description: "A text content",
-                kind: "prose",
-                name: "text",
-                required: false,
-              },
-              {
-                concept_ref: "native.Image",
-                description: "A list of images that were extracted from the text",
-                item: {
-                  concept_ref: "native.Image",
-                  description: "An image",
-                  kind: "image",
-                  required: true,
+        gating: false,
+        item: {
+          concept_ref: "native.Page",
+          description:
+            "The content of a page of a document, comprising text and linked images and an optional page view image",
+          fields: [
+            {
+              concept_ref: "native.TextAndImages",
+              description: "The text and images content extracted from the page",
+              fields: [
+                {
+                  concept_ref: "native.Text",
+                  description: "A text content",
+                  kind: "prose",
+                  name: "text",
+                  required: false,
                 },
-                kind: "list",
-                name: "images",
-                required: false,
-              },
-              {
-                description: "The raw HTML of the fetched page, if requested",
-                kind: "text",
-                name: "raw_html",
-                required: false,
-              },
-            ],
-            kind: "object",
-            name: "text_and_images",
-            required: true,
-          },
-          {
-            concept_ref: "native.Image",
-            description: "The screenshot of the page",
-            kind: "image",
-            name: "page_view",
-            required: false,
-          },
-        ],
-        gating: true,
-        kind: "object",
+                {
+                  concept_ref: "native.Image",
+                  description: "A list of images that were extracted from the text",
+                  item: {
+                    concept_ref: "native.Image",
+                    description: "An image",
+                    kind: "image",
+                    required: true,
+                  },
+                  kind: "list",
+                  name: "images",
+                  required: false,
+                },
+                {
+                  description: "The raw HTML of the fetched page, if requested",
+                  kind: "text",
+                  name: "raw_html",
+                  required: false,
+                },
+              ],
+              kind: "object",
+              name: "text_and_images",
+              required: true,
+            },
+            {
+              concept_ref: "native.Image",
+              description: "The screenshot of the page",
+              kind: "image",
+              name: "page_view",
+              required: false,
+            },
+          ],
+          kind: "object",
+          required: true,
+        },
+        kind: "list",
         name: "cv_pages",
         presence: "plain",
         required: true,

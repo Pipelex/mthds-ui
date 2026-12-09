@@ -5,23 +5,25 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_SIMPLE_PARALLEL = {
-  graph_id: "35c60f24-845a-49c9-a518-2634d719d481",
-  created_at: "2026-09-27T08:49:41.636974Z",
+  graph_id: "cdf2b006-b400-496e-aeea-1dacb192cbb7",
+  created_at: "2026-12-09T21:12:55.683361Z",
   pipeline_ref: { domain: "text_analysis", main_pipe: "dual_analysis_pipeline", entrypoint: null },
   nodes: [
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:node_0",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_0",
+      path: "text_analysis.dual_analysis_pipeline",
       kind: "controller",
       pipe_code: "dual_analysis_pipeline",
       pipe_type: "PipeSequence",
       description: "Analyze text for sentiment and keywords then merge",
+      activity: null,
       domain_code: "text_analysis",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:41.636974Z",
-        ended_at: "2026-09-27T08:49:41.647960Z",
-        duration: 0.010986,
+        started_at: "2026-12-09T21:12:55.683361Z",
+        ended_at: "2026-12-09T21:12:55.699162Z",
+        duration: 0.015801,
       },
       io: {
         inputs: [
@@ -31,8 +33,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LWdTb",
-            data: { text: "sQsDIoXfsVNddavoIETT" },
+            digest: "L7qiU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -44,16 +46,15 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "GBUwP",
-            data: {
-              text: "# Text Analysis Report\n\n## Sentiment\n# sentiment: positive\n\n# confidence: 831081541658.336\n\n# explanation: lMIqXHUdCmuzdSjLjHAg.sentiment (confidence: 831081541658.336)\nlMIqXHUdCmuzdSjLjHAg\n\n## Keywords\n<keywords>\n\n • item #1:\n\n# keyword: GirGnDVfoDpMVouccXlE\n\n# relevance: -48642659.8960516\n\n • item #2:\n\n# keyword: YQcDJtYhWnESVuFPUwvI\n\n# relevance: -79116226.664259\n\n • item #3:\n\n# keyword: BfOtymzUhoqFEdYxXSIz\n\n# relevance: 479.531852466278\n\n</keywords>",
-            },
+            digest: "2NFGZ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -86,18 +87,20 @@ export const DRY_SIMPLE_PARALLEL = {
       execution_data: { step_count: 2 },
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      path: "text_analysis.dual_analysis_pipeline/step_1",
       kind: "controller",
       pipe_code: "parallel_analyze",
       pipe_type: "PipeParallel",
       description: "Run sentiment and keyword extraction in parallel",
+      activity: null,
       domain_code: "text_analysis",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:41.638103Z",
-        ended_at: "2026-09-27T08:49:41.645678Z",
-        duration: 0.007575,
+        started_at: "2026-12-09T21:12:55.685509Z",
+        ended_at: "2026-12-09T21:12:55.695626Z",
+        duration: 0.010117,
       },
       io: {
         inputs: [
@@ -107,8 +110,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LWdTb",
-            data: { text: "sQsDIoXfsVNddavoIETT" },
+            digest: "L7qiU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -120,12 +123,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LMcxS",
-            data: {
-              sentiment: "positive",
-              confidence: 831081541658.336,
-              explanation: "lMIqXHUdCmuzdSjLjHAg",
-            },
+            digest: "EC2sh",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -135,14 +134,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "8Xdsg",
-            data: {
-              items: [
-                { keyword: "GirGnDVfoDpMVouccXlE", relevance: -48642659.8960516 },
-                { keyword: "YQcDJtYhWnESVuFPUwvI", relevance: -79116226.664259 },
-                { keyword: "BfOtymzUhoqFEdYxXSIz", relevance: 479.531852466278 },
-              ],
-            },
+            digest: "MYhtQ",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -152,27 +145,15 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "XTYmd",
-            data: {
-              sentiment: {
-                sentiment: "positive",
-                confidence: 831081541658.336,
-                explanation: "lMIqXHUdCmuzdSjLjHAg",
-              },
-              keywords: {
-                items: [
-                  { keyword: "GirGnDVfoDpMVouccXlE", relevance: -48642659.8960516 },
-                  { keyword: "YQcDJtYhWnESVuFPUwvI", relevance: -79116226.664259 },
-                  { keyword: "BfOtymzUhoqFEdYxXSIz", relevance: 479.531852466278 },
-                ],
-              },
-            },
+            digest: "4iFZ8",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -209,18 +190,20 @@ export const DRY_SIMPLE_PARALLEL = {
       },
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:node_2",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_2",
+      path: "text_analysis.dual_analysis_pipeline/step_1/branch_1",
       kind: "operator",
       pipe_code: "analyze_sentiment",
       pipe_type: "PipeLLM",
       description: "Analyze sentiment of text",
+      activity: null,
       domain_code: "text_analysis",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:41.638980Z",
-        ended_at: "2026-09-27T08:49:41.642347Z",
-        duration: 0.003367,
+        started_at: "2026-12-09T21:12:55.686612Z",
+        ended_at: "2026-12-09T21:12:55.694916Z",
+        duration: 0.008304,
       },
       io: {
         inputs: [
@@ -230,8 +213,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LWdTb",
-            data: { text: "sQsDIoXfsVNddavoIETT" },
+            digest: "L7qiU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -243,18 +226,15 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LMcxS",
-            data: {
-              sentiment: "positive",
-              confidence: 831081541658.336,
-              explanation: "lMIqXHUdCmuzdSjLjHAg",
-            },
+            digest: "EC2sh",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -294,28 +274,30 @@ export const DRY_SIMPLE_PARALLEL = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Analyze the sentiment of the following text. Determine if it is positive, negative, or neutral:\n\n<text>\nsQsDIoXfsVNddavoIETT\n</text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Sentiment(StructuredContent):\n    """Sentiment analysis result"""\n    sentiment: Literal[\n        "positive",\n        "negative",\n        "neutral",\n    ]  # The detected sentiment\n    confidence: float  # Confidence score 0-1\n    explanation: str  # Why this sentiment was detected\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Analyze the sentiment of the following text. Determine if it is positive, negative, or neutral:\n\n<text>\nvVpFsxxggvrpmAnmknxX\n</text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Sentiment(StructuredContent):\n    """Sentiment analysis result"""\n    sentiment: Literal[\n        "positive",\n        "negative",\n        "neutral",\n    ]  # The detected sentiment\n    confidence: float  # Confidence score 0-1\n    explanation: str  # Why this sentiment was detected\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:node_3",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_3",
+      path: "text_analysis.dual_analysis_pipeline/step_1/branch_2",
       kind: "operator",
       pipe_code: "extract_keywords",
       pipe_type: "PipeLLM",
       description: "Extract keywords from text",
+      activity: null,
       domain_code: "text_analysis",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:41.642635Z",
-        ended_at: "2026-09-27T08:49:41.645076Z",
-        duration: 0.002441,
+        started_at: "2026-12-09T21:12:55.691248Z",
+        ended_at: "2026-12-09T21:12:55.695253Z",
+        duration: 0.004005,
       },
       io: {
         inputs: [
@@ -325,8 +307,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LWdTb",
-            data: { text: "sQsDIoXfsVNddavoIETT" },
+            digest: "L7qiU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -338,20 +320,15 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "8Xdsg",
-            data: {
-              items: [
-                { keyword: "GirGnDVfoDpMVouccXlE", relevance: -48642659.8960516 },
-                { keyword: "YQcDJtYhWnESVuFPUwvI", relevance: -79116226.664259 },
-                { keyword: "BfOtymzUhoqFEdYxXSIz", relevance: 479.531852466278 },
-              ],
-            },
+            digest: "MYhtQ",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -391,28 +368,30 @@ export const DRY_SIMPLE_PARALLEL = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: true,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Extract the most relevant keywords from the following text:\n\n<text>\nsQsDIoXfsVNddavoIETT\n</text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Keyword(StructuredContent):\n    """An extracted keyword with relevance score"""\n    keyword: str  # The keyword text\n    relevance: float  # Relevance score 0-1\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Extract the most relevant keywords from the following text:\n\n<text>\nvVpFsxxggvrpmAnmknxX\n</text>\n\n---\nThe instance we want to generate will be for the following class:\nclass text_analysis__Keyword(StructuredContent):\n    """An extracted keyword with relevance score"""\n    keyword: str  # The keyword text\n    relevance: float  # Relevance score 0-1\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_list",
       },
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:node_4",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
+      path: "text_analysis.dual_analysis_pipeline/step_2",
       kind: "operator",
       pipe_code: "merge_results",
       pipe_type: "PipeCompose",
       description: "Merge sentiment and keyword results",
+      activity: null,
       domain_code: "text_analysis",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:41.646021Z",
-        ended_at: "2026-09-27T08:49:41.647813Z",
-        duration: 0.001792,
+        started_at: "2026-12-09T21:12:55.696139Z",
+        ended_at: "2026-12-09T21:12:55.698794Z",
+        duration: 0.002655,
       },
       io: {
         inputs: [
@@ -422,12 +401,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "LMcxS",
-            data: {
-              sentiment: "positive",
-              confidence: 831081541658.336,
-              explanation: "lMIqXHUdCmuzdSjLjHAg",
-            },
+            digest: "EC2sh",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -437,14 +412,8 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "8Xdsg",
-            data: {
-              items: [
-                { keyword: "GirGnDVfoDpMVouccXlE", relevance: -48642659.8960516 },
-                { keyword: "YQcDJtYhWnESVuFPUwvI", relevance: -79116226.664259 },
-                { keyword: "BfOtymzUhoqFEdYxXSIz", relevance: 479.531852466278 },
-              ],
-            },
+            digest: "MYhtQ",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -456,16 +425,15 @@ export const DRY_SIMPLE_PARALLEL = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "GBUwP",
-            data: {
-              text: "# Text Analysis Report\n\n## Sentiment\n# sentiment: positive\n\n# confidence: 831081541658.336\n\n# explanation: lMIqXHUdCmuzdSjLjHAg.sentiment (confidence: 831081541658.336)\nlMIqXHUdCmuzdSjLjHAg\n\n## Keywords\n<keywords>\n\n • item #1:\n\n# keyword: GirGnDVfoDpMVouccXlE\n\n# relevance: -48642659.8960516\n\n • item #2:\n\n# keyword: YQcDJtYhWnESVuFPUwvI\n\n# relevance: -79116226.664259\n\n • item #3:\n\n# keyword: BfOtymzUhoqFEdYxXSIz\n\n# relevance: 479.531852466278\n\n</keywords>",
-            },
+            digest: "2NFGZ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -489,15 +457,15 @@ export const DRY_SIMPLE_PARALLEL = {
       execution_data: {
         compose_mode: "template",
         rendered_text:
-          "# Text Analysis Report\n\n## Sentiment\n# sentiment: positive\n\n# confidence: 831081541658.336\n\n# explanation: lMIqXHUdCmuzdSjLjHAg.sentiment (confidence: 831081541658.336)\nlMIqXHUdCmuzdSjLjHAg\n\n## Keywords\n<keywords>\n\n • item #1:\n\n# keyword: GirGnDVfoDpMVouccXlE\n\n# relevance: -48642659.8960516\n\n • item #2:\n\n# keyword: YQcDJtYhWnESVuFPUwvI\n\n# relevance: -79116226.664259\n\n • item #3:\n\n# keyword: BfOtymzUhoqFEdYxXSIz\n\n# relevance: 479.531852466278\n\n</keywords>",
+          "# Text Analysis Report\n\n## Sentiment\n# sentiment: negative\n\n# confidence: 70.627526822546\n\n# explanation: HoFUdybmsATFSdJRXkgC.sentiment (confidence: 70.627526822546)\nHoFUdybmsATFSdJRXkgC\n\n## Keywords\n<keywords>\n\n • item #1:\n\n# keyword: VkGdWeJjWyxEyhDJXJGK\n\n# relevance: 80.6784432695263\n\n • item #2:\n\n# keyword: QACXysbzKCAKfVdDOOXd\n\n# relevance: -93.299411419256\n\n • item #3:\n\n# keyword: CGUQPWbJRLjoxTjqdSha\n\n# relevance: -7.96224214157195\n\n</keywords>",
       },
     },
   ],
   edges: [
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:edge_0",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_0",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_0",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_0",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -506,9 +474,9 @@ export const DRY_SIMPLE_PARALLEL = {
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:edge_1",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_2",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_1",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -517,9 +485,9 @@ export const DRY_SIMPLE_PARALLEL = {
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:edge_2",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_3",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_2",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -528,9 +496,9 @@ export const DRY_SIMPLE_PARALLEL = {
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:edge_3",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_0",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_4",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:edge_3",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_0",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -539,9 +507,9 @@ export const DRY_SIMPLE_PARALLEL = {
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:asm_edge_0",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_4",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_0",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       kind: "data",
       optional: false,
       label: "sentiment",
@@ -550,9 +518,9 @@ export const DRY_SIMPLE_PARALLEL = {
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:asm_edge_1",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_4",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_1",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_4",
       kind: "data",
       optional: false,
       label: "keywords",
@@ -561,25 +529,25 @@ export const DRY_SIMPLE_PARALLEL = {
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:asm_edge_2",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_2",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_2",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_2",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       kind: "parallel_combine",
       optional: false,
       label: null,
-      source_stuff_digest: "LMcxS",
-      target_stuff_digest: "XTYmd",
+      source_stuff_digest: "EC2sh",
+      target_stuff_digest: "4iFZ8",
       meta: {},
     },
     {
-      id: "35c60f24-845a-49c9-a518-2634d719d481:asm_edge_3",
-      source: "35c60f24-845a-49c9-a518-2634d719d481:node_3",
-      target: "35c60f24-845a-49c9-a518-2634d719d481:node_1",
+      id: "cdf2b006-b400-496e-aeea-1dacb192cbb7:asm_edge_3",
+      source: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_3",
+      target: "cdf2b006-b400-496e-aeea-1dacb192cbb7:node_1",
       kind: "parallel_combine",
       optional: false,
       label: null,
-      source_stuff_digest: "8Xdsg",
-      target_stuff_digest: "XTYmd",
+      source_stuff_digest: "MYhtQ",
+      target_stuff_digest: "4iFZ8",
       meta: {},
     },
   ],
@@ -647,6 +615,9 @@ export const DRY_SIMPLE_PARALLEL = {
       code: "dual_analysis_pipeline",
       domain_code: "text_analysis",
       description: "Analyze text for sentiment and keywords then merge",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         text: {
           concept: {
@@ -658,6 +629,8 @@ export const DRY_SIMPLE_PARALLEL = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -670,6 +643,8 @@ export const DRY_SIMPLE_PARALLEL = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -692,6 +667,9 @@ export const DRY_SIMPLE_PARALLEL = {
       code: "parallel_analyze",
       domain_code: "text_analysis",
       description: "Run sentiment and keyword extraction in parallel",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         text: {
           concept: {
@@ -703,6 +681,8 @@ export const DRY_SIMPLE_PARALLEL = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -715,6 +695,8 @@ export const DRY_SIMPLE_PARALLEL = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       parallel_sub_pipes: [
         {
@@ -738,6 +720,9 @@ export const DRY_SIMPLE_PARALLEL = {
       code: "analyze_sentiment",
       domain_code: "text_analysis",
       description: "Analyze sentiment of text",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         text: {
           concept: {
@@ -749,6 +734,8 @@ export const DRY_SIMPLE_PARALLEL = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -761,6 +748,8 @@ export const DRY_SIMPLE_PARALLEL = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -786,6 +775,9 @@ export const DRY_SIMPLE_PARALLEL = {
       code: "extract_keywords",
       domain_code: "text_analysis",
       description: "Extract keywords from text",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         text: {
           concept: {
@@ -797,6 +789,8 @@ export const DRY_SIMPLE_PARALLEL = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -809,6 +803,8 @@ export const DRY_SIMPLE_PARALLEL = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -833,6 +829,9 @@ export const DRY_SIMPLE_PARALLEL = {
       code: "merge_results",
       domain_code: "text_analysis",
       description: "Merge sentiment and keyword results",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         sentiment: {
           concept: {
@@ -844,6 +843,8 @@ export const DRY_SIMPLE_PARALLEL = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         keywords: {
           concept: {
@@ -855,6 +856,8 @@ export const DRY_SIMPLE_PARALLEL = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -867,9 +870,12 @@ export const DRY_SIMPLE_PARALLEL = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       template:
         "# Text Analysis Report\n\n## Sentiment\n$sentiment.sentiment (confidence: $sentiment.confidence)\n$sentiment.explanation\n\n## Keywords\n@keywords\n",
+      template_field: "template",
       templating_style: null,
       category: "basic",
       extra_context: null,
@@ -885,8 +891,40 @@ export const DRY_SIMPLE_PARALLEL = {
       refines: "native.Text",
       json_schema: {
         description: "Combined analysis report",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "text_analysis__AnalysisReport",
         type: "object",
       },
@@ -899,8 +937,40 @@ export const DRY_SIMPLE_PARALLEL = {
       refines: null,
       json_schema: {
         description: "A text",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "TextContent",
         type: "object",
       },
@@ -946,6 +1016,11 @@ export const DRY_SIMPLE_PARALLEL = {
         title: "text_analysis__Sentiment",
         type: "object",
       },
+      fields: {
+        sentiment: {
+          choices: [{ value: "positive" }, { value: "negative" }, { value: "neutral" }],
+        },
+      },
     },
     "text_analysis.Keyword": {
       code: "Keyword",
@@ -963,6 +1038,38 @@ export const DRY_SIMPLE_PARALLEL = {
         title: "text_analysis__Keyword",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    L7qiU: { text: "vVpFsxxggvrpmAnmknxX" },
+    EC2sh: {
+      sentiment: "negative",
+      confidence: 70.627526822546,
+      explanation: "HoFUdybmsATFSdJRXkgC",
+    },
+    MYhtQ: {
+      items: [
+        { keyword: "VkGdWeJjWyxEyhDJXJGK", relevance: 80.6784432695263 },
+        { keyword: "QACXysbzKCAKfVdDOOXd", relevance: -93.299411419256 },
+        { keyword: "CGUQPWbJRLjoxTjqdSha", relevance: -7.96224214157195 },
+      ],
+    },
+    "4iFZ8": {
+      sentiment: {
+        sentiment: "negative",
+        confidence: 70.627526822546,
+        explanation: "HoFUdybmsATFSdJRXkgC",
+      },
+      keywords: {
+        items: [
+          { keyword: "VkGdWeJjWyxEyhDJXJGK", relevance: 80.6784432695263 },
+          { keyword: "QACXysbzKCAKfVdDOOXd", relevance: -93.299411419256 },
+          { keyword: "CGUQPWbJRLjoxTjqdSha", relevance: -7.96224214157195 },
+        ],
+      },
+    },
+    "2NFGZ": {
+      text: "# Text Analysis Report\n\n## Sentiment\n# sentiment: negative\n\n# confidence: 70.627526822546\n\n# explanation: HoFUdybmsATFSdJRXkgC.sentiment (confidence: 70.627526822546)\nHoFUdybmsATFSdJRXkgC\n\n## Keywords\n<keywords>\n\n • item #1:\n\n# keyword: VkGdWeJjWyxEyhDJXJGK\n\n# relevance: 80.6784432695263\n\n • item #2:\n\n# keyword: QACXysbzKCAKfVdDOOXd\n\n# relevance: -93.299411419256\n\n • item #3:\n\n# keyword: CGUQPWbJRLjoxTjqdSha\n\n# relevance: -7.96224214157195\n\n</keywords>",
     },
   },
 } as unknown as GraphSpec;

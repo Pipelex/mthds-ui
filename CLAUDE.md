@@ -36,6 +36,14 @@ src/
       graphStyles.ts              #   GRAPH_STYLES, the typed registry: name, description, capabilities, layout
       stylePipelines.ts           #   Each style's default folds, projection and frame pass
       simpleStyle.ts              #   The simple style's projection: steps, decisions, inputs, outputs
+      simple/                     #   The simple style's meaning (docs/graph-styles.md, "The meaning the simple style draws"):
+        meaning.ts                #     buildMethodMeaning: what each step, input, value and group is, each answer hinted or guessed
+        simpleMarks.ts            #     applySimpleMarks: the meaning laid onto the projected nodes as data.marks
+        vocabularies.ts           #     The words the model answers in; the standard's are tested against the schema and mthds/protocol
+        junctions.ts              #     Arrows of values that travel together meet at a junction node
+        stageBands.ts             #     The stage bands drawn under the steps, after the layout
+        sharedRuns.ts             #     Moves apart two unrelated arrows the layout routed along one line
+        flowPath.ts               #     Turns each route's sideways jogs into S-curves along the flow
       humanize.ts                 #   Identifiers → plain words
       nativeConcepts.ts           #   What the styles know of natives: the stored-value natives and their reference members (not exported)
       textMetrics.ts              #   Glyph-width table: text width and wrap estimates before render
@@ -48,13 +56,16 @@ src/
       edges/
         RoutedEdge.tsx            # An edge drawn along its layout route
       styles/
-        simple/                   # The simple style's node components and stylesheet
+        simple/                   # The simple style's node components, flowing edge, icons and stylesheet;
+                                  # fluentColorIcons.ts is written by scripts/vendor-fluent-color-icons.mjs
       viewer/
         GraphViewer.tsx           # Unified ReactFlow viewer component
         GraphErrorState.tsx       # The error state drawn in place of a graph, the boundary around the canvas, the relayout alert over it
         graphFailure.ts           # readGraphSpec, the validator's refusal as a value; the pure rules that settle an async layout
         StyleMenu.tsx             # The style menu: the toolbar's opt-in graph style menu, generic over its styles
         StyleMenu.css             # Its stylesheet, imported by the graph's React entry
+        foldViewport.ts           # Where a fold moves the view: the clicked group kept in place, the guardrails, pure
+        foldMotion.ts             # A fold's glide: its duration, its curve, the clock the view follows, the node order, pure
         StillFit.tsx              # The still presentation's viewport and height (interactive={false})
         stillViewport.ts          # Its geometry, pure: fit to width, height follows
         graphArtifacts.ts         # GraphArtifacts: the spec + its descriptors, the viewer's one `graph` prop
@@ -113,6 +124,7 @@ src/
     mergeBundles.ts               #   ParsedBundle[] → MergedMethodSet (per-domain namespaces)
     sourceOrder.ts                #   Which file of a multi-file method leads the merge (shared with hosts)
     mthdsSourcesEmbed.ts          #   The mthds-sources embed: its contract check and the serializer hosts write it with
+    meaningFacts.ts               #   The meaning facts a concept carries (hints, unit, fields), resolved through refines
     buildStaticGraphSpec.ts       #   The static walk: MergedMethodSet → GraphSpec (meta.mode "static")
 docs/
   static-graph.md                 # Static GraphSpec API, mode contract, display behavior, standalone embed
@@ -224,7 +236,7 @@ The detailed style, the default, draws these node types:
 | `NODE_TYPE_STUFF`      | `"default"`         | Data nodes (ReactFlow default node with custom label) |
 | `NODE_TYPE_CONTROLLER` | `"controllerGroup"` | Controller group nodes (custom ControllerGroupNode)   |
 
-The simple style projects the same graph into node types of its own, `NODE_TYPE_SIMPLE_STEP`, `NODE_TYPE_SIMPLE_TERMINAL`, `NODE_TYPE_SIMPLE_DECISION` and `NODE_TYPE_SIMPLE_FRAME`, joined by `EDGE_TYPE_ROUTED` edges. A new style registers its descriptor, its pipeline and its node components, each keyed by `GraphStyleId`, so it fails to compile until all three exist; `docs/graph-styles.md` says how.
+The simple style projects the same graph into node types of its own, `NODE_TYPE_SIMPLE_STEP`, `NODE_TYPE_SIMPLE_TERMINAL`, `NODE_TYPE_SIMPLE_DECISION`, `NODE_TYPE_SIMPLE_FRAME`, `NODE_TYPE_SIMPLE_JUNCTION` and `NODE_TYPE_SIMPLE_BAND`, joined by `EDGE_TYPE_SIMPLE_FLOW` edges, which draw the layout's routes as curves along the flow. A new style registers its descriptor, its pipeline and its node components, each keyed by `GraphStyleId`, so it fails to compile until all three exist; `docs/graph-styles.md` says how.
 
 ## Type System
 
@@ -343,7 +355,9 @@ In this public repository an agent does not run the whole suite locally: not `ma
 
 **NEVER hand-write or hand-edit GraphSpec JSON.** Pipeline fixtures are generated by `scripts/generate-fixtures.mjs`, which runs every `data/pipelines/pipeline_NN/bundle.mthds` through the pipelex CLI and emits the typed `_generated.*.ts` files. pipelex resolves config from the repo-local `.pipelex/` directory, which enables the three backends the corpus uses: `openai`, `mistral` for OCR extraction and `linkup` for search. A DRY run needs no key, because pipelex 0.75.0 and later boot a dry run without credentials and still load every enabled backend with its models; a LIVE run needs `OPENAI_API_KEY`, `MISTRAL_API_KEY` and `LINKUP_API_KEY` available, e.g. in `~/.pipelex/.env`.
 
-**The generator needs two executables, and they are satisfied separately.** Graph specs and inputs templates go through the pipelex CLI (`PIPELEX_BIN`); the validate-views dump (`pipe_io_contracts` and `input_form`) has no CLI surface, so it shells out to `scripts/dump_validate_views.py` through the venv interpreter (`PIPELEX_PYTHON`). Both default to `../pipelex/.venv/bin/`, so a normal sibling checkout satisfies both at once — but either can be pointed elsewhere, and a machine can have one without the other. Each mode asserts only the executable it actually invokes, up front rather than partway through: `--contracts` demands the interpreter alone, a DRY write pass demands both, `--check` demands only the CLI (it writes nothing, so it never dumps contracts), and `--from-disk` demands neither.
+**The generator needs two executables, and they are satisfied separately.** Graph specs and inputs templates go through the pipelex CLI (`PIPELEX_BIN`); the validate-views dump (`pipe_io_contracts` and `input_form`) has no CLI surface, so it shells out to `scripts/dump_validate_views.py` through the venv interpreter (`PIPELEX_PYTHON`). Both default to `../pipelex/.venv/bin/`, so a normal sibling checkout satisfies both at once — but either can be pointed elsewhere, and a machine can have one without the other. Each mode asserts only the executable it actually invokes, up front rather than partway through: `--contracts` demands the interpreter alone, a DRY write pass demands both, `--check` demands only the CLI (it writes nothing, so it never dumps contracts), and `--from-disk` demands neither. The stock pair is demanded only for what the selection sends through it: a targeted run whose bundles all print Office files runs on `PIPELEX_DOCGEN_BIN` alone, unless it re-sources the vendored corpus entries' contracts, which a full DRY or `--contracts` pass does through the stock interpreter.
+
+**A bundle that prints a Word, Excel or PowerPoint file needs the document generation plugin**, which a stock pipelex lacks: point `PIPELEX_DOCGEN_BIN` at a pipelex CLI whose environment has it (and `PIPELEX_DOCGEN_PYTHON`, which defaults to the interpreter beside it). The generator routes only those bundles there, and refuses up front, naming them, when one is selected and the variable is unset (`docs/static-graph.md`, "Fixture Catalog"). It passes `--local` to every run, so a pipelex configured for a hosted runner still runs on the machine.
 
 **`bundle.mthds`, `inputs.json` and `inputs/` are the only authored files in a pipeline directory.** Everything else there is written by the generator, from one run each per mode: the graph spec (`<mode>_run_graph_spec.json`, the contract the fixtures are built from), the standalone ReactFlow viewer (`<mode>_run_graph.html`), the Mermaid pair (`<mode>_run_mermaidflow.mmd` / `.html`), what the live run produced (`live_run_main_stuff.json`), and the offline inputs template (`inputs_template.json`). The renders are committed so a reviewer can open a pipeline's graph without a pipelex checkout — they are the same run as the spec beside them, never a separate one. A dry run's main stuff is deliberately not committed: it is the mock string `--mock-inputs` invented, so it would be diff churn carrying no information.
 

@@ -1,6 +1,6 @@
 {
-  "graph_id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e",
-  "created_at": "2026-09-29T10:59:00.242582Z",
+  "graph_id": "a5761d07-8609-422d-9571-5be16b1c9d19",
+  "created_at": "2026-12-09T21:14:13.670289Z",
   "pipeline_ref": {
     "domain": "wide_processing",
     "main_pipe": "wide_pipeline",
@@ -8,18 +8,20 @@
   },
   "nodes": [
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_0",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_0",
+      "path": "wide_processing.wide_pipeline",
       "kind": "controller",
       "pipe_code": "wide_pipeline",
       "pipe_type": "PipeSequence",
       "description": "Process data through 5 parallel paths then collect",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.242582Z",
-        "ended_at": "2026-09-29T10:59:00.257795Z",
-        "duration": 0.015213
+        "started_at": "2026-12-09T21:14:13.670289Z",
+        "ended_at": "2026-12-09T21:14:13.692860Z",
+        "duration": 0.022571
       },
       "io": {
         "inputs": [
@@ -29,10 +31,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -44,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YSdmX",
-            "data": {
-              "text": "# Collected Results\n\n## Technical:\n<alpha>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</alpha>\n## Market:\n<beta>\ntIxTFQwelkMeeEikehBe\n\nSources:\n- zbtbRmvsMCjnQgBLFiZK: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  VWckByuJjjhkgGpjEZMO\n- yauMCxPzSSrpMFziripJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  uQvmaoXfWVRWgBcaFGCS\n- IgaxBSEVOTqUHxSYzktS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  sssZJOBMwoGbhWKdiaST\n</beta>\n## Visual:\n![Infographic](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n## Risk:\n<delta>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</delta>\n## Compliance:\n<epsilon>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</epsilon>"
-            },
+            "digest": "LbBBB",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -88,18 +87,20 @@
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "path": "wide_processing.wide_pipeline/step_1",
       "kind": "controller",
       "pipe_code": "five_way_split",
       "pipe_type": "PipeParallel",
       "description": "Five parallel processing branches",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.243497Z",
-        "ended_at": "2026-09-29T10:59:00.254659Z",
-        "duration": 0.011162
+        "started_at": "2026-12-09T21:14:13.671495Z",
+        "ended_at": "2026-12-09T21:14:13.688190Z",
+        "duration": 0.016695
       },
       "io": {
         "inputs": [
@@ -109,10 +110,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -124,10 +123,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "K5pfg",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "DzRZj",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -137,36 +134,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AUBzi",
-            "data": {
-              "answer": "tIxTFQwelkMeeEikehBe",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "yVSzvEcphGgOySXXrLKy",
-                  "mime_type": "ggAduvhtFoKxvTtHkVQd",
-                  "filename": "zcXXyeMzwLJHAiAlSrQR",
-                  "title": "zbtbRmvsMCjnQgBLFiZK",
-                  "snippet": "VWckByuJjjhkgGpjEZMO"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "JWGCpHYxezgaUUNcnrkS",
-                  "mime_type": "FAVGKskuIqCzsCiANabJ",
-                  "filename": "PwFiIMscydGAzxSLkCUn",
-                  "title": "yauMCxPzSSrpMFziripJ",
-                  "snippet": "uQvmaoXfWVRWgBcaFGCS"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "BqPIXdxLWFoHThCtnboK",
-                  "mime_type": "iqDddwQxDcRuKCtnCOKB",
-                  "filename": "kxfWToYwlvhAGVecKjzN",
-                  "title": "IgaxBSEVOTqUHxSYzktS",
-                  "snippet": "sssZJOBMwoGbhWKdiaST"
-                }
-              ]
-            },
+            "digest": "PSVAo",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -176,18 +145,8 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "nYER6",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Infographic for: EJRffPsdpDRdrnOHymrO",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "KXpU7",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -197,10 +156,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SSMNi",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "dmhzS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -210,10 +167,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6mhN6",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "nGAoX",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -223,64 +178,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "ketdP",
-            "data": {
-              "alpha": {
-                "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-              },
-              "beta": {
-                "answer": "tIxTFQwelkMeeEikehBe",
-                "sources": [
-                  {
-                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "yVSzvEcphGgOySXXrLKy",
-                    "mime_type": "ggAduvhtFoKxvTtHkVQd",
-                    "filename": "zcXXyeMzwLJHAiAlSrQR",
-                    "title": "zbtbRmvsMCjnQgBLFiZK",
-                    "snippet": "VWckByuJjjhkgGpjEZMO"
-                  },
-                  {
-                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "JWGCpHYxezgaUUNcnrkS",
-                    "mime_type": "FAVGKskuIqCzsCiANabJ",
-                    "filename": "PwFiIMscydGAzxSLkCUn",
-                    "title": "yauMCxPzSSrpMFziripJ",
-                    "snippet": "uQvmaoXfWVRWgBcaFGCS"
-                  },
-                  {
-                    "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                    "public_url": "BqPIXdxLWFoHThCtnboK",
-                    "mime_type": "iqDddwQxDcRuKCtnCOKB",
-                    "filename": "kxfWToYwlvhAGVecKjzN",
-                    "title": "IgaxBSEVOTqUHxSYzktS",
-                    "snippet": "sssZJOBMwoGbhWKdiaST"
-                  }
-                ]
-              },
-              "gamma": {
-                "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-                "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-                "source_prompt": "Infographic for: EJRffPsdpDRdrnOHymrO",
-                "source_negative_prompt": null,
-                "caption": null,
-                "mime_type": "image/jpeg",
-                "width": 1024,
-                "height": 1024,
-                "filename": null
-              },
-              "delta": {
-                "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-              },
-              "epsilon": {
-                "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-              }
-            },
+            "digest": "ncop6",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -317,18 +223,20 @@
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_2",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_2",
+      "path": "wide_processing.wide_pipeline/step_1/branch_1",
       "kind": "operator",
       "pipe_code": "process_alpha",
       "pipe_type": "PipeLLM",
       "description": "Technical analysis branch",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.244652Z",
-        "ended_at": "2026-09-29T10:59:00.246006Z",
-        "duration": 0.001354
+        "started_at": "2026-12-09T21:14:13.674633Z",
+        "ended_at": "2026-12-09T21:14:13.676968Z",
+        "duration": 0.002335
       },
       "io": {
         "inputs": [
@@ -338,10 +246,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -353,16 +259,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "K5pfg",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "DzRZj",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -402,27 +307,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>",
+        "rendered_user_prompt": "Perform technical analysis:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_3",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_3",
+      "path": "wide_processing.wide_pipeline/step_1/branch_2",
       "kind": "operator",
       "pipe_code": "process_beta",
       "pipe_type": "PipeSearch",
       "description": "Market research branch",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.246208Z",
-        "ended_at": "2026-09-29T10:59:00.249921Z",
-        "duration": 0.003713
+        "started_at": "2026-12-09T21:14:13.677041Z",
+        "ended_at": "2026-12-09T21:14:13.681355Z",
+        "duration": 0.004314
       },
       "io": {
         "inputs": [
@@ -432,10 +339,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -447,42 +352,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AUBzi",
-            "data": {
-              "answer": "tIxTFQwelkMeeEikehBe",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "yVSzvEcphGgOySXXrLKy",
-                  "mime_type": "ggAduvhtFoKxvTtHkVQd",
-                  "filename": "zcXXyeMzwLJHAiAlSrQR",
-                  "title": "zbtbRmvsMCjnQgBLFiZK",
-                  "snippet": "VWckByuJjjhkgGpjEZMO"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "JWGCpHYxezgaUUNcnrkS",
-                  "mime_type": "FAVGKskuIqCzsCiANabJ",
-                  "filename": "PwFiIMscydGAzxSLkCUn",
-                  "title": "yauMCxPzSSrpMFziripJ",
-                  "snippet": "uQvmaoXfWVRWgBcaFGCS"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "BqPIXdxLWFoHThCtnboK",
-                  "mime_type": "iqDddwQxDcRuKCtnCOKB",
-                  "filename": "kxfWToYwlvhAGVecKjzN",
-                  "title": "IgaxBSEVOTqUHxSYzktS",
-                  "snippet": "sssZJOBMwoGbhWKdiaST"
-                }
-              ]
-            },
+            "digest": "PSVAo",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -504,24 +382,26 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "Market research for: EJRffPsdpDRdrnOHymrO",
+        "rendered_query": "Market research for: KSAZQOGHRSWQpbVEmIKl",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_4",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_4",
+      "path": "wide_processing.wide_pipeline/step_1/branch_3",
       "kind": "operator",
       "pipe_code": "process_gamma",
       "pipe_type": "PipeImgGen",
       "description": "Visual summary branch",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.250127Z",
-        "ended_at": "2026-09-29T10:59:00.251636Z",
-        "duration": 0.001509
+        "started_at": "2026-12-09T21:14:13.681428Z",
+        "ended_at": "2026-12-09T21:14:13.683556Z",
+        "duration": 0.002128
       },
       "io": {
         "inputs": [
@@ -531,10 +411,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -546,24 +424,15 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "nYER6",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Infographic for: EJRffPsdpDRdrnOHymrO",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "KXpU7",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -586,25 +455,27 @@
       },
       "execution_data": {
         "resolved_model": "@default-general",
-        "rendered_prompt": "Infographic for: EJRffPsdpDRdrnOHymrO",
+        "rendered_prompt": "Infographic for: KSAZQOGHRSWQpbVEmIKl",
         "rendered_negative_prompt": null,
         "aspect_ratio": "square",
         "nb_images": 1
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_5",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_5",
+      "path": "wide_processing.wide_pipeline/step_1/branch_4",
       "kind": "operator",
       "pipe_code": "process_delta",
       "pipe_type": "PipeLLM",
       "description": "Risk assessment branch",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.251935Z",
-        "ended_at": "2026-09-29T10:59:00.252931Z",
-        "duration": 0.000996
+        "started_at": "2026-12-09T21:14:13.683624Z",
+        "ended_at": "2026-12-09T21:14:13.685554Z",
+        "duration": 0.00193
       },
       "io": {
         "inputs": [
@@ -614,10 +485,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -629,16 +498,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SSMNi",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "dmhzS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -678,27 +546,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>",
+        "rendered_user_prompt": "Assess risks:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_6",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_6",
+      "path": "wide_processing.wide_pipeline/step_1/branch_5",
       "kind": "operator",
       "pipe_code": "process_epsilon",
       "pipe_type": "PipeLLM",
       "description": "Compliance check branch",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.253201Z",
-        "ended_at": "2026-09-29T10:59:00.254282Z",
-        "duration": 0.001081
+        "started_at": "2026-12-09T21:14:13.685614Z",
+        "ended_at": "2026-12-09T21:14:13.687633Z",
+        "duration": 0.002019
       },
       "io": {
         "inputs": [
@@ -708,10 +578,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "daUkW",
-            "data": {
-              "text": "EJRffPsdpDRdrnOHymrO"
-            },
+            "digest": "hdpR5",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -723,16 +591,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6mhN6",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "nGAoX",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -772,27 +639,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>",
+        "rendered_user_prompt": "Check compliance:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
+      "path": "wide_processing.wide_pipeline/step_2",
       "kind": "operator",
       "pipe_code": "collect_all",
       "pipe_type": "PipeCompose",
       "description": "Collect all parallel results",
+      "activity": null,
       "domain_code": "wide_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-29T10:59:00.255211Z",
-        "ended_at": "2026-09-29T10:59:00.257641Z",
-        "duration": 0.00243
+        "started_at": "2026-12-09T21:14:13.688845Z",
+        "ended_at": "2026-12-09T21:14:13.692518Z",
+        "duration": 0.003673
       },
       "io": {
         "inputs": [
@@ -802,10 +671,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "K5pfg",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "DzRZj",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -815,36 +682,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "AUBzi",
-            "data": {
-              "answer": "tIxTFQwelkMeeEikehBe",
-              "sources": [
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "yVSzvEcphGgOySXXrLKy",
-                  "mime_type": "ggAduvhtFoKxvTtHkVQd",
-                  "filename": "zcXXyeMzwLJHAiAlSrQR",
-                  "title": "zbtbRmvsMCjnQgBLFiZK",
-                  "snippet": "VWckByuJjjhkgGpjEZMO"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "JWGCpHYxezgaUUNcnrkS",
-                  "mime_type": "FAVGKskuIqCzsCiANabJ",
-                  "filename": "PwFiIMscydGAzxSLkCUn",
-                  "title": "yauMCxPzSSrpMFziripJ",
-                  "snippet": "uQvmaoXfWVRWgBcaFGCS"
-                },
-                {
-                  "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-                  "public_url": "BqPIXdxLWFoHThCtnboK",
-                  "mime_type": "iqDddwQxDcRuKCtnCOKB",
-                  "filename": "kxfWToYwlvhAGVecKjzN",
-                  "title": "IgaxBSEVOTqUHxSYzktS",
-                  "snippet": "sssZJOBMwoGbhWKdiaST"
-                }
-              ]
-            },
+            "digest": "PSVAo",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -854,18 +693,8 @@
             "content_type": "image/jpeg",
             "preview": null,
             "size": null,
-            "digest": "nYER6",
-            "data": {
-              "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              "source_prompt": "Infographic for: EJRffPsdpDRdrnOHymrO",
-              "source_negative_prompt": null,
-              "caption": null,
-              "mime_type": "image/jpeg",
-              "width": 1024,
-              "height": 1024,
-              "filename": null
-            },
+            "digest": "KXpU7",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -875,10 +704,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SSMNi",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "dmhzS",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -888,10 +715,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6mhN6",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    "
-            },
+            "digest": "nGAoX",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -903,16 +728,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YSdmX",
-            "data": {
-              "text": "# Collected Results\n\n## Technical:\n<alpha>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</alpha>\n## Market:\n<beta>\ntIxTFQwelkMeeEikehBe\n\nSources:\n- zbtbRmvsMCjnQgBLFiZK: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  VWckByuJjjhkgGpjEZMO\n- yauMCxPzSSrpMFziripJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  uQvmaoXfWVRWgBcaFGCS\n- IgaxBSEVOTqUHxSYzktS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  sssZJOBMwoGbhWKdiaST\n</beta>\n## Visual:\n![Infographic](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n## Risk:\n<delta>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</delta>\n## Compliance:\n<epsilon>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</epsilon>"
-            },
+            "digest": "LbBBB",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -935,15 +759,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Collected Results\n\n## Technical:\n<alpha>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</alpha>\n## Market:\n<beta>\ntIxTFQwelkMeeEikehBe\n\nSources:\n- zbtbRmvsMCjnQgBLFiZK: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  VWckByuJjjhkgGpjEZMO\n- yauMCxPzSSrpMFziripJ: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  uQvmaoXfWVRWgBcaFGCS\n- IgaxBSEVOTqUHxSYzktS: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  sssZJOBMwoGbhWKdiaST\n</beta>\n## Visual:\n![Infographic](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n## Risk:\n<delta>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</delta>\n## Compliance:\n<epsilon>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nEJRffPsdpDRdrnOHymrO\n</data>\n    \n</epsilon>"
+        "rendered_text": "# Collected Results\n\n## Technical:\n<alpha>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    \n</alpha>\n## Market:\n<beta>\nhFwAaNenwhYIuKQIYfzV\n\nSources:\n- SusCUjIAnBISeygdcqla: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  dBKCSXcmhyWMtpcUFjIK\n- IpOasDFgBsdzqsHzZeEN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OpmZZlGprtxFDKobQDSS\n- zpMnGptYjEPwaowHIxFf: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  jIbSSDUVYMymxdRYAQgS\n</beta>\n## Visual:\n![Infographic](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n## Risk:\n<delta>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    \n</delta>\n## Compliance:\n<epsilon>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    \n</epsilon>"
       }
     }
   ],
   "edges": [
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_0",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_0",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_0",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_0",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -952,9 +776,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_1",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_2",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_1",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -963,9 +787,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_2",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_3",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_2",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -974,9 +798,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_3",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_4",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_3",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -985,9 +809,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_4",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_5",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_4",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -996,9 +820,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_5",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_6",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_5",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1007,9 +831,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:edge_6",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_0",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:edge_6",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_0",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1018,9 +842,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_0",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_0",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
       "kind": "data",
       "optional": false,
       "label": "alpha",
@@ -1029,9 +853,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_1",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_1",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
       "kind": "data",
       "optional": false,
       "label": "beta",
@@ -1040,9 +864,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_2",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_2",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
       "kind": "data",
       "optional": false,
       "label": "gamma",
@@ -1051,9 +875,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_3",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_3",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
       "kind": "data",
       "optional": false,
       "label": "delta",
@@ -1062,9 +886,9 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_4",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_7",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_4",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_7",
       "kind": "data",
       "optional": false,
       "label": "epsilon",
@@ -1073,58 +897,58 @@
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_5",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_2",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_5",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_2",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "K5pfg",
-      "target_stuff_digest": "ketdP",
+      "source_stuff_digest": "DzRZj",
+      "target_stuff_digest": "ncop6",
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_6",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_3",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_6",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_3",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "AUBzi",
-      "target_stuff_digest": "ketdP",
+      "source_stuff_digest": "PSVAo",
+      "target_stuff_digest": "ncop6",
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_7",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_4",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_7",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_4",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "nYER6",
-      "target_stuff_digest": "ketdP",
+      "source_stuff_digest": "KXpU7",
+      "target_stuff_digest": "ncop6",
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_8",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_5",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_8",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_5",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "SSMNi",
-      "target_stuff_digest": "ketdP",
+      "source_stuff_digest": "dmhzS",
+      "target_stuff_digest": "ncop6",
       "meta": {}
     },
     {
-      "id": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:asm_edge_9",
-      "source": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_6",
-      "target": "0fbc5d70-f4ed-4423-9e0a-01c40bd7483e:node_1",
+      "id": "a5761d07-8609-422d-9571-5be16b1c9d19:asm_edge_9",
+      "source": "a5761d07-8609-422d-9571-5be16b1c9d19:node_6",
+      "target": "a5761d07-8609-422d-9571-5be16b1c9d19:node_1",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "6mhN6",
-      "target_stuff_digest": "ketdP",
+      "source_stuff_digest": "nGAoX",
+      "target_stuff_digest": "ncop6",
       "meta": {}
     }
   ],
@@ -1195,6 +1019,9 @@
       "code": "wide_pipeline",
       "domain_code": "wide_processing",
       "description": "Process data through 5 parallel paths then collect",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1205,7 +1032,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1217,7 +1046,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1240,6 +1071,9 @@
       "code": "five_way_split",
       "domain_code": "wide_processing",
       "description": "Five parallel processing branches",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1250,7 +1084,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1262,7 +1098,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1304,6 +1142,9 @@
       "code": "process_alpha",
       "domain_code": "wide_processing",
       "description": "Technical analysis branch",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1314,7 +1155,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1326,7 +1169,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1354,6 +1199,9 @@
       "code": "process_beta",
       "domain_code": "wide_processing",
       "description": "Market research branch",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1364,7 +1212,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1376,7 +1226,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "search_choice": null,
       "prompt_blueprint": {
@@ -1399,6 +1251,9 @@
       "code": "process_gamma",
       "domain_code": "wide_processing",
       "description": "Visual summary branch",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1409,7 +1264,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1421,7 +1278,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "img_gen_prompt_blueprint": {
         "prompt_blueprint": {
@@ -1448,6 +1307,9 @@
       "code": "process_delta",
       "domain_code": "wide_processing",
       "description": "Risk assessment branch",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1458,7 +1320,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1470,7 +1334,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1498,6 +1364,9 @@
       "code": "process_epsilon",
       "domain_code": "wide_processing",
       "description": "Compliance check branch",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1508,7 +1377,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1520,7 +1391,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1548,6 +1421,9 @@
       "code": "collect_all",
       "domain_code": "wide_processing",
       "description": "Collect all parallel results",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "alpha": {
           "concept": {
@@ -1558,7 +1434,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "beta": {
           "concept": {
@@ -1569,7 +1447,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "gamma": {
           "concept": {
@@ -1580,7 +1460,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "delta": {
           "concept": {
@@ -1591,7 +1473,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "epsilon": {
           "concept": {
@@ -1602,7 +1486,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1614,9 +1500,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Collected Results\n\n## Technical:\n@alpha\n## Market:\n@beta\n## Visual:\n![Infographic]($gamma.url)\n## Risk:\n@delta\n## Compliance:\n@epsilon\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1634,14 +1523,71 @@
         "description": "All results collected from parallel paths",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "wide_processing__CollectedResults",
         "type": "object"
       }
@@ -1656,14 +1602,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1692,14 +1695,71 @@
         "description": "Data processed through a specific pathway",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "wide_processing__ProcessedData",
         "type": "object"
       }
@@ -1943,6 +2003,114 @@
         "title": "ImageContent",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "hdpR5": {
+      "text": "KSAZQOGHRSWQpbVEmIKl"
+    },
+    "DzRZj": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    "
+    },
+    "PSVAo": {
+      "answer": "hFwAaNenwhYIuKQIYfzV",
+      "sources": [
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "QtcgzqxQVKVDThAJVSfS",
+          "mime_type": "EUKlEZtdrPTrdTGGicvs",
+          "filename": "NWbnAmkBhjmxVjixIryR",
+          "title": "SusCUjIAnBISeygdcqla",
+          "snippet": "dBKCSXcmhyWMtpcUFjIK"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "AVLdKLtliDDGspyVwHSM",
+          "mime_type": "qASqlBueoQfYQLKuhomu",
+          "filename": "NAGTCBJiUvcTPRjqcWqt",
+          "title": "IpOasDFgBsdzqsHzZeEN",
+          "snippet": "OpmZZlGprtxFDKobQDSS"
+        },
+        {
+          "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "public_url": "mzSAfpDpPyxGHUeXQqlV",
+          "mime_type": "IpcNOGcrJCwYBPjiytGk",
+          "filename": "KTOKxJxQEHSmrVmethbx",
+          "title": "zpMnGptYjEPwaowHIxFf",
+          "snippet": "jIbSSDUVYMymxdRYAQgS"
+        }
+      ]
+    },
+    "KXpU7": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "source_prompt": "Infographic for: KSAZQOGHRSWQpbVEmIKl",
+      "source_negative_prompt": null,
+      "caption": null,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "filename": null
+    },
+    "dmhzS": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    "
+    },
+    "nGAoX": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    "
+    },
+    "ncop6": {
+      "alpha": {
+        "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    "
+      },
+      "beta": {
+        "answer": "hFwAaNenwhYIuKQIYfzV",
+        "sources": [
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "QtcgzqxQVKVDThAJVSfS",
+            "mime_type": "EUKlEZtdrPTrdTGGicvs",
+            "filename": "NWbnAmkBhjmxVjixIryR",
+            "title": "SusCUjIAnBISeygdcqla",
+            "snippet": "dBKCSXcmhyWMtpcUFjIK"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "AVLdKLtliDDGspyVwHSM",
+            "mime_type": "qASqlBueoQfYQLKuhomu",
+            "filename": "NAGTCBJiUvcTPRjqcWqt",
+            "title": "IpOasDFgBsdzqsHzZeEN",
+            "snippet": "OpmZZlGprtxFDKobQDSS"
+          },
+          {
+            "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+            "public_url": "mzSAfpDpPyxGHUeXQqlV",
+            "mime_type": "IpcNOGcrJCwYBPjiytGk",
+            "filename": "KTOKxJxQEHSmrVmethbx",
+            "title": "zpMnGptYjEPwaowHIxFf",
+            "snippet": "jIbSSDUVYMymxdRYAQgS"
+          }
+        ]
+      },
+      "gamma": {
+        "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+        "public_url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+        "source_prompt": "Infographic for: KSAZQOGHRSWQpbVEmIKl",
+        "source_negative_prompt": null,
+        "caption": null,
+        "mime_type": "image/jpeg",
+        "width": 1024,
+        "height": 1024,
+        "filename": null
+      },
+      "delta": {
+        "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    "
+      },
+      "epsilon": {
+        "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    "
+      }
+    },
+    "LbBBB": {
+      "text": "# Collected Results\n\n## Technical:\n<alpha>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Perform technical analysis:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    \n</alpha>\n## Market:\n<beta>\nhFwAaNenwhYIuKQIYfzV\n\nSources:\n- SusCUjIAnBISeygdcqla: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  dBKCSXcmhyWMtpcUFjIK\n- IpOasDFgBsdzqsHzZeEN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  OpmZZlGprtxFDKobQDSS\n- zpMnGptYjEPwaowHIxFf: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  jIbSSDUVYMymxdRYAQgS\n</beta>\n## Visual:\n![Infographic](https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg)\n## Risk:\n<delta>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Assess risks:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    \n</delta>\n## Compliance:\n<epsilon>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Check compliance:\n\n<data>\nKSAZQOGHRSWQpbVEmIKl\n</data>\n    \n</epsilon>"
     }
   }
 }

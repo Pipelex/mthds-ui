@@ -5,23 +5,25 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_NESTED_SEQ_COND_SEQ = {
-  graph_id: "8f850240-d70c-4a97-93dd-c868e5292989",
-  created_at: "2026-09-27T08:50:11.900487Z",
+  graph_id: "08b8e632-a0ee-4f37-9c61-679ae301343c",
+  created_at: "2026-12-09T21:13:27.585254Z",
   pipeline_ref: { domain: "customer_support", main_pipe: "smart_responder", entrypoint: null },
   nodes: [
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_0",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_0",
+      path: "customer_support.smart_responder",
       kind: "controller",
       pipe_code: "smart_responder",
       pipe_type: "PipeSequence",
       description: "Classify request and route to appropriate response path",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.900487Z",
-        ended_at: "2026-09-27T08:50:11.912712Z",
-        duration: 0.012225,
+        started_at: "2026-12-09T21:13:27.585254Z",
+        ended_at: "2026-12-09T21:13:27.603412Z",
+        duration: 0.018158,
       },
       io: {
         inputs: [
@@ -31,8 +33,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "3TyAb",
-            data: { text: "IRyXdOIxemnJkCGSntvR" },
+            digest: "ZrkVd",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -44,16 +46,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "cRjhN",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to \n    ",
-            },
+            digest: "JQ4Gp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -86,18 +87,20 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       execution_data: { step_count: 2 },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      path: "customer_support.smart_responder/step_1",
       kind: "operator",
       pipe_code: "classify_request",
       pipe_type: "PipeLLM",
       description: "Classify the user request type",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.901727Z",
-        ended_at: "2026-09-27T08:50:11.903858Z",
-        duration: 0.002131,
+        started_at: "2026-12-09T21:13:27.586539Z",
+        ended_at: "2026-12-09T21:13:27.589771Z",
+        duration: 0.003232,
       },
       io: {
         inputs: [
@@ -107,8 +110,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "3TyAb",
-            data: { text: "IRyXdOIxemnJkCGSntvR" },
+            digest: "ZrkVd",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -120,14 +123,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -167,28 +171,30 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Classify this user request as either a text query or an image request:\n\n<request>\nIRyXdOIxemnJkCGSntvR\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass customer_support__ClassifiedRequest(StructuredContent):\n    """User request classified by type"""\n    request_text: str  # Original request\n    request_type: Literal[\n        "text_query",\n        "image_request",\n    ]  # Request type\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Classify this user request as either a text query or an image request:\n\n<request>\nxMMtNGnAUqihHsAHaiOD\n</request>\n\n---\nThe instance we want to generate will be for the following class:\nclass customer_support__ClassifiedRequest(StructuredContent):\n    """User request classified by type"""\n    request_text: str  # Original request\n    request_type: Literal[\n        "text_query",\n        "image_request",\n    ]  # Request type\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_2",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
+      path: "customer_support.smart_responder/step_2",
       kind: "controller",
       pipe_code: "route_response",
       pipe_type: "PipeCondition",
       description: "Route to text or image response path",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.903947Z",
-        ended_at: "2026-09-27T08:50:11.912580Z",
-        duration: 0.008633,
+        started_at: "2026-12-09T21:13:27.589976Z",
+        ended_at: "2026-12-09T21:13:27.603097Z",
+        duration: 0.013121,
       },
       io: {
         inputs: [
@@ -198,8 +204,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -211,16 +217,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "cRjhN",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to \n    ",
-            },
+            digest: "JQ4Gp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -253,18 +258,20 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       execution_data: { evaluated_expression: "dry_run", selected_outcome: "all_outcomes" },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_3",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
+      path: "customer_support.smart_responder/step_2/outcome_image_request",
       kind: "controller",
       pipe_code: "image_response_path",
       pipe_type: "PipeSequence",
       description: "Generate and caption an image response",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.904719Z",
-        ended_at: "2026-09-27T08:50:11.909107Z",
-        duration: 0.004388,
+        started_at: "2026-12-09T21:13:27.591187Z",
+        ended_at: "2026-12-09T21:13:27.597543Z",
+        duration: 0.006356,
       },
       io: {
         inputs: [
@@ -274,8 +281,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -287,16 +294,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "5wjUp",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a caption and explanation for this generated image, given the original request:\n\nRequest: gYTSIDqOunQVtNAEQLco\nImage: None\n    ",
-            },
+            digest: "JQ4Gp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -329,18 +335,20 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       execution_data: { step_count: 2 },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_4",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
+      path: "customer_support.smart_responder/step_2/outcome_image_request/step_1",
       kind: "operator",
       pipe_code: "generate_response_image",
       pipe_type: "PipeImgGen",
       description: "Generate an image for the response",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.905156Z",
-        ended_at: "2026-09-27T08:50:11.907013Z",
-        duration: 0.001857,
+        started_at: "2026-12-09T21:13:27.592270Z",
+        ended_at: "2026-12-09T21:13:27.594134Z",
+        duration: 0.001864,
       },
       io: {
         inputs: [
@@ -350,8 +358,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -363,25 +371,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: "image/jpeg",
             preview: null,
             size: null,
-            digest: "BREg3",
-            data: {
-              url: "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              public_url:
-                "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              source_prompt: "gYTSIDqOunQVtNAEQLco",
-              source_negative_prompt: null,
-              caption: null,
-              mime_type: "image/jpeg",
-              width: 1024,
-              height: 1024,
-              filename: null,
-            },
+            digest: "QHXMy",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -404,25 +402,27 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       },
       execution_data: {
         resolved_model: "@default-general",
-        rendered_prompt: "gYTSIDqOunQVtNAEQLco",
+        rendered_prompt: "SWKhFJRnXTaVWWcFjdVQ",
         rendered_negative_prompt: null,
         aspect_ratio: "square",
         nb_images: 1,
       },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_5",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
+      path: "customer_support.smart_responder/step_2/outcome_image_request/step_2",
       kind: "operator",
       pipe_code: "caption_response",
       pipe_type: "PipeLLM",
       description: "Add caption to generated image",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.907328Z",
-        ended_at: "2026-09-27T08:50:11.908960Z",
-        duration: 0.001632,
+        started_at: "2026-12-09T21:13:27.594442Z",
+        ended_at: "2026-12-09T21:13:27.597210Z",
+        duration: 0.002768,
       },
       io: {
         inputs: [
@@ -432,19 +432,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: "image/jpeg",
             preview: null,
             size: null,
-            digest: "BREg3",
-            data: {
-              url: "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              public_url:
-                "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
-              source_prompt: "gYTSIDqOunQVtNAEQLco",
-              source_negative_prompt: null,
-              caption: null,
-              mime_type: "image/jpeg",
-              width: 1024,
-              height: 1024,
-              filename: null,
-            },
+            digest: "QHXMy",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -454,8 +443,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -467,16 +456,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "5wjUp",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Write a caption and explanation for this generated image, given the original request:\n\nRequest: gYTSIDqOunQVtNAEQLco\nImage: None\n    ",
-            },
+            digest: "JQ4Gp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -516,28 +504,30 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          "Write a caption and explanation for this generated image, given the original request:\n\nRequest: gYTSIDqOunQVtNAEQLco\nImage: None",
+          "Write a caption and explanation for this generated image, given the original request:\n\nRequest: SWKhFJRnXTaVWWcFjdVQ\nImage: None",
         structuring_path: "text",
       },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_6",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
+      path: "customer_support.smart_responder/step_2/outcome_text_query",
       kind: "controller",
       pipe_code: "text_response_path",
       pipe_type: "PipeSequence",
       description: "Draft and polish a text response",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.909135Z",
-        ended_at: "2026-09-27T08:50:11.912440Z",
-        duration: 0.003305,
+        started_at: "2026-12-09T21:13:27.597627Z",
+        ended_at: "2026-12-09T21:13:27.602712Z",
+        duration: 0.005085,
       },
       io: {
         inputs: [
@@ -547,8 +537,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -560,16 +550,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "cRjhN",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to \n    ",
-            },
+            digest: "JQ4Gp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -602,18 +591,20 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       execution_data: { step_count: 2 },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_7",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
+      path: "customer_support.smart_responder/step_2/outcome_text_query/step_1",
       kind: "operator",
       pipe_code: "draft_text",
       pipe_type: "PipeLLM",
       description: "Draft a text response",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.909640Z",
-        ended_at: "2026-09-27T08:50:11.910885Z",
-        duration: 0.001245,
+        started_at: "2026-12-09T21:13:27.598349Z",
+        ended_at: "2026-12-09T21:13:27.600089Z",
+        duration: 0.00174,
       },
       io: {
         inputs: [
@@ -623,8 +614,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "ZMXi2",
-            data: { request_text: "gYTSIDqOunQVtNAEQLco", request_type: "image_request" },
+            digest: "hTcaU",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -636,16 +627,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "hTB45",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\ngYTSIDqOunQVtNAEQLco\n    ",
-            },
+            digest: "FoiY3",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -685,27 +675,29 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
-        rendered_user_prompt: "Draft a helpful response to this request:\n\ngYTSIDqOunQVtNAEQLco",
+        rendered_user_prompt: "Draft a helpful response to this request:\n\nSWKhFJRnXTaVWWcFjdVQ",
         structuring_path: "text",
       },
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:node_8",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_8",
+      path: "customer_support.smart_responder/step_2/outcome_text_query/step_2",
       kind: "operator",
       pipe_code: "polish_text",
       pipe_type: "PipeLLM",
       description: "Polish the draft response",
+      activity: null,
       domain_code: "customer_support",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:50:11.911185Z",
-        ended_at: "2026-09-27T08:50:11.912297Z",
-        duration: 0.001112,
+        started_at: "2026-12-09T21:13:27.600308Z",
+        ended_at: "2026-12-09T21:13:27.602390Z",
+        duration: 0.002082,
       },
       io: {
         inputs: [
@@ -715,10 +707,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "hTB45",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\ngYTSIDqOunQVtNAEQLco\n    ",
-            },
+            digest: "FoiY3",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -730,16 +720,15 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "cRjhN",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to \n    ",
-            },
+            digest: "JQ4Gp",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -779,21 +768,21 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          "Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\ngYTSIDqOunQVtNAEQLco\n    \n</draft>",
+          "Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\nSWKhFJRnXTaVWWcFjdVQ\n    \n</draft>",
         structuring_path: "text",
       },
     },
   ],
   edges: [
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_0",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_0",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_0",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_0",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -802,9 +791,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_1",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_0",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_2",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_1",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_0",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -813,9 +802,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_2",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_2",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_3",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_2",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -824,9 +813,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_3",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_3",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_4",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_3",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -835,9 +824,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_4",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_3",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_5",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_4",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       kind: "contains",
       optional: false,
       label: null,
@@ -846,9 +835,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_5",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_2",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_6",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_5",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
       kind: "contains",
       optional: false,
       label: null,
@@ -857,9 +846,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_6",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_6",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_7",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_6",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
       kind: "contains",
       optional: false,
       label: null,
@@ -868,9 +857,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:edge_7",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_6",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_8",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:edge_7",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_8",
       kind: "contains",
       optional: false,
       label: null,
@@ -879,9 +868,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_0",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_2",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_0",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_2",
       kind: "data",
       optional: false,
       label: "classified",
@@ -890,9 +879,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_1",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_3",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_1",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_3",
       kind: "data",
       optional: false,
       label: "classified",
@@ -901,9 +890,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_2",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_4",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_2",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
       kind: "data",
       optional: false,
       label: "classified",
@@ -912,9 +901,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_3",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_4",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_5",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_3",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_4",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       kind: "data",
       optional: false,
       label: "image",
@@ -923,9 +912,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_4",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_5",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_4",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_5",
       kind: "data",
       optional: false,
       label: "classified",
@@ -934,9 +923,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_5",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_6",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_5",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_6",
       kind: "data",
       optional: false,
       label: "classified",
@@ -945,9 +934,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_6",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_1",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_7",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_6",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_1",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
       kind: "data",
       optional: false,
       label: "classified",
@@ -956,9 +945,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       meta: {},
     },
     {
-      id: "8f850240-d70c-4a97-93dd-c868e5292989:asm_edge_7",
-      source: "8f850240-d70c-4a97-93dd-c868e5292989:node_7",
-      target: "8f850240-d70c-4a97-93dd-c868e5292989:node_8",
+      id: "08b8e632-a0ee-4f37-9c61-679ae301343c:asm_edge_7",
+      source: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_7",
+      target: "08b8e632-a0ee-4f37-9c61-679ae301343c:node_8",
       kind: "data",
       optional: false,
       label: "draft",
@@ -1031,6 +1020,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "smart_responder",
       domain_code: "customer_support",
       description: "Classify request and route to appropriate response path",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         request: {
           concept: {
@@ -1042,6 +1034,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1054,6 +1048,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1076,6 +1072,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "classify_request",
       domain_code: "customer_support",
       description: "Classify the user request type",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         request: {
           concept: {
@@ -1087,6 +1086,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1099,6 +1100,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1124,6 +1127,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "route_response",
       domain_code: "customer_support",
       description: "Route to text or image response path",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         classified: {
           concept: {
@@ -1135,6 +1141,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1147,13 +1155,18 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       expression: "{{ classified.request_type }}",
+      expression_field: "expression",
       outcome_map: {
         text_query: "customer_support.text_response_path",
         image_request: "customer_support.image_response_path",
       },
       default_outcome: "customer_support.text_response_path",
+      outcome_words: {},
+      default_outcome_words: null,
       add_alias_from_expression_to: null,
     },
     "customer_support.image_response_path": {
@@ -1162,6 +1175,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "image_response_path",
       domain_code: "customer_support",
       description: "Generate and caption an image response",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         classified: {
           concept: {
@@ -1173,6 +1189,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1185,6 +1203,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1207,6 +1227,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "generate_response_image",
       domain_code: "customer_support",
       description: "Generate an image for the response",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         classified: {
           concept: {
@@ -1218,6 +1241,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1230,6 +1255,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       img_gen_prompt_blueprint: {
         prompt_blueprint: {
@@ -1256,6 +1283,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "caption_response",
       domain_code: "customer_support",
       description: "Add caption to generated image",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         image: {
           concept: {
@@ -1267,6 +1297,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
         classified: {
           concept: {
@@ -1278,6 +1310,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1290,6 +1324,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1315,6 +1351,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "text_response_path",
       domain_code: "customer_support",
       description: "Draft and polish a text response",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         classified: {
           concept: {
@@ -1326,6 +1365,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1338,6 +1379,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -1360,6 +1403,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "draft_text",
       domain_code: "customer_support",
       description: "Draft a text response",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         classified: {
           concept: {
@@ -1371,6 +1417,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1383,6 +1431,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1407,6 +1457,9 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       code: "polish_text",
       domain_code: "customer_support",
       description: "Polish the draft response",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         draft: {
           concept: {
@@ -1418,6 +1471,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1430,6 +1485,8 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1459,8 +1516,40 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       refines: "native.Text",
       json_schema: {
         description: "Final delivered response",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "customer_support__Response",
         type: "object",
       },
@@ -1473,8 +1562,40 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       refines: null,
       json_schema: {
         description: "A text",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "TextContent",
         type: "object",
       },
@@ -1500,6 +1621,7 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
         title: "customer_support__ClassifiedRequest",
         type: "object",
       },
+      fields: { request_type: { choices: [{ value: "text_query" }, { value: "image_request" }] } },
     },
     "native.Image": {
       code: "Image",
@@ -1577,11 +1699,65 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
       refines: "native.Text",
       json_schema: {
         description: "A draft response to the user",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "customer_support__DraftResponse",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    ZrkVd: { text: "xMMtNGnAUqihHsAHaiOD" },
+    hTcaU: { request_text: "SWKhFJRnXTaVWWcFjdVQ", request_type: "text_query" },
+    QHXMy: {
+      url: "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      public_url:
+        "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      source_prompt: "SWKhFJRnXTaVWWcFjdVQ",
+      source_negative_prompt: null,
+      caption: null,
+      mime_type: "image/jpeg",
+      width: 1024,
+      height: 1024,
+      filename: null,
+    },
+    FoiY3: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this request:\n\nSWKhFJRnXTaVWWcFjdVQ\n    ",
+    },
+    JQ4Gp: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Polish and improve this draft response for clarity and helpfulness:\n\n<draft>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Draft a helpful response to this\n    ",
     },
   },
 } as unknown as GraphSpec;

@@ -9,10 +9,10 @@
 // domain explicitly. Anything unresolved becomes a best-effort stub — this
 // module never throws on content.
 
-import type { ConceptInfo, PresenceMarker, StuffSpecInfo } from "@graph/types";
+import type { ConceptInfo, PresenceMarker, StuffSpecInfo, ValueHints } from "@graph/types";
 
 import type { StructureField } from "./types";
-import { isPlainObject } from "./types";
+import { isPlainObject, readHints } from "./types";
 
 export const NATIVE_DOMAIN = "native";
 
@@ -284,6 +284,8 @@ export interface InputSlotParts {
   missingConcept: boolean;
   /** Keys of an expanded slot table this version of the standard does not define. */
   unknownKeys: string[];
+  /** The slot's hints table as written, a meaning fact the GraphSpec carries; null when it has none. */
+  hints: ValueHints | null;
 }
 
 /** A concept code as the standard pins it: `[A-Z][a-zA-Z0-9]*`. */
@@ -333,23 +335,22 @@ export function unquotedDottedInputNames(name: string, raw: unknown): string[] |
 /**
  * Read one `inputs` value, whichever form authored it.
  *
- * `hints` is parsed as a known key and then dropped: intent hints are
- * presentational, and the standard routes them to renderers through the
- * input-form descriptor, not the GraphSpec (see `docs/static-graph.md`).
- * Their shape is not checked here for the same reason — a malformed `hints`
- * table is content this module never reads, so it is the validator's to
- * report, not the renderer's. An unknown key is different: it may well be
- * where a future standard puts something that changes the slot, so it is
- * named rather than passed over.
+ * `hints` is kept as written, the meaning fact the GraphSpec carries on the
+ * slot (`docs/static-graph.md`, "Meaning facts"); its words are not judged
+ * here, since a hint changes no verdict and a malformed one is the
+ * validator's to report. An unknown key is different: it may well be where a
+ * future standard puts something that changes the slot, so it is named
+ * rather than passed over.
  */
 export function parseInputSlot(raw: unknown): InputSlotParts {
   if (!isPlainObject(raw)) {
-    return { ref: parseConceptRef(raw), missingConcept: false, unknownKeys: [] };
+    return { ref: parseConceptRef(raw), missingConcept: false, unknownKeys: [], hints: null };
   }
   return {
     ref: parseConceptRef(raw.concept),
     missingConcept: raw.concept === undefined,
     unknownKeys: Object.keys(raw).filter((key) => !INPUT_SLOT_KEYS.has(key)),
+    hints: readHints(raw.hints),
   };
 }
 
@@ -465,10 +466,8 @@ export function resolveInputSlot(
   currentDomain: string,
   localConcepts: Record<string, ConceptInfo>,
 ): ResolvedInputSlot {
-  const { ref, missingConcept, unknownKeys } = parseInputSlot(raw);
-  return {
-    spec: ref === null ? null : stuffSpecFromParts(ref, currentDomain, localConcepts),
-    missingConcept,
-    unknownKeys,
-  };
+  const { ref, missingConcept, unknownKeys, hints } = parseInputSlot(raw);
+  const spec = ref === null ? null : stuffSpecFromParts(ref, currentDomain, localConcepts);
+  if (spec !== null && hints !== null) spec.hints = hints;
+  return { spec, missingConcept, unknownKeys };
 }

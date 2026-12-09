@@ -1,0 +1,591 @@
+// ─── The simple style's marks: meaning laid onto the projected graph ────────
+// The projection (`simpleStyle.ts`) decides what is drawn; this pass reads the
+// meaning model (`meaning.ts`) and says how: each node's marks under
+// `data.marks`, its title and the size that follows, the subject's thread on
+// the arrows, tones on a decision's arrows, plumbing shrunk to a dot. Pure and
+// React-free, like every style pass.
+
+import type { ChoiceOptionWords, GraphEdge, GraphNode, GraphSpec, OutcomeTone } from "@graph/types";
+import {
+  BINDING_STEP_TYPE,
+  isOutcomeTone,
+  NODE_TYPE_SIMPLE_DECISION,
+  NODE_TYPE_SIMPLE_STEP,
+  NODE_TYPE_SIMPLE_TERMINAL,
+  isStuffNodeId,
+  stuffDigestFromId,
+} from "@graph/types";
+
+import type {
+  InputRole,
+  InputWeight,
+  MethodMeaning,
+  StepMeaning,
+  ValueStanding,
+  VerdictMeaning,
+} from "./meaning";
+import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabularies";
+import { hasIntentIcon } from "./vocabularies";
+import { authorSpellings, ownEntry, spellAsAuthor } from "./meaning";
+import type { MetricFact } from "./meaning";
+import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
+import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
+import {
+  simpleDecisionSize,
+  simpleEdgeLabelSize,
+  simpleStepSize,
+  simpleTerminalSize,
+  simpleTitleFit,
+} from "@graph/styles/simpleStyle";
+
+/** What the simple node components draw on a step, beyond the simple payload. */
+export interface SimpleStepMarks {
+  kind: "step";
+  stage: PipeStage | null;
+  task: PipeTask | null;
+  focus: PipeFocus;
+  stakes: PipeStakes | null;
+  callsModel: boolean;
+  onThread: boolean;
+  verdict: VerdictMeaning | null;
+  metrics: MetricFact[];
+  evidence: string[];
+  /** The words at the foot beside the metric and evidence icons, when there are any. */
+  metricWords: string | null;
+  evidenceWords: string | null;
+  /** Whether the metric and evidence marks take a row each, their words being too long for one. */
+  footSplit: boolean;
+  /** For a folded group: whether a step inside it thinks, so it takes the AI step's look. */
+  thinksInside: boolean;
+  fileOut: FileFormat | null;
+  /** Plumbing, drawn as a small dot on the arrow (`support` steps). */
+  dot: boolean;
+}
+
+export interface SimpleTerminalMarks {
+  kind: "terminal";
+  role: InputRole | null;
+  weight: InputWeight | null;
+  intent: string | null;
+  fileFormats: FileFormat[] | null;
+  isFile: boolean;
+  onThread: boolean;
+  standing: ValueStanding | null;
+}
+
+export interface SimpleDecisionMarks {
+  kind: "decision";
+  stage: PipeStage | null;
+  onThread: boolean;
+  routesOnVerdict: boolean;
+  /** Whether the diamond holds the question the condition asks, rather than its title. */
+  asks: boolean;
+}
+
+export type SimpleMarks = SimpleStepMarks | SimpleTerminalMarks | SimpleDecisionMarks;
+
+/** A node's marks, when the simple style laid them. */
+export function marksOf(data: Record<string, unknown>): SimpleMarks | undefined {
+  return data.marks as SimpleMarks | undefined;
+}
+
+/** The size of a plumbing dot with its short label. */
+export const DOT_SIZE = { width: 196, height: 30 };
+
+const THREAD_STROKE = "var(--simple-thread)";
+
+const TONE_STROKE: Record<OutcomeTone, string> = {
+  positive: "var(--simple-tone-positive)",
+  caution: "var(--simple-tone-caution)",
+  negative: "var(--simple-tone-negative)",
+  neutral: "var(--simple-tone-neutral)",
+};
+
+function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): SimpleStepMarks {
+  return {
+    kind: "step",
+    stage: step.stage.value,
+    task: step.task.value,
+    focus: step.focus.value,
+    stakes: step.stakes.value,
+    // The AI mark tells something only where some steps call a model and others do not.
+    callsModel: step.callsModel && !everyStepCallsModel,
+    onThread: step.onThread,
+    // A verdict a condition routes on is drawn by the condition, as its answers.
+    verdict: step.verdictRouted ? null : step.verdict,
+    metrics: step.metrics,
+    evidence: step.evidence,
+    metricWords: metricWords(step.metrics),
+    evidenceWords: evidenceWords(step.evidence),
+    footSplit: false,
+    thinksInside: step.isGroup && step.thinksInside,
+    fileOut: step.fileOut,
+    dot: step.stage.value === "support" && !step.isGroup,
+  };
+}
+
+/** A metric says its name; several say how many. */
+function metricWords(metrics: readonly MetricFact[]): string | null {
+  if (metrics.length === 0) return null;
+  if (metrics.length > 1) return `${metrics.length} metrics`;
+  const [metric] = metrics;
+  return metric.scale
+    ? `${fieldWords(metric.field)} ${scaleWords(metric.scale)}`
+    : fieldWords(metric.field);
+}
+
+/** A rating's scale in words: "/10" from 0 or 1, else its range. */
+function scaleWords(scale: { min: number; max: number }): string {
+  return scale.min === 0 || scale.min === 1 ? `/${scale.max}` : `${scale.min}–${scale.max}`;
+}
+
+/** One piece of evidence says what it is; several say "evidence". */
+function evidenceWords(evidence: readonly string[]): string | null {
+  if (evidence.length === 0) return null;
+  return evidence.length === 1 ? fieldWords(evidence[0]) : "evidence";
+}
+
+/** A field's name in words, as the foot and its tooltips show it. */
+export function fieldWords(field: string): string {
+  return field.replaceAll("_", " ");
+}
+
+/**
+ * The meaning a drawn step box speaks with. A batch drawn as one step, folded
+ * or as the single step of its branch marked "for each", is worded by the
+ * batch's own `activity` when the author wrote one, which words the whole
+ * batch (MTHDS, "What a Run Shows"), and otherwise by the inner step's words;
+ * the other marks are the inner step's.
+ */
+function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
+  const step = meaning.steps[id];
+  if (!step) return null;
+  if (step.pipeType !== "PipeBatch") {
+    const parent = spec.edges.find(
+      (edge) => edge.kind === "contains" && edge.target === id,
+    )?.source;
+    const batch = parent ? meaning.steps[parent] : undefined;
+    return batch?.pipeType === "PipeBatch" && batch.title.source === "activity"
+      ? { ...step, title: batch.title }
+      : step;
+  }
+  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
+  const inner = branch ? meaning.steps[branch] : undefined;
+  // A batch with no activity already carries its branch's title (`buildMethodMeaning`).
+  return inner && !inner.isGroup ? { ...inner, nodeId: id, title: step.title } : step;
+}
+
+/**
+ * Lay the meaning onto a projection. Mutates nothing it receives: returns new
+ * nodes and edges.
+ */
+export function applySimpleMarks(args: {
+  graphspec: GraphSpec;
+  meaning: MethodMeaning;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}): { nodes: GraphNode[]; edges: GraphEdge[]; absorbed: ReadonlyMap<string, string> } {
+  const { graphspec, meaning } = args;
+  const spellings = authorSpellings(graphspec);
+  const spell = (text: string) => spellAsAuthor(text, spellings);
+  const inputByDigest = new Map(meaning.inputs.map((input) => [input.digest, input]));
+  const onThreadById = new Map<string, boolean>();
+  // Read off every working step of the method, not the drawn ones, so folding
+  // a group never makes the sparkles come and go.
+  const workingSteps = Object.values(meaning.steps).filter(
+    (step) => !step.isGroup && step.pipeType !== "PipeCondition" && step.stage.value !== "support",
+  );
+  const everyStepCallsModel =
+    workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
+
+  const nodes = args.nodes.map((node): GraphNode => {
+    const data = { ...node.data };
+    const simple = data.simple;
+    if (node.type === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
+      const step = speakingStep(meaning, graphspec, node.id);
+      if (!step) return node;
+      // A dot is plumbing only: a step that failed, repeats or holds steps keeps its card,
+      // since the card is what carries the status, the "for each" and the open button.
+      const plumbing =
+        simple.status !== "failed" &&
+        simple.forEach === undefined &&
+        simple.innerStepCount === undefined;
+      const stepped = stepMarks(step, everyStepCallsModel);
+      const marks = { ...stepped, dot: stepped.dot && plumbing };
+      // A binding step is named after its field, and a step with no words of its
+      // own after its code, both by the projection; the meaning model has nothing better.
+      const title = spell(
+        step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
+          ? simple.title
+          : step.title.text,
+      );
+      data.marks = marks;
+      data.labelText = title;
+      data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
+      if (!marks.dot) {
+        const size = stepLayoutSize(
+          title,
+          marks,
+          simple.forEach !== undefined,
+          simple.innerStepCount,
+        );
+        marks.footSplit = size.footSplit;
+        data.layoutSize = { width: size.width, height: size.height };
+      } else data.layoutSize = { ...DOT_SIZE };
+      onThreadById.set(node.id, marks.onThread);
+      return { ...node, data };
+    }
+    if (node.type === NODE_TYPE_SIMPLE_DECISION) {
+      const step = meaning.steps[node.id];
+      if (!step) return node;
+      data.marks = {
+        kind: "decision",
+        stage: step.stage.value,
+        onThread: step.onThread,
+        routesOnVerdict: step.routesOnVerdict !== null,
+        asks: step.question !== null,
+      } satisfies SimpleDecisionMarks;
+      if (simple?.kind === "decision") {
+        // The diamond asks the condition's question; its title, which names
+        // what the branches do as a whole, stays in the detail panel.
+        const text = spell(step.question ?? step.title.text);
+        data.simple = { ...simple, title: text };
+        data.labelText = text;
+        data.layoutSize = simpleDecisionSize(text);
+      }
+      onThreadById.set(node.id, step.onThread);
+      return { ...node, data };
+    }
+    if (node.type === NODE_TYPE_SIMPLE_TERMINAL && isStuffNodeId(node.id)) {
+      const digest = stuffDigestFromId(node.id);
+      const value = meaning.values[digest];
+      const input = inputByDigest.get(digest);
+      const marks: SimpleTerminalMarks = {
+        kind: "terminal",
+        role: input?.role.value ?? null,
+        weight: input?.weight ?? null,
+        intent: value?.intent ?? input?.intent ?? null,
+        fileFormats: value?.fileFormats ?? input?.fileFormats ?? null,
+        isFile: value?.isFile ?? false,
+        onThread: meaning.thread.has(digest),
+        standing: value?.standing.value ?? null,
+      };
+      data.marks = marks;
+      if (simple && (simple.kind === "input" || simple.kind === "output")) {
+        const title = spell(simple.title);
+        data.simple = { ...simple, title };
+        data.labelText = title;
+        data.layoutSize = terminalLayoutSize(title, simple.subtitle !== undefined, marks);
+      }
+      onThreadById.set(node.id, marks.onThread);
+      return { ...node, data };
+    }
+    if (simple?.kind === "frame") {
+      const title = spell(simple.title);
+      data.simple = { ...simple, title };
+      data.labelText = title;
+      return { ...node, data };
+    }
+    return node;
+  });
+
+  // A layout step that only lays out what the step before it wrote is drawn
+  // as part of that step, which shows the file (`laidOutBy` in the meaning model).
+  const drawnIds = new Set(nodes.map((node) => node.id));
+  const absorbed = new Map<string, string>();
+  for (const node of nodes) {
+    const writer = node.type === NODE_TYPE_SIMPLE_STEP ? meaning.steps[node.id]?.laysOut : null;
+    // Only when every arrow into the layout step comes from its writer, and
+    // not when the pair is a group's whole content: that group, folded, is the
+    // merged step, and opened, it shows the two.
+    const fed = args.edges.filter((edge) => edge.target === node.id);
+    const inPairGroup = meaning.steps[node.id]?.pairGroup != null;
+    if (
+      writer &&
+      !inPairGroup &&
+      drawnIds.has(writer) &&
+      fed.every((edge) => edge.source === writer)
+    ) {
+      absorbed.set(node.id, writer);
+    }
+  }
+
+  const decisionIds = new Set(
+    nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),
+  );
+  // A decision's arrow answers its question, labelled with the verdict's
+  // option, once per branch: a branch with several first steps gets one label,
+  // on its first arrow. A branch is known by the outcomes it is taken on, never
+  // by its label, which two branches' options could share.
+  const labelled = new Set<string>();
+  const kept = args.edges.flatMap((edge): GraphEdge[] => {
+    if (absorbed.get(edge.target) === edge.source) return [];
+    const source = absorbed.get(edge.source);
+    return [source ? { ...edge, source } : edge];
+  });
+  const edges = kept.map((edge): GraphEdge => {
+    const next: GraphEdge = { ...edge };
+    if (decisionIds.has(edge.source)) {
+      const answer = answerLabel(meaning, edge);
+      if (answer !== null && edge.label !== undefined) {
+        next.label = answer;
+        next.labelSize = simpleEdgeLabelSize(answer);
+      }
+      const key = `${edge.source}\u0000${branchKey(edge) ?? `label:${String(next.label)}`}`;
+      if (next.label !== undefined && labelled.has(key)) {
+        delete next.label;
+        delete next.labelSize;
+        delete next.labelStyle;
+        delete next.labelBgStyle;
+        delete next.labelBgPadding;
+        delete next.labelBgBorderRadius;
+      } else if (next.label !== undefined) {
+        labelled.add(key);
+      }
+    }
+    // The pulse runs where the eye should follow: a decision's branches and the subject's thread.
+    if (decisionIds.has(edge.source)) next.flowPulse = true;
+    const tone = decisionIds.has(edge.source) ? arrowTone(meaning, edge) : null;
+    if (tone) {
+      const stroke = TONE_STROKE[tone];
+      next.style = { ...edge.style, stroke, strokeWidth: 2 };
+      next.markerEnd =
+        typeof edge.markerEnd === "object" ? { ...edge.markerEnd, color: stroke } : edge.markerEnd;
+      if (next.labelStyle) next.labelStyle = { ...next.labelStyle, fill: stroke };
+      return next;
+    }
+    // On the thread when it carries a value derived from the subject: its ends
+    // being on the thread is not enough, since a folded group on the thread can
+    // also hand out a value an unrelated inner step wrote.
+    const carries = edge.carries ?? [];
+    const threaded =
+      carries.length > 0
+        ? carries.some((digest) => meaning.thread.has(digest))
+        : onThreadById.get(edge.source) === true && onThreadById.get(edge.target) === true;
+    if (threaded) {
+      next.style = { ...edge.style, stroke: THREAD_STROKE, strokeWidth: 2.25 };
+      next.markerEnd =
+        typeof edge.markerEnd === "object"
+          ? { ...edge.markerEnd, color: THREAD_STROKE }
+          : edge.markerEnd;
+      next.flowPulse = true;
+    }
+    return next;
+  });
+  return { nodes: nodes.filter((node) => !absorbed.has(node.id)), edges, absorbed };
+}
+
+/**
+ * The branch a decision's arrow is taken on, as a key: its outcomes, in a
+ * stable order, the default outcome included; null for an arrow that names none.
+ */
+function branchKey(edge: GraphEdge): string | null {
+  const outcomes = edge.outcomes ?? [];
+  if (outcomes.length === 0) return null;
+  // The default outcome is the empty key, and every named one starts with `=`.
+  return outcomes
+    .map((key) => (key === null ? "" : `=${key}`))
+    .sort()
+    .join("\u0000");
+}
+
+/**
+ * The words a decision's arrow answers its question with: the verdict
+ * option it is taken on, when the condition routes on a verdict and every
+ * outcome the arrow carries is one option; null otherwise. The detail panel
+ * reads it too, so an arrow whose label went to another arrow of its branch
+ * still says its outcome.
+ */
+export function answerLabel(
+  meaning: MethodMeaning,
+  edge: Pick<GraphEdge, "source" | "outcomes">,
+): string | null {
+  const decision = meaning.steps[edge.source];
+  const keys = edge.outcomes ?? [];
+  if (!decision?.question || keys.length === 0) return null;
+  const labels = keys.map((key) => {
+    const option = key === null ? undefined : ownEntry(decision.answers, key);
+    return option ? (option.label ?? sentenceCase(humanizeIdentifier(option.value))) : null;
+  });
+  return labels.every((label) => label !== null) ? [...new Set(labels)].join(" or ") : null;
+}
+
+/**
+ * The tone a decision's arrow is taken in, when all its outcomes share one: an
+ * outcome's own words, else the verdict option it is taken on; the default
+ * outcome (a `null` key) by its own words.
+ */
+function arrowTone(meaning: MethodMeaning, edge: GraphEdge): OutcomeTone | null {
+  const decision = meaning.steps[edge.source];
+  const keys = edge.outcomes ?? [];
+  if (!decision || keys.length === 0) return null;
+  const tones = keys.map((key) =>
+    key === null
+      ? (decision.defaultOutcome?.tone ?? null)
+      : (ownEntry(decision.outcomes, key)?.tone ?? ownEntry(decision.answers, key)?.tone ?? null),
+  );
+  const first = tones[0];
+  return isOutcomeTone(first) && tones.every((tone) => tone === first) ? first : null;
+}
+
+// ─── Icon sizes ─────────────────────────────────────────────────────────────
+
+/**
+ * Every icon's size on the cards, in pixels, in one place, read by
+ * `SimpleNodes.tsx`. The layout reserves the rows they sit in
+ * (`stepLayoutSize` and `terminalLayoutSize` below, `STEP_HEADER_HEIGHT` in
+ * `simpleStyle.ts`), so a size changed here changes there too.
+ */
+export const ICON_PX = {
+  /** A step's task or category icon, and the marks beside it in the header. */
+  header: 18,
+  /** The run status mark: a full-colour tick, cross, arrow or clock. */
+  status: 18,
+  /** The metric and evidence icons along a step's foot. */
+  foot: 16,
+  /** The file a step produces, at the foot's right. */
+  stepFile: 28,
+  /** An input or output's file badges, and its intent icon. */
+  terminalFile: 28,
+  terminalIntent: 24,
+  /** The same on the method's subject and its final output. */
+  primaryFile: 34,
+  primaryIntent: 28,
+} as const;
+
+/** A row of measures below a step's title: the gap above it and its line. */
+const MARK_ROW_PX = 22;
+/** The gap above a foot row, which `MARK_ROW_PX` includes. */
+const ROW_GAP_PX = 6;
+/** The open button's row, which `simpleStepSize` reserves for a folded step. */
+const OPEN_ROW_PX = 22;
+/** How much wider a key step's box is than its title's fit. */
+const KEY_EXTRA_WIDTH = 40;
+/** A step's padding across, and the widest border it may take (a key step's). */
+const STEP_INSET_PX = 12;
+const KEY_BORDER_PX = 2.5;
+/** How much wider bold type runs than the regular weight the glyph table measures. */
+const BOLD_WIDTH_FACTOR = 1.08;
+/** A verdict chip: its font size, its padding and border across, and the gap between chips. */
+const CHIP_FONT_PX = 10.5;
+const CHIP_INSET_PX = 16;
+const CHIP_GAP_PX = 4;
+
+/** The foot's type size, and the gap between its marks and after each mark's icon. */
+const FOOT_FONT_PX = 11;
+const FOOT_GAP_PX = 8;
+const FOOT_ICON_GAP_PX = 4;
+
+/** A foot mark's width: its icon, the gap after it, its words. */
+function footMarkWidth(words: string): number {
+  return ICON_PX.foot + FOOT_ICON_GAP_PX + textWidthPx(words, FOOT_FONT_PX);
+}
+
+/**
+ * Whether the metric and evidence marks, side by side with the file a step
+ * produces, overflow the foot: then each takes its own row, and the file the
+ * second, rather than either name being cut short.
+ */
+function footSplits(marks: SimpleStepMarks, innerWidth: number, folded: boolean): boolean {
+  if (marks.metricWords === null || marks.evidenceWords === null) return false;
+  const file = marks.fileOut && !folded ? (ICON_PX.stepFile * 28) / 32 + FOOT_GAP_PX : 0;
+  const both =
+    footMarkWidth(marks.metricWords) + FOOT_GAP_PX + footMarkWidth(marks.evidenceWords) + file;
+  return both > innerWidth;
+}
+
+/**
+ * The rows a verdict's chips take in a width, as the browser's flex wrap lays
+ * them out, each chip sized by its label: a chip wider than the row is capped
+ * to it (`.simple-verdict-chip`'s `max-width`) and its label wraps, taking a
+ * row for each of its lines.
+ */
+export function chipRows(options: readonly ChoiceOptionWords[], innerWidth: number): number {
+  let rows = 0;
+  let used = 0;
+  for (const option of options) {
+    const words = option.label ?? option.value.replaceAll("_", " ");
+    const chip = textWidthPx(words, CHIP_FONT_PX) * BOLD_WIDTH_FACTOR + CHIP_INSET_PX;
+    if (chip > innerWidth) {
+      // On rows of its own, its label wrapped to the row's width.
+      rows += Math.ceil((chip - CHIP_INSET_PX) / (innerWidth - CHIP_INSET_PX));
+      used = 0;
+    } else if (used > 0 && used + CHIP_GAP_PX + chip <= innerWidth) {
+      used += CHIP_GAP_PX + chip;
+    } else {
+      rows += 1;
+      used = chip;
+    }
+  }
+  return Math.max(rows, 1);
+}
+
+function stepLayoutSize(
+  title: string,
+  marks: SimpleStepMarks,
+  forEach: boolean,
+  innerStepCount: number | undefined,
+): { width: number; height: number; footSplit: boolean } {
+  const key = marks.focus === "key";
+  // A key step's title is bold and its box wider; the fit is the simple one's, so
+  // the width grows rather than the title shrinking.
+  const base = simpleStepSize(title, { forEach, innerSteps: innerStepCount !== undefined });
+  const width = key ? base.width + KEY_EXTRA_WIDTH : base.width;
+  let height = base.height + (key ? 8 : 0);
+  if (key) {
+    // The wider box takes the title on fewer lines, even in bold: the height
+    // the narrow box's lines reserved and the wide one does not need goes.
+    const { fit, wrap } = simpleTitleFit(title);
+    const wide = estimateWrap(
+      title,
+      (width - 2 * (STEP_INSET_PX + KEY_BORDER_PX)) / BOLD_WIDTH_FACTOR,
+      fit.fontPx,
+      fit.maxLines,
+    );
+    height -= Math.max(0, wrap.drawnLines - Math.max(1, wide.drawnLines)) * fit.lineHeightPx;
+  }
+  const options = marks.verdict?.options ?? [];
+  if (options.length > 0) {
+    const inner = width - 2 * (STEP_INSET_PX + KEY_BORDER_PX);
+    height += chipRows(options, inner) * (MARK_ROW_PX + 2);
+  }
+  const measures = marks.metrics.length > 0 || marks.evidence.length > 0;
+  if (measures) height += MARK_ROW_PX;
+  const footSplit = footSplits(
+    marks,
+    width - 2 * (STEP_INSET_PX + KEY_BORDER_PX),
+    innerStepCount !== undefined,
+  );
+  if (footSplit) height += MARK_ROW_PX;
+  if (marks.fileOut) {
+    // The file sits on the open button's row when the step holds others, and
+    // on the measures' row otherwise: the row grows to the badge's height.
+    if (innerStepCount !== undefined) height += Math.max(0, ICON_PX.stepFile - OPEN_ROW_PX);
+    else if (measures) height += ICON_PX.stepFile - (MARK_ROW_PX - ROW_GAP_PX);
+    else height += ROW_GAP_PX + ICON_PX.stepFile;
+  }
+  return { width, height, footSplit };
+}
+
+/** The gap under a terminal's icon row. */
+const ICON_ROW_GAP_PX = 4;
+
+function terminalLayoutSize(
+  title: string,
+  hasSubtitle: boolean,
+  marks: SimpleTerminalMarks,
+): { width: number; height: number } {
+  const base = simpleTerminalSize(title, hasSubtitle);
+  const iconPx = marks.weight === "primary" ? ICON_PX.primaryFile : ICON_PX.terminalFile;
+  const icons = marks.fileFormats || hasIntentIcon(marks.intent) ? iconPx + ICON_ROW_GAP_PX : 0;
+  if (marks.weight === "primary") {
+    return { width: base.width + 40, height: base.height + 18 + icons };
+  }
+  if (marks.weight === "secondary") {
+    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
+  }
+  if (marks.weight === "background") {
+    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
+  }
+  return { width: base.width + (marks.isFile ? 20 : 0), height: base.height + icons };
+}

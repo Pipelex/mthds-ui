@@ -84,6 +84,11 @@
  *    broken (the nested layout alone failing, so each candidate is the one its
  *    layout depends on), and with `tw-animate-css` dropped from the host (the
  *    enter and exit animation utilities missing, under every layout).
+ * 7. The third-party notices ship. `dist/` carries the Fluent colour icons
+ *    copied from Microsoft's MIT-licensed set, whose licence asks that its
+ *    copyright and permission notice travel with every copy, so `NOTICE`,
+ *    which holds that text, is in `package.json` `files` and must reach the
+ *    installed package.
  *
  * Node cannot execute these entries directly (they import `.css`), so entry
  * loading is checked through `import.meta.resolve`, which walks the real export
@@ -427,6 +432,16 @@ try {
     "it is a dependency, not a peer the host has to satisfy",
     manifest.dependencies?.["@pipelex/mthds-form"] !== undefined &&
       manifest.peerDependencies?.["@pipelex/mthds-form"] === undefined,
+  );
+
+  process.stdout.write("\nThe third-party notices ship with the code they cover\n");
+  const noticeFile = path.join(installed, "NOTICE");
+  const notice = existsSync(noticeFile) ? readFileSync(noticeFile, "utf8") : "";
+  check("NOTICE is in the installed package", notice !== "");
+  check(
+    "it carries the Fluent icons' MIT copyright and permission notice",
+    notice.includes("Copyright (c) 2020 Microsoft Corporation") &&
+      notice.includes("Permission is hereby granted, free of charge"),
   );
 
   process.stdout.write("\nEvery declared export points at a real file\n");

@@ -1,0 +1,38 @@
+{
+  "screenshot": {
+    "concept": "bug_report_triage.AppScreenshot",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "report": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "stack_trace": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "ticket_id": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "docs_page": {
+    "concept": "bug_report_triage.DocsPage",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "reply_language": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  }
+}

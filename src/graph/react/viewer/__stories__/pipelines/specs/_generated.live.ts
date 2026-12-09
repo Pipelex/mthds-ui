@@ -68,3 +68,13 @@ export { LIVE_AVAILABILITY_ROUTING } from "./_generated/live/pipeline_33";
 export { LIVE_ALL_NATIVE_CONCEPTS } from "./_generated/live/pipeline_34";
 
 export { LIVE_DOOR_NOTICE } from "./_generated/live/pipeline_35";
+
+export { LIVE_CLAIM_TRIAGE } from "./_generated/live/pipeline_36";
+
+export { LIVE_CANDIDATE_SHORTLIST } from "./_generated/live/pipeline_37";
+
+export { LIVE_NDA_REDLINE } from "./_generated/live/pipeline_38";
+
+export { LIVE_QUARTERLY_REVIEW_DECK } from "./_generated/live/pipeline_39";
+
+export { LIVE_BUG_REPORT_TRIAGE } from "./_generated/live/pipeline_40";

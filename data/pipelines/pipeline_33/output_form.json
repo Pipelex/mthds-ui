@@ -32,7 +32,22 @@
     "field": {
       "concept_ref": "native.YesNo",
       "description": "The answer to a yes/no question",
-      "kind": "boolean",
+      "fields": [
+        {
+          "description": "Whether the answer is yes (true) or no (false).",
+          "kind": "boolean",
+          "name": "yes_no",
+          "required": true
+        },
+        {
+          "description": "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+          "integer": false,
+          "kind": "number",
+          "name": "probability",
+          "required": false
+        }
+      ],
+      "kind": "object",
       "name": "output",
       "required": true
     }

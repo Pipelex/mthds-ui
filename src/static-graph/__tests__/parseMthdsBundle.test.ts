@@ -119,6 +119,23 @@ only_tables = { type = "text", description = "Only tables", choices = [{ value =
     expect(properties.only_tables).toMatchObject({ enum: ["a", "b"] });
   });
 
+  it("leaves a field's choices absent when it states none that are well formed", () => {
+    // A member is absent when the method states nothing, never empty.
+    const { bundle: sparse } = parseMthdsBundle(`
+domain = "d"
+[concept.Card]
+description = "A card"
+[concept.Card.structure]
+none      = { type = "text", description = "No options", choices = [], hints = { part = "detail" } }
+malformed = { type = "text", description = "Bad options", choices = [3, { label = "No value" }], hints = { part = "detail" } }
+kept      = { type = "text", description = "One good option", choices = [3, "ok"] }
+`);
+    const fields = sparse.concepts.Card.fields ?? {};
+    expect(fields.none).toEqual({ hints: { part: "detail" } });
+    expect(fields.malformed).toEqual({ hints: { part: "detail" } });
+    expect(fields.kept).toEqual({ choices: [{ value: "ok" }] });
+  });
+
   it("qualifies refines refs like the runtime registry", () => {
     expect(bundle.concepts.Report.refines).toBe("native.Text");
   });
