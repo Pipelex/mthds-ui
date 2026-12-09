@@ -6,6 +6,10 @@
 
 - **`styleMenu` in the standalone viewer's `pipelex-config`**: a page that embeds the standalone viewer offers the toolbar's style menu by setting `styleMenu` in its config, `true` for every style or a list of style ids for those, as `GraphViewer`'s `styleMenu` prop takes; leaving it out, `null` or `false` offers none, and any other value, a list naming an unknown style included, shows the error screen. See [docs/static-graph.md](docs/static-graph.md#drawing-a-method-in-a-standalone-page).
 
+### Changed
+
+- **`@xyflow/react` 12.5.0 or later**: the fit padding that leaves room for the toolbar gives each side its own padding, in pixels on the toolbar's side, which ReactFlow reads only from 12.5.0, so the dependency's range is raised from `^12` to `^12.5.0`. A host pinning an older 12.x moves up.
+
 ### Fixed
 
 - **The standalone viewer reads its config before it first draws**: the standalone viewer used to render once with an empty config and read the page's `pipelex-config` a moment later, so a page could open left to right, with controllers hidden and every group expanded, whatever its `direction`, `showControllers` and `foldMode` said, whenever that first render was committed first. It now reads every embed when the document has loaded and renders once, from the page's config.
