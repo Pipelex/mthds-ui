@@ -4,7 +4,7 @@
 
 ### Added
 
-- **`pictureOrigins` keeps a third party's picture a link**: `RunPanel`'s `env.pictureOrigins` and `MethodForm`'s `pictureOrigins`, a `PictureOrigins` from `@pipelex/mthds-ui/form/react`, name the web origins, beside the page's own, that a file field paints a picture from, `[]` for the page's own alone; an image input's address, or a document's that names a picture, on any other origin is never loaded and shows as a link, so a host whose Content-Security-Policy holds `img-src` to its own origin gets no broken picture and no violation report. Left unset, every address is painted as before. See [docs/run-form-panel.md](docs/run-form-panel.md).
+- **`pictureOrigins` keeps a third party's picture a link**: `RunPanel`'s `env.pictureOrigins` and `MethodForm`'s `pictureOrigins`, a `PictureOrigins` from `@pipelex/mthds-ui/form/react`, name the web origins, beside the page's own, that a file field paints a picture from, `[]` for the page's own alone; an image input's address, or a document's that names a picture, on any other origin is never loaded and shows as a link, so a host whose Content-Security-Policy holds `img-src` to its own origin gets no broken picture and no violation report from a form's file field; a result view is not governed by it. Left unset, every address is painted as before. See [docs/run-form-panel.md](docs/run-form-panel.md).
 - **An `app` list of files takes an address**: where the host offers the link on the item's kind, "Paste a link instead" under the list's drop area opens an input and an "Add link" button, and each address added becomes a file of the list. A host supplying a complete `FieldStrings` adds `openLink`, `listUrlAria` and `addLink`.
 
 ### Changed
