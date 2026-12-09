@@ -68,6 +68,9 @@ export function toAppNodes(nodes: GraphNode[]): AppNode[] {
       parentId: n.parentId,
       extent: n.extent,
       selected: n.selected,
+      ...(n.zIndex !== undefined ? { zIndex: n.zIndex } : {}),
+      ...(n.selectable !== undefined ? { selectable: n.selectable } : {}),
+      ...(n.draggable !== undefined ? { draggable: n.draggable } : {}),
       ...(width !== undefined ? { width } : {}),
       ...(height !== undefined ? { height } : {}),
     };
@@ -97,11 +100,20 @@ export function toAppEdges(edges: GraphEdge[]): AppEdge[] {
     labelBgBorderRadius: e.labelBgBorderRadius,
     style: e.style as CSSProperties | undefined,
     markerEnd: e.markerEnd as EdgeMarkerType | undefined,
-    ...(e.route ? { data: { route: e.route } satisfies RoutedEdgeData } : {}),
+    ...(e.route || e.flowPulse
+      ? {
+          data: {
+            ...(e.route ? { route: e.route } : {}),
+            ...(e.flowPulse ? { flowPulse: true } : {}),
+          } satisfies RoutedEdgeData,
+        }
+      : {}),
   }));
 }
 
 /** What a routed edge carries in its ReactFlow `data`. */
 export interface RoutedEdgeData extends Record<string, unknown> {
   route?: EdgeRoute;
+  /** `GraphEdge.flowPulse`: a pulse travels along the arrow. */
+  flowPulse?: boolean;
 }

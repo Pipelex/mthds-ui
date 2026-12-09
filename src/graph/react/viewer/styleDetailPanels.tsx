@@ -90,6 +90,8 @@ export interface StyleDrawing {
   edges: readonly GraphEdge[];
   valueFlows: ReadonlyMap<string, SimpleValueFlow>;
   runs: ReadonlyMap<string, readonly string[]>;
+  /** The runs of the steps each drawn node is drawn with besides its own. */
+  absorbedRuns: ReadonlyMap<string, readonly string[]>;
   frameContents: Readonly<Record<string, readonly string[]>>;
 }
 
@@ -304,6 +306,7 @@ function SimpleStylePanel(props: StyleDetailPanelProps): React.ReactNode {
         edges: drawing.edges,
         valueFlows: drawing.valueFlows,
         runs: drawing.runs,
+        absorbedRuns: drawing.absorbedRuns,
         frameContents: drawing.frameContents,
       },
       target,

@@ -14,13 +14,74 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -63,13 +124,74 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -84,13 +206,75 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
         description: "A JSON object",
         properties: {
           json_obj: {
-            additionalProperties: true,
+            anyOf: [
+              {
+                additionalProperties: true,
+                type: "object",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The JSON object",
             title: "Json Obj",
-            type: "object",
+          },
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored JSON object: application/json",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The length of the stored JSON object's serialized form, in bytes as stored",
+            title: "Size",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["json_obj"],
         title: "native.JSON",
         type: "object",
       },
@@ -106,13 +290,74 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -247,13 +492,74 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
           TextContent: {
             description: "A text",
             properties: {
+              mime_type: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+              size: {
+                anyOf: [
+                  {
+                    type: "integer",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
               text: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
                 description: "The text",
                 title: "Text",
-                type: "string",
+              },
+              url: {
+                anyOf: [
+                  {
+                    type: "string",
+                  },
+                  {
+                    type: "null",
+                  },
+                ],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
               },
             },
-            required: ["text"],
             title: "TextContent",
             type: "object",
           },
@@ -317,13 +623,74 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -351,12 +718,73 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
             title: "Css Class",
           },
           inner_html: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
             description: "The inner HTML of the content",
             title: "Inner Html",
-            type: "string",
+          },
+          mime_type: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The MIME type of the stored inner HTML: text/html",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The first few hundred characters of the stored inner HTML, always its true start",
+            title: "Preview",
+          },
+          size: {
+            anyOf: [
+              {
+                type: "integer",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description: "The length of the stored inner HTML, in bytes as stored",
+            title: "Size",
+          },
+          url: {
+            anyOf: [
+              {
+                type: "string",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The URL of the stored inner HTML: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
           },
         },
-        required: ["inner_html"],
         title: "native.Html",
         type: "object",
       },
@@ -372,13 +800,74 @@ export const CONTRACTS_ALL_NATIVE_CONCEPTS = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },

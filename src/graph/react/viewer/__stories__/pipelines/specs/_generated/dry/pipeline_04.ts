@@ -5,41 +5,36 @@
 import type { GraphSpec } from "@graph/types";
 
 export const DRY_LONG_SEQUENCE = {
-  graph_id: "c7a776a0-33b2-45af-9e90-ee2137776849",
-  created_at: "2026-09-27T08:49:36.524770Z",
+  graph_id: "0a1f05b2-2413-4f3a-bba0-9df23179394d",
+  created_at: "2026-12-09T21:12:50.588327Z",
   pipeline_ref: { domain: "data_pipeline", main_pipe: "ingest_pipeline", entrypoint: null },
   nodes: [
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      path: "data_pipeline.ingest_pipeline",
       kind: "controller",
       pipe_code: "ingest_pipeline",
       pipe_type: "PipeSequence",
       description: "Full document ingestion pipeline",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.524770Z",
-        ended_at: "2026-09-27T08:49:36.539170Z",
-        duration: 0.0144,
+        started_at: "2026-12-09T21:12:50.588327Z",
+        ended_at: "2026-12-09T21:12:50.612875Z",
+        duration: 0.024548,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "tSYsLxIYSSdsWRPQOvaw",
+            content_type: "uAlahAgtksnTiafAEeIN",
             preview: null,
             size: null,
-            digest: "7v4KJ",
-            data: {
-              url: "TeXfvQdOCRXGEyCEAfSU",
-              public_url: "TdVFYCcvoQDPzNuvNTuQ",
-              mime_type: "tSYsLxIYSSdsWRPQOvaw",
-              filename: "qNCtwgqlNrJgKIwloBgY",
-              title: "OelAyGMQoaMTXtrfDkYZ",
-              snippet: "CrahGWlHyjvfEpFyrmsW",
-            },
+            digest: "C3T5k",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -51,16 +46,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "k8zny",
-            data: {
-              text: 'DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Validate the following vector index for completeness and quality. Report any issues:\n\n<index>\n{\n    "aNcBxkeqWRdecSuciQRQ": "95d4033"\n}\n</index>\n    ',
-            },
+            digest: "5xjq5",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -93,36 +87,31 @@ export const DRY_LONG_SEQUENCE = {
       execution_data: { step_count: 6 },
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_1",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_1",
+      path: "data_pipeline.ingest_pipeline/step_1",
       kind: "operator",
       pipe_code: "extract_raw",
       pipe_type: "PipeExtract",
       description: "Extract raw content from document",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.525947Z",
-        ended_at: "2026-09-27T08:49:36.529017Z",
-        duration: 0.00307,
+        started_at: "2026-12-09T21:12:50.589522Z",
+        ended_at: "2026-12-09T21:12:50.593365Z",
+        duration: 0.003843,
       },
       io: {
         inputs: [
           {
             name: "document",
             concept: "Document",
-            content_type: "tSYsLxIYSSdsWRPQOvaw",
+            content_type: "uAlahAgtksnTiafAEeIN",
             preview: null,
             size: null,
-            digest: "7v4KJ",
-            data: {
-              url: "TeXfvQdOCRXGEyCEAfSU",
-              public_url: "TdVFYCcvoQDPzNuvNTuQ",
-              mime_type: "tSYsLxIYSSdsWRPQOvaw",
-              filename: "qNCtwgqlNrJgKIwloBgY",
-              title: "OelAyGMQoaMTXtrfDkYZ",
-              snippet: "CrahGWlHyjvfEpFyrmsW",
-            },
+            digest: "C3T5k",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -134,49 +123,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "MJRjP",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "DTZLy",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -198,25 +153,27 @@ export const DRY_LONG_SEQUENCE = {
         subtree_by_model: [],
       },
       execution_data: {
-        resolved_model: "azure-document-intelligence",
+        resolved_model: "~document-extractor",
         document_stuff_name: "document",
         should_caption_images: false,
         should_include_page_views: false,
       },
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_2",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_2",
+      path: "data_pipeline.ingest_pipeline/step_2",
       kind: "operator",
       pipe_code: "clean_text",
       pipe_type: "PipeLLM",
       description: "Clean and normalize extracted text",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.529322Z",
-        ended_at: "2026-09-27T08:49:36.531820Z",
-        duration: 0.002498,
+        started_at: "2026-12-09T21:12:50.593653Z",
+        ended_at: "2026-12-09T21:12:50.597749Z",
+        duration: 0.004096,
       },
       io: {
         inputs: [
@@ -226,43 +183,8 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "MJRjP",
-            data: {
-              items: [
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-                {
-                  text_and_images: {
-                    text: { text: "DRY RUN: OCR text" },
-                    images: [],
-                    raw_html: null,
-                  },
-                  page_view: null,
-                },
-              ],
-            },
+            digest: "DTZLy",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -274,16 +196,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "jyxaU",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean and normalize the following text. Remove headers, footers, page numbers, and artifacts:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n    ",
-            },
+            digest: "HSzYQ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -323,8 +244,8 @@ export const DRY_LONG_SEQUENCE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
@@ -333,18 +254,20 @@ export const DRY_LONG_SEQUENCE = {
       },
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_3",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_3",
+      path: "data_pipeline.ingest_pipeline/step_3",
       kind: "operator",
       pipe_code: "chunk_text",
       pipe_type: "PipeLLM",
       description: "Split text into semantic chunks",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.532053Z",
-        ended_at: "2026-09-27T08:49:36.534056Z",
-        duration: 0.002003,
+        started_at: "2026-12-09T21:12:50.597999Z",
+        ended_at: "2026-12-09T21:12:50.602018Z",
+        duration: 0.004019,
       },
       io: {
         inputs: [
@@ -354,10 +277,8 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "jyxaU",
-            data: {
-              text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean and normalize the following text. Remove headers, footers, page numbers, and artifacts:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n    ",
-            },
+            digest: "HSzYQ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -369,20 +290,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "6JCLY",
-            data: {
-              items: [
-                { text: "RqCnJEXwWHmbAQNqfYco" },
-                { text: "EKOIGTqjTnGDbWacHbvx" },
-                { text: "VRLAGagOmgCoAjdAybbE" },
-              ],
-            },
+            digest: "EXULr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -422,28 +338,30 @@ export const DRY_LONG_SEQUENCE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: true,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Split the following text into semantic chunks. Each chunk should be a self-contained paragraph or section:\n\n<clean_text>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean and normalize the following text. Remove headers, footers, page numbers, and artifacts:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n    \n</clean_text>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_pipeline__TextChunk(TextContent):\n    """A segment of text split for processing"""\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Split the following text into semantic chunks. Each chunk should be a self-contained paragraph or section:\n\n<clean_text>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean and normalize the following text. Remove headers, footers, page numbers, and artifacts:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n    \n</clean_text>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_pipeline__TextChunk(TextContent):\n    """A segment of text split for processing"""\n    text: str  # The text\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_list",
       },
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_4",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_4",
+      path: "data_pipeline.ingest_pipeline/step_4",
       kind: "operator",
       pipe_code: "embed_chunks",
       pipe_type: "PipeLLM",
       description: "Generate embeddings for text chunks",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.534275Z",
-        ended_at: "2026-09-27T08:49:36.535930Z",
-        duration: 0.001655,
+        started_at: "2026-12-09T21:12:50.602266Z",
+        ended_at: "2026-12-09T21:12:50.606128Z",
+        duration: 0.003862,
       },
       io: {
         inputs: [
@@ -453,14 +371,8 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "6JCLY",
-            data: {
-              items: [
-                { text: "RqCnJEXwWHmbAQNqfYco" },
-                { text: "EKOIGTqjTnGDbWacHbvx" },
-                { text: "VRLAGagOmgCoAjdAybbE" },
-              ],
-            },
+            digest: "EXULr",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -472,20 +384,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FU3Qf",
-            data: {
-              items: [
-                { text: "rzofTzWzeTgLjESFCCAR" },
-                { text: "sFiwysjGqxCbFAfZrjhM" },
-                { text: "ODCSysQoJDeocKGdtCWT" },
-              ],
-            },
+            digest: "6hjHT",
+            data: null,
             multiplicity: true,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -525,28 +432,30 @@ export const DRY_LONG_SEQUENCE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: true,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Generate a semantic summary for each text chunk that captures its meaning:\n\n<chunks>\n\n • item #1:\n\nRqCnJEXwWHmbAQNqfYco\n\n • item #2:\n\nEKOIGTqjTnGDbWacHbvx\n\n • item #3:\n\nVRLAGagOmgCoAjdAybbE\n\n</chunks>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_pipeline__Embedding(TextContent):\n    """Vector embedding of text"""\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Generate a semantic summary for each text chunk that captures its meaning:\n\n<chunks>\n\n • item #1:\n\nOrAULtSXnFRZNjmENYzY\n\n • item #2:\n\nMrYKCPLVRwYdfcJFVsMg\n\n • item #3:\n\nJwnCsuiPkPDcFASIbxnj\n\n</chunks>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_pipeline__Embedding(TextContent):\n    """Vector embedding of text"""\n    text: str  # The text\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_list",
       },
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_5",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_5",
+      path: "data_pipeline.ingest_pipeline/step_5",
       kind: "operator",
       pipe_code: "build_index",
       pipe_type: "PipeLLM",
       description: "Build vector index from embeddings",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.536141Z",
-        ended_at: "2026-09-27T08:49:36.537814Z",
-        duration: 0.001673,
+        started_at: "2026-12-09T21:12:50.606386Z",
+        ended_at: "2026-12-09T21:12:50.610378Z",
+        duration: 0.003992,
       },
       io: {
         inputs: [
@@ -556,14 +465,8 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "FU3Qf",
-            data: {
-              items: [
-                { text: "rzofTzWzeTgLjESFCCAR" },
-                { text: "sFiwysjGqxCbFAfZrjhM" },
-                { text: "ODCSysQoJDeocKGdtCWT" },
-              ],
-            },
+            digest: "6hjHT",
+            data: null,
             multiplicity: true,
             extra: {},
           },
@@ -575,14 +478,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "n22Sz",
-            data: { json_obj: { aNcBxkeqWRdecSuciQRQ: "95d4033" } },
+            digest: "kquFZ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -622,28 +526,30 @@ export const DRY_LONG_SEQUENCE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Organize the following embeddings into a structured index with categories and cross-references:\n\n<embeddings>\n\n • item #1:\n\nrzofTzWzeTgLjESFCCAR\n\n • item #2:\n\nsFiwysjGqxCbFAfZrjhM\n\n • item #3:\n\nODCSysQoJDeocKGdtCWT\n\n</embeddings>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_pipeline__VectorIndex(JSONContent):\n    """An indexed collection of vectors"""\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
+          'Organize the following embeddings into a structured index with categories and cross-references:\n\n<embeddings>\n\n • item #1:\n\nNrgJtarTTPXkgJdcPlqB\n\n • item #2:\n\nYPmMgAnfFQJVBLyMinDM\n\n • item #3:\n\ngCGWQENBLnrMOiHysonH\n\n</embeddings>\n\n---\nThe instance we want to generate will be for the following class:\nclass data_pipeline__VectorIndex(JSONContent):\n    """An indexed collection of vectors"""\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.',
         structuring_path: "object_direct",
       },
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:node_6",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_6",
+      path: "data_pipeline.ingest_pipeline/step_6",
       kind: "operator",
       pipe_code: "validate_index",
       pipe_type: "PipeLLM",
       description: "Validate the quality of the built index",
+      activity: null,
       domain_code: "data_pipeline",
       status: "succeeded",
       skip_reason: null,
       timing: {
-        started_at: "2026-09-27T08:49:36.538037Z",
-        ended_at: "2026-09-27T08:49:36.539022Z",
-        duration: 0.000985,
+        started_at: "2026-12-09T21:12:50.610598Z",
+        ended_at: "2026-12-09T21:12:50.612548Z",
+        duration: 0.00195,
       },
       io: {
         inputs: [
@@ -653,8 +559,8 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "n22Sz",
-            data: { json_obj: { aNcBxkeqWRdecSuciQRQ: "95d4033" } },
+            digest: "kquFZ",
+            data: null,
             multiplicity: null,
             extra: {},
           },
@@ -666,16 +572,15 @@ export const DRY_LONG_SEQUENCE = {
             content_type: null,
             preview: null,
             size: null,
-            digest: "k8zny",
-            data: {
-              text: 'DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Validate the following vector index for completeness and quality. Report any issues:\n\n<index>\n{\n    "aNcBxkeqWRdecSuciQRQ": "95d4033"\n}\n</index>\n    ',
-            },
+            digest: "5xjq5",
+            data: null,
             multiplicity: null,
             extra: {},
           },
         ],
       },
       error: null,
+      error_stack: null,
       tags: {},
       metrics: {},
       usage: {
@@ -715,21 +620,21 @@ export const DRY_LONG_SEQUENCE = {
         ],
       },
       execution_data: {
-        resolved_model: "claude-4.6-sonnet",
-        resolved_model_for_object: "claude-4.6-sonnet",
+        resolved_model: "gpt-5.6-terra",
+        resolved_model_for_object: "gpt-5.6-terra",
         is_multiple_output: false,
         rendered_system_prompt: null,
         rendered_user_prompt:
-          'Validate the following vector index for completeness and quality. Report any issues:\n\n<index>\n{\n    "aNcBxkeqWRdecSuciQRQ": "95d4033"\n}\n</index>',
+          'Validate the following vector index for completeness and quality. Report any issues:\n\n<index>\n{\n    "XnBSEkAAfKlUOkkEzOGl": "cc4c49d2b4"\n}\n</index>',
         structuring_path: "text",
       },
     },
   ],
   edges: [
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:edge_0",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_1",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:edge_0",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_1",
       kind: "contains",
       optional: false,
       label: null,
@@ -738,9 +643,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:edge_1",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_2",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:edge_1",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_2",
       kind: "contains",
       optional: false,
       label: null,
@@ -749,9 +654,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:edge_2",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_3",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:edge_2",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_3",
       kind: "contains",
       optional: false,
       label: null,
@@ -760,9 +665,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:edge_3",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_4",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:edge_3",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_4",
       kind: "contains",
       optional: false,
       label: null,
@@ -771,9 +676,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:edge_4",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_5",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:edge_4",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_5",
       kind: "contains",
       optional: false,
       label: null,
@@ -782,9 +687,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:edge_5",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_0",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_6",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:edge_5",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_0",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_6",
       kind: "contains",
       optional: false,
       label: null,
@@ -793,9 +698,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:asm_edge_0",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_1",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_2",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:asm_edge_0",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_1",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_2",
       kind: "data",
       optional: false,
       label: "pages",
@@ -804,9 +709,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:asm_edge_1",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_2",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_3",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:asm_edge_1",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_2",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_3",
       kind: "data",
       optional: false,
       label: "clean_text",
@@ -815,9 +720,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:asm_edge_2",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_3",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_4",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:asm_edge_2",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_3",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_4",
       kind: "data",
       optional: false,
       label: "chunks",
@@ -826,9 +731,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:asm_edge_3",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_4",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_5",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:asm_edge_3",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_4",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_5",
       kind: "data",
       optional: false,
       label: "embeddings",
@@ -837,9 +742,9 @@ export const DRY_LONG_SEQUENCE = {
       meta: {},
     },
     {
-      id: "c7a776a0-33b2-45af-9e90-ee2137776849:asm_edge_4",
-      source: "c7a776a0-33b2-45af-9e90-ee2137776849:node_5",
-      target: "c7a776a0-33b2-45af-9e90-ee2137776849:node_6",
+      id: "0a1f05b2-2413-4f3a-bba0-9df23179394d:asm_edge_4",
+      source: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_5",
+      target: "0a1f05b2-2413-4f3a-bba0-9df23179394d:node_6",
       kind: "data",
       optional: false,
       label: "index",
@@ -912,6 +817,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "ingest_pipeline",
       domain_code: "data_pipeline",
       description: "Full document ingestion pipeline",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -923,6 +831,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -935,6 +845,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       sequential_sub_pipes: [
         {
@@ -981,6 +893,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "extract_raw",
       domain_code: "data_pipeline",
       description: "Extract raw content from document",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         document: {
           concept: {
@@ -992,6 +907,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1005,6 +922,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       extract_choice: null,
       should_caption_images: false,
@@ -1022,6 +941,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "clean_text",
       domain_code: "data_pipeline",
       description: "Clean and normalize extracted text",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         pages: {
           concept: {
@@ -1034,6 +956,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1046,6 +970,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1071,6 +997,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "chunk_text",
       domain_code: "data_pipeline",
       description: "Split text into semantic chunks",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         clean_text: {
           concept: {
@@ -1082,6 +1011,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1094,6 +1025,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1119,6 +1052,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "embed_chunks",
       domain_code: "data_pipeline",
       description: "Generate embeddings for text chunks",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         chunks: {
           concept: {
@@ -1130,6 +1066,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1142,6 +1080,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: true,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1167,6 +1107,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "build_index",
       domain_code: "data_pipeline",
       description: "Build vector index from embeddings",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         embeddings: {
           concept: {
@@ -1178,6 +1121,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: true,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1190,6 +1135,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1215,6 +1162,9 @@ export const DRY_LONG_SEQUENCE = {
       code: "validate_index",
       domain_code: "data_pipeline",
       description: "Validate the quality of the built index",
+      activity: null,
+      output_filename: null,
+      result_line: null,
       inputs: {
         index: {
           concept: {
@@ -1226,6 +1176,8 @@ export const DRY_LONG_SEQUENCE = {
           },
           multiplicity: null,
           presence: "plain",
+          contract_facts: {},
+          choice_values: null,
         },
       },
       output: {
@@ -1238,6 +1190,8 @@ export const DRY_LONG_SEQUENCE = {
         },
         multiplicity: null,
         presence: "plain",
+        contract_facts: {},
+        choice_values: null,
       },
       llm_prompt_spec: {
         system_prompt_blueprint: null,
@@ -1267,8 +1221,40 @@ export const DRY_LONG_SEQUENCE = {
       refines: "native.Text",
       json_schema: {
         description: "Report validating the index quality",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "data_pipeline__ValidationReport",
         type: "object",
       },
@@ -1421,8 +1407,40 @@ export const DRY_LONG_SEQUENCE = {
           },
           TextContent: {
             description: "A text",
-            properties: { text: { description: "The text", title: "Text", type: "string" } },
-            required: ["text"],
+            properties: {
+              text: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The text",
+                title: "Text",
+              },
+              url: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                title: "Url",
+              },
+              size: {
+                anyOf: [{ type: "integer" }, { type: "null" }],
+                default: null,
+                description: "The length of the stored text, in bytes as stored",
+                title: "Size",
+              },
+              mime_type: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description: "The MIME type of the stored text: text/plain or text/markdown",
+                title: "Mime Type",
+              },
+              preview: {
+                anyOf: [{ type: "string" }, { type: "null" }],
+                default: null,
+                description:
+                  "The first few hundred characters of the stored text, always its true start",
+                title: "Preview",
+              },
+            },
             title: "TextContent",
             type: "object",
           },
@@ -1453,8 +1471,40 @@ export const DRY_LONG_SEQUENCE = {
       refines: "native.Text",
       json_schema: {
         description: "Text that has been cleaned and normalized",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "data_pipeline__CleanText",
         type: "object",
       },
@@ -1467,8 +1517,40 @@ export const DRY_LONG_SEQUENCE = {
       refines: "native.Text",
       json_schema: {
         description: "A segment of text split for processing",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "data_pipeline__TextChunk",
         type: "object",
       },
@@ -1481,8 +1563,40 @@ export const DRY_LONG_SEQUENCE = {
       refines: "native.Text",
       json_schema: {
         description: "Vector embedding of text",
-        properties: { text: { description: "The text", title: "Text", type: "string" } },
-        required: ["text"],
+        properties: {
+          text: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The text",
+            title: "Text",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description: "The length of the stored text, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored text: text/plain or text/markdown",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored text, always its true start",
+            title: "Preview",
+          },
+        },
         title: "data_pipeline__Embedding",
         type: "object",
       },
@@ -1497,16 +1611,93 @@ export const DRY_LONG_SEQUENCE = {
         description: "An indexed collection of vectors",
         properties: {
           json_obj: {
-            additionalProperties: true,
+            anyOf: [{ additionalProperties: true, type: "object" }, { type: "null" }],
+            default: null,
             description: "The JSON object",
             title: "Json Obj",
-            type: "object",
+          },
+          url: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            title: "Url",
+          },
+          size: {
+            anyOf: [{ type: "integer" }, { type: "null" }],
+            default: null,
+            description:
+              "The length of the stored JSON object's serialized form, in bytes as stored",
+            title: "Size",
+          },
+          mime_type: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description: "The MIME type of the stored JSON object: application/json",
+            title: "Mime Type",
+          },
+          preview: {
+            anyOf: [{ type: "string" }, { type: "null" }],
+            default: null,
+            description:
+              "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            title: "Preview",
           },
         },
-        required: ["json_obj"],
         title: "data_pipeline__VectorIndex",
         type: "object",
       },
+    },
+  },
+  stuff_data: {
+    C3T5k: {
+      url: "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      public_url: "VSECJbCTPLKlwrOyCpkV",
+      mime_type: "uAlahAgtksnTiafAEeIN",
+      filename: "vaRIelpAtRqwmtQnlODN",
+      title: "XOcFVhpGwPVnqSLQEgFV",
+      snippet: "uRUlPDgcHeDKDZTNTJqj",
+    },
+    DTZLy: {
+      items: [
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+        {
+          text_and_images: { text: { text: "DRY RUN: OCR text" }, images: [], raw_html: null },
+          page_view: null,
+        },
+      ],
+    },
+    HSzYQ: {
+      text: "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Clean and normalize the following text. Remove headers, footers, page numbers, and artifacts:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n    ",
+    },
+    EXULr: {
+      items: [
+        { text: "OrAULtSXnFRZNjmENYzY" },
+        { text: "MrYKCPLVRwYdfcJFVsMg" },
+        { text: "JwnCsuiPkPDcFASIbxnj" },
+      ],
+    },
+    "6hjHT": {
+      items: [
+        { text: "NrgJtarTTPXkgJdcPlqB" },
+        { text: "YPmMgAnfFQJVBLyMinDM" },
+        { text: "gCGWQENBLnrMOiHysonH" },
+      ],
+    },
+    kquFZ: { json_obj: { XnBSEkAAfKlUOkkEzOGl: "cc4c49d2b4" } },
+    "5xjq5": {
+      text: 'DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Validate the following vector index for completeness and quality. Report any issues:\n\n<index>\n{\n    "XnBSEkAAfKlUOkkEzOGl": "cc4c49d2b4"\n}\n</index>\n    ',
     },
   },
 } as unknown as GraphSpec;

@@ -1,6 +1,6 @@
 {
-  "graph_id": "f294a627-8104-4d7b-ba15-546fc9f5288c",
-  "created_at": "2026-09-27T08:49:31.372297Z",
+  "graph_id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e",
+  "created_at": "2026-12-09T21:12:45.298088Z",
   "pipeline_ref": {
     "domain": "document_processing",
     "main_pipe": "extract_analyze_report",
@@ -8,36 +8,31 @@
   },
   "nodes": [
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      "path": "document_processing.extract_analyze_report",
       "kind": "controller",
       "pipe_code": "extract_analyze_report",
       "pipe_type": "PipeSequence",
       "description": "Full document processing pipeline",
+      "activity": null,
       "domain_code": "document_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:31.372297Z",
-        "ended_at": "2026-09-27T08:49:31.381728Z",
-        "duration": 0.009431
+        "started_at": "2026-12-09T21:12:45.298088Z",
+        "ended_at": "2026-12-09T21:12:45.312082Z",
+        "duration": 0.013994
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "vZxCGxaUFpVBPdmIoSfk",
+            "content_type": "lYJSjUjTtWucshPoEvxa",
             "preview": null,
             "size": null,
-            "digest": "J32n9",
-            "data": {
-              "url": "HtlDHgtyESLiBktmGWAa",
-              "public_url": "GflQhUfwdZmaegxmKFot",
-              "mime_type": "vZxCGxaUFpVBPdmIoSfk",
-              "filename": "gDNTzqWItzMlIOlWIfEN",
-              "title": "ZrsyYSoTCaozsdeUJTad",
-              "snippet": "ODFHbPMmzaCbmqHfbtDO"
-            },
+            "digest": "5xC9T",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -49,16 +44,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TokuE",
-            "data": {
-              "text": "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>"
-            },
+            "digest": "UrfjJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -93,36 +87,31 @@
       }
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_1",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_1",
+      "path": "document_processing.extract_analyze_report/step_1",
       "kind": "operator",
       "pipe_code": "extract_pages",
       "pipe_type": "PipeExtract",
       "description": "Extract pages from document",
+      "activity": null,
       "domain_code": "document_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:31.373690Z",
-        "ended_at": "2026-09-27T08:49:31.377095Z",
-        "duration": 0.003405
+        "started_at": "2026-12-09T21:12:45.299417Z",
+        "ended_at": "2026-12-09T21:12:45.303407Z",
+        "duration": 0.00399
       },
       "io": {
         "inputs": [
           {
             "name": "document",
             "concept": "Document",
-            "content_type": "vZxCGxaUFpVBPdmIoSfk",
+            "content_type": "lYJSjUjTtWucshPoEvxa",
             "preview": null,
             "size": null,
-            "digest": "J32n9",
-            "data": {
-              "url": "HtlDHgtyESLiBktmGWAa",
-              "public_url": "GflQhUfwdZmaegxmKFot",
-              "mime_type": "vZxCGxaUFpVBPdmIoSfk",
-              "filename": "gDNTzqWItzMlIOlWIfEN",
-              "title": "ZrsyYSoTCaozsdeUJTad",
-              "snippet": "ODFHbPMmzaCbmqHfbtDO"
-            },
+            "digest": "5xC9T",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -134,57 +123,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GqSmT",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "fnrHQ",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -206,25 +153,27 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "resolved_model": "azure-document-intelligence",
+        "resolved_model": "~document-extractor",
         "document_stuff_name": "document",
         "should_caption_images": false,
         "should_include_page_views": false
       }
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
+      "path": "document_processing.extract_analyze_report/step_2",
       "kind": "operator",
       "pipe_code": "analyze_content",
       "pipe_type": "PipeLLM",
       "description": "Analyze extracted content",
+      "activity": null,
       "domain_code": "document_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:31.377462Z",
-        "ended_at": "2026-09-27T08:49:31.380308Z",
-        "duration": 0.002846
+        "started_at": "2026-12-09T21:12:45.303703Z",
+        "ended_at": "2026-12-09T21:12:45.309491Z",
+        "duration": 0.005788
       },
       "io": {
         "inputs": [
@@ -234,51 +183,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GqSmT",
-            "data": {
-              "items": [
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                },
-                {
-                  "text_and_images": {
-                    "text": {
-                      "text": "DRY RUN: OCR text"
-                    },
-                    "images": [],
-                    "raw_html": null
-                  },
-                  "page_view": null
-                }
-              ]
-            },
+            "digest": "fnrHQ",
+            "data": null,
             "multiplicity": true,
             "extra": {}
           }
@@ -290,16 +196,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9vVAv",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    "
-            },
+            "digest": "G49EQ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -339,8 +244,8 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
         "rendered_user_prompt": "Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</pages>",
@@ -348,18 +253,20 @@
       }
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_3",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_3",
+      "path": "document_processing.extract_analyze_report/step_3",
       "kind": "operator",
       "pipe_code": "compose_report",
       "pipe_type": "PipeCompose",
       "description": "Format analysis into final report",
+      "activity": null,
       "domain_code": "document_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:31.380500Z",
-        "ended_at": "2026-09-27T08:49:31.381529Z",
-        "duration": 0.001029
+        "started_at": "2026-12-09T21:12:45.309810Z",
+        "ended_at": "2026-12-09T21:12:45.311753Z",
+        "duration": 0.001943
       },
       "io": {
         "inputs": [
@@ -369,10 +276,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9vVAv",
-            "data": {
-              "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    "
-            },
+            "digest": "G49EQ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -384,16 +289,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "TokuE",
-            "data": {
-              "text": "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>"
-            },
+            "digest": "UrfjJ",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -416,15 +320,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>"
+        "rendered_text": "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>"
       }
     }
   ],
   "edges": [
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:edge_0",
-      "source": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
-      "target": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_1",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:edge_0",
+      "source": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      "target": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -433,9 +337,9 @@
       "meta": {}
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:edge_1",
-      "source": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
-      "target": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:edge_1",
+      "source": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      "target": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -444,9 +348,9 @@
       "meta": {}
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:edge_2",
-      "source": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_0",
-      "target": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_3",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:edge_2",
+      "source": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_0",
+      "target": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -455,9 +359,9 @@
       "meta": {}
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:asm_edge_0",
-      "source": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_1",
-      "target": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:asm_edge_0",
+      "source": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_1",
+      "target": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
       "kind": "data",
       "optional": false,
       "label": "pages",
@@ -466,9 +370,9 @@
       "meta": {}
     },
     {
-      "id": "f294a627-8104-4d7b-ba15-546fc9f5288c:asm_edge_1",
-      "source": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_2",
-      "target": "f294a627-8104-4d7b-ba15-546fc9f5288c:node_3",
+      "id": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:asm_edge_1",
+      "source": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_2",
+      "target": "e2b41fb3-bd59-46c7-8118-51bffc9b341e:node_3",
       "kind": "data",
       "optional": false,
       "label": "analysis",
@@ -544,6 +448,9 @@
       "code": "extract_analyze_report",
       "domain_code": "document_processing",
       "description": "Full document processing pipeline",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -554,7 +461,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -566,7 +475,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -595,6 +506,9 @@
       "code": "extract_pages",
       "domain_code": "document_processing",
       "description": "Extract pages from document",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "document": {
           "concept": {
@@ -605,7 +519,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -617,7 +533,9 @@
           "refines": null
         },
         "multiplicity": true,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "extract_choice": null,
       "should_caption_images": false,
@@ -635,6 +553,9 @@
       "code": "analyze_content",
       "domain_code": "document_processing",
       "description": "Analyze extracted content",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "pages": {
           "concept": {
@@ -645,7 +566,9 @@
             "refines": null
           },
           "multiplicity": true,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -657,7 +580,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -685,6 +610,9 @@
       "code": "compose_report",
       "domain_code": "document_processing",
       "description": "Format analysis into final report",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "analysis": {
           "concept": {
@@ -695,7 +623,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -707,9 +637,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Document Analysis Report\n\n@analysis\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -727,14 +660,71 @@
         "description": "A formatted report document",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "document_processing__Report",
         "type": "object"
       }
@@ -1006,14 +996,71 @@
             "description": "A text",
             "properties": {
               "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
                 "description": "The text",
-                "title": "Text",
-                "type": "string"
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
               }
             },
-            "required": [
-              "text"
-            ],
             "title": "TextContent",
             "type": "object"
           }
@@ -1054,17 +1101,134 @@
         "description": "An analytical assessment of content",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "document_processing__Analysis",
         "type": "object"
       }
+    }
+  },
+  "stuff_data": {
+    "5xC9T": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "IRiZFHykzBnHzulffHdT",
+      "mime_type": "lYJSjUjTtWucshPoEvxa",
+      "filename": "lzcVCArFTfJjxxOJrvit",
+      "title": "gzNsafjOgvOAYzCdADdy",
+      "snippet": "lxzsTPzygNmSFLiXEhhe"
+    },
+    "fnrHQ": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "G49EQ": {
+      "text": "DRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    "
+    },
+    "UrfjJ": {
+      "text": "# Document Analysis Report\n\n<analysis>\nDRY RUN: llm_gen_text • llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) • prompt=LLM Prompt:\n    user_text:\n    Analyze the following document content thoroughly:\n\n<pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## i\n    \n</analysis>"
     }
   }
 }

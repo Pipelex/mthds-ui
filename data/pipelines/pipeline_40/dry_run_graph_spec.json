@@ -1,0 +1,4808 @@
+{
+  "graph_id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef",
+  "created_at": "2026-12-09T21:15:50.081548Z",
+  "pipeline_ref": {
+    "domain": "bug_report_triage",
+    "main_pipe": "triage_bug_report",
+    "entrypoint": null
+  },
+  "nodes": [
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "path": "bug_report_triage.triage_bug_report",
+      "kind": "controller",
+      "pipe_code": "triage_bug_report",
+      "pipe_type": "PipeSequence",
+      "description": "Reads the screenshot and the docs, sorts the report, and handles it the way its kind needs",
+      "activity": "Triaging the bug report",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.081548Z",
+        "ended_at": "2026-12-09T21:15:50.140623Z",
+        "duration": 0.059075
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "screenshot",
+            "concept": "AppScreenshot",
+            "content_type": "LskAYBLsNekwxVOHxkCD",
+            "preview": null,
+            "size": null,
+            "digest": "kVzS3",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "docs_page",
+            "concept": "DocsPage",
+            "content_type": "aVHeIkbCNGJtouXIGVss",
+            "preview": null,
+            "size": null,
+            "digest": "T2R8h",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 9,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 9,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 4
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "path": "bug_report_triage.triage_bug_report/step_1",
+      "kind": "operator",
+      "pipe_code": "read_screenshot",
+      "pipe_type": "PipeLLM",
+      "description": "Reads the screen, the error message and what looks wrong off the screenshot",
+      "activity": "Reading the screenshot",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.083789Z",
+        "ended_at": "2026-12-09T21:15:50.088405Z",
+        "duration": 0.004616
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "screenshot",
+            "concept": "AppScreenshot",
+            "content_type": "LskAYBLsNekwxVOHxkCD",
+            "preview": null,
+            "size": null,
+            "digest": "kVzS3",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Say which screen of the product this is, copy any error message word for word, and say what looks wrong:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__ScreenReading(StructuredContent):\n    \"\"\"What the screenshot shows\"\"\"\n    screen: str  # Which screen of the product it is\n    error_message: str | None = None  # The error message on screen, word for word, if there is one\n    what_is_wrong: str  # What looks wrong, in one sentence\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
+      "path": "bug_report_triage.triage_bug_report/step_2",
+      "kind": "operator",
+      "pipe_code": "read_docs_page",
+      "pipe_type": "PipeExtract",
+      "description": "Reads the documentation page",
+      "activity": "Reading the docs",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.088553Z",
+        "ended_at": "2026-12-09T21:15:50.092526Z",
+        "duration": 0.003973
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "docs_page",
+            "concept": "DocsPage",
+            "content_type": "aVHeIkbCNGJtouXIGVss",
+            "preview": null,
+            "size": null,
+            "digest": "T2R8h",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "docs_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Edxap",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 0,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": []
+      },
+      "execution_data": {
+        "resolved_model": "~document-extractor",
+        "document_stuff_name": "docs_page",
+        "should_caption_images": false,
+        "should_include_page_views": false
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "path": "bug_report_triage.triage_bug_report/step_3",
+      "kind": "operator",
+      "pipe_code": "classify_report",
+      "pipe_type": "PipeLLM",
+      "description": "Decides whether the report is a crash, a glitch or a how-to question",
+      "activity": "Sorting the report",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.092923Z",
+        "ended_at": "2026-12-09T21:15:50.097042Z",
+        "duration": 0.004119
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Is this a crash, a glitch or a how-to question? Title it like a ticket.\n\nThe user wrote: DTTNxoUHnNvzBUrAZcvH\n\nThe screen:\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\nThe stack trace:\n<stack_trace>\nxIXijQcTeYdgzwqlVxdw\n</stack_trace>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__Triage(StructuredContent):\n    \"\"\"What kind of report this is\"\"\"\n    title: str  # The report in a few words, as a ticket title\n    kind: Literal[\n        \"crash\",\n        \"glitch\",\n        \"how_to\",\n    ]  # What kind of report it is\n    summary: str  # The report in two sentences\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "path": "bug_report_triage.triage_bug_report/step_4",
+      "kind": "controller",
+      "pipe_code": "handle_report",
+      "pipe_type": "PipeCondition",
+      "description": "Handles the report the way its kind needs",
+      "activity": "Handling the report",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.097249Z",
+        "ended_at": "2026-12-09T21:15:50.140408Z",
+        "duration": 0.043159
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "docs_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Edxap",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 7,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 7,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "evaluated_expression": "dry_run",
+        "selected_outcome": "all_outcomes"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_5",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_how_to",
+      "kind": "operator",
+      "pipe_code": "answer_from_docs",
+      "pipe_type": "PipeLLM",
+      "description": "Answers the user's question from the documentation page",
+      "activity": "Answering from the docs",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.100947Z",
+        "ended_at": "2026-12-09T21:15:50.107133Z",
+        "duration": 0.006186
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "docs_pages",
+            "concept": "Page",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Edxap",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Answer, in sNzGOfqRhBFZACUzcBdN, the question on ticket VeDwQizojQZBTVIyPHia from the documentation.\n\nThe user wrote: DTTNxoUHnNvzBUrAZcvH\n\n<docs_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</docs_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash",
+      "kind": "controller",
+      "pipe_code": "investigate_crash",
+      "pipe_type": "PipeSequence",
+      "description": "Locates the fault and weighs the impact at once, proposes a patch, and replies",
+      "activity": "Investigating the crash",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.107526Z",
+        "ended_at": "2026-12-09T21:15:50.130333Z",
+        "duration": 0.022807
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 4,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 4,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 3
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_1",
+      "kind": "controller",
+      "pipe_code": "diagnose_crash",
+      "pipe_type": "PipeParallel",
+      "description": "Locates the fault in the code while weighing its impact on users",
+      "activity": "Diagnosing the crash",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.108608Z",
+        "ended_at": "2026-12-09T21:15:50.120349Z",
+        "duration": 0.011741
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "location",
+            "concept": "FaultLocation",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "9gsrY",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "impact",
+            "concept": "ImpactAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "SVwYr",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "diagnosis",
+            "concept": "CrashDiagnosis",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "fd24n",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 2,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 2,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "branch_count": 2,
+        "add_each_output": true,
+        "combined_output_concept": "bug_report_triage.CrashDiagnosis"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_1/branch_1",
+      "kind": "operator",
+      "pipe_code": "locate_fault",
+      "pipe_type": "PipeLLM",
+      "description": "Follows the stack trace to the lines that most likely fail",
+      "activity": "Following the stack trace",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.110962Z",
+        "ended_at": "2026-12-09T21:15:50.119172Z",
+        "duration": 0.00821
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "location",
+            "concept": "FaultLocation",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "9gsrY",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Follow this stack trace to the source file and the lines that most likely fail, and say why.\n\n<stack_trace>\nxIXijQcTeYdgzwqlVxdw\n</stack_trace>\n\nWhat the user saw:\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__FaultLocation(StructuredContent):\n    \"\"\"Where in the code the crash most likely comes from\"\"\"\n    file_path: str  # The source file\n    suspect_code: str  # The lines that most likely fail\n    explanation: str  # Why these lines fail on this input\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_1/branch_2",
+      "kind": "operator",
+      "pipe_code": "assess_impact",
+      "pipe_type": "PipeLLM",
+      "description": "Rates how severe the crash is and how many users hit it",
+      "activity": "Weighing the impact",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.114814Z",
+        "ended_at": "2026-12-09T21:15:50.119568Z",
+        "duration": 0.004754
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "impact",
+            "concept": "ImpactAssessment",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "SVwYr",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Rate how severe this crash is from 1 to 5, estimate how many users hit it each day, and suggest a workaround.\n\n<triage>\n# title: imUCczhbXHwtZuUIVRIe\n\n# kind: glitch\n\n# summary: bOWESTEaJyPphwTEPtQI\n</triage>\n\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__ImpactAssessment(StructuredContent):\n    \"\"\"How badly the crash hurts users\"\"\"\n    severity: int  # How severe the crash is, from 1 to 5\n    users_affected: int | None = None  # An estimate of how many users hit it each day\n    workaround: str | None = None  # What a user can do meanwhile\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_2",
+      "kind": "operator",
+      "pipe_code": "propose_fix",
+      "pipe_type": "PipeLLM",
+      "description": "Writes the patch for the located fault",
+      "activity": "Writing the patch",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.120657Z",
+        "ended_at": "2026-12-09T21:15:50.124757Z",
+        "duration": 0.0041
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "diagnosis",
+            "concept": "CrashDiagnosis",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "fd24n",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "stack_trace",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "3PRtk",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "fix",
+            "concept": "FixProposal",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "cY7ek",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Write a patch, as a unified diff, for this fault, and say how sure you are it is right.\n\n<diagnosis>\n# location\n\n## file_path: qzmYyXqLGqPKltcNDTGH\n\n## suspect_code: BqxhNIqMijHMHtnzUnGK\n\n## explanation: fUkbYbmpNtEaTbZkLXnj\n\n# impact\n\n## severity: 2\n\n## users_affected: 9823\n\n## workaround: fnzKScoYGIzVertdTbgI\n</diagnosis>\n\n<stack_trace>\nxIXijQcTeYdgzwqlVxdw\n</stack_trace>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__FixProposal(StructuredContent):\n    \"\"\"The patch proposed for the crash\"\"\"\n    title: str  # The fix in a few words, as a commit title\n    patch: str  # The proposed change, as a unified diff\n    confidence: int  # How sure the fix is right, from 1 to 5\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_crash/step_3",
+      "kind": "operator",
+      "pipe_code": "reply_on_crash",
+      "pipe_type": "PipeLLM",
+      "description": "Tells the user the crash is known and what to do meanwhile, and briefs engineering",
+      "activity": "Replying on the crash",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.125154Z",
+        "ended_at": "2026-12-09T21:15:50.130110Z",
+        "duration": 0.004956
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "diagnosis",
+            "concept": "CrashDiagnosis",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "fd24n",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "fix",
+            "concept": "FixProposal",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "cY7ek",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Write, in sNzGOfqRhBFZACUzcBdN, the reply on ticket VeDwQizojQZBTVIyPHia: the crash is known, here is the workaround.\nAdd an internal note for engineering with the proposed patch.\n\n<triage>\n# title: imUCczhbXHwtZuUIVRIe\n\n# kind: glitch\n\n# summary: bOWESTEaJyPphwTEPtQI\n</triage>\n\n<diagnosis>\n# location\n\n## file_path: qzmYyXqLGqPKltcNDTGH\n\n## suspect_code: BqxhNIqMijHMHtnzUnGK\n\n## explanation: fUkbYbmpNtEaTbZkLXnj\n\n# impact\n\n## severity: 2\n\n## users_affected: 9823\n\n## workaround: fnzKScoYGIzVertdTbgI\n</diagnosis>\n\n<fix>\n# title: DrYiRSMArKiexoOXwxRg\n\n# patch: ITGgkgFhwmcwcuCmsfJs\n\n# confidence: 2\n</fix>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_glitch",
+      "kind": "controller",
+      "pipe_code": "reproduce_glitch",
+      "pipe_type": "PipeSequence",
+      "description": "Writes the steps that make the glitch show, and replies",
+      "activity": "Reproducing the glitch",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.130429Z",
+        "ended_at": "2026-12-09T21:15:50.140098Z",
+        "duration": 0.009669
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 0,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [],
+        "subtree_inference_calls": 2,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 2,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "step_count": 2
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_glitch/step_1",
+      "kind": "operator",
+      "pipe_code": "write_reproduction",
+      "pipe_type": "PipeLLM",
+      "description": "Works out the steps that make the glitch show again",
+      "activity": "Working out the steps",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.131548Z",
+        "ended_at": "2026-12-09T21:15:50.135123Z",
+        "duration": 0.003575
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "report",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kFCuK",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "screen",
+            "concept": "ScreenReading",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mvrZ6",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "reproduction",
+            "concept": "Reproduction",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "JmBbU",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "From the user's report and the screen, write the steps that make this glitch show again.\n\nThe user wrote: DTTNxoUHnNvzBUrAZcvH\n\n<screen>\n# screen: YIqHPfZgthWkNjUKsoVN\n\n# error_message: DHORdhwcErJdgETtZdsK\n\n# what_is_wrong: rmLvnqrnInEmLMgJrdtB\n</screen>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__Reproduction(StructuredContent):\n    \"\"\"How to make the glitch show again\"\"\"\n    steps: List[str]  # The steps, in order\n    expected: str  # What should happen\n    actual: str  # What happens instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
+      "path": "bug_report_triage.triage_bug_report/step_4/outcome_glitch/step_2",
+      "kind": "operator",
+      "pipe_code": "reply_on_glitch",
+      "pipe_type": "PipeLLM",
+      "description": "Thanks the user and says the glitch is reproduced",
+      "activity": "Replying on the glitch",
+      "domain_code": "bug_report_triage",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-09T21:15:50.135519Z",
+        "ended_at": "2026-12-09T21:15:50.139872Z",
+        "duration": 0.004353
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "triage",
+            "concept": "Triage",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "Tg5pi",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reproduction",
+            "concept": "Reproduction",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "JmBbU",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "ticket_id",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "mVhyh",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          },
+          {
+            "name": "reply_language",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "a77KP",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ticket_reply",
+            "concept": "TicketReply",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "kTSge",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": {
+        "inference_calls": 1,
+        "rated_inference_calls": 0,
+        "nb_tokens_by_category": {},
+        "total_tokens": 0,
+        "cost": null,
+        "cost_input": null,
+        "cost_output": null,
+        "by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ],
+        "subtree_inference_calls": 1,
+        "subtree_rated_inference_calls": 0,
+        "subtree_nb_tokens_by_category": {},
+        "subtree_total_tokens": 0,
+        "subtree_cost": null,
+        "subtree_cost_input": null,
+        "subtree_cost_output": null,
+        "subtree_by_model": [
+          {
+            "inference_model_name": "dry_run",
+            "inference_model_id": "dry_run",
+            "model_type": "llm",
+            "inference_calls": 1,
+            "rated_inference_calls": 0,
+            "cost": null
+          }
+        ]
+      },
+      "execution_data": {
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
+        "is_multiple_output": false,
+        "rendered_system_prompt": null,
+        "rendered_user_prompt": "Write, in sNzGOfqRhBFZACUzcBdN, the reply on ticket VeDwQizojQZBTVIyPHia: the glitch is reproduced and queued.\n\n<triage>\n# title: imUCczhbXHwtZuUIVRIe\n\n# kind: glitch\n\n# summary: bOWESTEaJyPphwTEPtQI\n</triage>\n\n<reproduction>\n# steps: - mjiRjjKkefrluqDfiCEc\n\n# expected: WQhvlGBmamrGyMNfWMUr\n\n# actual: sWiRUnPyCKcLjhjmEcLA\n</reproduction>\n\n---\nThe instance we want to generate will be for the following class:\nclass bug_report_triage__TicketReply(StructuredContent):\n    \"\"\"The reply posted on the ticket\"\"\"\n    headline: str  # The reply in a few words\n    reply: str  # The reply to the user\n    internal_note: str | None = None  # What the engineering team needs to know\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "structuring_path": "object_direct"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_0",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_1",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_2",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_3",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_0",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_4",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_5",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_5",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_6",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_7",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_8",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_9",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_10",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_11",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_12",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:edge_13",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_0",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_1",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_2",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_3",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_4",
+      "kind": "data",
+      "optional": false,
+      "label": "docs_pages",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_4",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_2",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_5",
+      "kind": "data",
+      "optional": false,
+      "label": "docs_pages",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_5",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_6",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_6",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_7",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_8",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_9",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_10",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_11",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_12",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
+      "kind": "data",
+      "optional": false,
+      "label": "diagnosis",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_13",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_14",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
+      "kind": "data",
+      "optional": false,
+      "label": "diagnosis",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_15",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_10",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_11",
+      "kind": "data",
+      "optional": false,
+      "label": "fix",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_16",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_17",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_12",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_18",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_1",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
+      "kind": "data",
+      "optional": false,
+      "label": "screen",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_19",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_3",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
+      "kind": "data",
+      "optional": false,
+      "label": "triage",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_20",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_13",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_14",
+      "kind": "data",
+      "optional": false,
+      "label": "reproduction",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_21",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_8",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "kind": "parallel_combine",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": "9gsrY",
+      "target_stuff_digest": "fd24n",
+      "meta": {}
+    },
+    {
+      "id": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:asm_edge_22",
+      "source": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_9",
+      "target": "cf7ff8c5-7f13-4bbd-a9e5-825443911bef:node_7",
+      "kind": "parallel_combine",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": "SVwYr",
+      "target_stuff_digest": "fd24n",
+      "meta": {}
+    }
+  ],
+  "usage": {
+    "total": {
+      "inference_calls": 9,
+      "rated_inference_calls": 0,
+      "nb_tokens_by_category": {},
+      "total_tokens": 0,
+      "cost": null,
+      "cost_input": null,
+      "cost_output": null,
+      "by_model": [
+        {
+          "inference_model_name": "dry_run",
+          "inference_model_id": "dry_run",
+          "model_type": "llm",
+          "inference_calls": 9,
+          "rated_inference_calls": 0,
+          "cost": null
+        }
+      ],
+      "subtree_inference_calls": 9,
+      "subtree_rated_inference_calls": 0,
+      "subtree_nb_tokens_by_category": {},
+      "subtree_total_tokens": 0,
+      "subtree_cost": null,
+      "subtree_cost_input": null,
+      "subtree_cost_output": null,
+      "subtree_by_model": [
+        {
+          "inference_model_name": "dry_run",
+          "inference_model_id": "dry_run",
+          "model_type": "llm",
+          "inference_calls": 9,
+          "rated_inference_calls": 0,
+          "cost": null
+        }
+      ]
+    },
+    "unattributed": {
+      "inference_calls": 0,
+      "rated_inference_calls": 0,
+      "nb_tokens_by_category": {},
+      "total_tokens": 0,
+      "cost": null,
+      "cost_input": null,
+      "cost_output": null,
+      "by_model": [],
+      "subtree_inference_calls": 0,
+      "subtree_rated_inference_calls": 0,
+      "subtree_nb_tokens_by_category": {},
+      "subtree_total_tokens": 0,
+      "subtree_cost": null,
+      "subtree_cost_input": null,
+      "subtree_cost_output": null,
+      "subtree_by_model": []
+    }
+  },
+  "meta": {
+    "format": "mthds",
+    "mode": "dry"
+  },
+  "pipe_registry": {
+    "bug_report_triage.triage_bug_report": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "triage_bug_report",
+      "domain_code": "bug_report_triage",
+      "description": "Reads the screenshot and the docs, sorts the report, and handles it the way its kind needs",
+      "activity": "Triaging the bug report",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "screenshot": {
+          "concept": {
+            "code": "AppScreenshot",
+            "domain_code": "bug_report_triage",
+            "description": "A capture of the user's screen when the problem showed",
+            "structure_class_name": "bug_report_triage__AppScreenshot",
+            "refines": "native.Image"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "role": "subject"
+          }
+        },
+        "report": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "question",
+            "role": "subject"
+          }
+        },
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "code",
+            "role": "context"
+          }
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "identifier",
+            "role": "context"
+          }
+        },
+        "docs_page": {
+          "concept": {
+            "code": "DocsPage",
+            "domain_code": "bug_report_triage",
+            "description": "The page of the product documentation about the feature involved",
+            "structure_class_name": "bug_report_triage__DocsPage",
+            "refines": "native.Document"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "role": "reference"
+          }
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null,
+          "hints": {
+            "intent": "label",
+            "role": "setting"
+          }
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "bug_report_triage.read_screenshot",
+          "output_name": "screen",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.read_docs_page",
+          "output_name": "docs_pages",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.classify_report",
+          "output_name": "triage",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.handle_report",
+          "output_name": "ticket_reply",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "bug_report_triage.read_screenshot": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "read_screenshot",
+      "domain_code": "bug_report_triage",
+      "description": "Reads the screen, the error message and what looks wrong off the screenshot",
+      "activity": "Reading the screenshot",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "screenshot": {
+          "concept": {
+            "code": "AppScreenshot",
+            "domain_code": "bug_report_triage",
+            "description": "A capture of the user's screen when the problem showed",
+            "structure_class_name": "bug_report_triage__AppScreenshot",
+            "refines": "native.Image"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ScreenReading",
+          "domain_code": "bug_report_triage",
+          "description": "What the screenshot shows",
+          "structure_class_name": "bug_report_triage__ScreenReading",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Say which screen of the product this is, copy any error message word for word, and say what looks wrong:\n\n$screenshot\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": [
+          {
+            "variable_path": "screenshot",
+            "kind": "direct",
+            "nested_image_paths": null,
+            "is_optional": false
+          }
+        ],
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.read_docs_page": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeExtract",
+      "code": "read_docs_page",
+      "domain_code": "bug_report_triage",
+      "description": "Reads the documentation page",
+      "activity": "Reading the docs",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "docs_page": {
+          "concept": {
+            "code": "DocsPage",
+            "domain_code": "bug_report_triage",
+            "description": "The page of the product documentation about the feature involved",
+            "structure_class_name": "bug_report_triage__DocsPage",
+            "refines": "native.Document"
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Page",
+          "domain_code": "native",
+          "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+          "structure_class_name": "PageContent",
+          "refines": null
+        },
+        "multiplicity": true,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "extract_choice": null,
+      "should_caption_images": false,
+      "max_page_images": null,
+      "should_include_page_views": false,
+      "page_views_dpi": null,
+      "render_js": null,
+      "include_raw_html": null,
+      "image_stuff_name": null,
+      "document_stuff_name": "docs_page"
+    },
+    "bug_report_triage.classify_report": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "classify_report",
+      "domain_code": "bug_report_triage",
+      "description": "Decides whether the report is a crash, a glitch or a how-to question",
+      "activity": "Sorting the report",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "report": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Triage",
+          "domain_code": "bug_report_triage",
+          "description": "What kind of report this is",
+          "structure_class_name": "bug_report_triage__Triage",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Is this a crash, a glitch or a how-to question? Title it like a ticket.\n\nThe user wrote: $report\n\nThe screen:\n@screen\n\nThe stack trace:\n@stack_trace\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.handle_report": {
+      "pipe_category": "PipeController",
+      "type": "PipeCondition",
+      "code": "handle_report",
+      "domain_code": "bug_report_triage",
+      "description": "Handles the report the way its kind needs",
+      "activity": "Handling the report",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "report": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "docs_pages": {
+          "concept": {
+            "code": "Page",
+            "domain_code": "native",
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "structure_class_name": "PageContent",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "expression": "{{ triage.kind }}",
+      "expression_field": "expression",
+      "outcome_map": {
+        "crash": "bug_report_triage.investigate_crash",
+        "glitch": "bug_report_triage.reproduce_glitch",
+        "how_to": "bug_report_triage.answer_from_docs"
+      },
+      "default_outcome": "fail",
+      "outcome_words": {
+        "crash": {
+          "label": "Investigate the crash",
+          "description": null,
+          "tone": "negative"
+        },
+        "glitch": {
+          "label": "Reproduce the glitch",
+          "description": null,
+          "tone": "caution"
+        },
+        "how_to": {
+          "label": "Answer from the docs",
+          "description": null,
+          "tone": "neutral"
+        }
+      },
+      "default_outcome_words": null,
+      "add_alias_from_expression_to": null
+    },
+    "bug_report_triage.answer_from_docs": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "answer_from_docs",
+      "domain_code": "bug_report_triage",
+      "description": "Answers the user's question from the documentation page",
+      "activity": "Answering from the docs",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "report": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "docs_pages": {
+          "concept": {
+            "code": "Page",
+            "domain_code": "native",
+            "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+            "structure_class_name": "PageContent",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Answer, in $reply_language, the question on ticket $ticket_id from the documentation.\n\nThe user wrote: $report\n\n@docs_pages\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.investigate_crash": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "investigate_crash",
+      "domain_code": "bug_report_triage",
+      "description": "Locates the fault and weighs the impact at once, proposes a patch, and replies",
+      "activity": "Investigating the crash",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "bug_report_triage.diagnose_crash",
+          "output_name": "diagnosis",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.propose_fix",
+          "output_name": "fix",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.reply_on_crash",
+          "output_name": "ticket_reply",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "bug_report_triage.diagnose_crash": {
+      "pipe_category": "PipeController",
+      "type": "PipeParallel",
+      "code": "diagnose_crash",
+      "domain_code": "bug_report_triage",
+      "description": "Locates the fault in the code while weighing its impact on users",
+      "activity": "Diagnosing the crash",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "CrashDiagnosis",
+          "domain_code": "bug_report_triage",
+          "description": "Where the crash comes from, and how much it hurts",
+          "structure_class_name": "bug_report_triage__CrashDiagnosis",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "parallel_sub_pipes": [
+        {
+          "pipe_code": "bug_report_triage.locate_fault",
+          "output_name": "location",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.assess_impact",
+          "output_name": "impact",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ],
+      "add_each_output": true
+    },
+    "bug_report_triage.locate_fault": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "locate_fault",
+      "domain_code": "bug_report_triage",
+      "description": "Follows the stack trace to the lines that most likely fail",
+      "activity": "Following the stack trace",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "FaultLocation",
+          "domain_code": "bug_report_triage",
+          "description": "Where in the code the crash most likely comes from",
+          "structure_class_name": "bug_report_triage__FaultLocation",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Follow this stack trace to the source file and the lines that most likely fail, and say why.\n\n@stack_trace\n\nWhat the user saw:\n@screen\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.assess_impact": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "assess_impact",
+      "domain_code": "bug_report_triage",
+      "description": "Rates how severe the crash is and how many users hit it",
+      "activity": "Weighing the impact",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "ImpactAssessment",
+          "domain_code": "bug_report_triage",
+          "description": "How badly the crash hurts users",
+          "structure_class_name": "bug_report_triage__ImpactAssessment",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Rate how severe this crash is from 1 to 5, estimate how many users hit it each day, and suggest a workaround.\n\n@triage\n\n@screen\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.propose_fix": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "propose_fix",
+      "domain_code": "bug_report_triage",
+      "description": "Writes the patch for the located fault",
+      "activity": "Writing the patch",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "diagnosis": {
+          "concept": {
+            "code": "CrashDiagnosis",
+            "domain_code": "bug_report_triage",
+            "description": "Where the crash comes from, and how much it hurts",
+            "structure_class_name": "bug_report_triage__CrashDiagnosis",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "stack_trace": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "FixProposal",
+          "domain_code": "bug_report_triage",
+          "description": "The patch proposed for the crash",
+          "structure_class_name": "bug_report_triage__FixProposal",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Write a patch, as a unified diff, for this fault, and say how sure you are it is right.\n\n@diagnosis\n\n@stack_trace\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.reply_on_crash": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "reply_on_crash",
+      "domain_code": "bug_report_triage",
+      "description": "Tells the user the crash is known and what to do meanwhile, and briefs engineering",
+      "activity": "Replying on the crash",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "diagnosis": {
+          "concept": {
+            "code": "CrashDiagnosis",
+            "domain_code": "bug_report_triage",
+            "description": "Where the crash comes from, and how much it hurts",
+            "structure_class_name": "bug_report_triage__CrashDiagnosis",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "fix": {
+          "concept": {
+            "code": "FixProposal",
+            "domain_code": "bug_report_triage",
+            "description": "The patch proposed for the crash",
+            "structure_class_name": "bug_report_triage__FixProposal",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Write, in $reply_language, the reply on ticket $ticket_id: the crash is known, here is the workaround.\nAdd an internal note for engineering with the proposed patch.\n\n@triage\n\n@diagnosis\n\n@fix\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.reproduce_glitch": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "reproduce_glitch",
+      "domain_code": "bug_report_triage",
+      "description": "Writes the steps that make the glitch show, and replies",
+      "activity": "Reproducing the glitch",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "report": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "bug_report_triage.write_reproduction",
+          "output_name": "reproduction",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "bug_report_triage.reply_on_glitch",
+          "output_name": "ticket_reply",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "bug_report_triage.write_reproduction": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "write_reproduction",
+      "domain_code": "bug_report_triage",
+      "description": "Works out the steps that make the glitch show again",
+      "activity": "Working out the steps",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "report": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "screen": {
+          "concept": {
+            "code": "ScreenReading",
+            "domain_code": "bug_report_triage",
+            "description": "What the screenshot shows",
+            "structure_class_name": "bug_report_triage__ScreenReading",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Reproduction",
+          "domain_code": "bug_report_triage",
+          "description": "How to make the glitch show again",
+          "structure_class_name": "bug_report_triage__Reproduction",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "From the user's report and the screen, write the steps that make this glitch show again.\n\nThe user wrote: $report\n\n@screen\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    },
+    "bug_report_triage.reply_on_glitch": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeLLM",
+      "code": "reply_on_glitch",
+      "domain_code": "bug_report_triage",
+      "description": "Thanks the user and says the glitch is reproduced",
+      "activity": "Replying on the glitch",
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "triage": {
+          "concept": {
+            "code": "Triage",
+            "domain_code": "bug_report_triage",
+            "description": "What kind of report this is",
+            "structure_class_name": "bug_report_triage__Triage",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reproduction": {
+          "concept": {
+            "code": "Reproduction",
+            "domain_code": "bug_report_triage",
+            "description": "How to make the glitch show again",
+            "structure_class_name": "bug_report_triage__Reproduction",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "ticket_id": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "reply_language": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "TicketReply",
+          "domain_code": "bug_report_triage",
+          "description": "The reply posted on the ticket",
+          "structure_class_name": "bug_report_triage__TicketReply",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "llm_prompt_spec": {
+        "system_prompt_blueprint": null,
+        "prompt_blueprint": {
+          "template": "Write, in $reply_language, the reply on ticket $ticket_id: the glitch is reproduced and queued.\n\n@triage\n\n@reproduction\n",
+          "templating_style": null,
+          "category": "llm_prompt",
+          "extra_context": null
+        },
+        "user_image_references": null,
+        "user_document_references": null,
+        "system_image_references": null,
+        "system_document_references": null
+      },
+      "llm_choices": {
+        "for_text": null,
+        "for_object": null
+      },
+      "output_multiplicity": null,
+      "templating_style": null
+    }
+  },
+  "concept_registry": {
+    "bug_report_triage.TicketReply": {
+      "code": "TicketReply",
+      "domain_code": "bug_report_triage",
+      "description": "The reply posted on the ticket",
+      "structure_class_name": "bug_report_triage__TicketReply",
+      "refines": null,
+      "json_schema": {
+        "description": "The reply posted on the ticket",
+        "properties": {
+          "headline": {
+            "description": "The reply in a few words",
+            "title": "Headline",
+            "type": "string"
+          },
+          "reply": {
+            "description": "The reply to the user",
+            "title": "Reply",
+            "type": "string"
+          },
+          "internal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the engineering team needs to know",
+            "title": "Internal Note"
+          }
+        },
+        "required": [
+          "headline",
+          "reply"
+        ],
+        "title": "bug_report_triage__TicketReply",
+        "type": "object"
+      },
+      "fields": {
+        "headline": {
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          }
+        },
+        "reply": {
+          "hints": {
+            "intent": "prose",
+            "part": "body"
+          }
+        },
+        "internal_note": {
+          "hints": {
+            "part": "detail"
+          }
+        }
+      }
+    },
+    "bug_report_triage.AppScreenshot": {
+      "code": "AppScreenshot",
+      "domain_code": "bug_report_triage",
+      "description": "A capture of the user's screen when the problem showed",
+      "structure_class_name": "bug_report_triage__AppScreenshot",
+      "refines": "native.Image",
+      "json_schema": {
+        "description": "A capture of the user's screen when the problem showed",
+        "properties": {
+          "url": {
+            "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public URL of the image",
+            "title": "Public Url"
+          },
+          "source_prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The source prompt of the image",
+            "title": "Source Prompt"
+          },
+          "source_negative_prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The source negative prompt of the image",
+            "title": "Source Negative Prompt"
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The caption of the image",
+            "title": "Caption"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the image",
+            "title": "Mime Type"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The width of the image, in pixels",
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The height of the image, in pixels",
+            "title": "Height"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the image",
+            "title": "Filename"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "bug_report_triage__AppScreenshot",
+        "type": "object"
+      },
+      "hints": {
+        "intent": "screenshot"
+      }
+    },
+    "native.Text": {
+      "code": "Text",
+      "domain_code": "native",
+      "description": "A text",
+      "structure_class_name": "TextContent",
+      "refines": null,
+      "json_schema": {
+        "description": "A text",
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The text",
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
+          }
+        },
+        "title": "TextContent",
+        "type": "object"
+      }
+    },
+    "bug_report_triage.DocsPage": {
+      "code": "DocsPage",
+      "domain_code": "bug_report_triage",
+      "description": "The page of the product documentation about the feature involved",
+      "structure_class_name": "bug_report_triage__DocsPage",
+      "refines": "native.Document",
+      "json_schema": {
+        "description": "The page of the product documentation about the feature involved",
+        "properties": {
+          "url": {
+            "description": "The document URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url",
+            "type": "string"
+          },
+          "public_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The public HTTPS URL of the document",
+            "title": "Public Url"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the document",
+            "title": "Mime Type"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The original filename of the document",
+            "title": "Filename"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The title of the document or source",
+            "title": "Title"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A text snippet or excerpt from the document",
+            "title": "Snippet"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "bug_report_triage__DocsPage",
+        "type": "object"
+      },
+      "hints": {
+        "intent": "webpage"
+      }
+    },
+    "bug_report_triage.ScreenReading": {
+      "code": "ScreenReading",
+      "domain_code": "bug_report_triage",
+      "description": "What the screenshot shows",
+      "structure_class_name": "bug_report_triage__ScreenReading",
+      "refines": null,
+      "json_schema": {
+        "description": "What the screenshot shows",
+        "properties": {
+          "screen": {
+            "description": "Which screen of the product it is",
+            "title": "Screen",
+            "type": "string"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The error message on screen, word for word, if there is one",
+            "title": "Error Message"
+          },
+          "what_is_wrong": {
+            "description": "What looks wrong, in one sentence",
+            "title": "What Is Wrong",
+            "type": "string"
+          }
+        },
+        "required": [
+          "screen",
+          "what_is_wrong"
+        ],
+        "title": "bug_report_triage__ScreenReading",
+        "type": "object"
+      },
+      "fields": {
+        "screen": {
+          "hints": {
+            "intent": "label"
+          }
+        },
+        "error_message": {
+          "hints": {
+            "part": "evidence"
+          }
+        },
+        "what_is_wrong": {
+          "hints": {
+            "part": "summary"
+          }
+        }
+      }
+    },
+    "native.Page": {
+      "code": "Page",
+      "domain_code": "native",
+      "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+      "structure_class_name": "PageContent",
+      "refines": null,
+      "json_schema": {
+        "$defs": {
+          "ImageContent": {
+            "description": "An image",
+            "properties": {
+              "url": {
+                "description": "The image URL: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url",
+                "type": "string"
+              },
+              "public_url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The public URL of the image",
+                "title": "Public Url"
+              },
+              "source_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source prompt of the image",
+                "title": "Source Prompt"
+              },
+              "source_negative_prompt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The source negative prompt of the image",
+                "title": "Source Negative Prompt"
+              },
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The caption of the image",
+                "title": "Caption"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the image",
+                "title": "Mime Type"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The width of the image, in pixels",
+                "title": "Width"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The height of the image, in pixels",
+                "title": "Height"
+              },
+              "filename": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The original filename of the image",
+                "title": "Filename"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "title": "ImageContent",
+            "type": "object"
+          },
+          "TextAndImagesContent": {
+            "properties": {
+              "text": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TextContent"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A text content"
+              },
+              "images": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ImageContent"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "A list of images that were extracted from the text",
+                "title": "Images"
+              },
+              "raw_html": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The raw HTML of the fetched page, if requested",
+                "title": "Raw Html"
+              }
+            },
+            "title": "TextAndImagesContent",
+            "type": "object"
+          },
+          "TextContent": {
+            "description": "A text",
+            "properties": {
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The text",
+                "title": "Text"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The length of the stored text, in bytes as stored",
+                "title": "Size"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The MIME type of the stored text: text/plain or text/markdown",
+                "title": "Mime Type"
+              },
+              "preview": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The first few hundred characters of the stored text, always its true start",
+                "title": "Preview"
+              }
+            },
+            "title": "TextContent",
+            "type": "object"
+          }
+        },
+        "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+        "properties": {
+          "text_and_images": {
+            "$ref": "#/$defs/TextAndImagesContent",
+            "description": "The text and images content extracted from the page"
+          },
+          "page_view": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ImageContent"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The screenshot of the page"
+          }
+        },
+        "required": [
+          "text_and_images"
+        ],
+        "title": "PageContent",
+        "type": "object"
+      }
+    },
+    "bug_report_triage.Triage": {
+      "code": "Triage",
+      "domain_code": "bug_report_triage",
+      "description": "What kind of report this is",
+      "structure_class_name": "bug_report_triage__Triage",
+      "refines": null,
+      "json_schema": {
+        "description": "What kind of report this is",
+        "properties": {
+          "title": {
+            "description": "The report in a few words, as a ticket title",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "description": "What kind of report it is",
+            "enum": [
+              "crash",
+              "glitch",
+              "how_to"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "summary": {
+            "description": "The report in two sentences",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "kind",
+          "summary"
+        ],
+        "title": "bug_report_triage__Triage",
+        "type": "object"
+      },
+      "fields": {
+        "title": {
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          }
+        },
+        "kind": {
+          "hints": {
+            "part": "verdict"
+          },
+          "choices": [
+            {
+              "value": "crash",
+              "label": "Crash",
+              "description": "The product failed with an error",
+              "tone": "negative"
+            },
+            {
+              "value": "glitch",
+              "label": "Glitch",
+              "description": "The product works but shows something wrong",
+              "tone": "caution"
+            },
+            {
+              "value": "how_to",
+              "label": "How-to",
+              "description": "The product works; the user needs to know how",
+              "tone": "neutral"
+            }
+          ]
+        },
+        "summary": {
+          "hints": {
+            "part": "summary"
+          }
+        }
+      }
+    },
+    "bug_report_triage.CrashDiagnosis": {
+      "code": "CrashDiagnosis",
+      "domain_code": "bug_report_triage",
+      "description": "Where the crash comes from, and how much it hurts",
+      "structure_class_name": "bug_report_triage__CrashDiagnosis",
+      "refines": null,
+      "json_schema": {
+        "$defs": {
+          "bug_report_triage__FaultLocation": {
+            "description": "Where in the code the crash most likely comes from",
+            "properties": {
+              "file_path": {
+                "description": "The source file",
+                "title": "File Path",
+                "type": "string"
+              },
+              "suspect_code": {
+                "description": "The lines that most likely fail",
+                "title": "Suspect Code",
+                "type": "string"
+              },
+              "explanation": {
+                "description": "Why these lines fail on this input",
+                "title": "Explanation",
+                "type": "string"
+              }
+            },
+            "required": [
+              "file_path",
+              "suspect_code",
+              "explanation"
+            ],
+            "title": "bug_report_triage__FaultLocation",
+            "type": "object"
+          },
+          "bug_report_triage__ImpactAssessment": {
+            "description": "How badly the crash hurts users",
+            "properties": {
+              "severity": {
+                "description": "How severe the crash is, from 1 to 5",
+                "maximum": 5,
+                "minimum": 1,
+                "title": "Severity",
+                "type": "integer"
+              },
+              "users_affected": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An estimate of how many users hit it each day",
+                "title": "Users Affected"
+              },
+              "workaround": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "What a user can do meanwhile",
+                "title": "Workaround"
+              }
+            },
+            "required": [
+              "severity"
+            ],
+            "title": "bug_report_triage__ImpactAssessment",
+            "type": "object"
+          }
+        },
+        "description": "Where the crash comes from, and how much it hurts",
+        "properties": {
+          "location": {
+            "$ref": "#/$defs/bug_report_triage__FaultLocation",
+            "description": "Where the fault is"
+          },
+          "impact": {
+            "$ref": "#/$defs/bug_report_triage__ImpactAssessment",
+            "description": "How badly it hurts users"
+          }
+        },
+        "required": [
+          "location",
+          "impact"
+        ],
+        "title": "bug_report_triage__CrashDiagnosis",
+        "type": "object"
+      }
+    },
+    "bug_report_triage.FaultLocation": {
+      "code": "FaultLocation",
+      "domain_code": "bug_report_triage",
+      "description": "Where in the code the crash most likely comes from",
+      "structure_class_name": "bug_report_triage__FaultLocation",
+      "refines": null,
+      "json_schema": {
+        "description": "Where in the code the crash most likely comes from",
+        "properties": {
+          "file_path": {
+            "description": "The source file",
+            "title": "File Path",
+            "type": "string"
+          },
+          "suspect_code": {
+            "description": "The lines that most likely fail",
+            "title": "Suspect Code",
+            "type": "string"
+          },
+          "explanation": {
+            "description": "Why these lines fail on this input",
+            "title": "Explanation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path",
+          "suspect_code",
+          "explanation"
+        ],
+        "title": "bug_report_triage__FaultLocation",
+        "type": "object"
+      },
+      "fields": {
+        "file_path": {
+          "hints": {
+            "intent": "identifier"
+          }
+        },
+        "suspect_code": {
+          "hints": {
+            "intent": "code",
+            "part": "evidence"
+          }
+        },
+        "explanation": {
+          "hints": {
+            "part": "summary"
+          }
+        }
+      }
+    },
+    "bug_report_triage.ImpactAssessment": {
+      "code": "ImpactAssessment",
+      "domain_code": "bug_report_triage",
+      "description": "How badly the crash hurts users",
+      "structure_class_name": "bug_report_triage__ImpactAssessment",
+      "refines": null,
+      "json_schema": {
+        "description": "How badly the crash hurts users",
+        "properties": {
+          "severity": {
+            "description": "How severe the crash is, from 1 to 5",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Severity",
+            "type": "integer"
+          },
+          "users_affected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An estimate of how many users hit it each day",
+            "title": "Users Affected"
+          },
+          "workaround": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What a user can do meanwhile",
+            "title": "Workaround"
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "title": "bug_report_triage__ImpactAssessment",
+        "type": "object"
+      },
+      "fields": {
+        "severity": {
+          "hints": {
+            "intent": "rating",
+            "part": "verdict"
+          }
+        },
+        "users_affected": {
+          "hints": {
+            "intent": "quantity",
+            "part": "metric"
+          }
+        },
+        "workaround": {
+          "hints": {
+            "part": "detail"
+          }
+        }
+      }
+    },
+    "bug_report_triage.FixProposal": {
+      "code": "FixProposal",
+      "domain_code": "bug_report_triage",
+      "description": "The patch proposed for the crash",
+      "structure_class_name": "bug_report_triage__FixProposal",
+      "refines": null,
+      "json_schema": {
+        "description": "The patch proposed for the crash",
+        "properties": {
+          "title": {
+            "description": "The fix in a few words, as a commit title",
+            "title": "Title",
+            "type": "string"
+          },
+          "patch": {
+            "description": "The proposed change, as a unified diff",
+            "title": "Patch",
+            "type": "string"
+          },
+          "confidence": {
+            "description": "How sure the fix is right, from 1 to 5",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Confidence",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "title",
+          "patch",
+          "confidence"
+        ],
+        "title": "bug_report_triage__FixProposal",
+        "type": "object"
+      },
+      "fields": {
+        "title": {
+          "hints": {
+            "intent": "label",
+            "part": "title"
+          }
+        },
+        "patch": {
+          "hints": {
+            "intent": "code",
+            "part": "body"
+          }
+        },
+        "confidence": {
+          "hints": {
+            "intent": "rating",
+            "part": "metric"
+          }
+        }
+      }
+    },
+    "bug_report_triage.Reproduction": {
+      "code": "Reproduction",
+      "domain_code": "bug_report_triage",
+      "description": "How to make the glitch show again",
+      "structure_class_name": "bug_report_triage__Reproduction",
+      "refines": null,
+      "json_schema": {
+        "description": "How to make the glitch show again",
+        "properties": {
+          "steps": {
+            "description": "The steps, in order",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "expected": {
+            "description": "What should happen",
+            "title": "Expected",
+            "type": "string"
+          },
+          "actual": {
+            "description": "What happens instead",
+            "title": "Actual",
+            "type": "string"
+          }
+        },
+        "required": [
+          "steps",
+          "expected",
+          "actual"
+        ],
+        "title": "bug_report_triage__Reproduction",
+        "type": "object"
+      },
+      "fields": {
+        "steps": {
+          "hints": {
+            "part": "body"
+          }
+        },
+        "expected": {
+          "hints": {
+            "part": "detail"
+          }
+        },
+        "actual": {
+          "hints": {
+            "part": "evidence"
+          }
+        }
+      }
+    }
+  },
+  "stuff_data": {
+    "kVzS3": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "lYuxHNEOksEIAbtiqiAc",
+      "source_prompt": "THbkCzGFFlOPBzOeRRoF",
+      "source_negative_prompt": "VaTQoczAEnWYbgPLFpnj",
+      "caption": "vCmVNvihfCLrwKrBBCkA",
+      "mime_type": "LskAYBLsNekwxVOHxkCD",
+      "width": 2,
+      "height": 1,
+      "filename": "eQGGPNTkYRBNygzZMsvh"
+    },
+    "T2R8h": {
+      "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+      "public_url": "oRfGSJvvsWZhxMwcoqfK",
+      "mime_type": "aVHeIkbCNGJtouXIGVss",
+      "filename": "OvKDdSPoQEjspMZwbPxJ",
+      "title": "tvhInjhnHAgvjUmtQeuB",
+      "snippet": "EcMAqasQZSVNlkVnaCXQ"
+    },
+    "kFCuK": {
+      "text": "DTTNxoUHnNvzBUrAZcvH"
+    },
+    "3PRtk": {
+      "text": "xIXijQcTeYdgzwqlVxdw"
+    },
+    "mVhyh": {
+      "text": "VeDwQizojQZBTVIyPHia"
+    },
+    "a77KP": {
+      "text": "sNzGOfqRhBFZACUzcBdN"
+    },
+    "mvrZ6": {
+      "screen": "YIqHPfZgthWkNjUKsoVN",
+      "error_message": "DHORdhwcErJdgETtZdsK",
+      "what_is_wrong": "rmLvnqrnInEmLMgJrdtB"
+    },
+    "Edxap": {
+      "items": [
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        },
+        {
+          "text_and_images": {
+            "text": {
+              "text": "DRY RUN: OCR text"
+            },
+            "images": [],
+            "raw_html": null
+          },
+          "page_view": null
+        }
+      ]
+    },
+    "Tg5pi": {
+      "title": "imUCczhbXHwtZuUIVRIe",
+      "kind": "glitch",
+      "summary": "bOWESTEaJyPphwTEPtQI"
+    },
+    "9gsrY": {
+      "file_path": "qzmYyXqLGqPKltcNDTGH",
+      "suspect_code": "BqxhNIqMijHMHtnzUnGK",
+      "explanation": "fUkbYbmpNtEaTbZkLXnj"
+    },
+    "SVwYr": {
+      "severity": 2,
+      "users_affected": 9823,
+      "workaround": "fnzKScoYGIzVertdTbgI"
+    },
+    "fd24n": {
+      "location": {
+        "file_path": "qzmYyXqLGqPKltcNDTGH",
+        "suspect_code": "BqxhNIqMijHMHtnzUnGK",
+        "explanation": "fUkbYbmpNtEaTbZkLXnj"
+      },
+      "impact": {
+        "severity": 2,
+        "users_affected": 9823,
+        "workaround": "fnzKScoYGIzVertdTbgI"
+      }
+    },
+    "cY7ek": {
+      "title": "DrYiRSMArKiexoOXwxRg",
+      "patch": "ITGgkgFhwmcwcuCmsfJs",
+      "confidence": 2
+    },
+    "JmBbU": {
+      "steps": [
+        "mjiRjjKkefrluqDfiCEc"
+      ],
+      "expected": "WQhvlGBmamrGyMNfWMUr",
+      "actual": "sWiRUnPyCKcLjhjmEcLA"
+    },
+    "kTSge": {
+      "headline": "HEikqcWnbaJYSwGMWhEf",
+      "reply": "aAFMRfvHEnqzCUkgytFk",
+      "internal_note": "URwiQsAvObnnwOhCRKur"
+    }
+  }
+}

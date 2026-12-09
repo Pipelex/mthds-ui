@@ -7,7 +7,7 @@
  * and `GraphStyles.screenshot.tsx` (the committed references). Nothing here is
  * hand-written: every spec comes from the static, dry and live catalogs.
  */
-import type { GraphSpec, GraphSpecMode, PipeStatus } from "@graph/types";
+import type { ConceptInfo, GraphSpec, GraphSpecMode, PipeStatus } from "@graph/types";
 import { GRAPH_SPEC_MODE } from "@graph/types";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 
@@ -16,11 +16,56 @@ import * as DRY from "./mockGraphSpec";
 import * as LIVE from "./liveGraphSpec";
 import catalogReviewBundle from "../../../../../data/mthds-corpus/entries/feature_binding_step_catalog_review/bundle.mthds?raw";
 
+/** A concept without the meaning facts the method states for it. */
+function conceptWithoutFacts({
+  hints: _hints,
+  unit: _unit,
+  fields: _fields,
+  ...concept
+}: ConceptInfo): ConceptInfo {
+  return concept;
+}
+
+/**
+ * A spec with every meaning fact removed (its concepts' hints, units and
+ * fields, and its input slots' hints), so a drawing of it shows what the
+ * simple style's guesses give on their own.
+ */
+export function withoutMeaningFacts(spec: GraphSpec): GraphSpec {
+  const concepts = Object.fromEntries(
+    Object.entries(spec.concept_registry ?? {}).map(([ref, concept]) => [
+      ref,
+      conceptWithoutFacts(concept),
+    ]),
+  );
+  const pipes = Object.fromEntries(
+    Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [
+      ref,
+      {
+        ...pipe,
+        inputs: Object.fromEntries(
+          Object.entries(pipe.inputs).map(([name, { hints: _hints, ...slot }]) => [name, slot]),
+        ),
+      },
+    ]),
+  );
+  return { ...spec, concept_registry: concepts, pipe_registry: pipes } as GraphSpec;
+}
+
 /** One fixture of the review set, in each mode it has. */
 export interface ReviewFixture {
   label: string;
   /** Why it is in the set. */
-  group: "basics" | "fork" | "decisions" | "loops" | "realistic" | "nesting" | "catalog";
+  group:
+    | "basics"
+    | "fork"
+    | "decisions"
+    | "loops"
+    | "realistic"
+    | "nesting"
+    | "catalog"
+    | "meaning"
+    | "guessed";
   static: GraphSpec;
   dry?: GraphSpec;
   live?: GraphSpec;
@@ -165,6 +210,62 @@ export const REVIEW_FIXTURES = {
     label: "Catalog review (binding steps)",
     group: "catalog",
     static: buildStaticGraphSpecFromToml(catalogReviewBundle).spec,
+  },
+  CLAIM_TRIAGE: {
+    label: "36 Claim triage",
+    group: "meaning",
+    static: STATIC.STATIC_CLAIM_TRIAGE,
+    dry: DRY.DRY_CLAIM_TRIAGE,
+  },
+  CANDIDATE_SHORTLIST: {
+    label: "37 Candidate shortlist",
+    group: "meaning",
+    static: STATIC.STATIC_CANDIDATE_SHORTLIST,
+    dry: DRY.DRY_CANDIDATE_SHORTLIST,
+  },
+  NDA_REDLINE: {
+    label: "38 NDA redline",
+    group: "meaning",
+    static: STATIC.STATIC_NDA_REDLINE,
+    dry: DRY.DRY_NDA_REDLINE,
+  },
+  QUARTERLY_REVIEW_DECK: {
+    label: "39 Quarterly review deck",
+    group: "meaning",
+    static: STATIC.STATIC_QUARTERLY_REVIEW_DECK,
+    dry: DRY.DRY_QUARTERLY_REVIEW_DECK,
+  },
+  BUG_REPORT_TRIAGE: {
+    label: "40 Bug report triage",
+    group: "meaning",
+    static: STATIC.STATIC_BUG_REPORT_TRIAGE,
+    dry: DRY.DRY_BUG_REPORT_TRIAGE,
+  },
+  // The same five with every meaning fact removed: what the guesses give alone.
+  CLAIM_TRIAGE_GUESSED: {
+    label: "36 Claim triage, guessed",
+    group: "guessed",
+    static: withoutMeaningFacts(STATIC.STATIC_CLAIM_TRIAGE),
+  },
+  CANDIDATE_SHORTLIST_GUESSED: {
+    label: "37 Candidate shortlist, guessed",
+    group: "guessed",
+    static: withoutMeaningFacts(STATIC.STATIC_CANDIDATE_SHORTLIST),
+  },
+  NDA_REDLINE_GUESSED: {
+    label: "38 NDA redline, guessed",
+    group: "guessed",
+    static: withoutMeaningFacts(STATIC.STATIC_NDA_REDLINE),
+  },
+  QUARTERLY_REVIEW_DECK_GUESSED: {
+    label: "39 Quarterly review deck, guessed",
+    group: "guessed",
+    static: withoutMeaningFacts(STATIC.STATIC_QUARTERLY_REVIEW_DECK),
+  },
+  BUG_REPORT_TRIAGE_GUESSED: {
+    label: "40 Bug report triage, guessed",
+    group: "guessed",
+    static: withoutMeaningFacts(STATIC.STATIC_BUG_REPORT_TRIAGE),
   },
 } satisfies Record<string, ReviewFixture>;
 

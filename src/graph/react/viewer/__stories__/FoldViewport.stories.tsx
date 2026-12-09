@@ -221,30 +221,37 @@ export const SimpleFoldKeepsZoom: Story = {
     const canvas = within(canvasElement);
     const reset = () => canvas.getByLabelText(/Back to the suggested folds/);
     const frames = () => canvasElement.querySelectorAll(".simple-frame").length;
+    // The style folds a sub-method it leaves closed (the job offer's
+    // preparation here), so count the folded steps rather than expect none.
+    const opens = () => canvasElement.querySelectorAll(".simple-step-open").length;
+    const suggestedOpens = opens();
     const foldFrame = async () => {
       const fold = canvasElement.querySelector<HTMLElement>(".simple-frame-fold");
       if (!fold) throw new Error('no "for each" frame to fold');
       await userEvent.click(fold);
-      await waitFor(() => expect(canvasElement.querySelector(".simple-step-open")).not.toBeNull(), {
-        timeout: 5000,
-      });
+      await waitFor(() => expect(opens()).toBe(suggestedOpens + 1), { timeout: 5000 });
       await waitForSettledView(canvasElement);
     };
     await expect(frames()).toBeGreaterThan(0);
     await expect(reset()).toBeDisabled();
 
     // Fold the "for each" frame into one step: the zoom stays.
+    const foldedBefore = new Set(
+      Array.from(canvasElement.querySelectorAll(".simple-step-open")).map(
+        (button) => button.closest<HTMLElement>(".react-flow__node")?.dataset.id,
+      ),
+    );
     await foldFrame();
     await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
     await expect(reset()).not.toBeDisabled();
 
     // Open it again from its "steps inside" button: the zoom still stays.
-    const open = canvasElement.querySelector<HTMLElement>(".simple-step-open");
+    const open = Array.from(canvasElement.querySelectorAll<HTMLElement>(".simple-step-open")).find(
+      (button) => !foldedBefore.has(button.closest<HTMLElement>(".react-flow__node")?.dataset.id),
+    );
     if (!open) throw new Error("no folded step to open");
     await userEvent.click(open);
-    await waitFor(() => expect(canvasElement.querySelector(".simple-step-open")).toBeNull(), {
-      timeout: 5000,
-    });
+    await waitFor(() => expect(opens()).toBe(suggestedOpens), { timeout: 5000 });
     await waitForSettledView(canvasElement);
     await expect(viewportZoom(canvasElement)).toBeCloseTo(zoom, 6);
     await expect(reset()).toBeDisabled();
@@ -253,9 +260,7 @@ export const SimpleFoldKeepsZoom: Story = {
     // returns and the button says the folds are already the suggested ones.
     await foldFrame();
     await userEvent.click(reset());
-    await waitFor(() => expect(canvasElement.querySelector(".simple-step-open")).toBeNull(), {
-      timeout: 5000,
-    });
+    await waitFor(() => expect(opens()).toBe(suggestedOpens), { timeout: 5000 });
     await expect(frames()).toBeGreaterThan(0);
     await expect(reset()).toBeDisabled();
   },

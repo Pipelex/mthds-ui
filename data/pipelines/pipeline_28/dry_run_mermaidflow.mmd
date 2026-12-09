@@ -1,62 +1,62 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_426a4628c3["batch_analyze_cvs_for_job_offer"]
-        subgraph sg_n_6d40e404ec["prepare_job_offer"]
-            n_ab80fb84b9["analyze_job_requirements"]
-            s_aa9eb4e524(["job_requirements<br/>JobRequirements"]):::stuff
-            n_2b37a4d6d8["extract_one_job_offer"]
-            s_b2a9c25ac4(["job_offer_pages<br/>Page#91;#93;"]):::stuff
+    subgraph sg_n_fc979e49fb["batch_analyze_cvs_for_job_offer"]
+        subgraph sg_n_0e77c88620["prepare_job_offer"]
+            n_7d22265b5f["analyze_job_requirements"]
+            s_39e401454d(["job_requirements<br/>JobRequirements"]):::stuff
+            n_e9c3ef78b1["extract_one_job_offer"]
+            s_4ee6c9c761(["job_offer_pages<br/>Page#91;#93;"]):::stuff
         end
-        subgraph sg_n_929e915b0f["process_cv_batch"]
-            subgraph sg_n_ae7d899f51["process_cv"]
-                n_d575e35a8d["analyze_match"]
-                s_7df92985f6(["match_analysis<br/>CandidateMatch"]):::stuff
-                n_825d7e529c["analyze_one_cv"]
-                s_89af719ce5(["candidate_profile<br/>CandidateProfile"]):::stuff
-                n_0f91d98f75["extract_one_cv"]
-                s_851bc7e81f(["cv_pdf<br/>Document"]):::stuff
-                s_7eb239676f(["cv_pages<br/>Page#91;#93;"]):::stuff
+        subgraph sg_n_bf9e19d6db["process_cv_batch"]
+            subgraph sg_n_f6ba1e0d6f["process_cv"]
+                n_12608f1d73["analyze_match"]
+                s_5f3d3a5a62(["match_analysis<br/>CandidateMatch"]):::stuff
+                n_c633755c4b["analyze_one_cv"]
+                s_eee7fa5533(["candidate_profile<br/>CandidateProfile"]):::stuff
+                n_35e84dfe42["extract_one_cv"]
+                s_d4856616e9(["cv_pdf<br/>Document"]):::stuff
+                s_210afd8d36(["cv_pages<br/>Page#91;#93;"]):::stuff
             end
-            subgraph sg_n_4f25706860["process_cv"]
-                n_e98b3295a3["analyze_match"]
-                s_8ee2124b60(["match_analysis<br/>CandidateMatch"]):::stuff
-                n_6d2e4564f9["analyze_one_cv"]
-                s_4989a6f1b9(["candidate_profile<br/>CandidateProfile"]):::stuff
-                n_6684ba616f["extract_one_cv"]
-                s_e2e239d9ab(["cv_pdf<br/>Document"]):::stuff
-                s_f7b85b0e32(["cv_pages<br/>Page#91;#93;"]):::stuff
+            subgraph sg_n_6c560a2f46["process_cv"]
+                n_9f07af3e17["analyze_match"]
+                s_3cc2fa5dee(["match_analysis<br/>CandidateMatch"]):::stuff
+                n_704302fd51["analyze_one_cv"]
+                s_0b801493c7(["candidate_profile<br/>CandidateProfile"]):::stuff
+                n_a506e6508f["extract_one_cv"]
+                s_3521429441(["cv_pdf<br/>Document"]):::stuff
+                s_1eaee51e05(["cv_pages<br/>Page#91;#93;"]):::stuff
             end
         end
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_d6a6ae5e90(["job_offer_pdf<br/>Document"]):::stuff
+    s_7113871035(["job_offer_pdf<br/>Document"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_6684ba616f --> s_f7b85b0e32
-    n_2b37a4d6d8 --> s_b2a9c25ac4
-    n_6d2e4564f9 --> s_4989a6f1b9
-    n_825d7e529c --> s_89af719ce5
-    n_ab80fb84b9 --> s_aa9eb4e524
-    n_0f91d98f75 --> s_7eb239676f
-    n_d575e35a8d --> s_7df92985f6
-    n_e98b3295a3 --> s_8ee2124b60
-    s_851bc7e81f --> n_0f91d98f75
-    s_e2e239d9ab --> n_6684ba616f
-    s_f7b85b0e32 --> n_6d2e4564f9
-    s_b2a9c25ac4 --> n_ab80fb84b9
-    s_4989a6f1b9 --> n_e98b3295a3
-    s_89af719ce5 --> n_d575e35a8d
-    s_aa9eb4e524 --> n_e98b3295a3
-    s_aa9eb4e524 --> n_d575e35a8d
-    s_d6a6ae5e90 --> n_2b37a4d6d8
-    s_7eb239676f --> n_825d7e529c
+    n_e9c3ef78b1 --> s_4ee6c9c761
+    n_7d22265b5f --> s_39e401454d
+    n_704302fd51 --> s_0b801493c7
+    n_a506e6508f --> s_1eaee51e05
+    n_c633755c4b --> s_eee7fa5533
+    n_12608f1d73 --> s_5f3d3a5a62
+    n_9f07af3e17 --> s_3cc2fa5dee
+    n_35e84dfe42 --> s_210afd8d36
+    s_4ee6c9c761 --> n_7d22265b5f
+    s_39e401454d --> n_12608f1d73
+    s_39e401454d --> n_9f07af3e17
+    s_0b801493c7 --> n_9f07af3e17
+    s_1eaee51e05 --> n_704302fd51
+    s_eee7fa5533 --> n_12608f1d73
+    s_210afd8d36 --> n_c633755c4b
+    s_7113871035 --> n_e9c3ef78b1
+    s_d4856616e9 --> n_35e84dfe42
+    s_3521429441 --> n_a506e6508f
 
     %% Batch edges: list-item relationships
-    s_ac08660b60(["match_analyses<br/>CandidateMatch#91;#93;"]):::stuff
-    s_7df92985f6 -."[0]".-> s_ac08660b60
-    s_8ee2124b60 -."[1]".-> s_ac08660b60
+    s_8aed2c9875(["match_analyses<br/>CandidateMatch#91;#93;"]):::stuff
+    s_5f3d3a5a62 -."[0]".-> s_8aed2c9875
+    s_3cc2fa5dee -."[1]".-> s_8aed2c9875
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -64,8 +64,8 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_426a4628c3 fill:#e6f3ff
-    style sg_n_4f25706860 fill:#fffde6
-    style sg_n_6d40e404ec fill:#e6ffe6
-    style sg_n_929e915b0f fill:#e6ffe6
-    style sg_n_ae7d899f51 fill:#fffde6
+    style sg_n_0e77c88620 fill:#e6ffe6
+    style sg_n_6c560a2f46 fill:#fffde6
+    style sg_n_bf9e19d6db fill:#e6ffe6
+    style sg_n_f6ba1e0d6f fill:#fffde6
+    style sg_n_fc979e49fb fill:#e6f3ff

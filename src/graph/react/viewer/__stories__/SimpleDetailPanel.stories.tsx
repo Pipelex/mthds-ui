@@ -264,6 +264,12 @@ export const ARepeatedGroup: Story = {
   },
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
+    // The style folds a batch it finds of little interest: the reader opens it.
+    if (!canvasElement.querySelector(".react-flow__node-simpleFrame")) {
+      await userEvent.click(
+        within(canvasElement).getByRole("button", { name: "Expand all controllers" }),
+      );
+    }
     const frame = await waitFor(() => {
       const el = canvasElement.querySelector<HTMLElement>(".react-flow__node-simpleFrame");
       if (!el) throw new Error("no frame");
@@ -378,7 +384,7 @@ export const AnArrow: Story = {
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     const edge = await waitFor(() => {
-      const el = canvasElement.querySelector<SVGGElement>(".react-flow__edge-routed");
+      const el = canvasElement.querySelector<SVGGElement>(".react-flow__edge-simpleFlow");
       if (!el) throw new Error("no arrow");
       return el;
     });
@@ -439,7 +445,7 @@ export const AnArrowThroughAStatusUpdateAndAStyleSwitch: Story = {
     await waitForGraphRender(canvasElement);
     const canvas = within(canvasElement);
     const edge = await waitFor(() => {
-      const el = canvasElement.querySelector<SVGGElement>(".react-flow__edge-routed");
+      const el = canvasElement.querySelector<SVGGElement>(".react-flow__edge-simpleFlow");
       if (!el) throw new Error("no arrow");
       return el;
     });
@@ -451,7 +457,7 @@ export const AnArrowThroughAStatusUpdateAndAStyleSwitch: Story = {
     // Give the rebuilt edges the time to land, then check the arrow is still lit.
     await new Promise((resolve) => setTimeout(resolve, 300));
     await expect(
-      canvasElement.querySelector(".react-flow__edge-routed.selected"),
+      canvasElement.querySelector(".react-flow__edge-simpleFlow.selected"),
     ).toBeInTheDocument();
     await expect(canvasElement.querySelector(".simple-detail")).toBeInTheDocument();
 

@@ -5,10 +5,27 @@ import {
   FOLD_VIEW_MIN_ZOOM,
   foldAnchorPoint,
   foldViewport,
+  framedNodes,
 } from "@graph/react/viewer/foldViewport";
+import { NODE_TYPE_SIMPLE_BAND, NODE_TYPE_SIMPLE_STEP } from "@graph/types";
 
 const view = { width: 1000, height: 800 };
 const viewport = { x: 100, y: 50, zoom: 1 };
+
+describe("framedNodes", () => {
+  const nodes = [
+    { id: "band", type: NODE_TYPE_SIMPLE_BAND },
+    { id: "step", type: NODE_TYPE_SIMPLE_STEP },
+  ];
+
+  it("frames the stage bands with the steps while they are shown", () => {
+    expect(framedNodes(nodes, true).map((node) => node.id)).toEqual(["band", "step"]);
+  });
+
+  it("leaves the stage bands out of the framing while they are hidden", () => {
+    expect(framedNodes(nodes, false).map((node) => node.id)).toEqual(["step"]);
+  });
+});
 
 describe("foldAnchorPoint", () => {
   const box = { x: 10, y: 20, width: 100, height: 40 };

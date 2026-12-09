@@ -75,6 +75,22 @@ export const CONTRACTS_MEETING_TRIAGE = {
         json_schema: {
           description: "The answer to a yes/no question",
           properties: {
+            probability: {
+              anyOf: [
+                {
+                  maximum: 1,
+                  minimum: 0,
+                  type: "number",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+              title: "Probability",
+            },
             yes_no: {
               description: "Whether the answer is yes (true) or no (false).",
               title: "Yes No",
@@ -95,6 +111,22 @@ export const CONTRACTS_MEETING_TRIAGE = {
       json_schema: {
         description: "Whether the meeting request is accepted",
         properties: {
+          probability: {
+            anyOf: [
+              {
+                maximum: 1,
+                minimum: 0,
+                type: "number",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+            title: "Probability",
+          },
           yes_no: {
             description: "Whether the answer is yes (true) or no (false).",
             title: "Yes No",
@@ -117,13 +149,74 @@ export const CONTRACTS_MEETING_TRIAGE = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -137,6 +230,22 @@ export const CONTRACTS_MEETING_TRIAGE = {
       json_schema: {
         description: "The answer to a yes/no question",
         properties: {
+          probability: {
+            anyOf: [
+              {
+                maximum: 1,
+                minimum: 0,
+                type: "number",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+            title: "Probability",
+          },
           yes_no: {
             description: "Whether the answer is yes (true) or no (false).",
             title: "Yes No",
@@ -159,13 +268,74 @@ export const CONTRACTS_MEETING_TRIAGE = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -234,13 +404,74 @@ export const CONTRACTS_MEETING_TRIAGE = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -279,13 +510,74 @@ export const CONTRACTS_MEETING_TRIAGE = {
         json_schema: {
           description: "A text",
           properties: {
+            mime_type: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The MIME type of the stored text: text/plain or text/markdown",
+              title: "Mime Type",
+            },
+            preview: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The first few hundred characters of the stored text, always its true start",
+              title: "Preview",
+            },
+            size: {
+              anyOf: [
+                {
+                  type: "integer",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description: "The length of the stored text, in bytes as stored",
+              title: "Size",
+            },
             text: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
               description: "The text",
               title: "Text",
-              type: "string",
+            },
+            url: {
+              anyOf: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "null",
+                },
+              ],
+              default: null,
+              description:
+                "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+              title: "Url",
             },
           },
-          required: ["text"],
           title: "native.Text",
           type: "object",
         },
@@ -299,6 +591,22 @@ export const CONTRACTS_MEETING_TRIAGE = {
       json_schema: {
         description: "Whether the meeting request is accepted",
         properties: {
+          probability: {
+            anyOf: [
+              {
+                maximum: 1,
+                minimum: 0,
+                type: "number",
+              },
+              {
+                type: "null",
+              },
+            ],
+            default: null,
+            description:
+              "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+            title: "Probability",
+          },
           yes_no: {
             description: "Whether the answer is yes (true) or no (false).",
             title: "Yes No",
@@ -433,7 +741,23 @@ export const OUTPUT_FORM_MEETING_TRIAGE = {
     field: {
       concept_ref: "scheduling.Verdict",
       description: "Whether the meeting request is accepted",
-      kind: "boolean",
+      fields: [
+        {
+          description: "Whether the answer is yes (true) or no (false).",
+          kind: "boolean",
+          name: "yes_no",
+          required: true,
+        },
+        {
+          description:
+            "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+          integer: false,
+          kind: "number",
+          name: "probability",
+          required: false,
+        },
+      ],
+      kind: "object",
       name: "output",
       refines: ["native.YesNo"],
       required: true,
@@ -443,7 +767,23 @@ export const OUTPUT_FORM_MEETING_TRIAGE = {
     field: {
       concept_ref: "native.YesNo",
       description: "The answer to a yes/no question",
-      kind: "boolean",
+      fields: [
+        {
+          description: "Whether the answer is yes (true) or no (false).",
+          kind: "boolean",
+          name: "yes_no",
+          required: true,
+        },
+        {
+          description:
+            "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+          integer: false,
+          kind: "number",
+          name: "probability",
+          required: false,
+        },
+      ],
+      kind: "object",
       name: "output",
       required: true,
     },
@@ -496,7 +836,23 @@ export const OUTPUT_FORM_MEETING_TRIAGE = {
     field: {
       concept_ref: "scheduling.Verdict",
       description: "Whether the meeting request is accepted",
-      kind: "boolean",
+      fields: [
+        {
+          description: "Whether the answer is yes (true) or no (false).",
+          kind: "boolean",
+          name: "yes_no",
+          required: true,
+        },
+        {
+          description:
+            "The probability that the answer is yes, from 0 to 1, when the producer reports one.",
+          integer: false,
+          kind: "number",
+          name: "probability",
+          required: false,
+        },
+      ],
+      kind: "object",
       name: "output",
       refines: ["native.YesNo"],
       required: true,

@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "57a7f52c-121f-4545-b59b-31fb95ae94f8",
-  "created_at": "2026-09-27T08:49:21.665043Z",
+  "graph_id": "873fe83b-5bb6-4b50-a5c6-63c8486b5873",
+  "created_at": "2026-12-09T21:12:35.144080Z",
   "pipeline_ref": {
     "domain": "text_processing",
     "main_pipe": "summarize",
@@ -28,18 +28,20 @@
   },
   "nodes": [
     {
-      "id": "57a7f52c-121f-4545-b59b-31fb95ae94f8:node_0",
+      "id": "873fe83b-5bb6-4b50-a5c6-63c8486b5873:node_0",
+      "path": "text_processing.summarize",
       "kind": "operator",
       "pipe_code": "summarize",
       "pipe_type": "PipeLLM",
       "description": "Summarize input text",
+      "activity": null,
       "domain_code": "text_processing",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:21.665043Z",
-        "ended_at": "2026-09-27T08:49:21.666794Z",
-        "duration": 0.001751
+        "started_at": "2026-12-09T21:12:35.144080Z",
+        "ended_at": "2026-12-09T21:12:35.147945Z",
+        "duration": 0.003865
       },
       "io": {
         "inputs": [
@@ -49,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "jSD3Q",
+            "digest": "oWGs5",
             "data": {
-              "text": "EaVihLUNATOheFRDNzLx"
+              "text": "fInecdZjeFXRfRlepwnx"
             },
             "multiplicity": null,
             "extra": {}
@@ -64,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X9pqc",
+            "digest": "mfpx2",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize the following text concisely:\n\n\u003ctext>\nEaVihLUNATOheFRDNzLx\n\u003c/text>\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Summarize the following text concisely:\n\n\u003ctext>\nfInecdZjeFXRfRlepwnx\n\u003c/text>\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -74,6 +76,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -113,11 +116,11 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Summarize the following text concisely:\n\n\u003ctext>\nEaVihLUNATOheFRDNzLx\n\u003c/text>",
+        "rendered_user_prompt": "Summarize the following text concisely:\n\n\u003ctext>\nfInecdZjeFXRfRlepwnx\n\u003c/text>",
         "structuring_path": "text"
       }
     }
@@ -190,6 +193,9 @@
       "code": "summarize",
       "domain_code": "text_processing",
       "description": "Summarize input text",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "text": {
           "concept": {
@@ -200,7 +206,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -212,7 +220,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -246,14 +256,71 @@
         "description": "A text summary of content",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "text_processing__Summary",
         "type": "object"
       }
@@ -268,14 +335,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }

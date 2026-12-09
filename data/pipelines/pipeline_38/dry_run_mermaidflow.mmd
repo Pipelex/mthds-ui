@@ -1,0 +1,98 @@
+flowchart LR
+
+    %% Pipe and stuff nodes within controller subgraphs
+    subgraph sg_n_ce9480ae8a["redline_nda"]
+        n_2cde6e980b[/"review.decision"/]
+        s_872c182e8c(["decision<br/>Text"]):::stuff
+        n_1f70027c41[/"review.headline"/]
+        s_8e51253964(["headline<br/>Text"]):::stuff
+        subgraph sg_n_fb6405a632["review_clause_batch"]
+            n_276b3e8769["review_clause"]
+            s_2ecde6e207(["clause<br/>Clause"]):::stuff
+            s_b93998aec1(["clause_finding<br/>ClauseFinding"]):::stuff
+            n_4524062655["review_clause"]
+            s_d820e10c03(["clause<br/>Clause"]):::stuff
+            s_81e929c35c(["clause_finding<br/>ClauseFinding"]):::stuff
+            n_a4531cb382["review_clause"]
+            s_59bb9793f3(["clause<br/>Clause"]):::stuff
+            s_fd282d9d17(["clause_finding<br/>ClauseFinding"]):::stuff
+        end
+        n_bd838c1ba6["compose_brief"]
+        s_e472fe5c87(["brief<br/>ReviewBrief"]):::stuff
+        n_8995716d90["compose_cover_note"]
+        s_3f4d7d9382(["cover_note<br/>Text"]):::stuff
+        n_f71642a4df["decide_on_nda"]
+        s_b30fea0c39(["review<br/>NdaReview"]):::stuff
+        n_c372033bb3["print_redline"]
+        s_e1134b73ca(["redline<br/>Redline"]):::stuff
+        n_42997b68ac["read_nda"]
+        s_039e35c952(["nda_pages<br/>Page#91;#93;"]):::stuff
+        n_9fa9f343c3["read_playbook"]
+        s_53fff309de(["playbook_pages<br/>Page#91;#93;"]):::stuff
+        n_8faa863512["split_clauses"]
+        s_e50cd0137a(["clauses<br/>Clause#91;#93;"]):::stuff
+    end
+
+    %% Pipeline input stuff nodes (no producer)
+    s_08b457ee1a(["counterparty<br/>Text"]):::stuff
+    s_255a95a39c(["deal_value<br/>Number"]):::stuff
+    s_99c59eed79(["findings<br/>ClauseFinding#91;#93;"]):::stuff
+    s_3f0a85dbaa(["nda<br/>Nda"]):::stuff
+    s_b6f3a79678(["playbook<br/>Playbook"]):::stuff
+    s_8bda652a6c(["request<br/>Text"]):::stuff
+
+    %% Data flow edges: producer -> stuff -> consumer
+    n_42997b68ac --> s_039e35c952
+    n_2cde6e980b --> s_872c182e8c
+    n_f71642a4df --> s_b30fea0c39
+    n_c372033bb3 --> s_e1134b73ca
+    n_8995716d90 --> s_3f4d7d9382
+    n_bd838c1ba6 --> s_e472fe5c87
+    n_276b3e8769 --> s_b93998aec1
+    n_4524062655 --> s_81e929c35c
+    n_a4531cb382 --> s_fd282d9d17
+    n_9fa9f343c3 --> s_53fff309de
+    n_8faa863512 --> s_e50cd0137a
+    n_1f70027c41 --> s_8e51253964
+    s_99c59eed79 --> n_c372033bb3
+    s_99c59eed79 --> n_f71642a4df
+    s_3f0a85dbaa --> n_42997b68ac
+    s_039e35c952 --> n_8faa863512
+    s_b6f3a79678 --> n_9fa9f343c3
+    s_872c182e8c --> n_8995716d90
+    s_255a95a39c --> n_bd838c1ba6
+    s_b30fea0c39 --> n_1f70027c41
+    s_b30fea0c39 --> n_2cde6e980b
+    s_b30fea0c39 --> n_c372033bb3
+    s_8bda652a6c --> n_bd838c1ba6
+    s_3f4d7d9382 --> n_c372033bb3
+    s_e472fe5c87 --> n_276b3e8769
+    s_e472fe5c87 --> n_4524062655
+    s_e472fe5c87 --> n_a4531cb382
+    s_e472fe5c87 --> n_f71642a4df
+    s_08b457ee1a --> n_8995716d90
+    s_08b457ee1a --> n_bd838c1ba6
+    s_53fff309de --> n_276b3e8769
+    s_53fff309de --> n_4524062655
+    s_53fff309de --> n_a4531cb382
+    s_2ecde6e207 --> n_276b3e8769
+    s_d820e10c03 --> n_4524062655
+    s_59bb9793f3 --> n_a4531cb382
+    s_8e51253964 --> n_8995716d90
+
+    %% Batch edges: list-item relationships
+    s_e50cd0137a -."[0]".-> s_2ecde6e207
+    s_e50cd0137a -."[1]".-> s_d820e10c03
+    s_e50cd0137a -."[2]".-> s_59bb9793f3
+    s_b93998aec1 -."[0]".-> s_99c59eed79
+    s_81e929c35c -."[1]".-> s_99c59eed79
+    s_fd282d9d17 -."[2]".-> s_99c59eed79
+
+    %% Style definitions
+    classDef failed fill:#ffcccc,stroke:#cc0000
+    classDef stuff fill:#fff3e6,stroke:#cc6600,stroke-width:2px
+    classDef controller fill:#e6f3ff,stroke:#0066cc
+
+    %% Subgraph depth-based coloring
+    style sg_n_ce9480ae8a fill:#e6f3ff
+    style sg_n_fb6405a632 fill:#e6ffe6

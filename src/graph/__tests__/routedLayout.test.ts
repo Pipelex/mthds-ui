@@ -66,10 +66,12 @@ describe("routed layout", () => {
     for (const edge of edges) expect(edge.route).toBeUndefined();
   });
 
-  it("hands a route to ReactFlow in the edge's data, and nothing otherwise", async () => {
+  it("hands a route to ReactFlow in the edge's data, and no route otherwise", async () => {
     const routed = toAppEdges((await layout(true)).edges);
     expect(routed.every((e) => e.data?.route !== undefined)).toBe(true);
+    // An unrouted edge may still carry data of its own (a pulse along a
+    // decision's branches and the subject's thread), but never a route.
     const free = toAppEdges((await layout(false)).edges);
-    expect(free.every((e) => !("data" in e))).toBe(true);
+    expect(free.every((e) => e.data?.route === undefined)).toBe(true);
   });
 });

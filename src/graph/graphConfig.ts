@@ -93,6 +93,19 @@ export const DARK_PALETTE_COLORS: Record<string, string> = {
   "--color-accent-strong": "#3b82f6",
   "--color-warning": "#FFB86C",
 
+  // The simple style's colours (SimpleStyle.css): the subject's thread, a
+  // plain arrow, a step whose model makes something, and the tones of a
+  // verdict and of a decision's branches, which follow the shared tone roles.
+  "--simple-thread": "hsl(213 94% 68%)",
+  "--simple-edge": "hsl(220 9% 52%)",
+  "--simple-ai-accent": "var(--color-accent)",
+  "--simple-ai-border": "color-mix(in srgb, var(--color-accent) 55%, transparent)",
+  "--simple-ai-fill": "color-mix(in srgb, var(--color-accent) 7%, var(--surface-panel))",
+  "--simple-tone-positive": "var(--positive)",
+  "--simple-tone-caution": "var(--caution)",
+  "--simple-tone-negative": "var(--negative)",
+  "--simple-tone-neutral": "var(--neutral)",
+
   // Controller-group palette (tinted borders/backgrounds per controller type)
   "--ctrl-sequence-border": "rgba(148, 163, 184, 0.25)",
   "--ctrl-sequence-bg": "rgba(148, 163, 184, 0.03)",
@@ -173,6 +186,19 @@ export const LIGHT_PALETTE_COLORS: Record<string, string> = {
   "--color-accent": "#0284c7",
   "--color-accent-strong": "#0284c7",
   "--color-warning": "#d97706",
+
+  // The simple style's colours (SimpleStyle.css): the subject's thread, a
+  // plain arrow, a step whose model makes something, and the tones of a
+  // verdict and of a decision's branches, which follow the shared tone roles.
+  "--simple-thread": "hsl(221 83% 53%)",
+  "--simple-edge": "hsl(220 9% 62%)",
+  "--simple-ai-accent": "var(--color-accent)",
+  "--simple-ai-border": "color-mix(in srgb, var(--color-accent) 55%, transparent)",
+  "--simple-ai-fill": "color-mix(in srgb, var(--color-accent) 7%, var(--surface-panel))",
+  "--simple-tone-positive": "var(--positive)",
+  "--simple-tone-caution": "var(--caution)",
+  "--simple-tone-negative": "var(--negative)",
+  "--simple-tone-neutral": "var(--neutral)",
 
   // Controller-group palette
   "--ctrl-sequence-border": "rgba(71, 85, 105, 0.3)",

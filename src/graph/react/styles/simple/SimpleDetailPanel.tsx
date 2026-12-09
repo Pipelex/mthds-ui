@@ -323,11 +323,11 @@ function ArrowView({ detail, mode, renderValue, onOpenNode }: ViewProps<SimpleAr
       <dl className="simple-detail-ends">
         <dt>{S.arrowFrom}</dt>
         <dd>
-          <NodeLink link={detail.from} onOpenNode={onOpenNode} />
+          <NodeLinks links={detail.from} onOpenNode={onOpenNode} />
         </dd>
         <dt>{S.arrowTo}</dt>
         <dd>
-          <NodeLink link={detail.to} onOpenNode={onOpenNode} />
+          <NodeLinks links={detail.to} onOpenNode={onOpenNode} />
         </dd>
       </dl>
       {detail.outcome && (
@@ -578,6 +578,26 @@ function ValueLinks({
 }
 
 /** A drawn node named in the panel: a method input or result reads as such, a step by its title. */
+/** An arrow's end: one node, or the several a junction stands between, one per line. */
+function NodeLinks({
+  links,
+  onOpenNode,
+}: {
+  links: readonly SimpleNodeLink[];
+  onOpenNode?: (nodeId: string, event: React.MouseEvent) => void;
+}) {
+  if (links.length === 1) return <NodeLink link={links[0]} onOpenNode={onOpenNode} />;
+  return (
+    <ul className="simple-detail-end-list">
+      {links.map((link) => (
+        <li key={link.nodeId}>
+          <NodeLink link={link} onOpenNode={onOpenNode} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function NodeLink({
   link,
   onOpenNode,

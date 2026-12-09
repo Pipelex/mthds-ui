@@ -17,6 +17,7 @@ import {
   parseConceptRef,
   qualifiedStructureClassName,
 } from "./conceptRefs";
+import { readConceptFacts } from "./meaningFacts";
 import { normalizePipe } from "./normalizePipe";
 import type {
   ConceptStructure,
@@ -41,6 +42,14 @@ const FIELD_TYPE_TO_JSON: Record<string, Record<string, unknown>> = {
   dict: { type: "object" },
   concept: { type: "object" },
 };
+
+/** A field's bound as the method writes it, and the JSON Schema keyword it becomes. */
+const JSON_SCHEMA_BOUND = {
+  minimum: "minimum",
+  maximum: "maximum",
+  exclusive_minimum: "exclusiveMinimum",
+  exclusive_maximum: "exclusiveMaximum",
+} as const;
 
 function fieldSchema(spec: Record<string, unknown>): Record<string, unknown> {
   const typeName = strOrNull(spec.type) ?? "text";
@@ -70,6 +79,10 @@ function fieldSchema(spec: Record<string, unknown>): Record<string, unknown> {
   }
   if (spec.default_value !== undefined && spec.default_value !== null) {
     schema.default = spec.default_value;
+  }
+  // A number's bounds, as JSON Schema states them: what a rating's scale is read from.
+  for (const bound of ["minimum", "maximum", "exclusive_minimum", "exclusive_maximum"] as const) {
+    if (typeof spec[bound] === "number") schema[JSON_SCHEMA_BOUND[bound]] = spec[bound];
   }
   return schema;
 }
@@ -218,6 +231,7 @@ function parseConcepts(raw: unknown, domain: string, diagnostics: Diagnostic[]):
       structure_class_name: structureClassName,
       refines: qualifyRefines(entry.refines, domain, declaredCodes, code, diagnostics),
       json_schema: deriveJsonSchema(entry.structure, structureClassName, description),
+      ...readConceptFacts(entry),
     };
     if (isPlainObject(entry.structure)) {
       structures[code] = parseStructureFields(entry.structure);

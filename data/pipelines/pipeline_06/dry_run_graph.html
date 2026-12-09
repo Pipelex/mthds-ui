@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101",
-  "created_at": "2026-09-27T08:49:46.800209Z",
+  "graph_id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29",
+  "created_at": "2026-12-09T21:13:00.764171Z",
   "pipeline_ref": {
     "domain": "report_generation",
     "main_pipe": "multi_format_report",
@@ -28,18 +28,20 @@
   },
   "nodes": [
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_0",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "path": "report_generation.multi_format_report",
       "kind": "controller",
       "pipe_code": "multi_format_report",
       "pipe_type": "PipeSequence",
       "description": "Analyze data then generate chart, table, and narrative in parallel",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.800209Z",
-        "ended_at": "2026-09-27T08:49:46.811435Z",
-        "duration": 0.011226
+        "started_at": "2026-12-09T21:13:00.764171Z",
+        "ended_at": "2026-12-09T21:13:00.781596Z",
+        "duration": 0.017425
       },
       "io": {
         "inputs": [
@@ -49,9 +51,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NxK54",
+            "digest": "4BEH4",
             "data": {
-              "text": "klfkTOHQyUkoJbmFTbwz"
+              "text": "NVklJaPCSuHEMDgHlBst"
             },
             "multiplicity": null,
             "extra": {}
@@ -64,9 +66,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "eoMNK",
+            "digest": "ZZfQK",
             "data": {
-              "text": "# Data Report\n\n## Narrative\n\u003cnarrative>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    \n\u003c/narrative>\n\n## Data Table\n\u003ctable_data>\n{\n    \"VZtkAHFSSQTBVMjPWhfj\": \"421\"\n}\n\u003c/table_data>\n\n## Chart\n\u003cchart_spec>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    \n\u003c/chart_spec>"
+              "text": "# Data Report\n\n## Narrative\n\u003cnarrative>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    \n\u003c/narrative>\n\n## Data Table\n\u003ctable_data>\n{\n    \"HPMKGWhWVnghqqAZwUeq\": \"c7ba4c\"\n}\n\u003c/table_data>\n\n## Chart\n\u003cchart_spec>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    \n\u003c/chart_spec>"
             },
             "multiplicity": null,
             "extra": {}
@@ -74,6 +76,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -108,18 +111,20 @@
       }
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_1",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "path": "report_generation.multi_format_report/step_1",
       "kind": "operator",
       "pipe_code": "analyze_data",
       "pipe_type": "PipeLLM",
       "description": "Analyze raw data for key insights",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.801291Z",
-        "ended_at": "2026-09-27T08:49:46.802703Z",
-        "duration": 0.001412
+        "started_at": "2026-12-09T21:13:00.765504Z",
+        "ended_at": "2026-12-09T21:13:00.768018Z",
+        "duration": 0.002514
       },
       "io": {
         "inputs": [
@@ -129,10 +134,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NxK54",
-            "data": {
-              "text": "klfkTOHQyUkoJbmFTbwz"
-            },
+            "digest": "4BEH4",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -144,9 +147,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "f3cnB",
+            "digest": "FvEYM",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nNVklJaPCSuHEMDgHlBst\n\u003c/data>\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -154,6 +157,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -193,27 +197,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>",
+        "rendered_user_prompt": "Analyze the following data and extract key insights:\n\n\u003cdata>\nNVklJaPCSuHEMDgHlBst\n\u003c/data>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "path": "report_generation.multi_format_report/step_2",
       "kind": "controller",
       "pipe_code": "generate_outputs",
       "pipe_type": "PipeParallel",
       "description": "Generate chart, table, and narrative in parallel",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.802797Z",
-        "ended_at": "2026-09-27T08:49:46.809341Z",
-        "duration": 0.006544
+        "started_at": "2026-12-09T21:13:00.768155Z",
+        "ended_at": "2026-12-09T21:13:00.777908Z",
+        "duration": 0.009753
       },
       "io": {
         "inputs": [
@@ -223,10 +229,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "f3cnB",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    "
-            },
+            "digest": "FvEYM",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -238,9 +242,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7KjBw",
+            "digest": "2FG6d",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -251,10 +255,10 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hg2Jc",
+            "digest": "bDzTk",
             "data": {
               "json_obj": {
-                "VZtkAHFSSQTBVMjPWhfj": "421"
+                "HPMKGWhWVnghqqAZwUeq": "c7ba4c"
               }
             },
             "multiplicity": null,
@@ -266,9 +270,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "e6uin",
+            "digest": "GKP84",
             "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    "
+              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    "
             },
             "multiplicity": null,
             "extra": {}
@@ -279,18 +283,18 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "aEfCw",
+            "digest": "cN63f",
             "data": {
               "chart_spec": {
-                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    "
+                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    "
               },
               "table_data": {
                 "json_obj": {
-                  "VZtkAHFSSQTBVMjPWhfj": "421"
+                  "HPMKGWhWVnghqqAZwUeq": "c7ba4c"
                 }
               },
               "narrative": {
-                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    "
+                "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    "
               }
             },
             "multiplicity": null,
@@ -299,6 +303,7 @@
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -335,18 +340,20 @@
       }
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_3",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
+      "path": "report_generation.multi_format_report/step_2/branch_1",
       "kind": "operator",
       "pipe_code": "generate_chart",
       "pipe_type": "PipeLLM",
       "description": "Generate chart specification from insights",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.803842Z",
-        "ended_at": "2026-09-27T08:49:46.805366Z",
-        "duration": 0.001524
+        "started_at": "2026-12-09T21:13:00.769332Z",
+        "ended_at": "2026-12-09T21:13:00.771452Z",
+        "duration": 0.00212
       },
       "io": {
         "inputs": [
@@ -356,10 +363,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "f3cnB",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    "
-            },
+            "digest": "FvEYM",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -371,16 +376,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7KjBw",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    "
-            },
+            "digest": "2FG6d",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -420,27 +424,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    \n\u003c/insight>",
+        "rendered_user_prompt": "Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nNVklJaPCSuHEMDgHlBst\n\u003c/data>\n    \n\u003c/insight>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_4",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
+      "path": "report_generation.multi_format_report/step_2/branch_2",
       "kind": "operator",
       "pipe_code": "generate_table",
       "pipe_type": "PipeLLM",
       "description": "Generate structured table from insights",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.805608Z",
-        "ended_at": "2026-09-27T08:49:46.807769Z",
-        "duration": 0.002161
+        "started_at": "2026-12-09T21:13:00.771523Z",
+        "ended_at": "2026-12-09T21:13:00.777479Z",
+        "duration": 0.005956
       },
       "io": {
         "inputs": [
@@ -450,10 +456,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "f3cnB",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    "
-            },
+            "digest": "FvEYM",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -465,18 +469,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hg2Jc",
-            "data": {
-              "json_obj": {
-                "VZtkAHFSSQTBVMjPWhfj": "421"
-              }
-            },
+            "digest": "bDzTk",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -516,27 +517,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Create a structured data table summarizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    \n\u003c/insight>\n\n---\nThe instance we want to generate will be for the following class:\nclass report_generation__TableData(JSONContent):\n    \"\"\"Structured table data\"\"\"\n    # No additional fields\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Create a structured data table summarizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nNVklJaPCSuHEMDgHlBst\n\u003c/data>\n    \n\u003c/insight>\n\n---\nThe instance we want to generate will be for the following class:\nclass report_generation__TableData(JSONContent):\n    \"\"\"Structured table data\"\"\"\n    json_obj: Dict[str, Any]  # The JSON object\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_5",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
+      "path": "report_generation.multi_format_report/step_2/branch_3",
       "kind": "operator",
       "pipe_code": "write_narrative",
       "pipe_type": "PipeLLM",
       "description": "Write narrative description of insights",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.808005Z",
-        "ended_at": "2026-09-27T08:49:46.808969Z",
-        "duration": 0.000964
+        "started_at": "2026-12-09T21:13:00.774380Z",
+        "ended_at": "2026-12-09T21:13:00.776943Z",
+        "duration": 0.002563
       },
       "io": {
         "inputs": [
@@ -546,10 +549,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "f3cnB",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    "
-            },
+            "digest": "FvEYM",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -561,16 +562,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "e6uin",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    "
-            },
+            "digest": "GKP84",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -610,27 +610,29 @@
         ]
       },
       "execution_data": {
-        "resolved_model": "claude-4.6-sonnet",
-        "resolved_model_for_object": "claude-4.6-sonnet",
+        "resolved_model": "gpt-5.6-terra",
+        "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nklfkTOHQyUkoJbmFTbwz\n\u003c/data>\n    \n\u003c/insight>",
+        "rendered_user_prompt": "Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insights:\n\n\u003cdata>\nNVklJaPCSuHEMDgHlBst\n\u003c/data>\n    \n\u003c/insight>",
         "structuring_path": "text"
       }
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
+      "path": "report_generation.multi_format_report/step_3",
       "kind": "operator",
       "pipe_code": "assemble_report",
       "pipe_type": "PipeCompose",
       "description": "Assemble final report from all outputs",
+      "activity": null,
       "domain_code": "report_generation",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-09-27T08:49:46.809639Z",
-        "ended_at": "2026-09-27T08:49:46.811264Z",
-        "duration": 0.001625
+        "started_at": "2026-12-09T21:13:00.778397Z",
+        "ended_at": "2026-12-09T21:13:00.781260Z",
+        "duration": 0.002863
       },
       "io": {
         "inputs": [
@@ -640,10 +642,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7KjBw",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    "
-            },
+            "digest": "2FG6d",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -653,12 +653,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hg2Jc",
-            "data": {
-              "json_obj": {
-                "VZtkAHFSSQTBVMjPWhfj": "421"
-              }
-            },
+            "digest": "bDzTk",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           },
@@ -668,10 +664,8 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "e6uin",
-            "data": {
-              "text": "DRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    "
-            },
+            "digest": "GKP84",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
@@ -683,16 +677,15 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "eoMNK",
-            "data": {
-              "text": "# Data Report\n\n## Narrative\n\u003cnarrative>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    \n\u003c/narrative>\n\n## Data Table\n\u003ctable_data>\n{\n    \"VZtkAHFSSQTBVMjPWhfj\": \"421\"\n}\n\u003c/table_data>\n\n## Chart\n\u003cchart_spec>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    \n\u003c/chart_spec>"
-            },
+            "digest": "ZZfQK",
+            "data": null,
             "multiplicity": null,
             "extra": {}
           }
         ]
       },
       "error": null,
+      "error_stack": null,
       "tags": {},
       "metrics": {},
       "usage": {
@@ -715,15 +708,15 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "# Data Report\n\n## Narrative\n\u003cnarrative>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key \n    \n\u003c/narrative>\n\n## Data Table\n\u003ctable_data>\n{\n    \"VZtkAHFSSQTBVMjPWhfj\": \"421\"\n}\n\u003c/table_data>\n\n## Chart\n\u003cchart_spec>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=claude-4.6-sonnet, temperature=0.5, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and ex\n    \n\u003c/chart_spec>"
+        "rendered_text": "# Data Report\n\n## Narrative\n\u003cnarrative>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Write a clear narrative describing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extract key insi\n    \n\u003c/narrative>\n\n## Data Table\n\u003ctable_data>\n{\n    \"HPMKGWhWVnghqqAZwUeq\": \"c7ba4c\"\n}\n\u003c/table_data>\n\n## Chart\n\u003cchart_spec>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Create a chart specification for visualizing these insights:\n\n\u003cinsight>\nDRY RUN: llm_gen_text \u2022 llm_setting=LLMSetting(llm_handle=gpt-5.6-terra, temperature=1.0, max_tokens=None) \u2022 prompt=LLM Prompt:\n    user_text:\n    Analyze the following data and extrac\n    \n\u003c/chart_spec>"
       }
     }
   ],
   "edges": [
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:edge_0",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_0",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_1",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_0",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -732,9 +725,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:edge_1",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_0",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_1",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -743,9 +736,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:edge_2",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_3",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_2",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -754,9 +747,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:edge_3",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_4",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_3",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -765,9 +758,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:edge_4",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_5",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_4",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -776,9 +769,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:edge_5",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_0",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:edge_5",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_0",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -787,9 +780,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_0",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_1",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_0",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -798,9 +791,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_1",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_1",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_3",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_1",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -809,9 +802,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_2",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_1",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_4",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_2",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -820,9 +813,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_3",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_1",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_5",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_3",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_1",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
       "kind": "data",
       "optional": false,
       "label": "insight",
@@ -831,9 +824,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_4",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_4",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "data",
       "optional": false,
       "label": "chart_spec",
@@ -842,9 +835,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_5",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_5",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "data",
       "optional": false,
       "label": "table_data",
@@ -853,9 +846,9 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_6",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_6",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_6",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_6",
       "kind": "data",
       "optional": false,
       "label": "narrative",
@@ -864,36 +857,36 @@
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_7",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_3",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_7",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_3",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "7KjBw",
-      "target_stuff_digest": "aEfCw",
+      "source_stuff_digest": "2FG6d",
+      "target_stuff_digest": "cN63f",
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_8",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_4",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_8",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_4",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "hg2Jc",
-      "target_stuff_digest": "aEfCw",
+      "source_stuff_digest": "bDzTk",
+      "target_stuff_digest": "cN63f",
       "meta": {}
     },
     {
-      "id": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:asm_edge_9",
-      "source": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_5",
-      "target": "855cfc19-8e95-4c6b-8e6e-b5debdc4e101:node_2",
+      "id": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:asm_edge_9",
+      "source": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_5",
+      "target": "ec2619cb-11f5-4fac-b1f4-9b2708288a29:node_2",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "e6uin",
-      "target_stuff_digest": "aEfCw",
+      "source_stuff_digest": "GKP84",
+      "target_stuff_digest": "cN63f",
       "meta": {}
     }
   ],
@@ -964,6 +957,9 @@
       "code": "multi_format_report",
       "domain_code": "report_generation",
       "description": "Analyze data then generate chart, table, and narrative in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -974,7 +970,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -986,7 +984,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "sequential_sub_pipes": [
         {
@@ -1015,6 +1015,9 @@
       "code": "analyze_data",
       "domain_code": "report_generation",
       "description": "Analyze raw data for key insights",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "data": {
           "concept": {
@@ -1025,7 +1028,9 @@
             "refines": null
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1037,7 +1042,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1065,6 +1072,9 @@
       "code": "generate_outputs",
       "domain_code": "report_generation",
       "description": "Generate chart, table, and narrative in parallel",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "insight": {
           "concept": {
@@ -1075,7 +1085,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1087,7 +1099,9 @@
           "refines": null
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "parallel_sub_pipes": [
         {
@@ -1117,6 +1131,9 @@
       "code": "generate_chart",
       "domain_code": "report_generation",
       "description": "Generate chart specification from insights",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "insight": {
           "concept": {
@@ -1127,7 +1144,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1139,7 +1158,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1167,6 +1188,9 @@
       "code": "generate_table",
       "domain_code": "report_generation",
       "description": "Generate structured table from insights",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "insight": {
           "concept": {
@@ -1177,7 +1201,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1189,7 +1215,9 @@
           "refines": "native.JSON"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1217,6 +1245,9 @@
       "code": "write_narrative",
       "domain_code": "report_generation",
       "description": "Write narrative description of insights",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "insight": {
           "concept": {
@@ -1227,7 +1258,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1239,7 +1272,9 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "llm_prompt_spec": {
         "system_prompt_blueprint": null,
@@ -1267,6 +1302,9 @@
       "code": "assemble_report",
       "domain_code": "report_generation",
       "description": "Assemble final report from all outputs",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
       "inputs": {
         "chart_spec": {
           "concept": {
@@ -1277,7 +1315,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "table_data": {
           "concept": {
@@ -1288,7 +1328,9 @@
             "refines": "native.JSON"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         },
         "narrative": {
           "concept": {
@@ -1299,7 +1341,9 @@
             "refines": "native.Text"
           },
           "multiplicity": null,
-          "presence": "plain"
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
         }
       },
       "output": {
@@ -1311,9 +1355,12 @@
           "refines": "native.Text"
         },
         "multiplicity": null,
-        "presence": "plain"
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
       },
       "template": "# Data Report\n\n## Narrative\n@narrative\n\n## Data Table\n@table_data\n\n## Chart\n@chart_spec\n",
+      "template_field": "template",
       "templating_style": null,
       "category": "basic",
       "extra_context": null,
@@ -1331,14 +1378,71 @@
         "description": "A formatted report combining visuals and text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "report_generation__Report",
         "type": "object"
       }
@@ -1353,14 +1457,71 @@
         "description": "A text",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "TextContent",
         "type": "object"
       }
@@ -1375,14 +1536,71 @@
         "description": "Data insight extracted from analysis",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "report_generation__Insight",
         "type": "object"
       }
@@ -1411,14 +1629,71 @@
         "description": "Specification for a chart visualization",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "report_generation__ChartSpec",
         "type": "object"
       }
@@ -1433,15 +1708,72 @@
         "description": "Structured table data",
         "properties": {
           "json_obj": {
-            "additionalProperties": true,
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The JSON object",
-            "title": "Json Obj",
-            "type": "object"
+            "title": "Json Obj"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored JSON object: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored JSON object's serialized form, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored JSON object: application/json",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored JSON object's serialized form, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "json_obj"
-        ],
         "title": "report_generation__TableData",
         "type": "object"
       }
@@ -1456,14 +1788,71 @@
         "description": "Written narrative describing insights",
         "properties": {
           "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
             "description": "The text",
-            "title": "Text",
-            "type": "string"
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
           }
         },
-        "required": [
-          "text"
-        ],
         "title": "report_generation__Narrative",
         "type": "object"
       }

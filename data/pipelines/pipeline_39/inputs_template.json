@@ -1,0 +1,32 @@
+{
+  "sales_workbook": {
+    "concept": "quarterly_review_deck.SalesWorkbook",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "previous_deck": {
+    "concept": "quarterly_review_deck.PreviousDeck",
+    "content": {
+      "url": "https://mock.invalid/url"
+    }
+  },
+  "region": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "quarter": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  },
+  "audience_notes": {
+    "concept": "native.Text",
+    "content": {
+      "text": "text_value"
+    }
+  }
+}

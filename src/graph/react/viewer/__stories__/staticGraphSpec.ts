@@ -34,6 +34,11 @@ import {
   STATIC_AVAILABILITY_ROUTING,
   STATIC_ALL_NATIVE_CONCEPTS,
   STATIC_DOOR_NOTICE,
+  STATIC_CLAIM_TRIAGE,
+  STATIC_CANDIDATE_SHORTLIST,
+  STATIC_NDA_REDLINE,
+  STATIC_QUARTERLY_REVIEW_DECK,
+  STATIC_BUG_REPORT_TRIAGE,
 } from "./pipelines/specs/_generated.static";
 
 export {
@@ -70,6 +75,11 @@ export {
   STATIC_AVAILABILITY_ROUTING,
   STATIC_ALL_NATIVE_CONCEPTS,
   STATIC_DOOR_NOTICE,
+  STATIC_CLAIM_TRIAGE,
+  STATIC_CANDIDATE_SHORTLIST,
+  STATIC_NDA_REDLINE,
+  STATIC_QUARTERLY_REVIEW_DECK,
+  STATIC_BUG_REPORT_TRIAGE,
 };
 
 export const STATIC_RUN_CATALOG: Record<string, { label: string; spec: GraphSpec }> = {
@@ -147,5 +157,25 @@ export const STATIC_RUN_CATALOG: Record<string, { label: string; spec: GraphSpec
   STATIC_DOOR_NOTICE: {
     label: "35 - Door Notice (PipeDocGen)",
     spec: STATIC_DOOR_NOTICE,
+  },
+  STATIC_CLAIM_TRIAGE: {
+    label: "36 - Claim Triage",
+    spec: STATIC_CLAIM_TRIAGE,
+  },
+  STATIC_CANDIDATE_SHORTLIST: {
+    label: "37 - Candidate Shortlist",
+    spec: STATIC_CANDIDATE_SHORTLIST,
+  },
+  STATIC_NDA_REDLINE: {
+    label: "38 - NDA Redline",
+    spec: STATIC_NDA_REDLINE,
+  },
+  STATIC_QUARTERLY_REVIEW_DECK: {
+    label: "39 - Quarterly Review Deck",
+    spec: STATIC_QUARTERLY_REVIEW_DECK,
+  },
+  STATIC_BUG_REPORT_TRIAGE: {
+    label: "40 - Bug Report Triage",
+    spec: STATIC_BUG_REPORT_TRIAGE,
   },
 };

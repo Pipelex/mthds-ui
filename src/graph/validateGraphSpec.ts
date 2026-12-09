@@ -485,10 +485,107 @@ export function validateGraphSpec(raw: unknown): GraphSpec {
     validateUsage(raw.usage.unattributed, "usage.unattributed");
   }
 
+  validateMeaningFacts(raw);
+
   raw.nodes.forEach((node, i) => validateNode(node, `nodes[${i}]`));
   raw.edges.forEach((edge, i) => validateEdge(edge, `edges[${i}]`));
 
   return raw as unknown as GraphSpec;
+}
+
+// ─── Meaning facts ──────────────────────────────────────────────────────────
+// The registries' meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, and
+// an input slot's `hints`) are contract fields the simple style reads to draw
+// what the method means. They are absent when the method states nothing; a
+// `null` one is dropped, as for a node's `activity`, and any other value of
+// the wrong shape refuses the spec, so a host's malformed spec reaches the
+// viewer's error state rather than throwing inside a style.
+
+/** Drop a `null` member, and say whether a value remains to check. */
+function presentMember(owner: Record<string, unknown>, key: string): boolean {
+  if (owner[key] === null) {
+    delete owner[key];
+    return false;
+  }
+  return owner[key] !== undefined;
+}
+
+/** A hints table: a flat map of words. */
+function validateHints(owner: Record<string, unknown>, path: string): void {
+  if (!presentMember(owner, "hints")) return;
+  const hints = owner.hints;
+  if (!isPlainObject(hints)) fail(`${path}.hints`, `expected an object, got ${describe(hints)}`);
+  for (const [key, word] of Object.entries(hints)) {
+    if (typeof word !== "string") {
+      fail(`${path}.hints.${key}`, `expected a string, got ${describe(word)}`);
+    }
+  }
+}
+
+function validateUnit(owner: Record<string, unknown>, path: string): void {
+  if (presentMember(owner, "unit") && typeof owner.unit !== "string") {
+    fail(`${path}.unit`, `expected a string, got ${describe(owner.unit)}`);
+  }
+}
+
+const CHOICE_WORD_KEYS = ["label", "description", "tone"] as const;
+
+function validateChoices(owner: Record<string, unknown>, path: string): void {
+  if (!presentMember(owner, "choices")) return;
+  const choices = owner.choices;
+  if (!Array.isArray(choices)) {
+    fail(`${path}.choices`, `expected an array, got ${describe(choices)}`);
+  }
+  choices.forEach((option: unknown, i) => {
+    const at = `${path}.choices[${i}]`;
+    if (!isPlainObject(option)) fail(at, `expected an object, got ${describe(option)}`);
+    requireString(option.value, `${at}.value`);
+    for (const key of CHOICE_WORD_KEYS) {
+      if (presentMember(option, key) && typeof option[key] !== "string") {
+        fail(`${at}.${key}`, `expected a string, got ${describe(option[key])}`);
+      }
+    }
+  });
+}
+
+/** A concept's meaning facts, wherever a concept is carried. */
+function validateConceptFacts(concept: unknown, path: string): void {
+  if (!isPlainObject(concept)) return;
+  validateHints(concept, path);
+  validateUnit(concept, path);
+  if (!presentMember(concept, "fields")) return;
+  const fields = concept.fields;
+  if (!isPlainObject(fields)) fail(`${path}.fields`, `expected an object, got ${describe(fields)}`);
+  for (const [name, facts] of Object.entries(fields)) {
+    const at = `${path}.fields.${name}`;
+    if (!isPlainObject(facts)) fail(at, `expected an object, got ${describe(facts)}`);
+    validateHints(facts, at);
+    validateUnit(facts, at);
+    validateChoices(facts, at);
+  }
+}
+
+/** The meaning facts in both registries: each concept, and each pipe's slots and output. */
+function validateMeaningFacts(raw: Record<string, unknown>): void {
+  if (isPlainObject(raw.concept_registry)) {
+    for (const [ref, concept] of Object.entries(raw.concept_registry)) {
+      validateConceptFacts(concept, `concept_registry.${ref}`);
+    }
+  }
+  if (!isPlainObject(raw.pipe_registry)) return;
+  for (const [ref, pipe] of Object.entries(raw.pipe_registry)) {
+    if (!isPlainObject(pipe)) continue;
+    const at = `pipe_registry.${ref}`;
+    if (isPlainObject(pipe.inputs)) {
+      for (const [name, slot] of Object.entries(pipe.inputs)) {
+        if (!isPlainObject(slot)) continue;
+        validateHints(slot, `${at}.inputs.${name}`);
+        validateConceptFacts(slot.concept, `${at}.inputs.${name}.concept`);
+      }
+    }
+    if (isPlainObject(pipe.output))
+      validateConceptFacts(pipe.output.concept, `${at}.output.concept`);
+  }
 }
 
 /**

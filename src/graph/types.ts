@@ -93,11 +93,17 @@ export const NODE_TYPE_STUFF = "default" as const;
 export const NODE_TYPE_CONTROLLER = "controllerGroup" as const;
 
 // The simple style's node types: a step, a method input or final output, a
-// decision, and a "for each" frame. See `SimpleNodePayload`.
+// decision, and a "for each" frame (see `SimpleNodePayload`), plus the
+// junction where the arrows of one value meet and the stage band drawn under
+// the steps of one stage, which carry no payload of their own.
 export const NODE_TYPE_SIMPLE_STEP = "simpleStep" as const;
 export const NODE_TYPE_SIMPLE_TERMINAL = "simpleTerminal" as const;
 export const NODE_TYPE_SIMPLE_DECISION = "simpleDecision" as const;
 export const NODE_TYPE_SIMPLE_FRAME = "simpleFrame" as const;
+/** Where the arrows of a value combined from several branches, or read by several steps, meet. */
+export const NODE_TYPE_SIMPLE_JUNCTION = "simpleJunction" as const;
+/** A stage band, drawn under the steps of one stage. */
+export const NODE_TYPE_SIMPLE_BAND = "simpleBand" as const;
 
 /**
  * The edge type that draws an edge along the route the layout computed for it
@@ -105,6 +111,12 @@ export const NODE_TYPE_SIMPLE_FRAME = "simpleFrame" as const;
  * between its two ends. Used by the styles that lay out with `routeEdges`.
  */
 export const EDGE_TYPE_ROUTED = "routed" as const;
+/**
+ * The simple style's arrow: drawn along its layout route as `EDGE_TYPE_ROUTED`
+ * is, with each sideways jog of the route turned into an S-curve, and a pulse
+ * along it when `GraphEdge.flowPulse` is set.
+ */
+export const EDGE_TYPE_SIMPLE_FLOW = "simpleFlow" as const;
 
 // ─── Stuff node ID helpers ──────────────────────────────────────────────────
 // Stuff (data) nodes use a "stuff_<digest>" convention throughout the graph.
@@ -427,6 +439,48 @@ export interface ConceptInfo {
   structure_class_name: string;
   refines?: string | null;
   json_schema?: Record<string, unknown>;
+  // ── Meaning facts (contract fields). Each is absent when the method states
+  // nothing for it, never null or empty, so a method that states none keeps
+  // the GraphSpec it had before they existed. Both producers emit them: the
+  // runtime and the static builder (`docs/static-graph.md`, "Meaning facts").
+  /** The concept's own hints table, exactly as the method writes it (`{ intent = "scan" }`), unknown keys and words kept. */
+  hints?: ValueHints;
+  /** The concept's unit as the engine resolves it: declared, or inherited through `refines`. */
+  unit?: string;
+  /**
+   * The facts its structure fields state, keyed by field name in declaration
+   * order, holding an entry only for a field that states at least one. A
+   * field's bounds stay in `json_schema`.
+   */
+  fields?: Record<string, ConceptFieldFacts>;
+}
+
+/**
+ * A hints table as the method writes it: a flat map of words, carried verbatim.
+ * The defined keys are `role` (on an input slot), `intent` and `part` (on a
+ * structure field); a word outside the vocabulary of its key, or a key the
+ * standard does not define, rides through untouched, and a reader that does
+ * not know it ignores it.
+ */
+export type ValueHints = Record<string, string>;
+
+/** What one structure field of a concept states (`ConceptInfo.fields`); each member absent when the field states nothing for it. */
+export interface ConceptFieldFacts {
+  /** The field's hints table as written (`{ part = "evidence" }`). */
+  hints?: ValueHints;
+  /** The field's unit as resolved for that field: its own, which replaces its concept's. */
+  unit?: string;
+  /** Every option of a field that declares choices, in declaration order, with the words the method gives each. */
+  choices?: ChoiceOptionWords[];
+}
+
+/** One option of a choice field, with the words the method gives people; each word absent when the method gives none. */
+export interface ChoiceOptionWords {
+  value: string;
+  label?: string;
+  description?: string;
+  /** How the option reads (`OUTCOME_TONE`), as written: a word outside the vocabulary rides through and reads as no tone. */
+  tone?: string;
 }
 
 /**
@@ -442,6 +496,11 @@ export interface StuffSpecInfo {
   concept: ConceptInfo;
   multiplicity?: StuffMultiplicity;
   presence?: PresenceMarker;
+  /**
+   * Contract field: an input slot's hints table as the method writes it
+   * (`{ role = "subject", intent = "scan" }`); absent when the slot has none.
+   */
+  hints?: ValueHints;
 }
 
 // ─── Template blueprint (shared by LLM prompts, Search, Compose, ImgGen) ───
@@ -1380,6 +1439,10 @@ export interface GraphNodeData extends Record<string, unknown> {
    * fixes the size of each of its nodes, because it knows its own text metrics.
    */
   layoutSize?: { width: number; height: number };
+  /** The simple style's meaning marks on a node (`SimpleMarks`, `styles/simple/simpleMarks.ts`). */
+  marks?: unknown;
+  /** For a step of the simple style sitting in another stage's band: its own stage, said on a tab. */
+  stageStray?: string;
 }
 
 // ─── Graph node / edge / data ───────────────────────────────────────────────
@@ -1395,6 +1458,10 @@ export interface GraphNode {
   parentId?: string;
   extent?: "parent";
   selected?: boolean;
+  /** Drawing order, and whether the reader can pick or drag it: a stage band is drawn under the steps and never picked. */
+  zIndex?: number;
+  selectable?: boolean;
+  draggable?: boolean;
 }
 
 export interface GraphEdge {
@@ -1434,6 +1501,11 @@ export interface GraphEdge {
    * outcome. It identifies the branch, where `label` only says it.
    */
   outcomes?: (string | null)[];
+  /**
+   * Whether the arrow is drawn with a pulse travelling along it: the simple
+   * style sets it on the subject's thread and on a decision's branches.
+   */
+  flowPulse?: boolean;
 }
 
 /** A point in flow coordinates. */

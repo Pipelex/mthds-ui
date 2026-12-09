@@ -1,0 +1,1669 @@
+{
+  "claim_triage.answer_claim": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.assess_coverage": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.DamageObservation",
+        "description": "What one photo shows of the damage",
+        "gating": false,
+        "item": {
+          "concept_ref": "claim_triage.DamageObservation",
+          "description": "What one photo shows of the damage",
+          "fields": [
+            {
+              "description": "What the photo shows, in one sentence",
+              "hints": {
+                "part": "summary"
+              },
+              "kind": "text",
+              "name": "what_is_shown",
+              "required": true
+            },
+            {
+              "description": "How severe the damage looks, from 1 to 5",
+              "hints": {
+                "intent": "rating",
+                "part": "metric"
+              },
+              "integer": true,
+              "kind": "number",
+              "maximum": 5,
+              "minimum": 1,
+              "name": "severity",
+              "required": true
+            },
+            {
+              "description": "Whether the photo matches the incident the form describes",
+              "kind": "boolean",
+              "name": "consistent",
+              "required": true
+            }
+          ],
+          "kind": "object",
+          "required": true
+        },
+        "kind": "list",
+        "name": "observations",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Page",
+        "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+        "gating": false,
+        "item": {
+          "concept_ref": "native.Page",
+          "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+          "fields": [
+            {
+              "concept_ref": "native.TextAndImages",
+              "description": "The text and images content extracted from the page",
+              "fields": [
+                {
+                  "concept_ref": "native.Text",
+                  "description": "A text content",
+                  "kind": "prose",
+                  "name": "text",
+                  "required": false
+                },
+                {
+                  "concept_ref": "native.Image",
+                  "description": "A list of images that were extracted from the text",
+                  "item": {
+                    "concept_ref": "native.Image",
+                    "description": "An image",
+                    "kind": "image",
+                    "required": true
+                  },
+                  "kind": "list",
+                  "name": "images",
+                  "required": false
+                },
+                {
+                  "description": "The raw HTML of the fetched page, if requested",
+                  "kind": "text",
+                  "name": "raw_html",
+                  "required": false
+                }
+              ],
+              "kind": "object",
+              "name": "text_and_images",
+              "required": true
+            },
+            {
+              "concept_ref": "native.Image",
+              "description": "The screenshot of the page",
+              "kind": "image",
+              "name": "page_view",
+              "required": false
+            }
+          ],
+          "kind": "object",
+          "required": true
+        },
+        "kind": "list",
+        "name": "policy_pages",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "adjuster_notes",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.brief_adjuster": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.decline_claim": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.extract_claim_details": {
+    "fields": [
+      {
+        "concept_ref": "native.Page",
+        "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+        "gating": false,
+        "item": {
+          "concept_ref": "native.Page",
+          "description": "The content of a page of a document, comprising text and linked images and an optional page view image",
+          "fields": [
+            {
+              "concept_ref": "native.TextAndImages",
+              "description": "The text and images content extracted from the page",
+              "fields": [
+                {
+                  "concept_ref": "native.Text",
+                  "description": "A text content",
+                  "kind": "prose",
+                  "name": "text",
+                  "required": false
+                },
+                {
+                  "concept_ref": "native.Image",
+                  "description": "A list of images that were extracted from the text",
+                  "item": {
+                    "concept_ref": "native.Image",
+                    "description": "An image",
+                    "kind": "image",
+                    "required": true
+                  },
+                  "kind": "list",
+                  "name": "images",
+                  "required": false
+                },
+                {
+                  "description": "The raw HTML of the fetched page, if requested",
+                  "kind": "text",
+                  "name": "raw_html",
+                  "required": false
+                }
+              ],
+              "kind": "object",
+              "name": "text_and_images",
+              "required": true
+            },
+            {
+              "concept_ref": "native.Image",
+              "description": "The screenshot of the page",
+              "kind": "image",
+              "name": "page_view",
+              "required": false
+            }
+          ],
+          "kind": "object",
+          "required": true
+        },
+        "kind": "list",
+        "name": "claim_pages",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.inspect_photo": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.DamagePhoto",
+        "description": "A photo of the damage, taken by the claimant on their phone",
+        "gating": true,
+        "hints": {
+          "intent": "photo"
+        },
+        "kind": "image",
+        "name": "photo",
+        "presence": "plain",
+        "refines": [
+          "native.Image"
+        ],
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.pay_out": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.print_adjuster_brief": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.LetterContent",
+        "description": "The words of a letter, before it is laid out on a page",
+        "fields": [
+          {
+            "description": "The letter's subject line",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "subject",
+            "required": true
+          },
+          {
+            "description": "The letter itself",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "body",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "brief",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.print_decline_letter": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.LetterContent",
+        "description": "The words of a letter, before it is laid out on a page",
+        "fields": [
+          {
+            "description": "The letter's subject line",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "subject",
+            "required": true
+          },
+          {
+            "description": "The letter itself",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "body",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "letter",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.print_payout_letter": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.LetterContent",
+        "description": "The words of a letter, before it is laid out on a page",
+        "fields": [
+          {
+            "description": "The letter's subject line",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "subject",
+            "required": true
+          },
+          {
+            "description": "The letter itself",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "body",
+            "required": true
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "letter",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.read_claim_form": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.ClaimForm",
+        "description": "The claim form the claimant filled in by hand, signed and scanned",
+        "gating": true,
+        "hints": {
+          "intent": "scan"
+        },
+        "kind": "document",
+        "name": "claim_form",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.read_policy": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.Policy",
+        "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+        "gating": true,
+        "kind": "document",
+        "name": "policy",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.send_adjuster": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.triage_claim": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.ClaimForm",
+        "description": "The claim form the claimant filled in by hand, signed and scanned",
+        "gating": true,
+        "hints": {
+          "intent": "scan",
+          "role": "subject"
+        },
+        "kind": "document",
+        "name": "claim_form",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.DamagePhoto",
+        "description": "A photo of the damage, taken by the claimant on their phone",
+        "gating": false,
+        "hints": {
+          "intent": "photo",
+          "role": "subject"
+        },
+        "item": {
+          "concept_ref": "claim_triage.DamagePhoto",
+          "description": "A photo of the damage, taken by the claimant on their phone",
+          "hints": {
+            "intent": "photo",
+            "role": "subject"
+          },
+          "kind": "image",
+          "refines": [
+            "native.Image"
+          ],
+          "required": true
+        },
+        "kind": "list",
+        "name": "photos",
+        "presence": "plain",
+        "refines": [
+          "native.Image"
+        ],
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.Policy",
+        "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+        "gating": true,
+        "hints": {
+          "role": "reference"
+        },
+        "kind": "document",
+        "name": "policy",
+        "presence": "plain",
+        "refines": [
+          "native.Document"
+        ],
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "hints": {
+          "intent": "label",
+          "role": "context"
+        },
+        "kind": "text",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "hints": {
+          "intent": "prose",
+          "role": "guidance"
+        },
+        "kind": "prose",
+        "name": "adjuster_notes",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "hints": {
+          "intent": "label",
+          "role": "setting"
+        },
+        "kind": "text",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.write_decline_letter": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  },
+  "claim_triage.write_payout_letter": {
+    "fields": [
+      {
+        "concept_ref": "claim_triage.CoverageAssessment",
+        "description": "Whether the policy covers the claim, how much it pays, and why",
+        "fields": [
+          {
+            "description": "The assessment in a few words",
+            "hints": {
+              "intent": "label",
+              "part": "title"
+            },
+            "kind": "text",
+            "name": "headline",
+            "required": true
+          },
+          {
+            "choices": [
+              "approve",
+              "investigate",
+              "deny"
+            ],
+            "description": "What to do with the claim",
+            "hints": {
+              "part": "verdict"
+            },
+            "kind": "enum",
+            "name": "decision",
+            "options": [
+              {
+                "label": "Approve",
+                "tone": "positive",
+                "value": "approve"
+              },
+              {
+                "description": "Send an adjuster to see the damage before deciding",
+                "label": "Investigate",
+                "tone": "caution",
+                "value": "investigate"
+              },
+              {
+                "label": "Deny",
+                "tone": "negative",
+                "value": "deny"
+              }
+            ],
+            "required": true
+          },
+          {
+            "description": "The amount the policy covers, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "covered_amount",
+            "required": true,
+            "unit": "EUR"
+          },
+          {
+            "description": "Why, in two sentences",
+            "hints": {
+              "part": "summary"
+            },
+            "kind": "text",
+            "name": "reasoning",
+            "required": true
+          },
+          {
+            "description": "The policy clauses the assessment rests on",
+            "hints": {
+              "part": "evidence"
+            },
+            "item": {
+              "hints": {
+                "part": "evidence"
+              },
+              "kind": "text",
+              "required": true
+            },
+            "kind": "list",
+            "name": "clauses_cited",
+            "required": false
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "assessment",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "claim_triage.ClaimDetails",
+        "description": "What the claim form says happened, and what the claimant asks for",
+        "fields": [
+          {
+            "description": "The claim's reference number",
+            "hints": {
+              "intent": "identifier"
+            },
+            "kind": "text",
+            "name": "claim_number",
+            "required": true
+          },
+          {
+            "description": "What happened, in the claimant's own words",
+            "hints": {
+              "intent": "prose",
+              "part": "body"
+            },
+            "kind": "prose",
+            "name": "incident",
+            "required": true
+          },
+          {
+            "datetime": false,
+            "description": "When it happened",
+            "kind": "date",
+            "name": "incident_date",
+            "required": true
+          },
+          {
+            "description": "The amount claimed, in euros",
+            "hints": {
+              "intent": "quantity",
+              "part": "metric"
+            },
+            "integer": false,
+            "kind": "number",
+            "name": "amount_claimed",
+            "required": true,
+            "unit": "EUR"
+          }
+        ],
+        "gating": true,
+        "kind": "object",
+        "name": "details",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "claimant_name",
+        "presence": "plain",
+        "required": true
+      },
+      {
+        "concept_ref": "native.Text",
+        "description": "A text",
+        "gating": true,
+        "kind": "prose",
+        "name": "reply_language",
+        "presence": "plain",
+        "required": true
+      }
+    ]
+  }
+}

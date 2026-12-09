@@ -80,7 +80,8 @@
     "./pdf-layers.css": "./dist/styles/pdf-layers.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE"
   ],
   "scripts": {
     "prepare": "npm run build",
@@ -127,6 +128,7 @@
   "devDependencies": {
     "@chromatic-com/storybook": "^5.1.1",
     "@eslint/js": "^9.39.4",
+    "@fluentui/svg-icons": "1.1.347",
     "@storybook/addon-a11y": "^10.3.3",
     "@storybook/addon-docs": "^10.3.3",
     "@storybook/addon-onboarding": "^10.3.3",

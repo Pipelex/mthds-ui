@@ -40,6 +40,11 @@ import bundle32 from "../../../../../../../data/pipelines/pipeline_32/bundle.mth
 import bundle33 from "../../../../../../../data/pipelines/pipeline_33/bundle.mthds?raw";
 import bundle34 from "../../../../../../../data/pipelines/pipeline_34/bundle.mthds?raw";
 import bundle35 from "../../../../../../../data/pipelines/pipeline_35/bundle.mthds?raw";
+import bundle36 from "../../../../../../../data/pipelines/pipeline_36/bundle.mthds?raw";
+import bundle37 from "../../../../../../../data/pipelines/pipeline_37/bundle.mthds?raw";
+import bundle38 from "../../../../../../../data/pipelines/pipeline_38/bundle.mthds?raw";
+import bundle39 from "../../../../../../../data/pipelines/pipeline_39/bundle.mthds?raw";
+import bundle40 from "../../../../../../../data/pipelines/pipeline_40/bundle.mthds?raw";
 
 function staticSpec(toml: string): GraphSpec {
   return buildStaticGraphSpecFromToml(toml).spec;
@@ -78,3 +83,8 @@ export const STATIC_MEETING_TRIAGE = staticSpec(bundle32);
 export const STATIC_AVAILABILITY_ROUTING = staticSpec(bundle33);
 export const STATIC_ALL_NATIVE_CONCEPTS = staticSpec(bundle34);
 export const STATIC_DOOR_NOTICE = staticSpec(bundle35);
+export const STATIC_CLAIM_TRIAGE = staticSpec(bundle36);
+export const STATIC_CANDIDATE_SHORTLIST = staticSpec(bundle37);
+export const STATIC_NDA_REDLINE = staticSpec(bundle38);
+export const STATIC_QUARTERLY_REVIEW_DECK = staticSpec(bundle39);
+export const STATIC_BUG_REPORT_TRIAGE = staticSpec(bundle40);

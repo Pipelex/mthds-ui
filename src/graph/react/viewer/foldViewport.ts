@@ -16,6 +16,7 @@
 import { getViewportForBounds } from "@xyflow/react";
 
 import type { GraphDirection } from "@graph/types";
+import { NODE_TYPE_SIMPLE_BAND } from "@graph/types";
 
 /** A box in the chart's coordinates. */
 export interface Box {
@@ -30,6 +31,19 @@ export interface Viewport {
   x: number;
   y: number;
   zoom: number;
+}
+
+/**
+ * The nodes a re-framing fit reads the drawing's box from: every node, less
+ * the simple style's stage bands while the reader has them hidden. A hidden
+ * band is still in the viewer's nodes, filtered out only when drawn, and it
+ * reaches past the steps on every side, so the view would frame empty room.
+ */
+export function framedNodes<T extends { type?: string }>(
+  nodes: readonly T[],
+  showStageBands: boolean,
+): readonly T[] {
+  return showStageBands ? nodes : nodes.filter((node) => node.type !== NODE_TYPE_SIMPLE_BAND);
 }
 
 /** The room kept between the group and the view's edges, in screen pixels. */

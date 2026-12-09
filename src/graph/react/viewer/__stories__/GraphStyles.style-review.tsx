@@ -47,7 +47,7 @@ interface Capture {
   theme: "light" | "dark";
 }
 
-/** Every fixture static, left to right, light; the subset also top to bottom, dark and live. */
+/** Every fixture static, in both directions and both themes; the subset also live. */
 function captures(): Capture[] {
   const styles = __STYLE_REVIEW_STYLES__.split(",").map((s) => s.trim()) as GraphStyleId[];
   const only = __STYLE_REVIEW_ONLY__ ? new Set(__STYLE_REVIEW_ONLY__.split(",")) : null;
@@ -62,12 +62,11 @@ function captures(): Capture[] {
         direction: "LR",
         theme: "light",
       };
-      out.push(base);
-      if (REVIEW_SUBSET.includes(fixture)) {
-        out.push({ ...base, direction: "TB" });
-        out.push({ ...base, theme: "dark" });
-        out.push({ ...base, mode: "live" });
+      // Every fixture in both directions and both themes.
+      for (const direction of ["LR", "TB"] as const) {
+        for (const theme of ["light", "dark"] as const) out.push({ ...base, direction, theme });
       }
+      if (REVIEW_SUBSET.includes(fixture)) out.push({ ...base, mode: "live" });
     }
   }
   return out;

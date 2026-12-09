@@ -1104,3 +1104,102 @@ describe("a failed node's problem document", () => {
     expect(validateGraphSpec(failedSpec(problem)).nodes[0].error).toEqual(problem);
   });
 });
+
+// ─── Meaning facts ───────────────────────────────────────────────────────────
+
+describe("validateGraphSpec — meaning facts", () => {
+  const concept = (facts: Record<string, unknown>) => ({
+    code: "Assessment",
+    domain_code: "demo",
+    description: "An assessment",
+    structure_class_name: "demo__Assessment",
+    refines: null,
+    ...facts,
+  });
+  const withConcept = (facts: Record<string, unknown>) => ({
+    ...makeValidSpec(),
+    concept_registry: { "demo.Assessment": concept(facts) },
+  });
+  const withSlot = (slot: Record<string, unknown>) => ({
+    ...makeValidSpec(),
+    pipe_registry: {
+      "demo.summarize": {
+        type: "PipeLLM",
+        code: "summarize",
+        domain_code: "demo",
+        description: "Summarize",
+        inputs: { text: { concept: concept({}), multiplicity: null, ...slot } },
+        output: { concept: concept({}), multiplicity: null },
+      },
+    },
+  });
+
+  it("accepts every fact in the contract's shape", () => {
+    const spec = withConcept({
+      hints: { intent: "label", zzz: "custom" },
+      unit: "EUR",
+      fields: {
+        decision: {
+          hints: { part: "verdict" },
+          choices: [{ value: "approve", label: "Approve", tone: "positive" }, { value: "deny" }],
+        },
+        amount: { unit: "EUR" },
+      },
+    });
+    expect(() => validateGraphSpec(spec)).not.toThrow();
+    expect(() => validateGraphSpec(withSlot({ hints: { role: "subject" } }))).not.toThrow();
+  });
+
+  it("drops a null fact rather than refusing the spec", () => {
+    const spec = withConcept({ hints: null, unit: null, fields: null });
+    const validated = validateGraphSpec(spec);
+    expect(validated.concept_registry?.["demo.Assessment"]).not.toHaveProperty("hints");
+    expect(validated.concept_registry?.["demo.Assessment"]).not.toHaveProperty("fields");
+  });
+
+  it("refuses hints that are not a map of words", () => {
+    expectInvalid(withConcept({ hints: ["subject"] }), "concept_registry.demo.Assessment.hints");
+    expectInvalid(
+      withConcept({ hints: { intent: 3 } }),
+      "concept_registry.demo.Assessment.hints.intent",
+    );
+    expectInvalid(withSlot({ hints: "subject" }), "pipe_registry.demo.summarize.inputs.text.hints");
+  });
+
+  it("refuses a unit that is not a string", () => {
+    expectInvalid(withConcept({ unit: 3 }), "concept_registry.demo.Assessment.unit");
+    expectInvalid(
+      withConcept({ fields: { amount: { unit: true } } }),
+      "concept_registry.demo.Assessment.fields.amount.unit",
+    );
+  });
+
+  it("refuses fields and choices of the wrong shape", () => {
+    expectInvalid(withConcept({ fields: [] }), "concept_registry.demo.Assessment.fields");
+    expectInvalid(
+      withConcept({ fields: { decision: "verdict" } }),
+      "concept_registry.demo.Assessment.fields.decision",
+    );
+    expectInvalid(
+      withConcept({ fields: { decision: { choices: { value: "a" } } } }),
+      "concept_registry.demo.Assessment.fields.decision.choices",
+    );
+    expectInvalid(
+      withConcept({ fields: { decision: { choices: [{ label: "A" }] } } }),
+      "concept_registry.demo.Assessment.fields.decision.choices[0].value",
+    );
+    expectInvalid(
+      withConcept({ fields: { decision: { choices: [{ value: "a", tone: 1 }] } } }),
+      "concept_registry.demo.Assessment.fields.decision.choices[0].tone",
+    );
+  });
+
+  it("checks the facts of a concept a pipe embeds too", () => {
+    const spec = withSlot({});
+    const pipe = (spec.pipe_registry as Record<string, { output: { concept: object } }>)[
+      "demo.summarize"
+    ];
+    pipe.output.concept = concept({ unit: 7 });
+    expectInvalid(spec, "pipe_registry.demo.summarize.output.concept.unit");
+  });
+});

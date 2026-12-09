@@ -25,6 +25,7 @@ import type {
 import {
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_FRAME,
+  NODE_TYPE_SIMPLE_JUNCTION,
   NODE_TYPE_SIMPLE_STEP,
   NODE_TYPE_SIMPLE_TERMINAL,
   isDryGraphSpec,
@@ -46,6 +47,8 @@ import {
 } from "./methodWords";
 import { STORED_VALUE_REFERENCE_MEMBERS, isStoredValueConcept } from "./nativeConcepts";
 import { aggregateStatus, simpleValueTitle } from "./simpleStyle";
+import { buildMethodMeaning } from "./simple/meaning";
+import { answerLabel } from "./simple/simpleMarks";
 import type { SimpleValueFlow } from "./simpleStyle";
 
 // ─── The model ──────────────────────────────────────────────────────────────
@@ -216,9 +219,19 @@ export interface SimpleValueDetail {
 export interface SimpleArrowDetail {
   kind: "arrow";
   edgeId: string;
-  from: SimpleNodeLink;
-  to: SimpleNodeLink;
-  /** The outcome it stands for, when it leaves a decision. */
+  /**
+   * The drawn nodes the arrow comes from and goes to. One each for an arrow
+   * between two of them; an arrow into or out of a junction, where arrows
+   * that travel together meet, names the nodes behind the junction instead:
+   * every reader it leads to, or every node that feeds it.
+   */
+  from: SimpleNodeLink[];
+  to: SimpleNodeLink[];
+  /**
+   * The outcome it stands for, when it leaves a decision, as the canvas words
+   * its branch: said by every arrow of the branch, though the canvas labels
+   * only one of them.
+   */
   outcome?: string;
   values: SimpleValue[];
 }
@@ -252,6 +265,12 @@ export interface SimpleDetailInput {
   /** The projection's runs (`SimpleProjection.runs`). */
   runs: ReadonlyMap<string, readonly string[]>;
   /**
+   * The runs of the steps each drawn node is drawn with besides its own
+   * (`SimpleProjection.absorbedRuns`): never counted as its runs, but how it
+   * stands and why it failed are theirs too. None when absent.
+   */
+  absorbedRuns?: ReadonlyMap<string, readonly string[]>;
+  /**
    * What each "for each" frame holds, by the frame's id: the projection's
    * `analysis.containmentTree`, whose only controllers are its frames.
    */
@@ -269,6 +288,7 @@ export function buildSimpleNodeDetail(
   target: SimpleDetailTarget,
 ): SimpleDetail | null {
   const { graphspec, nodes, edges, valueFlows, runs, frameContents } = input;
+  const absorbedRuns = input.absorbedRuns ?? new Map<string, readonly string[]>();
   const specById = new Map(graphspec.nodes.map((n) => [n.id, n]));
   const childrenOf = childrenIndex(graphspec);
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
@@ -322,15 +342,27 @@ export function buildSimpleNodeDetail(
     return location ? value(location.item, selfId) : null;
   };
 
-  const runSpecs = (nodeId: string): GraphSpecNode[] =>
-    (runs.get(nodeId) ?? [nodeId])
-      .map((id) => specById.get(id))
-      .filter((n): n is GraphSpecNode => n !== undefined);
+  const specsOf = (ids: readonly string[]): GraphSpecNode[] =>
+    ids.map((id) => specById.get(id)).filter((n): n is GraphSpecNode => n !== undefined);
+  const runSpecs = (nodeId: string): GraphSpecNode[] => specsOf(runs.get(nodeId) ?? [nodeId]);
+  /** The runs of the steps drawn as part of the node, such as the layout step a writer absorbs. */
+  const absorbedSpecs = (nodeId: string): GraphSpecNode[] =>
+    specsOf(absorbedRuns.get(nodeId) ?? []);
 
+  /**
+   * `status` is how the node's own runs stand; the summary's status is the
+   * worst of it and of the steps drawn as part of the node, so a layout step
+   * that failed to print shows its writer failed. The count and the tally are
+   * the node's own runs alone.
+   */
   function runSummary(nodeId: string, status: PipeStatus): SimpleRunSummary | undefined {
     if (isStatic) return undefined;
     const ids = runs.get(nodeId) ?? [nodeId];
-    const summary: SimpleRunSummary = { status, runs: ids.length };
+    const absorbed = absorbedSpecs(nodeId).map((n) => n.status);
+    const summary: SimpleRunSummary = {
+      status: aggregateStatus([status, ...absorbed]) ?? status,
+      runs: ids.length,
+    };
     if (ids.length > 1) {
       const statuses = runSpecs(nodeId).map((n) => n.status);
       // A host's `statusMap` sets one status per pipe code, so once it says
@@ -350,18 +382,82 @@ export function buildSimpleNodeDetail(
     const run = runSummary(node.id, status);
     if (run) detail.run = run;
     // The drawn run first, then the others it stands for: a batch item that
-    // failed is not necessarily the one drawn.
-    const problem = spec.error ?? runSpecs(node.id).find((n) => n.error)?.error;
+    // failed is not necessarily the one drawn; then the steps drawn as part of it.
+    const problem =
+      spec.error ??
+      runSpecs(node.id).find((n) => n.error)?.error ??
+      absorbedSpecs(node.id).find((n) => n.error)?.error;
     if (problem) detail.problem = problem;
     return detail;
+  }
+
+  /**
+   * What a step's box hands out. A box drawn with the layout step that prints
+   * what it wrote hands out the layout step's files, not what it wrote for
+   * them, which no longer leaves the box: the writer's values that only the
+   * layout step read are left out, and the layout step's outputs, the runs
+   * of it that read the drawn writer's values, are added.
+   */
+  function producedBy(nodeId: string, spec: GraphSpecNode): GraphSpecNodeIoItem[] {
+    const own = spec.io.outputs;
+    const written = new Set(own.map((item) => item.digest).filter((d) => d !== undefined));
+    const layouts = absorbedSpecs(nodeId).filter((layout) =>
+      layout.io.inputs.some((item) => item.digest !== undefined && written.has(item.digest)),
+    );
+    if (layouts.length === 0) return own;
+    const laidOut = new Set(
+      layouts.flatMap((layout) => layout.io.inputs.map((item) => item.digest)),
+    );
+    const leaves = (item: GraphSpecNodeIoItem) => {
+      const digest = item.digest;
+      if (!digest || !laidOut.has(digest)) return true;
+      return finalOutputs.has(digest) || (valueFlows.get(digest)?.to.length ?? 0) > 0;
+    };
+    return [...own.filter(leaves), ...layouts.flatMap((layout) => layout.io.outputs)];
+  }
+
+  /**
+   * The drawn nodes at one end of an arrow: the node itself, or, for a
+   * junction, which draws nothing a reader can open, the nodes behind it on
+   * that side, so the panel names the steps the values really travel between.
+   */
+  function endsAt(nodeId: string, side: "from" | "to", seen: Set<string> = new Set()): string[] {
+    if (nodeById.get(nodeId)?.type !== NODE_TYPE_SIMPLE_JUNCTION) return [nodeId];
+    if (seen.has(nodeId)) return [];
+    seen.add(nodeId);
+    return side === "from"
+      ? edges.filter((e) => e.target === nodeId).flatMap((e) => endsAt(e.source, side, seen))
+      : edges.filter((e) => e.source === nodeId).flatMap((e) => endsAt(e.target, side, seen));
+  }
+
+  /**
+   * The outcome a decision's arrow stands for, read off the outcomes it is
+   * taken on, never off its label, which the canvas draws on one arrow of a
+   * branch alone: the verdict option it answers, as the canvas words it, else
+   * the branch's words. An arrow that leaves no decision keeps its label.
+   */
+  function arrowOutcome(edge: Pick<GraphEdge, "source" | "label" | "outcomes">) {
+    const keys = edge.outcomes ?? [];
+    const decision = specById.get(edge.source);
+    if (keys.length === 0 || nodeById.get(edge.source)?.type !== NODE_TYPE_SIMPLE_DECISION) {
+      return edge.label || undefined;
+    }
+    const answer = answerLabel(buildMethodMeaning(graphspec), edge);
+    if (answer) return answer;
+    const blueprint = decision ? resolveNodeBlueprint(graphspec, decision) : null;
+    const branch =
+      blueprint?.type === "PipeCondition"
+        ? conditionBranches(blueprint).find((b) => sameOutcomes(b.outcomes, keys))
+        : undefined;
+    return branch?.label ?? (edge.label || undefined);
   }
 
   if (target.kind === "arrow") {
     const edge = edges.find((e) => e.source === target.source && e.target === target.target);
     if (!edge) return null;
-    const from = link(edge.source);
-    const to = link(edge.target);
-    if (!from || !to) return null;
+    const from = links(unique(endsAt(edge.source, "from")));
+    const to = links(unique(endsAt(edge.target, "to")));
+    if (from.length === 0 || to.length === 0) return null;
     const detail: SimpleArrowDetail = {
       kind: "arrow",
       edgeId: edge.id,
@@ -371,7 +467,8 @@ export function buildSimpleNodeDetail(
         .map((digest) => valueOfDigest(digest))
         .filter((v): v is SimpleValue => v !== null),
     };
-    if (edge.label) detail.outcome = edge.label;
+    const outcome = arrowOutcome(edge);
+    if (outcome) detail.outcome = outcome;
     return detail;
   }
 
@@ -404,7 +501,7 @@ export function buildSimpleNodeDetail(
       kind: "step",
       category: simple.category,
       uses: spec.io.inputs.map((item) => value(item, node.id)),
-      produces: spec.io.outputs.map((item) => value(item, node.id)),
+      produces: producedBy(node.id, spec).map((item) => value(item, node.id)),
     };
     // A folded sub-method is described by what it holds, not by a prompt.
     if (simple.innerStepCount !== undefined) {
@@ -465,6 +562,10 @@ export function buildSimpleNodeDetail(
 }
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
+
+function unique<T>(items: readonly T[]): T[] {
+  return [...new Set(items)];
+}
 
 function linkKind(node: Pick<GraphNode, "type" | "data">): SimpleLinkKind {
   switch (node.type) {

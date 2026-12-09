@@ -132,13 +132,30 @@ function openButtons(canvasElement: HTMLElement): HTMLElement[] {
   return Array.from(canvasElement.querySelectorAll<HTMLElement>(".simple-step-open"));
 }
 
-/** The reader opens the sub-method the simple style folded: it stays open across a switch. */
+/**
+ * Open, one at a time, every sub-method the simple style folded: opening one
+ * folded group may show another folded inside it.
+ */
+async function openEveryFold(canvasElement: HTMLElement): Promise<void> {
+  for (let opened = 0; openButtons(canvasElement).length > 0; opened++) {
+    if (opened > 10) throw new Error("the folds never ran out");
+    const drawn = () =>
+      Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"))
+        .map((node) => node.dataset.id)
+        .join(" ");
+    const before = drawn();
+    await userEvent.click(openButtons(canvasElement)[0]!);
+    await waitFor(() => expect(drawn()).not.toBe(before));
+  }
+}
+
+/** The reader opens the sub-methods the simple style folded: they stay open across a switch. */
 export const SwitchKeepsWhatTheReaderOpened: Story = {
   args: SwitchSwapsTheStylesOwnFolds.args,
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     await waitFor(() => expect(openButtons(canvasElement)).toHaveLength(1));
-    await userEvent.click(openButtons(canvasElement)[0]!);
+    await openEveryFold(canvasElement);
     await waitFor(() => expect(openButtons(canvasElement)).toHaveLength(0));
 
     await chooseStyle(canvasElement, "Detailed");

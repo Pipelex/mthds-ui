@@ -1,4 +1,4 @@
-/* ─── Simple style — a flowchart of the method's steps in plain words ───── */
+/* ─── Simple style — a flowchart of what the method means ────────────────── */
 /* Token-only, like every component sheet here: the palette tokens on         */
 /* `.react-flow-container` theme it. The box metrics mirror the constants in  */
 /* `src/graph/styles/simpleStyle.ts`, which size the nodes for the layout     */
@@ -75,9 +75,9 @@
 /* The steps that carry the method's judgement stand out; plumbing recedes. */
 .simple-step--ai,
 .simple-step--judge {
-  --simple-step-accent: var(--color-accent);
-  --simple-step-border: color-mix(in srgb, var(--color-accent) 55%, transparent);
-  --simple-step-bg: color-mix(in srgb, var(--color-accent) 7%, var(--surface-panel));
+  --simple-step-accent: var(--simple-ai-accent);
+  --simple-step-border: var(--simple-ai-border);
+  --simple-step-bg: var(--simple-ai-fill);
 }
 .simple-step--template,
 .simple-step--code {
@@ -107,16 +107,16 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 16px;
+  height: 20px;
   flex-shrink: 0;
 }
 .simple-step-category {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 20px;
   color: var(--simple-step-accent);
   white-space: nowrap;
   overflow: hidden;
@@ -211,25 +211,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  color: var(--text-dim);
-  border: 1.5px solid currentColor;
-  box-sizing: border-box;
-}
-.simple-status--succeeded {
-  color: var(--color-success);
-  background: var(--color-success-bg);
-}
-.simple-status--failed {
-  color: var(--color-error);
-  background: var(--color-error-bg);
-}
-.simple-status--running {
-  color: var(--color-accent);
-  border-color: transparent;
 }
 .simple-status--running svg {
   animation: simple-status-spin 1s linear infinite;
@@ -271,7 +255,11 @@
 }
 /* The tint goes over the opaque fill so stacked pages hide what is behind them. */
 .simple-terminal > .simple-terminal-shape:not([class*="--back"]) path {
-  fill: color-mix(in srgb, var(--simple-terminal-stroke) 9%, var(--simple-terminal-fill));
+  fill: color-mix(
+    in srgb,
+    var(--simple-terminal-stroke) 9%,
+    var(--simple-terminal-fill)
+  );
 }
 .simple-terminal--output > .simple-terminal-shape:not([class*="--back"]) path {
   stroke-width: 2px;
@@ -452,4 +440,366 @@
 .simple-frame-fold:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* The meaning marks (`simpleMarks.ts`).                                       */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+/* The style's colours are named variables in the graph's palette
+   (`DARK_PALETTE_COLORS` and `LIGHT_PALETTE_COLORS` in graphConfig.ts), so a
+   host maps them with `paletteColors` as it maps every other token:
+   `--simple-thread` the subject's thread, `--simple-edge` a plain arrow,
+   `--simple-ai-accent`, `--simple-ai-border` and `--simple-ai-fill` a step
+   whose model makes something, and `--simple-tone-positive`, `-caution`,
+   `-negative` and `-neutral` the tones of a verdict and of a decision's
+   branches, which default to the shared tone roles. */
+
+/* The subject's thread: the subject's colour on every value and step derived from it. */
+/* Never over a failure: a failed step or decision keeps its failed colour on the thread. */
+.simple-step--thread:not(.simple-step--failed) {
+  --simple-step-border: var(--simple-thread);
+}
+.simple-terminal--thread {
+  --simple-terminal-stroke: var(--simple-thread);
+}
+.simple-decision--thread:not(.simple-decision--failed)
+  .simple-decision-shape
+  path {
+  stroke: var(--simple-thread);
+}
+
+/* Focus: the key steps weigh more; the minor ones step back. */
+.simple-step--focus-key {
+  border-width: 2.5px;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--simple-thread) 22%, transparent);
+}
+.simple-step--focus-key .simple-step-title {
+  font-weight: 700;
+}
+.simple-step--focus-minor {
+  opacity: 0.72;
+}
+
+/*
+ * High stakes: a flag in the header and a double border, a second line drawn
+ * a few pixels outside the card in its own border colour. Neither is red or a
+ * warning: the step is not in trouble, it is where a mistake costs most. The
+ * outline leaves the gap transparent, so it reads the same on a stage band,
+ * and it stays apart from the thick ring a selected card gets.
+ */
+.simple-stakes {
+  display: inline-flex;
+  align-items: center;
+}
+.simple-step--stakes {
+  outline: 1.5px solid var(--simple-step-border);
+  outline-offset: 3px;
+}
+.simple-ai-mark {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+/* A verdict's options, in their tones. */
+.simple-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.simple-verdict-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--simple-tone);
+  background: color-mix(in srgb, var(--simple-tone) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--simple-tone) 45%, transparent);
+  /* A label longer than the row wraps inside its chip rather than being cut
+     (`chipRows` in simpleMarks.ts reserves a row for each of its lines). */
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.simple-tone--positive {
+  --simple-tone: var(--simple-tone-positive);
+}
+.simple-tone--caution {
+  --simple-tone: var(--simple-tone-caution);
+}
+.simple-tone--negative {
+  --simple-tone: var(--simple-tone-negative);
+}
+.simple-tone--neutral {
+  --simple-tone: var(--simple-tone-neutral);
+}
+
+/* Metrics, evidence and the file a step produces, along its foot. */
+.simple-step-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 16px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.simple-foot-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.simple-foot-mark > svg {
+  flex-shrink: 0;
+}
+/* A long field name gives way before the card does. */
+.simple-foot-words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The file a step produces: at the foot's right, centred on its row. */
+.simple-foot-file {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+/* The foot rows sit at the card's foot: any height the layout reserved and the
+   text did not use opens between the title and the foot, not under the foot. */
+.simple-step > .simple-step-foot {
+  margin-top: auto;
+}
+.simple-step > .simple-step-foot ~ .simple-step-foot {
+  margin-top: 0;
+}
+.simple-step-foot--open .simple-step-open {
+  align-self: center;
+}
+
+/* File badges and intent icons on the inputs and outputs. */
+.simple-file-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.simple-file-badge {
+  flex: none;
+  display: block;
+}
+/* An input or output's icons: one row centred over its centred title. */
+.simple-terminal-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+.simple-line-icon,
+.simple-color-icon {
+  flex: none;
+  display: block;
+}
+/* A colour icon sits on the card like a desktop's: a faint shadow under it. */
+.simple-color-icon,
+.simple-file-badge {
+  filter: drop-shadow(0 0.5px 0.5px rgb(15 23 42 / 0.12));
+}
+
+/* Inputs by role: the subject large, context and guidance as chips, reference and settings faded. */
+.simple-terminal--primary .simple-terminal-title {
+  font-size: 15px;
+  line-height: 19px;
+  font-weight: 700;
+}
+.simple-terminal--primary .simple-terminal-shape path {
+  stroke-width: 2.5px;
+}
+.simple-terminal--secondary .simple-terminal-text {
+  padding: 4px 10px 8px;
+}
+.simple-terminal--secondary .simple-terminal-title {
+  font-size: 12px;
+  line-height: 15px;
+}
+.simple-terminal--secondary .simple-terminal-subtitle {
+  display: none;
+}
+.simple-terminal--background {
+  opacity: 0.55;
+}
+.simple-terminal--background .simple-terminal-text {
+  padding: 3px 10px 7px;
+}
+.simple-terminal--background .simple-terminal-title {
+  font-size: 11.5px;
+  font-weight: 500;
+  font-style: italic;
+}
+.simple-terminal--background .simple-terminal-subtitle {
+  display: none;
+}
+.simple-terminal--background .simple-terminal-shape path {
+  stroke-dasharray: 4 3;
+}
+
+/* Plumbing: a small dot on the arrow, its words beside it. */
+.simple-dot {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-panel);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 13px;
+}
+.simple-dot-mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+.simple-dot--thread .simple-dot-mark {
+  background: var(--simple-thread);
+}
+.simple-dot-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── Flowing arrows (SimpleFlowEdge.tsx) ──
+   A short pulse travels each arrow in the direction of the flow, in the
+   arrow's own colour. The path's length is normalised to 100, so every arrow
+   carries one pulse per cycle whatever its length. */
+.simple-flow-pulse {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 96;
+  stroke-dashoffset: 100;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: simple-flow 2.6s linear infinite;
+}
+
+@keyframes simple-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.react-flow-container--still .simple-flow-pulse {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-flow-pulse {
+    display: none;
+  }
+}
+
+/* ── Junctions (junctions.ts): a combined value's arrows meet, then part ── */
+.simple-junction {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--simple-edge);
+}
+.simple-junction {
+  position: relative;
+}
+.simple-junction--thread {
+  background: var(--simple-thread);
+}
+/* The combined value's name, beside the dot: to its right when the flow runs
+   down, above it when the flow runs right, where no arrow passes. */
+.simple-junction-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.simple-junction--lr .simple-junction-label {
+  top: auto;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── Stage bands (stageBands.ts): the method's arc, under its steps ── */
+.react-flow__node-simpleBand {
+  pointer-events: none;
+}
+.simple-band {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text-muted) 5%, transparent);
+  display: flex;
+}
+.simple-band--alt {
+  background: color-mix(in srgb, var(--text-muted) 10%, transparent);
+}
+.simple-band--rows {
+  align-items: flex-start;
+  padding: 10px 12px;
+}
+.simple-band--columns {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 12px;
+}
+.simple-band-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* A step in another stage's band: its own stage, on a tab over its top edge. */
+.simple-stage-tab {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-panel);
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
 }
