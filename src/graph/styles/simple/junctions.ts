@@ -61,6 +61,39 @@ export function junctionId(digest: string): string {
   return `junction:${digest}`;
 }
 
+/** Whether drawn nodes and values are on the subject's thread. */
+interface ThreadTest {
+  /** Whether a drawn node is on the subject's thread. */
+  onThread: (id: string) => boolean;
+  /** Whether a value, by its digest, is on the subject's thread. */
+  threadValue: (digest: string) => boolean;
+}
+
+/** The values a set of arrows carries, each once, in the order they first come. */
+function carriedBy(edges: readonly GraphEdge[]): string[] {
+  return [...new Set(edges.flatMap((edge) => edge.carries ?? []))];
+}
+
+/**
+ * The arrow a junction's arrow is drawn after, among those it stands for. The
+ * marks styled each arrow by what it carries, so an arrow carrying a thread
+ * value leads and the junction's arrow keeps the thread's stroke and pulse;
+ * among arrows carrying nothing, one whose two ends are on the thread does,
+ * the marks' rule for such an arrow; else the first.
+ */
+function leadArrow(edges: readonly GraphEdge[], thread: ThreadTest): GraphEdge {
+  return (
+    edges.find((edge) => (edge.carries ?? []).some(thread.threadValue)) ??
+    edges.find(
+      (edge) =>
+        (edge.carries?.length ?? 0) === 0 &&
+        thread.onThread(edge.source) &&
+        thread.onThread(edge.target),
+    ) ??
+    edges[0]
+  );
+}
+
 /**
  * Route the arrows of each combined value through a junction, where at least
  * two drawn steps send their parts to at least two of the same readers. An
@@ -72,6 +105,8 @@ export function bundleCombinedValues(args: {
   edges: GraphEdge[];
   /** Whether a drawn node is on the subject's thread. */
   onThread: (id: string) => boolean;
+  /** Whether a value, by its digest, is on the subject's thread. */
+  threadValue: (digest: string) => boolean;
 }): { nodes: GraphNode[]; edges: GraphEdge[]; junctions: SimpleJunction[] } {
   const combines = new Map<string, { controller: string; parts: Set<string> }>();
   for (const edge of args.graphspec.edges) {
@@ -112,16 +147,28 @@ export function bundleCombinedValues(args: {
     const replacedIds = new Set(replaced.map((edge) => edge.id));
     const into = sources.map((source): GraphEdge => {
       const own = replaced.filter((edge) => edge.source === source);
-      const carries = [...new Set(own.flatMap((edge) => edge.carries ?? []))];
-      const edge: GraphEdge = { ...own[0], id: `${source}->${id}`, target: id, carries };
+      const edge: GraphEdge = {
+        ...leadArrow(own, args),
+        id: `${source}->${id}`,
+        target: id,
+        carries: carriedBy(own),
+      };
       // An arrow into a junction has no head: it flows on.
       delete edge.markerEnd;
       delete edge.route;
       return edge;
     });
+    // Each exit carries what the arrows it replaces carried to its reader: the
+    // branch results a reader reads one by one (`add_each_output`), or the
+    // combined value, never the combined value in place of the results.
     const out = common.map((target): GraphEdge => {
-      const sample = replaced.find((edge) => edge.target === target) as GraphEdge;
-      const edge: GraphEdge = { ...sample, id: `${id}->${target}`, source: id, carries: [whole] };
+      const toTarget = replaced.filter((edge) => edge.target === target);
+      const edge: GraphEdge = {
+        ...leadArrow(toTarget, args),
+        id: `${id}->${target}`,
+        source: id,
+        carries: carriedBy(toTarget),
+      };
       delete edge.route;
       return edge;
     });
@@ -148,6 +195,7 @@ export function bundleSharedReaders(args: {
   nodes: GraphNode[];
   edges: GraphEdge[];
   onThread: (id: string) => boolean;
+  threadValue: (digest: string) => boolean;
 }): { nodes: GraphNode[]; edges: GraphEdge[]; junctions: SimpleJunction[] } {
   const isJunction = (id: string) => id.startsWith("junction:");
   const plain = (edge: GraphEdge) =>
@@ -188,18 +236,26 @@ export function bundleSharedReaders(args: {
     const replacedIds = new Set(replaced.map((edge) => edge.id));
     const into = sources.map((source): GraphEdge => {
       const own = replaced.filter((edge) => edge.source === source);
-      const carries = [...new Set(own.flatMap((edge) => edge.carries ?? []))];
-      const edge: GraphEdge = { ...own[0], id: `${source}->${id}`, target: id, carries };
+      const edge: GraphEdge = {
+        ...leadArrow(own, args),
+        id: `${source}->${id}`,
+        target: id,
+        carries: carriedBy(own),
+      };
       delete edge.markerEnd;
       delete edge.route;
       return edge;
     });
+    // An exit is styled by what it carries: when a thread value is among it,
+    // the stream keeps the subject's colour and pulse.
     const out = targets.map((target): GraphEdge => {
       const toTarget = replaced.filter((edge) => edge.target === target);
-      // The thread's arrow leads, so the stream keeps the subject's colour.
-      const sample = toTarget.find((edge) => args.onThread(edge.source)) ?? toTarget[0];
-      const carries = [...new Set(toTarget.flatMap((edge) => edge.carries ?? []))];
-      const edge: GraphEdge = { ...sample, id: `${id}->${target}`, source: id, carries };
+      const edge: GraphEdge = {
+        ...leadArrow(toTarget, args),
+        id: `${id}->${target}`,
+        source: id,
+        carries: carriedBy(toTarget),
+      };
       delete edge.route;
       return edge;
     });

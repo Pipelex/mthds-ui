@@ -2,12 +2,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import type { GraphNode, GraphSpec } from "@graph/types";
+import type { GraphEdge, GraphNode, GraphSpec } from "@graph/types";
 import {
   NODE_TYPE_SIMPLE_BAND,
   NODE_TYPE_SIMPLE_JUNCTION,
   NODE_TYPE_SIMPLE_STEP,
 } from "@graph/types";
+import { bundleSharedReaders } from "@graph/styles/simple/junctions";
 import { marksOf } from "@graph/styles/simple/simpleMarks";
 import { stageBands, type StageBandMarks } from "@graph/styles/simple/stageBands";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
@@ -94,6 +95,78 @@ describe("a combined value's junction", () => {
     const claim = projectStyle(method("claim_triage"), "simple");
     expect(claim.nodes.some((node) => node.type === NODE_TYPE_SIMPLE_JUNCTION)).toBe(false);
   });
+
+  it("lets each exit carry the branch results its reader reads, not the combined value", () => {
+    const spec = buildStaticGraphSpecFromToml(`
+domain = "fan"
+main_pipe = "main"
+
+[pipe.main]
+type = "PipeSequence"
+description = "Analyse both ways, then use both analyses twice"
+inputs = { data = "Text" }
+output = "Text"
+steps = [
+  { pipe = "both_ways", result = "analyses" },
+  { pipe = "summarise", result = "summary" },
+  { pipe = "critique", result = "critique" },
+]
+
+[pipe.both_ways]
+type = "PipeParallel"
+description = "Analyse both ways"
+inputs = { data = "Text" }
+output = "Text"
+add_each_output = true
+branches = [
+  { pipe = "analyse_risk", result = "risk" },
+  { pipe = "analyse_cost", result = "cost" },
+]
+
+[pipe.analyse_risk]
+type = "PipeLLM"
+description = "Analyse the risk"
+inputs = { data = "Text" }
+output = "Text"
+prompt = "Risk of @data"
+
+[pipe.analyse_cost]
+type = "PipeLLM"
+description = "Analyse the cost"
+inputs = { data = "Text" }
+output = "Text"
+prompt = "Cost of @data"
+
+[pipe.summarise]
+type = "PipeLLM"
+description = "Summarise both"
+inputs = { risk = "Text", cost = "Text" }
+output = "Text"
+prompt = "Summarise @risk and @cost"
+
+[pipe.critique]
+type = "PipeLLM"
+description = "Critique both"
+inputs = { risk = "Text", cost = "Text" }
+output = "Text"
+prompt = "Critique @risk and @cost"
+`).spec;
+    const opened = spec.nodes.filter((node) => node.kind === "controller").map((node) => node.id);
+    const projected = projectStyle(spec, "simple", [], opened);
+    const junction = projected.nodes.find((node) => node.type === NODE_TYPE_SIMPLE_JUNCTION);
+    if (!junction) throw new Error("no junction for the combined value");
+    const digestOf = (pipeCode: string) => {
+      const digest = spec.nodes.find((node) => node.pipe_code === pipeCode)?.io.outputs[0]?.digest;
+      if (!digest) throw new Error(`no output for ${pipeCode}`);
+      return digest;
+    };
+    const results = [digestOf("analyse_risk"), digestOf("analyse_cost")].sort();
+    const out = projected.edges.filter((edge) => edge.source === junction.id);
+    expect(out.map((edge) => edge.target).sort()).toEqual(
+      [idOf(spec, "summarise"), idOf(spec, "critique")].sort(),
+    );
+    for (const edge of out) expect([...(edge.carries ?? [])].sort()).toEqual(results);
+  });
 });
 
 describe("a junction for values that travel together", () => {
@@ -117,6 +190,46 @@ describe("a junction for values that travel together", () => {
       projected.edges.some((edge) => joined.has(edge.source) && readers.has(edge.target)),
     ).toBe(false);
     expect(junction.data.junction).not.toHaveProperty("label");
+  });
+});
+
+describe("a shared junction's exits", () => {
+  const node = (id: string): GraphNode => ({ id, data: {}, position: { x: 0, y: 0 } });
+  const arrow = (source: string, target: string, digest: string, threaded: boolean): GraphEdge => ({
+    id: `${source}->${target}`,
+    source,
+    target,
+    carries: [digest],
+    ...(threaded
+      ? { style: { stroke: "var(--simple-thread)", strokeWidth: 2.25 }, flowPulse: true }
+      : { style: { stroke: "var(--simple-edge)" } }),
+  });
+
+  it("styles an exit by what it carries, not by which of its sources is on the thread", () => {
+    // Both sources are on the thread, but only `writer`'s value is: `folded`, a
+    // group on the thread, hands out a value an unrelated inner step wrote.
+    const bundled = bundleSharedReaders({
+      nodes: ["folded", "writer", "first", "second"].map(node),
+      edges: [
+        arrow("folded", "first", "aside", false),
+        arrow("folded", "second", "aside", false),
+        arrow("writer", "first", "draft", true),
+        arrow("writer", "second", "draft", true),
+      ],
+      onThread: (id) => id === "folded" || id === "writer",
+      threadValue: (digest) => digest === "draft",
+    });
+    const exits = bundled.edges.filter((edge) => edge.source.startsWith("junction:shared:"));
+    expect(exits).toHaveLength(2);
+    for (const exit of exits) {
+      expect(exit.carries).toEqual(["aside", "draft"]);
+      expect(exit.style?.stroke).toBe("var(--simple-thread)");
+      expect(exit.flowPulse).toBe(true);
+    }
+    const into = bundled.edges.filter((edge) => edge.target.startsWith("junction:shared:"));
+    const fromFolded = into.find((edge) => edge.source === "folded");
+    expect(fromFolded?.style?.stroke).toBe("var(--simple-edge)");
+    expect(fromFolded?.flowPulse).toBeUndefined();
   });
 });
 

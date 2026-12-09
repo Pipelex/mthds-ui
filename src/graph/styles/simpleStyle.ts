@@ -1270,9 +1270,10 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
   const absorbedRuns = new Map<string, readonly string[]>();
 
   // The meaning model's marks, laid onto what the projection drew.
+  const meaning = buildMethodMeaning(graphspec);
   const marked = applySimpleMarks({
     graphspec,
-    meaning: buildMethodMeaning(graphspec),
+    meaning,
     nodes: simpleNodes,
     edges: [...edges.values()],
   });
@@ -1309,16 +1310,20 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
       (node.data.marks as { onThread?: boolean } | undefined)?.onThread === true,
     ]),
   );
+  const thread = {
+    onThread: (id: string) => onThread.get(id) ?? false,
+    threadValue: (digest: string) => meaning.thread.has(digest),
+  };
   const bundled = bundleCombinedValues({
     graphspec,
     nodes: marked.nodes,
     edges: marked.edges,
-    onThread: (id) => onThread.get(id) ?? false,
+    ...thread,
   });
   const shared = bundleSharedReaders({
     nodes: bundled.nodes,
     edges: bundled.edges,
-    onThread: (id) => onThread.get(id) ?? false,
+    ...thread,
   });
   // The frames around a drawn node, innermost first; a value sits in none.
   const framesAround = (id: string): string[] => {
