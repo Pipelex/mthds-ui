@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`styleMenu` in the standalone viewer's `pipelex-config`**: a page that embeds the standalone viewer offers the toolbar's style menu by setting `styleMenu` in its config, `true` for every style or a list of style ids for those, as `GraphViewer`'s `styleMenu` prop takes; leaving it out offers none, and any other value, a list naming an unknown style included, shows the error screen. See [docs/static-graph.md](docs/static-graph.md#drawing-a-method-in-a-standalone-page).
+
+### Fixed
+
+- **The standalone viewer reads its config before it first draws**: the standalone viewer used to render once with an empty config and read the page's `pipelex-config` a moment later, so a page could open left to right, with controllers hidden and every group expanded, whatever its `direction`, `showControllers` and `foldMode` said, whenever that first render was committed first. It now reads every embed when the document has loaded and renders once, from the page's config.
+
 ## [v0.68.0] - 2026-12-09
 
 ### Added
