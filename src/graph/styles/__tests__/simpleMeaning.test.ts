@@ -693,6 +693,11 @@ describe("conditions ask a question (drawing v02)", () => {
       "assessment",
       "decision",
     ],
+    // With no field, as an older pipelex stored a run's condition, a text in
+    // `{{ … }}` is the template it rendered: the same whitespace rules hold.
+    [{ expression: "  {{- assessment.decision -}}  " }, "assessment", "decision"],
+    [{ expression: "{{ assessment.decision }}\n" }, "assessment", "decision"],
+    [{ expression: "{{ assessment.decision }}", expression_field: null }, "assessment", "decision"],
   ] as const)("routedPath(%j) reads %s.%s", (pipe, inputName, field) => {
     expect(routedPath(pipe)).toEqual({ inputName, field });
   });
@@ -707,6 +712,12 @@ describe("conditions ask a question (drawing v02)", () => {
     { expression: "{{ assessment.decision }} ", expression_field: "expression_template" },
     { expression: "{{ assessment.decision }}\n\n", expression_field: "expression_template" },
     { expression: " {{ assessment.decision -}}", expression_field: "expression_template" },
+    // With no field, the template an older pipelex stored for a run is
+    // rendered as written: the whitespace around `{{ … }}` stays in the verdict.
+    { expression: " {{ assessment.decision }}" },
+    { expression: "{{ assessment.decision }} " },
+    { expression: "{{ assessment.decision }}\n\n" },
+    { expression: " {{ assessment.decision }}", expression_field: null },
     { expression: "{{ assessment.decision | lower }}", expression_field: "expression" },
     { expression: "assessment.score > 5" },
     { expression: "{{ assessment }}" },

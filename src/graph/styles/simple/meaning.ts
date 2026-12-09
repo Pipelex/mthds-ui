@@ -1037,6 +1037,11 @@ const TEMPLATED_PATH = new RegExp(
  * Jinja drops that whitespace, a `{{-` before and a `-}}` after, or the single
  * trailing newline Jinja drops by default. An `expression` is wrapped in
  * `{{ … }}` by the runner, which reads its path alone, so it is trimmed.
+ *
+ * A condition with no `expression_field` is either the static builder's, which
+ * holds a bare path, or a run's stored by an older pipelex, which holds the
+ * template it rendered: a text wrapped in `{{ … }}` with no field is read by
+ * the template's whitespace rules, and a bare path with no field as a path.
  */
 export function routedPath(
   pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
@@ -1045,7 +1050,7 @@ export function routedPath(
   const templated = TEMPLATED_PATH.exec(pipe.expression);
   if (templated) {
     const [, before, stripBefore, inputName, field, stripAfter, after] = templated;
-    if (isTemplate) {
+    if (pipe.expression_field !== "expression") {
       if (before !== "" && stripBefore !== "-") return null;
       if (stripAfter !== "-" && !/^(?:\r?\n|\r)?$/.test(after)) return null;
     }
