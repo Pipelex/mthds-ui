@@ -1081,6 +1081,10 @@ function GraphViewerCanvas(
   // Once the reader folds or opens a controller, the choice is theirs, and a
   // controller they opened stays open whatever a later style folds by itself.
   const styleDefaultFoldsRef = React.useRef<Set<string>>(new Set());
+  // The folds the host's fold mode gave the spec when it was first drawn,
+  // which "Back to the suggested folds" returns to: a fold mode the host
+  // changes later, without a new spec, was never what the drawing opened with.
+  const hostSeedFoldsRef = React.useRef<Set<string>>(new Set());
   const readerOpenedRef = React.useRef<Set<string>>(new Set());
   const markReaderFolds = React.useCallback((ids: Iterable<string>, folded: boolean) => {
     for (const id of ids) {
@@ -1474,13 +1478,18 @@ function GraphViewerCanvas(
     // The host's fold mode on a new spec, or the folds already there on a
     // switch less the previous style's own, plus whatever this style folds
     // that the reader has not opened.
-    if (!sameSpec) readerOpenedRef.current = new Set();
+    if (!sameSpec) {
+      readerOpenedRef.current = new Set();
+      hostSeedFoldsRef.current = analysis
+        ? seedFoldedControllers(foldModeRef.current, analysis.controllerNodeIds)
+        : new Set();
+    }
     let seedSet = new Set<string>();
     const styleDefaults = new Set<string>();
     if (analysis) {
       const kept = sameSpec
         ? [...foldedRef.current].filter((id) => !styleDefaultFoldsRef.current.has(id))
-        : [...seedFoldedControllers(foldModeRef.current, analysis.controllerNodeIds)];
+        : [...hostSeedFoldsRef.current];
       seedSet = new Set(kept);
       for (const id of pipeline.defaultFolds(graphspec, analysis)) {
         if (seedSet.has(id) || readerOpenedRef.current.has(id)) continue;
@@ -2001,7 +2010,9 @@ function GraphViewerCanvas(
     // folds as the style's again. Fold-all, expand-all and the reset re-frame
     // the whole chart, so none of them leaves a fold anchor behind.
     const graphspecNow = rawGraphDataRef.current?.graphspec;
-    const hostFolds = seedFoldedControllers(foldModeRef.current, allControllerIds);
+    const hostFolds = new Set(
+      [...hostSeedFoldsRef.current].filter((id) => allControllerIds.has(id)),
+    );
     const styleFolds = new Set<string>();
     if (graphspecNow && rawAnalysis) {
       for (const id of GRAPH_STYLE_PIPELINES[graphStyle].defaultFolds(graphspecNow, rawAnalysis)) {
