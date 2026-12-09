@@ -39,7 +39,9 @@ function readFieldFacts(raw: unknown): ConceptFieldFacts | null {
   if (hints !== null) facts.hints = hints;
   if (typeof raw.unit === "string") facts.unit = raw.unit;
   if (Array.isArray(raw.choices)) {
-    facts.choices = raw.choices.flatMap((choice: unknown) => readChoiceOption(choice) ?? []);
+    // An empty list, or one holding no well-formed option, states no choices.
+    const choices = raw.choices.flatMap((choice: unknown) => readChoiceOption(choice) ?? []);
+    if (choices.length > 0) facts.choices = choices;
   }
   return Object.keys(facts).length > 0 ? facts : null;
 }
@@ -47,7 +49,7 @@ function readFieldFacts(raw: unknown): ConceptFieldFacts | null {
 /**
  * A concept table's meaning facts as written: its own hints and unit, and the
  * facts its structure fields state, in declaration order. The unit is the
- * concept's own here; `resolveUnits` adds what it inherits.
+ * concept's own here; `resolveMeaningFacts` adds what it inherits.
  */
 export function readConceptFacts(
   entry: Record<string, unknown>,
@@ -85,6 +87,9 @@ function lookupConcept(
 
 /**
  * Resolve the facts that need the whole method, in place, as the engine does.
+ * The concepts it writes to must be the merge's own copies, never a parsed
+ * bundle's: one bundle can be merged with several others, and what it inherits
+ * differs in each (`mergeBundles`).
  * A concept's unit is its own, else the nearest one along its `refines`
  * chain. Its fields are those of the structure it declares, else of the one
  * its nearest structured base declares, and a field's unit is its own, else
@@ -141,7 +146,7 @@ export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): v
   const resolved = concepts.map((concept) => {
     const unit = unitOf(concept);
     const effective = effectiveStructure(concept);
-    const fields: Record<string, ConceptFieldFacts> = {};
+    const fields = authoredRecord<ConceptFieldFacts>();
     if (effective !== null) {
       const written = ownFields.get(effective.declaring);
       for (const [name, field] of Object.entries(effective.structure)) {
@@ -159,7 +164,7 @@ export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): v
   });
   for (const { concept, unit, fields } of resolved) {
     if (unit !== null) concept.unit = unit;
-    if (Object.keys(fields).length > 0) concept.fields = fields;
+    if (Object.keys(fields).length > 0) concept.fields = { ...fields };
     else delete concept.fields;
   }
 }

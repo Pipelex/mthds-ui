@@ -289,3 +289,38 @@ prompt = "Go"
     },
   );
 });
+
+describe("mergeBundles — meaning facts resolved on the merge's own copies", () => {
+  // One parsed file refining a concept another file declares, merged once with
+  // each of two different bases: what it inherits differs, and the parsed file
+  // is the caller's, so neither merge may write onto it.
+  const refinement = parsed(`
+domain = "d"
+[concept.Fee]
+description = "A fee"
+refines = "Amount"
+`);
+  const base = (unit: string, field: string) =>
+    parsed(`
+domain = "d"
+[concept.Amount]
+description = "An amount"
+unit = "${unit}"
+[concept.Amount.structure]
+${field} = { type = "number", description = "The value", unit = "${unit}" }
+`);
+
+  it("gives each merge what its own base states, and leaves the parsed file unchanged", () => {
+    const before = structuredClone(refinement.concepts);
+    const inDollars = mergeBundles([refinement, base("USD", "dollars")]);
+    const inEuros = mergeBundles([refinement, base("EUR", "euros")]);
+
+    expect(inDollars.domains.d.concepts.Fee.unit).toBe("USD");
+    expect(inDollars.domains.d.concepts.Fee.fields).toEqual({ dollars: { unit: "USD" } });
+    expect(inEuros.domains.d.concepts.Fee.unit).toBe("EUR");
+    expect(inEuros.domains.d.concepts.Fee.fields).toEqual({ euros: { unit: "EUR" } });
+    expect(refinement.concepts).toEqual(before);
+    expect(refinement.concepts.Fee).not.toHaveProperty("unit");
+    expect(refinement.concepts.Fee).not.toHaveProperty("fields");
+  });
+});

@@ -217,11 +217,19 @@ describe("buildStaticGraphSpec — input slot forms", () => {
     });
     expect(registry["reading_circle.write_card"].inputs.title).not.toHaveProperty("hints");
     expect(registry["reading_circle.draft_notes"].inputs.title).not.toHaveProperty("hints");
+
+    // The hints change nothing of the dataflow: the slot still reads what the step before wrote.
+    const draft = nodeById(hinted.spec, "reading_circle.make_card/step_1");
+    const write = nodeById(hinted.spec, "reading_circle.make_card/step_2");
+    const notes = write.io.inputs.find((input) => input.name === "notes");
+    expect(notes?.digest).toBeDefined();
+    expect(notes?.digest).toBe(draft.io.outputs[0].digest);
   });
 
-  it("keeps the hinted slot bound to the step that produces it", () => {
-    // The bug this guards: the slot used to be dropped, so `write_card` declared
-    // only `title` and the notes dataflow vanished from the graph entirely.
+  it("keeps the expanded slot bound to the step that produces it", () => {
+    // The bug this guards: a slot written in the expanded form, `{ concept = … }`,
+    // used to be dropped, so `write_card` declared only `title` and the notes
+    // dataflow vanished from the graph entirely.
     const { spec } = build(SLOT_FORMS_EXPANDED);
     const draft = nodeById(spec, "reading_circle.make_card/step_1");
     const write = nodeById(spec, "reading_circle.make_card/step_2");

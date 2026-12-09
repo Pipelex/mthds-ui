@@ -80,7 +80,9 @@ export function mergeBundles(bundles: ParsedBundle[]): MergedMethodSet {
         });
         continue;
       }
-      namespace.concepts[code] = concept;
+      // The merge's own copy: resolving the meaning facts writes onto it, and
+      // the caller's parsed bundle may be merged again with other files.
+      namespace.concepts[code] = { ...concept };
       // The structure travels with the declaration it belongs to: keep-first, like the concept.
       if (Object.hasOwn(bundle.structures, code)) {
         namespace.structures[code] = bundle.structures[code];
