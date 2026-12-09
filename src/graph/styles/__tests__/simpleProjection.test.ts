@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import type { GraphEdge, GraphNode, GraphSpec } from "@graph/types";
 import {
+  EDGE_TYPE_SIMPLE_FLOW,
   NODE_TYPE_SIMPLE_BAND,
   NODE_TYPE_SIMPLE_JUNCTION,
   NODE_TYPE_SIMPLE_STEP,
@@ -194,11 +195,17 @@ describe("a junction for values that travel together", () => {
 });
 
 describe("a shared junction's exits", () => {
-  const node = (id: string): GraphNode => ({ id, data: {}, position: { x: 0, y: 0 } });
+  const node = (id: string): GraphNode => ({
+    id,
+    type: NODE_TYPE_SIMPLE_STEP,
+    data: { isPipe: true, isStuff: false, labelText: id },
+    position: { x: 0, y: 0 },
+  });
   const arrow = (source: string, target: string, digest: string, threaded: boolean): GraphEdge => ({
     id: `${source}->${target}`,
     source,
     target,
+    type: EDGE_TYPE_SIMPLE_FLOW,
     carries: [digest],
     ...(threaded
       ? { style: { stroke: "var(--simple-thread)", strokeWidth: 2.25 }, flowPulse: true }
