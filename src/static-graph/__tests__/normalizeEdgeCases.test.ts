@@ -87,9 +87,13 @@ prompt = "Go"
     const stringForm = parseMthdsBundle(bundleToml('"Text?"'));
 
     expect(expanded.diagnostics).toEqual([]);
-    expect((expanded.bundle.pipes.p as PipeLLMBlueprint).inputs).toEqual(
-      (stringForm.bundle.pipes.p as PipeLLMBlueprint).inputs,
-    );
+    // The same slot; the expanded form also carries the hints it writes.
+    const { hints, ...expandedNotes } = (expanded.bundle.pipes.p as PipeLLMBlueprint).inputs.notes;
+    expect(hints).toEqual({ intent: "prose" });
+    expect({
+      ...(expanded.bundle.pipes.p as PipeLLMBlueprint).inputs,
+      notes: expandedNotes,
+    }).toEqual((stringForm.bundle.pipes.p as PipeLLMBlueprint).inputs);
     expect((expanded.bundle.pipes.p as PipeLLMBlueprint).inputs.notes).toMatchObject({
       concept: { code: "Text", domain_code: "native" },
       multiplicity: null,

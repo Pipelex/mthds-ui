@@ -17,17 +17,18 @@ import type {
   MergedMethodSet,
   ParsedBundle,
 } from "./types";
+import { resolveMeaningFacts, withoutMeaningFacts } from "./meaningFacts";
 import { authoredRecord, UNKNOWN_DOMAIN } from "./types";
 
 function enrichPipeConcepts(
   pipe: PipeBlueprintUnion,
   domains: Record<string, DomainNamespace>,
 ): PipeBlueprintUnion {
+  // The embedded concept carries no meaning facts: the registry entry states them.
   const enrichSpec = (spec: StuffSpecInfo): StuffSpecInfo => {
     const declared = domains[spec.concept.domain_code]?.concepts[spec.concept.code];
-    return declared !== undefined && declared !== spec.concept
-      ? { ...spec, concept: declared }
-      : spec;
+    const concept = withoutMeaningFacts(declared ?? spec.concept);
+    return concept !== spec.concept ? { ...spec, concept } : spec;
   };
   const inputs = authoredRecord<StuffSpecInfo>();
   for (const [name, spec] of Object.entries(pipe.inputs)) {
@@ -132,6 +133,8 @@ export function mergeBundles(bundles: ParsedBundle[]): MergedMethodSet {
     }
   }
 
+  // A concept's unit and inherited fields are resolved along its refinements, across the files.
+  resolveMeaningFacts(domains);
   for (const namespace of Object.values(domains)) {
     for (const [code, pipe] of Object.entries(namespace.pipes)) {
       namespace.pipes[code] = enrichPipeConcepts(pipe, domains);

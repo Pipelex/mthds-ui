@@ -277,9 +277,61 @@ function dropAnythingWildcardPairs(divergences: string[]): string[] {
   return [...remaining];
 }
 
+// ─── Meaning facts ───────────────────────────────────────────────────────────
+
+/** JSON with every object's keys sorted, so two producers' key orders never differ a signature. */
+function sortedJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(sortedJson).join(",")}]`;
+  if (typeof value === "object" && value !== null) {
+    const entries = Object.entries(value).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${sortedJson(item)}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+const MEANING_FACT_KEYS = ["hints", "unit", "fields"] as const;
+
+/**
+ * The meaning facts a spec states, one signature each: a concept registry
+ * entry's hints, unit and fields (the fields in their order, which the
+ * contract fixes as declaration order), an input slot's hints, and any fact a
+ * concept embedded in a pipe's input or output carries, which the contract
+ * leaves to the registry entry alone. A concept or slot stating nothing has
+ * no signature, so the two sides may register different fact-free concepts.
+ */
+export function meaningFactSignatures(spec: GraphSpec): string[] {
+  const signatures: string[] = [];
+  for (const [ref, concept] of Object.entries(spec.concept_registry ?? {})) {
+    if (concept.hints !== undefined)
+      signatures.push(`concept ${ref} hints=${sortedJson(concept.hints)}`);
+    if (concept.unit !== undefined) signatures.push(`concept ${ref} unit=${concept.unit}`);
+    if (concept.fields !== undefined) {
+      const fields = Object.entries(concept.fields).map(
+        ([name, facts]) => `${name}${sortedJson(facts)}`,
+      );
+      signatures.push(`concept ${ref} fields=[${fields.join(", ")}]`);
+    }
+  }
+  for (const [ref, pipe] of Object.entries(spec.pipe_registry ?? {})) {
+    const embedded = [
+      ...Object.entries(pipe.inputs ?? {}).map(([name, slot]) => [name, slot] as const),
+      ["(output)", pipe.output] as const,
+    ];
+    for (const [name, slot] of embedded) {
+      if (slot === undefined || slot === null) continue;
+      if (slot.hints !== undefined)
+        signatures.push(`slot ${ref}.${name} hints=${sortedJson(slot.hints)}`);
+      const stated = MEANING_FACT_KEYS.filter((key) => slot.concept?.[key] !== undefined);
+      if (stated.length > 0) signatures.push(`embedded ${ref}.${name} states ${stated.join(",")}`);
+    }
+  }
+  return signatures.sort();
+}
+
 /**
  * Compare a static-built GraphSpec against its dry-run counterpart. Returns
- * human-readable divergence lines; an empty array means structural parity.
+ * human-readable divergence lines; an empty array means parity, in structure
+ * and in the meaning facts both producers emit.
  */
 export function compareParity(staticSpec: GraphSpec, drySpec: GraphSpec): string[] {
   const staticCanon = canonicalizeGraph(staticSpec);
@@ -289,5 +341,6 @@ export function compareParity(staticSpec: GraphSpec, drySpec: GraphSpec): string
     ...dropAnythingWildcardPairs(
       diffSignatures("stuff", staticCanon.stuffSignatures, dryCanon.stuffSignatures),
     ),
+    ...diffSignatures("meaning", meaningFactSignatures(staticSpec), meaningFactSignatures(drySpec)),
   ];
 }

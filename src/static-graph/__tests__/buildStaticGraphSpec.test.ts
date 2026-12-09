@@ -191,7 +191,7 @@ prompt = "Card from @title and @notes"
 
 const SLOT_FORMS_EXPANDED = SLOT_FORMS_STRING.replace(
   'inputs = { title = "Text", notes = "Text?" }',
-  'inputs = { title = "Text", notes = { concept = "Text?", hints = { intent = "prose" } } }',
+  'inputs = { title = "Text", notes = { concept = "Text?" } }',
 );
 
 describe("buildStaticGraphSpec — input slot forms", () => {
@@ -201,6 +201,22 @@ describe("buildStaticGraphSpec — input slot forms", () => {
 
     expect(expanded.diagnostics).toEqual([]);
     expect(expanded.spec).toEqual(stringForm.spec);
+  });
+
+  it("carries the hints an expanded slot writes on that slot, and nowhere else", () => {
+    const hinted = build(
+      SLOT_FORMS_STRING.replace(
+        'inputs = { title = "Text", notes = "Text?" }',
+        'inputs = { title = "Text", notes = { concept = "Text?", hints = { role = "guidance", intent = "prose" } } }',
+      ),
+    );
+    const registry = hinted.spec.pipe_registry ?? {};
+    expect(registry["reading_circle.write_card"].inputs.notes.hints).toEqual({
+      intent: "prose",
+      role: "guidance",
+    });
+    expect(registry["reading_circle.write_card"].inputs.title).not.toHaveProperty("hints");
+    expect(registry["reading_circle.draft_notes"].inputs.title).not.toHaveProperty("hints");
   });
 
   it("keeps the hinted slot bound to the step that produces it", () => {

@@ -125,6 +125,7 @@ describe("parseInputSlot", () => {
       ref: parseConceptRef("recruitment.CandidateProfile[]?"),
       missingConcept: false,
       unknownKeys: [],
+      hints: null,
     });
   });
 
@@ -133,6 +134,7 @@ describe("parseInputSlot", () => {
       ref: parseConceptRef("Text"),
       missingConcept: false,
       unknownKeys: [],
+      hints: null,
     });
   });
 
@@ -151,11 +153,29 @@ describe("parseInputSlot", () => {
     });
   });
 
-  it("accepts hints and reports nothing — they are presentational, and dropped", () => {
-    expect(parseInputSlot({ concept: "Text", hints: { intent: "prose" } })).toEqual({
+  it("keeps the slot's hints as written, keys sorted, and reports nothing", () => {
+    expect(
+      parseInputSlot({ concept: "Text", hints: { role: "guidance", intent: "prose" } }),
+    ).toEqual({
       ref: parseConceptRef("Text"),
       missingConcept: false,
       unknownKeys: [],
+      hints: { intent: "prose", role: "guidance" },
+    });
+    expect(
+      Object.keys(
+        parseInputSlot({ concept: "Text", hints: { role: "a", intent: "b" } }).hints ?? {},
+      ),
+    ).toEqual(["intent", "role"]);
+  });
+
+  it("states no hints for an empty hints table, and passes over a word that is not a string", () => {
+    expect(parseInputSlot({ concept: "Text", hints: {} }).hints).toBeNull();
+    expect(parseInputSlot({ concept: "Text", hints: "prose" }).hints).toBeNull();
+    expect(
+      parseInputSlot({ concept: "Text", hints: { intent: 3, role: "context" } }).hints,
+    ).toEqual({
+      role: "context",
     });
   });
 
@@ -194,11 +214,13 @@ describe("parseInputSlot", () => {
       ref: null,
       missingConcept: false,
       unknownKeys: [],
+      hints: null,
     });
     expect(parseInputSlot(["Text"])).toEqual({
       ref: null,
       missingConcept: false,
       unknownKeys: [],
+      hints: null,
     });
   });
 });
