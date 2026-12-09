@@ -577,12 +577,43 @@ describe("conditions ask a question (drawing v02)", () => {
   });
 
   it("a condition routing on no verdict asks nothing", () => {
-    const meaning = methodMeaning("candidate_shortlist");
-    for (const s of Object.values(meaning.steps)) {
-      if (s.pipeType === "PipeCondition" && s.routesOnVerdict === null) {
-        expect(s.question).toBeNull();
-      }
-    }
+    // `ticket.kind` is no field of Ticket's, let alone a verdict field.
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "cond"
+main_pipe = "route"
+
+[concept.Ticket]
+description = "A ticket"
+
+[pipe.route]
+type = "PipeCondition"
+description = "What kind of ticket it is"
+inputs = { ticket = "Ticket" }
+output = "Text"
+expression = "ticket.kind"
+outcomes = { a = "answer_a", b = "answer_b" }
+default_outcome = "fail"
+
+[pipe.answer_a]
+type = "PipeLLM"
+description = "Answer A"
+inputs = { ticket = "Ticket" }
+output = "Text"
+prompt = "@ticket"
+
+[pipe.answer_b]
+type = "PipeLLM"
+description = "Answer B"
+inputs = { ticket = "Ticket" }
+output = "Text"
+prompt = "@ticket"
+`),
+    );
+    const condition = step(meaning, "route");
+    expect(condition.pipeType).toBe("PipeCondition");
+    expect(condition.routesOnVerdict).toBeNull();
+    expect(condition.question).toBeNull();
   });
 });
 
