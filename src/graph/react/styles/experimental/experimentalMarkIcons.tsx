@@ -371,12 +371,54 @@ export function StakesMark() {
   );
 }
 
+/**
+ * A quiet line icon in the text's own colour, for the marks at a step's foot.
+ * They stay grey on purpose: colour is spent on the file and category icons,
+ * and a foot of colourful marks made the chart busy (v05, dropped in v06).
+ */
+function Line({
+  children,
+  label,
+  size = 14,
+}: {
+  children: React.ReactNode;
+  label: string;
+  size?: number;
+}) {
+  return (
+    <svg
+      className="experimental-line-icon"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role="img"
+      aria-label={label}
+    >
+      {children}
+    </svg>
+  );
+}
+
 export function MetricIcon() {
-  return <ColorIcon name="gauge" size={ICON_PX.foot} label="metrics" />;
+  return (
+    <Line label="metrics" size={ICON_PX.foot}>
+      <path d="M4 17a8 8 0 1 1 16 0" />
+      <path d="m12 17 4-5" />
+    </Line>
+  );
 }
 
 export function EvidenceIcon() {
-  return <ColorIcon name="link" size={ICON_PX.foot} label="evidence" />;
+  return (
+    <Line label="evidence" size={ICON_PX.foot}>
+      <path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L16 7.5" />
+    </Line>
+  );
 }
 
 /** A verdict's options in their tones: Approve · Investigate · Deny. */

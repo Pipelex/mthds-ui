@@ -16,7 +16,7 @@ import {
   NODE_TYPE_EXPERIMENTAL_TERMINAL,
 } from "@graph/types";
 import { STEP_CATEGORY_WORDS } from "@graph/styles/experimental/experimentalStyle";
-import { Icon, STATUS_LABELS } from "./experimentalIcons";
+import { CATEGORY_ICONS, Icon, STATUS_LABELS } from "./experimentalIcons";
 import { AiSparkle, CategoryIcon, ColorIcon, StatusIcon } from "./experimentalColorIcons";
 import { ICON_PX, marksOf } from "@graph/styles/experimental/experimentalMarks";
 import type {
@@ -232,7 +232,7 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
         )}
         {step.forEach && (
           <span className="experimental-step-foreach">
-            <ColorIcon name="arrow_sync" size={14} />
+            <Icon size={12}>{CATEGORY_ICONS.repeat}</Icon>
             {step.forEach}
           </span>
         )}
