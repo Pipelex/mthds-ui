@@ -60,6 +60,22 @@ describe("foldViewport", () => {
       after: { x: 200, y: 300, width: 260, height: 100 },
       expected: viewport,
     },
+    {
+      // Anchored, the group's bottom would sit at 50 + 600 + 300 = 950, past 800 - 32.
+      name: "pans by as little as it takes when the group would spill past the bottom edge",
+      direction: "TB",
+      before: { x: 300, y: 600, width: 160, height: 100 },
+      after: { x: 300, y: 600, width: 160, height: 300 },
+      expected: { x: 100, y: 50 - (950 - (800 - FOLD_VIEW_MARGIN_PX)), zoom: 1 },
+    },
+    {
+      // Anchored, the group's left edge would sit at -100 + 100 = 0, inside the margin.
+      name: "pans by as little as it takes when the group would spill past the left edge",
+      direction: "TB",
+      before: { x: 0, y: 100, width: 100, height: 100 },
+      after: { x: -100, y: 100, width: 300, height: 100 },
+      expected: { x: 100 + FOLD_VIEW_MARGIN_PX, y: 50, zoom: 1 },
+    },
   ] as const)("$name", ({ direction, before, after, expected }) => {
     expect(foldViewport({ before, after, viewport, view, direction })).toEqual({
       kind: "pan",
@@ -79,46 +95,25 @@ describe("foldViewport", () => {
     expect(move).toEqual({ kind: "pan", viewport: { x: 140, y: 50, zoom: 0.5 } });
   });
 
-  it("pans by as little as it takes when the group would spill past the bottom edge", () => {
-    // Anchored, the group's bottom would sit at 50 + 600 + 300 = 950, past 800 - 32.
+  it.each([
+    // A detail panel covering the whole of a narrow canvas leaves no view.
+    { name: "an empty view", view: { width: 0, height: 800 } },
+    // Exactly the two margins: no room left between them.
+    {
+      name: "a view no taller than its margins",
+      view: { width: 1000, height: 2 * FOLD_VIEW_MARGIN_PX },
+    },
+  ])("keeps the anchor alone, at the same zoom, in $name", ({ view: seen }) => {
+    // The group outgrows any view and spills past every edge: no fit and no
+    // pan back inside, only the anchor kept (its top middle moved 40 right).
     const move = foldViewport({
-      before: { x: 300, y: 600, width: 160, height: 100 },
-      after: { x: 300, y: 600, width: 160, height: 300 },
+      before: { x: 300, y: 400, width: 160, height: 100 },
+      after: { x: -1000, y: 400, width: 2840, height: 5000 },
       viewport,
-      view,
+      view: seen,
       direction: "TB",
     });
-    expect(move).toEqual({
-      kind: "pan",
-      viewport: { x: 100, y: 50 - (950 - (800 - FOLD_VIEW_MARGIN_PX)), zoom: 1 },
-    });
-  });
-
-  it("pans by as little as it takes when the group would spill past the left edge", () => {
-    // Anchored, the group's left edge would sit at -100 + 100 = 0, inside the margin.
-    const move = foldViewport({
-      before: { x: 0, y: 100, width: 100, height: 100 },
-      after: { x: -100, y: 100, width: 300, height: 100 },
-      viewport,
-      view,
-      direction: "TB",
-    });
-    expect(move).toEqual({
-      kind: "pan",
-      viewport: { x: 100 + FOLD_VIEW_MARGIN_PX, y: 50, zoom: 1 },
-    });
-  });
-
-  it("honours a margin of its own", () => {
-    const move = foldViewport({
-      before: { x: 0, y: 100, width: 100, height: 100 },
-      after: { x: -100, y: 100, width: 300, height: 100 },
-      viewport,
-      view,
-      direction: "TB",
-      margin: 0,
-    });
-    expect(move).toEqual({ kind: "pan", viewport });
+    expect(move).toEqual({ kind: "pan", viewport: { x: 100 - 40, y: 50, zoom: 1 } });
   });
 
   it.each([

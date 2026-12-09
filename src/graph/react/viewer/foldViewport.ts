@@ -63,6 +63,10 @@ export function foldAnchorPoint(box: Box, direction: GraphDirection): { x: numbe
  * group's box in the chart's coordinates, `viewport` the view as it stands when
  * the new layout is drawn, `view` the size of the part of the canvas the reader
  * sees, from the canvas's top left corner.
+ *
+ * A view no wider or taller than its two margins (a detail panel covering a
+ * narrow canvas, say) leaves the guardrails nothing to fit into, so the view
+ * keeps the anchor alone: the zoom stays and nothing is centred on an empty view.
  */
 export function foldViewport(args: {
   before: Box;
@@ -70,29 +74,27 @@ export function foldViewport(args: {
   viewport: Viewport;
   view: { width: number; height: number };
   direction: GraphDirection;
-  margin?: number;
-  minZoom?: number;
 }): FoldViewMove {
   const { before, after, viewport, view, direction } = args;
-  const margin = args.margin ?? FOLD_VIEW_MARGIN_PX;
+  const margin = FOLD_VIEW_MARGIN_PX;
   const { zoom } = viewport;
-  // Too large to show whole at this zoom: zoom out onto the group, centred in
-  // the view with the margin around it, and never closer than before.
-  if (
-    after.width * zoom > view.width - 2 * margin ||
-    after.height * zoom > view.height - 2 * margin
-  ) {
-    const minZoom = Math.min(args.minZoom ?? FOLD_VIEW_MIN_ZOOM, zoom);
-    return {
-      kind: "fit",
-      viewport: getViewportForBounds(after, view.width, view.height, minZoom, zoom, `${margin}px`),
-    };
-  }
   // Keep the anchor where it was on screen.
   const was = foldAnchorPoint(before, direction);
   const now = foldAnchorPoint(after, direction);
   let x = viewport.x + (was.x - now.x) * zoom;
   let y = viewport.y + (was.y - now.y) * zoom;
+  const roomX = view.width - 2 * margin;
+  const roomY = view.height - 2 * margin;
+  if (roomX <= 0 || roomY <= 0) return { kind: "pan", viewport: { x, y, zoom } };
+  // Too large to show whole at this zoom: zoom out onto the group, centred in
+  // the view with the margin around it, and never closer than before.
+  if (after.width * zoom > roomX || after.height * zoom > roomY) {
+    const minZoom = Math.min(FOLD_VIEW_MIN_ZOOM, zoom);
+    return {
+      kind: "fit",
+      viewport: getViewportForBounds(after, view.width, view.height, minZoom, zoom, `${margin}px`),
+    };
+  }
   // Then bring the group back inside the view, by as little as it takes.
   const left = after.x * zoom + x;
   const right = (after.x + after.width) * zoom + x;
