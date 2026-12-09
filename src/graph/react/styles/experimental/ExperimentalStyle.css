@@ -214,23 +214,7 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
   flex-shrink: 0;
-  color: var(--text-dim);
-  border: 1.5px solid currentColor;
-  box-sizing: border-box;
-}
-.experimental-status--succeeded {
-  color: var(--color-success);
-  background: var(--color-success-bg);
-}
-.experimental-status--failed {
-  color: var(--color-error);
-  background: var(--color-error-bg);
-}
-.experimental-status--running {
-  color: var(--color-accent);
-  border-color: transparent;
 }
 .experimental-status--running svg {
   animation: experimental-status-spin 1s linear infinite;
@@ -599,9 +583,15 @@
   margin-bottom: 4px;
   color: var(--text-muted);
 }
-.experimental-line-icon {
+.experimental-line-icon,
+.experimental-color-icon {
   flex: none;
   display: block;
+}
+/* A colour icon sits on the card like a desktop's: a faint shadow under it. */
+.experimental-color-icon,
+.experimental-file-badge {
+  filter: drop-shadow(0 0.5px 0.5px rgb(15 23 42 / 0.12));
 }
 
 /* Inputs by role: the subject large, context and guidance as chips, reference and settings faded. */

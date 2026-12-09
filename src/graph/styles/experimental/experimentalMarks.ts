@@ -339,19 +339,19 @@ function arrowTone(meaning: MethodMeaning, edge: GraphEdge): OutcomeTone | null 
  */
 export const ICON_PX = {
   /** A step's task or category icon, and the marks beside it in the header. */
-  header: 16,
-  /** The run status mark's glyph, inside its ring. */
-  status: 11,
+  header: 18,
+  /** The run status mark: a full-colour tick, cross, arrow or clock. */
+  status: 18,
   /** The metric and evidence icons along a step's foot. */
-  foot: 14,
+  foot: 16,
   /** The file a step produces, at the foot's right. */
-  stepFile: 26,
+  stepFile: 28,
   /** An input or output's file badges, and its intent icon. */
-  terminalFile: 24,
-  terminalIntent: 18,
+  terminalFile: 28,
+  terminalIntent: 24,
   /** The same on the method's subject and its final output. */
-  primaryFile: 30,
-  primaryIntent: 22,
+  primaryFile: 34,
+  primaryIntent: 28,
 } as const;
 
 /** A row of measures below a step's title: the gap above it and its line. */

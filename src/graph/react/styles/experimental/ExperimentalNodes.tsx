@@ -16,7 +16,8 @@ import {
   NODE_TYPE_EXPERIMENTAL_TERMINAL,
 } from "@graph/types";
 import { STEP_CATEGORY_WORDS } from "@graph/styles/experimental/experimentalStyle";
-import { CATEGORY_ICONS, Icon, STATUS_ICONS, STATUS_LABELS } from "./experimentalIcons";
+import { Icon, STATUS_LABELS } from "./experimentalIcons";
+import { AiSparkle, CategoryIcon, ColorIcon, StatusIcon } from "./experimentalColorIcons";
 import { ICON_PX, marksOf } from "@graph/styles/experimental/experimentalMarks";
 import type {
   ExperimentalStepMarks,
@@ -66,7 +67,7 @@ function StatusMark({ status, graphMode }: { status: PipeStatus; graphMode?: str
       title={STATUS_LABELS[status]}
       aria-label={STATUS_LABELS[status]}
     >
-      <Icon size={ICON_PX.status}>{STATUS_ICONS[status]}</Icon>
+      <StatusIcon status={status} size={ICON_PX.status} label={STATUS_LABELS[status]} />
     </span>
   );
 }
@@ -176,14 +177,14 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
               </>
             ) : (
               <>
-                <Icon size={ICON_PX.header}>{CATEGORY_ICONS[step.category]}</Icon>
+                <CategoryIcon category={step.category} size={ICON_PX.header} />
                 {STEP_CATEGORY_WORDS[step.category]}
               </>
             )}
           </span>
           {marks?.task && marks.callsModel && (
             <span className="experimental-ai-mark" title="Calls an AI model">
-              <Icon size={ICON_PX.header - 1}>{CATEGORY_ICONS.ai}</Icon>
+              <AiSparkle size={ICON_PX.header} label="Calls an AI model" />
             </span>
           )}
           {marks?.stakes === "high" && <StakesMark />}
@@ -231,7 +232,7 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
         )}
         {step.forEach && (
           <span className="experimental-step-foreach">
-            <Icon size={12}>{CATEGORY_ICONS.repeat}</Icon>
+            <ColorIcon name="arrow_sync" size={14} />
             {step.forEach}
           </span>
         )}
@@ -365,7 +366,7 @@ export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
     <div className={`experimental-frame${validationRingClass(data.validation)}`}>
       <div className="experimental-frame-header">
         <span className="experimental-frame-title" title={frame.title}>
-          <Icon size={ICON_PX.header - 1}>{CATEGORY_ICONS.repeat}</Icon>
+          <ColorIcon name="arrow_sync" size={ICON_PX.header} />
           <span className="experimental-frame-title-text">{frame.title}</span>
         </span>
         <StatusMark status={frame.status} graphMode={frame.graphMode} />

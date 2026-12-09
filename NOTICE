@@ -16,3 +16,13 @@ https://www.eclipse.org/legal/epl-2.0/
 elkjs is NOT bundled into this library's distributable output. It is consumed
 as an npm dependency at runtime. This project does not modify or redistribute
 ELK source code.
+
+Fluent UI System Icons (experimental flowchart branch only)
+-----------------------------------------------------------
+License: MIT License
+Copyright (c) 2020 Microsoft Corporation
+Project: https://github.com/microsoft/fluentui-system-icons
+
+A selection of the colour icons is copied into
+src/graph/react/styles/experimental/fluentColorIcons.ts by
+scripts/vendor-fluent-color-icons.mjs from the @fluentui/svg-icons package.

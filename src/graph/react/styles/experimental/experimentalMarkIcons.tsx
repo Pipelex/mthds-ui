@@ -8,69 +8,280 @@ import type { ChoiceOptionWords } from "@graph/types";
 import { isOutcomeTone } from "@graph/types";
 import type { FileFormat, PipeTask } from "@graph/styles/experimental/vocabulary";
 import { ICON_PX } from "@graph/styles/experimental/experimentalMarks";
+import { ColorIcon } from "./experimentalColorIcons";
+import type { FluentColorIconName } from "./fluentColorIcons";
 
 // ─── File badges ────────────────────────────────────────────────────────────
 
+/** What a file looks like inside: the picture its page carries. */
+type FileKind = "text" | "sheet" | "slides" | "pdf" | "code" | "image" | "audio";
+
 interface FileLook {
-  label: string;
-  colour: string;
+  kind: FileKind;
+  /** Its colour, from the light top of its gradient to the dark bottom. */
+  light: string;
+  dark: string;
+  /** The letter on an office document's tile, or the word on another file's band. */
+  tile?: string;
+  band?: string;
   /** What the badge's tooltip calls it. */
   name: string;
 }
 
+const BLUE = { light: "#3b8fe8", dark: "#185abd" };
+const GREEN = { light: "#2fbf71", dark: "#107c41" };
+const ORANGE = { light: "#ff8a5c", dark: "#c43e1c" };
+const RED = { light: "#f2585a", dark: "#c11f2b" };
+const GREY = { light: "#8f99aa", dark: "#596476" };
+const INK = { light: "#5c6675", dark: "#2c3440" };
+const AMBER = { light: "#ffac4d", dark: "#e3600b" };
+const TEAL = { light: "#3ad4bf", dark: "#0e7a6c" };
+const SKY = { light: "#7cc8ff", dark: "#3b6fe0" };
+
 const FILE_LOOKS: Record<FileFormat, FileLook> = {
-  pdf: { label: "PDF", colour: "#d93025", name: "PDF" },
-  docx: { label: "W", colour: "#2b579a", name: "Word document" },
-  xlsx: { label: "X", colour: "#217346", name: "Excel workbook" },
-  pptx: { label: "P", colour: "#c43e1c", name: "PowerPoint deck" },
-  csv: { label: "CSV", colour: "#1e8e3e", name: "CSV table" },
-  txt: { label: "TXT", colour: "#5f6368", name: "text file" },
-  md: { label: "MD", colour: "#5f6368", name: "Markdown file" },
-  html: { label: "</>", colour: "#e37400", name: "web page" },
-  png: { label: "PNG", colour: "#8e44ad", name: "PNG image" },
-  jpeg: { label: "JPG", colour: "#8e44ad", name: "JPEG image" },
-  webp: { label: "WEBP", colour: "#8e44ad", name: "WebP image" },
-  gif: { label: "GIF", colour: "#8e44ad", name: "GIF image" },
-  svg: { label: "SVG", colour: "#8e44ad", name: "SVG image" },
-  mp3: { label: "MP3", colour: "#00897b", name: "MP3 audio" },
-  wav: { label: "WAV", colour: "#00897b", name: "WAV audio" },
-  m4a: { label: "M4A", colour: "#00897b", name: "M4A audio" },
-  ogg: { label: "OGG", colour: "#00897b", name: "OGG audio" },
+  pdf: { kind: "pdf", ...RED, band: "PDF", name: "PDF" },
+  docx: { kind: "text", ...BLUE, tile: "W", name: "Word document" },
+  xlsx: { kind: "sheet", ...GREEN, tile: "X", name: "Excel workbook" },
+  pptx: { kind: "slides", ...ORANGE, tile: "P", name: "PowerPoint deck" },
+  csv: { kind: "sheet", ...GREEN, band: "CSV", name: "CSV table" },
+  txt: { kind: "text", ...GREY, band: "TXT", name: "text file" },
+  md: { kind: "text", ...INK, band: "MD", name: "Markdown file" },
+  html: { kind: "code", ...AMBER, band: "HTML", name: "web page" },
+  png: { kind: "image", ...SKY, name: "PNG image" },
+  jpeg: { kind: "image", ...SKY, name: "JPEG image" },
+  webp: { kind: "image", ...SKY, name: "WebP image" },
+  gif: { kind: "image", ...SKY, name: "GIF image" },
+  svg: { kind: "image", ...SKY, name: "SVG image" },
+  mp3: { kind: "audio", ...TEAL, name: "MP3 audio" },
+  wav: { kind: "audio", ...TEAL, name: "WAV audio" },
+  m4a: { kind: "audio", ...TEAL, name: "M4A audio" },
+  ogg: { kind: "audio", ...TEAL, name: "OGG audio" },
 };
 
-/** A file as its desktop icon: a page with a folded corner, its format's colour and mark. */
+const PAGE = "M7 1h11.6L26 8.4V28a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z";
+const FOLD = "M18.6 1v5.1a2.3 2.3 0 0 0 2.3 2.3H26z";
+const BAND = "M4 23h22v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z";
+
+/** The picture on the page, in the format's colour; `bottom` bounds the room it has. */
+function FileContent({ look, fill, bottom }: { look: FileLook; fill: string; bottom: number }) {
+  const left = look.tile ? 15 : 8;
+  const right = 22.5;
+  switch (look.kind) {
+    case "text":
+    case "pdf": {
+      const rows: number[] = [];
+      for (let y = 11; y + 1.6 <= bottom; y += 3.2) rows.push(y);
+      return (
+        <>
+          {rows.map((y, i) => (
+            <rect
+              key={y}
+              x={left}
+              y={y}
+              width={(right - left) * (i === rows.length - 1 ? 0.6 : i === 0 ? 0.75 : 1)}
+              height={1.6}
+              rx={0.8}
+              fill={look.kind === "pdf" ? "#c6ccd6" : fill}
+              opacity={look.kind === "pdf" ? 1 : 0.85}
+            />
+          ))}
+        </>
+      );
+    }
+    case "sheet": {
+      const cols = 3;
+      const top = 10.5;
+      const rows = Math.max(2, Math.floor((bottom - top) / 3));
+      const w = (right - left) / cols;
+      const cells: React.ReactNode[] = [];
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++)
+          cells.push(
+            <rect
+              key={`${r}-${c}`}
+              x={left + c * w + 0.3}
+              y={top + r * 3 + 0.3}
+              width={w - 0.6}
+              height={2.4}
+              rx={0.5}
+              fill={fill}
+              opacity={r === 0 ? 1 : 0.35}
+            />,
+          );
+      return <>{cells}</>;
+    }
+    case "slides":
+      return (
+        <>
+          <rect
+            x={left - 0.5}
+            y={10.5}
+            width={right - left + 1}
+            height={8}
+            rx={1.2}
+            fill={fill}
+            opacity={0.25}
+          />
+          <path d={`M${left + 2.2} 16.5v-3.2a2.2 2.2 0 1 0 2.2 2.2h-2.2z`} fill={fill} />
+          <rect
+            x={left + 1}
+            y={20.5}
+            width={right - left - 2}
+            height={1.6}
+            rx={0.8}
+            fill={fill}
+            opacity={0.6}
+          />
+          <rect
+            x={left + 1}
+            y={23.7}
+            width={(right - left) * 0.5}
+            height={1.6}
+            rx={0.8}
+            fill={fill}
+            opacity={0.6}
+          />
+        </>
+      );
+    case "code":
+      return (
+        <path
+          d="M12 12.5 8.8 16l3.2 3.5M18 12.5l3.2 3.5-3.2 3.5M16.2 11.5l-2.4 9"
+          fill="none"
+          stroke={fill}
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      );
+    case "image":
+      return null;
+    case "audio": {
+      const bars = [3, 6, 10, 7, 12, 8, 4, 6];
+      return (
+        <>
+          {bars.map((h, i) => (
+            <rect
+              key={i}
+              x={7.6 + i * 1.9}
+              y={19 - h / 2}
+              width={1.2}
+              height={h}
+              rx={0.6}
+              fill={fill}
+            />
+          ))}
+        </>
+      );
+    }
+  }
+}
+
+/** A file as a desktop shows it: a page with a folded corner and its format's picture, tile or band. */
 export function FileBadge({ format, size = 22 }: { format: FileFormat; size?: number }) {
   const look = FILE_LOOKS[format];
-  const fontSize = look.label.length > 2 ? 6.2 : 9;
+  const raw = React.useId();
+  const p = `fb${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const ink = `url(#${p}ink)`;
+  const isImage = look.kind === "image";
   return (
     <svg
       className="experimental-file-badge"
-      width={(size * 18) / 22}
+      width={(size * 28) / 32}
       height={size}
-      viewBox="0 0 18 22"
+      viewBox="0 0 28 32"
       role="img"
       aria-label={look.name}
     >
       <title>{look.name}</title>
+      <defs>
+        <linearGradient id={`${p}page`} x1="0" y1="1" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#ffffff" />
+          <stop offset="1" stopColor="#eef1f6" />
+        </linearGradient>
+        <linearGradient
+          id={`${p}fold`}
+          x1="19"
+          y1="1"
+          x2="25"
+          y2="8"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#eef1f5" />
+          <stop offset="1" stopColor="#c8d0db" />
+        </linearGradient>
+        <linearGradient id={`${p}ink`} x1="0" y1="8" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+          <stop stopColor={look.light} />
+          <stop offset="1" stopColor={look.dark} />
+        </linearGradient>
+        {isImage && (
+          <clipPath id={`${p}clip`}>
+            <path d={PAGE} />
+          </clipPath>
+        )}
+      </defs>
+      <path d={PAGE} transform="translate(0 0.9)" fill="#0f172a" opacity="0.14" />
       <path
-        d="M1.5 1.5 H11.5 L16.5 6.5 V20.5 H1.5 Z"
-        fill="#fff"
-        stroke={look.colour}
-        strokeWidth="1.2"
+        d={PAGE}
+        fill={`url(#${p}page)`}
+        stroke="#0f172a"
+        strokeOpacity="0.16"
+        strokeWidth="0.6"
       />
-      <path d="M11.5 1.5 V6.5 H16.5" fill="none" stroke={look.colour} strokeWidth="1.2" />
-      <rect x="0" y="10" width="15" height="9" rx="1.5" fill={look.colour} />
-      <text
-        x="7.5"
-        y="16.9"
-        textAnchor="middle"
-        fontSize={fontSize}
-        fontWeight="700"
-        fontFamily="var(--font-sans, sans-serif)"
-        fill="#fff"
-      >
-        {look.label}
-      </text>
+      {isImage ? (
+        <g clipPath={`url(#${p}clip)`}>
+          <rect x="4" y="10" width="22" height="21" fill={ink} />
+          <circle cx="20" cy="14.5" r="2.4" fill="#ffd54a" />
+          <path d="M4 31V24l6.5-7 5.5 6 3-3 7 6.5V31z" fill="#2e9f6b" />
+          <path d="M4 31v-4l6.5-6 9 10z" fill="#1f7f55" />
+        </g>
+      ) : (
+        <FileContent look={look} fill={ink} bottom={look.band ? 21.5 : 27} />
+      )}
+      <path d={FOLD} fill={`url(#${p}fold)`} />
+      {look.band && (
+        <>
+          <path d={BAND} fill={ink} />
+          <text
+            x="15"
+            y="29.4"
+            textAnchor="middle"
+            fontSize={look.band.length > 3 ? 5.6 : 6.6}
+            fontWeight="800"
+            letterSpacing="0.2"
+            fontFamily="var(--font-sans, system-ui, sans-serif)"
+            fill="#fff"
+          >
+            {look.band}
+          </text>
+        </>
+      )}
+      {look.tile && (
+        <>
+          <rect
+            x="0.6"
+            y="14.6"
+            width="13"
+            height="13"
+            rx="2.6"
+            transform="translate(0 0.6)"
+            fill="#0f172a"
+            opacity="0.18"
+          />
+          <rect x="0.6" y="14.6" width="13" height="13" rx="2.6" fill={ink} />
+          <text
+            x="7.1"
+            y="24.5"
+            textAnchor="middle"
+            fontSize="9.6"
+            fontWeight="800"
+            fontFamily="var(--font-sans, system-ui, sans-serif)"
+            fill="#fff"
+          >
+            {look.tile}
+          </text>
+        </>
+      )}
     </svg>
   );
 }
@@ -86,190 +297,51 @@ export function FileBadges({ formats, size }: { formats: readonly FileFormat[]; 
   );
 }
 
-// ─── Line icons ─────────────────────────────────────────────────────────────
+// ─── Intent and task icons ──────────────────────────────────────────────────
 
-function Line({
-  children,
-  label,
-  size = 14,
-}: {
-  children: React.ReactNode;
-  label: string;
-  size?: number;
-}) {
-  return (
-    <svg
-      className="experimental-line-icon"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      role="img"
-      aria-label={label}
-    >
-      <title>{label}</title>
-      {children}
-    </svg>
-  );
-}
-
-const INTENT_PATHS: Record<string, { label: string; d: React.ReactNode }> = {
-  photo: {
-    label: "a photo",
-    d: (
-      <>
-        <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
-        <circle cx="12" cy="13" r="3.5" />
-      </>
-    ),
-  },
-  scan: {
-    label: "a scan",
-    d: (
-      <>
-        <path d="M6 3h9l3 3v15H6z" />
-        <path d="M3 13h18" />
-      </>
-    ),
-  },
-  screenshot: {
-    label: "a screenshot",
-    d: (
-      <>
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M3 9h18M6 6.5h.01M8.5 6.5h.01" />
-      </>
-    ),
-  },
-  code: {
-    label: "code",
-    d: (
-      <path d="M8 4c-2 0-2 2-2 4s-2 4-2 4 2 0 2 4 0 4 2 4M16 4c2 0 2 2 2 4s2 4 2 4-2 0-2 4 0 4-2 4" />
-    ),
-  },
-  identifier: { label: "an identifier", d: <path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16" /> },
-  question: {
-    label: "a question",
-    d: (
-      <>
-        <path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 2.2" />
-        <path d="M12 18h.01" />
-        <circle cx="12" cy="12" r="10" />
-      </>
-    ),
-  },
-  rating: {
-    label: "a rating",
-    d: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
-  },
-  webpage: {
-    label: "a web page",
-    d: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
-      </>
-    ),
-  },
-  prose: { label: "prose", d: <path d="M4 6h16M4 10h16M4 14h16M4 18h10" /> },
-  label: {
-    label: "a label",
-    d: (
-      <>
-        <path d="M3 12V4h8l10 10-8 8z" />
-        <path d="M7.5 7.5h.01" />
-      </>
-    ),
-  },
-  quantity: {
-    label: "a quantity",
-    d: <path d="M5 8h3v10M5 18h6M13 8h4l-4 5h3a2.5 2.5 0 1 1-2.5 3" />,
-  },
+const INTENT_ICONS: Record<string, { label: string; icon: FluentColorIconName }> = {
+  photo: { label: "a photo", icon: "camera" },
+  scan: { label: "a scan", icon: "scan_type" },
+  screenshot: { label: "a screenshot", icon: "content_view" },
+  code: { label: "code", icon: "code" },
+  identifier: { label: "an identifier", icon: "number_symbol_square" },
+  question: { label: "a question", icon: "question_circle" },
+  rating: { label: "a rating", icon: "star" },
+  webpage: { label: "a web page", icon: "globe" },
+  prose: { label: "prose", icon: "document_text" },
+  label: { label: "a label", icon: "bookmark" },
+  quantity: { label: "a quantity", icon: "data_bar_vertical_ascending" },
 };
 
 /** The icon of a value's intent, or nothing for an intent without one. */
-export function IntentIcon({ intent, size }: { intent: string | null; size?: number }) {
-  const look = intent ? INTENT_PATHS[intent] : undefined;
+export function IntentIcon({ intent, size = 18 }: { intent: string | null; size?: number }) {
+  const look = intent ? INTENT_ICONS[intent] : undefined;
   if (!look) return null;
-  return (
-    <Line label={look.label} size={size}>
-      {look.d}
-    </Line>
-  );
+  return <ColorIcon name={look.icon} size={size} label={look.label} />;
 }
 
-const TASK_PATHS: Record<PipeTask, { label: string; d: React.ReactNode }> = {
-  extraction: { label: "pulls facts out", d: <path d="M6 3l6 12M18 3l-6 12M12 15v6M9 21h6" /> },
-  classification: { label: "sorts into kinds", d: <path d="M3 4h18l-7 8v7l-4 2v-9z" /> },
-  scoring: {
-    label: "rates on a scale",
-    d: (
-      <>
-        <path d="M4 17a8 8 0 1 1 16 0" />
-        <path d="m12 17 4-5" />
-      </>
-    ),
-  },
-  comparison: {
-    label: "compares",
-    d: <path d="M12 3v18M7 21h10M4 7h16M4 7l-2 6a3 3 0 0 0 6 0zM20 7l-2 6a3 3 0 0 0 6 0z" />,
-  },
-  decision: {
-    label: "decides",
-    d: <path d="M12 21V3M12 5h7l2 2.5-2 2.5h-7M12 12H5l-2 2.5L5 17h7" />,
-  },
-  summarization: { label: "summarizes", d: <path d="M3 6h18M6 11h12M9 16h6M11 21h2" /> },
-  writing: { label: "writes", d: <path d="M17 3l4 4L8 20l-5 1 1-5z" /> },
-  translation: {
-    label: "translates",
-    d: <path d="M4 5h8v6H8l-3 3v-3H4zM12 11h8v6h-1v3l-3-3h-4z" />,
-  },
-  transformation: {
-    label: "reshapes",
-    d: <path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4" />,
-  },
-  planning: {
-    label: "plans",
-    d: <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" />,
-  },
-  verification: {
-    label: "checks",
-    d: <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" />,
-  },
-  ranking: { label: "ranks", d: <path d="M9 21V10h6v11M3 21v-6h6M15 21v-8h6M3 21h18" /> },
-  calculation: {
-    label: "calculates",
-    d: (
-      <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" />
-      </>
-    ),
-  },
-  inspection: {
-    label: "inspects",
-    d: (
-      <>
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m15.5 15.5 5 5" />
-      </>
-    ),
-  },
+const TASK_ICONS: Record<PipeTask, { label: string; icon: FluentColorIconName }> = {
+  extraction: { label: "pulls facts out", icon: "scan_type" },
+  classification: { label: "sorts into kinds", icon: "apps_list" },
+  scoring: { label: "rates on a scale", icon: "gauge" },
+  comparison: { label: "compares", icon: "poll" },
+  decision: { label: "decides", icon: "approvals_app" },
+  summarization: { label: "summarizes", icon: "text_bullet_list_square_sparkle" },
+  writing: { label: "writes", icon: "drafts" },
+  translation: { label: "translates", icon: "chat_multiple" },
+  transformation: { label: "reshapes", icon: "design_ideas" },
+  planning: { label: "plans", icon: "clipboard_task" },
+  verification: { label: "checks", icon: "shield_checkmark" },
+  ranking: { label: "ranks", icon: "trophy" },
+  calculation: { label: "calculates", icon: "data_pie" },
+  inspection: { label: "inspects", icon: "search_visual" },
 };
 
 /** The icon of a step's task, or nothing when no task is known. */
-export function TaskIcon({ task, size }: { task: PipeTask | null; size?: number }) {
+export function TaskIcon({ task, size = 16 }: { task: PipeTask | null; size?: number }) {
   if (!task) return null;
-  const look = TASK_PATHS[task];
-  return (
-    <Line label={look.label} size={size}>
-      {look.d}
-    </Line>
-  );
+  const look = TASK_ICONS[task];
+  return <ColorIcon name={look.icon} size={size} label={look.label} />;
 }
 
 /** The words a task gives a step's header. */
@@ -294,28 +366,17 @@ export const TASK_WORDS: Record<PipeTask, string> = {
 export function StakesMark() {
   return (
     <span className="experimental-stakes" title="High stakes: a mistake here costs most">
-      <Line label="high stakes" size={ICON_PX.header}>
-        <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
-      </Line>
+      <ColorIcon name="warning" size={ICON_PX.header} label="high stakes" />
     </span>
   );
 }
 
 export function MetricIcon() {
-  return (
-    <Line label="metrics" size={ICON_PX.foot}>
-      <path d="M4 17a8 8 0 1 1 16 0" />
-      <path d="m12 17 4-5" />
-    </Line>
-  );
+  return <ColorIcon name="gauge" size={ICON_PX.foot} label="metrics" />;
 }
 
 export function EvidenceIcon() {
-  return (
-    <Line label="evidence" size={ICON_PX.foot}>
-      <path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L16 7.5" />
-    </Line>
-  );
+  return <ColorIcon name="link" size={ICON_PX.foot} label="evidence" />;
 }
 
 /** A verdict's options in their tones: Approve · Investigate · Deny. */
