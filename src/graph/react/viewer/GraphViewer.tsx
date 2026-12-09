@@ -908,7 +908,7 @@ function GraphViewerCanvas(
   const graphspecProp = graph?.graphSpec ?? null;
 
   // Single boundary validator for the React render path — mirrors the standalone
-  // adapter (src/standalone/adapter.ts). Memoized on prop identity so it runs
+  // loader (src/standalone/loadEmbeds.ts). Memoized on prop identity so it runs
   // once per spec; validateGraphSpec normalizes io in place and is idempotent.
   // A refused spec comes back as a value, never a throw: thrown here, inside
   // render, it would unmount the host's whole tree. It draws the error state,

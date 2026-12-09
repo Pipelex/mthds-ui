@@ -8,12 +8,14 @@ import type {
   GraphConfig,
   GraphDirection,
   FoldMode,
+  GraphStyleId,
   GraphThemeMode,
   ToolbarPosition,
   ValidationIssue,
   ValidationState,
 } from "@graph/types";
 import { FOLD_MODE, GRAPH_DIRECTION, GRAPH_THEME_MODE, TOOLBAR_POSITION } from "@graph/types";
+import { GRAPH_STYLE_IDS, isGraphStyleId } from "@graph/styles/graphStyles";
 
 export interface StandaloneViewerProps {
   graphspec: GraphSpec | null;
@@ -22,6 +24,11 @@ export interface StandaloneViewerProps {
   initialShowControllers: boolean;
   initialFoldMode: FoldMode;
   theme: GraphThemeMode;
+  /**
+   * The toolbar's style menu, from the config's `styleMenu` key: `true` offers
+   * every style, a list offers those styles, and an absent key offers none.
+   */
+  styleMenu?: boolean | readonly GraphStyleId[];
   /** Set only when the page built its graph from `mthds-sources` and the builder left notes. */
   validationState?: ValidationState;
   validationIssues?: ValidationIssue[];
@@ -108,6 +115,24 @@ function parseToolbarPosition(raw: unknown): ToolbarPosition | undefined {
 }
 
 /**
+ * An absent `styleMenu` key offers no menu, as `GraphViewer`'s own default
+ * does. A boolean, or a list naming registered styles only, passes through to
+ * `GraphViewer`'s `styleMenu` prop. Anything else, a list naming a style this
+ * version does not know included, is a malformed config — throw rather than
+ * silently dropping the menu, so the host page sees the failure (the same
+ * pattern as the other parsers here).
+ */
+function parseStyleMenu(raw: unknown): boolean | GraphStyleId[] | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw === "boolean") return raw;
+  if (Array.isArray(raw) && raw.every(isGraphStyleId)) return [...raw];
+  throw new Error(
+    `Invalid styleMenu in standalone config: ${JSON.stringify(raw)} — ` +
+      `expected true, false or a list of ${GRAPH_STYLE_IDS.map((id) => `"${id}"`).join(", ")}.`,
+  );
+}
+
+/**
  * Translate the raw `pipelex-config` JSON blob into props for `GraphViewer`.
  *
  * Unknown fields in `rawConfig` are forwarded verbatim (spread) so any future
@@ -116,21 +141,23 @@ function parseToolbarPosition(raw: unknown): ToolbarPosition | undefined {
  * wire through. The explicitly parsed enum fields (`direction`, `foldMode`,
  * `theme`, `toolbarPosition`) override the spread; each throws on a
  * present-but-unrecognized value so a malformed config surfaces on the
- * standalone error screen instead of silently misrendering.
+ * standalone error screen instead of silently misrendering. `styleMenu` is a
+ * `GraphViewer` prop rather than a `GraphConfig` key, so it is parsed the same
+ * way and returned at the top level, and kept out of `config`.
  */
 export function buildViewerProps(
   rawConfig: unknown,
   graphspec: GraphSpec | null,
 ): StandaloneViewerProps {
-  const cfg = (rawConfig && typeof rawConfig === "object" ? rawConfig : {}) as Record<
-    string,
-    unknown
-  >;
+  const { styleMenu: rawStyleMenu, ...cfg } = (
+    rawConfig && typeof rawConfig === "object" ? rawConfig : {}
+  ) as Record<string, unknown>;
   const direction = parseDirection(cfg.direction);
   const showControllers = Boolean(cfg.showControllers);
   const foldMode = parseFoldMode(cfg.foldMode);
   const theme = parseTheme(cfg.theme);
   const toolbarPosition = parseToolbarPosition(cfg.toolbarPosition);
+  const styleMenu = parseStyleMenu(rawStyleMenu);
   return {
     graphspec,
     config: {
@@ -145,5 +172,6 @@ export function buildViewerProps(
     initialShowControllers: showControllers,
     initialFoldMode: foldMode,
     theme,
+    ...(styleMenu === undefined ? {} : { styleMenu }),
   };
 }

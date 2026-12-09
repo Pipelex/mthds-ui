@@ -6,6 +6,7 @@
  * in `mthdsSourcesEmbed.test.ts`.
  */
 import { describe, it, expect } from "vitest";
+import { makeMinimalSpec } from "@graph/__tests__/testUtils";
 import type { StandaloneViewerProps } from "../viewerProps";
 import { isBlankScriptText, parseJsonScriptText } from "../readJsonScript";
 import { loadStandaloneEmbeds } from "../loadEmbeds";
@@ -14,22 +15,7 @@ function loadStandalone(configText: string, graphspecText: string): StandaloneVi
   return loadStandaloneEmbeds({ config: configText, graphspec: graphspecText, mthdsSources: null });
 }
 
-const VALID_GRAPHSPEC = JSON.stringify({
-  meta: { format: "mthds" },
-  nodes: [
-    {
-      id: "n0",
-      kind: "operator",
-      pipe_code: "summarize",
-      pipe_type: "PipeLLM",
-      description: "Summarize the text",
-      domain_code: "demo",
-      status: "succeeded",
-      io: { inputs: [], outputs: [] },
-    },
-  ],
-  edges: [],
-});
+const VALID_GRAPHSPEC = JSON.stringify(makeMinimalSpec(1));
 
 describe("parseJsonScriptText", () => {
   it("returns null for empty content", () => {
