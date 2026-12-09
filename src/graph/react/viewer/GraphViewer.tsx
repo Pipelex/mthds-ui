@@ -67,7 +67,7 @@ import { STYLE_DETAIL_PANELS, selectedNodeId } from "./styleDetailPanels";
 import type { DetailSelection, StyleDrawing } from "./styleDetailPanels";
 import type { AppNode, AppEdge, AppRFInstance } from "../rfTypes";
 import { toAppNodes, toAppEdges } from "../rfTypes";
-import { FOLD_VIEW_MIN_ZOOM, foldViewport, type Box } from "./foldViewport";
+import { FOLD_VIEW_MIN_ZOOM, foldViewport, framedNodes, type Box } from "./foldViewport";
 import {
   FOLD_MOTION_CSS_EASE,
   FOLD_MOTION_LIFETIME_MS,
@@ -1028,6 +1028,9 @@ function GraphViewerCanvas(
   // The stage bands are drawn after the layout (`stageBandToggle`), so hiding
   // them filters their nodes out and lays nothing out again.
   const [showStageBands, setShowStageBands] = React.useState(true);
+  // Read by the fold's re-framing, which runs outside a render.
+  const showStageBandsRef = React.useRef(showStageBands);
+  showStageBandsRef.current = showStageBands;
   const foldModeRef = React.useRef(effectiveFoldMode);
   foldModeRef.current = effectiveFoldMode;
 
@@ -1824,7 +1827,7 @@ function GraphViewerCanvas(
           graphspec: currentGraphspec,
           anchorBefore,
           anchorAfter: anchorId ? groupBoxOf(nextNodes, anchorId, raw.childToCtrl) : null,
-          drawing: drawingBoxOf(nextNodes),
+          drawing: drawingBoxOf(framedNodes(nextNodes, showStageBandsRef.current)),
           motion,
         });
       } catch (err) {
