@@ -80,7 +80,8 @@
     "./pdf-layers.css": "./dist/styles/pdf-layers.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE"
   ],
   "scripts": {
     "prepare": "npm run build",
