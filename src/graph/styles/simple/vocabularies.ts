@@ -89,16 +89,12 @@ export const PIPE_TASKS = [
   "writing",
   "translation",
   "transformation",
+  "consolidation",
   "planning",
   "verification",
   "ranking",
   "calculation",
   "inspection",
-  // Merges several partial results into one, resolving where they overlap or
-  // conflict: ruled into the standard's task words after MTHDS 11.2.0 was
-  // drafted, so the protocol package the repository pins lacks it until its
-  // release (`vocabularies.test.ts`, AWAITING_THE_STANDARD).
-  "consolidation",
 ] as const;
 export type PipeTask = (typeof PIPE_TASKS)[number];
 

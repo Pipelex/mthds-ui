@@ -355,12 +355,12 @@ const TASK_ICONS: Record<PipeTask, { label: string; icon: FluentColorIconName }>
   writing: { label: "writes", icon: "drafts" },
   translation: { label: "translates", icon: "chat_multiple" },
   transformation: { label: "reshapes", icon: "design_ideas" },
+  consolidation: { label: "consolidates", icon: "circle_multiple_hint_checkmark" },
   planning: { label: "plans", icon: "clipboard_task" },
   verification: { label: "checks", icon: "shield_checkmark" },
   ranking: { label: "ranks", icon: "trophy" },
   calculation: { label: "calculates", icon: "data_pie" },
   inspection: { label: "inspects", icon: "search_visual" },
-  consolidation: { label: "consolidates", icon: "circle_multiple_hint_checkmark" },
 };
 
 /** The icon of a step's task, or nothing when no task is known. */
@@ -381,12 +381,12 @@ export const TASK_WORDS: Record<PipeTask, string> = {
   writing: "Write",
   translation: "Translate",
   transformation: "Reshape",
+  consolidation: "Consolidate",
   planning: "Plan",
   verification: "Check",
   ranking: "Rank",
   calculation: "Calculate",
   inspection: "Inspect",
-  consolidation: "Consolidate",
 };
 
 /** The high-stakes mark, a flag: where a mistake costs most, not a problem. */
