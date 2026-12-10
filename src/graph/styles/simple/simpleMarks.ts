@@ -39,6 +39,8 @@ import {
 import type { MetricFact } from "./meaning";
 import { humanizeName, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
+import { branchLabel } from "@graph/styles/methodWords";
+import type { SpokenOutcome } from "@graph/styles/methodWords";
 import {
   simpleDecisionSize,
   simpleEdgeLabelSize,
@@ -111,8 +113,53 @@ export function marksOf(data: Record<string, unknown>): SimpleMarks | undefined 
   return data.marks as SimpleMarks | undefined;
 }
 
-/** The size of a plumbing dot with its short label. */
+/** The size of a plumbing dot with a label of one line. */
 export const DOT_SIZE = { width: 196, height: 30 };
+
+/** A dot's label: its font size and line height (`.simple-dot` in the stylesheet), and its lines. */
+const DOT_LABEL_FONT_PX = 10.5;
+const DOT_LABEL_LINE_PX = 13;
+const DOT_LABEL_MAX_LINES = 2;
+/**
+ * The width a dot's label wraps at: the dot less its padding (8 pixels a
+ * side), its border, its mark (8) and the gap after it (6), room for a run's
+ * status mark and its gap, and the slack every wrap keeps.
+ */
+const DOT_LABEL_WIDTH_PX = DOT_SIZE.width - 2 * 8 - 2 * 1 - (8 + 6) - (18 + 6) - 2;
+
+/**
+ * A dot's label for a title followed by the words that tell it from its
+ * siblings (`distinguishSiblings`): the title is cut, a word at a time and
+ * with an ellipsis, until the whole label fits the dot's two lines, so the
+ * words in brackets are never the ones the dot loses.
+ */
+function dotTitleWithSuffix(title: string, suffix: string): string {
+  const fits = (label: string) =>
+    !estimateWrap(label, DOT_LABEL_WIDTH_PX, DOT_LABEL_FONT_PX, DOT_LABEL_MAX_LINES).clamped;
+  const whole = `${title} (${suffix})`;
+  if (fits(whole)) return whole;
+  const words = title.split(/\s+/);
+  for (let kept = words.length - 1; kept >= 1; kept -= 1) {
+    const label = `${words
+      .slice(0, kept)
+      .join(" ")
+      .replace(/[,;:]$/, "")}… (${suffix})`;
+    if (fits(label) || kept === 1) return label;
+  }
+  return whole;
+}
+
+/**
+ * The size of a plumbing dot for its label: one line, or two when the label
+ * needs them, where it is cut with an ellipsis past the second.
+ */
+export function simpleDotSize(title: string): { width: number; height: number } {
+  const wrap = estimateWrap(title, DOT_LABEL_WIDTH_PX, DOT_LABEL_FONT_PX, DOT_LABEL_MAX_LINES);
+  return {
+    width: DOT_SIZE.width,
+    height: DOT_SIZE.height + (Math.max(1, wrap.drawnLines) - 1) * DOT_LABEL_LINE_PX,
+  };
+}
 
 const THREAD_STROKE = "var(--simple-thread)";
 
@@ -265,6 +312,21 @@ export function applySimpleMarks(args: {
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
 
+  // A binding step is named after its field, and a step with no words of its
+  // own after its code, both by the projection; the meaning model has nothing better.
+  const stepTitleOf = (step: StepMeaning, projected: string): string =>
+    spell(
+      step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
+        ? projected
+        : step.title.text,
+    );
+  const siblingTitles = distinguishSiblings(args, meaning, (node) => {
+    const simple = node.data.simple;
+    if (node.type !== NODE_TYPE_SIMPLE_STEP || simple?.kind !== "step") return null;
+    const step = speakingStep(meaning, graphspec, node.id);
+    return step ? stepTitleOf(step, simple.title) : null;
+  });
+
   // A layout step that only lays out what the step before it wrote is drawn
   // as part of that step, which shows the file (`laidOutBy` in the meaning
   // model), and which keeps what the layout step states (`statedEmphasis`).
@@ -305,13 +367,12 @@ export function applySimpleMarks(args: {
         simple.innerStepCount === undefined;
       const stepped = stepMarks(step, everyStepCallsModel);
       const marks = { ...stepped, dot: stepped.dot && plumbing };
-      // A binding step is named after its field, and a step with no words of its
-      // own after its code, both by the projection; the meaning model has nothing better.
-      const title = spell(
-        step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
-          ? simple.title
-          : step.title.text,
-      );
+      const sibling = siblingTitles.get(node.id);
+      const title = !sibling
+        ? stepTitleOf(step, simple.title)
+        : marks.dot
+          ? dotTitleWithSuffix(sibling.title, sibling.words)
+          : `${sibling.title} (${sibling.words})`;
       data.marks = marks;
       data.labelText = title;
       data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
@@ -324,7 +385,7 @@ export function applySimpleMarks(args: {
         );
         marks.footSplit = size.footSplit;
         data.layoutSize = { width: size.width, height: size.height };
-      } else data.layoutSize = { ...DOT_SIZE };
+      } else data.layoutSize = simpleDotSize(title);
       onThreadById.set(node.id, marks.onThread);
       return { ...node, data };
     }
@@ -453,6 +514,59 @@ export function applySimpleMarks(args: {
 }
 
 /**
+ * The titles of a decision's branch steps that would read alike, case aside,
+ * each followed by the words its arrow is labelled with, so two branches
+ * whose steps share one description ("The reader looks at what came in")
+ * read "… (Claude 5.5 opus)" and "… (Gemini 3.5 flash)". The arrow's words
+ * are the verdict option it answers with (`answerLabel`), else its outcome
+ * words. Only titles that branches with different words share are followed:
+ * a branch that fans out to several steps reading alike, a parallel's, gives
+ * each the same words, which would tell nothing apart. A step reached by no
+ * arrow of the decision, or by arrows of several branches, keeps its title;
+ * a dot's title is cut to keep the words (`dotTitleWithSuffix`).
+ */
+function distinguishSiblings(
+  args: { nodes: GraphNode[]; edges: GraphEdge[] },
+  meaning: MethodMeaning,
+  titleOf: (node: GraphNode) => string | null,
+): Map<string, { title: string; words: string }> {
+  const byId = new Map(args.nodes.map((node) => [node.id, node]));
+  const decisions = new Set(
+    args.nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),
+  );
+  const branchWords = new Map<string, Map<string, Set<string>>>();
+  for (const edge of args.edges) {
+    if (!decisions.has(edge.source)) continue;
+    const words = answerLabel(meaning, edge) ?? edge.label;
+    if (!words) continue;
+    const byTarget = branchWords.get(edge.source) ?? new Map<string, Set<string>>();
+    branchWords.set(edge.source, byTarget);
+    const said = byTarget.get(edge.target) ?? new Set<string>();
+    byTarget.set(edge.target, said);
+    said.add(words);
+  }
+  const titles = new Map<string, { title: string; words: string }>();
+  for (const byTarget of branchWords.values()) {
+    const alike = new Map<string, { id: string; title: string; words: string }[]>();
+    for (const [id, said] of byTarget) {
+      const node = byId.get(id);
+      const title = node ? titleOf(node) : null;
+      if (title === null || said.size !== 1) continue;
+      const spoken = title.toLowerCase();
+      const group = alike.get(spoken) ?? [];
+      alike.set(spoken, group);
+      group.push({ id, title, words: [...said][0] });
+    }
+    for (const group of alike.values()) {
+      const told = new Set(group.map(({ words }) => words.toLowerCase()));
+      if (told.size < 2) continue;
+      for (const { id, title, words } of group) titles.set(id, { title, words });
+    }
+  }
+  return titles;
+}
+
+/**
  * The branch a decision's arrow is taken on, as a key: its outcomes, in a
  * stable order, the default outcome included; null for an arrow that names none.
  */
@@ -469,9 +583,11 @@ function branchKey(edge: GraphEdge): string | null {
 /**
  * The words a decision's arrow answers its question with: the verdict
  * option it is taken on, when the condition routes on a verdict and every
- * outcome the arrow carries is one option; null otherwise. The detail panel
- * reads it too, so an arrow whose label went to another arrow of its branch
- * still says its outcome.
+ * outcome the arrow carries is one option; null otherwise. Several options
+ * are said as `branchLabel` says several outcomes, by their first clauses when
+ * those still tell the branch from the other options. The detail panel reads
+ * it too, so an arrow whose label went to another arrow of its branch still
+ * says its outcome.
  */
 export function answerLabel(
   meaning: MethodMeaning,
@@ -480,11 +596,21 @@ export function answerLabel(
   const decision = meaning.steps[edge.source];
   const keys = edge.outcomes ?? [];
   if (!decision?.question || keys.length === 0) return null;
-  const labels = keys.map((key) => {
-    const option = key === null ? undefined : ownEntry(decision.answers, key);
-    return option ? (option.label ?? sentenceCase(humanizeName(option.value))) : null;
+  const spoken = (option: ChoiceOptionWords): SpokenOutcome => ({
+    words: option.label ?? sentenceCase(humanizeName(option.value)),
+    labelled: Boolean(option.label),
   });
-  return labels.every((label) => label !== null) ? [...new Set(labels)].join(" or ") : null;
+  const own: SpokenOutcome[] = [];
+  for (const key of keys) {
+    const option = key === null ? undefined : ownEntry(decision.answers, key);
+    if (!option) return null;
+    own.push(spoken(option));
+  }
+  const taken = new Set(keys);
+  const off = Object.entries(decision.answers)
+    .filter(([value]) => !taken.has(value))
+    .map(([, option]) => spoken(option));
+  return branchLabel(own, off);
 }
 
 /**

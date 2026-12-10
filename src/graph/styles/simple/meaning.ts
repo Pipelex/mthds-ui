@@ -33,9 +33,11 @@ import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import {
+  firstClause,
   isFileValuedOutput,
   methodOwnWording,
   registryConceptLookup,
+  unclosedBracket,
 } from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
@@ -500,13 +502,50 @@ export function firstSentence(text: string): string {
   return text;
 }
 
+/** The most words a title taken from a description runs to (`descriptionTitle`). */
+export const TITLE_MAX_WORDS = 12;
+
+/** The fewest words a title cut at a comma keeps, so a short opening phrase is no title. */
+const TITLE_MIN_WORDS = 3;
+
+/**
+ * A title taken from a description: its first sentence (`firstSentence`), that
+ * sentence's first clause (`firstClause`: up to a semicolon, a colon or a
+ * dash), without its closing full stop, and at most `TITLE_MAX_WORDS` words.
+ * A longer clause stops at the last comma within them, so "Route the reader
+ * to the pipe that runs on its model, which the CLI names…" reads "Route the
+ * reader to the pipe that runs on its model"; a clause with no comma there is
+ * cut after them with an ellipsis. Neither cut falls inside a bracket: a comma
+ * in one is passed over, and a cut that would leave one open is made before
+ * it, "Rank the offers (cheapest first, then fastest, …" reading "Rank the
+ * offers…", when that leaves `TITLE_MIN_WORDS`. The full description stays in
+ * the detail panel.
+ */
+export function descriptionTitle(description: string): string {
+  const clause = firstClause(firstSentence(description.trim()).replace(/[.]$/, ""));
+  const words = clause.split(/\s+/);
+  if (words.length <= TITLE_MAX_WORDS) return clause;
+  const kept = words.slice(0, TITLE_MAX_WORDS);
+  for (let last = kept.length - 1; last >= TITLE_MIN_WORDS - 1; last -= 1) {
+    if (!kept[last].endsWith(",")) continue;
+    const head = kept.slice(0, last + 1).join(" ");
+    if (unclosedBracket(head) === null) return head.slice(0, -1);
+  }
+  const cut = kept.join(" ");
+  const open = unclosedBracket(cut);
+  const before = open === null ? "" : cut.slice(0, open).trimEnd();
+  const head = before.split(/\s+/).length >= TITLE_MIN_WORDS && before !== "" ? before : cut;
+  return `${head.replace(/[,;:]$/, "")}…`;
+}
+
 /**
  * A step's title: its `action`, the task it does in the imperative, else its
  * `activity`, by the method view's one wording rule (`methodOwnWording`, which
- * the frames, the decisions and the detail panel read too), else the first
- * sentence of its description, else its code in words (MTHDS, "What a Step
- * Does"). None is rewritten: a title is the author's words, never a verb form
- * guessed from another, which would work on English progressives alone.
+ * the frames, the decisions and the detail panel read too), else its
+ * description's title (`descriptionTitle`), else its code in words (MTHDS,
+ * "What a Step Does"). None is rewritten: a title is the author's words, never
+ * a verb form guessed from another, which would work on English progressives
+ * alone.
  */
 export function stepTitle(
   node: GraphSpecNode,
@@ -519,7 +558,7 @@ export function stepTitle(
   if (own) return { text: own.title, source: own.source as "action" | "activity" };
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
-    return { text: firstSentence(description.trim()).replace(/[.]$/, ""), source: "description" };
+    return { text: descriptionTitle(description), source: "description" };
   }
   return { text: sentenceCase(humanizeIdentifier(node.pipe_code ?? node.id)), source: "code" };
 }

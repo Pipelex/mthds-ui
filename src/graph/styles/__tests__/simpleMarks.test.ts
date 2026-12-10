@@ -12,9 +12,12 @@ import {
 import {
   applySimpleMarks,
   chipRows,
+  DOT_SIZE,
   fileBadgeSplit,
   marksOf,
+  simpleDotSize,
 } from "@graph/styles/simple/simpleMarks";
+import { estimateWrap } from "@graph/styles/textMetrics";
 import { simpleDecisionSize, simpleEdgeLabelSize } from "@graph/styles/simpleStyle";
 import { buildMethodMeaning } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
@@ -559,6 +562,249 @@ prompt = "@readings"
     ["folded", true],
   ])("takes the inner step's words when the batch states no activity and is %s", (_how, folded) => {
     expect(titles(batchOf(null), folded)[0]).toBe("Reading a page");
+  });
+});
+
+describe("long titles", () => {
+  // A panel review's shape: a decision whose two branches share one long
+  // description, and a template step drawn as a dot.
+  const panel = buildStaticGraphSpecFromToml(`
+domain = "panel"
+main_pipe = "review_result"
+[concept.ReaderReview]
+description = "What one reader says"
+[concept.ReaderReview.structure]
+struck = { type = "text", description = "What struck the reader", required = true }
+[concept.PanelReview]
+description = "A reader's review"
+[concept.PanelReview.structure]
+review = { type = "concept", concept_ref = "ReaderReview", description = "The review", required = true }
+[pipe.review_result]
+type = "PipeSequence"
+description = "Have the reader review the result"
+inputs = { reader_model = "Text", pages = "Image[]" }
+output = "PanelReview"
+steps = [{ pipe = "write_review", result = "review" }, { pipe = "assemble_review", result = "panel_review" }]
+[pipe.write_review]
+type = "PipeCondition"
+description = "Route the reader to the pipe that runs on its model, which the CLI names as reader_model; a model no pipe runs on fails the run"
+inputs = { reader_model = "Text", pages = "Image[]" }
+output = "ReaderReview"
+expression = "reader_model.text"
+default_outcome = "fail"
+[pipe.write_review.outcomes]
+"claude-5.5-opus" = "write_review_on_claude"
+"gemini-3.5-flash" = "write_review_on_gemini"
+[pipe.write_review_on_claude]
+type = "PipeLLM"
+description = "The reader looks at what came in, its pictures among it, and at the result as the app shows it, and writes what struck it"
+inputs = { pages = "Image[]" }
+output = "ReaderReview"
+prompt = "@pages"
+[pipe.write_review_on_gemini]
+type = "PipeLLM"
+description = "The reader looks at what came in, its pictures among it, and at the result as the app shows it, and writes what struck it"
+inputs = { pages = "Image[]" }
+output = "ReaderReview"
+prompt = "@pages"
+[pipe.assemble_review]
+type = "PipeCompose"
+description = "Put the reader's review in the panel's output"
+inputs = { review = "ReaderReview" }
+output = "PanelReview"
+[pipe.assemble_review.construct]
+review = { from = "review" }
+`).spec;
+  const projection = projectStyle(panel, "simple");
+  const titleOf = (pipeCode: string) => {
+    const id = panel.nodes.find((node) => node.pipe_code === pipeCode)?.id;
+    const node = projection.nodes.find((candidate) => candidate.id === id);
+    return (node?.data.simple as { title: string } | undefined)?.title;
+  };
+
+  it("asks the decision in its first clause, short of the word cap", () => {
+    expect(titleOf("write_review")).toBe("Route the reader to the pipe that runs on its model");
+  });
+
+  it("tells two branches that would read alike apart by their outcomes", () => {
+    expect(titleOf("write_review_on_claude")).toBe(
+      "The reader looks at what came in, its pictures among it (Claude 5.5 opus)",
+    );
+    expect(titleOf("write_review_on_gemini")).toBe(
+      "The reader looks at what came in, its pictures among it (Gemini 3.5 flash)",
+    );
+  });
+
+  it("gives a dot's label a second line rather than cutting it", () => {
+    const id = panel.nodes.find((node) => node.pipe_code === "assemble_review")?.id;
+    const dot = projection.nodes.find((candidate) => candidate.id === id);
+    expect(marksOf(dot?.data ?? {})).toMatchObject({ dot: true });
+    expect(titleOf("assemble_review")).toBe("Put the reader's review in the panel's output");
+    expect(dot?.data.layoutSize?.height).toBeGreaterThan(DOT_SIZE.height);
+    expect(dot?.data.layoutSize?.width).toBe(DOT_SIZE.width);
+  });
+});
+
+describe("branches told apart", () => {
+  /** Each drawn node's title, by its pipe code, with the given controllers opened. */
+  function titlesOf(toml: string, opened: readonly string[] = []): Record<string, string> {
+    const graph = buildStaticGraphSpecFromToml(toml).spec;
+    const ids = opened.map((code) => graph.nodes.find((node) => node.pipe_code === code)?.id ?? "");
+    const projection = projectStyle(graph, "simple", [], ids);
+    const titles: Record<string, string> = {};
+    for (const node of projection.nodes) {
+      const code = graph.nodes.find((candidate) => candidate.id === node.id)?.pipe_code;
+      const simple = node.data.simple as { title?: string } | undefined;
+      if (code && simple?.title) titles[code] = simple.title;
+    }
+    return titles;
+  }
+
+  it("leaves alone the steps one branch fans out to, though they read alike", () => {
+    const titles = titlesOf(
+      `
+domain = "t"
+main_pipe = "route"
+[pipe.route]
+type = "PipeCondition"
+description = "Route the claim by kind"
+inputs = { claim = "Text" }
+output = "Text"
+expression = "claim.text"
+default_outcome = "other"
+[pipe.route.outcomes]
+fast = "both"
+[pipe.both]
+type = "PipeParallel"
+description = "File the claim twice"
+inputs = { claim = "Text" }
+output = "Composite"
+add_each_output = true
+branches = [{ pipe = "one", result = "r1" }, { pipe = "two", result = "r2" }]
+[pipe.one]
+type = "PipeLLM"
+description = "Summarize the claim for the file"
+inputs = { claim = "Text" }
+output = "Text"
+prompt = "@claim"
+[pipe.two]
+type = "PipeLLM"
+description = "Summarize the claim for the file"
+inputs = { claim = "Text" }
+output = "Text"
+prompt = "@claim"
+[pipe.other]
+type = "PipeLLM"
+description = "Answer the claimant"
+inputs = { claim = "Text" }
+output = "Text"
+prompt = "@claim"
+`,
+      ["both"],
+    );
+    expect(titles.one).toBe("Summarize the claim for the file");
+    expect(titles.two).toBe("Summarize the claim for the file");
+  });
+
+  it("keeps a dot's words in brackets, cutting its title instead", () => {
+    const compose = (code: string) => `
+[pipe.${code}]
+type = "PipeCompose"
+description = "Copy the invoice number and the supplier name into the ledger row"
+inputs = { invoice = "Text" }
+output = "Row"
+[pipe.${code}.construct]
+number = { from = "invoice" }`;
+    const graph = `
+domain = "t"
+main_pipe = "route"
+[concept.Row]
+description = "A ledger row"
+[concept.Row.structure]
+number = { type = "text", description = "The number", required = true }
+[pipe.route]
+type = "PipeCondition"
+description = "File the invoice in its ledger"
+inputs = { invoice = "Text" }
+output = "Row"
+expression = "invoice.text"
+default_outcome = "fail"
+[pipe.route.outcomes]
+"claude-5.5-opus" = "file_on_claude"
+"gemini-3.5-flash" = "file_on_gemini"
+${compose("file_on_claude")}
+${compose("file_on_gemini")}
+`;
+    const spec = buildStaticGraphSpecFromToml(graph).spec;
+    const projection = projectStyle(spec, "simple");
+    for (const [code, words] of [
+      ["file_on_claude", "(Claude 5.5 opus)"],
+      ["file_on_gemini", "(Gemini 3.5 flash)"],
+    ]) {
+      const id = spec.nodes.find((node) => node.pipe_code === code)?.id;
+      const dot = projection.nodes.find((node) => node.id === id);
+      expect(marksOf(dot?.data ?? {})).toMatchObject({ dot: true });
+      const title = (dot?.data.simple as { title: string }).title;
+      expect(title.startsWith("Copy the invoice number")).toBe(true);
+      expect(title.endsWith(`… ${words}`)).toBe(true);
+      // The whole label fits the dot's two lines, so the browser cuts none of it.
+      expect(dot?.data.layoutSize).toEqual(simpleDotSize(title));
+      expect(estimateWrap(title, 138, 10.5, 2).clamped).toBe(false);
+    }
+  });
+
+  it("says a verdict's several options on one branch by their first clause, once", () => {
+    const graph = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "flow"
+[concept.Check]
+description = "A check"
+[concept.Check.structure]
+call = { description = "The call", required = true, hints = { part = "verdict" }, choices = [{ value = "ambiguous", label = "Not reviewed: client ambiguous" }, { value = "not_party", label = "Not reviewed: client not a party" }, { value = "party", label = "Reviewed: client is a party" }] }
+[pipe.flow]
+type = "PipeSequence"
+description = "Check the contract"
+inputs = { contract = "Text" }
+output = "Text"
+steps = [{ pipe = "judge", result = "check" }, { pipe = "route", result = "out" }]
+[pipe.judge]
+type = "PipeLLM"
+description = "Judge whether the client is a party"
+inputs = { contract = "Text" }
+output = "Check"
+prompt = "@contract"
+[pipe.route]
+type = "PipeCondition"
+description = "Route on the call"
+inputs = { check = "Check" }
+output = "Text"
+expression = "check.call"
+default_outcome = "fail"
+[pipe.route.outcomes]
+ambiguous = "skip"
+not_party = "skip"
+party = "review"
+[pipe.skip]
+type = "PipeLLM"
+description = "Say why the contract was not reviewed"
+inputs = { check = "Check" }
+output = "Text"
+prompt = "@check"
+[pipe.review]
+type = "PipeLLM"
+description = "Review the contract"
+inputs = { check = "Check" }
+output = "Text"
+prompt = "@check"
+`).spec;
+    const projection = projectStyle(graph, "simple");
+    const labelTo = (code: string) => {
+      const id = graph.nodes.find((node) => node.pipe_code === code)?.id;
+      return projection.edges.find((edge) => edge.target === id)?.label;
+    };
+    expect(labelTo("skip")).toBe("Not reviewed");
+    // An arrow taken on one option keeps its label whole.
+    expect(labelTo("review")).toBe("Reviewed: client is a party");
   });
 });
 
