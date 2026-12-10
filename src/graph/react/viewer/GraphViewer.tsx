@@ -40,6 +40,7 @@ import {
   GRAPH_THEME_MODE,
   isStuffNodeId,
   NODE_TYPE_SIMPLE_BAND,
+  showsRunStatus,
 } from "@graph/types";
 import { useSystemTheme } from "./useSystemTheme";
 import { buildChildToControllerMap, resolveConceptRef } from "@graph/graphAnalysis";
@@ -786,10 +787,26 @@ function cloneCachedNodes(nodes: GraphNode[]): GraphNode[] {
 export function nodeRunStatus(data: AppNode["data"]): PipeStatus | undefined {
   const simple = data.simple;
   if (simple) return "status" in simple ? simple.status : undefined;
-  return data.pipeCardData?.status;
+  return data.pipeCardData?.status ?? data.overlaidStatus;
 }
 
-/** Apply Layer 2 execution state overrides to rendered nodes. */
+/**
+ * The run status a node shows a reader, or undefined where it shows none: a
+ * static graph's and a dry run's own statuses are not a run's
+ * (`showsRunStatus`), so a host told of a click is not handed a mock's status.
+ */
+export function shownRunStatus(data: AppNode["data"]): PipeStatus | undefined {
+  const simple = data.simple;
+  const payload = simple ? ("status" in simple ? simple : undefined) : data.pipeCardData;
+  if (payload) return showsRunStatus(payload) ? payload.status : undefined;
+  return data.overlaidStatus;
+}
+
+/**
+ * Apply Layer 2 execution state overrides to rendered nodes. An entry marks the
+ * node's status as a run's (`statusOverlaid`), so it shows even on a dry run's
+ * graph, whose own statuses are mocks; a static graph takes none.
+ */
 export function applyStatusOverrides(
   nodes: AppNode[],
   statusMap: Record<string, PipeStatus> | undefined,
@@ -809,7 +826,12 @@ export function applyStatusOverrides(
     const simple = node.data.simple;
     // The simple style's steps, decisions and frames carry a status; its inputs and outputs do not.
     const simpleWithStatus = simple && "status" in simple ? simple : undefined;
-    if (nodeRunStatus(node.data) === newStatus) return node;
+    // An entry that repeats the status already shown changes nothing, but on a
+    // dry run's graph the node's own status is hidden, so the entry still marks
+    // it as a run's.
+    const payload = simpleWithStatus ?? node.data.pipeCardData;
+    const alreadyShown = payload === undefined || showsRunStatus(payload);
+    if (nodeRunStatus(node.data) === newStatus && alreadyShown) return node;
     // The failing-pipe ring says the run failed in this pipe, so a status saying
     // otherwise takes it off, a card's and a controller group's alike.
     const keepsMark = newStatus === "failed";
@@ -820,6 +842,7 @@ export function applyStatusOverrides(
       pipeCardData = {
         ...card,
         status: newStatus,
+        statusOverlaid: true,
         ...(keepsMark && cardMark ? { failingPipe: cardMark } : {}),
       };
     }
@@ -828,11 +851,16 @@ export function applyStatusOverrides(
       data: {
         ...data,
         ...(keepsMark && failingPipe ? { failingPipe } : {}),
+        // A node with no status payload, an expanded controller group, keeps
+        // the host's status on its own data, where its panel reads it.
+        ...(payload === undefined ? { overlaidStatus: newStatus } : {}),
         nodeData: node.data.nodeData
           ? { ...node.data.nodeData, status: newStatus }
           : node.data.nodeData,
         pipeCardData,
-        simple: simpleWithStatus ? { ...simpleWithStatus, status: newStatus } : simple,
+        simple: simpleWithStatus
+          ? { ...simpleWithStatus, status: newStatus, statusOverlaid: true }
+          : simple,
       },
     };
   });
@@ -2031,7 +2059,7 @@ function GraphViewerCanvas(
       if ((nodeData.isController || nodeData.isPipe) && nodeData.pipeType !== BINDING_STEP_TYPE) {
         const code = nodeData.pipeCode || nodeData.labelText;
         if (code && onNavigateToPipe) {
-          onNavigateToPipe(code, nodeRunStatus(nodeData));
+          onNavigateToPipe(code, shownRunStatus(nodeData));
         }
       } else if (nodeData.isStuff && onStuffNodeClick && graphspec) {
         const found = findStuffByDigest(graphspec, stuffDigestFromId(node.id));

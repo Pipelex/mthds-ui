@@ -35,10 +35,32 @@ describe("PipeCardBase static chrome", () => {
     expect(html).toContain("xmany");
   });
 
-  it("keeps runtime status chrome for dry/live cards", () => {
-    const html = renderCard({ ...BASE_CARD, status: "running" });
+  it("keeps runtime status chrome for live and legacy cards", () => {
+    for (const graphMode of ["live", undefined] as const) {
+      const html = renderCard({ ...BASE_CARD, status: "running", graphMode });
 
-    expect(html).toContain("pipe-card-status-dot");
+      expect(html).toContain("pipe-card-status-dot");
+      expect(html).toContain("pipe-card-status-dot--pulse");
+      expect(html).toContain("Running");
+    }
+  });
+
+  it("hides a dry run's status, which a mock run made up", () => {
+    const html = renderCard({ ...BASE_CARD, status: "succeeded", graphMode: "dry" });
+
+    expect(html).not.toContain("pipe-card-status-dot");
+    expect(html).not.toContain("Succeeded");
+    expect(html).not.toContain("pipe-card--static");
+  });
+
+  it("shows the status a host's statusMap gave a dry run's card", () => {
+    const html = renderCard({
+      ...BASE_CARD,
+      status: "running",
+      graphMode: "dry",
+      statusOverlaid: true,
+    });
+
     expect(html).toContain("pipe-card-status-dot--pulse");
     expect(html).toContain("Running");
   });
