@@ -3,9 +3,10 @@
 // method is, so the drawing code only maps facts to visuals. Every answer
 // carries its source: the method's own hint, or the guess and the rule that
 // made it (guessing comes first, the hint corrects it). The facts it reads are
-// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, an
-// input slot's `hints`), the outcome words, `activity` and the pipe types; the
-// guesses are written down in docs/graph-styles.md.
+// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`,
+// `.file_formats`, `.fields`, an input slot's `hints` and `file_formats`, a
+// pipe's `action` and `hints`), the outcome words, `activity` and the pipe
+// types; the guesses are written down in docs/graph-styles.md.
 //
 // For each step: its stage, task, focus and stakes; its title; whether it calls
 // an AI model; whether it lies on the subject's thread; what it produces (a
@@ -35,6 +36,10 @@ import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
   FILE_FORMATS,
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
   ROLE_WORDS,
   inVocabulary,
   type FileFormat,
@@ -92,7 +97,7 @@ const WEIGHT_OF_ROLE: Record<InputRole, InputWeight> = {
 export type ValueStanding = "deliverable" | "finding" | "working";
 
 /** Where a step's title comes from. */
-export type TitleSource = "activity" | "description" | "code";
+export type TitleSource = "action" | "activity" | "description" | "code";
 
 // ─── What the model says ─────────────────────────────────────────────────────
 
@@ -491,14 +496,18 @@ export function firstSentence(text: string): string {
 }
 
 /**
- * A step's title: its `activity`, else the first sentence of its description,
- * else its code in words. Neither is rewritten: a title is the author's words,
- * never a guessed verb form, which would work on English progressives alone.
+ * A step's title: its `action`, the task it does in the imperative, else its
+ * `activity`, else the first sentence of its description, else its code in
+ * words (MTHDS, "What a Step Does"). None is rewritten: a title is the
+ * author's words, never a verb form guessed from another, which would work on
+ * English progressives alone.
  */
 export function stepTitle(
   node: GraphSpecNode,
   pipe: PipeBlueprintUnion | null,
 ): { text: string; source: TitleSource } {
+  const action = pipe?.action ?? node.action;
+  if (action && action.trim() !== "") return { text: action.trim(), source: "action" };
   const activity = pipe?.activity ?? node.activity;
   if (activity && activity.trim() !== "") return { text: activity.trim(), source: "activity" };
   const description = pipe?.description || node.description;
@@ -599,6 +608,31 @@ function layoutFormat(pipe: PipeBlueprintUnion | null): FileFormat | null {
     : null;
 }
 
+/**
+ * The format tokens of a site's `file_formats` the style draws a badge for, in
+ * their order; null when it states none of them. A token outside the
+ * standard's table is passed over.
+ */
+function drawnFormats(formats: readonly string[] | null | undefined): FileFormat[] | null {
+  const drawn = (formats ?? []).filter((token): token is FileFormat =>
+    inVocabulary(FILE_FORMATS, token),
+  );
+  return drawn.length > 0 ? drawn : null;
+}
+
+/**
+ * A pipe's own hint for one of the step keys, when it is a word of the key's
+ * vocabulary; otherwise the guess. An unknown word reads as no hint, so the
+ * guess stands (MTHDS, "Intent Hints": a consumer ignores a word it does not know).
+ */
+function hintOr<T extends string, U extends T | null>(
+  words: readonly T[],
+  word: string | undefined,
+  guess: Sourced<U>,
+): Sourced<U> {
+  return inVocabulary(words, word) ? hinted(word as U) : guess;
+}
+
 /** The role a slot's hint gives, when it is a word of the vocabulary. */
 function hintedRole(slot: StuffSpecInfo | undefined): InputRole | null {
   const role = slot?.hints?.role;
@@ -654,8 +688,8 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       role,
       weight: WEIGHT_OF_ROLE[role.value],
       intent: slot?.hints?.intent ?? conceptIntent(ctx, concept),
-      // A method's inputs state no file format the drawing can read yet.
-      fileFormats: null,
+      // The slot's effective list, else its concept's as the registry resolves it.
+      fileFormats: drawnFormats(slot?.file_formats ?? concept?.file_formats),
     });
   }
   // One subject leads: when several inputs are subjects, the first the method
@@ -744,7 +778,11 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       digest,
       concept,
       intent: conceptIntent(ctx, concept),
-      fileFormats: printed ? [printed] : null,
+      // The format a layout step prints is the one the file is in; otherwise
+      // the formats the output's site, else its concept, allows.
+      fileFormats: printed
+        ? [printed]
+        : drawnFormats(outputSpec?.file_formats ?? concept?.file_formats),
       isFile,
       standing,
       onThread: thread.has(digest),
@@ -817,12 +855,18 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       ),
       routesOnVerdict,
     };
-    // A step's stage, task, focus and stakes are guessed: the language states
-    // none of them yet.
-    const stage = guessStage(facts);
-    const task = guessTask(facts);
-    const focus = guessFocus(stage.value);
-    const stakes = guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it");
+    // A step's stage, task, focus and stakes are guessed, and the pipe's own
+    // hints correct the guesses (MTHDS 11.2.0); the focus is guessed from the
+    // stage the step ends up with.
+    const hints = pipe?.hints;
+    const stage = hintOr(PIPE_STAGES, hints?.stage, guessStage(facts));
+    const task = hintOr(PIPE_TASKS, hints?.task, guessTask(facts));
+    const focus = hintOr(PIPE_FOCUSES, hints?.focus, guessFocus(stage.value));
+    const stakes = hintOr(
+      PIPE_STAKES,
+      hints?.stakes,
+      guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it"),
+    );
     steps[node.id] = {
       nodeId: node.id,
       pipeType: node.pipe_type,
@@ -894,7 +938,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const titleBatch = (step: StepMeaning): void => {
     if (batchTitled.has(step.nodeId)) return;
     batchTitled.add(step.nodeId);
-    if (step.title.source === "activity") return;
+    if (step.title.source === "action" || step.title.source === "activity") return;
     const branch = (ctx.children.get(step.nodeId) ?? []).map((id) => steps[id]).find(Boolean);
     if (!branch) return;
     if (branch.pipeType === "PipeBatch") titleBatch(branch);
@@ -1187,7 +1231,7 @@ function scoreGroup(
 
 // ─── The author's spelling ───────────────────────────────────────────────────
 
-const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity"]);
+const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity", "action"]);
 
 function proseOf(value: unknown, out: string[], depth = 0): void {
   if (depth > 8 || value === null || typeof value !== "object") return;

@@ -28,10 +28,23 @@ function specOf(toml: string): GraphSpec {
   return buildStaticGraphSpecFromToml(toml).spec;
 }
 
+function methodSpec(name: MeaningMethodName): GraphSpec {
+  return specOf(readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8"));
+}
+
 function methodMeaning(name: MeaningMethodName): MethodMeaning {
-  return buildMethodMeaning(
-    specOf(readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8")),
+  return buildMethodMeaning(methodSpec(name));
+}
+
+/** A spec whose pipes state no hints of their own, so every step key is guessed. */
+function withoutPipeHints(spec: GraphSpec): GraphSpec {
+  const pipes = Object.fromEntries(
+    Object.entries(spec.pipe_registry ?? {}).map(([ref, { hints: _hints, ...pipe }]) => [
+      ref,
+      pipe,
+    ]),
   );
+  return { ...spec, pipe_registry: pipes } as GraphSpec;
 }
 
 /** The step of a pipe code (the first one, for a pipe called in several places). */
@@ -48,6 +61,41 @@ function groupOf(meaning: MethodMeaning, pipeCode: string) {
 }
 
 describe("titles", () => {
+  it("titles by the action as written, never derived from the activity", () => {
+    const spec = specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+action = "Do the whole job"
+output = "Text"
+steps = [{ pipe = "a", result = "x" }, { pipe = "b", result = "y" }]
+[pipe.a]
+type = "PipeLLM"
+description = "Reads the NDA"
+activity = "Reading the NDA"
+action = " Read the NDA  "
+output = "Text"
+prompt = "x"
+[pipe.b]
+type = "PipeLLM"
+description = "Decides"
+activity = "Deciding whether to sign"
+inputs = { x = "Text" }
+output = "Text"
+prompt = "@x"
+`);
+    const meaning = buildMethodMeaning(spec);
+    expect(step(meaning, "main").title).toEqual({ text: "Do the whole job", source: "action" });
+    expect(step(meaning, "a").title).toEqual({ text: "Read the NDA", source: "action" });
+    // No action: the activity as written, never turned into an infinitive.
+    expect(step(meaning, "b").title).toEqual({
+      text: "Deciding whether to sign",
+      source: "activity",
+    });
+  });
+
   it("titles by the activity as written, else the description's first sentence, else the code", () => {
     const spec = specOf(`
 domain = "t"
@@ -327,13 +375,14 @@ format = "docx"
     expect(step(meaning, "read").task.value).toBeNull();
   });
 
-  it("reads no pipe hint yet: a step's stakes stay a guess, and the guess says nothing", () => {
-    // The standard defines no pipe hints yet, so the one this spec writes is not read.
-    expect(step(meaning, "judge").stakes).toEqual({
+  it("reads the stakes a pipe's hints state, and guesses the keys they leave out", () => {
+    expect(step(meaning, "judge").stakes).toEqual({ value: "high", source: { from: "hint" } });
+    expect(step(meaning, "judge").stage.source.from).toBe("guess");
+    // With nothing stated, the stakes guess says nothing.
+    expect(step(meaning, "write").stakes).toEqual({
       value: null,
       source: { from: "guess", rule: "nothing reliable: the author has to say it" },
     });
-    expect(step(meaning, "judge").stage.source.from).toBe("guess");
   });
 
   it("finds the verdict with its tones and the file out", () => {
@@ -364,6 +413,123 @@ format = "docx"
     expect(standing("file")).toBe("deliverable");
     expect(standing("verdict")).toBe("finding");
     expect(standing("pages")).toBe("working");
+  });
+});
+
+describe("a pipe's own hints", () => {
+  const meaning = buildMethodMeaning(
+    specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { doc = "Document" }
+output = "Text"
+steps = [
+  { pipe = "read", result = "pages" },
+  { pipe = "sort", result = "kind" },
+  { pipe = "odd", result = "note" },
+]
+[pipe.read]
+type = "PipeExtract"
+description = "Reads"
+hints = { stage = "research", focus = "key" }
+inputs = { doc = "Document" }
+output = "Page[]"
+[pipe.sort]
+type = "PipeLLM"
+description = "Sorts"
+hints = { task = "ranking", stakes = "high", stage = "review" }
+inputs = { pages = "Page[]" }
+output = "Text"
+prompt = "@pages"
+[pipe.odd]
+type = "PipeLLM"
+description = "Notes"
+hints = { stage = "understand", task = "musing", focus = "central", stakes = "low", tone = "warm" }
+inputs = { kind = "Text" }
+output = "Text"
+prompt = "@kind"
+`),
+  );
+
+  it("corrects each guess with the word the method states", () => {
+    expect(step(meaning, "read").stage).toEqual({ value: "research", source: { from: "hint" } });
+    expect(step(meaning, "read").focus).toEqual({ value: "key", source: { from: "hint" } });
+    expect(step(meaning, "sort").task).toEqual({ value: "ranking", source: { from: "hint" } });
+    expect(step(meaning, "sort").stakes).toEqual({ value: "high", source: { from: "hint" } });
+  });
+
+  it("guesses the focus from the stage the method states", () => {
+    // A review step is not support or judgment, so its focus is the default.
+    expect(step(meaning, "sort").stage).toEqual({ value: "review", source: { from: "hint" } });
+    expect(step(meaning, "sort").focus).toEqual({
+      value: "standard",
+      source: { from: "guess", rule: "the default" },
+    });
+  });
+
+  it("reads a word outside its key's vocabulary, or an unknown key, as no hint", () => {
+    const odd = step(meaning, "odd");
+    expect(odd.stage.source.from).toBe("guess");
+    expect(odd.task.source.from).toBe("guess");
+    expect(odd.focus.source.from).toBe("guess");
+    expect(odd.stakes).toEqual({
+      value: null,
+      source: { from: "guess", rule: "nothing reliable: the author has to say it" },
+    });
+  });
+});
+
+describe("file formats", () => {
+  const meaning = buildMethodMeaning(
+    specOf(`
+domain = "t"
+main_pipe = "main"
+[concept.Contract]
+description = "A contract"
+refines = "Document"
+file_formats = ["pdf", "docx"]
+[concept.SignedContract]
+description = "A signed contract"
+refines = "Contract"
+[concept.Scan]
+description = "A scan"
+refines = "Image"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+output = "Text"
+steps = [{ pipe = "read", result = "pages" }, { pipe = "sum", result = "summary" }]
+[pipe.main.inputs]
+contract = "SignedContract"
+annex = { concept = "Contract", file_formats = ["pdf"] }
+scan = { concept = "Scan", file_formats = ["png", "tiff"] }
+photo = "Image"
+[pipe.read]
+type = "PipeExtract"
+description = "Reads"
+inputs = { contract = "SignedContract" }
+output = "Page[]"
+[pipe.sum]
+type = "PipeLLM"
+description = "Sums up"
+inputs = { pages = "Page[]", annex = "Contract", scan = "Scan", photo = "Image" }
+output = "Text"
+prompt = "@pages @annex $scan $photo"
+`),
+  );
+  const formatsOf = (name: string) => meaning.inputs.find((i) => i.name === name)?.fileFormats;
+
+  it("draws an input's formats: its slot's own, else its concept's, inherited along refines", () => {
+    expect(formatsOf("contract")).toEqual(["pdf", "docx"]);
+    expect(formatsOf("annex")).toEqual(["pdf"]);
+  });
+
+  it("passes over a token outside the standard's table, and draws none for a file that states none", () => {
+    expect(formatsOf("scan")).toEqual(["png"]);
+    expect(formatsOf("photo")).toBeNull();
   });
 });
 
@@ -599,11 +765,17 @@ describe("the five meaning methods", () => {
     expect(step(meaning, "read_screenshot").task.value).toBe("inspection");
   });
 
-  it("quarterly_review_deck: two files out, and the analyses stay folded with no pipe hint", () => {
+  it("quarterly_review_deck: two files out, and the analyses open because the method calls them key", () => {
     const meaning = methodMeaning("quarterly_review_deck");
     expect(step(meaning, "print_deck").fileOut).toBe("pptx");
     expect(step(meaning, "print_appendix").fileOut).toBe("xlsx");
     expect(groupOf(meaning, "analyse_quarter").open).toEqual({
+      value: true,
+      source: { from: "hint" },
+    });
+    // On the guesses alone, the analyses stay folded.
+    const guessed = buildMethodMeaning(withoutPipeHints(methodSpec("quarterly_review_deck")));
+    expect(groupOf(guessed, "analyse_quarter").open).toEqual({
       value: false,
       source: { from: "guess", rule: "interest 1" },
     });
@@ -612,7 +784,7 @@ describe("the five meaning methods", () => {
   it("candidate_shortlist: with no pipe hint, the screening batch opens on its verdict", () => {
     const meaning = methodMeaning("candidate_shortlist");
     const batch = Object.values(meaning.steps).find((s) => s.pipeType === "PipeBatch");
-    expect(batch?.title.text).toBe("Screening a candidate");
+    expect(batch?.title).toEqual({ text: "Screen a candidate", source: "action" });
     expect(meaning.groups[batch?.nodeId ?? ""].open.value).toBe(true);
     expect(Object.values(meaning.steps).every((s) => s.stage.source.from === "guess")).toBe(true);
   });

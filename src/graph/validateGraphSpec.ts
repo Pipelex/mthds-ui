@@ -356,6 +356,10 @@ function validateNode(node: unknown, path: string): void {
   if (typeof node.activity !== "string" || node.activity.trim() === "") {
     delete node.activity;
   }
+  // `action`, the step's title for a person reading the method, likewise.
+  if (typeof node.action !== "string" || node.action.trim() === "") {
+    delete node.action;
+  }
   requireNonEmptyString(node.domain_code, `${path}.domain_code`);
 
   // `io` is always emitted by pipelex; tolerate an absent key (the pipelex
@@ -494,8 +498,10 @@ export function validateGraphSpec(raw: unknown): GraphSpec {
 }
 
 // ─── Meaning facts ──────────────────────────────────────────────────────────
-// The registries' meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, and
-// an input slot's `hints`) are contract fields the simple style reads to draw
+// The registries' meaning facts (`ConceptInfo.hints`, `.unit`,
+// `.file_formats`, `.fields`, an input slot's `hints`, a site's
+// `file_formats`, and a pipe's `action` and `hints`) are contract fields the
+// simple style reads to draw
 // what the method means. They are absent when the method states nothing; a
 // `null` one is dropped, as for a node's `activity`, and any other value of
 // the wrong shape refuses the spec, so a host's malformed spec reaches the
@@ -528,6 +534,20 @@ function validateUnit(owner: Record<string, unknown>, path: string): void {
   }
 }
 
+/** A file-valued site's formats: a list of format tokens. */
+function validateFileFormats(owner: Record<string, unknown>, path: string): void {
+  if (!presentMember(owner, "file_formats")) return;
+  const formats = owner.file_formats;
+  if (!Array.isArray(formats)) {
+    fail(`${path}.file_formats`, `expected an array, got ${describe(formats)}`);
+  }
+  formats.forEach((token: unknown, i) => {
+    if (typeof token !== "string") {
+      fail(`${path}.file_formats[${i}]`, `expected a string, got ${describe(token)}`);
+    }
+  });
+}
+
 const CHOICE_WORD_KEYS = ["label", "description", "tone"] as const;
 
 function validateChoices(owner: Record<string, unknown>, path: string): void {
@@ -553,6 +573,7 @@ function validateConceptFacts(concept: unknown, path: string): void {
   if (!isPlainObject(concept)) return;
   validateHints(concept, path);
   validateUnit(concept, path);
+  validateFileFormats(concept, path);
   if (!presentMember(concept, "fields")) return;
   const fields = concept.fields;
   if (!isPlainObject(fields)) fail(`${path}.fields`, `expected an object, got ${describe(fields)}`);
@@ -561,6 +582,7 @@ function validateConceptFacts(concept: unknown, path: string): void {
     if (!isPlainObject(facts)) fail(at, `expected an object, got ${describe(facts)}`);
     validateHints(facts, at);
     validateUnit(facts, at);
+    validateFileFormats(facts, at);
     validateChoices(facts, at);
   }
 }
@@ -576,15 +598,24 @@ function validateMeaningFacts(raw: Record<string, unknown>): void {
   for (const [ref, pipe] of Object.entries(raw.pipe_registry)) {
     if (!isPlainObject(pipe)) continue;
     const at = `pipe_registry.${ref}`;
+    // A pipe's `action` is presentation only, as a node's is: one that is not a
+    // non-empty string is dropped, and the step is titled by its other words.
+    if (presentMember(pipe, "action") && !(typeof pipe.action === "string" && pipe.action.trim())) {
+      delete pipe.action;
+    }
+    validateHints(pipe, at);
     if (isPlainObject(pipe.inputs)) {
       for (const [name, slot] of Object.entries(pipe.inputs)) {
         if (!isPlainObject(slot)) continue;
         validateHints(slot, `${at}.inputs.${name}`);
+        validateFileFormats(slot, `${at}.inputs.${name}`);
         validateConceptFacts(slot.concept, `${at}.inputs.${name}.concept`);
       }
     }
-    if (isPlainObject(pipe.output))
+    if (isPlainObject(pipe.output)) {
+      validateFileFormats(pipe.output, `${at}.output`);
       validateConceptFacts(pipe.output.concept, `${at}.output.concept`);
+    }
   }
 }
 

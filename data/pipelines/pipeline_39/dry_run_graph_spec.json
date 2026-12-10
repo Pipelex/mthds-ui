@@ -1,6 +1,6 @@
 {
-  "graph_id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324",
-  "created_at": "2026-12-09T21:15:45.219966Z",
+  "graph_id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711",
+  "created_at": "2026-12-10T04:57:08.750219Z",
   "pipeline_ref": {
     "domain": "quarterly_review_deck",
     "main_pipe": "build_quarterly_review",
@@ -8,30 +8,31 @@
   },
   "nodes": [
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
       "path": "quarterly_review_deck.build_quarterly_review",
       "kind": "controller",
       "pipe_code": "build_quarterly_review",
       "pipe_type": "PipeSequence",
       "description": "Reads the figures, analyses them three ways at once, judges the quarter and builds the deck and its appendix",
       "activity": "Building the quarterly review",
+      "action": "Build the quarterly review",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.219966Z",
-        "ended_at": "2026-12-09T21:15:45.257082Z",
-        "duration": 0.037116
+        "started_at": "2026-12-10T04:57:08.750219Z",
+        "ended_at": "2026-12-10T04:57:08.785976Z",
+        "duration": 0.035757
       },
       "io": {
         "inputs": [
           {
             "name": "sales_workbook",
             "concept": "SalesWorkbook",
-            "content_type": "bxffHiCNlxpYAyZCLqTL",
+            "content_type": "WzYtzgLnFKGoepWajWxZ",
             "preview": null,
             "size": null,
-            "digest": "TuBmp",
+            "digest": "egsN5",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -42,7 +43,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HfMVH",
+            "digest": "7koS6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -53,7 +54,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9rMXU",
+            "digest": "G9mbQ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -64,7 +65,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2DzaE",
+            "digest": "7VTWT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -72,10 +73,10 @@
           {
             "name": "previous_deck",
             "concept": "PreviousDeck",
-            "content_type": "NTerKsBWsessdJpeRZGb",
+            "content_type": "RfqucAwuxLFjriXKBOIa",
             "preview": null,
             "size": null,
-            "digest": "JjRwh",
+            "digest": "jH7wc",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -88,7 +89,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
             "preview": null,
             "size": null,
-            "digest": "hekR2",
+            "digest": "Mn7v8",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -131,30 +132,31 @@
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_1",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_1",
       "path": "quarterly_review_deck.build_quarterly_review/step_1",
       "kind": "operator",
       "pipe_code": "read_workbook",
       "pipe_type": "PipeExtract",
       "description": "Reads the tabs of the sales workbook",
       "activity": "Reading the workbook",
+      "action": "Read the workbook",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.221554Z",
-        "ended_at": "2026-12-09T21:15:45.223498Z",
-        "duration": 0.001944
+        "started_at": "2026-12-10T04:57:08.751694Z",
+        "ended_at": "2026-12-10T04:57:08.753603Z",
+        "duration": 0.001909
       },
       "io": {
         "inputs": [
           {
             "name": "sales_workbook",
             "concept": "SalesWorkbook",
-            "content_type": "bxffHiCNlxpYAyZCLqTL",
+            "content_type": "WzYtzgLnFKGoepWajWxZ",
             "preview": null,
             "size": null,
-            "digest": "TuBmp",
+            "digest": "egsN5",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -167,7 +169,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dHaGF",
+            "digest": "bE3HQ",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -204,20 +206,21 @@
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
       "path": "quarterly_review_deck.build_quarterly_review/step_2",
       "kind": "operator",
       "pipe_code": "extract_figures",
       "pipe_type": "PipeLLM",
       "description": "Reads the quarter's headline numbers off the workbook",
       "activity": "Reading off the figures",
+      "action": "Read off the figures",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.223802Z",
-        "ended_at": "2026-12-09T21:15:45.229015Z",
-        "duration": 0.005213
+        "started_at": "2026-12-10T04:57:08.753873Z",
+        "ended_at": "2026-12-10T04:57:08.758921Z",
+        "duration": 0.005048
       },
       "io": {
         "inputs": [
@@ -227,7 +230,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dHaGF",
+            "digest": "bE3HQ",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -238,7 +241,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HfMVH",
+            "digest": "7koS6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -251,7 +254,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -303,25 +306,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Read the headline figures for jHJpneqKfZotfRuPwLyK off this sales workbook:\n\n<workbook_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</workbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__QuarterFigures(StructuredContent):\n    \"\"\"The quarter's headline numbers, read off the workbook\"\"\"\n    revenue: float  # Revenue booked in the quarter\n    growth_rate: float  # Growth against the same quarter last year\n    churned_accounts: int  # Accounts lost in the quarter\n    pipeline_value: float  # Value of the open pipeline for next quarter\n    top_deals: List[str] | None = None  # The quarter's largest deals\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Read the headline figures for TcUgBKBdXpRMRTpNtAPr off this sales workbook:\n\n<workbook_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</workbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__QuarterFigures(StructuredContent):\n    \"\"\"The quarter's headline numbers, read off the workbook\"\"\"\n    revenue: float  # Revenue booked in the quarter\n    growth_rate: float  # Growth against the same quarter last year\n    churned_accounts: int  # Accounts lost in the quarter\n    pipeline_value: float  # Value of the open pipeline for next quarter\n    top_deals: List[str] | None = None  # The quarter's largest deals\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
       "path": "quarterly_review_deck.build_quarterly_review/step_3",
       "kind": "controller",
       "pipe_code": "analyse_quarter",
       "pipe_type": "PipeParallel",
       "description": "Analyses revenue, churn and the outlook at the same time",
       "activity": "Analysing the quarter",
+      "action": "Analyse the quarter",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.229159Z",
-        "ended_at": "2026-12-09T21:15:45.247335Z",
-        "duration": 0.018176
+        "started_at": "2026-12-10T04:57:08.759060Z",
+        "ended_at": "2026-12-10T04:57:08.777130Z",
+        "duration": 0.01807
       },
       "io": {
         "inputs": [
@@ -331,7 +335,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -342,7 +346,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9rMXU",
+            "digest": "G9mbQ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -353,7 +357,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HfMVH",
+            "digest": "7koS6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -366,7 +370,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Dtb9b",
+            "digest": "2cbyM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -377,7 +381,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54Khf",
+            "digest": "7aYie",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -388,7 +392,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GC65Q",
+            "digest": "FtReH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -399,7 +403,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Bqfda",
+            "digest": "ZqVkK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -444,20 +448,21 @@
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_4",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_4",
       "path": "quarterly_review_deck.build_quarterly_review/step_3/branch_1",
       "kind": "operator",
       "pipe_code": "analyse_revenue",
       "pipe_type": "PipeLLM",
       "description": "Explains where the revenue came from and how it grew",
       "activity": "Analysing revenue",
+      "action": "Analyse revenue",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.230841Z",
-        "ended_at": "2026-12-09T21:15:45.245929Z",
-        "duration": 0.015088
+        "started_at": "2026-12-10T04:57:08.760829Z",
+        "ended_at": "2026-12-10T04:57:08.775780Z",
+        "duration": 0.014951
       },
       "io": {
         "inputs": [
@@ -467,7 +472,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -478,7 +483,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9rMXU",
+            "digest": "G9mbQ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -491,7 +496,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Dtb9b",
+            "digest": "2cbyM",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -543,25 +548,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write the revenue section of the xxCuKxyJeUffebQbIZoG quarterly review from these figures:\n\n<figures>\n# revenue: -91059228.4940527\n\n# growth_rate: 2400785.46877357\n\n# churned_accounts: 3542\n\n# pipeline_value: 3956.83568711044\n\n# top_deals: - FbMoqqRyWRDAYIkHUETP\n</figures>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__SectionDraft(StructuredContent):\n    \"\"\"One section of the review, ready to go on a slide\"\"\"\n    title: str  # The section's title\n    takeaway: str  # The one thing to remember from the section\n    bullets: List[str]  # The points on the slide\n    sources: List[str] | None = None  # The workbook tabs or articles the section rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write the revenue section of the KxarWpRZbXujVhuxayNZ quarterly review from these figures:\n\n<figures>\n# revenue: 404114060782.54\n\n# growth_rate: 8.95175628429675\n\n# churned_accounts: 6561\n\n# pipeline_value: -3613231329.79852\n\n# top_deals: - iQdKsuxvbstWhtnNwFOH\n</figures>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__SectionDraft(StructuredContent):\n    \"\"\"One section of the review, ready to go on a slide\"\"\"\n    title: str  # The section's title\n    takeaway: str  # The one thing to remember from the section\n    bullets: List[str]  # The points on the slide\n    sources: List[str] | None = None  # The workbook tabs or articles the section rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_5",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_5",
       "path": "quarterly_review_deck.build_quarterly_review/step_3/branch_2",
       "kind": "operator",
       "pipe_code": "analyse_churn",
       "pipe_type": "PipeLLM",
       "description": "Explains which accounts were lost and why",
       "activity": "Analysing churn",
+      "action": "Analyse churn",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.233736Z",
-        "ended_at": "2026-12-09T21:15:45.246257Z",
-        "duration": 0.012521
+        "started_at": "2026-12-10T04:57:08.763683Z",
+        "ended_at": "2026-12-10T04:57:08.776089Z",
+        "duration": 0.012406
       },
       "io": {
         "inputs": [
@@ -571,7 +577,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -582,7 +588,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9rMXU",
+            "digest": "G9mbQ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -595,7 +601,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "54Khf",
+            "digest": "7aYie",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -647,25 +653,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write the churn section of the xxCuKxyJeUffebQbIZoG quarterly review from these figures:\n\n<figures>\n# revenue: -91059228.4940527\n\n# growth_rate: 2400785.46877357\n\n# churned_accounts: 3542\n\n# pipeline_value: 3956.83568711044\n\n# top_deals: - FbMoqqRyWRDAYIkHUETP\n</figures>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__SectionDraft(StructuredContent):\n    \"\"\"One section of the review, ready to go on a slide\"\"\"\n    title: str  # The section's title\n    takeaway: str  # The one thing to remember from the section\n    bullets: List[str]  # The points on the slide\n    sources: List[str] | None = None  # The workbook tabs or articles the section rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write the churn section of the KxarWpRZbXujVhuxayNZ quarterly review from these figures:\n\n<figures>\n# revenue: 404114060782.54\n\n# growth_rate: 8.95175628429675\n\n# churned_accounts: 6561\n\n# pipeline_value: -3613231329.79852\n\n# top_deals: - iQdKsuxvbstWhtnNwFOH\n</figures>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__SectionDraft(StructuredContent):\n    \"\"\"One section of the review, ready to go on a slide\"\"\"\n    title: str  # The section's title\n    takeaway: str  # The one thing to remember from the section\n    bullets: List[str]  # The points on the slide\n    sources: List[str] | None = None  # The workbook tabs or articles the section rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_6",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_6",
       "path": "quarterly_review_deck.build_quarterly_review/step_3/branch_3",
       "kind": "controller",
       "pipe_code": "forecast_outlook",
       "pipe_type": "PipeSequence",
       "description": "Looks up the market's news for the region, then forecasts next quarter",
       "activity": "Forecasting next quarter",
+      "action": "Forecast next quarter",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.236587Z",
-        "ended_at": "2026-12-09T21:15:45.246818Z",
-        "duration": 0.010231
+        "started_at": "2026-12-10T04:57:08.766467Z",
+        "ended_at": "2026-12-10T04:57:08.776614Z",
+        "duration": 0.010147
       },
       "io": {
         "inputs": [
@@ -675,7 +682,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9rMXU",
+            "digest": "G9mbQ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -686,7 +693,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HfMVH",
+            "digest": "7koS6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -697,7 +704,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -710,7 +717,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GC65Q",
+            "digest": "FtReH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -753,20 +760,21 @@
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_7",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_7",
       "path": "quarterly_review_deck.build_quarterly_review/step_3/branch_3/step_1",
       "kind": "operator",
       "pipe_code": "search_market_news",
       "pipe_type": "PipeSearch",
       "description": "Searches the web for the quarter's market news in the region",
       "activity": "Searching the market news",
+      "action": "Search the market news",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.238058Z",
-        "ended_at": "2026-12-09T21:15:45.241085Z",
-        "duration": 0.003027
+        "started_at": "2026-12-10T04:57:08.767919Z",
+        "ended_at": "2026-12-10T04:57:08.770885Z",
+        "duration": 0.002966
       },
       "io": {
         "inputs": [
@@ -776,7 +784,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "9rMXU",
+            "digest": "G9mbQ",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -787,7 +795,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HfMVH",
+            "digest": "7koS6",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -800,7 +808,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WrRxU",
+            "digest": "5rPKq",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -830,26 +838,27 @@
         "subtree_by_model": []
       },
       "execution_data": {
-        "rendered_query": "Market news and competitor moves in xxCuKxyJeUffebQbIZoG during jHJpneqKfZotfRuPwLyK",
+        "rendered_query": "Market news and competitor moves in KxarWpRZbXujVhuxayNZ during TcUgBKBdXpRMRTpNtAPr",
         "resolved_model": "linkup-standard",
         "is_structured_output": false
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_8",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_8",
       "path": "quarterly_review_deck.build_quarterly_review/step_3/branch_3/step_2",
       "kind": "operator",
       "pipe_code": "draft_outlook",
       "pipe_type": "PipeLLM",
       "description": "Forecasts next quarter from the pipeline and the market news",
       "activity": "Drafting the outlook",
+      "action": "Draft the outlook",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.241382Z",
-        "ended_at": "2026-12-09T21:15:45.246625Z",
-        "duration": 0.005243
+        "started_at": "2026-12-10T04:57:08.771158Z",
+        "ended_at": "2026-12-10T04:57:08.776429Z",
+        "duration": 0.005271
       },
       "io": {
         "inputs": [
@@ -859,7 +868,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -870,7 +879,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WrRxU",
+            "digest": "5rPKq",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -883,7 +892,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "GC65Q",
+            "digest": "FtReH",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -935,25 +944,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Forecast next quarter from the open pipeline and the market news.\n\n<figures>\n# revenue: -91059228.4940527\n\n# growth_rate: 2400785.46877357\n\n# churned_accounts: 3542\n\n# pipeline_value: 3956.83568711044\n\n# top_deals: - FbMoqqRyWRDAYIkHUETP\n</figures>\n\n<market_news>\ndYWrTYRfCTbzjYCPbRCk\n\nSources:\n- IrlyimjkguizGQimRwSX: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  vavSFZQwOZcGXmRRnULz\n- xeanpCCjQeMBEuOjpNMv: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  SICSnsCVloRfrggIwlgJ\n- eEYQDXRJQuwNPSTvqSxq: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  jXknXaaxyKWzvlgYxEyP\n</market_news>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__SectionDraft(StructuredContent):\n    \"\"\"One section of the review, ready to go on a slide\"\"\"\n    title: str  # The section's title\n    takeaway: str  # The one thing to remember from the section\n    bullets: List[str]  # The points on the slide\n    sources: List[str] | None = None  # The workbook tabs or articles the section rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Forecast next quarter from the open pipeline and the market news.\n\n<figures>\n# revenue: 404114060782.54\n\n# growth_rate: 8.95175628429675\n\n# churned_accounts: 6561\n\n# pipeline_value: -3613231329.79852\n\n# top_deals: - iQdKsuxvbstWhtnNwFOH\n</figures>\n\n<market_news>\nXpgdnaclokteTaQYFVgn\n\nSources:\n- BjJKPJBBFPHLnCTlqElc: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  ZqCcRGvyKvLWYLaOEzoR\n- guIOgBNYYXMpZBjBwIaN: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  dgmaGDjknGiainYcpRPV\n- fVRfwvHnqAOEBRcSeqlo: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=\n  AmZuVHpKlCUnFtlJcirb\n</market_news>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__SectionDraft(StructuredContent):\n    \"\"\"One section of the review, ready to go on a slide\"\"\"\n    title: str  # The section's title\n    takeaway: str  # The one thing to remember from the section\n    bullets: List[str]  # The points on the slide\n    sources: List[str] | None = None  # The workbook tabs or articles the section rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_9",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_9",
       "path": "quarterly_review_deck.build_quarterly_review/step_4",
       "kind": "operator",
       "pipe_code": "judge_quarter",
       "pipe_type": "PipeLLM",
       "description": "Judges the quarter against plan and writes the executive summary",
       "activity": "Judging the quarter",
+      "action": "Judge the quarter",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.247633Z",
-        "ended_at": "2026-12-09T21:15:45.251605Z",
-        "duration": 0.003972
+        "started_at": "2026-12-10T04:57:08.777420Z",
+        "ended_at": "2026-12-10T04:57:08.781211Z",
+        "duration": 0.003791
       },
       "io": {
         "inputs": [
@@ -963,7 +973,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -974,7 +984,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Bqfda",
+            "digest": "ZqVkK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -985,7 +995,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "2DzaE",
+            "digest": "7VTWT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -998,7 +1008,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HJo6e",
+            "digest": "Cx2Jd",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1050,25 +1060,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Judge this quarter against plan and write the executive summary for the leadership team.\nKeep in mind: kFVuCHgNOxyQMXjJwaDg\n\n<figures>\n# revenue: -91059228.4940527\n\n# growth_rate: 2400785.46877357\n\n# churned_accounts: 3542\n\n# pipeline_value: 3956.83568711044\n\n# top_deals: - FbMoqqRyWRDAYIkHUETP\n</figures>\n\n<analyses>\n# revenue_section\n\n## title: sLFDodjTDSjCncxoLEyp\n\n## takeaway: HQgmPEWkrCyanUlTAswh\n\n## bullets: - wZOwgsIYTttQKRmjffuD\n\n## sources: - mljNwVCxptfAjFSaeaJJ\n\n# churn_section\n\n## title: QougqAVQDDNdBxQsjejX\n\n## takeaway: tfyflaQPmMiYNyZgfcqT\n\n## bullets: - LpognmvcSvinkIMcPdWa\n\n## sources: - kgBeJAhlBQvbOTcQzdIO\n\n# outlook_section\n\n## title: iudkpdsubqwtxqitjxKL\n\n## takeaway: draNfZdFbFHFcbdcxJEt\n\n## bullets: - BLmIFaQrqQVehljtbeEi\n\n## sources: - QirHQsaNMgwMnqERzPpA\n</analyses>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__QuarterVerdict(StructuredContent):\n    \"\"\"How the quarter went, in one word and one number\"\"\"\n    headline: str  # The quarter in a few words\n    health: Literal[\n        \"ahead\",\n        \"on_track\",\n        \"at_risk\",\n        \"behind\",\n    ]  # How the region is doing against plan\n    attainment: float  # Revenue as a share of plan\n    executive_summary: str  # The quarter in three sentences, for the leadership team\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Judge this quarter against plan and write the executive summary for the leadership team.\nKeep in mind: rMutQwmZVhELhRXOamTS\n\n<figures>\n# revenue: 404114060782.54\n\n# growth_rate: 8.95175628429675\n\n# churned_accounts: 6561\n\n# pipeline_value: -3613231329.79852\n\n# top_deals: - iQdKsuxvbstWhtnNwFOH\n</figures>\n\n<analyses>\n# revenue_section\n\n## title: GRVwLQScAbpBVUcHFpEh\n\n## takeaway: jCfcwWwIxaaFSJEurXKc\n\n## bullets: - MEdXWYvDDIXmMDxKVCsd\n\n## sources: - dwHYSzByuUjKFinNzbMI\n\n# churn_section\n\n## title: hipnxBrywHpSFbDRoGJp\n\n## takeaway: WdhgWpKuVecKSakSLrTI\n\n## bullets: - TvEZWEqmllKkBbJHCEeh\n\n## sources: - svrsdiJhTCSbMzPjXMwL\n\n# outlook_section\n\n## title: UMqrgcFXysVNQACltElK\n\n## takeaway: rGWyBEhRNFQmcDMJdMyd\n\n## bullets: - zEkhsxcOTuKRGbrMAXSj\n\n## sources: - oLwZfmWqqejosJpBZxoG\n</analyses>\n\n---\nThe instance we want to generate will be for the following class:\nclass quarterly_review_deck__QuarterVerdict(StructuredContent):\n    \"\"\"How the quarter went, in one word and one number\"\"\"\n    headline: str  # The quarter in a few words\n    health: Literal[\n        \"ahead\",\n        \"on_track\",\n        \"at_risk\",\n        \"behind\",\n    ]  # How the region is doing against plan\n    attainment: float  # Revenue as a share of plan\n    executive_summary: str  # The quarter in three sentences, for the leadership team\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_10",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_10",
       "path": "quarterly_review_deck.build_quarterly_review/step_5",
       "kind": "operator",
       "pipe_code": "print_appendix",
       "pipe_type": "PipeDocGen",
       "description": "Lays the quarter's figures out as a spreadsheet for the appendix",
       "activity": "Laying out the appendix",
+      "action": "Lay out the appendix",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.251865Z",
-        "ended_at": "2026-12-09T21:15:45.253206Z",
-        "duration": 0.001341
+        "started_at": "2026-12-10T04:57:08.781445Z",
+        "ended_at": "2026-12-10T04:57:08.782686Z",
+        "duration": 0.001241
       },
       "io": {
         "inputs": [
@@ -1078,7 +1089,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "RZfML",
+            "digest": "TrgMe",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1091,7 +1102,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "preview": null,
             "size": null,
-            "digest": "hsto6",
+            "digest": "eYCx2",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1136,20 +1147,21 @@
       }
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_11",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_11",
       "path": "quarterly_review_deck.build_quarterly_review/step_6",
       "kind": "operator",
       "pipe_code": "print_deck",
       "pipe_type": "PipeDocGen",
       "description": "Fills last quarter's slides with the verdict and the three sections",
       "activity": "Building the deck",
+      "action": "Build the deck",
       "domain_code": "quarterly_review_deck",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:45.253414Z",
-        "ended_at": "2026-12-09T21:15:45.256770Z",
-        "duration": 0.003356
+        "started_at": "2026-12-10T04:57:08.782887Z",
+        "ended_at": "2026-12-10T04:57:08.785715Z",
+        "duration": 0.002828
       },
       "io": {
         "inputs": [
@@ -1159,7 +1171,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "HJo6e",
+            "digest": "Cx2Jd",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1170,7 +1182,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Bqfda",
+            "digest": "ZqVkK",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1178,10 +1190,10 @@
           {
             "name": "previous_deck",
             "concept": "PreviousDeck",
-            "content_type": "NTerKsBWsessdJpeRZGb",
+            "content_type": "RfqucAwuxLFjriXKBOIa",
             "preview": null,
             "size": null,
-            "digest": "JjRwh",
+            "digest": "jH7wc",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1194,7 +1206,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
             "preview": null,
             "size": null,
-            "digest": "hekR2",
+            "digest": "Mn7v8",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1241,9 +1253,9 @@
   ],
   "edges": [
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_0",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_1",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_0",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1252,9 +1264,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_1",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_1",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1263,9 +1275,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_2",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_2",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1274,9 +1286,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_3",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_4",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_3",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1285,9 +1297,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_4",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_5",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_4",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1296,9 +1308,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_5",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_6",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_5",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1307,9 +1319,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_6",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_6",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_7",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_6",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_6",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1318,9 +1330,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_7",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_6",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_8",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_7",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_6",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1329,9 +1341,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_8",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_9",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_8",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1340,9 +1352,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_9",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_10",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_9",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1351,9 +1363,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:edge_10",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_0",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_11",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:edge_10",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_0",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1362,9 +1374,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_0",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_1",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_0",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_1",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
       "kind": "data",
       "optional": false,
       "label": "workbook_pages",
@@ -1373,9 +1385,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_1",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_1",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1384,9 +1396,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_2",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_4",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_2",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_4",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1395,9 +1407,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_3",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_5",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_3",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_5",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1406,9 +1418,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_4",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_6",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_4",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_6",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1417,9 +1429,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_5",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_8",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_5",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_8",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1428,9 +1440,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_6",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_7",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_8",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_6",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_7",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_8",
       "kind": "data",
       "optional": false,
       "label": "market_news",
@@ -1439,9 +1451,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_7",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_9",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_7",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_9",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1450,9 +1462,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_8",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_9",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_8",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_9",
       "kind": "data",
       "optional": false,
       "label": "analyses",
@@ -1461,9 +1473,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_9",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_2",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_10",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_9",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_2",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_10",
       "kind": "data",
       "optional": false,
       "label": "figures",
@@ -1472,9 +1484,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_10",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_9",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_11",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_10",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_9",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_11",
       "kind": "data",
       "optional": false,
       "label": "verdict",
@@ -1483,9 +1495,9 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_11",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_11",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_11",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_11",
       "kind": "data",
       "optional": false,
       "label": "analyses",
@@ -1494,36 +1506,36 @@
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_12",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_4",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_12",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_4",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "Dtb9b",
-      "target_stuff_digest": "Bqfda",
+      "source_stuff_digest": "2cbyM",
+      "target_stuff_digest": "ZqVkK",
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_13",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_5",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_13",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_5",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "54Khf",
-      "target_stuff_digest": "Bqfda",
+      "source_stuff_digest": "7aYie",
+      "target_stuff_digest": "ZqVkK",
       "meta": {}
     },
     {
-      "id": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:asm_edge_14",
-      "source": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_6",
-      "target": "e28af8bc-e2aa-4ba6-842b-0e29834e9324:node_3",
+      "id": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:asm_edge_14",
+      "source": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_6",
+      "target": "0fa3d283-df4f-45dc-821b-c9d8fd5e7711:node_3",
       "kind": "parallel_combine",
       "optional": false,
       "label": null,
-      "source_stuff_digest": "GC65Q",
-      "target_stuff_digest": "Bqfda",
+      "source_stuff_digest": "FtReH",
+      "target_stuff_digest": "ZqVkK",
       "meta": {}
     }
   ],
@@ -1595,6 +1607,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Reads the figures, analyses them three ways at once, judges the quarter and builds the deck and its appendix",
       "activity": "Building the quarterly review",
+      "action": "Build the quarterly review",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -1612,7 +1625,11 @@
           "choice_values": null,
           "hints": {
             "role": "subject"
-          }
+          },
+          "file_formats": [
+            "xlsx",
+            "csv"
+          ]
         },
         "previous_deck": {
           "concept": {
@@ -1628,7 +1645,10 @@
           "choice_values": null,
           "hints": {
             "role": "reference"
-          }
+          },
+          "file_formats": [
+            "pptx"
+          ]
         },
         "region": {
           "concept": {
@@ -1693,7 +1713,10 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "pptx"
+        ]
       },
       "sequential_sub_pipes": [
         {
@@ -1741,6 +1764,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Reads the tabs of the sales workbook",
       "activity": "Reading the workbook",
+      "action": "Read the workbook",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -1755,7 +1779,11 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "xlsx",
+            "csv"
+          ]
         }
       },
       "output": {
@@ -1788,6 +1816,10 @@
       "domain_code": "quarterly_review_deck",
       "description": "Reads the quarter's headline numbers off the workbook",
       "activity": "Reading off the figures",
+      "action": "Read off the figures",
+      "hints": {
+        "task": "extraction"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -1858,6 +1890,10 @@
       "domain_code": "quarterly_review_deck",
       "description": "Analyses revenue, churn and the outlook at the same time",
       "activity": "Analysing the quarter",
+      "action": "Analyse the quarter",
+      "hints": {
+        "focus": "key"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -1943,6 +1979,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Explains where the revenue came from and how it grew",
       "activity": "Analysing revenue",
+      "action": "Analyse revenue",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2013,6 +2050,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Explains which accounts were lost and why",
       "activity": "Analysing churn",
+      "action": "Analyse churn",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2083,6 +2121,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Looks up the market's news for the region, then forecasts next quarter",
       "activity": "Forecasting next quarter",
+      "action": "Forecast next quarter",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2161,6 +2200,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Searches the web for the quarter's market news in the region",
       "activity": "Searching the market news",
+      "action": "Search the market news",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2226,6 +2266,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Forecasts next quarter from the pipeline and the market news",
       "activity": "Drafting the outlook",
+      "action": "Draft the outlook",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2296,6 +2337,10 @@
       "domain_code": "quarterly_review_deck",
       "description": "Judges the quarter against plan and writes the executive summary",
       "activity": "Judging the quarter",
+      "action": "Judge the quarter",
+      "hints": {
+        "focus": "key"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2379,6 +2424,10 @@
       "domain_code": "quarterly_review_deck",
       "description": "Lays the quarter's figures out as a spreadsheet for the appendix",
       "activity": "Laying out the appendix",
+      "action": "Lay out the appendix",
+      "hints": {
+        "focus": "minor"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2407,7 +2456,10 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "xlsx"
+        ]
       },
       "doc_gen_format": "xlsx",
       "doc_gen_choice": null,
@@ -2432,6 +2484,7 @@
       "domain_code": "quarterly_review_deck",
       "description": "Fills last quarter's slides with the verdict and the three sections",
       "activity": "Building the deck",
+      "action": "Build the deck",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2472,7 +2525,10 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "pptx"
+          ]
         }
       },
       "output": {
@@ -2486,7 +2542,10 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "pptx"
+        ]
       },
       "doc_gen_format": "pptx",
       "doc_gen_choice": null,
@@ -2591,7 +2650,10 @@
         ],
         "title": "quarterly_review_deck__ReviewDeck",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "pptx"
+      ]
     },
     "quarterly_review_deck.SalesWorkbook": {
       "code": "SalesWorkbook",
@@ -2678,7 +2740,11 @@
         ],
         "title": "quarterly_review_deck__SalesWorkbook",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "xlsx",
+        "csv"
+      ]
     },
     "quarterly_review_deck.PreviousDeck": {
       "code": "PreviousDeck",
@@ -2765,7 +2831,10 @@
         ],
         "title": "quarterly_review_deck__PreviousDeck",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "pptx"
+      ]
     },
     "native.Text": {
       "code": "Text",
@@ -3657,36 +3726,39 @@
         ],
         "title": "quarterly_review_deck__FiguresAppendix",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "xlsx"
+      ]
     }
   },
   "stuff_data": {
-    "TuBmp": {
+    "egsN5": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "MVfWTzPOntRcdxIUHdjH",
-      "mime_type": "bxffHiCNlxpYAyZCLqTL",
-      "filename": "OfuNPNikKMKGLRXsaxyL",
-      "title": "LCkweYfpRPTqpJmUrbFB",
-      "snippet": "DSvkpKAGidGWfVkzlFNW"
+      "public_url": "FMJSGpLkqCYjkJRBjskB",
+      "mime_type": "WzYtzgLnFKGoepWajWxZ",
+      "filename": "TmGmgOxUnSVzbkstYHlA",
+      "title": "jKqaFazkeTxOLgNLqrBW",
+      "snippet": "zumDoPejajlHFMkmpnYR"
     },
-    "HfMVH": {
-      "text": "jHJpneqKfZotfRuPwLyK"
+    "7koS6": {
+      "text": "TcUgBKBdXpRMRTpNtAPr"
     },
-    "9rMXU": {
-      "text": "xxCuKxyJeUffebQbIZoG"
+    "G9mbQ": {
+      "text": "KxarWpRZbXujVhuxayNZ"
     },
-    "2DzaE": {
-      "text": "kFVuCHgNOxyQMXjJwaDg"
+    "7VTWT": {
+      "text": "rMutQwmZVhELhRXOamTS"
     },
-    "JjRwh": {
+    "jH7wc": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "aegbIGcHWwdcHgnjwbbl",
-      "mime_type": "NTerKsBWsessdJpeRZGb",
-      "filename": "aAPaIliQsAJLysFkImYE",
-      "title": "eRUITaUcJKbXqRYpdOkA",
-      "snippet": "YWTrZffTadiNArOHgibe"
+      "public_url": "xYEKZJpHjKNNRwGRyote",
+      "mime_type": "RfqucAwuxLFjriXKBOIa",
+      "filename": "XZGXlTedrAOrgyDoUmGx",
+      "title": "zFguvjTPGbOzfxvcQAVv",
+      "snippet": "hdnyOKiUhHNcjmPIHBLk"
     },
-    "dHaGF": {
+    "bE3HQ": {
       "items": [
         {
           "text_and_images": {
@@ -3730,113 +3802,113 @@
         }
       ]
     },
-    "RZfML": {
-      "revenue": -91059228.4940527,
-      "growth_rate": 2400785.46877357,
-      "churned_accounts": 3542,
-      "pipeline_value": 3956.83568711044,
+    "TrgMe": {
+      "revenue": 404114060782.54,
+      "growth_rate": 8.95175628429675,
+      "churned_accounts": 6561,
+      "pipeline_value": -3613231329.79852,
       "top_deals": [
-        "FbMoqqRyWRDAYIkHUETP"
+        "iQdKsuxvbstWhtnNwFOH"
       ]
     },
-    "WrRxU": {
-      "answer": "dYWrTYRfCTbzjYCPbRCk",
+    "5rPKq": {
+      "answer": "XpgdnaclokteTaQYFVgn",
       "sources": [
         {
           "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-          "public_url": "ZqouhaIqifCyNhffvEGp",
-          "mime_type": "FcoShgDlIfiStIoBDxkf",
-          "filename": "umKxaCCvFhbTKcbFPgfj",
-          "title": "IrlyimjkguizGQimRwSX",
-          "snippet": "vavSFZQwOZcGXmRRnULz"
+          "public_url": "wmEtIZOiuNKMEPtXTOmt",
+          "mime_type": "JxUUMWPqkkzOeJIPiSbs",
+          "filename": "GbRIwpYQpYQQYIlVFMLQ",
+          "title": "BjJKPJBBFPHLnCTlqElc",
+          "snippet": "ZqCcRGvyKvLWYLaOEzoR"
         },
         {
           "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-          "public_url": "JkFeBpRsqRmpZhNBnceK",
-          "mime_type": "JtyvmLnDVUXQeEcyjpCD",
-          "filename": "NGVaCSfkYvnPVIcEbMpI",
-          "title": "xeanpCCjQeMBEuOjpNMv",
-          "snippet": "SICSnsCVloRfrggIwlgJ"
+          "public_url": "oRnaxwEmSBEuuQxWxGOj",
+          "mime_type": "PmNpTxFoyaxGdqSyNVFx",
+          "filename": "WIpRfxAObNsfJGAuSGXW",
+          "title": "guIOgBNYYXMpZBjBwIaN",
+          "snippet": "dgmaGDjknGiainYcpRPV"
         },
         {
           "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-          "public_url": "MakvIizgPLmWqXBSpfaj",
-          "mime_type": "UNpsdLRvLGBKCWIVMxJc",
-          "filename": "awQMlgGxVsvENpzflyrD",
-          "title": "eEYQDXRJQuwNPSTvqSxq",
-          "snippet": "jXknXaaxyKWzvlgYxEyP"
+          "public_url": "kzRthqEwQKJDzSYcGAXc",
+          "mime_type": "sAwNJDFuDWTzfoqNwPdN",
+          "filename": "PIbVuDkvtayuZsbXPuzh",
+          "title": "fVRfwvHnqAOEBRcSeqlo",
+          "snippet": "AmZuVHpKlCUnFtlJcirb"
         }
       ]
     },
-    "Dtb9b": {
-      "title": "sLFDodjTDSjCncxoLEyp",
-      "takeaway": "HQgmPEWkrCyanUlTAswh",
+    "2cbyM": {
+      "title": "GRVwLQScAbpBVUcHFpEh",
+      "takeaway": "jCfcwWwIxaaFSJEurXKc",
       "bullets": [
-        "wZOwgsIYTttQKRmjffuD"
+        "MEdXWYvDDIXmMDxKVCsd"
       ],
       "sources": [
-        "mljNwVCxptfAjFSaeaJJ"
+        "dwHYSzByuUjKFinNzbMI"
       ]
     },
-    "54Khf": {
-      "title": "QougqAVQDDNdBxQsjejX",
-      "takeaway": "tfyflaQPmMiYNyZgfcqT",
+    "7aYie": {
+      "title": "hipnxBrywHpSFbDRoGJp",
+      "takeaway": "WdhgWpKuVecKSakSLrTI",
       "bullets": [
-        "LpognmvcSvinkIMcPdWa"
+        "TvEZWEqmllKkBbJHCEeh"
       ],
       "sources": [
-        "kgBeJAhlBQvbOTcQzdIO"
+        "svrsdiJhTCSbMzPjXMwL"
       ]
     },
-    "GC65Q": {
-      "title": "iudkpdsubqwtxqitjxKL",
-      "takeaway": "draNfZdFbFHFcbdcxJEt",
+    "FtReH": {
+      "title": "UMqrgcFXysVNQACltElK",
+      "takeaway": "rGWyBEhRNFQmcDMJdMyd",
       "bullets": [
-        "BLmIFaQrqQVehljtbeEi"
+        "zEkhsxcOTuKRGbrMAXSj"
       ],
       "sources": [
-        "QirHQsaNMgwMnqERzPpA"
+        "oLwZfmWqqejosJpBZxoG"
       ]
     },
-    "Bqfda": {
+    "ZqVkK": {
       "revenue_section": {
-        "title": "sLFDodjTDSjCncxoLEyp",
-        "takeaway": "HQgmPEWkrCyanUlTAswh",
+        "title": "GRVwLQScAbpBVUcHFpEh",
+        "takeaway": "jCfcwWwIxaaFSJEurXKc",
         "bullets": [
-          "wZOwgsIYTttQKRmjffuD"
+          "MEdXWYvDDIXmMDxKVCsd"
         ],
         "sources": [
-          "mljNwVCxptfAjFSaeaJJ"
+          "dwHYSzByuUjKFinNzbMI"
         ]
       },
       "churn_section": {
-        "title": "QougqAVQDDNdBxQsjejX",
-        "takeaway": "tfyflaQPmMiYNyZgfcqT",
+        "title": "hipnxBrywHpSFbDRoGJp",
+        "takeaway": "WdhgWpKuVecKSakSLrTI",
         "bullets": [
-          "LpognmvcSvinkIMcPdWa"
+          "TvEZWEqmllKkBbJHCEeh"
         ],
         "sources": [
-          "kgBeJAhlBQvbOTcQzdIO"
+          "svrsdiJhTCSbMzPjXMwL"
         ]
       },
       "outlook_section": {
-        "title": "iudkpdsubqwtxqitjxKL",
-        "takeaway": "draNfZdFbFHFcbdcxJEt",
+        "title": "UMqrgcFXysVNQACltElK",
+        "takeaway": "rGWyBEhRNFQmcDMJdMyd",
         "bullets": [
-          "BLmIFaQrqQVehljtbeEi"
+          "zEkhsxcOTuKRGbrMAXSj"
         ],
         "sources": [
-          "QirHQsaNMgwMnqERzPpA"
+          "oLwZfmWqqejosJpBZxoG"
         ]
       }
     },
-    "HJo6e": {
-      "headline": "KmGQVIvZVQTxvLTcucsS",
+    "Cx2Jd": {
+      "headline": "NmkatvKqUZrxSOKaxQHS",
       "health": "behind",
-      "attainment": -38.8567330188457,
-      "executive_summary": "toyvokrCKmdZlmqZREPE"
+      "attainment": 3310367602.96569,
+      "executive_summary": "hZCBCgWYyOBBgJRVmvmQ"
     },
-    "hsto6": {
+    "eYCx2": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
       "public_url": null,
       "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -3844,7 +3916,7 @@
       "title": null,
       "snippet": null
     },
-    "hekR2": {
+    "Mn7v8": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
       "public_url": null,
       "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",

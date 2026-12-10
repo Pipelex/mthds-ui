@@ -19,8 +19,8 @@
 </div>
 
 <script type="application/json" id="pipelex-graphspec">{
-  "graph_id": "f75a9b7c-9447-4696-8eea-ce0acf34b328",
-  "created_at": "2026-12-09T21:15:41.036113Z",
+  "graph_id": "6606f73e-0ec5-49a4-babd-58b042ced6b6",
+  "created_at": "2026-12-10T04:57:03.430385Z",
   "pipeline_ref": {
     "domain": "nda_redline",
     "main_pipe": "redline_nda",
@@ -28,37 +28,38 @@
   },
   "nodes": [
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
       "path": "nda_redline.redline_nda",
       "kind": "controller",
       "pipe_code": "redline_nda",
       "pipe_type": "PipeSequence",
       "description": "Reads the NDA and the playbook, reviews each clause, decides, and lays the redline out",
       "activity": "Redlining the NDA",
+      "action": "Redline the NDA",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.036113Z",
-        "ended_at": "2026-12-09T21:15:41.072060Z",
-        "duration": 0.035947
+        "started_at": "2026-12-10T04:57:03.430385Z",
+        "ended_at": "2026-12-10T04:57:03.476691Z",
+        "duration": 0.046306
       },
       "io": {
         "inputs": [
           {
             "name": "nda",
             "concept": "Nda",
-            "content_type": "ZpyyyIxkBCfrIPGOnqKM",
+            "content_type": "xrYkNaMOqdsSufNNtZHL",
             "preview": null,
             "size": null,
-            "digest": "DWKfk",
+            "digest": "WhyJw",
             "data": {
               "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-              "public_url": "djjiDuDbjmHJOIwtfyIz",
-              "mime_type": "ZpyyyIxkBCfrIPGOnqKM",
-              "filename": "qKgwfAZpiTjzhwDJqwzL",
-              "title": "MPKYgUyLchcPGtJbKlJB",
-              "snippet": "rYMdwKYUSPwdiMpwpLYY"
+              "public_url": "TUbDPAbfpVLNYwRWuetH",
+              "mime_type": "xrYkNaMOqdsSufNNtZHL",
+              "filename": "ehxOKnnIMEnlHMtGFbtI",
+              "title": "AAwYvUsuGqLqQWLWpQuz",
+              "snippet": "rBwuSOOYxSLcpPhUOXbS"
             },
             "multiplicity": null,
             "extra": {}
@@ -66,17 +67,17 @@
           {
             "name": "playbook",
             "concept": "Playbook",
-            "content_type": "iidwczfWPvYaWBjEFuNS",
+            "content_type": "SwXphHiZgPWSDSYdETBs",
             "preview": null,
             "size": null,
-            "digest": "G3hX8",
+            "digest": "k6TwC",
             "data": {
               "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-              "public_url": "jcRrtJjawWFnovrArRrf",
-              "mime_type": "iidwczfWPvYaWBjEFuNS",
-              "filename": "AklAQzPewkxRtFNruhlg",
-              "title": "USgRiFeYKHVYVlKQuPvF",
-              "snippet": "fsLGFQeoDEXnKEBmRKLg"
+              "public_url": "NtRhNEpTUjYdRQAEbvuQ",
+              "mime_type": "SwXphHiZgPWSDSYdETBs",
+              "filename": "KkkCePSAqTdndSLPxQJy",
+              "title": "tVLciXIwWgUWSCKhphoq",
+              "snippet": "qdeCOOtIPfAaRSXBnwQZ"
             },
             "multiplicity": null,
             "extra": {}
@@ -87,9 +88,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hTkfM",
+            "digest": "jA7pz",
             "data": {
-              "text": "jgZoPTwtLgHuxjvOGJPw"
+              "text": "qDcIBHIOEFmsfJPEfSmf"
             },
             "multiplicity": null,
             "extra": {}
@@ -100,9 +101,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Jrq2n",
+            "digest": "5tkdP",
             "data": {
-              "number": 615203861871.293
+              "number": 480428311.168971
             },
             "multiplicity": null,
             "extra": {}
@@ -113,9 +114,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WzyiD",
+            "digest": "Gbrun",
             "data": {
-              "text": "TFXWGLCZCuYACUuCTDiY"
+              "text": "tJndeQPAvaVtKSRGrSvm"
             },
             "multiplicity": null,
             "extra": {}
@@ -128,7 +129,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "preview": null,
             "size": null,
-            "digest": "TKdsL",
+            "digest": "Ax4iA",
             "data": {
               "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
               "public_url": null,
@@ -178,30 +179,31 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_1",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_1",
       "path": "nda_redline.redline_nda/step_1",
       "kind": "operator",
       "pipe_code": "read_nda",
       "pipe_type": "PipeExtract",
       "description": "Reads the pages of the NDA",
       "activity": "Reading the NDA",
+      "action": "Read the NDA",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.037936Z",
-        "ended_at": "2026-12-09T21:15:41.039859Z",
-        "duration": 0.001923
+        "started_at": "2026-12-10T04:57:03.432657Z",
+        "ended_at": "2026-12-10T04:57:03.434928Z",
+        "duration": 0.002271
       },
       "io": {
         "inputs": [
           {
             "name": "nda",
             "concept": "Nda",
-            "content_type": "ZpyyyIxkBCfrIPGOnqKM",
+            "content_type": "xrYkNaMOqdsSufNNtZHL",
             "preview": null,
             "size": null,
-            "digest": "DWKfk",
+            "digest": "WhyJw",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -214,7 +216,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "FFBMC",
+            "digest": "jCN4s",
             "data": {
               "items": [
                 {
@@ -294,30 +296,31 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_2",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_2",
       "path": "nda_redline.redline_nda/step_2",
       "kind": "operator",
       "pipe_code": "read_playbook",
       "pipe_type": "PipeExtract",
       "description": "Reads the pages of the playbook",
       "activity": "Reading the playbook",
+      "action": "Read the playbook",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.039984Z",
-        "ended_at": "2026-12-09T21:15:41.041786Z",
-        "duration": 0.001802
+        "started_at": "2026-12-10T04:57:03.435107Z",
+        "ended_at": "2026-12-10T04:57:03.437104Z",
+        "duration": 0.001997
       },
       "io": {
         "inputs": [
           {
             "name": "playbook",
             "concept": "Playbook",
-            "content_type": "iidwczfWPvYaWBjEFuNS",
+            "content_type": "SwXphHiZgPWSDSYdETBs",
             "preview": null,
             "size": null,
-            "digest": "G3hX8",
+            "digest": "k6TwC",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -330,7 +333,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "k6KM9",
+            "digest": "gifsD",
             "data": {
               "items": [
                 {
@@ -410,20 +413,21 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_3",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_3",
       "path": "nda_redline.redline_nda/step_3",
       "kind": "operator",
       "pipe_code": "compose_brief",
       "pipe_type": "PipeCompose",
       "description": "Puts the deal's facts and the reviewer's request into one brief",
       "activity": "Putting the brief together",
+      "action": "Put the brief together",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.042206Z",
-        "ended_at": "2026-12-09T21:15:41.044271Z",
-        "duration": 0.002065
+        "started_at": "2026-12-10T04:57:03.437606Z",
+        "ended_at": "2026-12-10T04:57:03.440131Z",
+        "duration": 0.002525
       },
       "io": {
         "inputs": [
@@ -433,7 +437,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hTkfM",
+            "digest": "jA7pz",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -444,7 +448,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Jrq2n",
+            "digest": "5tkdP",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -455,7 +459,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WzyiD",
+            "digest": "Gbrun",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -468,9 +472,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Zg7EP",
+            "digest": "ELznu",
             "data": {
-              "text": "Counterparty: jgZoPTwtLgHuxjvOGJPw\nDeal value: 615203861871.293 euros\nReviewer's request: TFXWGLCZCuYACUuCTDiY"
+              "text": "Counterparty: qDcIBHIOEFmsfJPEfSmf\nDeal value: 480428311.168971 euros\nReviewer's request: tJndeQPAvaVtKSRGrSvm"
             },
             "multiplicity": null,
             "extra": {}
@@ -501,24 +505,25 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "Counterparty: jgZoPTwtLgHuxjvOGJPw\nDeal value: 615203861871.293 euros\nReviewer's request: TFXWGLCZCuYACUuCTDiY"
+        "rendered_text": "Counterparty: qDcIBHIOEFmsfJPEfSmf\nDeal value: 480428311.168971 euros\nReviewer's request: tJndeQPAvaVtKSRGrSvm"
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_4",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_4",
       "path": "nda_redline.redline_nda/step_4",
       "kind": "operator",
       "pipe_code": "split_clauses",
       "pipe_type": "PipeLLM",
       "description": "Splits the NDA into its clauses, keeping each one's wording",
       "activity": "Finding the clauses",
+      "action": "Find the clauses",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.044491Z",
-        "ended_at": "2026-12-09T21:15:41.048231Z",
-        "duration": 0.00374
+        "started_at": "2026-12-10T04:57:03.440399Z",
+        "ended_at": "2026-12-10T04:57:03.445022Z",
+        "duration": 0.004623
       },
       "io": {
         "inputs": [
@@ -528,7 +533,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "FFBMC",
+            "digest": "jCN4s",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -541,23 +546,23 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCHPR",
+            "digest": "evQMg",
             "data": {
               "items": [
                 {
-                  "number": "ZalzkKoQWnyaPhhXZLpK",
-                  "heading": "SxIWPBJAkSOMykqDZmhi",
-                  "wording": "GeelUZpYKlfpYhVGyCpO"
+                  "number": "vnxVwXVGPLkPWpjNEZFi",
+                  "heading": "CfgkIONhRYMjiMlQPUFJ",
+                  "wording": "CsfPYIDRkUXajdNBSvax"
                 },
                 {
-                  "number": "KrQqIFLqeOcBxWBuJUxp",
-                  "heading": "SDtSgFgHEkVZBhQKMIyt",
-                  "wording": "klkejmfMSarTDZYXmoFL"
+                  "number": "RYNTNGPopevMSsFsudbw",
+                  "heading": "kMOVhOIeTUPCuwKyqoFC",
+                  "wording": "VPiWZIjBQmNkeykZffzo"
                 },
                 {
-                  "number": "adYVcaXgEoPEJWXTAngX",
-                  "heading": "ormFmnWBlKpUqkVtsuVX",
-                  "wording": "UhvGAHsEHDkdTqaXqsYR"
+                  "number": "oNJvkYkdhSdEacHhSxes",
+                  "heading": "QZNAtJJFrCtzPYNICugV",
+                  "wording": "xwmXtICVivMreNgFzUVg"
                 }
               ]
             },
@@ -616,7 +621,7 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
       "path": "nda_redline.redline_nda/step_5",
       "kind": "controller",
       "pipe_code": "review_clause_batch",
@@ -627,9 +632,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.048368Z",
-        "ended_at": "2026-12-09T21:15:41.064042Z",
-        "duration": 0.015674
+        "started_at": "2026-12-10T04:57:03.445195Z",
+        "ended_at": "2026-12-10T04:57:03.465151Z",
+        "duration": 0.019956
       },
       "io": {
         "inputs": [
@@ -639,7 +644,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCHPR",
+            "digest": "evQMg",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -652,29 +657,29 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "58j6Y",
+            "digest": "ZiuTE",
             "data": {
               "items": [
                 {
-                  "heading": "tNTVthsPoMYEEUWCjylP",
-                  "risk": "acceptable",
-                  "quote": "fZhOLXZhaqcRzykNrcox",
-                  "playbook_position": "txZacGTiSzgEWddHXqZH",
-                  "proposed_wording": "xCaVYQqjXKOcqkrvmnQy"
-                },
-                {
-                  "heading": "yraehkvyWaYuuOtlbGCx",
-                  "risk": "unacceptable",
-                  "quote": "nQpPxhDaIfdmyTrzCEJt",
-                  "playbook_position": "cWXfbamZgYJnoPfldOOj",
-                  "proposed_wording": "nVKdxAUYSthJOsACoPoL"
-                },
-                {
-                  "heading": "LyrXSGKcuWcAgYOoWnpW",
+                  "heading": "ozVFXEArNYzjWyOhFmjG",
                   "risk": "negotiable",
-                  "quote": "wtWdXnthBkyjsikTwfdz",
-                  "playbook_position": "zDRXBhWrnZgdVxfmuFPG",
-                  "proposed_wording": "BWdzANWUbGPKMglkQCCn"
+                  "quote": "KDfrrwxqujMtblPeOofW",
+                  "playbook_position": "fDPTvBWkfAESGLDNluTS",
+                  "proposed_wording": "vOzHXgbzTELqdyrUqTxi"
+                },
+                {
+                  "heading": "uINRMYAzZuYtOCSKDWIx",
+                  "risk": "negotiable",
+                  "quote": "WfOVYHCENfGPcHzxoMgj",
+                  "playbook_position": "pBdFHWCQQJMApbTbmfcJ",
+                  "proposed_wording": "GNMzASqVkklnppQPVWYD"
+                },
+                {
+                  "heading": "TnggeTQpArlBXzQMzJFG",
+                  "risk": "negotiable",
+                  "quote": "rVDZFUkSPNKvvdNBhwhb",
+                  "playbook_position": "KLNRuBZPOoaFZufqJCzm",
+                  "proposed_wording": "AQSgQHxqnuEeyZmBWmYj"
                 }
               ]
             },
@@ -720,20 +725,21 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_6",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_6",
       "path": "nda_redline.redline_nda/step_5/item_1",
       "kind": "operator",
       "pipe_code": "review_clause",
       "pipe_type": "PipeLLM",
       "description": "Compares one clause with the playbook's position and proposes better wording when it strays",
       "activity": "Checking a clause against the playbook",
+      "action": "Check a clause against the playbook",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.049882Z",
-        "ended_at": "2026-12-09T21:15:41.062886Z",
-        "duration": 0.013004
+        "started_at": "2026-12-10T04:57:03.446922Z",
+        "ended_at": "2026-12-10T04:57:03.463499Z",
+        "duration": 0.016577
       },
       "io": {
         "inputs": [
@@ -743,11 +749,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCHPR-branch-0",
+            "digest": "evQMg-branch-0",
             "data": {
-              "number": "ZalzkKoQWnyaPhhXZLpK",
-              "heading": "SxIWPBJAkSOMykqDZmhi",
-              "wording": "GeelUZpYKlfpYhVGyCpO"
+              "number": "vnxVwXVGPLkPWpjNEZFi",
+              "heading": "CfgkIONhRYMjiMlQPUFJ",
+              "wording": "CsfPYIDRkUXajdNBSvax"
             },
             "multiplicity": null,
             "extra": {}
@@ -758,7 +764,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "k6KM9",
+            "digest": "gifsD",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -769,7 +775,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Zg7EP",
+            "digest": "ELznu",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -782,13 +788,13 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "iZFnB-branch-0",
+            "digest": "XaKcB-branch-0",
             "data": {
-              "heading": "tNTVthsPoMYEEUWCjylP",
-              "risk": "acceptable",
-              "quote": "fZhOLXZhaqcRzykNrcox",
-              "playbook_position": "txZacGTiSzgEWddHXqZH",
-              "proposed_wording": "xCaVYQqjXKOcqkrvmnQy"
+              "heading": "ozVFXEArNYzjWyOhFmjG",
+              "risk": "negotiable",
+              "quote": "KDfrrwxqujMtblPeOofW",
+              "playbook_position": "fDPTvBWkfAESGLDNluTS",
+              "proposed_wording": "vOzHXgbzTELqdyrUqTxi"
             },
             "multiplicity": null,
             "extra": {}
@@ -840,25 +846,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Compare this clause with the playbook. Say how far it strays, quote the words that cause the risk,\nand propose wording the company could sign.\n\n\u003cbrief>\nCounterparty: jgZoPTwtLgHuxjvOGJPw\nDeal value: 615203861871.293 euros\nReviewer's request: TFXWGLCZCuYACUuCTDiY\n\u003c/brief>\n\nThe clause:\n\u003cclause>\n# number: ZalzkKoQWnyaPhhXZLpK\n\n# heading: SxIWPBJAkSOMykqDZmhi\n\n# wording: GeelUZpYKlfpYhVGyCpO\n\u003c/clause>\n\nThe playbook:\n\u003cplaybook_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/playbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__ClauseFinding(StructuredContent):\n    \"\"\"How one clause compares with the playbook, and the wording to propose instead\"\"\"\n    heading: str  # The clause's heading\n    risk: Literal[\n        \"acceptable\",\n        \"negotiable\",\n        \"unacceptable\",\n    ]  # How far the clause strays from the playbook\n    quote: str | None = None  # The words of the clause that cause the risk\n    playbook_position: str | None = None  # What the playbook says about this kind of clause\n    proposed_wording: str | None = None  # The wording to propose instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Compare this clause with the playbook. Say how far it strays, quote the words that cause the risk,\nand propose wording the company could sign.\n\n\u003cbrief>\nCounterparty: qDcIBHIOEFmsfJPEfSmf\nDeal value: 480428311.168971 euros\nReviewer's request: tJndeQPAvaVtKSRGrSvm\n\u003c/brief>\n\nThe clause:\n\u003cclause>\n# number: vnxVwXVGPLkPWpjNEZFi\n\n# heading: CfgkIONhRYMjiMlQPUFJ\n\n# wording: CsfPYIDRkUXajdNBSvax\n\u003c/clause>\n\nThe playbook:\n\u003cplaybook_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/playbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__ClauseFinding(StructuredContent):\n    \"\"\"How one clause compares with the playbook, and the wording to propose instead\"\"\"\n    heading: str  # The clause's heading\n    risk: Literal[\n        \"acceptable\",\n        \"negotiable\",\n        \"unacceptable\",\n    ]  # How far the clause strays from the playbook\n    quote: str | None = None  # The words of the clause that cause the risk\n    playbook_position: str | None = None  # What the playbook says about this kind of clause\n    proposed_wording: str | None = None  # The wording to propose instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_7",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_7",
       "path": "nda_redline.redline_nda/step_5/item_2",
       "kind": "operator",
       "pipe_code": "review_clause",
       "pipe_type": "PipeLLM",
       "description": "Compares one clause with the playbook's position and proposes better wording when it strays",
       "activity": "Checking a clause against the playbook",
+      "action": "Check a clause against the playbook",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.053933Z",
-        "ended_at": "2026-12-09T21:15:41.063239Z",
-        "duration": 0.009306
+        "started_at": "2026-12-10T04:57:03.451708Z",
+        "ended_at": "2026-12-10T04:57:03.463966Z",
+        "duration": 0.012258
       },
       "io": {
         "inputs": [
@@ -868,11 +875,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCHPR-branch-1",
+            "digest": "evQMg-branch-1",
             "data": {
-              "number": "KrQqIFLqeOcBxWBuJUxp",
-              "heading": "SDtSgFgHEkVZBhQKMIyt",
-              "wording": "klkejmfMSarTDZYXmoFL"
+              "number": "RYNTNGPopevMSsFsudbw",
+              "heading": "kMOVhOIeTUPCuwKyqoFC",
+              "wording": "VPiWZIjBQmNkeykZffzo"
             },
             "multiplicity": null,
             "extra": {}
@@ -883,7 +890,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "k6KM9",
+            "digest": "gifsD",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -894,7 +901,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Zg7EP",
+            "digest": "ELznu",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -907,13 +914,13 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "iZFnB-branch-1",
+            "digest": "XaKcB-branch-1",
             "data": {
-              "heading": "yraehkvyWaYuuOtlbGCx",
-              "risk": "unacceptable",
-              "quote": "nQpPxhDaIfdmyTrzCEJt",
-              "playbook_position": "cWXfbamZgYJnoPfldOOj",
-              "proposed_wording": "nVKdxAUYSthJOsACoPoL"
+              "heading": "uINRMYAzZuYtOCSKDWIx",
+              "risk": "negotiable",
+              "quote": "WfOVYHCENfGPcHzxoMgj",
+              "playbook_position": "pBdFHWCQQJMApbTbmfcJ",
+              "proposed_wording": "GNMzASqVkklnppQPVWYD"
             },
             "multiplicity": null,
             "extra": {}
@@ -965,25 +972,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Compare this clause with the playbook. Say how far it strays, quote the words that cause the risk,\nand propose wording the company could sign.\n\n\u003cbrief>\nCounterparty: jgZoPTwtLgHuxjvOGJPw\nDeal value: 615203861871.293 euros\nReviewer's request: TFXWGLCZCuYACUuCTDiY\n\u003c/brief>\n\nThe clause:\n\u003cclause>\n# number: KrQqIFLqeOcBxWBuJUxp\n\n# heading: SDtSgFgHEkVZBhQKMIyt\n\n# wording: klkejmfMSarTDZYXmoFL\n\u003c/clause>\n\nThe playbook:\n\u003cplaybook_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/playbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__ClauseFinding(StructuredContent):\n    \"\"\"How one clause compares with the playbook, and the wording to propose instead\"\"\"\n    heading: str  # The clause's heading\n    risk: Literal[\n        \"acceptable\",\n        \"negotiable\",\n        \"unacceptable\",\n    ]  # How far the clause strays from the playbook\n    quote: str | None = None  # The words of the clause that cause the risk\n    playbook_position: str | None = None  # What the playbook says about this kind of clause\n    proposed_wording: str | None = None  # The wording to propose instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Compare this clause with the playbook. Say how far it strays, quote the words that cause the risk,\nand propose wording the company could sign.\n\n\u003cbrief>\nCounterparty: qDcIBHIOEFmsfJPEfSmf\nDeal value: 480428311.168971 euros\nReviewer's request: tJndeQPAvaVtKSRGrSvm\n\u003c/brief>\n\nThe clause:\n\u003cclause>\n# number: RYNTNGPopevMSsFsudbw\n\n# heading: kMOVhOIeTUPCuwKyqoFC\n\n# wording: VPiWZIjBQmNkeykZffzo\n\u003c/clause>\n\nThe playbook:\n\u003cplaybook_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/playbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__ClauseFinding(StructuredContent):\n    \"\"\"How one clause compares with the playbook, and the wording to propose instead\"\"\"\n    heading: str  # The clause's heading\n    risk: Literal[\n        \"acceptable\",\n        \"negotiable\",\n        \"unacceptable\",\n    ]  # How far the clause strays from the playbook\n    quote: str | None = None  # The words of the clause that cause the risk\n    playbook_position: str | None = None  # What the playbook says about this kind of clause\n    proposed_wording: str | None = None  # The wording to propose instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_8",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_8",
       "path": "nda_redline.redline_nda/step_5/item_3",
       "kind": "operator",
       "pipe_code": "review_clause",
       "pipe_type": "PipeLLM",
       "description": "Compares one clause with the playbook's position and proposes better wording when it strays",
       "activity": "Checking a clause against the playbook",
+      "action": "Check a clause against the playbook",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.057886Z",
-        "ended_at": "2026-12-09T21:15:41.063614Z",
-        "duration": 0.005728
+        "started_at": "2026-12-10T04:57:03.456781Z",
+        "ended_at": "2026-12-10T04:57:03.464600Z",
+        "duration": 0.007819
       },
       "io": {
         "inputs": [
@@ -993,11 +1001,11 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "nCHPR-branch-2",
+            "digest": "evQMg-branch-2",
             "data": {
-              "number": "adYVcaXgEoPEJWXTAngX",
-              "heading": "ormFmnWBlKpUqkVtsuVX",
-              "wording": "UhvGAHsEHDkdTqaXqsYR"
+              "number": "oNJvkYkdhSdEacHhSxes",
+              "heading": "QZNAtJJFrCtzPYNICugV",
+              "wording": "xwmXtICVivMreNgFzUVg"
             },
             "multiplicity": null,
             "extra": {}
@@ -1008,7 +1016,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "k6KM9",
+            "digest": "gifsD",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -1019,7 +1027,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Zg7EP",
+            "digest": "ELznu",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1032,13 +1040,13 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "iZFnB-branch-2",
+            "digest": "XaKcB-branch-2",
             "data": {
-              "heading": "LyrXSGKcuWcAgYOoWnpW",
+              "heading": "TnggeTQpArlBXzQMzJFG",
               "risk": "negotiable",
-              "quote": "wtWdXnthBkyjsikTwfdz",
-              "playbook_position": "zDRXBhWrnZgdVxfmuFPG",
-              "proposed_wording": "BWdzANWUbGPKMglkQCCn"
+              "quote": "rVDZFUkSPNKvvdNBhwhb",
+              "playbook_position": "KLNRuBZPOoaFZufqJCzm",
+              "proposed_wording": "AQSgQHxqnuEeyZmBWmYj"
             },
             "multiplicity": null,
             "extra": {}
@@ -1090,25 +1098,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Compare this clause with the playbook. Say how far it strays, quote the words that cause the risk,\nand propose wording the company could sign.\n\n\u003cbrief>\nCounterparty: jgZoPTwtLgHuxjvOGJPw\nDeal value: 615203861871.293 euros\nReviewer's request: TFXWGLCZCuYACUuCTDiY\n\u003c/brief>\n\nThe clause:\n\u003cclause>\n# number: adYVcaXgEoPEJWXTAngX\n\n# heading: ormFmnWBlKpUqkVtsuVX\n\n# wording: UhvGAHsEHDkdTqaXqsYR\n\u003c/clause>\n\nThe playbook:\n\u003cplaybook_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/playbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__ClauseFinding(StructuredContent):\n    \"\"\"How one clause compares with the playbook, and the wording to propose instead\"\"\"\n    heading: str  # The clause's heading\n    risk: Literal[\n        \"acceptable\",\n        \"negotiable\",\n        \"unacceptable\",\n    ]  # How far the clause strays from the playbook\n    quote: str | None = None  # The words of the clause that cause the risk\n    playbook_position: str | None = None  # What the playbook says about this kind of clause\n    proposed_wording: str | None = None  # The wording to propose instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Compare this clause with the playbook. Say how far it strays, quote the words that cause the risk,\nand propose wording the company could sign.\n\n\u003cbrief>\nCounterparty: qDcIBHIOEFmsfJPEfSmf\nDeal value: 480428311.168971 euros\nReviewer's request: tJndeQPAvaVtKSRGrSvm\n\u003c/brief>\n\nThe clause:\n\u003cclause>\n# number: oNJvkYkdhSdEacHhSxes\n\n# heading: QZNAtJJFrCtzPYNICugV\n\n# wording: xwmXtICVivMreNgFzUVg\n\u003c/clause>\n\nThe playbook:\n\u003cplaybook_pages>\n\n \u2022 item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n \u2022 item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n\u003c/playbook_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__ClauseFinding(StructuredContent):\n    \"\"\"How one clause compares with the playbook, and the wording to propose instead\"\"\"\n    heading: str  # The clause's heading\n    risk: Literal[\n        \"acceptable\",\n        \"negotiable\",\n        \"unacceptable\",\n    ]  # How far the clause strays from the playbook\n    quote: str | None = None  # The words of the clause that cause the risk\n    playbook_position: str | None = None  # What the playbook says about this kind of clause\n    proposed_wording: str | None = None  # The wording to propose instead\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
       "path": "nda_redline.redline_nda/step_6",
       "kind": "operator",
       "pipe_code": "decide_on_nda",
       "pipe_type": "PipeLLM",
       "description": "Weighs every clause's finding and decides whether to sign",
       "activity": "Deciding whether to sign",
+      "action": "Decide whether to sign",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.064308Z",
-        "ended_at": "2026-12-09T21:15:41.067550Z",
-        "duration": 0.003242
+        "started_at": "2026-12-10T04:57:03.465572Z",
+        "ended_at": "2026-12-10T04:57:03.469981Z",
+        "duration": 0.004409
       },
       "io": {
         "inputs": [
@@ -1118,7 +1127,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "58j6Y",
+            "digest": "ZiuTE",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -1129,7 +1138,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "Zg7EP",
+            "digest": "ELznu",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1142,12 +1151,12 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NsSDV",
+            "digest": "oFG6G",
             "data": {
-              "headline": "xNCpyNehDzoqcJBplWpA",
+              "headline": "OBOmGWIoDbfXbaHCRmny",
               "decision": "refuse",
-              "risk_summary": "cSJStORFntSMlSavqENH",
-              "unacceptable_count": 3406
+              "risk_summary": "lgeuLFdWECSqXLBhCidR",
+              "unacceptable_count": 7149
             },
             "multiplicity": null,
             "extra": {}
@@ -1199,12 +1208,12 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Given these clause findings, decide whether to sign the NDA, negotiate, or refuse, and count the unacceptable clauses.\n\n\u003cbrief>\nCounterparty: jgZoPTwtLgHuxjvOGJPw\nDeal value: 615203861871.293 euros\nReviewer's request: TFXWGLCZCuYACUuCTDiY\n\u003c/brief>\n\n\u003cfindings>\n\n \u2022 item #1:\n\n# heading: tNTVthsPoMYEEUWCjylP\n\n# risk: acceptable\n\n# quote: fZhOLXZhaqcRzykNrcox\n\n# playbook_position: txZacGTiSzgEWddHXqZH\n\n# proposed_wording: xCaVYQqjXKOcqkrvmnQy\n\n \u2022 item #2:\n\n# heading: yraehkvyWaYuuOtlbGCx\n\n# risk: unacceptable\n\n# quote: nQpPxhDaIfdmyTrzCEJt\n\n# playbook_position: cWXfbamZgYJnoPfldOOj\n\n# proposed_wording: nVKdxAUYSthJOsACoPoL\n\n \u2022 item #3:\n\n# heading: LyrXSGKcuWcAgYOoWnpW\n\n# risk: negotiable\n\n# quote: wtWdXnthBkyjsikTwfdz\n\n# playbook_position: zDRXBhWrnZgdVxfmuFPG\n\n# proposed_wording: BWdzANWUbGPKMglkQCCn\n\n\u003c/findings>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__NdaReview(StructuredContent):\n    \"\"\"The verdict on the whole NDA\"\"\"\n    headline: str  # The review in a few words\n    decision: Literal[\n        \"sign\",\n        \"negotiate\",\n        \"refuse\",\n    ]  # Whether to sign\n    risk_summary: str  # The risks in two sentences\n    unacceptable_count: int  # How many clauses are unacceptable as written\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Given these clause findings, decide whether to sign the NDA, negotiate, or refuse, and count the unacceptable clauses.\n\n\u003cbrief>\nCounterparty: qDcIBHIOEFmsfJPEfSmf\nDeal value: 480428311.168971 euros\nReviewer's request: tJndeQPAvaVtKSRGrSvm\n\u003c/brief>\n\n\u003cfindings>\n\n \u2022 item #1:\n\n# heading: ozVFXEArNYzjWyOhFmjG\n\n# risk: negotiable\n\n# quote: KDfrrwxqujMtblPeOofW\n\n# playbook_position: fDPTvBWkfAESGLDNluTS\n\n# proposed_wording: vOzHXgbzTELqdyrUqTxi\n\n \u2022 item #2:\n\n# heading: uINRMYAzZuYtOCSKDWIx\n\n# risk: negotiable\n\n# quote: WfOVYHCENfGPcHzxoMgj\n\n# playbook_position: pBdFHWCQQJMApbTbmfcJ\n\n# proposed_wording: GNMzASqVkklnppQPVWYD\n\n \u2022 item #3:\n\n# heading: TnggeTQpArlBXzQMzJFG\n\n# risk: negotiable\n\n# quote: rVDZFUkSPNKvvdNBhwhb\n\n# playbook_position: KLNRuBZPOoaFZufqJCzm\n\n# proposed_wording: AQSgQHxqnuEeyZmBWmYj\n\n\u003c/findings>\n\n---\nThe instance we want to generate will be for the following class:\nclass nda_redline__NdaReview(StructuredContent):\n    \"\"\"The verdict on the whole NDA\"\"\"\n    headline: str  # The review in a few words\n    decision: Literal[\n        \"sign\",\n        \"negotiate\",\n        \"refuse\",\n    ]  # Whether to sign\n    risk_summary: str  # The risks in two sentences\n    unacceptable_count: int  # How many clauses are unacceptable as written\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_10",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_10",
       "path": null,
       "kind": "binding",
       "pipe_code": "review.headline",
@@ -1215,9 +1224,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.067627Z",
-        "ended_at": "2026-12-09T21:15:41.067752Z",
-        "duration": 0.000125
+        "started_at": "2026-12-10T04:57:03.470092Z",
+        "ended_at": "2026-12-10T04:57:03.470256Z",
+        "duration": 0.000164
       },
       "io": {
         "inputs": [
@@ -1227,7 +1236,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NsSDV",
+            "digest": "oFG6G",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1240,9 +1249,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "oCerE",
+            "digest": "TLfzU",
             "data": {
-              "text": "xNCpyNehDzoqcJBplWpA"
+              "text": "OBOmGWIoDbfXbaHCRmny"
             },
             "multiplicity": null,
             "extra": {}
@@ -1277,7 +1286,7 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_11",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_11",
       "path": null,
       "kind": "binding",
       "pipe_code": "review.decision",
@@ -1288,9 +1297,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.067783Z",
-        "ended_at": "2026-12-09T21:15:41.067885Z",
-        "duration": 0.000102
+        "started_at": "2026-12-10T04:57:03.470292Z",
+        "ended_at": "2026-12-10T04:57:03.470404Z",
+        "duration": 0.000112
       },
       "io": {
         "inputs": [
@@ -1300,7 +1309,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NsSDV",
+            "digest": "oFG6G",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1313,7 +1322,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JiLGW",
+            "digest": "QynSr",
             "data": {
               "text": "refuse"
             },
@@ -1350,20 +1359,21 @@
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_12",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_12",
       "path": "nda_redline.redline_nda/step_9",
       "kind": "operator",
       "pipe_code": "compose_cover_note",
       "pipe_type": "PipeCompose",
       "description": "Writes the one-paragraph note that goes on top of the redline",
       "activity": "Putting the cover note together",
+      "action": "Put the cover note together",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.068242Z",
-        "ended_at": "2026-12-09T21:15:41.069742Z",
-        "duration": 0.0015
+        "started_at": "2026-12-10T04:57:03.470836Z",
+        "ended_at": "2026-12-10T04:57:03.472660Z",
+        "duration": 0.001824
       },
       "io": {
         "inputs": [
@@ -1373,7 +1383,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "oCerE",
+            "digest": "TLfzU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1384,7 +1394,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "JiLGW",
+            "digest": "QynSr",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1395,7 +1405,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hTkfM",
+            "digest": "jA7pz",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1408,9 +1418,9 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YkWps",
+            "digest": "2SBB2",
             "data": {
-              "text": "To jgZoPTwtLgHuxjvOGJPw \u2014 xNCpyNehDzoqcJBplWpA. Our position: refuse. Our proposed wording follows, clause by clause."
+              "text": "To qDcIBHIOEFmsfJPEfSmf \u2014 OBOmGWIoDbfXbaHCRmny. Our position: refuse. Our proposed wording follows, clause by clause."
             },
             "multiplicity": null,
             "extra": {}
@@ -1441,24 +1451,25 @@
       },
       "execution_data": {
         "compose_mode": "template",
-        "rendered_text": "To jgZoPTwtLgHuxjvOGJPw \u2014 xNCpyNehDzoqcJBplWpA. Our position: refuse. Our proposed wording follows, clause by clause."
+        "rendered_text": "To qDcIBHIOEFmsfJPEfSmf \u2014 OBOmGWIoDbfXbaHCRmny. Our position: refuse. Our proposed wording follows, clause by clause."
       }
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_13",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_13",
       "path": "nda_redline.redline_nda/step_10",
       "kind": "operator",
       "pipe_code": "print_redline",
       "pipe_type": "PipeDocGen",
       "description": "Lays the cover note, the verdict and every clause's proposed wording out as a Word document",
       "activity": "Laying out the redline",
+      "action": "Lay out the redline",
       "domain_code": "nda_redline",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:41.069952Z",
-        "ended_at": "2026-12-09T21:15:41.071804Z",
-        "duration": 0.001852
+        "started_at": "2026-12-10T04:57:03.472952Z",
+        "ended_at": "2026-12-10T04:57:03.476381Z",
+        "duration": 0.003429
       },
       "io": {
         "inputs": [
@@ -1468,7 +1479,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "YkWps",
+            "digest": "2SBB2",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1479,7 +1490,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "NsSDV",
+            "digest": "oFG6G",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1490,7 +1501,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "58j6Y",
+            "digest": "ZiuTE",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -1503,7 +1514,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "preview": null,
             "size": null,
-            "digest": "TKdsL",
+            "digest": "Ax4iA",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1550,9 +1561,9 @@
   ],
   "edges": [
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_0",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_1",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_0",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1561,9 +1572,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_1",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_2",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_1",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1572,9 +1583,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_2",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_3",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_2",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1583,9 +1594,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_3",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_4",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_3",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1594,9 +1605,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_4",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_4",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1605,9 +1616,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_5",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_6",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_5",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1616,9 +1627,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_6",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_7",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_6",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1627,9 +1638,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_7",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_8",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_7",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1638,9 +1649,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_8",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_8",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1649,9 +1660,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_9",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_10",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_9",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1660,9 +1671,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_10",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_11",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_10",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1671,9 +1682,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_11",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_12",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_11",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1682,9 +1693,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:edge_12",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_0",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_13",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:edge_12",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_0",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_13",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1693,9 +1704,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_0",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_1",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_4",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_0",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_1",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_4",
       "kind": "data",
       "optional": false,
       "label": "nda_pages",
@@ -1704,9 +1715,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_1",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_4",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_1",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_4",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
       "kind": "data",
       "optional": false,
       "label": "clauses",
@@ -1715,9 +1726,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_2",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_2",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_6",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_2",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_2",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_6",
       "kind": "data",
       "optional": false,
       "label": "playbook_pages",
@@ -1726,9 +1737,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_3",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_3",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_6",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_3",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_3",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_6",
       "kind": "data",
       "optional": false,
       "label": "brief",
@@ -1737,9 +1748,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_4",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_2",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_7",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_4",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_2",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_7",
       "kind": "data",
       "optional": false,
       "label": "playbook_pages",
@@ -1748,9 +1759,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_5",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_3",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_7",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_5",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_3",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_7",
       "kind": "data",
       "optional": false,
       "label": "brief",
@@ -1759,9 +1770,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_6",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_2",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_8",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_6",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_2",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_8",
       "kind": "data",
       "optional": false,
       "label": "playbook_pages",
@@ -1770,9 +1781,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_7",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_3",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_8",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_7",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_3",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_8",
       "kind": "data",
       "optional": false,
       "label": "brief",
@@ -1781,9 +1792,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_8",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_8",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
       "kind": "data",
       "optional": false,
       "label": "findings",
@@ -1792,9 +1803,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_9",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_3",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_9",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_3",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
       "kind": "data",
       "optional": false,
       "label": "brief",
@@ -1803,9 +1814,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_10",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_10",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_10",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_10",
       "kind": "data",
       "optional": false,
       "label": "review",
@@ -1814,9 +1825,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_11",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_11",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_11",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_11",
       "kind": "data",
       "optional": false,
       "label": "review",
@@ -1825,9 +1836,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_12",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_10",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_12",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_12",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_10",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_12",
       "kind": "data",
       "optional": false,
       "label": "headline",
@@ -1836,9 +1847,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_13",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_11",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_12",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_13",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_11",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_12",
       "kind": "data",
       "optional": false,
       "label": "decision",
@@ -1847,9 +1858,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_14",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_12",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_13",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_14",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_12",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_13",
       "kind": "data",
       "optional": false,
       "label": "cover_note",
@@ -1858,9 +1869,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_15",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_9",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_13",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_15",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_9",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_13",
       "kind": "data",
       "optional": false,
       "label": "review",
@@ -1869,9 +1880,9 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_16",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_13",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_16",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_13",
       "kind": "data",
       "optional": false,
       "label": "findings",
@@ -1880,69 +1891,69 @@
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_17",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_6",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_17",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_6",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "nCHPR",
-      "target_stuff_digest": "nCHPR-branch-0",
+      "source_stuff_digest": "evQMg",
+      "target_stuff_digest": "evQMg-branch-0",
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_18",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_7",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_18",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_7",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "nCHPR",
-      "target_stuff_digest": "nCHPR-branch-1",
+      "source_stuff_digest": "evQMg",
+      "target_stuff_digest": "evQMg-branch-1",
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_19",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_8",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_19",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_8",
       "kind": "batch_item",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "nCHPR",
-      "target_stuff_digest": "nCHPR-branch-2",
+      "source_stuff_digest": "evQMg",
+      "target_stuff_digest": "evQMg-branch-2",
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_20",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_6",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_20",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_6",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "iZFnB-branch-0",
-      "target_stuff_digest": "58j6Y",
+      "source_stuff_digest": "XaKcB-branch-0",
+      "target_stuff_digest": "ZiuTE",
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_21",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_7",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_21",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_7",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "iZFnB-branch-1",
-      "target_stuff_digest": "58j6Y",
+      "source_stuff_digest": "XaKcB-branch-1",
+      "target_stuff_digest": "ZiuTE",
       "meta": {}
     },
     {
-      "id": "f75a9b7c-9447-4696-8eea-ce0acf34b328:asm_edge_22",
-      "source": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_8",
-      "target": "f75a9b7c-9447-4696-8eea-ce0acf34b328:node_5",
+      "id": "6606f73e-0ec5-49a4-babd-58b042ced6b6:asm_edge_22",
+      "source": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_8",
+      "target": "6606f73e-0ec5-49a4-babd-58b042ced6b6:node_5",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[2]",
-      "source_stuff_digest": "iZFnB-branch-2",
-      "target_stuff_digest": "58j6Y",
+      "source_stuff_digest": "XaKcB-branch-2",
+      "target_stuff_digest": "ZiuTE",
       "meta": {}
     }
   ],
@@ -2014,6 +2025,7 @@
       "domain_code": "nda_redline",
       "description": "Reads the NDA and the playbook, reviews each clause, decides, and lays the redline out",
       "activity": "Redlining the NDA",
+      "action": "Redline the NDA",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2031,7 +2043,11 @@
           "choice_values": null,
           "hints": {
             "role": "subject"
-          }
+          },
+          "file_formats": [
+            "docx",
+            "pdf"
+          ]
         },
         "counterparty": {
           "concept": {
@@ -2098,7 +2114,11 @@
           "choice_values": null,
           "hints": {
             "role": "reference"
-          }
+          },
+          "file_formats": [
+            "pdf",
+            "docx"
+          ]
         }
       },
       "output": {
@@ -2112,7 +2132,10 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx"
+        ]
       },
       "sequential_sub_pipes": [
         {
@@ -2186,6 +2209,7 @@
       "domain_code": "nda_redline",
       "description": "Reads the pages of the NDA",
       "activity": "Reading the NDA",
+      "action": "Read the NDA",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2200,7 +2224,11 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "docx",
+            "pdf"
+          ]
         }
       },
       "output": {
@@ -2233,6 +2261,7 @@
       "domain_code": "nda_redline",
       "description": "Reads the pages of the playbook",
       "activity": "Reading the playbook",
+      "action": "Read the playbook",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2247,7 +2276,11 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "pdf",
+            "docx"
+          ]
         }
       },
       "output": {
@@ -2280,6 +2313,7 @@
       "domain_code": "nda_redline",
       "description": "Puts the deal's facts and the reviewer's request into one brief",
       "activity": "Putting the brief together",
+      "action": "Put the brief together",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2350,6 +2384,11 @@
       "domain_code": "nda_redline",
       "description": "Splits the NDA into its clauses, keeping each one's wording",
       "activity": "Finding the clauses",
+      "action": "Find the clauses",
+      "hints": {
+        "stage": "intake",
+        "task": "extraction"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2451,6 +2490,10 @@
       "domain_code": "nda_redline",
       "description": "Compares one clause with the playbook's position and proposes better wording when it strays",
       "activity": "Checking a clause against the playbook",
+      "action": "Check a clause against the playbook",
+      "hints": {
+        "task": "comparison"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2534,6 +2577,12 @@
       "domain_code": "nda_redline",
       "description": "Weighs every clause's finding and decides whether to sign",
       "activity": "Deciding whether to sign",
+      "action": "Decide whether to sign",
+      "hints": {
+        "focus": "key",
+        "stakes": "high",
+        "task": "decision"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2604,6 +2653,7 @@
       "domain_code": "nda_redline",
       "description": "Writes the one-paragraph note that goes on top of the redline",
       "activity": "Putting the cover note together",
+      "action": "Put the cover note together",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2674,6 +2724,7 @@
       "domain_code": "nda_redline",
       "description": "Lays the cover note, the verdict and every clause's proposed wording out as a Word document",
       "activity": "Laying out the redline",
+      "action": "Lay out the redline",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2728,7 +2779,10 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx"
+        ]
       },
       "doc_gen_format": "docx",
       "doc_gen_choice": null,
@@ -2833,7 +2887,10 @@
         ],
         "title": "nda_redline__Redline",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "docx"
+      ]
     },
     "nda_redline.Nda": {
       "code": "Nda",
@@ -2920,7 +2977,11 @@
         ],
         "title": "nda_redline__Nda",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "docx",
+        "pdf"
+      ]
     },
     "native.Text": {
       "code": "Text",
@@ -3115,7 +3176,11 @@
         ],
         "title": "nda_redline__Playbook",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "pdf",
+        "docx"
+      ]
     },
     "native.Page": {
       "code": "Page",

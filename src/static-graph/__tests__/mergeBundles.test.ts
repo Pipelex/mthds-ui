@@ -344,6 +344,41 @@ ${field} = { type = "number", description = "The value", unit = "${unit}" }
     expect(refinement.concepts.Fee.json_schema).toBeUndefined();
   });
 
+  it("resolves file formats along refines, the nearer list winning whole, and a field's from the concept it holds", () => {
+    const merged = mergeBundles([
+      parsed(`
+domain = "d"
+[concept.Report]
+description = "A report"
+refines = "Document"
+file_formats = ["pdf", "docx"]
+[concept.Annual]
+description = "An annual report"
+refines = "Report"
+[concept.Brief]
+description = "A brief"
+refines = "Report"
+file_formats = ["pdf"]
+[concept.Pack]
+description = "A pack"
+[concept.Pack.structure]
+report = { type = "concept", concept_ref = "Annual", description = "The report" }
+cover = { type = "concept", concept_ref = "Report", description = "The cover", file_formats = ["docx"] }
+note = { type = "text", description = "A note" }
+`),
+    ]);
+    const concepts = merged.domains.d.concepts;
+    expect(concepts.Annual.file_formats).toEqual(["pdf", "docx"]);
+    expect(concepts.Brief.file_formats).toEqual(["pdf"]);
+    expect(concepts.Pack).not.toHaveProperty("file_formats");
+    expect(concepts.Pack.fields).toEqual({
+      report: { file_formats: ["pdf", "docx"] },
+      cover: { file_formats: ["docx"] },
+    });
+    // Each concept holds its own copy of what it inherits.
+    expect(concepts.Annual.file_formats).not.toBe(concepts.Report.file_formats);
+  });
+
   it("leaves a refinement of a native, or of an unknown base, with no schema", () => {
     const merged = mergeBundles([
       parsed(`

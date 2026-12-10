@@ -17,18 +17,24 @@ import type {
   MergedMethodSet,
   ParsedBundle,
 } from "./types";
-import { resolveMeaningFacts, withoutMeaningFacts } from "./meaningFacts";
+import { resolveMeaningFacts, withEffectiveFileFormats, withoutMeaningFacts } from "./meaningFacts";
 import { authoredRecord, UNKNOWN_DOMAIN } from "./types";
 
 function enrichPipeConcepts(
   pipe: PipeBlueprintUnion,
   domains: Record<string, DomainNamespace>,
 ): PipeBlueprintUnion {
-  // The embedded concept carries no meaning facts: the registry entry states them.
+  // The embedded concept carries no meaning facts: the registry entry states
+  // them. The site carries its effective file formats, which its concept may give it.
   const enrichSpec = (spec: StuffSpecInfo): StuffSpecInfo => {
-    const declared = domains[spec.concept.domain_code]?.concepts[spec.concept.code];
+    const namespace = domains[spec.concept.domain_code];
+    const declared =
+      namespace && Object.hasOwn(namespace.concepts, spec.concept.code)
+        ? namespace.concepts[spec.concept.code]
+        : undefined;
+    const site = withEffectiveFileFormats(spec, declared);
     const concept = withoutMeaningFacts(declared ?? spec.concept);
-    return concept !== spec.concept ? { ...spec, concept } : spec;
+    return concept !== site.concept ? { ...site, concept } : site;
   };
   const inputs = authoredRecord<StuffSpecInfo>();
   for (const [name, spec] of Object.entries(pipe.inputs)) {

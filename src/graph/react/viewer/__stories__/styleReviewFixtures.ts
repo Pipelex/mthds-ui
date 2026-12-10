@@ -7,7 +7,13 @@
  * and `GraphStyles.screenshot.tsx` (the committed references). Nothing here is
  * hand-written: every spec comes from the static, dry and live catalogs.
  */
-import type { ConceptInfo, GraphSpec, GraphSpecMode, PipeStatus } from "@graph/types";
+import type {
+  ConceptInfo,
+  GraphSpec,
+  GraphSpecMode,
+  PipeStatus,
+  StuffSpecInfo,
+} from "@graph/types";
 import { GRAPH_SPEC_MODE } from "@graph/types";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 
@@ -20,16 +26,28 @@ import catalogReviewBundle from "../../../../../data/mthds-corpus/entries/featur
 function conceptWithoutFacts({
   hints: _hints,
   unit: _unit,
+  file_formats: _fileFormats,
   fields: _fields,
   ...concept
 }: ConceptInfo): ConceptInfo {
   return concept;
 }
 
+/** A pipe's input or output without the meaning facts the method states for it. */
+function siteWithoutFacts({
+  hints: _hints,
+  file_formats: _fileFormats,
+  ...site
+}: StuffSpecInfo): StuffSpecInfo {
+  return site;
+}
+
 /**
- * A spec with every meaning fact removed (its concepts' hints, units and
- * fields, and its input slots' hints), so a drawing of it shows what the
- * simple style's guesses give on their own.
+ * A spec with every meaning fact removed (its concepts' hints, units, file
+ * formats and fields, its pipes' actions and hints, and its sites' hints and
+ * file formats), so a drawing of it shows what the simple style's guesses give
+ * on their own, each step titled by its `activity` as before the method
+ * stated an `action`.
  */
 export function withoutMeaningFacts(spec: GraphSpec): GraphSpec {
   const concepts = Object.fromEntries(
@@ -39,17 +57,21 @@ export function withoutMeaningFacts(spec: GraphSpec): GraphSpec {
     ]),
   );
   const pipes = Object.fromEntries(
-    Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [
-      ref,
-      {
-        ...pipe,
-        inputs: Object.fromEntries(
-          Object.entries(pipe.inputs).map(([name, { hints: _hints, ...slot }]) => [name, slot]),
-        ),
-      },
-    ]),
+    Object.entries(spec.pipe_registry ?? {}).map(
+      ([ref, { action: _action, hints: _hints, ...pipe }]) => [
+        ref,
+        {
+          ...pipe,
+          inputs: Object.fromEntries(
+            Object.entries(pipe.inputs).map(([name, slot]) => [name, siteWithoutFacts(slot)]),
+          ),
+          output: siteWithoutFacts(pipe.output),
+        },
+      ],
+    ),
   );
-  return { ...spec, concept_registry: concepts, pipe_registry: pipes } as GraphSpec;
+  const nodes = spec.nodes.map(({ action: _action, ...node }) => node);
+  return { ...spec, nodes, concept_registry: concepts, pipe_registry: pipes } as GraphSpec;
 }
 
 /** One fixture of the review set, in each mode it has. */

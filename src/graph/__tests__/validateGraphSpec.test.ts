@@ -301,6 +301,17 @@ describe("validateGraphSpec — node fields", () => {
     }
   });
 
+  it("keeps a node's action, and drops one that is null, empty or not a string", () => {
+    const spec = makeValidSpec();
+    const node = (spec.nodes as Record<string, unknown>[])[0];
+    node.action = "Read the NDA";
+    expect(validateGraphSpec(spec).nodes[0].action).toBe("Read the NDA");
+    for (const unusable of [null, "", "   ", 42, { text: "Read" }]) {
+      node.action = unusable;
+      expect("action" in validateGraphSpec(spec).nodes[0]).toBe(false);
+    }
+  });
+
   it("throws when node kind is unknown", () => {
     const spec = makeValidSpec();
     (spec.nodes as Record<string, unknown>[])[0].kind = "wat";
@@ -1192,6 +1203,53 @@ describe("validateGraphSpec — meaning facts", () => {
       withConcept({ fields: { decision: { choices: [{ value: "a", tone: 1 }] } } }),
       "concept_registry.demo.Assessment.fields.decision.choices[0].tone",
     );
+  });
+
+  it("accepts file formats, and a pipe's action and hints, in the contract's shape", () => {
+    expect(() =>
+      validateGraphSpec(
+        withConcept({ file_formats: ["pdf", "docx"], fields: { scan: { file_formats: ["png"] } } }),
+      ),
+    ).not.toThrow();
+    const spec = withSlot({ file_formats: ["pdf", "unknown-token"] });
+    const pipe = (spec.pipe_registry as Record<string, Record<string, unknown>>)["demo.summarize"];
+    pipe.action = "Summarize the text";
+    pipe.hints = { task: "summarization", zzz: "kept" };
+    (pipe.output as Record<string, unknown>).file_formats = ["docx"];
+    const validated = validateGraphSpec(spec);
+    expect(validated.pipe_registry?.["demo.summarize"]).toMatchObject({
+      action: "Summarize the text",
+      hints: { task: "summarization", zzz: "kept" },
+    });
+  });
+
+  it("refuses file formats that are not a list of tokens", () => {
+    expectInvalid(
+      withConcept({ file_formats: "pdf" }),
+      "concept_registry.demo.Assessment.file_formats",
+    );
+    expectInvalid(
+      withConcept({ fields: { scan: { file_formats: [3] } } }),
+      "concept_registry.demo.Assessment.fields.scan.file_formats[0]",
+    );
+    expectInvalid(
+      withSlot({ file_formats: { pdf: true } }),
+      "pipe_registry.demo.summarize.inputs.text.file_formats",
+    );
+  });
+
+  it("refuses a pipe's hints that are not a map of words, and drops an unusable action", () => {
+    const spec = withSlot({});
+    const pipe = (spec.pipe_registry as Record<string, Record<string, unknown>>)["demo.summarize"];
+    pipe.hints = { stakes: 1 };
+    expectInvalid(spec, "pipe_registry.demo.summarize.hints.stakes");
+    pipe.hints = null;
+    for (const unusable of [null, "", "  ", 3]) {
+      pipe.action = unusable;
+      expect(
+        validateGraphSpec(structuredClone(spec)).pipe_registry?.["demo.summarize"],
+      ).not.toHaveProperty("action");
+    }
   });
 
   it("checks the facts of a concept a pipe embeds too", () => {

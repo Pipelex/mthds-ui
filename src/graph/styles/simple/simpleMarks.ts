@@ -153,8 +153,8 @@ export function fieldWords(field: string): string {
 /**
  * The meaning a drawn step box speaks with. A batch drawn as one step, folded
  * or as the single step of its branch marked "for each", is worded by the
- * batch's own `activity` when the author wrote one, which words the whole
- * batch (MTHDS, "What a Run Shows"), and otherwise by the inner step's words;
+ * batch's own `action` or `activity` when the author wrote one, which words
+ * the whole batch, and otherwise by the inner step's words;
  * the other marks are the inner step's.
  */
 function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
@@ -165,7 +165,8 @@ function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): Step
       (edge) => edge.kind === "contains" && edge.target === id,
     )?.source;
     const batch = parent ? meaning.steps[parent] : undefined;
-    return batch?.pipeType === "PipeBatch" && batch.title.source === "activity"
+    return batch?.pipeType === "PipeBatch" &&
+      (batch.title.source === "action" || batch.title.source === "activity")
       ? { ...step, title: batch.title }
       : step;
   }

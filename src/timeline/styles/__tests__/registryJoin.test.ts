@@ -345,6 +345,12 @@ describe("a batch over plumbing", () => {
     expect(isPlumbingRef(registry, "books.word_batch", "PipeBatch")).toBe(true);
   });
 
+  it("is a step when the batch states only an action", () => {
+    const named = { ...batch("acted_batch", "check_line"), action: "Check every line" };
+    const withAction: TimelinePipeRegistry = { ...registry, "books.acted_batch": named };
+    expect(isPlumbingRef(withAction, "books.acted_batch", "PipeBatch")).toBe(false);
+  });
+
   it("follows a batch whose branch is a batch, and ends on one that names itself", () => {
     expect(isPlumbingRef(registry, "books.outer_batch", "PipeBatch")).toBe(true);
     expect(isPlumbingRef(registry, "books.self_batch", "PipeBatch")).toBe(false);

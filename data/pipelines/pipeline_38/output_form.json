@@ -97,6 +97,9 @@
     "field": {
       "concept_ref": "nda_redline.Redline",
       "description": "The NDA with each clause's proposed wording, ready to send back",
+      "file_formats": [
+        "docx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -227,6 +230,9 @@
     "field": {
       "concept_ref": "nda_redline.Redline",
       "description": "The NDA with each clause's proposed wording, ready to send back",
+      "file_formats": [
+        "docx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [

@@ -1,8 +1,11 @@
 // The words a method gives the person who runs it, read the same way by the
 // graph's simple style and by the run timeline's simple style:
 //
-// - a step's wording: its `activity` ("Reading the NDA"), else its
-//   description, else its humanized code (MTHDS, "What a Run Shows");
+// - a step's wording, which depends on what is shown: a running step by its
+//   `activity` ("Reading the NDA"), else its `action`, and a step of the
+//   method by its `action` ("Read the NDA"), else its `activity`; either else
+//   by its description, else its humanized code (MTHDS, "What a Run Shows"
+//   and "What a Step Does");
 // - a condition's outcome words: the label, description and tone an outcome
 //   table carries (MTHDS, "Outcome Labels");
 // - which steps are plumbing, hidden from a view of a run by their pipe type.
@@ -34,6 +37,7 @@ import { NATIVE_DOMAIN } from "./nativeConcepts";
 /** Where a step's title came from: the method's words for a person, its words for a builder, or its code. */
 export const WORDING_SOURCE = {
   ACTIVITY: "activity",
+  ACTION: "action",
   DESCRIPTION: "description",
   CODE: "code",
 } as const;
@@ -46,28 +50,76 @@ export interface StepWording {
   source: WordingSource;
 }
 
-/** What a step's wording is read from: a registry pipe or a graph node, which both carry the two texts. */
+/** What a step's wording is read from: a registry pipe or a graph node, which both carry the three texts. */
 export interface StepWordingSource {
   activity?: string | null;
+  action?: string | null;
   description?: string | null;
 }
 
 /**
- * A step's title in plain words: its `activity` when it states one, the words
- * written for the person watching a run; else its description, written for the
- * people who build methods; else its humanized code. Each authored text is
- * shown as its author wrote it, whitespace collapsed and one closing period
- * dropped (`sentenceCase`).
+ * A step's own words for a person, for a view of a run: its `activity`, the
+ * words written for the person watching the run, else its `action`, the task
+ * it does (MTHDS, "What a Run Shows"); `null` when it states neither.
+ */
+export function runOwnWording(pipe: StepWordingSource | null | undefined): StepWording | null {
+  const activity = sentenceCase(pipe?.activity ?? "");
+  if (activity) return { title: activity, source: WORDING_SOURCE.ACTIVITY };
+  const action = sentenceCase(pipe?.action ?? "");
+  if (action) return { title: action, source: WORDING_SOURCE.ACTION };
+  return null;
+}
+
+/**
+ * A step's own words for a person, for a view of the method: its `action`,
+ * the task it does in the imperative, else its `activity` (MTHDS, "What a
+ * Step Does"); `null` when it states neither. Neither is derived from the
+ * other: a step with no `action` is shown by its `activity` as written.
+ */
+export function methodOwnWording(pipe: StepWordingSource | null | undefined): StepWording | null {
+  const action = sentenceCase(pipe?.action ?? "");
+  if (action) return { title: action, source: WORDING_SOURCE.ACTION };
+  const activity = sentenceCase(pipe?.activity ?? "");
+  if (activity) return { title: activity, source: WORDING_SOURCE.ACTIVITY };
+  return null;
+}
+
+/** A step's title from its own words for a person, else its description, else its humanized code. */
+function wordingOr(
+  own: StepWording | null,
+  pipe: StepWordingSource | null | undefined,
+  pipeCode: string,
+): StepWording {
+  if (own) return own;
+  const described = sentenceCase(pipe?.description ?? "");
+  if (described) return { title: described, source: WORDING_SOURCE.DESCRIPTION };
+  return { title: humanizeIdentifier(pipeCode), source: WORDING_SOURCE.CODE };
+}
+
+/**
+ * A running step's title in plain words: its `activity` when it states one,
+ * the words written for the person watching a run; else its `action`; else its
+ * description, written for the people who build methods; else its humanized
+ * code. Each authored text is shown as its author wrote it, whitespace
+ * collapsed and one closing period dropped (`sentenceCase`).
  */
 export function stepWording(
   pipe: StepWordingSource | null | undefined,
   pipeCode: string,
 ): StepWording {
-  const activity = sentenceCase(pipe?.activity ?? "");
-  if (activity) return { title: activity, source: WORDING_SOURCE.ACTIVITY };
-  const described = sentenceCase(pipe?.description ?? "");
-  if (described) return { title: described, source: WORDING_SOURCE.DESCRIPTION };
-  return { title: humanizeIdentifier(pipeCode), source: WORDING_SOURCE.CODE };
+  return wordingOr(runOwnWording(pipe), pipe, pipeCode);
+}
+
+/**
+ * A step's title in plain words where the method is drawn: its `action` when
+ * it states one, else its `activity`, else its description, else its
+ * humanized code, each as its author wrote it (`stepWording`).
+ */
+export function methodStepWording(
+  pipe: StepWordingSource | null | undefined,
+  pipeCode: string,
+): StepWording {
+  return wordingOr(methodOwnWording(pipe), pipe, pipeCode);
 }
 
 /** A pipe's `activity` as a title, or `null` when it states none. */

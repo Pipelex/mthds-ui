@@ -28,8 +28,9 @@ const LONG_DESCRIPTIONS: readonly ReviewFixtureId[] = ["CV_BATCH_SCREENING"];
 
 /**
  * Methods larger than one screen holds legibly at fit view, left to right: the
- * five methods the meaning marks were designed on, with and without their facts,
- * and the controller catalog, whose marks widen its steps. A reader zooms in on
+ * five methods the meaning marks were designed on, with and without their facts
+ * (the quarterly review only with them, since it opens its analyses when the
+ * method calls them key), and the controller catalog, whose marks widen its steps. A reader zooms in on
  * them; their titles are held to a lower floor at fit view (R4), so a drawing
  * that grows further still fails. Whether the simple style should fit a large
  * method to its screen differently is open.
@@ -39,6 +40,7 @@ const LARGER_THAN_FIT_VIEW: readonly ReviewFixtureId[] = [
   "CLAIM_TRIAGE",
   "CANDIDATE_SHORTLIST",
   "NDA_REDLINE",
+  "QUARTERLY_REVIEW_DECK",
   "BUG_REPORT_TRIAGE",
   "CLAIM_TRIAGE_GUESSED",
   "CANDIDATE_SHORTLIST_GUESSED",

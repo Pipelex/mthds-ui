@@ -1236,6 +1236,30 @@ describe("in the method's words", () => {
     expect(line.title).toBe("Summarizing every filing");
     expect(line.titleSource).toBe("activity");
   });
+
+  it("titles a batch by its own action when it states no activity", () => {
+    const registry = {
+      ...REVIEW_FILINGS_REGISTRY,
+      "filings.summarize_filing_batch": {
+        type: "PipeBatch" as const,
+        pipe_category: "PipeController" as const,
+        code: "summarize_filing_batch",
+        domain_code: "filings",
+        description: "Batch processing for summarize_filing",
+        action: "Summarize every filing",
+        inputs: {},
+        output: REVIEW_FILINGS_REGISTRY["filings.summarize_filing"].output,
+        branch_pipe_code: "summarize_filing",
+        batch_params: { input_list_stuff_name: "filings", input_item_stuff_name: "filing" },
+      },
+    };
+    const line = lineAt(
+      buildSimpleProgress(WORKED_EXAMPLE_SNAPSHOT, { pipeRegistry: registry }).lines,
+      BATCH,
+    );
+    expect(line.title).toBe("Summarize every filing");
+    expect(line.titleSource).toBe("action");
+  });
 });
 
 describe("review round 2 of the method's words", () => {

@@ -272,7 +272,7 @@ describe("the author's spelling", () => {
     const projected = projectStyle(method("nda_redline"), "simple");
     const titles = projected.nodes.map((node) => node.data.labelText);
     expect(titles).toContain("NDA");
-    expect(titles).toContain("Reading the NDA");
+    expect(titles).toContain("Read the NDA");
     expect(titles.some((title) => /\bNda\b/.test(title))).toBe(false);
   });
 });

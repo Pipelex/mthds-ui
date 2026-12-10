@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **A pipe's `action` and `hints`, and `file_formats`, in the GraphSpec**: the static builder carries a pipe's `action` onto its registry blueprint and its node, and its `hints` table (`stage`, `task`, `focus`, `stakes`, keys sorted) onto `PipeBlueprintBase.hints`, typed `PipeHints`; `ConceptInfo` and `ConceptFieldFacts` gain `file_formats`, resolved along `refines` and from a field's held concept, and `StuffSpecInfo` gains the site's effective `file_formats`, a slot's own list else its concept's, in the shape pipelex emits from MTHDS 11.2.0. `validateGraphSpec` drops an unusable `action`, refuses `file_formats` that is not a list of tokens and checks a pipe's `hints` as it checks a slot's.
+- **The simple style reads what a method states about its steps and files**: a pipe's `hints` correct the stage, task, focus and stakes the meaning model guesses, a word outside the standard's vocabulary being read as no hint, so a step stated `stakes = "high"` now counts toward its group opening; an input or a value shows the badges of the `file_formats` its slot, output or concept states.
+
+### Changed
+
+- **A step is titled by its `action` in a method's view**: the simple graph style, its detail panel and its frames title a step, a decision and a batch by the pipe's `action`, else its `activity`, else its description, as the standard words a method view, and the simple timeline titles a line by its `activity`, else its `action`, as it words a running view; a batch that states only an `action` keeps its line. `stepWording` falls back to the action, `methodStepWording` gives the method view's order, and `WORDING_SOURCE` and the meaning model's title source gain `action`.
+- **The vendored MTHDS Test Corpus**: `data/mthds-corpus/` is copied from pipelex v0.133.3. It gains the `native.audio`, `native.transcript` and `native.transcript_segment` entries, a voicemail turned into a callback line, a board meeting's minutes written from its transcript and a support call's turn judged for a refund request; the static sweeps parse and build each of them.
+
 ## [v0.68.1] - 2026-12-10
 
 ### Added
