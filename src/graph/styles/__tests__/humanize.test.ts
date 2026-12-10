@@ -5,6 +5,7 @@ import {
   humanizeInSentence,
   wordsInSentence,
   isGenericConcept,
+  humanizeName,
   outcomeKeyLabel,
   sentenceCase,
   stripDomain,
@@ -77,6 +78,12 @@ describe("concept names", () => {
     expect(conceptPlainName("hiring.ScreeningReport")).toBe("Screening report");
   });
 
+  it("humanizes a code named like an inherited property", () => {
+    expect(conceptPlainName("constructor")).toBe("Constructor");
+    expect(conceptPlainName("toString")).toBe("To string");
+    expect(conceptPlainName("hiring.__proto__")).toBe("Proto");
+  });
+
   it("knows which natives name no particular content", () => {
     expect(isGenericConcept("Anything")).toBe(true);
     expect(isGenericConcept("native.Dynamic")).toBe(true);
@@ -115,5 +122,33 @@ describe("outcomeKeyLabel", () => {
     expect(outcomeKeyLabel("high_priority")).toBe("High priority");
     expect(outcomeKeyLabel("TRUE")).toBe("Yes");
     expect(outcomeKeyLabel("default")).toBe("Default");
+  });
+
+  it("keeps every word of a key named with dots, and its version numbers whole", () => {
+    // Was "5 opus" and "5 flash": the key was cut at its last dot, as a domain.
+    expect(outcomeKeyLabel("claude-5.5-opus")).toBe("Claude 5.5 opus");
+    expect(outcomeKeyLabel("gemini-3.5-flash")).toBe("Gemini 3.5 flash");
+    expect(outcomeKeyLabel("gpt-4.1")).toBe("GPT 4.1");
+    expect(outcomeKeyLabel("tier.gold")).toBe("Tier gold");
+  });
+
+  it("words a key named like an inherited property as any other name", () => {
+    // Was Object.prototype's constructor and prototype: the table was read with
+    // plain indexing, so the label was a function or an object, not words.
+    expect(outcomeKeyLabel("constructor")).toBe("Constructor");
+    expect(outcomeKeyLabel("__proto__")).toBe("Proto");
+  });
+});
+
+describe("humanizeName", () => {
+  it("humanizes a whole name, a dot separating words", () => {
+    expect(humanizeName("claude-5.5-opus")).toBe("Claude 5.5 opus");
+    expect(humanizeName("v2.0.1_release")).toBe("V 2.0.1 release");
+    expect(humanizeName("review.needs_lawyer")).toBe("Review needs lawyer");
+    expect(humanizeName("  ")).toBe("");
+  });
+
+  it("leaves humanizeIdentifier's domain rule alone", () => {
+    expect(humanizeIdentifier("recruitment.CandidateProfile")).toBe("Candidate profile");
   });
 });

@@ -870,6 +870,10 @@ export function normalizePipe(
         type,
         pipe_category: "PipeController",
         expression: strOrNull(raw.expression) ?? strOrNull(raw.expression_template) ?? "",
+        expression_field:
+          strOrNull(raw.expression) === null && strOrNull(raw.expression_template) !== null
+            ? "expression_template"
+            : "expression",
         outcome_map: outcomeMap,
         default_outcome: defaultOutcome?.pipe ?? "",
         ...(Object.keys(outcomeWords).length > 0 ? { outcome_words: outcomeWords } : {}),

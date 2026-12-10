@@ -117,6 +117,11 @@ describe("outcome words", () => {
     expect(outcomeArrowLabel(["high", null], null)).toBe("High or otherwise");
   });
 
+  it("labels an outcome named like an inherited property in plain words", () => {
+    expect(outcomeArrowLabel(["constructor"], null)).toBe("Constructor");
+    expect(outcomeArrowLabel(["high", "constructor"], null)).toBe("High or constructor");
+  });
+
   it("tells which outcome a live run took, the default as null and a dry run's as none", () => {
     expect(
       takenOutcomeKey(CONDITION, {

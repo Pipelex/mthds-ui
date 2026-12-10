@@ -453,7 +453,9 @@
    `--simple-ai-accent`, `--simple-ai-border` and `--simple-ai-fill` a step
    whose model makes something, and `--simple-tone-positive`, `-caution`,
    `-negative` and `-neutral` the tones of a verdict and of a decision's
-   branches, which default to the shared tone roles. */
+   branches, which default to the shared tone roles, and
+   `--simple-focus-shadow` and `--simple-icon-shadow` the key step's glow and
+   the colour icons' faint shadow. */
 
 /* The subject's thread: the subject's colour on every value and step derived from it. */
 /* Never over a failure: a failed step or decision keeps its failed colour on the thread. */
@@ -472,7 +474,7 @@
 /* Focus: the key steps weigh more; the minor ones step back. */
 .simple-step--focus-key {
   border-width: 2.5px;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--simple-thread) 22%, transparent);
+  box-shadow: var(--simple-focus-shadow);
 }
 .simple-step--focus-key .simple-step-title {
   font-weight: 700;
@@ -501,6 +503,13 @@
   align-items: center;
   margin-left: auto;
   color: var(--text-muted);
+}
+/* The AI sparkle is drawn in `currentColor`: the host's AI accent, never a
+   colour of its own (`AiSparkle` in simpleColorIcons.tsx). */
+.simple-ai-sparkle {
+  flex: none;
+  display: block;
+  color: var(--simple-ai-accent);
 }
 
 /* A verdict's options, in their tones. */
@@ -609,7 +618,7 @@
 /* A colour icon sits on the card like a desktop's: a faint shadow under it. */
 .simple-color-icon,
 .simple-file-badge {
-  filter: drop-shadow(0 0.5px 0.5px rgb(15 23 42 / 0.12));
+  filter: var(--simple-icon-shadow);
 }
 
 /* Inputs by role: the subject large, context and guidance as chips, reference and settings faded. */
