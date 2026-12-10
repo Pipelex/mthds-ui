@@ -9,7 +9,12 @@ import {
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_STEP,
 } from "@graph/types";
-import { applySimpleMarks, chipRows, marksOf } from "@graph/styles/simple/simpleMarks";
+import {
+  applySimpleMarks,
+  chipRows,
+  fileBadgeSplit,
+  marksOf,
+} from "@graph/styles/simple/simpleMarks";
 import { simpleDecisionSize, simpleEdgeLabelSize } from "@graph/styles/simpleStyle";
 import { buildMethodMeaning } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
@@ -443,6 +448,56 @@ prompt = "@note"
     const known = terminal(withIntent("prose"));
     const bare = terminal(withIntent(null));
     expect(known.data.layoutSize?.height).toBeGreaterThan(bare.data.layoutSize?.height ?? 0);
+  });
+});
+
+describe("a site accepting more formats than the badges shown", () => {
+  const withFormats = (formats: string) =>
+    buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "read"
+[concept.Annex]
+description = "An annex"
+refines = "Document"
+hints = { intent = "webpage" }
+[pipe.read]
+type = "PipeLLM"
+description = "Reads the brief and its annex"
+output = "Text"
+prompt = "$brief $annex"
+[pipe.read.inputs]
+brief = "Document"
+annex = { concept = "Annex", file_formats = ${formats} }
+`).spec;
+  const annex = (spec: GraphSpec) => {
+    const node = projectStyle(spec, "simple").nodes.find(
+      (candidate) =>
+        marksOf(candidate.data)?.kind === "terminal" &&
+        candidate.data.stuffRole === "input" &&
+        (candidate.data.simple as { title: string }).title.toLowerCase().includes("annex"),
+    );
+    if (!node) throw new Error("no annex drawn");
+    return node;
+  };
+
+  it("keeps every format in the marks", () => {
+    const node = annex(withFormats('["pdf", "docx", "xlsx", "csv"]'));
+    expect(marksOf(node.data)).toMatchObject({ fileFormats: ["pdf", "docx", "xlsx", "csv"] });
+  });
+
+  it("widens the box to its icon row, so the badges and the +N mark show whole", () => {
+    const many = annex(withFormats('["pdf", "docx", "xlsx", "csv"]'));
+    const one = annex(withFormats('["pdf"]'));
+    expect(many.data.layoutSize?.width).toBeGreaterThan(one.data.layoutSize?.width ?? 0);
+  });
+
+  it.each([
+    [1, { badges: 1, more: 0 }],
+    [3, { badges: 3, more: 0 }],
+    [4, { badges: 2, more: 2 }],
+    [6, { badges: 2, more: 4 }],
+  ])("splits %i formats into badges and a +N mark", (count, split) => {
+    expect(fileBadgeSplit(count)).toEqual(split);
   });
 });
 

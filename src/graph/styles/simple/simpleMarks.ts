@@ -588,22 +588,74 @@ function stepLayoutSize(
 /** The gap under a terminal's icon row. */
 const ICON_ROW_GAP_PX = 4;
 
+/**
+ * How many badges a file-valued site draws at most. A site accepting more
+ * draws one fewer and a "+N" mark for the rest, whose accessible name and
+ * tooltip list every format, so none is dropped silently.
+ */
+export const FILE_BADGES_SHOWN = 3;
+/** The "+N" mark's type size, and its padding and border across, as `SimpleStyle.css` sets them. */
+export const FILE_MORE_FONT_PX = 11;
+const FILE_MORE_INSET_PX = 10;
+/** The gap between two badges (`.simple-file-badges`), and before the intent icon (`.simple-terminal-icons`). */
+const BADGE_GAP_PX = 3;
+const TERMINAL_ICON_GAP_PX = 6;
+/** A terminal's padding across, the widest of its weights (`.simple-terminal-text`). */
+const TERMINAL_INSET_PX = 12;
+
+/** The badges a site with these many formats draws, and how many the "+N" mark stands for. */
+export function fileBadgeSplit(count: number): { badges: number; more: number } {
+  if (count <= FILE_BADGES_SHOWN) return { badges: count, more: 0 };
+  return { badges: FILE_BADGES_SHOWN - 1, more: count - (FILE_BADGES_SHOWN - 1) };
+}
+
+/** The "+N" mark's words. */
+export function fileMoreWords(more: number): string {
+  return `+${more}`;
+}
+
+/** The width of a terminal's icon row: its intent icon, its badges and its "+N" mark. */
+function terminalIconsWidth(marks: SimpleTerminalMarks, iconPx: number, intentPx: number): number {
+  const parts: number[] = [];
+  if (hasIntentIcon(marks.intent)) parts.push(intentPx);
+  const { badges, more } = fileBadgeSplit(marks.fileFormats?.length ?? 0);
+  if (badges > 0) {
+    const badgeRow =
+      badges * ((iconPx * 28) / 32) +
+      (badges - 1) * BADGE_GAP_PX +
+      (more > 0
+        ? BADGE_GAP_PX +
+          textWidthPx(fileMoreWords(more), FILE_MORE_FONT_PX) * BOLD_WIDTH_FACTOR +
+          FILE_MORE_INSET_PX
+        : 0);
+    parts.push(badgeRow);
+  }
+  if (parts.length === 0) return 0;
+  return parts.reduce((sum, width) => sum + width, 0) + (parts.length - 1) * TERMINAL_ICON_GAP_PX;
+}
+
 function terminalLayoutSize(
   title: string,
   hasSubtitle: boolean,
   marks: SimpleTerminalMarks,
 ): { width: number; height: number } {
   const base = simpleTerminalSize(title, hasSubtitle);
-  const iconPx = marks.weight === "primary" ? ICON_PX.primaryFile : ICON_PX.terminalFile;
+  const primary = marks.weight === "primary";
+  const iconPx = primary ? ICON_PX.primaryFile : ICON_PX.terminalFile;
   const icons = marks.fileFormats || hasIntentIcon(marks.intent) ? iconPx + ICON_ROW_GAP_PX : 0;
-  if (marks.weight === "primary") {
-    return { width: base.width + 40, height: base.height + 18 + icons };
+  // The box is never narrower than its icon row, so every badge shows whole.
+  const iconRow =
+    terminalIconsWidth(marks, iconPx, primary ? ICON_PX.primaryIntent : ICON_PX.terminalIntent) +
+    2 * TERMINAL_INSET_PX;
+  const sized = (size: { width: number; height: number }) => ({
+    width: Math.max(size.width, Math.ceil(iconRow)),
+    height: size.height,
+  });
+  if (primary) {
+    return sized({ width: base.width + 40, height: base.height + 18 + icons });
   }
-  if (marks.weight === "secondary") {
-    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
+  if (marks.weight === "secondary" || marks.weight === "background") {
+    return sized({ width: base.width, height: Math.max(34, base.height - 10) + icons });
   }
-  if (marks.weight === "background") {
-    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
-  }
-  return { width: base.width + (marks.isFile ? 20 : 0), height: base.height + icons };
+  return sized({ width: base.width + (marks.isFile ? 20 : 0), height: base.height + icons });
 }

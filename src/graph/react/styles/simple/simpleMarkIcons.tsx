@@ -9,7 +9,7 @@ import { isOutcomeTone } from "@graph/types";
 import type { FileFormat, IntentWord, PipeTask } from "@graph/styles/simple/vocabularies";
 import { hasIntentIcon } from "@graph/styles/simple/vocabularies";
 import type { MetricKind } from "@graph/styles/simple/meaning";
-import { ICON_PX } from "@graph/styles/simple/simpleMarks";
+import { ICON_PX, fileBadgeSplit, fileMoreWords } from "@graph/styles/simple/simpleMarks";
 import { ColorIcon } from "./simpleColorIcons";
 import type { FluentColorIconName } from "./fluentColorIcons";
 
@@ -288,13 +288,32 @@ export function FileBadge({ format, size = 22 }: { format: FileFormat; size?: nu
   );
 }
 
-/** The badges of a file-valued site: its formats, at most three. */
+/** Every format a site accepts, in words: "PDF, Word document or Excel workbook". */
+export function fileFormatsWords(formats: readonly FileFormat[]): string {
+  const names = formats.map((format) => FILE_LOOKS[format].name);
+  return names.length > 1
+    ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}`
+    : (names[0] ?? "");
+}
+
+/**
+ * The badges of a file-valued site, one per format it accepts. Past
+ * `FILE_BADGES_SHOWN`, the last badge gives way to a "+N" mark whose
+ * accessible name and tooltip list every format the site accepts.
+ */
 export function FileBadges({ formats, size }: { formats: readonly FileFormat[]; size?: number }) {
+  const { badges, more } = fileBadgeSplit(formats.length);
+  const every = fileFormatsWords(formats);
   return (
     <span className="simple-file-badges">
-      {formats.slice(0, 3).map((format) => (
+      {formats.slice(0, badges).map((format) => (
         <FileBadge key={format} format={format} size={size} />
       ))}
+      {more > 0 && (
+        <span className="simple-file-more" role="img" aria-label={`Any of: ${every}`} title={every}>
+          {fileMoreWords(more)}
+        </span>
+      )}
     </span>
   );
 }

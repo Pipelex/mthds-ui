@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { waitFor } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import { GRAPH_STYLE, type GraphSpec } from "@graph/types";
+import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 import { GraphViewer } from "../GraphViewer";
 import {
   STATIC_BUG_REPORT_TRIAGE,
@@ -15,7 +16,7 @@ import {
 } from "./staticGraphSpec";
 import { withoutMeaningFacts } from "./styleReviewFixtures";
 
-// The five methods the simple style's meaning marks were designed on
+// The methods the simple style's meaning marks were designed on
 // (pipeline_36 to pipeline_40): each written to carry the meaning a flowchart
 // draws (input roles, value intents, record parts, units, choice and outcome
 // tones, activities, document formats), each stressing a different pattern.
@@ -157,4 +158,61 @@ export const FixtureDeepNesting: Story = {
 export const FixtureWideParallel: Story = {
   args: { ...BASE_ARGS, graph: { graphSpec: STATIC_WIDE_PARALLEL } },
   play: playDrawn,
+};
+
+/**
+ * A support step the method states high stakes for, and an annex accepted in
+ * more formats than the badges shown. Patterns: emphasis survives the support
+ * dot; the "+N" mark names every format in its tooltip and accessible name.
+ */
+const EMPHASIS_AND_FORMATS = buildStaticGraphSpecFromToml(`
+domain = "review"
+main_pipe = "review_contract"
+[concept.Annex]
+description = "An annex to the contract"
+refines = "Document"
+file_formats = ["pdf", "docx", "xlsx", "csv"]
+[pipe.review_contract]
+type = "PipeSequence"
+description = "Reviews a contract with its annex"
+action = "Review the contract"
+output = "Text"
+steps = [
+  { pipe = "stamp_contract", result = "stamped" },
+  { pipe = "write_review", result = "review" },
+]
+[pipe.review_contract.inputs]
+contract = { concept = "Document", file_formats = ["pdf"] }
+annex = "Annex"
+[pipe.stamp_contract]
+type = "PipeCompose"
+description = "Stamps the contract with its reference"
+action = "Stamp the contract"
+hints = { stakes = "high" }
+inputs = { contract = "Document" }
+output = "Text"
+template = "Contract: $contract"
+[pipe.write_review]
+type = "PipeLLM"
+description = "Writes the review"
+action = "Write the review"
+inputs = { stamped = "Text", annex = "Annex" }
+output = "Text"
+prompt = "@stamped $annex"
+`).spec;
+
+export const EmphasisAndFormats: Story = {
+  args: { ...BASE_ARGS, graph: graphOf(EMPHASIS_AND_FORMATS) },
+  play: async ({ canvasElement }) => {
+    await playDrawn({ canvasElement });
+    const canvas = within(canvasElement);
+    const every = "PDF, Word document, Excel workbook or CSV table";
+    const more = await canvas.findByRole("img", { name: `Any of: ${every}` });
+    await expect(more).toHaveTextContent("+2");
+    await expect(more).toHaveAttribute("title", every);
+    // The support step stated high stakes keeps its card, flagged, rather than a dot.
+    const stamp = await canvas.findByText("Stamp the contract");
+    await expect(stamp.closest(".simple-step")).toHaveClass("simple-step--stakes");
+    await expect(stamp.closest(".simple-dot")).toBeNull();
+  },
 };
