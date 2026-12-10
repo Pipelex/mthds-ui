@@ -5580,6 +5580,7 @@ export const INPUT_FORM_CLAIM_TRIAGE = {
       {
         concept_ref: "claim_triage.DamagePhoto",
         description: "A photo of the damage, taken by the claimant on their phone",
+        file_formats: ["jpeg", "png", "webp"],
         gating: true,
         hints: {
           intent: "photo",
@@ -5908,6 +5909,7 @@ export const INPUT_FORM_CLAIM_TRIAGE = {
       {
         concept_ref: "claim_triage.ClaimForm",
         description: "The claim form the claimant filled in by hand, signed and scanned",
+        file_formats: ["pdf", "jpeg"],
         gating: true,
         hints: {
           intent: "scan",
@@ -5926,6 +5928,7 @@ export const INPUT_FORM_CLAIM_TRIAGE = {
         concept_ref: "claim_triage.Policy",
         description:
           "The home insurance policy the claimant holds, with its clauses and exclusions",
+        file_formats: ["pdf"],
         gating: true,
         kind: "document",
         name: "policy",
@@ -6097,6 +6100,7 @@ export const INPUT_FORM_CLAIM_TRIAGE = {
       {
         concept_ref: "claim_triage.ClaimForm",
         description: "The claim form the claimant filled in by hand, signed and scanned",
+        file_formats: ["pdf", "jpeg"],
         gating: true,
         hints: {
           intent: "scan",
@@ -6119,6 +6123,7 @@ export const INPUT_FORM_CLAIM_TRIAGE = {
         item: {
           concept_ref: "claim_triage.DamagePhoto",
           description: "A photo of the damage, taken by the claimant on their phone",
+          file_formats: ["jpeg", "png", "webp"],
           hints: {
             intent: "photo",
             role: "subject",
@@ -6137,6 +6142,7 @@ export const INPUT_FORM_CLAIM_TRIAGE = {
         concept_ref: "claim_triage.Policy",
         description:
           "The home insurance policy the claimant holds, with its clauses and exclusions",
+        file_formats: ["pdf"],
         gating: true,
         hints: {
           role: "reference",
@@ -6509,6 +6515,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6636,6 +6643,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6734,6 +6742,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6744,6 +6753,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6754,6 +6764,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6764,6 +6775,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6896,6 +6908,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -6906,6 +6919,7 @@ export const OUTPUT_FORM_CLAIM_TRIAGE = {
     field: {
       concept_ref: "claim_triage.ClaimResponse",
       description: "The letter or brief that answers the claim, laid out as a file",
+      file_formats: ["docx", "pdf"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],

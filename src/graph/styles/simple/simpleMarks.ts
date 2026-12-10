@@ -12,6 +12,8 @@ import {
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_STEP,
   NODE_TYPE_SIMPLE_TERMINAL,
+  PIPE_BATCH_TYPE,
+  PIPE_CONDITION_TYPE,
   isStuffNodeId,
   stuffDigestFromId,
 } from "@graph/types";
@@ -26,7 +28,14 @@ import type {
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabularies";
 import { hasIntentIcon } from "./vocabularies";
-import { authorSpellings, ownEntry, spellAsAuthor } from "./meaning";
+import {
+  authorSpellings,
+  isPlumbing,
+  ownEntry,
+  spellAsAuthor,
+  statedEmphasis,
+  withBatchHints,
+} from "./meaning";
 import type { MetricFact } from "./meaning";
 import { humanizeName, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
@@ -80,9 +89,22 @@ export interface SimpleDecisionMarks {
   routesOnVerdict: boolean;
   /** Whether the diamond holds the question the condition asks, rather than its title. */
   asks: boolean;
+  /** The condition's stakes, flagged on the diamond as on a step's card. */
+  stakes: PipeStakes | null;
 }
 
-export type SimpleMarks = SimpleStepMarks | SimpleTerminalMarks | SimpleDecisionMarks;
+/** What the frame of an opened batch draws in its header, beyond its title. */
+export interface SimpleFrameMarks {
+  kind: "frame";
+  /** The batch's stakes, flagged in the header as on its folded card. */
+  stakes: PipeStakes | null;
+}
+
+export type SimpleMarks =
+  | SimpleStepMarks
+  | SimpleTerminalMarks
+  | SimpleDecisionMarks
+  | SimpleFrameMarks;
 
 /** A node's marks, when the simple style laid them. */
 export function marksOf(data: Record<string, unknown>): SimpleMarks | undefined {
@@ -120,7 +142,8 @@ function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): SimpleStepM
     footSplit: false,
     thinksInside: step.isGroup && step.thinksInside,
     fileOut: step.fileOut,
-    dot: step.stage.value === "support" && !step.isGroup,
+    // Plumbing shrinks to a dot, unless the method asks for emphasis on it.
+    dot: isPlumbing(step),
   };
 }
 
@@ -151,28 +174,54 @@ export function fieldWords(field: string): string {
 }
 
 /**
+ * The step a batch's branch is drawn as, with the batch's hints laid over it:
+ * the branch's step, or for a batch of a batch the innermost step, each
+ * enclosing batch overriding, from the inside out, only the keys its own hints
+ * state. Null when the branch is a group other than a batch, which is drawn
+ * as its own steps.
+ */
+function batchBranchStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
+  const batch = meaning.steps[id];
+  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
+  const inner = branch ? meaning.steps[branch] : undefined;
+  if (!batch || !branch || !inner) return null;
+  const leaf =
+    inner.pipeType === PIPE_BATCH_TYPE
+      ? batchBranchStep(meaning, spec, branch)
+      : inner.isGroup
+        ? null
+        : inner;
+  return leaf ? withBatchHints(leaf, batch) : null;
+}
+
+/**
  * The meaning a drawn step box speaks with. A batch drawn as one step, folded
  * or as the single step of its branch marked "for each", is worded by the
- * batch's own `activity` when the author wrote one, which words the whole
- * batch (MTHDS, "What a Run Shows"), and otherwise by the inner step's words;
- * the other marks are the inner step's.
+ * batch's own `action` or `activity` when the author wrote one, which words
+ * the whole batch, and otherwise by the inner step's words; its stage, task,
+ * focus and stakes are the batch's where the batch's hints state them and the
+ * inner step's elsewhere (`withBatchHints`), and its other marks the inner step's.
  */
 function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
   const step = meaning.steps[id];
   if (!step) return null;
-  if (step.pipeType !== "PipeBatch") {
-    const parent = spec.edges.find(
-      (edge) => edge.kind === "contains" && edge.target === id,
-    )?.source;
-    const batch = parent ? meaning.steps[parent] : undefined;
-    return batch?.pipeType === "PipeBatch" && batch.title.source === "activity"
-      ? { ...step, title: batch.title }
-      : step;
+  let speaking = step;
+  if (step.pipeType === PIPE_BATCH_TYPE) {
+    // A folded batch is drawn as its branch's one step: that step's meaning,
+    // with the batch's own words and hints. A batch with no words of its own
+    // already carries its branch's title (`buildMethodMeaning`).
+    const inner = batchBranchStep(meaning, spec, id);
+    if (inner) speaking = { ...inner, nodeId: id, title: step.title };
   }
-  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
-  const inner = branch ? meaning.steps[branch] : undefined;
-  // A batch with no activity already carries its branch's title (`buildMethodMeaning`).
-  return inner && !inner.isGroup ? { ...inner, nodeId: id, title: step.title } : step;
+  // The one step of a batch's branch, a folded inner batch included, stands
+  // for that batch: the batch's words and hints lead.
+  const parent = spec.edges.find((edge) => edge.kind === "contains" && edge.target === id)?.source;
+  const batch = parent ? meaning.steps[parent] : undefined;
+  if (batch?.pipeType !== PIPE_BATCH_TYPE) return speaking;
+  const hinted = withBatchHints(speaking, batch);
+  return batch.title.source === "action" || batch.title.source === "activity"
+    ? { ...hinted, title: batch.title }
+    : hinted;
 }
 
 /**
@@ -192,18 +241,62 @@ export function applySimpleMarks(args: {
   const onThreadById = new Map<string, boolean>();
   // Read off every working step of the method, not the drawn ones, so folding
   // a group never makes the sparkles come and go.
+  // A plumbing step is left out by the rule that draws it as a dot (`isPlumbing`),
+  // so a support step kept as a card for its emphasis or its file counts, and
+  // so does one kept as a card wherever it is drawn: the one step of a batch's
+  // branch, which repeats, and one that failed. Neither depends on the folds.
+  const specById = new Map(graphspec.nodes.map((node) => [node.id, node]));
+  const batchBranches = new Set(
+    graphspec.edges
+      .filter(
+        (edge) =>
+          edge.kind === "contains" && meaning.steps[edge.source]?.pipeType === PIPE_BATCH_TYPE,
+      )
+      .map((edge) => edge.target),
+  );
+  const alwaysACard = (step: StepMeaning) =>
+    batchBranches.has(step.nodeId) || specById.get(step.nodeId)?.status === "failed";
   const workingSteps = Object.values(meaning.steps).filter(
-    (step) => !step.isGroup && step.pipeType !== "PipeCondition" && step.stage.value !== "support",
+    (step) =>
+      !step.isGroup &&
+      step.pipeType !== PIPE_CONDITION_TYPE &&
+      (!isPlumbing(step) || alwaysACard(step)),
   );
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
+
+  // A layout step that only lays out what the step before it wrote is drawn
+  // as part of that step, which shows the file (`laidOutBy` in the meaning
+  // model), and which keeps what the layout step states (`statedEmphasis`).
+  const drawnIds = new Set(args.nodes.map((node) => node.id));
+  const absorbed = new Map<string, string>();
+  const absorbedInto = new Map<string, StepMeaning[]>();
+  for (const node of args.nodes) {
+    const writer = node.type === NODE_TYPE_SIMPLE_STEP ? meaning.steps[node.id]?.laysOut : null;
+    // Only when every arrow into the layout step comes from its writer, and
+    // not when the pair is a group's whole content: that group, folded, is the
+    // merged step, and opened, it shows the two.
+    const fed = args.edges.filter((edge) => edge.target === node.id);
+    const inPairGroup = meaning.steps[node.id]?.pairGroup != null;
+    if (
+      writer &&
+      !inPairGroup &&
+      drawnIds.has(writer) &&
+      fed.every((edge) => edge.source === writer)
+    ) {
+      absorbed.set(node.id, writer);
+      absorbedInto.set(writer, [...(absorbedInto.get(writer) ?? []), meaning.steps[node.id]]);
+    }
+  }
 
   const nodes = args.nodes.map((node): GraphNode => {
     const data = { ...node.data };
     const simple = data.simple;
     if (node.type === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
-      const step = speakingStep(meaning, graphspec, node.id);
-      if (!step) return node;
+      const speaking = speakingStep(meaning, graphspec, node.id);
+      if (!speaking) return node;
+      const merged = absorbedInto.get(node.id);
+      const step = merged ? { ...speaking, ...statedEmphasis(speaking, merged) } : speaking;
       // A dot is plumbing only: a step that failed, repeats or holds steps keeps its card,
       // since the card is what carries the status, the "for each" and the open button.
       const plumbing =
@@ -244,6 +337,7 @@ export function applySimpleMarks(args: {
         onThread: step.onThread,
         routesOnVerdict: step.routesOnVerdict !== null,
         asks: step.question !== null,
+        stakes: step.stakes.value,
       } satisfies SimpleDecisionMarks;
       if (simple?.kind === "decision") {
         // The diamond asks the condition's question; its title, which names
@@ -284,31 +378,14 @@ export function applySimpleMarks(args: {
       const title = spell(simple.title);
       data.simple = { ...simple, title };
       data.labelText = title;
+      data.marks = {
+        kind: "frame",
+        stakes: meaning.steps[node.id]?.stakes.value ?? null,
+      } satisfies SimpleFrameMarks;
       return { ...node, data };
     }
     return node;
   });
-
-  // A layout step that only lays out what the step before it wrote is drawn
-  // as part of that step, which shows the file (`laidOutBy` in the meaning model).
-  const drawnIds = new Set(nodes.map((node) => node.id));
-  const absorbed = new Map<string, string>();
-  for (const node of nodes) {
-    const writer = node.type === NODE_TYPE_SIMPLE_STEP ? meaning.steps[node.id]?.laysOut : null;
-    // Only when every arrow into the layout step comes from its writer, and
-    // not when the pair is a group's whole content: that group, folded, is the
-    // merged step, and opened, it shows the two.
-    const fed = args.edges.filter((edge) => edge.target === node.id);
-    const inPairGroup = meaning.steps[node.id]?.pairGroup != null;
-    if (
-      writer &&
-      !inPairGroup &&
-      drawnIds.has(writer) &&
-      fed.every((edge) => edge.source === writer)
-    ) {
-      absorbed.set(node.id, writer);
-    }
-  }
 
   const decisionIds = new Set(
     nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),
@@ -570,22 +647,74 @@ function stepLayoutSize(
 /** The gap under a terminal's icon row. */
 const ICON_ROW_GAP_PX = 4;
 
+/**
+ * How many badges a file-valued site draws at most. A site accepting more
+ * draws one fewer and a "+N" mark for the rest, whose accessible name and
+ * tooltip list every format, so none is dropped silently.
+ */
+export const FILE_BADGES_SHOWN = 3;
+/** The "+N" mark's type size, and its padding and border across, as `SimpleStyle.css` sets them. */
+export const FILE_MORE_FONT_PX = 11;
+const FILE_MORE_INSET_PX = 10;
+/** The gap between two badges (`.simple-file-badges`), and before the intent icon (`.simple-terminal-icons`). */
+const BADGE_GAP_PX = 3;
+const TERMINAL_ICON_GAP_PX = 6;
+/** A terminal's padding across, the widest of its weights (`.simple-terminal-text`). */
+const TERMINAL_INSET_PX = 12;
+
+/** The badges a site with these many formats draws, and how many the "+N" mark stands for. */
+export function fileBadgeSplit(count: number): { badges: number; more: number } {
+  if (count <= FILE_BADGES_SHOWN) return { badges: count, more: 0 };
+  return { badges: FILE_BADGES_SHOWN - 1, more: count - (FILE_BADGES_SHOWN - 1) };
+}
+
+/** The "+N" mark's words. */
+export function fileMoreWords(more: number): string {
+  return `+${more}`;
+}
+
+/** The width of a terminal's icon row: its intent icon, its badges and its "+N" mark. */
+function terminalIconsWidth(marks: SimpleTerminalMarks, iconPx: number, intentPx: number): number {
+  const parts: number[] = [];
+  if (hasIntentIcon(marks.intent)) parts.push(intentPx);
+  const { badges, more } = fileBadgeSplit(marks.fileFormats?.length ?? 0);
+  if (badges > 0) {
+    const badgeRow =
+      badges * ((iconPx * 28) / 32) +
+      (badges - 1) * BADGE_GAP_PX +
+      (more > 0
+        ? BADGE_GAP_PX +
+          textWidthPx(fileMoreWords(more), FILE_MORE_FONT_PX) * BOLD_WIDTH_FACTOR +
+          FILE_MORE_INSET_PX
+        : 0);
+    parts.push(badgeRow);
+  }
+  if (parts.length === 0) return 0;
+  return parts.reduce((sum, width) => sum + width, 0) + (parts.length - 1) * TERMINAL_ICON_GAP_PX;
+}
+
 function terminalLayoutSize(
   title: string,
   hasSubtitle: boolean,
   marks: SimpleTerminalMarks,
 ): { width: number; height: number } {
   const base = simpleTerminalSize(title, hasSubtitle);
-  const iconPx = marks.weight === "primary" ? ICON_PX.primaryFile : ICON_PX.terminalFile;
+  const primary = marks.weight === "primary";
+  const iconPx = primary ? ICON_PX.primaryFile : ICON_PX.terminalFile;
   const icons = marks.fileFormats || hasIntentIcon(marks.intent) ? iconPx + ICON_ROW_GAP_PX : 0;
-  if (marks.weight === "primary") {
-    return { width: base.width + 40, height: base.height + 18 + icons };
+  // The box is never narrower than its icon row, so every badge shows whole.
+  const iconRow =
+    terminalIconsWidth(marks, iconPx, primary ? ICON_PX.primaryIntent : ICON_PX.terminalIntent) +
+    2 * TERMINAL_INSET_PX;
+  const sized = (size: { width: number; height: number }) => ({
+    width: Math.max(size.width, Math.ceil(iconRow)),
+    height: size.height,
+  });
+  if (primary) {
+    return sized({ width: base.width + 40, height: base.height + 18 + icons });
   }
-  if (marks.weight === "secondary") {
-    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
+  if (marks.weight === "secondary" || marks.weight === "background") {
+    return sized({ width: base.width, height: Math.max(34, base.height - 10) + icons });
   }
-  if (marks.weight === "background") {
-    return { width: base.width, height: Math.max(34, base.height - 10) + icons };
-  }
-  return { width: base.width + (marks.isFile ? 20 : 0), height: base.height + icons };
+  return sized({ width: base.width + (marks.isFile ? 20 : 0), height: base.height + icons });
 }

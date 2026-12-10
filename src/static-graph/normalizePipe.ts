@@ -15,6 +15,7 @@ import type {
   PipeBlueprintUnion,
   PipeComposeConstructBlueprint,
   PipeComposeConstructField,
+  PipeHints,
   PipeType,
   SequenceStepSpec,
   StuffSpecInfo,
@@ -31,7 +32,14 @@ import {
   unquotedDottedInputNames,
 } from "./conceptRefs";
 import type { Diagnostic } from "./types";
-import { authoredRecord, boolOrNull, intOrNull, isPlainObject, strOrNull } from "./types";
+import {
+  authoredRecord,
+  boolOrNull,
+  intOrNull,
+  isPlainObject,
+  readHints,
+  strOrNull,
+} from "./types";
 
 export interface NormalizePipeContext {
   domain: string;
@@ -799,6 +807,16 @@ function readOutcome(value: unknown): { pipe: string; words: OutcomeWords | null
   return { pipe, words: Object.keys(words).length > 0 ? words : null };
 }
 
+/**
+ * A pipe's own hints table, as the member its registry entry carries: the
+ * words as written, keys sorted as the runtime emits them, unknown keys and
+ * words kept; no member when the pipe states none or an empty table.
+ */
+function pipeHintsOf(raw: unknown): { hints?: PipeHints } {
+  const hints = readHints(raw);
+  return hints === null ? {} : { hints };
+}
+
 // ─── Per-type normalization ──────────────────────────────────────────────────
 
 /**
@@ -819,6 +837,11 @@ export function normalizePipe(
     domain_code: ctx.domain,
     description: strOrNull(raw.description) ?? "",
     ...(strOrNull(raw.activity) ? { activity: strOrNull(raw.activity) } : {}),
+    // The step's title for a person reading the method, and its own hints
+    // (`stage`, `task`, `focus`, `stakes`), as the runtime's registry carries
+    // them: each absent when the pipe states none (MTHDS 11.2.0).
+    ...(strOrNull(raw.action) ? { action: strOrNull(raw.action) } : {}),
+    ...pipeHintsOf(raw.hints),
     inputs: normalizeInputs(raw.inputs, code, ctx),
     output: normalizeOutput(raw.output, code, ctx),
   };

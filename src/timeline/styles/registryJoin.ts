@@ -18,10 +18,10 @@ import type {
 import { isBindingStepSpec } from "@graph/types";
 import { humanizeInSentence } from "@graph/styles/humanize";
 import {
-  WORDING_SOURCE,
-  activityTitle,
+  asksForEmphasis,
   isPlumbingStep,
   registryConceptLookup,
+  runOwnWording,
   stepWording,
   type ConceptLookup,
   type StepWording,
@@ -37,7 +37,7 @@ import type { InvocationTreeNode } from "../invocationTree";
  */
 export type TimelinePipeRegistry = Readonly<Record<string, PipeBlueprintUnion>>;
 
-/** A line's title in plain words, and where it came from: the pipe's `activity`, its description or its code. */
+/** A line's title in plain words, and where it came from: the pipe's `activity`, its `action`, its description or its code. */
 export type JoinedTitle = StepWording;
 
 /** A pipe step of a sequence, with the number the contract gives it. */
@@ -201,7 +201,7 @@ export function joinedSequence(
 
 /**
  * A pipe's title by its `pipe_ref`: its `activity`, the words written for the
- * person watching the run; else its description; else its humanized code,
+ * person watching the run; else its `action`; else its description; else its humanized code,
  * `pipeCode` when given and otherwise the ref's last segment (`stepWording`).
  */
 export function titleOf(
@@ -232,7 +232,7 @@ function conceptLookupOf(registry: TimelinePipeRegistry | undefined): ConceptLoo
  * when its output's refinements, followed through the concepts the registry
  * declares, reach no file. A PipeFunc the registry cannot describe is shown.
  * A batch the registry declares is plumbing when its branch is and it states
- * no `activity` of its own (`isPlumbingBranch`).
+ * no `activity` or `action` of its own (`isPlumbingBranch`).
  */
 export function isPlumbingPipe(
   registry: TimelinePipeRegistry | undefined,
@@ -259,9 +259,10 @@ function plumbing(
 /**
  * Whether a batch is plumbing by its branch: the branch is plumbing, by
  * `branchType`, the type the run reports for it, or else by the pipe the
- * registry declares, and the batch states no `activity`. The MTHDS standard
- * ("What a Run Shows") words a batch by its own `activity` and never shows the
- * `activity` of a plumbing pipe, so the branch's does not keep the batch drawn.
+ * registry declares, and the batch states no words of its own, no `activity`
+ * and no `action`. The MTHDS standard ("What a Run Shows") words a batch by
+ * its own words and never shows those of a plumbing pipe, so the branch's do
+ * not keep the batch drawn.
  * A branch nothing names, or whose type nothing tells, is shown, never hidden
  * on a guess.
  */
@@ -272,7 +273,8 @@ function branchIsPlumbing(
   branchType: string | null,
   followed: Set<string>,
 ): boolean {
-  if (activityTitle(batch) || branchRef === null || followed.has(branchRef)) return false;
+  if (runOwnWording(batch) || asksForEmphasis(batch) || branchRef === null) return false;
+  if (followed.has(branchRef)) return false;
   followed.add(branchRef);
   const branch = pipeOf(registry, branchRef);
   const type = branchType ?? branch?.type ?? null;
@@ -296,7 +298,7 @@ export function isPlumbingBranch(
 
 /**
  * Whether a batch invocation is plumbing: its branch is plumbing, and the batch
- * states no `activity`. Its branch is the one `joinBatch` names, its type the
+ * states no `activity` or `action`. Its branch is the one `joinBatch` names, its type the
  * one its items report, else the registry's, as a plain step is judged by the
  * type the run reports.
  */
@@ -329,7 +331,7 @@ export function isPlumbingRef(
 export interface JoinedBatch {
   /** The branch pipe's `pipe_ref`, or `null` when neither the registry nor the snapshot names it. */
   branchRef: string | null;
-  /** The line's title: the batch's own `activity` when it states one, else the branch's wording, never the batch's description. */
+  /** The line's title: the batch's own `activity`, else its `action`, when it states one, else the branch's wording, never the batch's description. */
   title: JoinedTitle;
   /** The item's name in a sentence (`filing`), or `null` when the registry does not name it. */
   itemName: string | null;
@@ -367,9 +369,9 @@ export function joinBatch(
     const item = node.children.find((child) => child.segment?.kind === PATH_SEGMENT_KIND.ITEM);
     branchRef = item?.invocation.pipe_ref ?? null;
   }
-  const own = activityTitle(batch);
+  const own = runOwnWording(batch);
   const title: JoinedTitle = own
-    ? { title: own, source: WORDING_SOURCE.ACTIVITY }
+    ? own
     : branchRef
       ? titleOf(registry, branchRef)
       : stepWording(null, invocation.pipe_code);

@@ -1,94 +1,94 @@
 flowchart LR
 
     %% Pipe and stuff nodes within controller subgraphs
-    subgraph sg_n_38dd005a38["triage_claim"]
-        subgraph sg_n_4c6e2065a9["answer_claim"]
-            subgraph sg_n_89d04afd67["decline_claim"]
-                n_bf58c35c65["print_decline_letter"]
-                n_1968cf58e6["write_decline_letter"]
-                s_37b67cb199(["letter<br/>LetterContent"]):::stuff
+    subgraph sg_n_81a7fcf891["triage_claim"]
+        subgraph sg_n_28ec162af2["answer_claim"]
+            subgraph sg_n_bb4bed15b9["decline_claim"]
+                n_afeabce6f9["print_decline_letter"]
+                n_c0020e4417["write_decline_letter"]
+                s_a028525477(["letter<br/>LetterContent"]):::stuff
             end
-            subgraph sg_n_2fd527e513["pay_out"]
-                n_b6e6fd31ee["print_payout_letter"]
-                n_ea3d698ac4["write_payout_letter"]
-                s_ab20eb01fe(["letter<br/>LetterContent"]):::stuff
+            subgraph sg_n_04923f5c4a["pay_out"]
+                n_3384c6bc3f["print_payout_letter"]
+                n_b064f13541["write_payout_letter"]
+                s_9709f01e69(["letter<br/>LetterContent"]):::stuff
             end
-            subgraph sg_n_57f5ad8d28["send_adjuster"]
-                n_7b8b5be0d4["brief_adjuster"]
-                s_c29c3a75a5(["brief<br/>LetterContent"]):::stuff
-                n_5add6bee7d["print_adjuster_brief"]
+            subgraph sg_n_54a97ffa4c["send_adjuster"]
+                n_f1a7e5f5f7["brief_adjuster"]
+                s_b8ac56d4a5(["brief<br/>LetterContent"]):::stuff
+                n_05d54eaf7d["print_adjuster_brief"]
             end
-            s_681d315691(["response<br/>ClaimResponse"]):::stuff
+            s_ec001b0a9d(["response<br/>ClaimResponse"]):::stuff
         end
-        subgraph sg_n_8556424455["inspect_photo_batch"]
-            n_b30fbe6d84["inspect_photo"]
-            s_0fa94bc30c(["photo<br/>DamagePhoto"]):::stuff
-            s_42fafbfffb(["damage_observation<br/>DamageObservation"]):::stuff
-            n_013eb53a9c["inspect_photo"]
-            s_e36bfc779e(["photo<br/>DamagePhoto"]):::stuff
-            s_8f126923e0(["damage_observation<br/>DamageObservation"]):::stuff
+        subgraph sg_n_810433f42f["inspect_photo_batch"]
+            n_b35aa72080["inspect_photo"]
+            s_a72ac83429(["photo<br/>DamagePhoto"]):::stuff
+            s_c89f0e05db(["damage_observation<br/>DamageObservation"]):::stuff
+            n_345c26c1ad["inspect_photo"]
+            s_5e291e7c6b(["photo<br/>DamagePhoto"]):::stuff
+            s_89c835faa3(["damage_observation<br/>DamageObservation"]):::stuff
         end
-        n_d613f74c50["assess_coverage"]
-        s_6de51d3286(["assessment<br/>CoverageAssessment"]):::stuff
-        n_980925eee6["extract_claim_details"]
-        s_422e00b0db(["details<br/>ClaimDetails"]):::stuff
-        n_77295e108f["read_claim_form"]
-        s_edacc8c653(["claim_pages<br/>Page#91;#93;"]):::stuff
-        n_d748b05d26["read_policy"]
-        s_c0814515cd(["policy_pages<br/>Page#91;#93;"]):::stuff
+        n_3195cb6f95["assess_coverage"]
+        s_b782dc0e25(["assessment<br/>CoverageAssessment"]):::stuff
+        n_00986ffb2b["extract_claim_details"]
+        s_8e99619e36(["details<br/>ClaimDetails"]):::stuff
+        n_2cd91b05f4["read_claim_form"]
+        s_09fe70c921(["claim_pages<br/>Page#91;#93;"]):::stuff
+        n_f26ef4ce2a["read_policy"]
+        s_9e78f97344(["policy_pages<br/>Page#91;#93;"]):::stuff
     end
 
     %% Pipeline input stuff nodes (no producer)
-    s_10e66b48e2(["adjuster_notes<br/>Text"]):::stuff
-    s_f3299fcd0d(["claim_form<br/>ClaimForm"]):::stuff
-    s_32b137cea1(["claimant_name<br/>Text"]):::stuff
-    s_d8d4c8460e(["observations<br/>DamageObservation#91;#93;"]):::stuff
-    s_7e2fa63272(["policy<br/>Policy"]):::stuff
-    s_326c043e29(["reply_language<br/>Text"]):::stuff
+    s_ef448d6b5b(["adjuster_notes<br/>Text"]):::stuff
+    s_820578e09b(["claim_form<br/>ClaimForm"]):::stuff
+    s_f230972e56(["claimant_name<br/>Text"]):::stuff
+    s_c105e2c7cf(["observations<br/>DamageObservation#91;#93;"]):::stuff
+    s_d4fbe3e0d3(["policy<br/>Policy"]):::stuff
+    s_6bc554fc7b(["reply_language<br/>Text"]):::stuff
 
     %% Data flow edges: producer -> stuff -> consumer
-    n_1968cf58e6 --> s_37b67cb199
-    n_bf58c35c65 --> s_681d315691
-    n_b6e6fd31ee --> s_681d315691
-    n_5add6bee7d --> s_681d315691
-    n_b30fbe6d84 --> s_42fafbfffb
-    n_013eb53a9c --> s_8f126923e0
-    n_d748b05d26 --> s_c0814515cd
-    n_ea3d698ac4 --> s_ab20eb01fe
-    n_77295e108f --> s_edacc8c653
-    n_d613f74c50 --> s_6de51d3286
-    n_980925eee6 --> s_422e00b0db
-    n_7b8b5be0d4 --> s_c29c3a75a5
-    s_0fa94bc30c --> n_b30fbe6d84
-    s_e36bfc779e --> n_013eb53a9c
-    s_37b67cb199 --> n_bf58c35c65
-    s_10e66b48e2 --> n_d613f74c50
-    s_d8d4c8460e --> n_d613f74c50
-    s_c0814515cd --> n_d613f74c50
-    s_f3299fcd0d --> n_77295e108f
-    s_326c043e29 --> n_1968cf58e6
-    s_326c043e29 --> n_ea3d698ac4
-    s_326c043e29 --> n_7b8b5be0d4
-    s_7e2fa63272 --> n_d748b05d26
-    s_32b137cea1 --> n_1968cf58e6
-    s_32b137cea1 --> n_ea3d698ac4
-    s_32b137cea1 --> n_7b8b5be0d4
-    s_ab20eb01fe --> n_b6e6fd31ee
-    s_edacc8c653 --> n_980925eee6
-    s_6de51d3286 --> n_1968cf58e6
-    s_6de51d3286 --> n_ea3d698ac4
-    s_6de51d3286 --> n_7b8b5be0d4
-    s_422e00b0db --> n_1968cf58e6
-    s_422e00b0db --> n_ea3d698ac4
-    s_422e00b0db --> n_7b8b5be0d4
-    s_422e00b0db --> n_b30fbe6d84
-    s_422e00b0db --> n_013eb53a9c
-    s_422e00b0db --> n_d613f74c50
-    s_c29c3a75a5 --> n_5add6bee7d
+    n_b064f13541 --> s_9709f01e69
+    n_3195cb6f95 --> s_b782dc0e25
+    n_f1a7e5f5f7 --> s_b8ac56d4a5
+    n_f26ef4ce2a --> s_9e78f97344
+    n_b35aa72080 --> s_c89f0e05db
+    n_345c26c1ad --> s_89c835faa3
+    n_00986ffb2b --> s_8e99619e36
+    n_c0020e4417 --> s_a028525477
+    n_2cd91b05f4 --> s_09fe70c921
+    n_afeabce6f9 --> s_ec001b0a9d
+    n_3384c6bc3f --> s_ec001b0a9d
+    n_05d54eaf7d --> s_ec001b0a9d
+    s_9709f01e69 --> n_3384c6bc3f
+    s_c105e2c7cf --> n_3195cb6f95
+    s_ef448d6b5b --> n_3195cb6f95
+    s_b782dc0e25 --> n_c0020e4417
+    s_b782dc0e25 --> n_b064f13541
+    s_b782dc0e25 --> n_f1a7e5f5f7
+    s_b8ac56d4a5 --> n_05d54eaf7d
+    s_d4fbe3e0d3 --> n_f26ef4ce2a
+    s_820578e09b --> n_2cd91b05f4
+    s_9e78f97344 --> n_3195cb6f95
+    s_f230972e56 --> n_c0020e4417
+    s_f230972e56 --> n_b064f13541
+    s_f230972e56 --> n_f1a7e5f5f7
+    s_8e99619e36 --> n_c0020e4417
+    s_8e99619e36 --> n_b064f13541
+    s_8e99619e36 --> n_f1a7e5f5f7
+    s_8e99619e36 --> n_b35aa72080
+    s_8e99619e36 --> n_345c26c1ad
+    s_8e99619e36 --> n_3195cb6f95
+    s_a72ac83429 --> n_b35aa72080
+    s_5e291e7c6b --> n_345c26c1ad
+    s_a028525477 --> n_afeabce6f9
+    s_09fe70c921 --> n_00986ffb2b
+    s_6bc554fc7b --> n_c0020e4417
+    s_6bc554fc7b --> n_b064f13541
+    s_6bc554fc7b --> n_f1a7e5f5f7
 
     %% Batch edges: list-item relationships
-    s_42fafbfffb -."[0]".-> s_d8d4c8460e
-    s_8f126923e0 -."[1]".-> s_d8d4c8460e
+    s_c89f0e05db -."[0]".-> s_c105e2c7cf
+    s_89c835faa3 -."[1]".-> s_c105e2c7cf
 
     %% Style definitions
     classDef failed fill:#ffcccc,stroke:#cc0000
@@ -96,9 +96,9 @@ flowchart LR
     classDef controller fill:#e6f3ff,stroke:#0066cc
 
     %% Subgraph depth-based coloring
-    style sg_n_2fd527e513 fill:#fffde6
-    style sg_n_38dd005a38 fill:#e6f3ff
-    style sg_n_4c6e2065a9 fill:#e6ffe6
-    style sg_n_57f5ad8d28 fill:#fffde6
-    style sg_n_8556424455 fill:#e6ffe6
-    style sg_n_89d04afd67 fill:#fffde6
+    style sg_n_04923f5c4a fill:#fffde6
+    style sg_n_28ec162af2 fill:#e6ffe6
+    style sg_n_54a97ffa4c fill:#fffde6
+    style sg_n_810433f42f fill:#e6ffe6
+    style sg_n_81a7fcf891 fill:#e6f3ff
+    style sg_n_bb4bed15b9 fill:#fffde6

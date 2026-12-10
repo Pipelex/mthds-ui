@@ -3615,6 +3615,7 @@ export const INPUT_FORM_QUARTERLY_REVIEW_DECK = {
         concept_ref: "quarterly_review_deck.SalesWorkbook",
         description:
           "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline",
+        file_formats: ["xlsx", "csv"],
         gating: true,
         hints: {
           role: "subject",
@@ -3628,6 +3629,7 @@ export const INPUT_FORM_QUARTERLY_REVIEW_DECK = {
       {
         concept_ref: "quarterly_review_deck.PreviousDeck",
         description: "Last quarter's review deck, whose slides the new deck is built on",
+        file_formats: ["pptx"],
         gating: true,
         hints: {
           role: "reference",
@@ -4584,6 +4586,7 @@ export const INPUT_FORM_QUARTERLY_REVIEW_DECK = {
       {
         concept_ref: "quarterly_review_deck.PreviousDeck",
         description: "Last quarter's review deck, whose slides the new deck is built on",
+        file_formats: ["pptx"],
         gating: true,
         kind: "document",
         name: "previous_deck",
@@ -4599,6 +4602,7 @@ export const INPUT_FORM_QUARTERLY_REVIEW_DECK = {
         concept_ref: "quarterly_review_deck.SalesWorkbook",
         description:
           "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline",
+        file_formats: ["xlsx", "csv"],
         gating: true,
         kind: "document",
         name: "sales_workbook",
@@ -4952,6 +4956,7 @@ export const OUTPUT_FORM_QUARTERLY_REVIEW_DECK = {
     field: {
       concept_ref: "quarterly_review_deck.ReviewDeck",
       description: "The quarterly review as a PowerPoint deck",
+      file_formats: ["pptx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -5235,6 +5240,7 @@ export const OUTPUT_FORM_QUARTERLY_REVIEW_DECK = {
     field: {
       concept_ref: "quarterly_review_deck.FiguresAppendix",
       description: "The quarter's figures as a spreadsheet, for the appendix",
+      file_formats: ["xlsx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -5245,6 +5251,7 @@ export const OUTPUT_FORM_QUARTERLY_REVIEW_DECK = {
     field: {
       concept_ref: "quarterly_review_deck.ReviewDeck",
       description: "The quarterly review as a PowerPoint deck",
+      file_formats: ["pptx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],

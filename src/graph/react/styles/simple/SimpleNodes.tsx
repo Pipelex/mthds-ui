@@ -326,10 +326,13 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
   const decision = payloadOf(data, ["decision"] as const);
   if (!decision) return null;
   const statusClass = decision.graphMode !== "static" ? ` simple-decision--${decision.status}` : "";
+  const marks = marksOf(data);
+  const onThread = marks?.kind === "decision" && marks.onThread;
+  const stakes = marks?.kind === "decision" && marks.stakes === "high";
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
       <div
-        className={`simple-decision${statusClass}${marksOf(data)?.onThread ? " simple-decision--thread" : ""}${validationRingClass(data.validation)}`}
+        className={`simple-decision${statusClass}${onThread ? " simple-decision--thread" : ""}${validationRingClass(data.validation)}`}
       >
         <svg
           className="simple-decision-shape"
@@ -343,6 +346,7 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
           {decision.title}
         </div>
         <div className="simple-decision-marks">
+          {stakes && <StakesMark />}
           <StatusMark status={decision.status} graphMode={decision.graphMode} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
@@ -357,6 +361,8 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
 export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
   const frame = payloadOf(data, ["frame"] as const);
   if (!frame) return null;
+  const marks = marksOf(data);
+  const stakes = marks?.kind === "frame" && marks.stakes === "high";
   return (
     <div className={`simple-frame${validationRingClass(data.validation)}`}>
       <div className="simple-frame-header">
@@ -364,6 +370,8 @@ export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
           <ColorIcon name="arrow_sync" size={ICON_PX.header} />
           <span className="simple-frame-title-text">{frame.title}</span>
         </span>
+        {/* An opened batch keeps the flag its folded card carries. */}
+        {stakes && <StakesMark />}
         <StatusMark status={frame.status} graphMode={frame.graphMode} />
         <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         {frame.onFold && (

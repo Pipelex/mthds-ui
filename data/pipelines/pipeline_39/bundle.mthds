@@ -7,10 +7,12 @@ main_pipe   = "build_quarterly_review"
 [concept.SalesWorkbook]
 description = "The region's sales workbook for the quarter: bookings, renewals, churn and the pipeline"
 refines     = "Document"
+file_formats = ["xlsx", "csv"]
 
 [concept.PreviousDeck]
 description = "Last quarter's review deck, whose slides the new deck is built on"
 refines     = "Document"
+file_formats = ["pptx"]
 
 # ─── What the method works out ──────────────────────────────────────────────
 
@@ -58,10 +60,12 @@ executive_summary = { type = "text", description = "The quarter in three sentenc
 [concept.ReviewDeck]
 description = "The quarterly review as a PowerPoint deck"
 refines     = "Document"
+file_formats = ["pptx"]
 
 [concept.FiguresAppendix]
 description = "The quarter's figures as a spreadsheet, for the appendix"
 refines     = "Document"
+file_formats = ["xlsx"]
 
 # ─── The method ─────────────────────────────────────────────────────────────
 
@@ -69,6 +73,7 @@ refines     = "Document"
 type        = "PipeSequence"
 description = "Reads the figures, analyses them three ways at once, judges the quarter and builds the deck and its appendix"
 activity    = "Building the quarterly review"
+action      = "Build the quarterly review"
 output      = "ReviewDeck"
 steps = [
   { pipe = "read_workbook", result = "workbook_pages" },
@@ -90,6 +95,7 @@ audience_notes = { concept = "Text", hints = { role = "guidance", intent = "pros
 type        = "PipeExtract"
 description = "Reads the tabs of the sales workbook"
 activity    = "Reading the workbook"
+action      = "Read the workbook"
 inputs      = { sales_workbook = "SalesWorkbook" }
 output      = "Page[]"
 
@@ -97,6 +103,8 @@ output      = "Page[]"
 type        = "PipeLLM"
 description = "Reads the quarter's headline numbers off the workbook"
 activity    = "Reading off the figures"
+action      = "Read off the figures"
+hints       = { task = "extraction" }
 inputs      = { workbook_pages = "Page[]", quarter = "Text" }
 output      = "QuarterFigures"
 prompt      = """
@@ -111,6 +119,8 @@ Read the headline figures for $quarter off this sales workbook:
 type            = "PipeParallel"
 description     = "Analyses revenue, churn and the outlook at the same time"
 activity        = "Analysing the quarter"
+action          = "Analyse the quarter"
+hints           = { focus = "key" }
 inputs          = { figures = "QuarterFigures", region = "Text", quarter = "Text" }
 output          = "QuarterAnalyses"
 add_each_output = true
@@ -124,6 +134,7 @@ branches = [
 type        = "PipeLLM"
 description = "Explains where the revenue came from and how it grew"
 activity    = "Analysing revenue"
+action      = "Analyse revenue"
 inputs      = { figures = "QuarterFigures", region = "Text" }
 output      = "SectionDraft"
 prompt      = """
@@ -136,6 +147,7 @@ Write the revenue section of the $region quarterly review from these figures:
 type        = "PipeLLM"
 description = "Explains which accounts were lost and why"
 activity    = "Analysing churn"
+action      = "Analyse churn"
 inputs      = { figures = "QuarterFigures", region = "Text" }
 output      = "SectionDraft"
 prompt      = """
@@ -148,6 +160,7 @@ Write the churn section of the $region quarterly review from these figures:
 type        = "PipeSequence"
 description = "Looks up the market's news for the region, then forecasts next quarter"
 activity    = "Forecasting next quarter"
+action      = "Forecast next quarter"
 inputs      = { figures = "QuarterFigures", region = "Text", quarter = "Text" }
 output      = "SectionDraft"
 steps = [
@@ -159,6 +172,7 @@ steps = [
 type        = "PipeSearch"
 description = "Searches the web for the quarter's market news in the region"
 activity    = "Searching the market news"
+action      = "Search the market news"
 inputs      = { region = "Text", quarter = "Text" }
 output      = "SearchResult"
 prompt      = "Market news and competitor moves in $region during $quarter"
@@ -167,6 +181,7 @@ prompt      = "Market news and competitor moves in $region during $quarter"
 type        = "PipeLLM"
 description = "Forecasts next quarter from the pipeline and the market news"
 activity    = "Drafting the outlook"
+action      = "Draft the outlook"
 inputs      = { figures = "QuarterFigures", market_news = "SearchResult" }
 output      = "SectionDraft"
 prompt      = """
@@ -183,6 +198,8 @@ Forecast next quarter from the open pipeline and the market news.
 type        = "PipeLLM"
 description = "Judges the quarter against plan and writes the executive summary"
 activity    = "Judging the quarter"
+action      = "Judge the quarter"
+hints       = { focus = "key" }
 inputs      = { figures = "QuarterFigures", analyses = "QuarterAnalyses", audience_notes = "Text" }
 output      = "QuarterVerdict"
 prompt      = """
@@ -198,6 +215,8 @@ Keep in mind: $audience_notes
 type        = "PipeDocGen"
 description = "Lays the quarter's figures out as a spreadsheet for the appendix"
 activity    = "Laying out the appendix"
+action      = "Lay out the appendix"
+hints       = { focus = "minor" }
 inputs      = { figures = "QuarterFigures" }
 output      = "FiguresAppendix"
 format      = "xlsx"
@@ -207,6 +226,7 @@ filename    = "figures-appendix"
 type           = "PipeDocGen"
 description    = "Fills last quarter's slides with the verdict and the three sections"
 activity       = "Building the deck"
+action         = "Build the deck"
 inputs         = { verdict = "QuarterVerdict", analyses = "QuarterAnalyses", previous_deck = "PreviousDeck" }
 output         = "ReviewDeck"
 format         = "pptx"
