@@ -7,10 +7,12 @@
  * designer's catalog as data and the frames' vocabularies (`designerCatalog`,
  * `frameCatalog`), the brief projected from the descriptor (`inputBrief`,
  * `resultBrief`), the concepts the designer's inputs travel under, the prompt
- * pin (`PROMPT_HASH`), `seedLine`, the JSONL compiler (`specFromJsonl`,
- * `specToJsonl`), the checks (`validateAgainstCatalog`, `layoutFits`,
- * `layoutProblems`, `layoutCheckProblems`, `REPAIR_ATTEMPTS`) and the check on
- * a sample the designer wrote for itself (`writtenSampleOf`).
+ * pin (`PROMPT_HASH`), the provenance a stored layout records and the check on
+ * it (`LayoutProvenance`, `LAYOUT_PRODUCERS`, `isLayoutCurrent`), `seedLine`,
+ * the JSONL compiler (`specFromJsonl`, `specToJsonl`), the checks
+ * (`validateAgainstCatalog`, `layoutFits`, `layoutProblems`,
+ * `layoutCheckProblems`, `REPAIR_ATTEMPTS`) and the check on a sample the
+ * designer wrote for itself (`writtenSampleOf`).
  *
  * It is its own entry, with no `"use client"` directive, because the kernel
  * keeps it apart from its `./generative` entry for exactly that reason. In a
