@@ -19,7 +19,7 @@ Both entries are re-exported wholesale (`export *`), so they follow the kernel f
 
 ## Which entry, where
 
-The two entries are one layer split by where its code may run. **`./form/generative/headless` renders nothing**: the designer's catalog and the frames' vocabularies (`designerCatalog`, `frameCatalog`, `FRAMES`), the brief (`inputBrief`, `resultBrief`), the concepts the designer's inputs travel under, the prompt pin (`PROMPT_HASH`, `promptHashSubject`), `seedLine`, the JSONL compiler (`specFromJsonl`, `specToJsonl`), the checks (`validateAgainstCatalog`, `layoutFits`, `layoutProblems`, `layoutCheck`, `layoutCheckProblems`, `REPAIR_ATTEMPTS`), the check on a sample the designer wrote (`writtenSampleOf`), the state paths and `payloadToState`. It has no React and no `"use client"` directive. **`./form/generative` is all of that, plus what renders**: `GenerativePage`, `FrameHostProvider`, `createStateStore`, `useCheckedField`, `RevealPanel` and the rest of the page's React surface. Its first line is `"use client"`.
+The two entries are one layer split by where its code may run. **`./form/generative/headless` renders nothing**: the designer's catalog and the frames' vocabularies (`designerCatalog`, `frameCatalog`, `FRAMES`), the brief (`inputBrief`, `resultBrief`), the concepts the designer's inputs travel under, the prompt pin (`PROMPT_HASH`, `promptHashSubject`), the provenance a stored layout records (`LayoutProvenance`, `LAYOUT_PRODUCERS`, `isLayoutCurrent`), `seedLine`, the JSONL compiler (`specFromJsonl`, `specToJsonl`), the checks (`validateAgainstCatalog`, `layoutFits`, `layoutProblems`, `layoutCheck`, `layoutCheckProblems`, `REPAIR_ATTEMPTS`), the check on a sample the designer wrote (`writtenSampleOf`), the state paths and `payloadToState`. It has no React and no `"use client"` directive. **`./form/generative` is all of that, plus what renders**: `GenerativePage`, `FrameHostProvider`, `createStateStore`, `useCheckedField`, `RevealPanel` and the rest of the page's React surface. Its first line is `"use client"`.
 
 The directive is why the split exists. In a host running React Server Components, the server's module graph sees every export of a client module as a client reference, the plain functions included, and calling one there throws. So:
 
@@ -41,7 +41,7 @@ A host compiles the stored JSONL, runs the checks, and renders the page only whe
 import { useState } from "react";
 import {
   GenerativePage,
-  PROMPT_HASH,
+  isLayoutCurrent,
   layoutFits,
   specFromJsonl,
   validateAgainstCatalog,
@@ -55,7 +55,7 @@ function MethodPage({ stored, fields, store, onRun, plainForm }) {
   const renderable =
     !broken &&
     spec !== null &&
-    stored.promptHash === PROMPT_HASH &&
+    isLayoutCurrent(stored.provenance) &&
     validateAgainstCatalog(spec).ok &&
     layoutFits({ inputs: fields }, spec);
 
@@ -71,6 +71,8 @@ function MethodPage({ stored, fields, store, onRun, plainForm }) {
   );
 }
 ```
+
+**Who wrote a layout decides whether the prompt hash binds it.** Since kernel 0.53.0 a stored layout records its provenance as a `LayoutProvenance`: `{ producer: "designer-method", promptHash }` for a layout the designer method produced, stamped with the `PROMPT_HASH` it ran under, or `{ producer: "agent", agent? }` for one an agent wrote itself against a frame's catalog, which carries no hash because no designer prompt was involved. `isLayoutCurrent(provenance)` is the hash condition alone: true for a designer-method layout whose hash is the installed pin and for an agent's, false for a stale hash, a missing or malformed record and a producer it does not know, and it never throws. A layout it calls current is still held to the two checks before it renders. A host whose stored records predate the provenance builds one from the hash it kept, `{ producer: "designer-method", promptHash: record.promptHash }`, since a missing record reads as stale. `LAYOUT_PRODUCERS` lists the producers a record may name. The kernel's document, under "The prompt hash binds only the designer method's layouts", is the full rule.
 
 `fields` is the descriptor the host already derives for the plain form, through `@pipelex/mthds-ui/form`, and `plainForm` is that form, such as a `RunPanel` from `@pipelex/mthds-ui/form/react`. `store` is the json-render state store the host owns, made with the entry's own `createStateStore`, seeded with `seedInputs(fields)` and read back to start the run. The kernel's document, under "Rendering a page", says what the store and the scope each carry.
 

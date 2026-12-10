@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.53.0 (Breaking)**: the form kernel's range moves from `^0.52.0` to `^0.53.0`, so `./form/generative` and `./form/generative/headless` carry the kernel's layout provenance: `LayoutProvenance` records whether a stored layout was produced by the designer method under a prompt hash or written by an agent against a frame's catalog, `isLayoutCurrent` answers whether that record still stands (a designer-method layout while its hash is `PROMPT_HASH`, an agent's always, a missing or malformed record never, without throwing), and `LAYOUT_PRODUCERS` lists the producers a record may name. A host can now render an agent-written layout without inventing a hash for it, and one whose records keep only a hash builds `{ producer: "designer-method", promptHash }` from it. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.53` with this release, or it ends up with a second copy. See [docs/generative-layout.md](docs/generative-layout.md#rendering-a-stored-layout).
+
 ## [v0.69.0] - 2026-12-10
 
 ### Added

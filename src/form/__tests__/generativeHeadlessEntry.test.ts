@@ -28,6 +28,7 @@ import type {
   Frame as KernelFrame,
   LayoutCheck as KernelLayoutCheck,
   LayoutDescriptor as KernelLayoutDescriptor,
+  LayoutProvenance as KernelLayoutProvenance,
   SpecVerdict as KernelSpecVerdict,
   WrittenSample as KernelWrittenSample,
 } from "@pipelex/mthds-form/generative/headless";
@@ -42,11 +43,13 @@ import * as generative from "@form/generative/index";
 import * as headless from "@form/generative/headless/index";
 import {
   FRAMES,
+  LAYOUT_PRODUCERS,
   PROMPT_HASH,
   REPAIR_ATTEMPTS,
   designerCatalog,
   frameCatalog,
   inputBrief,
+  isLayoutCurrent,
   layoutCheck,
   layoutCheckProblems,
   resultBrief,
@@ -58,6 +61,7 @@ import {
   type Frame,
   type LayoutCheck,
   type LayoutDescriptor,
+  type LayoutProvenance,
   type SpecVerdict,
   type WrittenSample,
 } from "@form/generative/headless/index";
@@ -153,6 +157,9 @@ describe("the ./form/generative/headless entry", () => {
     expect(headless.layoutCheckProblems).toBe(kernelHeadless.layoutCheckProblems);
     expect(headless.layoutCheck).toBe(kernelHeadless.layoutCheck);
     expect(headless.writtenSampleOf).toBe(kernelHeadless.writtenSampleOf);
+    // Kernel 0.53.0: the provenance check a host runs on a stored layout.
+    expect(headless.isLayoutCurrent).toBe(kernelHeadless.isLayoutCurrent);
+    expect(headless.LAYOUT_PRODUCERS).toBe(kernelHeadless.LAYOUT_PRODUCERS);
   });
 
   it("is the half of ./form/generative that renders nothing: the same functions and the same pin", () => {
@@ -183,12 +190,28 @@ describe("the ./form/generative/headless entry", () => {
     expectTypeOf<Frame>().toEqualTypeOf<KernelFrame>();
     expectTypeOf<LayoutCheck>().toEqualTypeOf<KernelLayoutCheck>();
     expectTypeOf<LayoutDescriptor>().toEqualTypeOf<KernelLayoutDescriptor>();
+    // Kernel 0.53.0: who wrote a stored layout, which decides whether the
+    // prompt hash binds it.
+    expectTypeOf<LayoutProvenance>().toEqualTypeOf<KernelLayoutProvenance>();
     expectTypeOf<SpecVerdict>().toEqualTypeOf<KernelSpecVerdict>();
     expectTypeOf<WrittenSample>().toEqualTypeOf<KernelWrittenSample>();
     expectTypeOf(designerCatalog).returns.toEqualTypeOf<DesignerCatalog>();
     expectTypeOf(inputBrief).returns.toEqualTypeOf<DesignerBrief>();
     expectTypeOf(layoutCheckProblems).returns.toEqualTypeOf<string[]>();
     expectTypeOf(writtenSampleOf).returns.toEqualTypeOf<WrittenSample>();
+    expectTypeOf(isLayoutCurrent).parameter(0).toEqualTypeOf<LayoutProvenance | null | undefined>();
+    expectTypeOf(isLayoutCurrent).returns.toEqualTypeOf<boolean>();
+  });
+
+  it("tells a stored layout's provenance current by this entry's pin, whoever wrote it", () => {
+    // A host stamps a designer-method layout with this entry's pin and keeps an
+    // agent's with no hash; the check reads both back without throwing.
+    expect([...LAYOUT_PRODUCERS].sort()).toEqual(["agent", "designer-method"]);
+    expect(isLayoutCurrent({ producer: "designer-method", promptHash: PROMPT_HASH })).toBe(true);
+    expect(isLayoutCurrent({ producer: "designer-method", promptHash: "stale" })).toBe(false);
+    expect(isLayoutCurrent({ producer: "agent" })).toBe(true);
+    expect(isLayoutCurrent(undefined)).toBe(false);
+    expect(isLayoutCurrent(null)).toBe(false);
   });
 });
 
