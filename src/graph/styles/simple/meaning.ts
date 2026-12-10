@@ -20,6 +20,7 @@ import type {
   ConceptInfo,
   GraphSpec,
   GraphSpecNode,
+  GraphSpecNodeIoItem,
   NodePipeType,
   OutcomeWords,
   PipeBlueprintUnion,
@@ -605,6 +606,53 @@ function hintedRole(slot: StuffSpecInfo | undefined): InputRole | null {
   return inVocabulary(ROLE_WORDS, role) ? role : null;
 }
 
+/**
+ * Inputs of one concept, one multiplicity and the same readers (the steps
+ * that read them), none stating a role, are twins: nothing the method says
+ * tells them apart, so each takes the role and the weight of the first twin
+ * the method lists. Two `Image[]` inputs read by the same steps are drawn
+ * alike rather than one as the subject and the other as a dashed reference,
+ * as the guess by position would. An input that states a role is no twin.
+ */
+function weighTwinsAlike(
+  ctx: Ctx,
+  inputs: InputMeaning[],
+  rootInputs: readonly GraphSpecNodeIoItem[],
+  rootPipe: PipeBlueprintUnion | null,
+): void {
+  const readersOf = (digest: string | undefined): string =>
+    ctx.spec.nodes
+      .filter(
+        (node) =>
+          !(node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) &&
+          node.io.inputs.some((item) => digest !== undefined && item.digest === digest),
+      )
+      .map((node) => node.id)
+      .sort()
+      .join("\u0000");
+  const twins = new Map<string, InputMeaning[]>();
+  for (const [index, item] of rootInputs.entries()) {
+    const input = inputs[index];
+    const slot: StuffSpecInfo | undefined = ownEntry(rootPipe?.inputs, item.name);
+    const readers = readersOf(item.digest);
+    if (!slot || readers === "" || input.role.source.from === "hint") continue;
+    const key = [
+      `${slot.concept.domain_code}.${slot.concept.code}`,
+      String(slot.multiplicity ?? ""),
+      readers,
+    ].join("\u0001");
+    twins.set(key, [...(twins.get(key) ?? []), input]);
+  }
+  for (const group of twins.values()) {
+    if (group.length < 2) continue;
+    const [leader, ...others] = group;
+    for (const input of others) {
+      input.role = guessed(leader.role.value, `read alike with ${leader.name}`);
+      input.weight = leader.weight;
+    }
+  }
+}
+
 /** Compute what each piece of the method is. */
 export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const ctx: Ctx = {
@@ -665,6 +713,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   for (const input of inputs) {
     if (input.role.value === "subject" && input !== leadSubject) input.weight = "secondary";
   }
+  weighTwinsAlike(ctx, inputs, rootInputs, rootPipe);
   const roleOfDigest = new Map(inputs.map((input) => [input.digest, input.role.value]));
 
   // ── The subject's thread: every value derived from a subject input ──

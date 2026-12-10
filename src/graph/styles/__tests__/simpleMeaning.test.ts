@@ -785,6 +785,62 @@ describe("one subject leads (drawing v02)", () => {
   });
 });
 
+describe("inputs of one concept read by the same steps", () => {
+  const method = (pagesSlot: string, pagesReaders: "both" | "one") =>
+    buildMethodMeaning(
+      specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { reader = "Text", pictures = "Image[]", pages = ${pagesSlot} }
+output = "Text"
+steps = [{ pipe = "look", result = "seen" }, { pipe = "judge", result = "verdict" }]
+[pipe.look]
+type = "PipeLLM"
+description = "Looks"
+inputs = { reader = "Text", pictures = "Image[]", pages = "Image[]" }
+output = "Text"
+prompt = "@reader @pictures @pages"
+[pipe.judge]
+type = "PipeLLM"
+description = "Judges"
+inputs = ${pagesReaders === "both" ? '{ seen = "Text", pictures = "Image[]", pages = "Image[]" }' : '{ seen = "Text", pictures = "Image[]" }'}
+output = "Text"
+prompt = "@seen @pictures"
+`),
+    );
+  const input = (meaning: MethodMeaning, name: string) => {
+    const found = meaning.inputs.find((candidate) => candidate.name === name);
+    if (!found) throw new Error(`no input ${name}`);
+    return found;
+  };
+
+  it("weights them alike when neither states a role", () => {
+    const meaning = method('"Image[]"', "both");
+    const pictures = input(meaning, "pictures");
+    const pages = input(meaning, "pages");
+    expect(pictures.role.value).toBe("subject");
+    expect(pages.role.value).toBe("subject");
+    expect(pages.weight).toBe(pictures.weight);
+    expect(meaning.thread.has(pages.digest)).toBe(true);
+  });
+
+  it("keeps the guess when another step reads only one of them", () => {
+    const meaning = method('"Image[]"', "one");
+    expect(input(meaning, "pictures").weight).toBe("primary");
+    expect(input(meaning, "pages").role.value).toBe("reference");
+    expect(input(meaning, "pages").weight).toBe("background");
+  });
+
+  it("keeps a role the method states", () => {
+    const meaning = method('{ concept = "Image[]", hints = { role = "reference" } }', "both");
+    expect(input(meaning, "pictures").role.value).toBe("subject");
+    expect(input(meaning, "pages").role).toEqual({ value: "reference", source: { from: "hint" } });
+  });
+});
+
 describe("write-and-lay-out pairs", () => {
   it("pairs a layout step with the one step that wrote all it lays out", () => {
     const claim = methodMeaning("claim_triage");

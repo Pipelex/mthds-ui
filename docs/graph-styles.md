@@ -126,7 +126,9 @@ A step's stakes are never guessed: nothing in a method says reliably which mista
 | reference       | Another file input                                                      |
 | context         | Any other input                                                         |
 
-When several inputs are subjects, the first the method lists leads and the others are drawn at a context's weight, still on the thread.
+Inputs of one concept and one multiplicity that the same steps read, none of them stating a role, are drawn alike: each takes the role and the weight of the first of them the method lists, so a panel review's `pictures` and `pages`, both `Image[]` read by both reviewers, are two subjects of the same weight rather than a subject and a dashed reference.
+
+When several inputs are subjects, the first the method lists leads and the others are drawn at a context's weight, still on the thread, unless they are drawn alike with it as above.
 
 | A value's standing | When                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
