@@ -1252,6 +1252,19 @@ describe("validateGraphSpec — meaning facts", () => {
     }
   });
 
+  it("drops a value that is not a word under a hint key the standard does not define", () => {
+    const spec = withSlot({ hints: { role: "subject", weight: 2 } });
+    const pipe = (spec.pipe_registry as Record<string, Record<string, unknown>>)["demo.summarize"];
+    pipe.hints = { stakes: "high", owner: { team: "legal" } };
+    const conceptSpec = withConcept({ hints: { intent: "label", score: [1, 2] } });
+    const validated = validateGraphSpec(spec).pipe_registry?.["demo.summarize"];
+    expect(validated?.hints).toEqual({ stakes: "high" });
+    expect(validated?.inputs.text.hints).toEqual({ role: "subject" });
+    expect(validateGraphSpec(conceptSpec).concept_registry?.["demo.Assessment"]?.hints).toEqual({
+      intent: "label",
+    });
+  });
+
   it("checks the facts of a concept a pipe embeds too", () => {
     const spec = withSlot({});
     const pipe = (spec.pipe_registry as Record<string, { output: { concept: object } }>)[

@@ -516,15 +516,34 @@ function presentMember(owner: Record<string, unknown>, key: string): boolean {
   return owner[key] !== undefined;
 }
 
-/** A hints table: a flat map of words. */
-function validateHints(owner: Record<string, unknown>, path: string): void {
+/** The hint keys the standard defines on a value: a concept, a structure field, an input slot. */
+const VALUE_HINT_KEYS: ReadonlySet<string> = new Set(["role", "intent", "part"]);
+/** The hint keys the standard defines on a pipe (MTHDS 11.2.0). */
+const PIPE_HINT_KEYS: ReadonlySet<string> = new Set(["stage", "task", "focus", "stakes"]);
+
+/**
+ * A hints table: a flat map of words. A key the standard defines must hold a
+ * string, since the runtime types every hint word as one and cannot write
+ * anything else there, so another value is a malformed spec. A key the
+ * standard does not define is a host's or a later version's, which no style
+ * reads: a value of another shape under it is dropped, as an unusable
+ * `action` is, rather than refusing the whole graph.
+ */
+function validateHints(
+  owner: Record<string, unknown>,
+  path: string,
+  standardKeys: ReadonlySet<string>,
+): void {
   if (!presentMember(owner, "hints")) return;
   const hints = owner.hints;
   if (!isPlainObject(hints)) fail(`${path}.hints`, `expected an object, got ${describe(hints)}`);
   for (const [key, word] of Object.entries(hints)) {
-    if (typeof word !== "string") {
-      fail(`${path}.hints.${key}`, `expected a string, got ${describe(word)}`);
+    if (typeof word === "string") continue;
+    if (!standardKeys.has(key)) {
+      delete hints[key];
+      continue;
     }
+    fail(`${path}.hints.${key}`, `expected a string, got ${describe(word)}`);
   }
 }
 
@@ -571,7 +590,7 @@ function validateChoices(owner: Record<string, unknown>, path: string): void {
 /** A concept's meaning facts, wherever a concept is carried. */
 function validateConceptFacts(concept: unknown, path: string): void {
   if (!isPlainObject(concept)) return;
-  validateHints(concept, path);
+  validateHints(concept, path, VALUE_HINT_KEYS);
   validateUnit(concept, path);
   validateFileFormats(concept, path);
   if (!presentMember(concept, "fields")) return;
@@ -580,7 +599,7 @@ function validateConceptFacts(concept: unknown, path: string): void {
   for (const [name, facts] of Object.entries(fields)) {
     const at = `${path}.fields.${name}`;
     if (!isPlainObject(facts)) fail(at, `expected an object, got ${describe(facts)}`);
-    validateHints(facts, at);
+    validateHints(facts, at, VALUE_HINT_KEYS);
     validateUnit(facts, at);
     validateFileFormats(facts, at);
     validateChoices(facts, at);
@@ -603,11 +622,11 @@ function validateMeaningFacts(raw: Record<string, unknown>): void {
     if (presentMember(pipe, "action") && !(typeof pipe.action === "string" && pipe.action.trim())) {
       delete pipe.action;
     }
-    validateHints(pipe, at);
+    validateHints(pipe, at, PIPE_HINT_KEYS);
     if (isPlainObject(pipe.inputs)) {
       for (const [name, slot] of Object.entries(pipe.inputs)) {
         if (!isPlainObject(slot)) continue;
-        validateHints(slot, `${at}.inputs.${name}`);
+        validateHints(slot, `${at}.inputs.${name}`, VALUE_HINT_KEYS);
         validateFileFormats(slot, `${at}.inputs.${name}`);
         validateConceptFacts(slot.concept, `${at}.inputs.${name}.concept`);
       }
