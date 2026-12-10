@@ -79,6 +79,11 @@ export const LiveStatusCycling: Story = {
 
 // ─── Static statusMap ───────────────────────────────────────────────────────
 
+/**
+ * The host draws a dry run's graph and overlays a run's statuses: the cards it
+ * names show theirs, and the one it leaves out shows none, since a dry run's
+ * own statuses are mocks.
+ */
 export const MixedStatuses: Story = {
   args: {
     graph: { graphSpec: DRY_RUN_CATALOG.DRY_SIMPLE_SEQUENCE.spec },
@@ -98,11 +103,16 @@ export const MixedStatuses: Story = {
       },
       { timeout: 5000 },
     );
+    await waitFor(() =>
+      expect(canvasElement.querySelectorAll(".pipe-card-status-dot")).toHaveLength(3),
+    );
+    await expect(canvasElement.querySelectorAll(".pipe-card-status-dot--pulse")).toHaveLength(1);
   },
 };
 
 // ─── No statusMap (baseline) ────────────────────────────────────────────────
 
+/** A dry run's graph with no overlay: its statuses are mocks, so no card shows one. */
 export const NoStatusMap: Story = {
   args: {
     graph: { graphSpec: DRY_RUN_CATALOG.DRY_SIMPLE_SEQUENCE.spec },
@@ -117,5 +127,7 @@ export const NoStatusMap: Story = {
       },
       { timeout: 5000 },
     );
+    await expect(canvasElement.querySelector(".pipe-card")).not.toBeNull();
+    await expect(canvasElement.querySelector(".pipe-card-status-dot")).toBeNull();
   },
 };

@@ -5,6 +5,7 @@
  */
 import { describe, it, expect } from "vitest";
 import type { PipeStatus } from "@graph/types";
+import { showsRunStatus } from "@graph/types";
 import { applyStatusOverrides } from "@graph/react";
 import { toAppNodes } from "@graph/react/rfTypes";
 import { nodeRunStatus } from "@graph/react/viewer/GraphViewer";
@@ -49,6 +50,20 @@ describe("status on the simple style", () => {
     for (const node of updated.filter((n) => n.data.simple?.kind === "input")) {
       expect(statusOf(node.data.simple)).toBeUndefined();
     }
+  });
+
+  it("hides a dry run's own status and shows the one a host's entry gives", () => {
+    const { nodes } = projectStyle(reviewSpec("CV_SCREENING", "dry"), "simple");
+    const appNodes = toAppNodes(nodes);
+    const step = appNodes.find((n) => n.data.simple?.kind === "step" && n.data.pipeCode);
+    const code = step?.data.pipeCode;
+    const payload = step?.data.simple;
+    if (!step || !code || payload?.kind !== "step") throw new Error("no step with a pipe code");
+    expect(showsRunStatus(payload)).toBe(false);
+    const updated = applyStatusOverrides(appNodes, { [code]: "running" });
+    const after = updated.find((n) => n.id === step.id)?.data.simple;
+    if (after?.kind !== "step") throw new Error("the step lost its payload");
+    expect(showsRunStatus(after)).toBe(true);
   });
 
   it("paints no status on a static graph", () => {

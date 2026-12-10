@@ -118,7 +118,7 @@ missing `mode`. Unknown modes are rejected.
 | Mode     | Source                                         | Purpose                                | Runtime chrome |
 | -------- | ---------------------------------------------- | -------------------------------------- | -------------- |
 | `static` | Authored `.mthds` TOML via `src/static-graph/` | Method structure preview               | Hidden         |
-| `dry`    | Pipelex dry-run trace                          | Executability and mocked run structure | Shown          |
+| `dry`    | Pipelex dry-run trace                          | Executability and mocked run structure | Status hidden  |
 | `live`   | Pipelex live trace                             | Actual run state and data              | Shown          |
 
 Static cards do not show status dots, pulse animation, or status titles.
@@ -126,9 +126,21 @@ Static pipe details hide status, duration, metrics, and execution-data dumps.
 They keep authored blueprint sections, IO, concept links, descriptions, static
 tags, and errors/diagnostics when present.
 
-Dry pipe details keep run status and timing chrome, but hide generated mock
-payloads, metrics, and rendered execution-data values. Dry stuff-node details
-show concept structure only, not the generated data created by the fixture run.
+A dry run mocks every output and runs nothing, so its graph shows no run status
+either: no status dot or mark on a card or step, no status, duration or cost in
+a panel, and no count of runs done. Its statuses and timings are the mock's, and
+a "done" there would say a step ran when it did not. Dry pipe details also hide
+generated mock payloads, metrics, and rendered execution-data values; they keep
+the authored sections, the resolved model, and a node's problem when it has one.
+Dry stuff-node details show concept structure only, not the generated data
+created by the fixture run. `specStatusesAreARun(mode)` is the one rule: true for
+`live` and for a legacy spec with no mode, false for `static` and `dry`.
+
+A host's `statusMap` is a run's status, so it shows on a dry graph: a host may
+draw a method's dry graph as the scaffold and overlay a live run's statuses on
+it. An entry marks the node it reaches (`statusOverlaid`), and the card, the
+step and both panels show that status (`showsRunStatus`), without the dry
+trace's timing or run counts.
 
 `statusMap` overlays are ignored for static cards. Live-status overlay onto a
 static graph needs a separate identity-mapping design because repeated

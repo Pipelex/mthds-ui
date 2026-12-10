@@ -112,6 +112,40 @@ describe("statusMap apply", () => {
   });
 });
 
+describe("statusMap on a dry run's graph", () => {
+  it("marks the status an entry gives as a run's, so the card shows it", async () => {
+    const spec = makeMinimalSpec(2);
+    spec.meta = { format: "mthds", mode: "dry" };
+    const result = await runFullPipeline(spec);
+
+    const updated = applyStatusOverrides(result.appNodes, { step_0: "running" });
+
+    const step0 = updated.find((n) => n.data.pipeCode === "step_0")?.data.pipeCardData;
+    expect(step0?.status).toBe("running");
+    expect(step0?.statusOverlaid).toBe(true);
+    const step1 = updated.find((n) => n.data.pipeCode === "step_1")?.data.pipeCardData;
+    expect(step1?.statusOverlaid).toBeUndefined();
+  });
+
+  it("marks an entry that repeats the mock's status, whose own status is hidden", async () => {
+    const spec = makeMinimalSpec(2);
+    spec.meta = { format: "mthds", mode: "dry" };
+    const result = await runFullPipeline(spec);
+    const step0 = result.appNodes.find((n) => n.data.pipeCode === "step_0");
+    const mockStatus = step0?.data.pipeCardData?.status;
+    if (!step0 || !mockStatus) throw new Error("no step_0 card");
+
+    const updated = applyStatusOverrides(result.appNodes, { step_0: mockStatus });
+    const after = updated.find((n) => n.data.pipeCode === "step_0");
+    expect(after).not.toBe(step0);
+    expect(after?.data.pipeCardData?.statusOverlaid).toBe(true);
+
+    // Once marked, the same entry changes nothing.
+    const again = applyStatusOverrides(updated, { step_0: mockStatus });
+    expect(again.find((n) => n.data.pipeCode === "step_0")).toBe(after);
+  });
+});
+
 describe("statusMap with undefined/empty", () => {
   it("returns nodes unchanged when statusMap is undefined", async () => {
     const spec = makeMinimalSpec(2);

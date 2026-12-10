@@ -5,13 +5,14 @@ import type {
   NodePipeType,
   PipeBlueprintUnion,
   GraphSpec,
+  PipeStatus,
 } from "@graph/types";
 import {
+  graphSpecMode,
   isBindingNode,
-  isDryGraphSpec,
   isFailingPipeNode,
-  isStaticGraphSpec,
   multiplicitySuffix,
+  specStatusesAreARun,
 } from "@graph/types";
 import { PIPE_STATUS_COLOR } from "@graph/react/statusColors";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
@@ -77,20 +78,33 @@ export interface PipeDetailPanelProps {
   node: GraphSpecNode;
   spec: GraphSpec;
   onConceptClick?: (conceptRef: string) => void;
+  /**
+   * The status a host's `statusMap` gave the node on the canvas, which the
+   * spec node does not carry. It is a run's status on any graph but a static
+   * one, so the panel shows it even on a dry run's graph.
+   */
+  overlaidStatus?: PipeStatus;
 }
 
 // ─── Component ──────────────────────────────────────────────────────────
 
-export function PipeDetailPanel({ node, spec, onConceptClick }: PipeDetailPanelProps) {
+export function PipeDetailPanel({
+  node,
+  spec,
+  onConceptClick,
+  overlaidStatus,
+}: PipeDetailPanelProps) {
   const pipeType = node.pipe_type;
   const isController = CONTROLLER_TYPES.has(pipeType);
   // A binding step runs no pipe, so the registry holds no blueprint for it: its
   // own section says what it binds, and no "Blueprint not available" is shown.
   const isBinding = isBindingNode(node);
-  const isStatic = isStaticGraphSpec(spec);
-  const showsGeneratedData = !isStatic && !isDryGraphSpec(spec);
+  // A static graph ran nothing and a dry run mocked every output, so neither's
+  // own statuses, timings or values are a run's (`specStatusesAreARun`).
+  const showsGeneratedData = specStatusesAreARun(graphSpecMode(spec));
+  const showsStatus = showsGeneratedData || overlaidStatus !== undefined;
   const badge = PIPE_TYPE_BADGES[pipeType];
-  const status = node.status;
+  const status = overlaidStatus ?? node.status;
   const statusColor = STATUS_COLORS[status] ?? PIPE_STATUS_COLOR.scheduled;
 
   // The same lookup the card makes, so the two never disagree about which pipe
@@ -128,16 +142,16 @@ export function PipeDetailPanel({ node, spec, onConceptClick }: PipeDetailPanelP
         </div>
 
         {/* Status + Duration + Cost — three facts about the same run, on one
-            line. Cost is gated on showsGeneratedData, i.e. a real run: a dry run
-            executes nothing, so its usage counts are simulated and stating a
-            price (even "none") would answer a question that does not apply. */}
-        {!isStatic && (
+            line. Duration and cost are gated on showsGeneratedData, i.e. a real
+            run: a dry run executes nothing, so its timing and usage counts are
+            simulated, and a host's overlaid status brings no timing of its own. */}
+        {showsStatus && (
           <div className="detail-status">
             <span className="detail-status-dot" style={{ background: statusColor }} />
             <span className="detail-status-label" style={{ color: statusColor }}>
               {status}
             </span>
-            {node.timing?.duration != null && (
+            {showsGeneratedData && node.timing?.duration != null && (
               <span className="detail-duration">{formatDuration(node.timing.duration)}</span>
             )}
             {showsGeneratedData && node.usage && (

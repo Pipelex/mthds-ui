@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **A dry run's graph shows no run status**: a graph whose spec is `meta.mode: "dry"` no longer marks its steps as done, in either style: no status mark on a simple-style step, decision or frame, no status dot on a detailed card, and no status, duration or run count in either detail panel, since a dry run mocks every output and runs nothing. A host's `statusMap` is a run's status and still shows on a dry graph, marked on the node as `statusOverlaid`; a live graph and a legacy one with no mode are unchanged. `specStatusesAreARun` and `showsRunStatus` state the rule. See [docs/static-graph.md](docs/static-graph.md#static-vs-dry-vs-live).
+
 ## [v0.70.0] - 2026-12-10
 
 ### Changed

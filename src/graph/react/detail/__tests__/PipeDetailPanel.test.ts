@@ -4,7 +4,13 @@ import { describe, expect, it } from "vitest";
 import { buildProblem } from "mthds/errors";
 import type { Problem } from "mthds/errors";
 
-import type { ConceptInfo, GraphSpec, GraphSpecNode, PipeBlueprintUnion } from "@graph/types";
+import type {
+  ConceptInfo,
+  GraphSpec,
+  GraphSpecNode,
+  PipeBlueprintUnion,
+  PipeStatus,
+} from "@graph/types";
 import { PipeDetailPanel } from "../PipeDetailPanel";
 
 function makeNode(): GraphSpecNode {
@@ -31,14 +37,14 @@ function makeNode(): GraphSpecNode {
   };
 }
 
-function renderPanel(mode?: "dry" | "live" | "static"): string {
+function renderPanel(mode?: "dry" | "live" | "static", overlaidStatus?: PipeStatus): string {
   const node = makeNode();
   const spec: GraphSpec = {
     meta: mode === undefined ? { format: "mthds" } : { format: "mthds", mode },
     nodes: [node],
     edges: [],
   };
-  return renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec }));
+  return renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec, overlaidStatus }));
 }
 
 const DOCUMENT_CONCEPT: ConceptInfo = {
@@ -124,16 +130,25 @@ describe("PipeDetailPanel mode chrome", () => {
     expect(html).toContain("accepted");
   });
 
-  it("keeps dry-run status chrome but hides generated payload data", () => {
+  it("hides a dry run's status and timing, which are mocks, and its generated payload data", () => {
     const html = renderPanel("dry");
 
-    expect(html).toContain("detail-status");
-    expect(html).toContain("scheduled");
-    expect(html).toContain("1.23s");
+    expect(html).not.toContain("detail-status");
+    expect(html).not.toContain("scheduled");
+    expect(html).not.toContain("1.23s");
     expect(html).not.toContain("Execution");
     expect(html).not.toContain("runtime_value");
     expect(html).not.toContain("Metrics");
     expect(html).not.toContain("tokens");
+  });
+
+  it("shows the status a host's statusMap gave a dry run's node, without the mock's timing", () => {
+    const html = renderPanel("dry", "running");
+
+    expect(html).toContain("detail-status");
+    expect(html).toContain("running");
+    expect(html).not.toContain("scheduled");
+    expect(html).not.toContain("1.23s");
   });
 
   it("shows the resolved model in a dry spec, but still hides generated payload data", () => {

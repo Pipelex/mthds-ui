@@ -28,9 +28,8 @@ import {
   NODE_TYPE_SIMPLE_JUNCTION,
   NODE_TYPE_SIMPLE_STEP,
   NODE_TYPE_SIMPLE_TERMINAL,
-  isDryGraphSpec,
   isPluralMultiplicity,
-  isStaticGraphSpec,
+  specStatusesAreARun,
 } from "@graph/types";
 import { audioStepFacts } from "@graph/audioSteps";
 import { getPipeBlueprint, resolveConceptRef, resolveNodeBlueprint } from "@graph/graphAnalysis";
@@ -89,7 +88,11 @@ export interface SimpleRunTally {
   byStatus: Partial<Record<PipeStatus, number>>;
 }
 
-/** What the panel says of a node's run; absent in a static graph, which ran nothing. */
+/**
+ * What the panel says of a node's run; absent in a static graph, which ran
+ * nothing, and in a dry run's, which mocked every output, unless a host's
+ * `statusMap` gave the node a run's status.
+ */
 export interface SimpleRunSummary {
   /** The status the canvas shows, the worst of its runs for a node drawn once for several. */
   status: PipeStatus;
@@ -292,8 +295,9 @@ export function buildSimpleNodeDetail(
   const specById = new Map(graphspec.nodes.map((n) => [n.id, n]));
   const childrenOf = childrenIndex(graphspec);
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
-  const isStatic = isStaticGraphSpec(graphspec);
-  const isDry = isDryGraphSpec(graphspec);
+  // A static graph ran nothing and a dry run mocked every output, so neither's
+  // own statuses are a run's; a host's `statusMap` entry still is.
+  const specRan = specStatusesAreARun(graphspec.meta?.mode);
   const finalOutputs = new Set(
     nodes
       .filter((n) => n.type === NODE_TYPE_SIMPLE_TERMINAL && n.data.stuffRole === "output")
@@ -355,9 +359,18 @@ export function buildSimpleNodeDetail(
    * that failed to print shows its writer failed. The count and the tally are
    * the node's own runs alone.
    */
-  function runSummary(nodeId: string, status: PipeStatus): SimpleRunSummary | undefined {
-    if (isStatic) return undefined;
+  function runSummary(
+    node: Pick<GraphNode, "id" | "data">,
+    status: PipeStatus,
+  ): SimpleRunSummary | undefined {
+    const nodeId = node.id;
+    const simple = node.data.simple;
+    const overlaid = simple !== undefined && "status" in simple && simple.statusOverlaid === true;
+    if (!specRan && !overlaid) return undefined;
     const ids = runs.get(nodeId) ?? [nodeId];
+    // On a dry run's graph only the host's status is a run's: the spec's
+    // statuses and timings, which a tally or a duration would read, are mocks.
+    if (!specRan) return { status, runs: ids.length };
     const absorbed = absorbedSpecs(nodeId).map((n) => n.status);
     const summary: SimpleRunSummary = {
       status: aggregateStatus([status, ...absorbed]) ?? status,
@@ -379,7 +392,7 @@ export function buildSimpleNodeDetail(
   function base(node: Pick<GraphNode, "id" | "data">, spec: GraphSpecNode, title: string) {
     const status = statusOf(node, spec);
     const detail: SimpleNodeDetailBase = { nodeId: node.id, title, specNode: spec };
-    const run = runSummary(node.id, status);
+    const run = runSummary(node, status);
     if (run) detail.run = run;
     // The drawn run first, then the others it stands for: a batch item that
     // failed is not necessarily the one drawn; then the steps drawn as part of it.
@@ -515,7 +528,7 @@ export function buildSimpleNodeDetail(
       if (instructions) detail.instructions = instructions;
       // A run's recorded voice wins over the method's; a static or dry graph's
       // execution data is no run's, as the detailed panel holds too.
-      const runData = isStatic || isDry ? undefined : spec.execution_data;
+      const runData = specRan ? spec.execution_data : undefined;
       const audio = audioStepFacts(resolveNodeBlueprint(graphspec, spec), runData);
       if (audio) detail.audio = audio;
     }
@@ -530,7 +543,7 @@ export function buildSimpleNodeDetail(
       kind: "decision",
       uses: spec.io.inputs.map((item) => value(item, node.id)),
       outcomes: decisionOutcomes(graphspec, spec, decisionRuns, {
-        resolved: !isStatic && !isDry,
+        resolved: specRan,
         edges: edges.filter((e) => e.source === node.id),
         link,
         specById,
@@ -549,7 +562,7 @@ export function buildSimpleNodeDetail(
     const listName = batchListName(graphspec, spec);
     const list = listName ? spec.io.inputs.find((item) => item.name === listName) : undefined;
     if (list) detail.over = value(list, node.id);
-    if (!isStatic) {
+    if (specRan) {
       const items = (runs.get(node.id) ?? [node.id]).flatMap((id) =>
         childrenOf(id).map((child) => specById.get(child)?.status),
       );

@@ -17,6 +17,8 @@ import {
   multiplicitySuffix,
   problemFailingPipe,
   isFailingPipeNode,
+  showsRunStatus,
+  specStatusesAreARun,
 } from "../types";
 import type { GraphSpecNode } from "../types";
 import { buildProblem } from "mthds/errors";
@@ -267,5 +269,33 @@ describe("the failing pipe of a problem", () => {
     expect(isFailingPipeNode({ ...failedNode("score_match"), status: "running" })).toBe(false);
     expect(isFailingPipeNode({ ...failedNode("score_match"), error: undefined })).toBe(false);
     expect(isFailingPipeNode(failedNode("score_match", located()))).toBe(false);
+  });
+});
+
+describe("specStatusesAreARun", () => {
+  it("holds for a live run and a legacy spec with no mode", () => {
+    expect(specStatusesAreARun("live")).toBe(true);
+    expect(specStatusesAreARun(undefined)).toBe(true);
+  });
+
+  it("fails for a static graph, which ran nothing, and a dry run, which mocked every output", () => {
+    expect(specStatusesAreARun("static")).toBe(false);
+    expect(specStatusesAreARun("dry")).toBe(false);
+  });
+});
+
+describe("showsRunStatus", () => {
+  it("shows a status the spec's run gave", () => {
+    expect(showsRunStatus({ graphMode: "live" })).toBe(true);
+    expect(showsRunStatus({})).toBe(true);
+  });
+
+  it("hides a dry or static spec's own status", () => {
+    expect(showsRunStatus({ graphMode: "dry" })).toBe(false);
+    expect(showsRunStatus({ graphMode: "static" })).toBe(false);
+  });
+
+  it("shows a status a host's statusMap gave, on a dry graph too", () => {
+    expect(showsRunStatus({ graphMode: "dry", statusOverlaid: true })).toBe(true);
   });
 });

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { NodePipeType, PipeCardData, PipeControllerType, PipeStatus } from "./pipeCardTypes";
-import { BINDING_STEP_TYPE } from "@graph/types";
+import { BINDING_STEP_TYPE, showsRunStatus } from "@graph/types";
 import { NodeValidationBadge, validationRingClass } from "../NodeValidationBadge";
 import { PIPE_STATUS_COLOR } from "@graph/react/statusColors";
 
@@ -75,6 +75,9 @@ export function PipeCardBase({ data, children, badgeIcon, variant }: PipeCardBas
   // A binding step runs no pipe: its card names the path it binds, and reads as data plumbing.
   const isBinding = data.pipeType === BINDING_STEP_TYPE;
   const isStatic = data.graphMode === "static";
+  // A dry run's statuses are made up as much as a static graph's are absent, so
+  // neither shows one, unless a host's `statusMap` gave the card a run's.
+  const showsStatus = showsRunStatus(data);
   const outcome = isStatic ? data.tags?.outcome : undefined;
   const batchMultiplicity = isStatic ? data.tags?.batch_multiplicity : undefined;
   const [inputsExpanded, setInputsExpanded] = useState(false);
@@ -123,7 +126,7 @@ export function PipeCardBase({ data, children, badgeIcon, variant }: PipeCardBas
         <span className="pipe-card-code" title={data.pipeCode}>
           {data.pipeCode}
         </span>
-        {!isStatic && (
+        {showsStatus && (
           <span
             className="pipe-card-status"
             style={{ color: statusConfig.color }}

@@ -18,6 +18,7 @@ import type {
   GraphSpecNodeIoItem,
   GraphStyleId,
   GraphTheme,
+  PipeStatus,
 } from "@graph/types";
 import { GRAPH_SPEC_MODE, GRAPH_STYLE, graphSpecMode } from "@graph/types";
 import { resolveConceptRef } from "@graph/graphAnalysis";
@@ -133,6 +134,7 @@ function DetailedStylePanel({
   artifacts,
   theme,
   valueOptions,
+  nodes,
   onConceptClick,
 }: StyleDetailPanelProps): React.ReactNode {
   if (selection.kind === "arrow" || !graphspec) return null;
@@ -143,7 +145,12 @@ function DetailedStylePanel({
     // node's id.
     const node = graphspec.nodes.find((n) => n.id === selection.nodeId);
     return node ? (
-      <PipeDetailPanel node={node} spec={graphspec} onConceptClick={onConceptClick} />
+      <PipeDetailPanel
+        node={node}
+        spec={graphspec}
+        onConceptClick={onConceptClick}
+        overlaidStatus={overlaidStatusOf(nodes, selection.nodeId)}
+      />
     ) : null;
   }
   if (!selection.stuffData) return null;
@@ -339,10 +346,22 @@ function SimpleStylePanel(props: StyleDetailPanelProps): React.ReactNode {
       detail={detail}
       mode={graphSpecMode(graphspec)}
       renderValue={renderValue}
-      renderTechnical={technicalFor(detail, graphspec)}
+      renderTechnical={technicalFor(detail, graphspec, nodes)}
       onOpenNode={onOpenNode}
     />
   );
+}
+
+/**
+ * The status a host's `statusMap` gave a drawn node, which its spec node does
+ * not carry, so the panel tells the same run as the canvas.
+ */
+function overlaidStatusOf(nodes: readonly AppNode[], nodeId: string): PipeStatus | undefined {
+  const data = nodes.find((n) => n.id === nodeId)?.data;
+  if (!data) return undefined;
+  const simple = data.simple;
+  const payload = simple && "status" in simple ? simple : data.pipeCardData;
+  return payload?.statusOverlaid ? payload.status : undefined;
 }
 
 function detailKey(detail: SimpleDetail): string {
@@ -357,12 +376,17 @@ function detailKey(detail: SimpleDetail): string {
 function technicalFor(
   detail: SimpleDetail,
   graphspec: GraphSpec,
+  nodes: readonly AppNode[],
 ): (() => React.ReactNode) | undefined {
   switch (detail.kind) {
     case "step":
     case "decision":
-    case "frame":
-      return () => <PipeDetailPanel node={detail.specNode} spec={graphspec} />;
+    case "frame": {
+      const overlaidStatus = overlaidStatusOf(nodes, detail.nodeId);
+      return () => (
+        <PipeDetailPanel node={detail.specNode} spec={graphspec} overlaidStatus={overlaidStatus} />
+      );
+    }
     case "value": {
       const item = detail.value.location?.item;
       const concept = item?.concept ? resolveConceptRef(graphspec, item.concept) : undefined;
