@@ -23,6 +23,49 @@ export const Analyze: Story = {
   render: () => <PipeStory node={NODE_ANALYZE_CANDIDATE} spec={ENRICHED_SPEC} />,
 };
 
+/**
+ * A step that states its `action` and its `activity`: the panel shows both,
+ * what the step does and what a run shows while it works, since neither is
+ * derived from the other.
+ */
+export const OwnWordsAction: Story = {
+  name: "The method's own words: action and activity",
+  render: () => (
+    <PipeStory
+      node={{
+        ...NODE_ANALYZE_CANDIDATE,
+        action: "Analyze the candidate",
+        activity: "Analyzing the candidate",
+      }}
+      spec={ENRICHED_SPEC}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(await canvas.findByText("What it does")).toBeVisible();
+    expect(canvas.getByText("Analyze the candidate")).toBeVisible();
+    expect(canvas.getByText("During a run")).toBeVisible();
+    expect(canvas.getByText("Analyzing the candidate")).toBeVisible();
+  },
+};
+
+/** A step that states only its `activity`: the panel shows it, as the words read during a run. */
+export const OwnWordsActivity: Story = {
+  name: "The method's own words: activity",
+  render: () => (
+    <PipeStory
+      node={{ ...NODE_ANALYZE_CANDIDATE, activity: "Analyzing the candidate" }}
+      spec={ENRICHED_SPEC}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(await canvas.findByText("During a run")).toBeVisible();
+    expect(canvas.getByText("Analyzing the candidate")).toBeVisible();
+    expect(canvas.queryByText("What it does")).toBeNull();
+  },
+};
+
 export const Score: Story = {
   render: () => <PipeStory node={NODE_SCORE_MATCH} spec={ENRICHED_SPEC} />,
 };

@@ -3,9 +3,10 @@
 // method is, so the drawing code only maps facts to visuals. Every answer
 // carries its source: the method's own hint, or the guess and the rule that
 // made it (guessing comes first, the hint corrects it). The facts it reads are
-// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, an
-// input slot's `hints`), the outcome words, `activity` and the pipe types; the
-// guesses are written down in docs/graph-styles.md.
+// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`,
+// `.file_formats`, `.fields`, an input slot's `hints` and `file_formats`, a
+// pipe's `action` and `hints`), the outcome words, `activity` and the pipe
+// types; the guesses are written down in docs/graph-styles.md.
 //
 // For each step: its stage, task, focus and stakes; its title; whether it calls
 // an AI model; whether it lies on the subject's thread; what it produces (a
@@ -20,6 +21,7 @@ import type {
   ConceptInfo,
   GraphSpec,
   GraphSpecNode,
+  GraphSpecNodeIoItem,
   NodePipeType,
   OutcomeWords,
   PipeBlueprintUnion,
@@ -30,11 +32,21 @@ import { BINDING_STEP_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
-import { isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
+import {
+  firstClause,
+  isFileValuedOutput,
+  methodOwnWording,
+  registryConceptLookup,
+  unclosedBracket,
+} from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
   FILE_FORMATS,
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
   ROLE_WORDS,
   inVocabulary,
   type FileFormat,
@@ -92,7 +104,7 @@ const WEIGHT_OF_ROLE: Record<InputRole, InputWeight> = {
 export type ValueStanding = "deliverable" | "finding" | "working";
 
 /** Where a step's title comes from. */
-export type TitleSource = "activity" | "description" | "code";
+export type TitleSource = "action" | "activity" | "description" | "code";
 
 // ─── What the model says ─────────────────────────────────────────────────────
 
@@ -490,20 +502,63 @@ export function firstSentence(text: string): string {
   return text;
 }
 
+/** The most words a title taken from a description runs to (`descriptionTitle`). */
+export const TITLE_MAX_WORDS = 12;
+
+/** The fewest words a title cut at a comma keeps, so a short opening phrase is no title. */
+const TITLE_MIN_WORDS = 3;
+
 /**
- * A step's title: its `activity`, else the first sentence of its description,
- * else its code in words. Neither is rewritten: a title is the author's words,
- * never a guessed verb form, which would work on English progressives alone.
+ * A title taken from a description: its first sentence (`firstSentence`), that
+ * sentence's first clause (`firstClause`: up to a semicolon, a colon or a
+ * dash), without its closing full stop, and at most `TITLE_MAX_WORDS` words.
+ * A longer clause stops at the last comma within them, so "Route the reader
+ * to the pipe that runs on its model, which the CLI names…" reads "Route the
+ * reader to the pipe that runs on its model"; a clause with no comma there is
+ * cut after them with an ellipsis. Neither cut falls inside a bracket: a comma
+ * in one is passed over, and a cut that would leave one open is made before
+ * it, "Rank the offers (cheapest first, then fastest, …" reading "Rank the
+ * offers…", when that leaves `TITLE_MIN_WORDS`. The full description stays in
+ * the detail panel.
+ */
+export function descriptionTitle(description: string): string {
+  const clause = firstClause(firstSentence(description.trim()).replace(/[.]$/, ""));
+  const words = clause.split(/\s+/);
+  if (words.length <= TITLE_MAX_WORDS) return clause;
+  const kept = words.slice(0, TITLE_MAX_WORDS);
+  for (let last = kept.length - 1; last >= TITLE_MIN_WORDS - 1; last -= 1) {
+    if (!kept[last].endsWith(",")) continue;
+    const head = kept.slice(0, last + 1).join(" ");
+    if (unclosedBracket(head) === null) return head.slice(0, -1);
+  }
+  const cut = kept.join(" ");
+  const open = unclosedBracket(cut);
+  const before = open === null ? "" : cut.slice(0, open).trimEnd();
+  const head = before.split(/\s+/).length >= TITLE_MIN_WORDS && before !== "" ? before : cut;
+  return `${head.replace(/[,;:]$/, "")}…`;
+}
+
+/**
+ * A step's title: its `action`, the task it does in the imperative, else its
+ * `activity`, by the method view's one wording rule (`methodOwnWording`, which
+ * the frames, the decisions and the detail panel read too), else its
+ * description's title (`descriptionTitle`), else its code in words (MTHDS,
+ * "What a Step Does"). None is rewritten: a title is the author's words, never
+ * a verb form guessed from another, which would work on English progressives
+ * alone.
  */
 export function stepTitle(
   node: GraphSpecNode,
   pipe: PipeBlueprintUnion | null,
 ): { text: string; source: TitleSource } {
-  const activity = pipe?.activity ?? node.activity;
-  if (activity && activity.trim() !== "") return { text: activity.trim(), source: "activity" };
+  const own = methodOwnWording({
+    action: pipe?.action ?? node.action,
+    activity: pipe?.activity ?? node.activity,
+  });
+  if (own) return { text: own.title, source: own.source as "action" | "activity" };
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
-    return { text: firstSentence(description.trim()).replace(/[.]$/, ""), source: "description" };
+    return { text: descriptionTitle(description), source: "description" };
   }
   return { text: sentenceCase(humanizeIdentifier(node.pipe_code ?? node.id)), source: "code" };
 }
@@ -590,6 +645,80 @@ function guessFocus(stage: PipeStage | null): Sourced<PipeFocus> {
   return guessed("standard", "the default");
 }
 
+// ─── Merged boxes ────────────────────────────────────────────────────────────
+
+/** How strongly a focus asks for the eye, for choosing among the words several steps state. */
+const FOCUS_STRENGTH: Record<PipeFocus, number> = { minor: 0, standard: 1, key: 2 };
+
+/**
+ * The focus and stakes of a box that stands for several steps (a writer drawn
+ * with the layout step it folds in, a group folded into one such pair): the
+ * strongest focus of the box and the steps it stands for, stated or guessed,
+ * `key` over `standard` over `minor`, so neither a step's stated `key` nor a
+ * writer's guessed `key` is lost to another step's `minor`; on a tie the
+ * stated one, so the box says the method stated it. The stakes are `high` when
+ * any of them is.
+ */
+export function statedEmphasis(
+  box: StepMeaning,
+  merged: readonly StepMeaning[],
+): Pick<StepMeaning, "focus" | "stakes"> {
+  const all = [box, ...merged];
+  const stronger = (best: Sourced<PipeFocus>, next: Sourced<PipeFocus>) => {
+    const by = FOCUS_STRENGTH[next.value] - FOCUS_STRENGTH[best.value];
+    return by > 0 || (by === 0 && next.source.from === "hint" && best.source.from !== "hint");
+  };
+  const focus = all
+    .map((step) => step.focus)
+    .reduce((best, next) => (stronger(best, next) ? next : best));
+  const stakes = all.map((step) => step.stakes).find((sourced) => sourced.value === "high");
+  return { focus, stakes: stakes ?? box.stakes };
+}
+
+/**
+ * The step a batch is drawn as, one card standing for the whole batch: the
+ * branch's meaning, with each step key the batch's own hint states put in its
+ * place, so the batch's stated words lead and the branch's fill in where it
+ * states none (`speakingStep` in `simpleMarks.ts`). When the batch states the
+ * stage and neither the batch nor the branch states a focus, the focus is
+ * guessed again from that stage, as it is for any step, so a batch stated
+ * `support` over a step guessed `key` is minor.
+ */
+export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMeaning {
+  const stated = <T>(own: Sourced<T>, fallback: Sourced<T>): Sourced<T> =>
+    own.source.from === "hint" ? own : fallback;
+  const stage = stated(batch.stage, branch.stage);
+  const focusStated = batch.focus.source.from === "hint" || branch.focus.source.from === "hint";
+  const focus =
+    !focusStated && batch.stage.source.from === "hint"
+      ? guessFocus(stage.value)
+      : stated(batch.focus, branch.focus);
+  return {
+    ...branch,
+    stage,
+    task: stated(batch.task, branch.task),
+    focus,
+    stakes: stated(batch.stakes, branch.stakes),
+  };
+}
+
+/**
+ * Whether a step is drawn as plumbing, a dot on the arrow: a support step
+ * that asks for no emphasis and produces no file. A step whose focus is `key`
+ * or whose stakes are `high`, or one that shows the file it produces (a
+ * layout step, or a writer drawn with the one it absorbed), keeps its card,
+ * the only place those marks and the file's badge are drawn.
+ */
+export function isPlumbing(step: StepMeaning): boolean {
+  return (
+    step.stage.value === "support" &&
+    !step.isGroup &&
+    step.fileOut === null &&
+    step.focus.value !== "key" &&
+    step.stakes.value !== "high"
+  );
+}
+
 // ─── The model ───────────────────────────────────────────────────────────────
 
 /** The format a layout step prints, when it is one the style draws. */
@@ -599,10 +728,159 @@ function layoutFormat(pipe: PipeBlueprintUnion | null): FileFormat | null {
     : null;
 }
 
+/**
+ * The format tokens of a site's `file_formats` the style draws a badge for, in
+ * their order; null when it states none of them. A token outside the
+ * standard's table is passed over.
+ */
+function drawnFormats(formats: readonly string[] | null | undefined): FileFormat[] | null {
+  const drawn = [
+    ...new Set(
+      (formats ?? []).filter((token): token is FileFormat => inVocabulary(FILE_FORMATS, token)),
+    ),
+  ];
+  return drawn.length > 0 ? drawn : null;
+}
+
+/**
+ * A pipe's own hint for one of the step keys, when it is a word of the key's
+ * vocabulary; otherwise the guess. An unknown word reads as no hint, so the
+ * guess stands (MTHDS, "Intent Hints": a consumer ignores a word it does not know).
+ */
+function hintOr<T extends string, U extends T | null>(
+  words: readonly T[],
+  word: string | undefined,
+  guess: Sourced<U>,
+): Sourced<U> {
+  return inVocabulary(words, word) ? hinted(word as U) : guess;
+}
+
 /** The role a slot's hint gives, when it is a word of the vocabulary. */
 function hintedRole(slot: StuffSpecInfo | undefined): InputRole | null {
   const role = slot?.hints?.role;
   return inVocabulary(ROLE_WORDS, role) ? role : null;
+}
+
+/** A template's `{{ … }}` and `{% … %}` blocks, the only text in it that reads a value. */
+const TEMPLATE_BLOCK = /\{\{([\s\S]*?)\}\}|\{%([\s\S]*?)%\}/g;
+/** A quoted string, which reads nothing. */
+const STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g;
+/** A name at the root of a path: `tier`, `assessment` in `assessment.decision`, never `decision`. */
+const ROOT_NAME = /(?<![.\w])[A-Za-z_][A-Za-z0-9_]*/g;
+
+/**
+ * The names a condition's expression reads at their root: `tier` in `tier`,
+ * `{{ tier }}` or `tier == "gold"`, `assessment` in `assessment.decision`. A
+ * template, and a run's expression wrapped in `{{ … }}`, reads only inside its
+ * blocks; a quoted string reads nothing. Keywords and filters come out too,
+ * which is harmless: a caller keeps only the condition's own inputs.
+ */
+function namesRoutedOn(
+  pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
+): Set<string> {
+  const text = pipe.expression;
+  const isTemplate = pipe.expression_field === "expression_template" || /\{\{|\{%/.test(text);
+  const read = isTemplate
+    ? [...text.matchAll(TEMPLATE_BLOCK)].map((block) => block[1] ?? block[2] ?? "").join(" ")
+    : text;
+  return new Set(read.replace(STRING_LITERAL, " ").match(ROOT_NAME) ?? []);
+}
+
+/**
+ * The digest each value is read under, keyed by the digest a step reads: a
+ * batch's item is read as the list it is taken from, through the `batch_item`
+ * edge that links them, so a step run item by item over a list reads the list.
+ * A batch over a batch's item resolves to the outer list.
+ */
+function readAsOf(spec: GraphSpec): (digest: string) => string {
+  const listOfItem = new Map<string, string>();
+  for (const edge of spec.edges) {
+    if (edge.kind === "batch_item" && edge.source_stuff_digest && edge.target_stuff_digest) {
+      listOfItem.set(edge.target_stuff_digest, edge.source_stuff_digest);
+    }
+  }
+  return (digest) => {
+    const seen = new Set([digest]);
+    let current = digest;
+    for (;;) {
+      const list = listOfItem.get(current);
+      if (list === undefined || seen.has(list)) return current;
+      seen.add(list);
+      current = list;
+    }
+  };
+}
+
+/**
+ * The steps that read each digest, as one signature per digest: every step
+ * that names it among its inputs, or names an item taken from it by a batch,
+ * and every condition whose expression routes on it. A group that only passes
+ * a value on reads nothing; a condition reads only what it routes on.
+ */
+function readerSignatures(ctx: Ctx): Map<string, string> {
+  const readAs = readAsOf(ctx.spec);
+  const readers = new Map<string, Set<string>>();
+  const addReader = (digest: string | undefined, nodeId: string): void => {
+    if (digest === undefined) return;
+    const read = readAs(digest);
+    readers.set(read, (readers.get(read) ?? new Set()).add(nodeId));
+  };
+  for (const node of ctx.spec.nodes) {
+    if (node.pipe_type === "PipeCondition") {
+      const pipe = blueprintOf(ctx.spec, node);
+      if (pipe?.type !== "PipeCondition") continue;
+      const routedOn = namesRoutedOn(pipe);
+      for (const item of node.io.inputs) {
+        if (routedOn.has(item.name)) addReader(item.digest, node.id);
+      }
+      continue;
+    }
+    if (node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) continue;
+    for (const item of node.io.inputs) addReader(item.digest, node.id);
+  }
+  return new Map([...readers].map(([digest, ids]) => [digest, [...ids].sort().join("\u0000")]));
+}
+
+/**
+ * Inputs of one concept, one multiplicity and the same readers, none stating
+ * a role, are twins: nothing the method says tells them apart, so each takes
+ * the role and the weight of the first twin the method lists. Two `Image[]`
+ * inputs read by the same steps are drawn alike rather than one as the
+ * subject and the other as a dashed reference, as the guess by position
+ * would. The readers are those of `readerSignatures`: a step run item by item
+ * over one of them, or a condition routing on one, tells them apart. An input
+ * that states a role is no twin.
+ */
+function weighTwinsAlike(
+  ctx: Ctx,
+  inputs: InputMeaning[],
+  rootInputs: readonly GraphSpecNodeIoItem[],
+  rootPipe: PipeBlueprintUnion | null,
+): void {
+  const signatures = readerSignatures(ctx);
+  const readersOf = (digest: string | undefined): string =>
+    digest === undefined ? "" : (signatures.get(digest) ?? "");
+  const twins = new Map<string, InputMeaning[]>();
+  for (const [index, item] of rootInputs.entries()) {
+    const input = inputs[index];
+    const slot: StuffSpecInfo | undefined = ownEntry(rootPipe?.inputs, item.name);
+    const readers = readersOf(item.digest);
+    if (!slot || readers === "" || input.role.source.from === "hint") continue;
+    const key = [
+      `${slot.concept.domain_code}.${slot.concept.code}`,
+      String(slot.multiplicity ?? ""),
+      readers,
+    ].join("\u0001");
+    twins.set(key, [...(twins.get(key) ?? []), input]);
+  }
+  for (const group of twins.values()) {
+    if (group.length < 2) continue;
+    const [leader, ...others] = group;
+    for (const input of others) {
+      input.role = guessed(leader.role.value, `read alike with ${leader.name}`);
+      input.weight = leader.weight;
+    }
+  }
 }
 
 /** Compute what each piece of the method is. */
@@ -654,8 +932,8 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       role,
       weight: WEIGHT_OF_ROLE[role.value],
       intent: slot?.hints?.intent ?? conceptIntent(ctx, concept),
-      // A method's inputs state no file format the drawing can read yet.
-      fileFormats: null,
+      // The slot's effective list, else its concept's as the registry resolves it.
+      fileFormats: drawnFormats(slot?.file_formats ?? concept?.file_formats),
     });
   }
   // One subject leads: when several inputs are subjects, the first the method
@@ -665,6 +943,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   for (const input of inputs) {
     if (input.role.value === "subject" && input !== leadSubject) input.weight = "secondary";
   }
+  weighTwinsAlike(ctx, inputs, rootInputs, rootPipe);
   const roleOfDigest = new Map(inputs.map((input) => [input.digest, input.role.value]));
 
   // ── The subject's thread: every value derived from a subject input ──
@@ -706,14 +985,37 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const outputSpecOf = new Map<string, StuffSpecInfo | null>();
   // The file a layout step prints is in its format.
   const printedFormat = new Map<string, FileFormat>();
+  // A value is read off the step that produced it: a controller forwarding it
+  // (a sequence returning its last step's result) may name a wider concept, so
+  // the operator that produced it is read first. Only a producer with a
+  // blueprint says anything: a binding step has none, so a value it picks is
+  // read off the controller that returns it. When several operators may produce
+  // the value, as a condition's branches do, none of them is the one that
+  // produced it, so it is read off the controller's own output rather than off
+  // whichever branch the spec happens to list first.
+  const operatorPipesOf = new Map<string, Set<PipeBlueprintUnion>>();
+  const controllerOutputOf = new Map<string, StuffSpecInfo>();
   for (const node of spec.nodes) {
     const pipe = blueprintOf(spec, node);
     for (const item of node.io.outputs) {
-      if (item.digest && !outputSpecOf.has(item.digest))
-        outputSpecOf.set(item.digest, pipe?.output ?? null);
-      const format = layoutFormat(pipe);
-      if (item.digest && format) printedFormat.set(item.digest, format);
+      if (!item.digest) continue;
+      if (!outputSpecOf.has(item.digest)) outputSpecOf.set(item.digest, null);
+      if (!pipe) continue;
+      if (!CONTROLLER_TYPES.has(node.pipe_type)) {
+        const pipes = operatorPipesOf.get(item.digest) ?? new Set<PipeBlueprintUnion>();
+        pipes.add(pipe);
+        operatorPipesOf.set(item.digest, pipes);
+      } else if (!controllerOutputOf.has(item.digest)) {
+        controllerOutputOf.set(item.digest, pipe.output);
+      }
     }
+  }
+  for (const digest of outputSpecOf.keys()) {
+    const operators = [...(operatorPipesOf.get(digest) ?? [])];
+    const sole = operators.length === 1 ? operators[0] : null;
+    outputSpecOf.set(digest, sole?.output ?? controllerOutputOf.get(digest) ?? null);
+    const format = layoutFormat(sole);
+    if (format) printedFormat.set(digest, format);
   }
   for (const input of inputs) {
     values[input.digest] = {
@@ -744,7 +1046,11 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       digest,
       concept,
       intent: conceptIntent(ctx, concept),
-      fileFormats: printed ? [printed] : null,
+      // The format a layout step prints is the one the file is in; otherwise
+      // the formats the output's site, else its concept, allows.
+      fileFormats: printed
+        ? [printed]
+        : drawnFormats(outputSpec?.file_formats ?? concept?.file_formats),
       isFile,
       standing,
       onThread: thread.has(digest),
@@ -817,12 +1123,18 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       ),
       routesOnVerdict,
     };
-    // A step's stage, task, focus and stakes are guessed: the language states
-    // none of them yet.
-    const stage = guessStage(facts);
-    const task = guessTask(facts);
-    const focus = guessFocus(stage.value);
-    const stakes = guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it");
+    // A step's stage, task, focus and stakes are guessed, and the pipe's own
+    // hints correct the guesses (MTHDS 11.2.0); the focus is guessed from the
+    // stage the step ends up with.
+    const hints = pipe?.hints;
+    const stage = hintOr(PIPE_STAGES, hints?.stage, guessStage(facts));
+    const task = hintOr(PIPE_TASKS, hints?.task, guessTask(facts));
+    const focus = hintOr(PIPE_FOCUSES, hints?.focus, guessFocus(stage.value));
+    const stakes = hintOr(
+      PIPE_STAKES,
+      hints?.stakes,
+      guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it"),
+    );
     steps[node.id] = {
       nodeId: node.id,
       pipeType: node.pipe_type,
@@ -894,7 +1206,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const titleBatch = (step: StepMeaning): void => {
     if (batchTitled.has(step.nodeId)) return;
     batchTitled.add(step.nodeId);
-    if (step.title.source === "activity") return;
+    if (step.title.source === "action" || step.title.source === "activity") return;
     const branch = (ctx.children.get(step.nodeId) ?? []).map((id) => steps[id]).find(Boolean);
     if (!branch) return;
     if (branch.pipeType === "PipeBatch") titleBatch(branch);
@@ -935,6 +1247,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     step.callsModel = writer.callsModel;
     if (step.task.source.from !== "hint") step.task = writer.task;
     if (step.stage.source.from !== "hint") step.stage = layout.stage;
+    Object.assign(step, statedEmphasis(step, [writer, layout]));
   }
 
   // ── A folded group looks like what it holds ──
@@ -1160,7 +1473,7 @@ function scoreGroup(
   if (inside.some((step) => step.focus.value === "key" && step.focus.source.from === "hint")) {
     add(2, "holds a key step");
   }
-  if (operators.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
+  if (inside.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
   if (operators.some((step) => step.fileOut)) add(1, "produces a file");
   if (group.onThread) add(1, "on the subject's thread");
   if (operators.length > 0 && operators.every((step) => step.focus.value === "minor")) {
@@ -1187,7 +1500,7 @@ function scoreGroup(
 
 // ─── The author's spelling ───────────────────────────────────────────────────
 
-const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity"]);
+const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity", "action"]);
 
 function proseOf(value: unknown, out: string[], depth = 0): void {
   if (depth > 8 || value === null || typeof value !== "object") return;

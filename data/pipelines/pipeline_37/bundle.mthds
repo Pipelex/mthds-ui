@@ -11,6 +11,7 @@ refines     = "Document"
 [concept.JobDescription]
 description = "The job description the hiring team published"
 refines     = "Document"
+file_formats = ["pdf", "docx"]
 
 # ─── What the method works out ──────────────────────────────────────────────
 
@@ -63,6 +64,7 @@ ranked     = { type = "list", item_type = "concept", item_concept_ref = "Candida
 [concept.ShortlistSheet]
 description = "The shortlist as a spreadsheet the hiring team can sort and annotate"
 refines     = "Document"
+file_formats = ["xlsx"]
 
 # ─── The method ─────────────────────────────────────────────────────────────
 
@@ -70,6 +72,7 @@ refines     = "Document"
 type        = "PipeSequence"
 description = "Distills the job's requirements, screens every CV against them, ranks the candidates and hands back the shortlist"
 activity    = "Building the shortlist"
+action      = "Build the shortlist"
 output      = "ShortlistSheet"
 steps = [
   { pipe = "read_job_description", result = "job_pages" },
@@ -80,7 +83,7 @@ steps = [
 ]
 
 [pipe.shortlist_candidates.inputs]
-cvs            = { concept = "CandidateCV[]", hints = { role = "subject" } }
+cvs            = { concept = "CandidateCV[]", hints = { role = "subject" }, file_formats = ["pdf", "docx"] }
 job_description = { concept = "JobDescription", hints = { role = "reference" } }
 role_title     = { concept = "Text", hints = { role = "context", intent = "label" } }
 priorities     = { concept = "Text", hints = { role = "guidance", intent = "prose" } }
@@ -90,6 +93,7 @@ shortlist_size = { concept = "Number", hints = { role = "setting", intent = "qua
 type        = "PipeExtract"
 description = "Reads the pages of the job description"
 activity    = "Reading the job description"
+action      = "Read the job description"
 inputs      = { job_description = "JobDescription" }
 output      = "Page[]"
 
@@ -97,6 +101,7 @@ output      = "Page[]"
 type        = "PipeLLM"
 description = "Sorts what the job asks for into must-haves and nice-to-haves"
 activity    = "Distilling the job's requirements"
+action      = "Distil the job's requirements"
 inputs      = { job_pages = "Page[]", role_title = "Text", priorities = "Text" }
 output      = "Requirements"
 prompt      = """
@@ -113,6 +118,7 @@ Sort what it asks for into must-haves and nice-to-haves, and say the level it is
 type        = "PipeSequence"
 description = "Reads one CV, profiles the candidate and scores them against the requirements"
 activity    = "Screening a candidate"
+action      = "Screen a candidate"
 inputs      = { cv = "CandidateCV", requirements = "Requirements", priorities = "Text" }
 output      = "CandidateAssessment"
 steps = [
@@ -125,6 +131,7 @@ steps = [
 type        = "PipeExtract"
 description = "Reads the pages of the CV"
 activity    = "Reading the CV"
+action      = "Read the CV"
 inputs      = { cv = "CandidateCV" }
 output      = "Page[]"
 
@@ -132,6 +139,7 @@ output      = "Page[]"
 type        = "PipeLLM"
 description = "Pulls the candidate's name, role, experience and skills out of the CV"
 activity    = "Profiling the candidate"
+action      = "Profile the candidate"
 inputs      = { cv_pages = "Page[]" }
 output      = "CandidateProfile"
 prompt      = """
@@ -144,6 +152,7 @@ Profile the candidate from this CV:
 type        = "PipeLLM"
 description = "Scores the candidate against the must-haves, quoting the CV, and recommends what to do"
 activity    = "Scoring the candidate"
+action      = "Score the candidate"
 inputs      = { profile = "CandidateProfile", requirements = "Requirements", priorities = "Text" }
 output      = "CandidateAssessment"
 prompt      = """
@@ -163,6 +172,7 @@ The requirements:
 type        = "PipeLLM"
 description = "Ranks the assessed candidates and keeps the best for interview"
 activity    = "Ranking the candidates"
+action      = "Rank the candidates"
 inputs      = { assessments = "CandidateAssessment[]", shortlist_size = "Number", priorities = "Text" }
 output      = "Shortlist"
 prompt      = """
@@ -176,6 +186,7 @@ Weigh them by the hiring manager's priorities: $priorities
 type        = "PipeDocGen"
 description = "Lays the shortlist out as a spreadsheet"
 activity    = "Laying out the shortlist"
+action      = "Lay out the shortlist"
 inputs      = { shortlist = "Shortlist" }
 output      = "ShortlistSheet"
 format      = "xlsx"

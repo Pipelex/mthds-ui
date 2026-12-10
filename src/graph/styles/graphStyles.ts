@@ -75,6 +75,7 @@ export const GRAPH_STYLES: Record<GraphStyleId, GraphStyleDescriptor> = {
       ranksep: 44,
       routeEdges: true,
       groupPadding: { x: 20, top: 40, bottom: 16 },
+      alignLayerStart: true,
     },
   },
 };

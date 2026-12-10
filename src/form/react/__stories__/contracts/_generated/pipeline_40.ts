@@ -5655,6 +5655,7 @@ export const INPUT_FORM_BUG_REPORT_TRIAGE = {
       {
         concept_ref: "bug_report_triage.AppScreenshot",
         description: "A capture of the user's screen when the problem showed",
+        file_formats: ["png", "jpeg"],
         gating: true,
         hints: {
           intent: "screenshot",
@@ -6144,6 +6145,7 @@ export const INPUT_FORM_BUG_REPORT_TRIAGE = {
       {
         concept_ref: "bug_report_triage.AppScreenshot",
         description: "A capture of the user's screen when the problem showed",
+        file_formats: ["png", "jpeg"],
         gating: true,
         hints: {
           intent: "screenshot",

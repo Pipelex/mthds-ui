@@ -3368,6 +3368,7 @@ export const INPUT_FORM_NDA_REDLINE = {
       {
         concept_ref: "nda_redline.Nda",
         description: "The non-disclosure agreement the counterparty sent",
+        file_formats: ["docx", "pdf"],
         gating: true,
         kind: "document",
         name: "nda",
@@ -3383,6 +3384,7 @@ export const INPUT_FORM_NDA_REDLINE = {
         concept_ref: "nda_redline.Playbook",
         description:
           "The legal team's playbook: the positions the company takes on each kind of clause",
+        file_formats: ["pdf", "docx"],
         gating: true,
         kind: "document",
         name: "playbook",
@@ -3397,6 +3399,7 @@ export const INPUT_FORM_NDA_REDLINE = {
       {
         concept_ref: "nda_redline.Nda",
         description: "The non-disclosure agreement the counterparty sent",
+        file_formats: ["docx", "pdf"],
         gating: true,
         hints: {
           role: "subject",
@@ -3451,6 +3454,7 @@ export const INPUT_FORM_NDA_REDLINE = {
         concept_ref: "nda_redline.Playbook",
         description:
           "The legal team's playbook: the positions the company takes on each kind of clause",
+        file_formats: ["pdf", "docx"],
         gating: true,
         hints: {
           role: "reference",
@@ -3738,6 +3742,7 @@ export const OUTPUT_FORM_NDA_REDLINE = {
     field: {
       concept_ref: "nda_redline.Redline",
       description: "The NDA with each clause's proposed wording, ready to send back",
+      file_formats: ["docx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -3870,6 +3875,7 @@ export const OUTPUT_FORM_NDA_REDLINE = {
     field: {
       concept_ref: "nda_redline.Redline",
       description: "The NDA with each clause's proposed wording, ready to send back",
+      file_formats: ["docx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],

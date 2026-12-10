@@ -60,6 +60,11 @@ export const BINDING_STEP_TYPE = "BindingStep" as const;
 
 export type BindingStepType = typeof BINDING_STEP_TYPE;
 
+/** The batch controller's pipe type, for comparing a node's or a step's type against it. */
+export const PIPE_BATCH_TYPE = "PipeBatch" as const satisfies PipeControllerType;
+/** The condition controller's pipe type, for comparing a node's or a step's type against it. */
+export const PIPE_CONDITION_TYPE = "PipeCondition" as const satisfies PipeControllerType;
+
 /** What a GraphSpec node's `pipe_type` names: a pipe class, or the binding step that runs none. */
 export type NodePipeType = PipeType | BindingStepType;
 
@@ -314,6 +319,13 @@ export interface GraphSpecNode {
    * `validateGraphSpec` drops a `null` one.
    */
   activity?: string;
+  /**
+   * The pipe's `action`: its task in the imperative, for a person reading the
+   * method ("Read the NDA"), which a drawing of the method titles the step with
+   * (MTHDS, "What a Step Does"). Absent when the pipe states none;
+   * `validateGraphSpec` drops a `null` one.
+   */
+  action?: string;
   domain_code?: string;
   status: PipeStatus;
   timing?: GraphSpecNodeTiming;
@@ -448,6 +460,12 @@ export interface ConceptInfo {
   /** The concept's unit as the engine resolves it: declared, or inherited through `refines`. */
   unit?: string;
   /**
+   * The formats a file of this concept may be (`["pdf", "docx"]`), as the
+   * engine resolves them: declared, or inherited whole through `refines`, the
+   * nearer list winning. Only a file-valued concept states them.
+   */
+  file_formats?: string[];
+  /**
    * The facts its structure fields state, keyed by field name in declaration
    * order, holding an entry only for a field that states at least one. A
    * field's bounds stay in `json_schema`.
@@ -464,12 +482,22 @@ export interface ConceptInfo {
  */
 export type ValueHints = Record<string, string>;
 
+/**
+ * A pipe's hints table as the method writes it: a flat map of words, carried
+ * verbatim. The defined keys are `stage`, `task`, `focus` and `stakes` (MTHDS
+ * 11.2.0); a word outside its key's vocabulary, or a key the standard does not
+ * define, rides through untouched.
+ */
+export type PipeHints = Record<string, string>;
+
 /** What one structure field of a concept states (`ConceptInfo.fields`); each member absent when the field states nothing for it. */
 export interface ConceptFieldFacts {
   /** The field's hints table as written (`{ part = "evidence" }`). */
   hints?: ValueHints;
   /** The field's unit as resolved for that field: its own, which replaces its concept's. */
   unit?: string;
+  /** A file field's formats as resolved for that field: its own, else those of the concept it holds. */
+  file_formats?: string[];
   /** Every option of a field that declares choices, in declaration order, with the words the method gives each. */
   choices?: ChoiceOptionWords[];
 }
@@ -501,6 +529,12 @@ export interface StuffSpecInfo {
    * (`{ role = "subject", intent = "scan" }`); absent when the slot has none.
    */
   hints?: ValueHints;
+  /**
+   * Contract field: a file-valued site's effective formats, the accept-list a
+   * file there is checked against: an input slot's own `file_formats`, else its
+   * concept's; an output's, its concept's. Absent when the site has none.
+   */
+  file_formats?: string[];
 }
 
 // ─── Template blueprint (shared by LLM prompts, Search, Compose, ImgGen) ───
@@ -588,6 +622,14 @@ export interface PipeBlueprintBase {
   description: string;
   /** The pipe's `activity`, the words a run view shows for it in place of its description; absent or null when it has none. */
   activity?: string | null;
+  /** The pipe's `action`, its task in the imperative, which a drawing of the method titles it with; absent or null when it has none. */
+  action?: string | null;
+  /**
+   * The pipe's own hints table as the method writes it (`{ task = "decision",
+   * stakes = "high" }`): its `stage`, `task`, `focus` and `stakes`, unknown keys
+   * and words kept. Absent when the pipe states none.
+   */
+  hints?: PipeHints;
   inputs: Record<string, StuffSpecInfo>;
   output: StuffSpecInfo;
 }
@@ -1571,6 +1613,14 @@ export interface LayoutConfig {
    * `CONTROLLER_PADDING_X`, `CONTROLLER_PADDING_TOP` and `CONTROLLER_PADDING_BOTTOM`.
    */
   groupPadding?: { x: number; top: number; bottom: number };
+  /**
+   * Align the nodes and groups of each layer at the edge the flow enters it by (their
+   * tops going down, their left edges going right, and the opposite edges in
+   * the two reversed directions) rather than centring them on the layer, so
+   * sibling boxes and frames of different sizes start level. Off by default: the
+   * detailed style centres them.
+   */
+  alignLayerStart?: boolean;
 }
 
 // Controller padding constants (shared between layout and controller modules)

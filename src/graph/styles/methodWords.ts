@@ -1,8 +1,11 @@
 // The words a method gives the person who runs it, read the same way by the
 // graph's simple style and by the run timeline's simple style:
 //
-// - a step's wording: its `activity` ("Reading the NDA"), else its
-//   description, else its humanized code (MTHDS, "What a Run Shows");
+// - a step's wording, which depends on what is shown: a running step by its
+//   `activity` ("Reading the NDA"), else its `action`, and a step of the
+//   method by its `action` ("Read the NDA"), else its `activity`; either else
+//   by its description, else its humanized code (MTHDS, "What a Run Shows"
+//   and "What a Step Does");
 // - a condition's outcome words: the label, description and tone an outcome
 //   table carries (MTHDS, "Outcome Labels");
 // - which steps are plumbing, hidden from a view of a run by their pipe type.
@@ -34,6 +37,7 @@ import { NATIVE_DOMAIN } from "./nativeConcepts";
 /** Where a step's title came from: the method's words for a person, its words for a builder, or its code. */
 export const WORDING_SOURCE = {
   ACTIVITY: "activity",
+  ACTION: "action",
   DESCRIPTION: "description",
   CODE: "code",
 } as const;
@@ -46,33 +50,86 @@ export interface StepWording {
   source: WordingSource;
 }
 
-/** What a step's wording is read from: a registry pipe or a graph node, which both carry the two texts. */
+/** What a step's wording is read from: a registry pipe or a graph node, which both carry the three texts. */
 export interface StepWordingSource {
   activity?: string | null;
+  action?: string | null;
   description?: string | null;
 }
 
 /**
- * A step's title in plain words: its `activity` when it states one, the words
- * written for the person watching a run; else its description, written for the
- * people who build methods; else its humanized code. Each authored text is
- * shown as its author wrote it, whitespace collapsed and one closing period
- * dropped (`sentenceCase`).
+ * A step's own words for a person, for a view of a run: its `activity`, the
+ * words written for the person watching the run, else its `action`, the task
+ * it does (MTHDS, "What a Run Shows"); `null` when it states neither.
  */
-export function stepWording(
+export function runOwnWording(pipe: StepWordingSource | null | undefined): StepWording | null {
+  const activity = sentenceCase(pipe?.activity ?? "");
+  if (activity) return { title: activity, source: WORDING_SOURCE.ACTIVITY };
+  const action = sentenceCase(pipe?.action ?? "");
+  if (action) return { title: action, source: WORDING_SOURCE.ACTION };
+  return null;
+}
+
+/**
+ * A step's own words for a person, for a view of the method: its `action`,
+ * the task it does in the imperative, else its `activity` (MTHDS, "What a
+ * Step Does"); `null` when it states neither. Neither is derived from the
+ * other: a step with no `action` is shown by its `activity` as written.
+ */
+export function methodOwnWording(pipe: StepWordingSource | null | undefined): StepWording | null {
+  const action = sentenceCase(pipe?.action ?? "");
+  if (action) return { title: action, source: WORDING_SOURCE.ACTION };
+  const activity = sentenceCase(pipe?.activity ?? "");
+  if (activity) return { title: activity, source: WORDING_SOURCE.ACTIVITY };
+  return null;
+}
+
+/** A step's title from its own words for a person, else its description, else its humanized code. */
+function wordingOr(
+  own: StepWording | null,
   pipe: StepWordingSource | null | undefined,
   pipeCode: string,
 ): StepWording {
-  const activity = sentenceCase(pipe?.activity ?? "");
-  if (activity) return { title: activity, source: WORDING_SOURCE.ACTIVITY };
+  if (own) return own;
   const described = sentenceCase(pipe?.description ?? "");
   if (described) return { title: described, source: WORDING_SOURCE.DESCRIPTION };
   return { title: humanizeIdentifier(pipeCode), source: WORDING_SOURCE.CODE };
 }
 
+/**
+ * A running step's title in plain words: its `activity` when it states one,
+ * the words written for the person watching a run; else its `action`; else its
+ * description, written for the people who build methods; else its humanized
+ * code. Each authored text is shown as its author wrote it, whitespace
+ * collapsed and one closing period dropped (`sentenceCase`).
+ */
+export function stepWording(
+  pipe: StepWordingSource | null | undefined,
+  pipeCode: string,
+): StepWording {
+  return wordingOr(runOwnWording(pipe), pipe, pipeCode);
+}
+
+/**
+ * A step's title in plain words where the method is drawn: its `action` when
+ * it states one, else its `activity`, else its description, else its
+ * humanized code, each as its author wrote it (`stepWording`).
+ */
+export function methodStepWording(
+  pipe: StepWordingSource | null | undefined,
+  pipeCode: string,
+): StepWording {
+  return wordingOr(methodOwnWording(pipe), pipe, pipeCode);
+}
+
 /** A pipe's `activity` as a title, or `null` when it states none. */
 export function activityTitle(pipe: StepWordingSource | null | undefined): string | null {
   return sentenceCase(pipe?.activity ?? "") || null;
+}
+
+/** A pipe's `action` as a title, or `null` when it states none. */
+export function actionTitle(pipe: StepWordingSource | null | undefined): string | null {
+  return sentenceCase(pipe?.action ?? "") || null;
 }
 
 // ─── A condition's outcome words ─────────────────────────────────────────────
@@ -246,23 +303,138 @@ export function sameOutcomes(a: readonly OutcomeKey[], b: readonly OutcomeKey[])
 }
 
 /**
+ * Where a clause may end inside a sentence: a semicolon, a colon before a
+ * space (never a time's, "10:30"), an em dash, or an en dash or a hyphen set
+ * off by spaces (never a compound's, "follow-up"). `clauseEnd` says which of
+ * them end one.
+ */
+const CLAUSE_END = /\s*(?:;|:(?=\s|$)|—|\s[–-](?=\s))/gu;
+
+const OPENING_BRACKETS = "([{";
+const CLOSING_BRACKETS = ")]}";
+
+/**
+ * Where a text's outermost bracket that is never closed opens, or null when
+ * every bracket it opens is closed: "Rank the offers (cheapest first" has one
+ * open at 16.
+ */
+export function unclosedBracket(text: string): number | null {
+  let open = 0;
+  let outermost: number | null = null;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (OPENING_BRACKETS.includes(char)) {
+      if (open === 0) outermost = index;
+      open += 1;
+    } else if (CLOSING_BRACKETS.includes(char) && open > 0) {
+      open -= 1;
+      if (open === 0) outermost = null;
+    }
+  }
+  return outermost;
+}
+
+/**
+ * Where a text's first clause ends (`CLAUSE_END`), or null: never inside an
+ * open bracket ("Score each candidate (1 = weak; 5 = strong)") nor between
+ * two numbers ("a scale of 0 - 100").
+ */
+function clauseEnd(text: string): number | null {
+  for (const match of text.matchAll(CLAUSE_END)) {
+    if (unclosedBracket(text.slice(0, match.index)) !== null) continue;
+    const before = text.slice(0, match.index).trimEnd().slice(-1);
+    const after = text
+      .slice(match.index + match[0].length)
+      .trimStart()
+      .charAt(0);
+    if (/\d/u.test(before) && /\d/u.test(after)) continue;
+    return match.index;
+  }
+  return null;
+}
+
+/**
+ * A text's first clause: up to its first semicolon, colon or dash
+ * (`clauseEnd`), so "Not reviewed: client ambiguous" reads "Not reviewed".
+ * A first clause of one word is no clause ("Note: the totals…" stays whole),
+ * nor is an empty one.
+ */
+export function firstClause(text: string): string {
+  const end = clauseEnd(text);
+  if (end === null) return text;
+  const head = text.slice(0, end).trim();
+  return head.split(/\s+/).length >= 2 ? head : text;
+}
+
+/** One outcome as a branch's label says it: its words, and whether they are its author's label. */
+export interface SpokenOutcome {
+  words: string;
+  labelled: boolean;
+}
+
+/**
+ * A branch's outcomes said as one label, each once, case aside, joined by
+ * "or". A branch taken on several outcomes says each author's label by its
+ * first clause (`firstClause`) when those clauses still tell the branch apart
+ * from the decision's other ways: when an outcome off the branch has a label
+ * of its own and none off it reads as one of the clauses. So "Not reviewed:
+ * client ambiguous" and "Not reviewed: client not a party" beside "Reviewed:
+ * client is a party" read "Not reviewed", but "Risk level: high" and "Risk
+ * level: critical" beside "Risk level: low" stay whole, the clause they share
+ * being what every branch says. A branch taken on one outcome keeps its words
+ * whole.
+ */
+export function branchLabel(own: readonly SpokenOutcome[], off: readonly SpokenOutcome[]): string {
+  const offClauses = new Set(off.map(({ words }) => firstClause(words).toLowerCase()));
+  const shorten =
+    own.length > 1 &&
+    off.some(({ labelled }) => labelled) &&
+    own.every(({ words, labelled }) => {
+      const clause = firstClause(words);
+      return !labelled || clause === words || !offClauses.has(clause.toLowerCase());
+    });
+  const said = new Set<string>();
+  return own
+    .map(({ words, labelled }) => (shorten && labelled ? firstClause(words) : words))
+    .filter((words) => {
+      const spoken = words.toLowerCase();
+      if (said.has(spoken)) return false;
+      said.add(spoken);
+      return true;
+    })
+    .join(" or ");
+}
+
+/**
  * A branch's outcomes as one label, as an arrow or a row says them: each
  * outcome by its label when the condition gives it one, else in plain words
  * (`outcomeKeyLabel`; the default outcome reads "Otherwise"), joined by "or".
  * Plain words after the first go in lower case, unless they open with an
- * acronym, as `humanizeInSentence` keeps one ("Text or PDF").
+ * acronym, as `humanizeInSentence` keeps one ("Text or PDF"). A branch taken
+ * on several outcomes says its labels by their first clauses when those still
+ * tell it apart (`branchLabel`), so "Not reviewed: client ambiguous" and "Not
+ * reviewed: client not a party" with the default read "Not reviewed or
+ * otherwise"; a branch taken on one keeps its label whole.
  */
 export function outcomeArrowLabel(
   outcomes: readonly OutcomeKey[],
   condition: PipeBlueprintUnion | null | undefined,
 ): string {
-  const labels = outcomes.map((key, index) => {
-    const words = outcomeWordsOf(condition, key);
-    if (words?.label) return words.label;
-    const label = key === null ? DEFAULT_OUTCOME_WORDS : outcomeKeyLabel(key);
-    return index === 0 ? label : wordsInSentence(label);
-  });
-  return labels.join(" or ");
+  const spoken = (key: OutcomeKey, inSentence: boolean): SpokenOutcome => {
+    const label = outcomeWordsOf(condition, key)?.label;
+    if (label) return { words: label, labelled: true };
+    const words = key === null ? DEFAULT_OUTCOME_WORDS : outcomeKeyLabel(key);
+    return { words: inSentence ? wordsInSentence(words) : words, labelled: false };
+  };
+  const own = outcomes.map((key, index) => spoken(key, index > 0));
+  const taken = new Set(outcomes);
+  const off =
+    condition?.type === "PipeCondition"
+      ? [...Object.keys(condition.outcome_map), ...(condition.default_outcome ? [null] : [])]
+          .filter((key) => !taken.has(key))
+          .map((key) => spoken(key, false))
+      : [];
+  return branchLabel(own, off);
 }
 
 /** What the default outcome is called when the method does not name it. */
@@ -426,12 +598,25 @@ const RUN_VIEW_ROLE: Record<NodePipeType, "step" | "plumbing" | "plumbing-unless
 };
 
 /**
+ * Whether a pipe's own hints ask for the eye: `focus = "key"` or `stakes =
+ * "high"`. Such a step is never hidden as plumbing, whatever its type, since
+ * its line or its card is the only place the method's emphasis shows; the
+ * graph's simple style keeps its card the same way (`isPlumbing`).
+ */
+export function asksForEmphasis(
+  pipe: Pick<PipeBlueprintUnion, "hints"> | null | undefined,
+): boolean {
+  return pipe?.hints?.focus === "key" || pipe?.hints?.stakes === "high";
+}
+
+/**
  * Whether a step is plumbing, which a view of a run does not show (MTHDS,
  * "What a Run Shows"): it only moves data from one shape to another. A
  * PipeCompose always is, and a binding step; a PipeFunc is unless its output
  * is file-valued (`isFileValuedOutput`, through `lookupConcept`). A PipeFunc
  * whose pipe is unknown, or whose output cannot be told, is shown: a step a
- * person waits for is never hidden on a guess. Every other pipe type, and a
+ * person waits for is never hidden on a guess, nor one whose hints ask for
+ * emphasis (`asksForEmphasis`). Every other pipe type, and a
  * type this package does not know, is a step or a group. `pipeType` is a
  * string because a run's snapshot carries it unvalidated.
  */
@@ -440,7 +625,7 @@ export function isPlumbingStep(
   pipe?: PipeBlueprintUnion | null,
   lookupConcept?: ConceptLookup,
 ): boolean {
-  if (!Object.hasOwn(RUN_VIEW_ROLE, pipeType)) return false;
+  if (!Object.hasOwn(RUN_VIEW_ROLE, pipeType) || asksForEmphasis(pipe)) return false;
   const role = RUN_VIEW_ROLE[pipeType as NodePipeType];
   if (role !== "plumbing-unless-file") return role === "plumbing";
   if (!pipe) return false;

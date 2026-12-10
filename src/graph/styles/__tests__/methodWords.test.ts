@@ -11,8 +11,10 @@ import reviewNdaBundle from "@timeline/react/__stories__/methods/review_nda.mthd
 import {
   WORDING_SOURCE,
   conditionBranches,
+  firstClause,
   isFileValuedOutput,
   isPlumbingStep,
+  methodStepWording,
   outcomeArrowLabel,
   outcomeKeysFromTag,
   outcomeTone,
@@ -86,6 +88,36 @@ describe("stepWording", () => {
     });
     expect(stepWording(null, "read_nda").source).toBe(WORDING_SOURCE.CODE);
   });
+
+  it("words a running step by its action when it states no activity", () => {
+    const pipe = { activity: "Reading the NDA", action: "Read the NDA", description: "Extract" };
+    expect(stepWording(pipe, "x")).toEqual({
+      title: "Reading the NDA",
+      source: WORDING_SOURCE.ACTIVITY,
+    });
+    expect(stepWording({ ...pipe, activity: null }, "x")).toEqual({
+      title: "Read the NDA",
+      source: WORDING_SOURCE.ACTION,
+    });
+  });
+});
+
+describe("methodStepWording", () => {
+  it("prefers the action, then the activity, then the description, then the humanized code", () => {
+    const pipe = { activity: "Reading the NDA", action: "Read the NDA.", description: "Extract" };
+    expect(methodStepWording(pipe, "x")).toEqual({
+      title: "Read the NDA",
+      source: WORDING_SOURCE.ACTION,
+    });
+    expect(methodStepWording({ ...pipe, action: "  " }, "x")).toEqual({
+      title: "Reading the NDA",
+      source: WORDING_SOURCE.ACTIVITY,
+    });
+    expect(methodStepWording({ description: "Extract the pages" }, "x").source).toBe(
+      WORDING_SOURCE.DESCRIPTION,
+    );
+    expect(methodStepWording(null, "read_nda").source).toBe(WORDING_SOURCE.CODE);
+  });
 });
 
 describe("outcome words", () => {
@@ -115,6 +147,66 @@ describe("outcome words", () => {
     expect(outcomeArrowLabel(["low", null], CONDITION)).toBe("Low or Standard check");
     expect(outcomeArrowLabel(["high"], null)).toBe("High");
     expect(outcomeArrowLabel(["high", null], null)).toBe("High or otherwise");
+  });
+
+  it("says a branch taken on several outcomes by each label's first clause, once", () => {
+    const condition: PipeConditionBlueprint = {
+      ...CONDITION,
+      outcome_map: { ambiguous: "skip", not_party: "skip", party: "review" },
+      default_outcome: "skip",
+      outcome_words: {
+        ambiguous: { label: "Not reviewed: client ambiguous", description: null, tone: null },
+        not_party: { label: "Not reviewed: client not a party", description: null, tone: null },
+        party: { label: "Reviewed: client is a party", description: null, tone: null },
+      },
+      default_outcome_words: null,
+    };
+    expect(outcomeArrowLabel(["ambiguous", "not_party", null], condition)).toBe(
+      "Not reviewed or otherwise",
+    );
+    // A branch taken on one outcome keeps its label whole.
+    expect(outcomeArrowLabel(["party"], condition)).toBe("Reviewed: client is a party");
+  });
+
+  it("keeps several labels whole when their first clause is what every branch says", () => {
+    const words = (label: string) => ({ label, description: null, tone: null });
+    const condition: PipeConditionBlueprint = {
+      ...CONDITION,
+      outcome_map: { high: "escalate", critical: "escalate", low: "file" },
+      default_outcome: "file",
+      outcome_words: {
+        high: words("Risk level: high"),
+        critical: words("Risk level: critical"),
+        low: words("Risk level: low"),
+      },
+      default_outcome_words: null,
+    };
+    expect(outcomeArrowLabel(["high", "critical"], condition)).toBe(
+      "Risk level: high or Risk level: critical",
+    );
+    // Beside unlabelled outcomes alone, nothing says the first clause tells the branch apart.
+    const alone: PipeConditionBlueprint = {
+      ...condition,
+      outcome_map: { high: "escalate", critical: "escalate" },
+      outcome_words: { high: words("Risk level: high"), critical: words("Risk level: critical") },
+    };
+    expect(outcomeArrowLabel(["high", "critical"], alone)).toBe(
+      "Risk level: high or Risk level: critical",
+    );
+  });
+
+  it.each([
+    ["Not reviewed: client ambiguous", "Not reviewed"],
+    // Never inside a bracket, nor between two numbers.
+    ["Score each candidate (1 = weak; 5 = strong)", "Score each candidate (1 = weak; 5 = strong)"],
+    ["Rate the answer on a scale of 0 - 100", "Rate the answer on a scale of 0 - 100"],
+    [
+      "Rate the answer on a scale of 0 – 100; then file it",
+      "Rate the answer on a scale of 0 – 100",
+    ],
+    ["Check it [step 1; then 2] works: twice", "Check it [step 1; then 2] works"],
+  ])("takes the first clause of %j as %j", (text, clause) => {
+    expect(firstClause(text)).toBe(clause);
   });
 
   it("labels an outcome named like an inherited property in plain words", () => {
@@ -576,5 +668,18 @@ prompt = "@first"
       (n) => n.type === NODE_TYPE_SIMPLE_FRAME,
     );
     expect(frames.map((n) => n.data.simple?.title)).toEqual(["Checking every item"]);
+  });
+
+  it("titles the batch by its action over its activity, where the method is drawn", () => {
+    const { spec } = buildStaticGraphSpecFromToml(
+      batch("").replace(
+        'activity = "Checking every item"',
+        'activity = "Checking every item"\naction = "Check every item"',
+      ),
+    );
+    const steps = projectStyle(spec, "simple").nodes.filter(
+      (n) => n.type === NODE_TYPE_SIMPLE_STEP,
+    );
+    expect(steps.map((n) => n.data.simple?.title)).toEqual(["Check every item"]);
   });
 });

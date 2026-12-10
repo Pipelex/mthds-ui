@@ -28,6 +28,7 @@ const NAMES = [
   "chat_multiple",
   "checkbox",
   "checkmark_circle",
+  "circle_multiple_hint_checkmark",
   "clipboard_task",
   "clock",
   "code",

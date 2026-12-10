@@ -59,7 +59,7 @@ export const AllControllerTypes: Story = { args: { fixture: "ALL_CONTROLLER_TYPE
 export const AllPipeTypes: Story = { args: { fixture: "ALL_PIPE_TYPES" } };
 export const AllNativeConcepts: Story = { args: { fixture: "ALL_NATIVE_CONCEPTS" } };
 export const CatalogReview: Story = { args: { fixture: "CATALOG_REVIEW" } };
-// The five methods the meaning marks were designed on, with their facts and guessed.
+// The methods the meaning marks were designed on, with their facts and guessed.
 export const ClaimTriage: Story = { args: { fixture: "CLAIM_TRIAGE" } };
 export const CandidateShortlist: Story = { args: { fixture: "CANDIDATE_SHORTLIST" } };
 export const NdaRedline: Story = { args: { fixture: "NDA_REDLINE" } };

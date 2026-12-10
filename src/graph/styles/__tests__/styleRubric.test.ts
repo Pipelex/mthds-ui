@@ -23,22 +23,29 @@ const SAME_NODE_COUNT: readonly ReviewFixtureId[] = [
   "SIMPLE_CONDITION",
 ];
 
-/** Fixtures with an authored description too long even for the smallest title fit: cut with a tooltip, by design. */
-const LONG_DESCRIPTIONS: readonly ReviewFixtureId[] = ["CV_BATCH_SCREENING"];
-
 /**
  * Methods larger than one screen holds legibly at fit view, left to right: the
- * five methods the meaning marks were designed on, with and without their facts,
+ * methods the meaning marks were designed on, with and without their facts,
  * and the controller catalog, whose marks widen its steps. A reader zooms in on
  * them; their titles are held to a lower floor at fit view (R4), so a drawing
  * that grows further still fails. Whether the simple style should fit a large
  * method to its screen differently is open.
+ *
+ * The quarterly review deck is here only with its facts: its method states
+ * `focus = "key"` on "Analyse the quarter", and a group stated key opens, which
+ * is the drawing the meaningful-flowchart design keeps (its D1: "Analyse the
+ * quarter" opens only because it is key). Open, its parallel branches alone
+ * take the drawing past the full-size floor, even with the sequence inside it
+ * folded, so no tuning of the group scores keeps the stricter floor without
+ * folding the group the method asks to open. On its guesses alone, it folds and
+ * keeps the stricter floor.
  */
 const LARGER_THAN_FIT_VIEW: readonly ReviewFixtureId[] = [
   "ALL_CONTROLLER_TYPES",
   "CLAIM_TRIAGE",
   "CANDIDATE_SHORTLIST",
   "NDA_REDLINE",
+  "QUARTERLY_REVIEW_DECK",
   "BUG_REPORT_TRIAGE",
   "CLAIM_TRIAGE_GUESSED",
   "CANDIDATE_SHORTLIST_GUESSED",
@@ -86,12 +93,10 @@ describe.each(REVIEW_FIXTURE_IDS)("the review rubric on %s", (id) => {
     }
   });
 
-  it("R3: sets every step title whole, unless its author wrote more than the smallest fit holds", () => {
-    if (LONG_DESCRIPTIONS.includes(id)) {
-      expect(simple.cutTitles.length).toBeGreaterThan(0);
-    } else {
-      expect(simple.cutTitles).toEqual([]);
-    }
+  // A title taken from a description stops at its first clause and at twelve
+  // words, so even a long description is set whole (descriptionTitle).
+  it("R3: sets every step title whole", () => {
+    expect(simple.cutTitles).toEqual([]);
   });
 
   // A long title set smaller than full size falls below the full-size bar at fit
