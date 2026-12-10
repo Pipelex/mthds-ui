@@ -15,6 +15,7 @@
 
 ### Fixed
 
+- **Inputs nothing tells apart are weighted alike**: the simple style guessed an input's role by its position, so two inputs of one concept read by the same steps, such as a panel review's `pictures` and `pages`, both `Image[]`, were drawn one large as the subject and the other dashed as a reference. When none of them states a role, each now takes the role and the weight of the first the method lists. A step that reads one of them item by item through a batch, or a condition that routes on one, tells them apart, so those keep the guess by position. See [docs/graph-styles.md](docs/graph-styles.md#the-guess-tables).
 - **Sibling steps and frames start level in the simple style**: the layout centred every box on its row, so the branch of a decision whose title wrapped to fewer lines sat lower than its siblings when drawn top to bottom, a branch in the wide box sat to the left of its siblings when drawn left to right, and a shorter "for each" frame sat further along the flow than a longer one beside it. The simple style now aligns the steps and frames of each layer at the edge the flow enters by, through `alignLayerStart`, a new `LayoutConfig` option a style's `layout` may set, which applies to a style's groups as well as its boxes; the detailed style still centres them. See [docs/graph-styles.md](docs/graph-styles.md#legibility).
 
 ## [v0.68.1] - 2026-12-10
