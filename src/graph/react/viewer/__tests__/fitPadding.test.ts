@@ -172,8 +172,14 @@ describe("toolbarClearance", () => {
   });
 
   it("is null for a toolbar not laid out", () => {
+    // A box with no width, inside the flow: only the size guard turns it down,
+    // since a box at the flow's corner would fail the intersection check first.
     expect(
-      toolbarClearance(TOOLBAR_POSITION.TOP_RIGHT, { left: 0, top: 0, right: 0, bottom: 0 }, FLOW),
+      toolbarClearance(
+        TOOLBAR_POSITION.TOP_RIGHT,
+        { left: 1265, top: 15, right: 1265, bottom: 51 },
+        FLOW,
+      ),
     ).toBeNull();
   });
 });
