@@ -16,6 +16,7 @@ import {
   NODE_TYPE_SIMPLE_JUNCTION,
   NODE_TYPE_SIMPLE_STEP,
   NODE_TYPE_SIMPLE_TERMINAL,
+  showsRunStatus,
 } from "@graph/types";
 import { STEP_CATEGORY_WORDS } from "@graph/styles/simpleStyle";
 import { CATEGORY_ICONS, Icon, STATUS_LABELS } from "./simpleIcons";
@@ -59,9 +60,13 @@ const COLLAPSE_ICON = (
 
 // ─── Run status ─────────────────────────────────────────────────────────────
 
-/** The run status mark a step shows once the method has run; nothing in a static graph. */
-function StatusMark({ status, graphMode }: { status: PipeStatus; graphMode?: string }) {
-  if (graphMode === "static") return null;
+/**
+ * The run status mark a step shows once the method has run (`showsRunStatus`):
+ * nothing in a static graph, which ran nothing, nor in a dry run, which mocked
+ * every output, unless a host's `statusMap` gave the node a run's status.
+ */
+function StatusMark({ status, shown }: { status: PipeStatus; shown: boolean }) {
+  if (!shown) return null;
   return (
     <span
       className={`simple-status simple-status--${status}`}
@@ -124,7 +129,7 @@ function payloadOf<K extends SimpleNodePayload["kind"]>(
 export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
   const step = payloadOf(data, ["step"] as const);
   if (!step) return null;
-  const statusClass = step.graphMode !== "static" ? ` simple-step--${step.status}` : "";
+  const statusClass = showsRunStatus(step) ? ` simple-step--${step.status}` : "";
   const found = marksOf(data);
   const marks: SimpleStepMarks | undefined = found?.kind === "step" ? found : undefined;
   if (marks?.dot) {
@@ -136,7 +141,7 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
         >
           <span className="simple-dot-mark" aria-hidden="true" />
           <span className="simple-dot-label">{step.title}</span>
-          <StatusMark status={step.status} graphMode={step.graphMode} />
+          <StatusMark status={step.status} shown={showsRunStatus(step)} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
       </Handles>
@@ -197,7 +202,7 @@ export function SimpleStepNode({ data, sourcePosition, targetPosition }: SimpleR
               <AiSparkle size={ICON_PX.header} label="Calls an AI model" />
             </span>
           )}
-          <StatusMark status={step.status} graphMode={step.graphMode} />
+          <StatusMark status={step.status} shown={showsRunStatus(step)} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
         <div
@@ -325,7 +330,7 @@ export function SimpleTerminalNode({ data, sourcePosition, targetPosition }: Sim
 export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: SimpleRFNodeProps) {
   const decision = payloadOf(data, ["decision"] as const);
   if (!decision) return null;
-  const statusClass = decision.graphMode !== "static" ? ` simple-decision--${decision.status}` : "";
+  const statusClass = showsRunStatus(decision) ? ` simple-decision--${decision.status}` : "";
   const marks = marksOf(data);
   const onThread = marks?.kind === "decision" && marks.onThread;
   const stakes = marks?.kind === "decision" && marks.stakes === "high";
@@ -347,7 +352,7 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
         </div>
         <div className="simple-decision-marks">
           {stakes && <StakesMark />}
-          <StatusMark status={decision.status} graphMode={decision.graphMode} />
+          <StatusMark status={decision.status} shown={showsRunStatus(decision)} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
       </div>
@@ -372,7 +377,7 @@ export function SimpleFrameNode({ data }: { data: GraphNodeData }) {
         </span>
         {/* An opened batch keeps the flag its folded card carries. */}
         {stakes && <StakesMark />}
-        <StatusMark status={frame.status} graphMode={frame.graphMode} />
+        <StatusMark status={frame.status} shown={showsRunStatus(frame)} />
         <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         {frame.onFold && (
           <button

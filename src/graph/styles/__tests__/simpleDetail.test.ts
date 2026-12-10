@@ -2,11 +2,14 @@ import { describe, it, expect } from "vitest";
 import type { GraphSpec, GraphSpecMode } from "@graph/types";
 import {
   NODE_TYPE_SIMPLE_DECISION,
+  NODE_TYPE_SIMPLE_FRAME,
   NODE_TYPE_SIMPLE_STEP,
   STEP_CATEGORY,
   stuffNodeId,
 } from "@graph/types";
 import { findStuffByDigest } from "@graph/stuffLookup";
+import { applyStatusOverrides } from "@graph/react";
+import { toAppNodes } from "@graph/react/rfTypes";
 import { makeEmptyBindingSpec, makeMinimalSpec, makeNestedSpec } from "@graph/__tests__/testUtils";
 import {
   LIVE_CV_ANALYZER,
@@ -202,6 +205,33 @@ describe("buildSimpleNodeDetail: a step", () => {
     expect(detailOf(still.input, stillStep?.id ?? "", "step").run).toBeUndefined();
   });
 
+  it("says nothing of a run in a dry run's graph, whose statuses and timings are mocks", () => {
+    const { projection, input } = fixture("BATCH_WITH_INNER_SEQ", "dry");
+    const step = detailOf(
+      input,
+      nodeIdByTitle(projection, "Search for additional details about a record"),
+      "step",
+    );
+    expect(step.run).toBeUndefined();
+    const frame = projection.nodes.find((n) => n.type === NODE_TYPE_SIMPLE_FRAME);
+    if (!frame) throw new Error("the fixture no longer draws a frame");
+    const frameDetail = detailOf(input, frame.id, "frame");
+    expect(frameDetail.run).toBeUndefined();
+    expect(frameDetail.items).toBeUndefined();
+  });
+
+  it("says what a host's statusMap gave a dry run's step, and counts no mock runs", () => {
+    const { projection, input } = fixture("BATCH_WITH_INNER_SEQ", "dry");
+    const stepId = nodeIdByTitle(projection, "Search for additional details about a record");
+    const code = projection.nodes.find((n) => n.id === stepId)?.data.pipeCode;
+    if (!code) throw new Error("the step has no pipe code");
+    const nodes = applyStatusOverrides(toAppNodes(projection.nodes), { [code]: "running" });
+    // As the viewer hands the panel its drawn nodes (`styleDetailPanels.tsx`).
+    const drawnNodes = nodes.map((n) => ({ id: n.id, type: n.type ?? "", data: n.data }));
+    const step = detailOf({ ...input, nodes: drawnNodes }, stepId, "step");
+    expect(step.run).toEqual({ status: "running", runs: 3 });
+  });
+
   it("counts the runs of a step a batch ran once per item, rather than timing one", () => {
     const { projection, input } = fixture("BATCH_WITH_INNER_SEQ", "live");
     const step = detailOf(
@@ -357,6 +387,18 @@ describe("buildSimpleNodeDetail: a frame", () => {
       "Format enriched record entry",
     ]);
     expect(frame.items).toEqual({ total: 3, byStatus: { succeeded: 3 } });
+  });
+
+  it("counts no items beside a status a host's statusMap gave the frame", () => {
+    const { projection, input } = fixture("BATCH_WITH_INNER_SEQ", "live");
+    const frameId = nodeIdByTitle(projection, "For each record");
+    const code = projection.nodes.find((n) => n.id === frameId)?.data.pipeCode;
+    if (!code) throw new Error("the frame has no pipe code");
+    const nodes = applyStatusOverrides(toAppNodes(projection.nodes), { [code]: "running" });
+    const drawnNodes = nodes.map((n) => ({ id: n.id, type: n.type ?? "", data: n.data }));
+    const frame = detailOf({ ...input, nodes: drawnNodes }, frameId, "frame");
+    expect(frame.run?.status).toBe("running");
+    expect(frame.items).toBeUndefined();
   });
 });
 
@@ -514,8 +556,18 @@ describe("buildSimpleNodeDetail: a step drawn with the layout step it absorbs", 
   // as a sheet, and the two are drawn as one box.
   const writerTitle = "Rank the candidates";
 
+  /**
+   * The fixture has no live run, and a dry run's statuses are mocks the panel
+   * never states, so the run tests read the dry trace as a run's, as the live
+   * placeholders do.
+   */
+  const asRun = (): GraphSpec => {
+    const spec = structuredClone(reviewSpec("CANDIDATE_SHORTLIST", "dry"));
+    return { ...spec, meta: { ...spec.meta, format: "mthds", mode: "live" } };
+  };
+
   it("counts the writer's own runs alone, never the absorbed step's", () => {
-    const { projection, input } = fixture("CANDIDATE_SHORTLIST", "dry");
+    const { projection, input } = drawn(asRun());
     const id = nodeIdByTitle(projection, writerTitle);
     expect(projection.absorbedRuns?.get(id)).toHaveLength(1);
     expect(projection.runs?.get(id)).toEqual([id]);
@@ -544,7 +596,7 @@ describe("buildSimpleNodeDetail: a step drawn with the layout step it absorbs", 
   });
 
   it("stands failed, with the print's problem, when the absorbed print failed", () => {
-    const spec = structuredClone(reviewSpec("CANDIDATE_SHORTLIST", "dry"));
+    const spec = asRun();
     const before = drawn(spec).projection;
     const writerId = nodeIdByTitle(before, writerTitle);
     const printId = before.absorbedRuns?.get(writerId)?.[0];

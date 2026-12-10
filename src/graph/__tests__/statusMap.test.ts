@@ -7,7 +7,14 @@
  */
 import { describe, it, expect } from "vitest";
 import { applyStatusOverrides } from "@graph/react";
-import { makeBindingSpec, makeFailedRunSpec, makeMinimalSpec, runFullPipeline } from "./testUtils";
+import { nodeRunStatus, shownRunStatus } from "@graph/react/viewer/GraphViewer";
+import {
+  makeBindingSpec,
+  makeFailedRunSpec,
+  makeMinimalSpec,
+  makeNestedSpec,
+  runFullPipeline,
+} from "./testUtils";
 
 // ─── Tests ──────────────────────────────────────────────────────────────────
 
@@ -109,6 +116,81 @@ describe("statusMap apply", () => {
     expect(updatedStep0).toBe(step0);
     expect(updatedStep0?.data.pipeCardData?.status).toBe("scheduled");
     expect(updatedStep0?.data.nodeData?.status).toBe("scheduled");
+  });
+});
+
+describe("statusMap on a dry run's graph", () => {
+  it("marks the status an entry gives as a run's, so the card shows it", async () => {
+    const spec = makeMinimalSpec(2);
+    spec.meta = { format: "mthds", mode: "dry" };
+    const result = await runFullPipeline(spec);
+
+    const updated = applyStatusOverrides(result.appNodes, { step_0: "running" });
+
+    const step0 = updated.find((n) => n.data.pipeCode === "step_0")?.data.pipeCardData;
+    expect(step0?.status).toBe("running");
+    expect(step0?.statusOverlaid).toBe(true);
+    const step1 = updated.find((n) => n.data.pipeCode === "step_1")?.data.pipeCardData;
+    expect(step1?.statusOverlaid).toBeUndefined();
+  });
+
+  it("marks an entry that repeats the mock's status, whose own status is hidden", async () => {
+    const spec = makeMinimalSpec(2);
+    spec.meta = { format: "mthds", mode: "dry" };
+    const result = await runFullPipeline(spec);
+    const step0 = result.appNodes.find((n) => n.data.pipeCode === "step_0");
+    const mockStatus = step0?.data.pipeCardData?.status;
+    if (!step0 || !mockStatus) throw new Error("no step_0 card");
+
+    const updated = applyStatusOverrides(result.appNodes, { step_0: mockStatus });
+    const after = updated.find((n) => n.data.pipeCode === "step_0");
+    expect(after).not.toBe(step0);
+    expect(after?.data.pipeCardData?.statusOverlaid).toBe(true);
+
+    // Once marked, the same entry changes nothing.
+    const again = applyStatusOverrides(updated, { step_0: mockStatus });
+    expect(again.find((n) => n.data.pipeCode === "step_0")).toBe(after);
+  });
+});
+
+describe("statusMap on an expanded controller group", () => {
+  it("keeps the host's status on the group, which carries no status payload", async () => {
+    const spec = makeNestedSpec(2);
+    spec.meta = { format: "mthds", mode: "dry" };
+    const result = await runFullPipeline(spec);
+    const group = result.appNodes.find((n) => n.data.isController && !n.data.pipeCardData);
+    const code = group?.data.pipeCode;
+    if (!group || !code) throw new Error("no expanded controller group");
+
+    const updated = applyStatusOverrides(result.appNodes, { [code]: "running" });
+    const after = updated.find((n) => n.id === group.id);
+    expect(after?.data.overlaidStatus).toBe("running");
+    expect(nodeRunStatus(after!.data)).toBe("running");
+    expect(shownRunStatus(after!.data)).toBe("running");
+
+    // Once kept, the same entry changes nothing.
+    const again = applyStatusOverrides(updated, { [code]: "running" });
+    expect(again.find((n) => n.id === group.id)).toBe(after);
+  });
+});
+
+describe("shownRunStatus, the status a click reports to a host", () => {
+  it("reports no status for a dry run's card, whose status is a mock's", async () => {
+    const spec = makeMinimalSpec(2);
+    spec.meta = { format: "mthds", mode: "dry" };
+    const result = await runFullPipeline(spec);
+    const step0 = result.appNodes.find((n) => n.data.pipeCode === "step_0");
+    expect(shownRunStatus(step0!.data)).toBeUndefined();
+
+    const updated = applyStatusOverrides(result.appNodes, { step_0: "failed" });
+    const after = updated.find((n) => n.data.pipeCode === "step_0");
+    expect(shownRunStatus(after!.data)).toBe("failed");
+  });
+
+  it("reports a live or legacy card's own status", async () => {
+    const result = await runFullPipeline(makeMinimalSpec(2));
+    const step0 = result.appNodes.find((n) => n.data.pipeCode === "step_0");
+    expect(shownRunStatus(step0!.data)).toBe("scheduled");
   });
 });
 

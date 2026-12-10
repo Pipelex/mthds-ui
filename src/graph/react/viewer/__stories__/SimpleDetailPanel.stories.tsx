@@ -184,7 +184,10 @@ export const AStepInAStaticGraph: Story = {
   },
 };
 
-/** A dry run's values are made up, so the panel says so and shows none. */
+/**
+ * A dry run mocked every output, so neither the canvas nor the panel says a
+ * step ran, and the panel says its values are made up and shows none.
+ */
 export const AStepInADryRun: Story = {
   args: { ...base, graph: { graphSpec: DRY_CV_SCREENING } },
   play: async ({ canvasElement }) => {
@@ -192,6 +195,8 @@ export const AStepInADryRun: Story = {
     const panel = await simplePanel(canvasElement);
     await expect(panel.getByText(/This was a test run/)).toBeInTheDocument();
     await expect(canvasElement.querySelector(".simple-value-fold")).toBeNull();
+    await expect(canvasElement.querySelector(".simple-detail-run")).toBeNull();
+    await expect(canvasElement.querySelector(".simple-status")).toBeNull();
   },
 };
 

@@ -1004,6 +1004,28 @@ export function isDryGraphSpec(spec: Pick<GraphSpec, "meta"> | null | undefined)
   return graphSpecMode(spec) === GRAPH_SPEC_MODE.DRY;
 }
 
+/**
+ * Whether the statuses a spec's own nodes carry are a run's: true for a live
+ * run and for a legacy spec with no mode, false for a static graph, which ran
+ * nothing, and for a dry run, which mocked every output, so a "done" there
+ * would say a step ran when it did not.
+ */
+export function specStatusesAreARun(mode: GraphSpecMode | undefined): boolean {
+  return mode !== GRAPH_SPEC_MODE.STATIC && mode !== GRAPH_SPEC_MODE.DRY;
+}
+
+/**
+ * Whether a node shows its run status: when its spec's statuses are a run's,
+ * or when a host's `statusMap` gave it one, which is a run's status whatever
+ * graph it is drawn on (a host may draw a dry graph and overlay a live run).
+ */
+export function showsRunStatus(payload: {
+  graphMode?: GraphSpecMode;
+  statusOverlaid?: true;
+}): boolean {
+  return payload.statusOverlaid === true || specStatusesAreARun(payload.graphMode);
+}
+
 // ─── Dataflow analysis result ───────────────────────────────────────────────
 
 /** One stuff as the dataflow analysis registers it, from the first io item naming its digest. */
@@ -1311,6 +1333,8 @@ export interface PipeCardPayload {
   description?: string;
   status: PipeStatus;
   graphMode?: GraphSpecMode;
+  /** Set when a host's `statusMap` gave this node its status (`showsRunStatus`). */
+  statusOverlaid?: true;
   inputs: { name: string; concept: string }[];
   outputs: { name: string; concept: string }[];
   /** Authored/static annotations and runtime tags carried by the GraphSpec node. */
@@ -1425,6 +1449,8 @@ export type SimpleNodePayload =
       category: StepCategory;
       status: PipeStatus;
       graphMode?: GraphSpecMode;
+      /** Set when a host's `statusMap` gave this node its status (`showsRunStatus`). */
+      statusOverlaid?: true;
       /** "For each page" when the step runs once per item of a list. */
       forEach?: string;
       /** For a folded controller: how many steps it holds. */
@@ -1454,6 +1480,8 @@ export type SimpleNodePayload =
       title: string;
       status: PipeStatus;
       graphMode?: GraphSpecMode;
+      /** Set when a host's `statusMap` gave this node its status (`showsRunStatus`). */
+      statusOverlaid?: true;
     }
   | {
       kind: "frame";
@@ -1461,6 +1489,8 @@ export type SimpleNodePayload =
       title: string;
       status: PipeStatus;
       graphMode?: GraphSpecMode;
+      /** Set when a host's `statusMap` gave this node its status (`showsRunStatus`). */
+      statusOverlaid?: true;
       /** Folds the frame into one step. */
       onFold?: (options?: FoldToggleOptions) => void;
     };
@@ -1498,6 +1528,12 @@ export interface GraphNodeData extends Record<string, unknown> {
   onValidationBadgeClick?: () => void;
   /** What a node of the simple style says (see `SimpleNodePayload`); absent in the detailed style. */
   simple?: SimpleNodePayload;
+  /**
+   * For a node that carries no status payload, an expanded controller group:
+   * the status a host's `statusMap` gave it, so its panel shows the same status
+   * folded or unfolded.
+   */
+  overlaidStatus?: PipeStatus;
   /**
    * A size the node's producer fixed for layout, used instead of the estimate
    * `estimateNodeDimensions` makes from the node's content. The simple style
