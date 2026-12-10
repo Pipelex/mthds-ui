@@ -685,9 +685,11 @@ function layoutFormat(pipe: PipeBlueprintUnion | null): FileFormat | null {
  * standard's table is passed over.
  */
 function drawnFormats(formats: readonly string[] | null | undefined): FileFormat[] | null {
-  const drawn = (formats ?? []).filter((token): token is FileFormat =>
-    inVocabulary(FILE_FORMATS, token),
-  );
+  const drawn = [
+    ...new Set(
+      (formats ?? []).filter((token): token is FileFormat => inVocabulary(FILE_FORMATS, token)),
+    ),
+  ];
   return drawn.length > 0 ? drawn : null;
 }
 
@@ -811,7 +813,15 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const outputSpecOf = new Map<string, StuffSpecInfo | null>();
   // The file a layout step prints is in its format.
   const printedFormat = new Map<string, FileFormat>();
-  for (const node of spec.nodes) {
+  // A value is read off the step that produced it: a controller forwarding it
+  // (a sequence returning its last step's result) may name a wider concept, so
+  // the operators are read first and a controller's output only for a value no
+  // operator produced.
+  const producersFirst = [
+    ...spec.nodes.filter((node) => !CONTROLLER_TYPES.has(node.pipe_type)),
+    ...spec.nodes.filter((node) => CONTROLLER_TYPES.has(node.pipe_type)),
+  ];
+  for (const node of producersFirst) {
     const pipe = blueprintOf(spec, node);
     for (const item of node.io.outputs) {
       if (item.digest && !outputSpecOf.has(item.digest))

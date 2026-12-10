@@ -194,13 +194,13 @@ export function readHints(raw: unknown): ValueHints | null {
 }
 
 /**
- * A `file_formats` list's tokens as written, in their order; null when it
+ * A `file_formats` list's tokens as written, in their order, each once; null when it
  * holds none. A token that is not a string is passed over, and a token
  * outside the standard's table is kept: judging it is the validator's.
  */
 export function readFileFormats(raw: unknown): string[] | null {
   if (!Array.isArray(raw)) return null;
-  const formats = raw.filter((token): token is string => typeof token === "string");
+  const formats = [...new Set(raw.filter((token): token is string => typeof token === "string"))];
   return formats.length > 0 ? formats : null;
 }
 

@@ -307,6 +307,29 @@ format = "docx"
     expect(registry["legal.review"].inputs.contract.concept).not.toHaveProperty("file_formats");
   });
 
+  it("reads a format token written twice once, at its first place", () => {
+    const { spec } = build(`
+domain = "legal"
+main_pipe = "review"
+[concept.Contract]
+description = "A contract"
+refines = "Document"
+file_formats = ["pdf", "docx", "pdf"]
+[pipe.review]
+type = "PipeLLM"
+description = "Reviews"
+output = "Text"
+prompt = "$contract"
+[pipe.review.inputs]
+contract = "Contract"
+annex = { concept = "Contract", file_formats = ["docx", "docx", "pdf"] }
+`);
+    const registry = spec.pipe_registry ?? {};
+    expect(spec.concept_registry?.["legal.Contract"]?.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].inputs.contract.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].inputs.annex.file_formats).toEqual(["docx", "pdf"]);
+  });
+
   it("keeps the expanded slot bound to the step that produces it", () => {
     // The bug this guards: a slot written in the expanded form, `{ concept = … }`,
     // used to be dropped, so `write_card` declared only `title` and the notes

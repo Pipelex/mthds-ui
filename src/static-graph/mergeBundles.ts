@@ -20,6 +20,27 @@ import type {
 import { resolveMeaningFacts, withEffectiveFileFormats, withoutMeaningFacts } from "./meaningFacts";
 import { authoredRecord, UNKNOWN_DOMAIN } from "./types";
 
+/**
+ * The implementation, each input slot it lists no `file_formats` for taking
+ * its signature's list: the signature's formats bind the pipe it declares, so
+ * a slot left unlisted accepts what the signature says, and one the
+ * implementation lists keeps its own, the narrowing the standard allows. This
+ * runs before a slot falls back to its concept's formats (`enrichPipeConcepts`).
+ */
+function withSignatureFileFormats(
+  signature: PipeBlueprintUnion,
+  implementation: PipeBlueprintUnion,
+): PipeBlueprintUnion {
+  let inputs: Record<string, StuffSpecInfo> | null = null;
+  for (const [name, slot] of Object.entries(implementation.inputs)) {
+    const declared = Object.hasOwn(signature.inputs, name) ? signature.inputs[name] : undefined;
+    if (slot.file_formats !== undefined || declared?.file_formats === undefined) continue;
+    inputs ??= Object.assign(authoredRecord<StuffSpecInfo>(), implementation.inputs);
+    inputs[name] = { ...slot, file_formats: [...declared.file_formats] };
+  }
+  return inputs ? { ...implementation, inputs } : implementation;
+}
+
 function enrichPipeConcepts(
   pipe: PipeBlueprintUnion,
   domains: Record<string, DomainNamespace>,
@@ -109,7 +130,7 @@ export function mergeBundles(bundles: ParsedBundle[]): MergedMethodSet {
       if (existingIsSignature !== incomingIsSignature) {
         const signature = existing.type === "PipeSignature" ? existing : pipe;
         const concrete = existing.type === "PipeSignature" ? pipe : existing;
-        if (existingIsSignature) namespace.pipes[code] = pipe;
+        namespace.pipes[code] = withSignatureFileFormats(signature, concrete);
         // Silent only when the two halves agree. `signature_for` is the type the
         // forward declaration promised, and it is an optional hint — an absent one
         // has nothing to disagree with. A present one naming a different type means

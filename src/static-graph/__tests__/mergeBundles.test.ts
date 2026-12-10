@@ -183,6 +183,45 @@ prompt = "Go"
     expect(merged.diagnostics).toEqual([]);
   });
 
+  it("gives an implementation's unlisted slot its signature's formats, in either order", () => {
+    const header = `
+domain = "d"
+[concept.Contract]
+description = "A contract"
+refines = "Document"
+file_formats = ["pdf", "docx", "txt"]
+[pipe.p]
+description = "Contract only"
+output = "Text"
+[pipe.p.inputs]
+contract = { concept = "Contract", file_formats = ["pdf", "docx"] }
+annex = { concept = "Contract", file_formats = ["pdf", "docx"] }
+`;
+    const concrete = `
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "The implementation"
+output = "Text"
+prompt = "Go"
+[pipe.p.inputs]
+contract = "Contract"
+annex = { concept = "Contract", file_formats = ["pdf"] }
+`;
+    for (const files of [
+      [header, concrete],
+      [concrete, header],
+    ]) {
+      const merged = mergeBundles(files.map(parsed));
+      const pipe = merged.domains.d.pipes.p;
+      expect(pipe.type).toBe("PipeLLM");
+      // Unlisted: the signature's list, not the concept's wider one.
+      expect(pipe.inputs.contract.file_formats).toEqual(["pdf", "docx"]);
+      // Listed: the implementation's narrower list stands.
+      expect(pipe.inputs.annex.file_formats).toEqual(["pdf"]);
+    }
+  });
+
   it("still reports two signatures for the same code as a duplicate", () => {
     const signature = `
 domain = "d"

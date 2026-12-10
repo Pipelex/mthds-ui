@@ -1262,3 +1262,46 @@ prompt = "Measure @note"
     expect(claim.find((metric) => metric.field === "amount_claimed")?.kind).toBe("eur");
   });
 });
+
+describe("round 2 of the pipe hints' review", () => {
+  const posterSpec = (formats: string) =>
+    specOf(`
+domain = "t"
+main_pipe = "main"
+[concept.Poster]
+description = "A poster"
+refines = "Image"
+file_formats = ${formats}
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { brief = "Text" }
+output = "Image"
+steps = [{ pipe = "draw", result = "poster" }]
+[pipe.draw]
+type = "PipeImgGen"
+description = "Draws the poster"
+inputs = { brief = "Text" }
+output = "Poster"
+prompt = "$brief"
+`);
+  const mainOutput = (spec: GraphSpec) => {
+    const meaning = buildMethodMeaning(spec);
+    const root = spec.nodes.find((node) => node.pipe_code === "main");
+    const digest = root?.io.outputs[0]?.digest ?? "";
+    return meaning.values[digest];
+  };
+
+  it("reads a value's formats off the step that produced it, not the sequence forwarding it", () => {
+    expect(mainOutput(posterSpec('["png"]'))?.fileFormats).toEqual(["png"]);
+  });
+
+  it("draws a format written twice once", () => {
+    const spec = posterSpec('["png"]');
+    // As a host may relay it: the same token twice on the produced site.
+    for (const pipe of Object.values(spec.pipe_registry ?? {})) {
+      if (pipe.code === "draw") pipe.output.file_formats = ["png", "jpeg", "png"];
+    }
+    expect(mainOutput(spec)?.fileFormats).toEqual(["png", "jpeg"]);
+  });
+});
