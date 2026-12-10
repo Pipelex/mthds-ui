@@ -18,6 +18,7 @@ import type {
 import { isBindingStepSpec } from "@graph/types";
 import { humanizeInSentence } from "@graph/styles/humanize";
 import {
+  asksForEmphasis,
   isPlumbingStep,
   registryConceptLookup,
   runOwnWording,
@@ -272,7 +273,8 @@ function branchIsPlumbing(
   branchType: string | null,
   followed: Set<string>,
 ): boolean {
-  if (runOwnWording(batch) || branchRef === null || followed.has(branchRef)) return false;
+  if (runOwnWording(batch) || asksForEmphasis(batch) || branchRef === null) return false;
+  if (followed.has(branchRef)) return false;
   followed.add(branchRef);
   const branch = pipeOf(registry, branchRef);
   const type = branchType ?? branch?.type ?? null;

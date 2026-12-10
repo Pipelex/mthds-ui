@@ -483,12 +483,25 @@ const RUN_VIEW_ROLE: Record<NodePipeType, "step" | "plumbing" | "plumbing-unless
 };
 
 /**
+ * Whether a pipe's own hints ask for the eye: `focus = "key"` or `stakes =
+ * "high"`. Such a step is never hidden as plumbing, whatever its type, since
+ * its line or its card is the only place the method's emphasis shows; the
+ * graph's simple style keeps its card the same way (`isPlumbing`).
+ */
+export function asksForEmphasis(
+  pipe: Pick<PipeBlueprintUnion, "hints"> | null | undefined,
+): boolean {
+  return pipe?.hints?.focus === "key" || pipe?.hints?.stakes === "high";
+}
+
+/**
  * Whether a step is plumbing, which a view of a run does not show (MTHDS,
  * "What a Run Shows"): it only moves data from one shape to another. A
  * PipeCompose always is, and a binding step; a PipeFunc is unless its output
  * is file-valued (`isFileValuedOutput`, through `lookupConcept`). A PipeFunc
  * whose pipe is unknown, or whose output cannot be told, is shown: a step a
- * person waits for is never hidden on a guess. Every other pipe type, and a
+ * person waits for is never hidden on a guess, nor one whose hints ask for
+ * emphasis (`asksForEmphasis`). Every other pipe type, and a
  * type this package does not know, is a step or a group. `pipeType` is a
  * string because a run's snapshot carries it unvalidated.
  */
@@ -497,7 +510,7 @@ export function isPlumbingStep(
   pipe?: PipeBlueprintUnion | null,
   lookupConcept?: ConceptLookup,
 ): boolean {
-  if (!Object.hasOwn(RUN_VIEW_ROLE, pipeType)) return false;
+  if (!Object.hasOwn(RUN_VIEW_ROLE, pipeType) || asksForEmphasis(pipe)) return false;
   const role = RUN_VIEW_ROLE[pipeType as NodePipeType];
   if (role !== "plumbing-unless-file") return role === "plumbing";
   if (!pipe) return false;
