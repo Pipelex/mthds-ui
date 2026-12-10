@@ -787,7 +787,19 @@ function cloneCachedNodes(nodes: GraphNode[]): GraphNode[] {
 export function nodeRunStatus(data: AppNode["data"]): PipeStatus | undefined {
   const simple = data.simple;
   if (simple) return "status" in simple ? simple.status : undefined;
-  return data.pipeCardData?.status;
+  return data.pipeCardData?.status ?? data.overlaidStatus;
+}
+
+/**
+ * The run status a node shows a reader, or undefined where it shows none: a
+ * static graph's and a dry run's own statuses are not a run's
+ * (`showsRunStatus`), so a host told of a click is not handed a mock's status.
+ */
+export function shownRunStatus(data: AppNode["data"]): PipeStatus | undefined {
+  const simple = data.simple;
+  const payload = simple ? ("status" in simple ? simple : undefined) : data.pipeCardData;
+  if (payload) return showsRunStatus(payload) ? payload.status : undefined;
+  return data.overlaidStatus;
 }
 
 /**
@@ -839,6 +851,9 @@ export function applyStatusOverrides(
       data: {
         ...data,
         ...(keepsMark && failingPipe ? { failingPipe } : {}),
+        // A node with no status payload, an expanded controller group, keeps
+        // the host's status on its own data, where its panel reads it.
+        ...(payload === undefined ? { overlaidStatus: newStatus } : {}),
         nodeData: node.data.nodeData
           ? { ...node.data.nodeData, status: newStatus }
           : node.data.nodeData,
@@ -2044,7 +2059,7 @@ function GraphViewerCanvas(
       if ((nodeData.isController || nodeData.isPipe) && nodeData.pipeType !== BINDING_STEP_TYPE) {
         const code = nodeData.pipeCode || nodeData.labelText;
         if (code && onNavigateToPipe) {
-          onNavigateToPipe(code, nodeRunStatus(nodeData));
+          onNavigateToPipe(code, shownRunStatus(nodeData));
         }
       } else if (nodeData.isStuff && onStuffNodeClick && graphspec) {
         const found = findStuffByDigest(graphspec, stuffDigestFromId(node.id));

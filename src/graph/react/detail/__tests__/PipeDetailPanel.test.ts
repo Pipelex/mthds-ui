@@ -151,6 +151,14 @@ describe("PipeDetailPanel mode chrome", () => {
     expect(html).not.toContain("1.23s");
   });
 
+  it("shows a host's status on a live node without the trace's duration, which is another state's", () => {
+    const html = renderPanel("live", "running");
+
+    expect(html).toContain("running");
+    expect(html).not.toContain("scheduled");
+    expect(html).not.toContain("1.23s");
+  });
+
   it("shows the resolved model in a dry spec, but still hides generated payload data", () => {
     // Model resolution is a deterministic deck lookup, so it holds in a dry run and is
     // shown: the Model row would otherwise read `@default-general` with nothing under

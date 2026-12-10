@@ -138,9 +138,13 @@ created by the fixture run. `specStatusesAreARun(mode)` is the one rule: true fo
 
 A host's `statusMap` is a run's status, so it shows on a dry graph: a host may
 draw a method's dry graph as the scaffold and overlay a live run's statuses on
-it. An entry marks the node it reaches (`statusOverlaid`), and the card, the
-step and both panels show that status (`showsRunStatus`), without the dry
-trace's timing or run counts.
+it. An entry marks the node it reaches (`statusOverlaid` on its payload, or
+`overlaidStatus` on an expanded controller group, which carries none), and the
+card, the step and both panels show that status (`showsRunStatus`). A panel
+never shows the spec's duration, cost or run counts beside a status a host
+overlaid, on any graph, since they describe the trace's state and not the
+host's. `onNavigateToPipe` hands a host the status the node shows
+(`shownRunStatus`), so a click on a dry run's step reports none.
 
 `statusMap` overlays are ignored for static cards. Live-status overlay onto a
 static graph needs a separate identity-mapping design because repeated

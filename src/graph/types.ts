@@ -1529,6 +1529,12 @@ export interface GraphNodeData extends Record<string, unknown> {
   /** What a node of the simple style says (see `SimpleNodePayload`); absent in the detailed style. */
   simple?: SimpleNodePayload;
   /**
+   * For a node that carries no status payload, an expanded controller group:
+   * the status a host's `statusMap` gave it, so its panel shows the same status
+   * folded or unfolded.
+   */
+  overlaidStatus?: PipeStatus;
+  /**
    * A size the node's producer fixed for layout, used instead of the estimate
    * `estimateNodeDimensions` makes from the node's content. The simple style
    * fixes the size of each of its nodes, because it knows its own text metrics.

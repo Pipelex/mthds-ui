@@ -361,7 +361,8 @@ function overlaidStatusOf(nodes: readonly AppNode[], nodeId: string): PipeStatus
   if (!data) return undefined;
   const simple = data.simple;
   const payload = simple && "status" in simple ? simple : data.pipeCardData;
-  return payload?.statusOverlaid ? payload.status : undefined;
+  if (payload) return payload.statusOverlaid ? payload.status : undefined;
+  return data.overlaidStatus;
 }
 
 function detailKey(detail: SimpleDetail): string {

@@ -382,7 +382,8 @@ export function buildSimpleNodeDetail(
       // something other than the runs do, a count of the runs would contradict
       // the status shown beside it, and it cannot be told how each run went.
       if (aggregateStatus(statuses) === status) summary.tally = tallyOf(statuses);
-    } else {
+    } else if (!overlaid) {
+      // A host's status is not the spec's run, so the run's time is not its.
       const duration = specById.get(nodeId)?.timing?.duration;
       if (typeof duration === "number") summary.durationSeconds = duration;
     }
