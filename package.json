@@ -106,7 +106,7 @@
     "@pipelex/mthds-form": "^0.51.0",
     "@xyflow/react": "^12.5.0",
     "elkjs": "^0.11.1",
-    "mthds": "github:mthds-ai/mthds-js#781a40320dc6b95316b0cc0a0377bca2377121a9",
+    "mthds": "github:mthds-ai/mthds-js#1c56a51d5eb5bad49ac65f1f2f87dd53071c26a2",
     "smol-toml": "^1.7.0"
   },
   "peerDependencies": {
