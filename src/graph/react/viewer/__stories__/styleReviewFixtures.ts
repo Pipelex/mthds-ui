@@ -263,7 +263,7 @@ export const REVIEW_FIXTURES = {
     static: STATIC.STATIC_BUG_REPORT_TRIAGE,
     dry: DRY.DRY_BUG_REPORT_TRIAGE,
   },
-  // The same five with every meaning fact removed: what the guesses give alone.
+  // The same methods with every meaning fact removed: what the guesses give alone.
   CLAIM_TRIAGE_GUESSED: {
     label: "36 Claim triage, guessed",
     group: "guessed",
