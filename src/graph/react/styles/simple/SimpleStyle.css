@@ -697,10 +697,14 @@
 .simple-dot--thread .simple-dot-mark {
   background: var(--simple-thread);
 }
+/* Two lines at most, as simpleDotSize sizes the dot; cut past the second. */
 .simple-dot-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 /* ── Flowing arrows (SimpleFlowEdge.tsx) ──
