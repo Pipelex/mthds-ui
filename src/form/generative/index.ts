@@ -7,12 +7,15 @@
  * A host that shows a method's form or its result as a designed page reaches
  * the kernel's generative layer here: `GenerativePage` renders a stored layout
  * over the kernel's own controls, `specFromJsonl` compiles the JSONL a layout
- * is stored as, and `validateAgainstCatalog`, `layoutFits` and `PROMPT_HASH`
- * are the three checks a host runs before it renders one, falling back to the
- * kernel's plain form when any fails. The same entry carries what a producer
- * hands the designer method: the catalog as data (`designerCatalog`), the brief
- * projected from the descriptor (`inputBrief`, `resultBrief`) and the concepts
- * each travels under. The method itself is a file rather than code, shipped
+ * is stored as, and `validateAgainstCatalog`, `layoutFits` and
+ * `isLayoutCurrent` are the three checks a host runs before it renders one,
+ * falling back to the kernel's plain form when any fails. `isLayoutCurrent`
+ * reads the layout's stored provenance: a layout the designer method produced
+ * stands while its prompt hash is `PROMPT_HASH`, and one an agent wrote carries
+ * no hash and is held to the other two checks alone. The same entry carries
+ * what a producer hands the designer method: the catalog as data
+ * (`designerCatalog`), the brief projected from the descriptor (`inputBrief`,
+ * `resultBrief`) and the concepts each travels under. The method itself is a file rather than code, shipped
  * beside this entry as `@pipelex/mthds-ui/form/layout-design.mthds`, with
  * `@pipelex/mthds-ui/form/layout-sample.mthds`, its entry for a result page
  * with no run to read.
