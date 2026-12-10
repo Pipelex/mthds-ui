@@ -27,7 +27,7 @@ A binding step is no pipe, so a binding that failed is located at the sequence h
 
 A `statusMap` entry that gives the failing pipe another status takes the ring off, since the status no longer says the run failed there.
 
-The simple style shows a failed step by its status and does not draw the ring yet. On a dry run's graph neither style shows the spec's own statuses, a failed one included (`docs/static-graph.md`), so there the problem is read in the detail panel, which shows it in every mode.
+The simple style shows a failed step by its status and does not draw the ring yet. On a dry run's graph neither style shows the spec's own statuses, a failed one included (`docs/static-graph.md`): the detailed style still rings the failing pipe, which is located by the problem rather than by a status, while the simple style shows no failure on the canvas, so there the problem is read in the detail panel, which shows it in every mode.
 
 ## What the validator refuses
 

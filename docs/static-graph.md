@@ -144,7 +144,7 @@ card, the step and both panels show that status (`showsRunStatus`). A panel
 never shows the spec's duration, cost or run counts beside a status a host
 overlaid, on any graph, since they describe the trace's state and not the
 host's. `onNavigateToPipe` hands a host the status the node shows
-(`shownRunStatus`), so a click on a dry run's step reports none.
+(`shownRunStatus`), so a click on a dry run's step reports none unless a host's `statusMap` gave it a status.
 
 `statusMap` overlays are ignored for static cards. Live-status overlay onto a
 static graph needs a separate identity-mapping design because repeated
