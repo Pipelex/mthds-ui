@@ -356,6 +356,10 @@ function validateNode(node: unknown, path: string): void {
   if (typeof node.activity !== "string" || node.activity.trim() === "") {
     delete node.activity;
   }
+  // `action`, the step's title for a person reading the method, likewise.
+  if (typeof node.action !== "string" || node.action.trim() === "") {
+    delete node.action;
+  }
   requireNonEmptyString(node.domain_code, `${path}.domain_code`);
 
   // `io` is always emitted by pipelex; tolerate an absent key (the pipelex
@@ -494,8 +498,10 @@ export function validateGraphSpec(raw: unknown): GraphSpec {
 }
 
 // ─── Meaning facts ──────────────────────────────────────────────────────────
-// The registries' meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, and
-// an input slot's `hints`) are contract fields the simple style reads to draw
+// The registries' meaning facts (`ConceptInfo.hints`, `.unit`,
+// `.file_formats`, `.fields`, an input slot's `hints`, a site's
+// `file_formats`, and a pipe's `action` and `hints`) are contract fields the
+// simple style reads to draw
 // what the method means. They are absent when the method states nothing; a
 // `null` one is dropped, as for a node's `activity`, and any other value of
 // the wrong shape refuses the spec, so a host's malformed spec reaches the
@@ -510,22 +516,58 @@ function presentMember(owner: Record<string, unknown>, key: string): boolean {
   return owner[key] !== undefined;
 }
 
-/** A hints table: a flat map of words. */
-function validateHints(owner: Record<string, unknown>, path: string): void {
+/** The hint keys the standard defines on a value: a concept, a structure field, an input slot. */
+const VALUE_HINT_KEYS: ReadonlySet<string> = new Set(["role", "intent", "part"]);
+/** The hint keys the standard defines on a pipe (MTHDS 11.2.0). */
+const PIPE_HINT_KEYS: ReadonlySet<string> = new Set(["stage", "task", "focus", "stakes"]);
+
+/**
+ * A hints table: a flat map of words. A key the standard defines must hold a
+ * string, since the runtime types every hint word as one and cannot write
+ * anything else there, so another value is a malformed spec. A key the
+ * standard does not define is a host's or a later version's, which no style
+ * reads: a value of another shape under it is dropped, as an unusable
+ * `action` is, rather than refusing the whole graph.
+ */
+function validateHints(
+  owner: Record<string, unknown>,
+  path: string,
+  standardKeys: ReadonlySet<string>,
+): void {
   if (!presentMember(owner, "hints")) return;
   const hints = owner.hints;
   if (!isPlainObject(hints)) fail(`${path}.hints`, `expected an object, got ${describe(hints)}`);
   for (const [key, word] of Object.entries(hints)) {
-    if (typeof word !== "string") {
-      fail(`${path}.hints.${key}`, `expected a string, got ${describe(word)}`);
+    if (typeof word === "string") continue;
+    if (!standardKeys.has(key)) {
+      delete hints[key];
+      continue;
     }
+    fail(`${path}.hints.${key}`, `expected a string, got ${describe(word)}`);
   }
+  // A table left with no word states none, and a method that states none has
+  // no `hints` at all.
+  if (Object.keys(hints).length === 0) delete owner.hints;
 }
 
 function validateUnit(owner: Record<string, unknown>, path: string): void {
   if (presentMember(owner, "unit") && typeof owner.unit !== "string") {
     fail(`${path}.unit`, `expected a string, got ${describe(owner.unit)}`);
   }
+}
+
+/** A file-valued site's formats: a list of format tokens. */
+function validateFileFormats(owner: Record<string, unknown>, path: string): void {
+  if (!presentMember(owner, "file_formats")) return;
+  const formats = owner.file_formats;
+  if (!Array.isArray(formats)) {
+    fail(`${path}.file_formats`, `expected an array, got ${describe(formats)}`);
+  }
+  formats.forEach((token: unknown, i) => {
+    if (typeof token !== "string") {
+      fail(`${path}.file_formats[${i}]`, `expected a string, got ${describe(token)}`);
+    }
+  });
 }
 
 const CHOICE_WORD_KEYS = ["label", "description", "tone"] as const;
@@ -551,16 +593,18 @@ function validateChoices(owner: Record<string, unknown>, path: string): void {
 /** A concept's meaning facts, wherever a concept is carried. */
 function validateConceptFacts(concept: unknown, path: string): void {
   if (!isPlainObject(concept)) return;
-  validateHints(concept, path);
+  validateHints(concept, path, VALUE_HINT_KEYS);
   validateUnit(concept, path);
+  validateFileFormats(concept, path);
   if (!presentMember(concept, "fields")) return;
   const fields = concept.fields;
   if (!isPlainObject(fields)) fail(`${path}.fields`, `expected an object, got ${describe(fields)}`);
   for (const [name, facts] of Object.entries(fields)) {
     const at = `${path}.fields.${name}`;
     if (!isPlainObject(facts)) fail(at, `expected an object, got ${describe(facts)}`);
-    validateHints(facts, at);
+    validateHints(facts, at, VALUE_HINT_KEYS);
     validateUnit(facts, at);
+    validateFileFormats(facts, at);
     validateChoices(facts, at);
   }
 }
@@ -576,15 +620,24 @@ function validateMeaningFacts(raw: Record<string, unknown>): void {
   for (const [ref, pipe] of Object.entries(raw.pipe_registry)) {
     if (!isPlainObject(pipe)) continue;
     const at = `pipe_registry.${ref}`;
+    // A pipe's `action` is presentation only, as a node's is: one that is not a
+    // non-empty string is dropped, and the step is titled by its other words.
+    if (presentMember(pipe, "action") && !(typeof pipe.action === "string" && pipe.action.trim())) {
+      delete pipe.action;
+    }
+    validateHints(pipe, at, PIPE_HINT_KEYS);
     if (isPlainObject(pipe.inputs)) {
       for (const [name, slot] of Object.entries(pipe.inputs)) {
         if (!isPlainObject(slot)) continue;
-        validateHints(slot, `${at}.inputs.${name}`);
+        validateHints(slot, `${at}.inputs.${name}`, VALUE_HINT_KEYS);
+        validateFileFormats(slot, `${at}.inputs.${name}`);
         validateConceptFacts(slot.concept, `${at}.inputs.${name}.concept`);
       }
     }
-    if (isPlainObject(pipe.output))
+    if (isPlainObject(pipe.output)) {
+      validateFileFormats(pipe.output, `${at}.output`);
       validateConceptFacts(pipe.output.concept, `${at}.output.concept`);
+    }
   }
 }
 

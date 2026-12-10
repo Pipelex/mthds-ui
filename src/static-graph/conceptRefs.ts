@@ -12,7 +12,7 @@
 import type { ConceptInfo, PresenceMarker, StuffSpecInfo, ValueHints } from "@graph/types";
 
 import type { StructureField } from "./types";
-import { isPlainObject, readHints } from "./types";
+import { isPlainObject, readFileFormats, readHints } from "./types";
 
 export const NATIVE_DOMAIN = "native";
 
@@ -247,10 +247,11 @@ export function parseConceptRef(raw: unknown): ConceptRefParts | null {
 
 /**
  * The keys the expanded slot table defines in this version of the standard:
- * `concept`, `hints`, and from MTHDS 9.2.0 the slot's own `description`, its
- * `choices` and the contract facts a value-valued slot may state. Only
- * `concept` changes the graph; the others say how the slot is filled in and
- * are read past, as `hints` is. The form is deliberately closed: the spec says
+ * `concept`, `hints`, from MTHDS 9.2.0 the slot's own `description`, its
+ * `choices` and the contract facts a value-valued slot may state, and from
+ * 11.2.0 a file-valued slot's `file_formats`. Only `concept` changes the
+ * graph; `hints` and `file_formats` are meaning facts the GraphSpec carries on
+ * the slot, and the others say how the slot is filled in and are read past. The form is deliberately closed: the spec says
  * an unknown key MUST be rejected, which pipelex implements as
  * `extra="forbid"` on its `InputSlotBlueprint`. This module renders rather
  * than adjudicates, so it reports the key and reads past it — see
@@ -271,6 +272,7 @@ const INPUT_SLOT_KEYS: ReadonlySet<string> = new Set([
   "format",
   "unit",
   "examples",
+  "file_formats",
 ]);
 
 export interface InputSlotParts {
@@ -286,6 +288,8 @@ export interface InputSlotParts {
   unknownKeys: string[];
   /** The slot's hints table as written, a meaning fact the GraphSpec carries; null when it has none. */
   hints: ValueHints | null;
+  /** The slot's own `file_formats` as written, which replace its concept's for this slot; null when it states none. */
+  fileFormats: string[] | null;
 }
 
 /** A concept code as the standard pins it: `[A-Z][a-zA-Z0-9]*`. */
@@ -344,13 +348,20 @@ export function unquotedDottedInputNames(name: string, raw: unknown): string[] |
  */
 export function parseInputSlot(raw: unknown): InputSlotParts {
   if (!isPlainObject(raw)) {
-    return { ref: parseConceptRef(raw), missingConcept: false, unknownKeys: [], hints: null };
+    return {
+      ref: parseConceptRef(raw),
+      missingConcept: false,
+      unknownKeys: [],
+      hints: null,
+      fileFormats: null,
+    };
   }
   return {
     ref: parseConceptRef(raw.concept),
     missingConcept: raw.concept === undefined,
     unknownKeys: Object.keys(raw).filter((key) => !INPUT_SLOT_KEYS.has(key)),
     hints: readHints(raw.hints),
+    fileFormats: readFileFormats(raw.file_formats),
   };
 }
 
@@ -466,8 +477,10 @@ export function resolveInputSlot(
   currentDomain: string,
   localConcepts: Record<string, ConceptInfo>,
 ): ResolvedInputSlot {
-  const { ref, missingConcept, unknownKeys, hints } = parseInputSlot(raw);
+  const { ref, missingConcept, unknownKeys, hints, fileFormats } = parseInputSlot(raw);
   const spec = ref === null ? null : stuffSpecFromParts(ref, currentDomain, localConcepts);
   if (spec !== null && hints !== null) spec.hints = hints;
+  // The slot's own list; `mergeBundles` gives a slot stating none its concept's.
+  if (spec !== null && fileFormats !== null) spec.file_formats = fileFormats;
   return { spec, missingConcept, unknownKeys };
 }

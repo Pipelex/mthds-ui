@@ -345,6 +345,34 @@ describe("a batch over plumbing", () => {
     expect(isPlumbingRef(registry, "books.word_batch", "PipeBatch")).toBe(true);
   });
 
+  it("is a step when the batch states only an action", () => {
+    const named = { ...batch("acted_batch", "check_line"), action: "Check every line" };
+    const withAction: TimelinePipeRegistry = { ...registry, "books.acted_batch": named };
+    expect(isPlumbingRef(withAction, "books.acted_batch", "PipeBatch")).toBe(false);
+  });
+
+  it("keeps a step whose hints ask for emphasis, as the graph keeps its card", () => {
+    const stamped = { ...compose("stamp_line"), hints: { stakes: "high" } };
+    const keyed = { ...compose("key_line"), hints: { focus: "key" } };
+    const minor = { ...compose("minor_line"), hints: { focus: "minor" } };
+    const flagged = { ...batch("flagged_batch", "check_line"), hints: { stakes: "high" } };
+    const emphasis: TimelinePipeRegistry = {
+      ...registry,
+      "books.stamp_line": stamped,
+      "books.key_line": keyed,
+      "books.minor_line": minor,
+      "books.flagged_batch": flagged,
+      "books.over_stamped": batch("over_stamped", "stamp_line"),
+    };
+    expect(isPlumbingRef(emphasis, "books.stamp_line", "PipeCompose")).toBe(false);
+    expect(isPlumbingRef(emphasis, "books.key_line", "PipeCompose")).toBe(false);
+    expect(isPlumbingRef(emphasis, "books.minor_line", "PipeCompose")).toBe(true);
+    // A batch flagged itself, or batching a flagged step, is kept too.
+    expect(isPlumbingBatch(emphasis, batchNode("books.flagged_batch"), null)).toBe(false);
+    expect(isPlumbingRef(emphasis, "books.flagged_batch", "PipeBatch")).toBe(false);
+    expect(isPlumbingRef(emphasis, "books.over_stamped", "PipeBatch")).toBe(false);
+  });
+
   it("follows a batch whose branch is a batch, and ends on one that names itself", () => {
     expect(isPlumbingRef(registry, "books.outer_batch", "PipeBatch")).toBe(true);
     expect(isPlumbingRef(registry, "books.self_batch", "PipeBatch")).toBe(false);

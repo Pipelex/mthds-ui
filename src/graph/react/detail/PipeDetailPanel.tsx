@@ -15,7 +15,7 @@ import {
 } from "@graph/types";
 import { PIPE_STATUS_COLOR } from "@graph/react/statusColors";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
-import { activityTitle } from "@graph/styles/methodWords";
+import { actionTitle, activityTitle } from "@graph/styles/methodWords";
 import {
   formatDuration,
   KV,
@@ -102,7 +102,11 @@ export function PipeDetailPanel({ node, spec, onConceptClick }: PipeDetailPanelP
   const inputs = node.io?.inputs ?? [];
   const outputs = node.io?.outputs ?? [];
   const description = blueprint?.description ?? node.description;
-  // The words a person watching a run reads for the step, beside the builder's description.
+  // The method's own words for a person, beside the builder's description:
+  // the step's `action`, what it does, and its `activity`, what a run shows
+  // while it works. A step stating both shows both; neither is derived from
+  // the other (MTHDS, "What a Step Does").
+  const action = actionTitle(node) ?? actionTitle(blueprint);
   const activity = activityTitle(node) ?? activityTitle(blueprint);
 
   return (
@@ -153,6 +157,11 @@ export function PipeDetailPanel({ node, spec, onConceptClick }: PipeDetailPanelP
 
         {/* Description */}
         {description && <div className="detail-description">{description}</div>}
+        {action && (
+          <div className="detail-activity">
+            <span className="detail-activity-label">What it does</span> {action}
+          </div>
+        )}
         {activity && (
           <div className="detail-activity">
             <span className="detail-activity-label">During a run</span> {activity}

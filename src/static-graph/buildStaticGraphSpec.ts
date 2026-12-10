@@ -452,6 +452,8 @@ function emitNode(
     description: string;
     /** The pipe's `activity`, mirrored onto the node as a run graph carries it. */
     activity?: string | null;
+    /** The pipe's `action`, mirrored onto the node as a run graph carries it. */
+    action?: string | null;
     domainCode: string;
     ioInputs: GraphSpecNodeIoItem[];
     parentId: string | null;
@@ -466,6 +468,7 @@ function emitNode(
     // validateGraphSpec requires a non-empty description; WIP pipes may lack one.
     description: args.description.length > 0 ? args.description : args.pipeCode,
     ...(args.activity ? { activity: args.activity } : {}),
+    ...(args.action ? { action: args.action } : {}),
     domain_code: args.domainCode,
     status: "scheduled",
     io: { inputs: args.ioInputs, outputs: [] },
@@ -538,6 +541,7 @@ function walkPipe(
     pipeType: blueprint.type,
     description: blueprint.description,
     activity: blueprint.activity,
+    action: blueprint.action,
     domainCode: blueprint.domain_code,
     ioInputs,
     parentId,
@@ -1111,6 +1115,7 @@ function walkInlineBatch(
     pipeType: "PipeBatch",
     description: blueprint.description,
     activity: blueprint.activity,
+    action: blueprint.action,
     domainCode: domain,
     ioInputs,
     parentId,

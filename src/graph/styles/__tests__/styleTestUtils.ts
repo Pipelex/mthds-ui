@@ -67,7 +67,7 @@ export function everyGroup(spec: GraphSpec): string[] {
   return spec.nodes.filter((node) => node.kind === "controller").map((node) => node.id);
 }
 
-/** The five methods the meaning marks were designed on, by name, and the fixture each is. */
+/** The methods the meaning marks were designed on, by name, and the fixture each is. */
 export const MEANING_METHOD_DIRS = {
   claim_triage: "pipeline_36",
   candidate_shortlist: "pipeline_37",

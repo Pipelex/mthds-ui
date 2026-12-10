@@ -716,6 +716,11 @@
       {
         "concept_ref": "claim_triage.DamagePhoto",
         "description": "A photo of the damage, taken by the claimant on their phone",
+        "file_formats": [
+          "jpeg",
+          "png",
+          "webp"
+        ],
         "gating": true,
         "hints": {
           "intent": "photo"
@@ -1050,6 +1055,10 @@
       {
         "concept_ref": "claim_triage.ClaimForm",
         "description": "The claim form the claimant filled in by hand, signed and scanned",
+        "file_formats": [
+          "pdf",
+          "jpeg"
+        ],
         "gating": true,
         "hints": {
           "intent": "scan"
@@ -1069,6 +1078,9 @@
       {
         "concept_ref": "claim_triage.Policy",
         "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+        "file_formats": [
+          "pdf"
+        ],
         "gating": true,
         "kind": "document",
         "name": "policy",
@@ -1246,6 +1258,10 @@
       {
         "concept_ref": "claim_triage.ClaimForm",
         "description": "The claim form the claimant filled in by hand, signed and scanned",
+        "file_formats": [
+          "pdf",
+          "jpeg"
+        ],
         "gating": true,
         "hints": {
           "intent": "scan",
@@ -1270,6 +1286,11 @@
         "item": {
           "concept_ref": "claim_triage.DamagePhoto",
           "description": "A photo of the damage, taken by the claimant on their phone",
+          "file_formats": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
           "hints": {
             "intent": "photo",
             "role": "subject"
@@ -1291,6 +1312,9 @@
       {
         "concept_ref": "claim_triage.Policy",
         "description": "The home insurance policy the claimant holds, with its clauses and exclusions",
+        "file_formats": [
+          "pdf"
+        ],
         "gating": true,
         "hints": {
           "role": "reference"

@@ -58,6 +58,9 @@
     "field": {
       "concept_ref": "candidate_shortlist.ShortlistSheet",
       "description": "The shortlist as a spreadsheet the hiring team can sort and annotate",
+      "file_formats": [
+        "xlsx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -617,6 +620,9 @@
     "field": {
       "concept_ref": "candidate_shortlist.ShortlistSheet",
       "description": "The shortlist as a spreadsheet the hiring team can sort and annotate",
+      "file_formats": [
+        "xlsx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
