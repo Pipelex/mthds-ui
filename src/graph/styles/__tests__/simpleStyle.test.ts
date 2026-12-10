@@ -733,7 +733,7 @@ describe("sibling steps in a layer", () => {
       const spec = structuredClone(reviewSpec("CLAIM_TRIAGE", "static"));
       const payOut = spec.pipe_registry?.["claim_triage.pay_out"];
       if (!payOut) throw new Error("no pay_out");
-      payOut.activity = "Paying out the agreed settlement to the policyholder's account";
+      payOut.action = "Pay out the agreed settlement to the policyholder's account";
       const ids = ["pay_out", "send_adjuster", "decline_claim"].map((code) => {
         const node = spec.nodes.find((candidate) => candidate.pipe_code === code);
         if (!node) throw new Error(`no ${code}`);
