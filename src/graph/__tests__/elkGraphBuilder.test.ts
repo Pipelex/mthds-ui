@@ -5,15 +5,17 @@ import { buildGraph } from "../graphBuilders";
 import { buildElkGraph } from "../elkGraphBuilder";
 import { makeMinimalSpec, makeNestedSpec } from "./testUtils";
 
-/** Every leaf of an ELK graph, at any depth. */
-function leaves(node: { children?: unknown[]; layoutOptions?: Record<string, string> }) {
-  const found: { layoutOptions?: Record<string, string> }[] = [];
-  const walk = (current: { children?: unknown[]; layoutOptions?: Record<string, string> }) => {
-    const children = (current.children ?? []) as (typeof current)[];
-    if (children.length === 0) found.push(current);
+type ElkLike = { children?: unknown[]; layoutOptions?: Record<string, string> };
+
+/** Every node of an ELK graph below its root, at any depth: the leaves and the compound nodes. */
+function descendants(node: ElkLike, which: "leaves" | "compounds") {
+  const found: ElkLike[] = [];
+  const walk = (current: ElkLike) => {
+    const children = (current.children ?? []) as ElkLike[];
+    if ((children.length === 0) === (which === "leaves")) found.push(current);
     for (const child of children) walk(child);
   };
-  for (const child of (node.children ?? []) as (typeof node)[]) walk(child);
+  for (const child of (node.children ?? []) as ElkLike[]) walk(child);
   return found;
 }
 
@@ -31,18 +33,25 @@ describe("buildElkGraph: aligning a layer at its start", () => {
     ["LR", "LEFT"],
     ["BT", "BOTTOM"],
     ["RL", "RIGHT"],
-  ] as const)("aligns every leaf to the side the flow enters by, %s to %s", (direction, side) => {
-    for (const nested of [false, true]) {
-      const found = leaves(graphOf(nested, direction, true));
-      expect(found.length).toBeGreaterThan(0);
-      for (const leaf of found) expect(leaf.layoutOptions?.["elk.alignment"]).toBe(side);
-    }
-  });
+  ] as const)(
+    "aligns every leaf and every group to the side the flow enters by, %s to %s",
+    (direction, side) => {
+      for (const nested of [false, true]) {
+        const found = descendants(graphOf(nested, direction, true), "leaves");
+        expect(found.length).toBeGreaterThan(0);
+        for (const leaf of found) expect(leaf.layoutOptions?.["elk.alignment"]).toBe(side);
+      }
+      const groups = descendants(graphOf(true, direction, true), "compounds");
+      expect(groups.length).toBeGreaterThan(0);
+      for (const group of groups) expect(group.layoutOptions?.["elk.alignment"]).toBe(side);
+    },
+  );
 
   it("leaves the layers centred when the style does not ask", () => {
     for (const nested of [false, true]) {
-      for (const leaf of leaves(graphOf(nested, "TB"))) {
-        expect(leaf.layoutOptions?.["elk.alignment"]).toBeUndefined();
+      const graph = graphOf(nested, "TB");
+      for (const node of [...descendants(graph, "leaves"), ...descendants(graph, "compounds")]) {
+        expect(node.layoutOptions?.["elk.alignment"]).toBeUndefined();
       }
     }
   });

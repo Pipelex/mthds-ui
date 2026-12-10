@@ -18,6 +18,7 @@ import {
   makeMinimalSpec,
   makeNestedBatchSpec,
   makeNestedSpec,
+  makeSiblingBatchesSpec,
 } from "@graph/__tests__/testUtils";
 import { reviewSpec } from "@graph/react/viewer/__stories__/styleReviewFixtures";
 import { sentenceCase } from "../humanize";
@@ -706,23 +707,34 @@ describe("applySimpleFrames", () => {
 });
 
 describe("sibling steps in a layer", () => {
-  const BRANCH_STEPS = ["pay_out", "send_adjuster", "decline_claim"];
-  // Where each step starts along the flow: its top going down, its left going
+  type Direction = "TB" | "LR" | "BT" | "RL";
+  const DIRECTIONS = ["TB", "LR", "BT", "RL"] as const;
+  type Box = { x: number; y: number; width: number; height: number };
+  // Where a box starts along the flow: its top going down, its left going
   // right, its bottom going up and its right going left.
-  const startOf = (node: GraphNode, direction: "TB" | "LR" | "BT" | "RL"): number => {
-    const width = node.data.layoutSize?.width ?? 0;
-    const height = node.data.layoutSize?.height ?? 0;
-    if (direction === "TB") return node.position.y;
-    if (direction === "LR") return node.position.x;
-    if (direction === "BT") return node.position.y + height;
-    return node.position.x + width;
+  const startOf = (box: Box, direction: Direction): number => {
+    if (direction === "TB") return box.y;
+    if (direction === "LR") return box.x;
+    if (direction === "BT") return box.y + box.height;
+    return box.x + box.width;
   };
+  const boxOf = (node: GraphNode): Box => ({
+    ...node.position,
+    width: node.data.layoutSize?.width ?? 0,
+    height: node.data.layoutSize?.height ?? 0,
+  });
 
-  it.each(["TB", "LR", "BT", "RL"] as const)(
+  it.each(DIRECTIONS)(
     "starts a decision's branches level with one another when the flow runs %s",
     async (direction) => {
-      const spec = reviewSpec("CLAIM_TRIAGE", "static");
-      const ids = BRANCH_STEPS.map((code) => {
+      // Claim triage, its payout step worded long enough to need the wide box,
+      // so its branches differ in width as well as in height and every
+      // direction would set them apart if they were centred.
+      const spec = structuredClone(reviewSpec("CLAIM_TRIAGE", "static"));
+      const payOut = spec.pipe_registry?.["claim_triage.pay_out"];
+      if (!payOut) throw new Error("no pay_out");
+      payOut.activity = "Paying out the agreed settlement to the policyholder's account";
+      const ids = ["pay_out", "send_adjuster", "decline_claim"].map((code) => {
         const node = spec.nodes.find((candidate) => candidate.pipe_code === code);
         if (!node) throw new Error(`no ${code}`);
         return node.id;
@@ -731,19 +743,28 @@ describe("sibling steps in a layer", () => {
       const branches = ids.map((id) => {
         const node = laid.nodes.find((candidate) => candidate.id === id);
         if (!node) throw new Error(`${id} not drawn`);
-        return node;
+        return boxOf(node);
       });
-      // The branches differ in size, which is what would set them apart.
-      const sizes = new Set(
-        branches.map((node) =>
-          direction === "TB" || direction === "BT"
-            ? node.data.layoutSize?.height
-            : node.data.layoutSize?.width,
-        ),
-      );
-      if (direction === "TB" || direction === "BT") expect(sizes.size).toBeGreaterThan(1);
-      const starts = branches.map((node) => startOf(node, direction));
+      expect(new Set(branches.map((box) => box.width)).size).toBeGreaterThan(1);
+      expect(new Set(branches.map((box) => box.height)).size).toBeGreaterThan(1);
+      const starts = branches.map((box) => startOf(box, direction));
       for (const start of starts) expect(start).toBeCloseTo(starts[0], 0);
+    },
+  );
+
+  it.each(DIRECTIONS)(
+    "starts two 'for each' frames of different sizes level when the flow runs %s",
+    async (direction) => {
+      const spec = makeSiblingBatchesSpec();
+      const laid = await layoutStyle(spec, "simple", direction, everyGroup(spec));
+      const longer = laid.controllerPositions.summarize_each;
+      const shorter = laid.controllerPositions.label_each;
+      if (!longer || !shorter) throw new Error("both batches should be framed");
+      // The frames sit side by side across the flow, at different lengths along it.
+      const along = (box: Box) =>
+        direction === "TB" || direction === "BT" ? box.height : box.width;
+      expect(along(longer)).toBeGreaterThan(along(shorter));
+      expect(startOf(shorter, direction)).toBeCloseTo(startOf(longer, direction), 0);
     },
   );
 });

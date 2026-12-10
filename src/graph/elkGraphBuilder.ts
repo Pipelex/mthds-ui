@@ -455,6 +455,9 @@ export function buildElkGraph(
       "elk.spacing.edgeNode": edgeNodeSpacing,
       "elk.layered.spacing.edgeNodeBetweenLayers": edgeNodeSpacing,
     };
+    // A frame starts level with what sits beside it as a step does, or a
+    // smaller frame is centred on the room its larger neighbour takes.
+    if (alignLayerStart) ctrlLayoutOptions["elk.alignment"] = layerStartAlignment(direction);
 
     const children: ElkNode[] = [];
     const directChildren = analysis.containmentTree[ctrlId] || [];
