@@ -839,6 +839,75 @@ prompt = "@seen @pictures"
     expect(input(meaning, "pictures").role.value).toBe("subject");
     expect(input(meaning, "pages").role).toEqual({ value: "reference", source: { from: "hint" } });
   });
+
+  it("counts a step that reads one of them item by item", () => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { cvs = "Text[]", job_offers = "Text[]" }
+output = "Text"
+steps = [{ pipe = "summarize_cv", batch_over = "cvs", batch_as = "cv", result = "summaries" }, { pipe = "match", result = "matches" }]
+[pipe.summarize_cv]
+type = "PipeLLM"
+description = "Summarizes a CV"
+inputs = { cv = "Text" }
+output = "Text"
+prompt = "@cv"
+[pipe.match]
+type = "PipeLLM"
+description = "Matches"
+inputs = { cvs = "Text[]", job_offers = "Text[]" }
+output = "Text"
+prompt = "@cvs @job_offers"
+`),
+    );
+    expect(input(meaning, "cvs").role.value).toBe("subject");
+    expect(input(meaning, "job_offers").role).toEqual({
+      value: "context",
+      source: { from: "guess", rule: "not the first input" },
+    });
+  });
+
+  it.each([
+    ["an expression", 'expression = "tier"'],
+    ["a template", 'expression_template = "{{ tier }}"'],
+  ])("counts the input a condition routes on, written as %s", (_, expression) => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeCondition"
+description = "Routes"
+inputs = { message = "Text", tier = "Text" }
+output = "Text"
+${expression}
+outcomes = { gold = "gold_answer", silver = "silver_answer" }
+default_outcome = "fail"
+[pipe.gold_answer]
+type = "PipeLLM"
+description = "Answers a gold customer"
+inputs = { message = "Text", tier = "Text" }
+output = "Text"
+prompt = "@message @tier"
+[pipe.silver_answer]
+type = "PipeLLM"
+description = "Answers a silver customer"
+inputs = { message = "Text", tier = "Text" }
+output = "Text"
+prompt = "@message @tier"
+`),
+    );
+    expect(input(meaning, "message").role.value).toBe("subject");
+    expect(input(meaning, "tier").role).toEqual({
+      value: "context",
+      source: { from: "guess", rule: "not the first input" },
+    });
+  });
 });
 
 describe("write-and-lay-out pairs", () => {

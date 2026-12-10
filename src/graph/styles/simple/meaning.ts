@@ -606,13 +606,95 @@ function hintedRole(slot: StuffSpecInfo | undefined): InputRole | null {
   return inVocabulary(ROLE_WORDS, role) ? role : null;
 }
 
+/** A template's `{{ … }}` and `{% … %}` blocks, the only text in it that reads a value. */
+const TEMPLATE_BLOCK = /\{\{([\s\S]*?)\}\}|\{%([\s\S]*?)%\}/g;
+/** A quoted string, which reads nothing. */
+const STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g;
+/** A name at the root of a path: `tier`, `assessment` in `assessment.decision`, never `decision`. */
+const ROOT_NAME = /(?<![.\w])[A-Za-z_][A-Za-z0-9_]*/g;
+
 /**
- * Inputs of one concept, one multiplicity and the same readers (the steps
- * that read them), none stating a role, are twins: nothing the method says
- * tells them apart, so each takes the role and the weight of the first twin
- * the method lists. Two `Image[]` inputs read by the same steps are drawn
- * alike rather than one as the subject and the other as a dashed reference,
- * as the guess by position would. An input that states a role is no twin.
+ * The names a condition's expression reads at their root: `tier` in `tier`,
+ * `{{ tier }}` or `tier == "gold"`, `assessment` in `assessment.decision`. A
+ * template, and a run's expression wrapped in `{{ … }}`, reads only inside its
+ * blocks; a quoted string reads nothing. Keywords and filters come out too,
+ * which is harmless: a caller keeps only the condition's own inputs.
+ */
+function namesRoutedOn(
+  pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
+): Set<string> {
+  const text = pipe.expression;
+  const isTemplate = pipe.expression_field === "expression_template" || /\{\{|\{%/.test(text);
+  const read = isTemplate
+    ? [...text.matchAll(TEMPLATE_BLOCK)].map((block) => block[1] ?? block[2] ?? "").join(" ")
+    : text;
+  return new Set(read.replace(STRING_LITERAL, " ").match(ROOT_NAME) ?? []);
+}
+
+/**
+ * The digest each value is read under, keyed by the digest a step reads: a
+ * batch's item is read as the list it is taken from, through the `batch_item`
+ * edge that links them, so a step run item by item over a list reads the list.
+ * A batch over a batch's item resolves to the outer list.
+ */
+function readAsOf(spec: GraphSpec): (digest: string) => string {
+  const listOfItem = new Map<string, string>();
+  for (const edge of spec.edges) {
+    if (edge.kind === "batch_item" && edge.source_stuff_digest && edge.target_stuff_digest) {
+      listOfItem.set(edge.target_stuff_digest, edge.source_stuff_digest);
+    }
+  }
+  return (digest) => {
+    const seen = new Set([digest]);
+    let current = digest;
+    for (;;) {
+      const list = listOfItem.get(current);
+      if (list === undefined || seen.has(list)) return current;
+      seen.add(list);
+      current = list;
+    }
+  };
+}
+
+/**
+ * The steps that read each digest, as one signature per digest: every step
+ * that names it among its inputs, or names an item taken from it by a batch,
+ * and every condition whose expression routes on it. A group that only passes
+ * a value on reads nothing; a condition reads only what it routes on.
+ */
+function readerSignatures(ctx: Ctx): Map<string, string> {
+  const readAs = readAsOf(ctx.spec);
+  const readers = new Map<string, Set<string>>();
+  const addReader = (digest: string | undefined, nodeId: string): void => {
+    if (digest === undefined) return;
+    const read = readAs(digest);
+    readers.set(read, (readers.get(read) ?? new Set()).add(nodeId));
+  };
+  for (const node of ctx.spec.nodes) {
+    if (node.pipe_type === "PipeCondition") {
+      const pipe = blueprintOf(ctx.spec, node);
+      if (pipe?.type !== "PipeCondition") continue;
+      const routedOn = namesRoutedOn(pipe);
+      for (const item of node.io.inputs) {
+        if (routedOn.has(item.name)) addReader(item.digest, node.id);
+      }
+      continue;
+    }
+    if (node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) continue;
+    for (const item of node.io.inputs) addReader(item.digest, node.id);
+  }
+  return new Map([...readers].map(([digest, ids]) => [digest, [...ids].sort().join("\u0000")]));
+}
+
+/**
+ * Inputs of one concept, one multiplicity and the same readers, none stating
+ * a role, are twins: nothing the method says tells them apart, so each takes
+ * the role and the weight of the first twin the method lists. Two `Image[]`
+ * inputs read by the same steps are drawn alike rather than one as the
+ * subject and the other as a dashed reference, as the guess by position
+ * would. The readers are those of `readerSignatures`: a step run item by item
+ * over one of them, or a condition routing on one, tells them apart. An input
+ * that states a role is no twin.
  */
 function weighTwinsAlike(
   ctx: Ctx,
@@ -620,16 +702,9 @@ function weighTwinsAlike(
   rootInputs: readonly GraphSpecNodeIoItem[],
   rootPipe: PipeBlueprintUnion | null,
 ): void {
+  const signatures = readerSignatures(ctx);
   const readersOf = (digest: string | undefined): string =>
-    ctx.spec.nodes
-      .filter(
-        (node) =>
-          !(node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) &&
-          node.io.inputs.some((item) => digest !== undefined && item.digest === digest),
-      )
-      .map((node) => node.id)
-      .sort()
-      .join("\u0000");
+    digest === undefined ? "" : (signatures.get(digest) ?? "");
   const twins = new Map<string, InputMeaning[]>();
   for (const [index, item] of rootInputs.entries()) {
     const input = inputs[index];

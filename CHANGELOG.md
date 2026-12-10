@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- **Inputs nothing tells apart are weighted alike**: the simple style guessed an input's role by its position, so two inputs of one concept read by the same steps, such as a panel review's `pictures` and `pages`, both `Image[]`, were drawn one large as the subject and the other dashed as a reference. When none of them states a role, each now takes the role and the weight of the first the method lists. See [docs/graph-styles.md](docs/graph-styles.md#the-guess-tables).
+- **Inputs nothing tells apart are weighted alike**: the simple style guessed an input's role by its position, so two inputs of one concept read by the same steps, such as a panel review's `pictures` and `pages`, both `Image[]`, were drawn one large as the subject and the other dashed as a reference. When none of them states a role, each now takes the role and the weight of the first the method lists. A step that reads one of them item by item through a batch, or a condition that routes on one, tells them apart, so those keep the guess by position. See [docs/graph-styles.md](docs/graph-styles.md#the-guess-tables).
 
 ## [v0.68.1] - 2026-12-10
 
