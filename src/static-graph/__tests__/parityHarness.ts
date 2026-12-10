@@ -289,15 +289,18 @@ function sortedJson(value: unknown): string {
   return JSON.stringify(value);
 }
 
-const MEANING_FACT_KEYS = ["hints", "unit", "fields"] as const;
+const MEANING_FACT_KEYS = ["hints", "unit", "file_formats", "fields"] as const;
 
 /**
  * The meaning facts a spec states, one signature each: a concept registry
- * entry's hints, unit and fields (the fields in their order, which the
- * contract fixes as declaration order), an input slot's hints, and any fact a
- * concept embedded in a pipe's input or output carries, which the contract
- * leaves to the registry entry alone. A concept or slot stating nothing has
- * no signature, so the two sides may register different fact-free concepts.
+ * entry's hints, unit, file formats and fields (the fields in their order,
+ * which the contract fixes as declaration order), a pipe's action and hints,
+ * an input slot's hints, a slot's or an output's file formats, a node's
+ * action, and any fact a concept embedded in a pipe's input or output
+ * carries, which the contract leaves to the registry entry alone. A concept,
+ * pipe or slot stating nothing has no signature, so the two sides may
+ * register different fact-free ones. A node's action is stated once per pipe
+ * code, since a run draws a batch's branch once per item.
  */
 export function meaningFactSignatures(spec: GraphSpec): string[] {
   const signatures: string[] = [];
@@ -305,6 +308,8 @@ export function meaningFactSignatures(spec: GraphSpec): string[] {
     if (concept.hints !== undefined)
       signatures.push(`concept ${ref} hints=${sortedJson(concept.hints)}`);
     if (concept.unit !== undefined) signatures.push(`concept ${ref} unit=${concept.unit}`);
+    if (concept.file_formats !== undefined)
+      signatures.push(`concept ${ref} file_formats=${sortedJson(concept.file_formats)}`);
     if (concept.fields !== undefined) {
       const fields = Object.entries(concept.fields).map(
         ([name, facts]) => `${name}${sortedJson(facts)}`,
@@ -313,6 +318,8 @@ export function meaningFactSignatures(spec: GraphSpec): string[] {
     }
   }
   for (const [ref, pipe] of Object.entries(spec.pipe_registry ?? {})) {
+    if (pipe.action != null) signatures.push(`pipe ${ref} action=${pipe.action}`);
+    if (pipe.hints !== undefined) signatures.push(`pipe ${ref} hints=${sortedJson(pipe.hints)}`);
     const embedded = [
       ...Object.entries(pipe.inputs ?? {}).map(([name, slot]) => [name, slot] as const),
       ["(output)", pipe.output] as const,
@@ -321,11 +328,18 @@ export function meaningFactSignatures(spec: GraphSpec): string[] {
       if (slot === undefined || slot === null) continue;
       if (slot.hints !== undefined)
         signatures.push(`slot ${ref}.${name} hints=${sortedJson(slot.hints)}`);
+      if (slot.file_formats !== undefined)
+        signatures.push(`slot ${ref}.${name} file_formats=${sortedJson(slot.file_formats)}`);
       const stated = MEANING_FACT_KEYS.filter((key) => slot.concept?.[key] !== undefined);
       if (stated.length > 0) signatures.push(`embedded ${ref}.${name} states ${stated.join(",")}`);
     }
   }
-  return signatures.sort();
+  const nodeActions = new Set(
+    spec.nodes.flatMap((node) =>
+      node.action !== undefined ? [`node ${node.pipe_code} action=${node.action}`] : [],
+    ),
+  );
+  return [...signatures, ...nodeActions].sort();
 }
 
 /**

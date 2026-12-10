@@ -601,6 +601,19 @@
   flex: none;
   display: block;
 }
+/* The "+N" mark for the formats past the badges shown (FILE_MORE_FONT_PX, FILE_MORE_INSET_PX). */
+.simple-file-more {
+  flex: none;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-default);
+  cursor: default;
+}
 /* An input or output's icons: one row centred over its centred title. */
 .simple-terminal-icons {
   display: flex;

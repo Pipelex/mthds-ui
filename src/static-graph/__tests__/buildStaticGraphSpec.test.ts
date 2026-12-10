@@ -226,6 +226,110 @@ describe("buildStaticGraphSpec — input slot forms", () => {
     expect(notes?.digest).toBe(draft.io.outputs[0].digest);
   });
 
+  it("carries a pipe's action and hints on its registry entry, and its action on its node", () => {
+    const { spec } = build(`
+domain = "nda"
+main_pipe = "review"
+[pipe.review]
+type = "PipeLLM"
+description = "Reviews the NDA"
+activity = "Reviewing the NDA"
+action = "Review the NDA"
+hints = { task = "decision", stakes = "high", zzz = "kept" }
+inputs = { nda = "Text" }
+output = "Text"
+prompt = "@nda"
+[pipe.plain]
+type = "PipeLLM"
+description = "States nothing"
+hints = {}
+inputs = { nda = "Text" }
+output = "Text"
+prompt = "@nda"
+`);
+    const review = spec.pipe_registry?.["nda.review"];
+    expect(review?.action).toBe("Review the NDA");
+    // As the runtime emits them: keys sorted, an unknown key kept.
+    expect(Object.keys(review?.hints ?? {})).toEqual(["stakes", "task", "zzz"]);
+    expect(review?.hints).toEqual({ task: "decision", stakes: "high", zzz: "kept" });
+    expect(nodeById(spec, "nda.review")).toMatchObject({
+      activity: "Reviewing the NDA",
+      action: "Review the NDA",
+    });
+  });
+
+  it("states no action or hints for a pipe that writes none, or an empty table", () => {
+    const { spec } = build(SLOT_FORMS_STRING);
+    for (const pipe of Object.values(spec.pipe_registry ?? {})) {
+      expect(pipe).not.toHaveProperty("action");
+      expect(pipe).not.toHaveProperty("hints");
+    }
+    for (const node of spec.nodes) expect(node).not.toHaveProperty("action");
+  });
+
+  it("gives each file site its effective formats: a slot's own, else its concept's; an output its concept's", () => {
+    const { spec } = build(`
+domain = "legal"
+main_pipe = "review"
+[concept.Contract]
+description = "A contract"
+refines = "Document"
+file_formats = ["pdf", "docx"]
+[concept.SignedContract]
+description = "A signed contract"
+refines = "Contract"
+[concept.Redline]
+description = "A redline"
+refines = "Document"
+file_formats = ["docx"]
+[pipe.review]
+type = "PipeSequence"
+description = "Reviews"
+output = "Redline"
+steps = [{ pipe = "print", result = "redline" }]
+[pipe.review.inputs]
+contract = "SignedContract"
+annex = { concept = "Contract", file_formats = ["pdf"] }
+[pipe.print]
+type = "PipeDocGen"
+description = "Prints"
+inputs = { contract = "SignedContract", annex = "Contract" }
+output = "Redline"
+format = "docx"
+`);
+    const registry = spec.pipe_registry ?? {};
+    expect(registry["legal.review"].inputs.contract.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].inputs.annex.file_formats).toEqual(["pdf"]);
+    expect(registry["legal.print"].inputs.annex.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].output.file_formats).toEqual(["docx"]);
+    // The registry states each concept's resolved list once; the concept a site embeds states none.
+    expect(spec.concept_registry?.["legal.SignedContract"]?.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].inputs.contract.concept).not.toHaveProperty("file_formats");
+  });
+
+  it("reads a format token written twice once, at its first place", () => {
+    const { spec } = build(`
+domain = "legal"
+main_pipe = "review"
+[concept.Contract]
+description = "A contract"
+refines = "Document"
+file_formats = ["pdf", "docx", "pdf"]
+[pipe.review]
+type = "PipeLLM"
+description = "Reviews"
+output = "Text"
+prompt = "$contract"
+[pipe.review.inputs]
+contract = "Contract"
+annex = { concept = "Contract", file_formats = ["docx", "docx", "pdf"] }
+`);
+    const registry = spec.pipe_registry ?? {};
+    expect(spec.concept_registry?.["legal.Contract"]?.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].inputs.contract.file_formats).toEqual(["pdf", "docx"]);
+    expect(registry["legal.review"].inputs.annex.file_formats).toEqual(["docx", "pdf"]);
+  });
+
   it("keeps the expanded slot bound to the step that produces it", () => {
     // The bug this guards: a slot written in the expanded form, `{ concept = … }`,
     // used to be dropped, so `write_card` declared only `title` and the notes

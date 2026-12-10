@@ -7,6 +7,7 @@ main_pipe   = "triage_bug_report"
 [concept.AppScreenshot]
 description = "A capture of the user's screen when the problem showed"
 refines     = "Image"
+file_formats = ["png", "jpeg"]
 hints       = { intent = "screenshot" }
 
 [concept.DocsPage]
@@ -82,6 +83,7 @@ internal_note = { type = "text", description = "What the engineering team needs 
 type        = "PipeSequence"
 description = "Reads the screenshot and the docs, sorts the report, and handles it the way its kind needs"
 activity    = "Triaging the bug report"
+action      = "Triage the bug report"
 output      = "TicketReply"
 steps = [
   { pipe = "read_screenshot", result = "screen" },
@@ -102,6 +104,7 @@ reply_language = { concept = "Text", hints = { role = "setting", intent = "label
 type        = "PipeLLM"
 description = "Reads the screen, the error message and what looks wrong off the screenshot"
 activity    = "Reading the screenshot"
+action      = "Read the screenshot"
 inputs      = { screenshot = "AppScreenshot" }
 output      = "ScreenReading"
 prompt      = """
@@ -114,6 +117,7 @@ $screenshot
 type        = "PipeExtract"
 description = "Reads the documentation page"
 activity    = "Reading the docs"
+action      = "Read the docs"
 inputs      = { docs_page = "DocsPage" }
 output      = "Page[]"
 
@@ -121,6 +125,8 @@ output      = "Page[]"
 type        = "PipeLLM"
 description = "Decides whether the report is a crash, a glitch or a how-to question"
 activity    = "Sorting the report"
+action      = "Sort the report"
+hints       = { stage = "judgment", task = "classification", focus = "key" }
 inputs      = { report = "Text", screen = "ScreenReading", stack_trace = "Text" }
 output      = "Triage"
 prompt      = """
@@ -139,6 +145,7 @@ The stack trace:
 type            = "PipeCondition"
 description     = "Handles the report the way its kind needs"
 activity        = "Handling the report"
+action          = "Handle the report"
 inputs          = { triage = "Triage", screen = "ScreenReading", report = "Text", stack_trace = "Text", docs_pages = "Page[]", ticket_id = "Text", reply_language = "Text" }
 output          = "TicketReply"
 expression      = "triage.kind"
@@ -155,6 +162,8 @@ how_to = { pipe = "answer_from_docs", label = "Answer from the docs", tone = "ne
 type        = "PipeSequence"
 description = "Locates the fault and weighs the impact at once, proposes a patch, and replies"
 activity    = "Investigating the crash"
+action      = "Investigate the crash"
+hints       = { focus = "key" }
 inputs      = { triage = "Triage", screen = "ScreenReading", stack_trace = "Text", ticket_id = "Text", reply_language = "Text" }
 output      = "TicketReply"
 steps = [
@@ -174,6 +183,7 @@ impact   = { type = "concept", concept_ref = "ImpactAssessment", description = "
 type            = "PipeParallel"
 description     = "Locates the fault in the code while weighing its impact on users"
 activity        = "Diagnosing the crash"
+action          = "Diagnose the crash"
 inputs          = { triage = "Triage", screen = "ScreenReading", stack_trace = "Text" }
 output          = "CrashDiagnosis"
 add_each_output = true
@@ -186,6 +196,8 @@ branches = [
 type        = "PipeLLM"
 description = "Follows the stack trace to the lines that most likely fail"
 activity    = "Following the stack trace"
+action      = "Follow the stack trace"
+hints       = { task = "inspection" }
 inputs      = { stack_trace = "Text", screen = "ScreenReading" }
 output      = "FaultLocation"
 prompt      = """
@@ -201,6 +213,8 @@ What the user saw:
 type        = "PipeLLM"
 description = "Rates how severe the crash is and how many users hit it"
 activity    = "Weighing the impact"
+action      = "Weigh the impact"
+hints       = { task = "scoring" }
 inputs      = { triage = "Triage", screen = "ScreenReading" }
 output      = "ImpactAssessment"
 prompt      = """
@@ -215,6 +229,8 @@ Rate how severe this crash is from 1 to 5, estimate how many users hit it each d
 type        = "PipeLLM"
 description = "Writes the patch for the located fault"
 activity    = "Writing the patch"
+action      = "Write the patch"
+hints       = { stakes = "high" }
 inputs      = { diagnosis = "CrashDiagnosis", stack_trace = "Text" }
 output      = "FixProposal"
 prompt      = """
@@ -229,6 +245,7 @@ Write a patch, as a unified diff, for this fault, and say how sure you are it is
 type        = "PipeLLM"
 description = "Tells the user the crash is known and what to do meanwhile, and briefs engineering"
 activity    = "Replying on the crash"
+action      = "Reply on the crash"
 inputs      = { triage = "Triage", diagnosis = "CrashDiagnosis", fix = "FixProposal", ticket_id = "Text", reply_language = "Text" }
 output      = "TicketReply"
 prompt      = """
@@ -248,6 +265,7 @@ Add an internal note for engineering with the proposed patch.
 type        = "PipeSequence"
 description = "Writes the steps that make the glitch show, and replies"
 activity    = "Reproducing the glitch"
+action      = "Reproduce the glitch"
 inputs      = { triage = "Triage", screen = "ScreenReading", report = "Text", ticket_id = "Text", reply_language = "Text" }
 output      = "TicketReply"
 steps = [
@@ -259,6 +277,8 @@ steps = [
 type        = "PipeLLM"
 description = "Works out the steps that make the glitch show again"
 activity    = "Working out the steps"
+action      = "Work out the steps"
+hints       = { task = "planning" }
 inputs      = { report = "Text", screen = "ScreenReading" }
 output      = "Reproduction"
 prompt      = """
@@ -273,6 +293,7 @@ The user wrote: $report
 type        = "PipeLLM"
 description = "Thanks the user and says the glitch is reproduced"
 activity    = "Replying on the glitch"
+action      = "Reply on the glitch"
 inputs      = { triage = "Triage", reproduction = "Reproduction", ticket_id = "Text", reply_language = "Text" }
 output      = "TicketReply"
 prompt      = """
@@ -289,6 +310,7 @@ Write, in $reply_language, the reply on ticket $ticket_id: the glitch is reprodu
 type        = "PipeLLM"
 description = "Answers the user's question from the documentation page"
 activity    = "Answering from the docs"
+action      = "Answer from the docs"
 inputs      = { report = "Text", docs_pages = "Page[]", ticket_id = "Text", reply_language = "Text" }
 output      = "TicketReply"
 prompt      = """

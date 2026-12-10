@@ -481,22 +481,21 @@ describe("buildSimpleNodeDetail: an arrow into or out of a junction", () => {
     const edge = projection.edges.find(
       (e) =>
         e.target === junction.id &&
-        e.source === nodeIdByTitle(projection, "Following the stack trace"),
+        e.source === nodeIdByTitle(projection, "Follow the stack trace"),
     );
     const arrow = detailOf(input, edge?.id ?? "", "arrow");
-    expect(titles(arrow.from)).toEqual(["Following the stack trace"]);
-    expect(titles(arrow.to)).toEqual(["Writing the patch", "Replying on the crash"]);
+    expect(titles(arrow.from)).toEqual(["Follow the stack trace"]);
+    expect(titles(arrow.to)).toEqual(["Write the patch", "Reply on the crash"]);
     expect(arrow.to.map((l) => l.kind)).toEqual(["step", "step"]);
   });
 
   it("names the steps feeding the junction an arrow leaves", () => {
     const edge = projection.edges.find(
-      (e) =>
-        e.source === junction.id && e.target === nodeIdByTitle(projection, "Writing the patch"),
+      (e) => e.source === junction.id && e.target === nodeIdByTitle(projection, "Write the patch"),
     );
     const arrow = detailOf(input, edge?.id ?? "", "arrow");
-    expect(titles(arrow.from)).toEqual(["Following the stack trace", "Weighing the impact"]);
-    expect(titles(arrow.to)).toEqual(["Writing the patch"]);
+    expect(titles(arrow.from)).toEqual(["Follow the stack trace", "Weigh the impact"]);
+    expect(titles(arrow.to)).toEqual(["Write the patch"]);
   });
 
   it("never names a junction itself as an end", () => {
@@ -513,7 +512,7 @@ describe("buildSimpleNodeDetail: an arrow into or out of a junction", () => {
 describe("buildSimpleNodeDetail: a step drawn with the layout step it absorbs", () => {
   // The candidate shortlist's ranking step writes what its layout step prints
   // as a sheet, and the two are drawn as one box.
-  const writerTitle = "Ranking the candidates";
+  const writerTitle = "Rank the candidates";
 
   it("counts the writer's own runs alone, never the absorbed step's", () => {
     const { projection, input } = fixture("CANDIDATE_SHORTLIST", "dry");

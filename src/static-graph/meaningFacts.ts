@@ -1,22 +1,30 @@
 // ─── The meaning facts a method states, read into the GraphSpec ─────────────
-// The GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, and
-// an input slot's `hints`) are contract fields both producers emit in one
+// The GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`,
+// `.file_formats`, `.fields`, and an input slot's `hints` and `file_formats`)
+// are contract fields both producers emit in one
 // shape: the runtime from the method it loaded, this builder from the `.mthds`
 // text (docs/static-graph.md, "Meaning facts"). The rule they share: a member
 // is absent when the method states nothing for it, never null or empty, so a
 // method that states none produces the GraphSpec it produced before.
 //
-// Reading is per bundle (`readConceptFacts`, and `readHints` in `types.ts`); the unit is the one
-// fact that needs the whole method, since a concept inherits it through
-// `refines` and a field holding a concept takes that concept's, so it is
-// resolved once the bundles are merged (`resolveMeaningFacts`). Lenient like the rest
+// Reading is per bundle (`readConceptFacts`, and `readHints` in `types.ts`); the unit and
+// the file formats are the facts that need the whole method, since a concept
+// inherits them through `refines` and a field holding a concept takes that
+// concept's, so they are resolved once the bundles are merged
+// (`resolveMeaningFacts`), and so is the list a slot or an output takes from
+// its concept (`effectiveFileFormats`). Lenient like the rest
 // of the module: a word of the wrong shape is passed over, never thrown on.
 
-import type { ChoiceOptionWords, ConceptFieldFacts, ConceptInfo } from "@graph/types";
+import type {
+  ChoiceOptionWords,
+  ConceptFieldFacts,
+  ConceptInfo,
+  StuffSpecInfo,
+} from "@graph/types";
 
 import { NATIVE_DOMAIN, parseConceptRef } from "./conceptRefs";
 import type { ConceptStructure, DomainNamespace } from "./types";
-import { authoredRecord, isPlainObject, readHints } from "./types";
+import { authoredRecord, isPlainObject, readFileFormats, readHints } from "./types";
 
 const CHOICE_WORD_KEYS = ["label", "description", "tone"] as const;
 
@@ -31,13 +39,15 @@ function readChoiceOption(raw: unknown): ChoiceOptionWords | null {
   return option;
 }
 
-/** What one structure field states of itself: its hints, its own unit and its choices. */
+/** What one structure field states of itself: its hints, its own unit and file formats, and its choices. */
 function readFieldFacts(raw: unknown): ConceptFieldFacts | null {
   if (!isPlainObject(raw)) return null;
   const facts: ConceptFieldFacts = {};
   const hints = readHints(raw.hints);
   if (hints !== null) facts.hints = hints;
   if (typeof raw.unit === "string") facts.unit = raw.unit;
+  const fileFormats = readFileFormats(raw.file_formats);
+  if (fileFormats !== null) facts.file_formats = fileFormats;
   if (Array.isArray(raw.choices)) {
     // An empty list, or one holding no well-formed option, states no choices.
     const choices = raw.choices.flatMap((choice: unknown) => readChoiceOption(choice) ?? []);
@@ -47,17 +57,20 @@ function readFieldFacts(raw: unknown): ConceptFieldFacts | null {
 }
 
 /**
- * A concept table's meaning facts as written: its own hints and unit, and the
- * facts its structure fields state, in declaration order. The unit is the
- * concept's own here; `resolveMeaningFacts` adds what it inherits.
+ * A concept table's meaning facts as written: its own hints, unit and file
+ * formats, and the facts its structure fields state, in declaration order. The
+ * unit and the formats are the concept's own here; `resolveMeaningFacts` adds
+ * what it inherits.
  */
 export function readConceptFacts(
   entry: Record<string, unknown>,
-): Pick<ConceptInfo, "hints" | "unit" | "fields"> {
-  const facts: Pick<ConceptInfo, "hints" | "unit" | "fields"> = {};
+): Pick<ConceptInfo, "hints" | "unit" | "file_formats" | "fields"> {
+  const facts: Pick<ConceptInfo, "hints" | "unit" | "file_formats" | "fields"> = {};
   const hints = readHints(entry.hints);
   if (hints !== null) facts.hints = hints;
   if (typeof entry.unit === "string") facts.unit = entry.unit;
+  const fileFormats = readFileFormats(entry.file_formats);
+  if (fileFormats !== null) facts.file_formats = fileFormats;
   if (isPlainObject(entry.structure)) {
     const fields = authoredRecord<ConceptFieldFacts>();
     for (const [name, spec] of Object.entries(entry.structure)) {
@@ -91,9 +104,10 @@ function lookupConcept(
  * bundle's: one bundle can be merged with several others, and what it inherits
  * differs in each (`mergeBundles`).
  * A concept's unit is its own, else the nearest one along its `refines`
- * chain. Its fields are those of the structure it declares, else of the one
- * its nearest structured base declares, and a field's unit is its own, else
- * the unit of the concept a `concept` field holds. A field that states
+ * chain, and so are its file formats, the nearer list winning whole. Its
+ * fields are those of the structure it declares, else of the one its nearest
+ * structured base declares, and a field's unit and file formats are its own,
+ * else those of the concept a `concept` field holds. A field that states
  * nothing is left out, and the rest keep their declaration order.
  * A concept that declares no structure and refines a structured one has its
  * base's structure, so its `json_schema` is its base's, under its own title
@@ -101,24 +115,30 @@ function lookupConcept(
  * scale, and a verdict field its choices.
  */
 export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): void {
-  const units = new Map<ConceptInfo, string | null>();
-  const unitOf = (concept: ConceptInfo): string | null => {
-    const known = units.get(concept);
-    if (known !== undefined) return known;
-    const seen = new Set<ConceptInfo>();
-    let current: ConceptInfo | undefined = concept;
-    let unit: string | null = null;
-    while (current && !seen.has(current)) {
-      seen.add(current);
-      if (current.unit !== undefined) {
-        unit = current.unit;
-        break;
+  /** A fact a concept inherits along `refines`: its own, else its nearest base's. */
+  const inherited = <K extends "unit" | "file_formats">(key: K) => {
+    const known = new Map<ConceptInfo, NonNullable<ConceptInfo[K]> | null>();
+    return (concept: ConceptInfo): NonNullable<ConceptInfo[K]> | null => {
+      const cached = known.get(concept);
+      if (cached !== undefined) return cached;
+      const seen = new Set<ConceptInfo>();
+      let current: ConceptInfo | undefined = concept;
+      let fact: NonNullable<ConceptInfo[K]> | null = null;
+      while (current && !seen.has(current)) {
+        seen.add(current);
+        const own = current[key];
+        if (own !== undefined && own !== null) {
+          fact = own as NonNullable<ConceptInfo[K]>;
+          break;
+        }
+        current = baseOf(current);
       }
-      current = baseOf(current);
-    }
-    units.set(concept, unit);
-    return unit;
+      known.set(concept, fact);
+      return fact;
+    };
   };
+  const unitOf = inherited("unit");
+  const formatsOf = inherited("file_formats");
   const baseOf = (concept: ConceptInfo): ConceptInfo | undefined =>
     concept.refines ? lookupConcept(domains, concept.refines, concept.domain_code) : undefined;
   const structureOf = (concept: ConceptInfo): ConceptStructure | undefined => {
@@ -149,22 +169,29 @@ export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): v
   const ownFields = new Map(concepts.map((concept) => [concept, concept.fields] as const));
   const resolved = concepts.map((concept) => {
     const unit = unitOf(concept);
+    const fileFormats = formatsOf(concept);
     const effective = effectiveStructure(concept);
     const fields = authoredRecord<ConceptFieldFacts>();
     if (effective !== null) {
       const written = ownFields.get(effective.declaring);
       for (const [name, field] of Object.entries(effective.structure)) {
         const own = written && Object.hasOwn(written, name) ? written[name] : undefined;
+        // The concept a `concept` field holds, read in the namespace of the concept declaring the field.
         const held =
-          own?.unit === undefined && field.type === "concept" && field.conceptRef !== null
+          field.type === "concept" && field.conceptRef !== null
             ? lookupConcept(domains, field.conceptRef, effective.declaring.domain_code)
             : undefined;
-        const heldUnit = held ? unitOf(held) : null;
-        if (own !== undefined) fields[name] = heldUnit !== null ? { ...own, unit: heldUnit } : own;
-        else if (heldUnit !== null) fields[name] = { unit: heldUnit };
+        const heldUnit = own?.unit === undefined && held ? unitOf(held) : null;
+        const heldFormats = own?.file_formats === undefined && held ? formatsOf(held) : null;
+        if (own === undefined && heldUnit === null && heldFormats === null) continue;
+        fields[name] = {
+          ...own,
+          ...(heldUnit !== null ? { unit: heldUnit } : {}),
+          ...(heldFormats !== null ? { file_formats: [...heldFormats] } : {}),
+        };
       }
     }
-    return { concept, unit, fields };
+    return { concept, unit, fileFormats, fields };
   });
   const inheritedSchemas = concepts.flatMap((concept) => {
     if (concept.json_schema !== undefined || structureOf(concept) !== undefined) return [];
@@ -179,14 +206,16 @@ export function resolveMeaningFacts(domains: Record<string, DomainNamespace>): v
     return [{ concept, schema }];
   });
   for (const { concept, schema } of inheritedSchemas) concept.json_schema = schema;
-  for (const { concept, unit, fields } of resolved) {
+  for (const { concept, unit, fileFormats, fields } of resolved) {
     if (unit !== null) concept.unit = unit;
+    // A copy, so no concept shares its list with the base it inherits it from.
+    if (fileFormats !== null) concept.file_formats = [...fileFormats];
     if (Object.keys(fields).length > 0) concept.fields = { ...fields };
     else delete concept.fields;
   }
 }
 
-const MEANING_FACT_KEYS = ["hints", "unit", "fields"] as const;
+const MEANING_FACT_KEYS = ["hints", "unit", "file_formats", "fields"] as const;
 const bareCopies = new WeakMap<ConceptInfo, ConceptInfo>();
 
 /**
@@ -203,4 +232,19 @@ export function withoutMeaningFacts(concept: ConceptInfo): ConceptInfo {
   for (const key of MEANING_FACT_KEYS) delete bare[key];
   bareCopies.set(concept, bare);
   return bare;
+}
+
+/**
+ * A site with its effective file formats, as the runtime's registry carries
+ * them: an input slot's own list, else its concept's as resolved along
+ * `refines`; an output's, its concept's. `concept` is the declared concept the
+ * site names, once its facts are resolved (`resolveMeaningFacts`). Returns the
+ * site itself when nothing changes.
+ */
+export function withEffectiveFileFormats(
+  spec: StuffSpecInfo,
+  concept: ConceptInfo | undefined,
+): StuffSpecInfo {
+  if (spec.file_formats !== undefined || concept?.file_formats === undefined) return spec;
+  return { ...spec, file_formats: [...concept.file_formats] };
 }

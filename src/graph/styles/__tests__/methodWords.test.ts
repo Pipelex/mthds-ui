@@ -14,6 +14,7 @@ import {
   firstClause,
   isFileValuedOutput,
   isPlumbingStep,
+  methodStepWording,
   outcomeArrowLabel,
   outcomeKeysFromTag,
   outcomeTone,
@@ -86,6 +87,36 @@ describe("stepWording", () => {
       source: WORDING_SOURCE.CODE,
     });
     expect(stepWording(null, "read_nda").source).toBe(WORDING_SOURCE.CODE);
+  });
+
+  it("words a running step by its action when it states no activity", () => {
+    const pipe = { activity: "Reading the NDA", action: "Read the NDA", description: "Extract" };
+    expect(stepWording(pipe, "x")).toEqual({
+      title: "Reading the NDA",
+      source: WORDING_SOURCE.ACTIVITY,
+    });
+    expect(stepWording({ ...pipe, activity: null }, "x")).toEqual({
+      title: "Read the NDA",
+      source: WORDING_SOURCE.ACTION,
+    });
+  });
+});
+
+describe("methodStepWording", () => {
+  it("prefers the action, then the activity, then the description, then the humanized code", () => {
+    const pipe = { activity: "Reading the NDA", action: "Read the NDA.", description: "Extract" };
+    expect(methodStepWording(pipe, "x")).toEqual({
+      title: "Read the NDA",
+      source: WORDING_SOURCE.ACTION,
+    });
+    expect(methodStepWording({ ...pipe, action: "  " }, "x")).toEqual({
+      title: "Reading the NDA",
+      source: WORDING_SOURCE.ACTIVITY,
+    });
+    expect(methodStepWording({ description: "Extract the pages" }, "x").source).toBe(
+      WORDING_SOURCE.DESCRIPTION,
+    );
+    expect(methodStepWording(null, "read_nda").source).toBe(WORDING_SOURCE.CODE);
   });
 });
 
@@ -637,5 +668,18 @@ prompt = "@first"
       (n) => n.type === NODE_TYPE_SIMPLE_FRAME,
     );
     expect(frames.map((n) => n.data.simple?.title)).toEqual(["Checking every item"]);
+  });
+
+  it("titles the batch by its action over its activity, where the method is drawn", () => {
+    const { spec } = buildStaticGraphSpecFromToml(
+      batch("").replace(
+        'activity = "Checking every item"',
+        'activity = "Checking every item"\naction = "Check every item"',
+      ),
+    );
+    const steps = projectStyle(spec, "simple").nodes.filter(
+      (n) => n.type === NODE_TYPE_SIMPLE_STEP,
+    );
+    expect(steps.map((n) => n.data.simple?.title)).toEqual(["Check every item"]);
   });
 });

@@ -3,6 +3,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -136,6 +140,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -236,6 +244,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -248,6 +260,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -260,6 +276,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -272,6 +292,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -402,6 +426,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -414,6 +442,10 @@
     "field": {
       "concept_ref": "claim_triage.ClaimResponse",
       "description": "The letter or brief that answers the claim, laid out as a file",
+      "file_formats": [
+        "docx",
+        "pdf"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [

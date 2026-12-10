@@ -41,8 +41,8 @@ import { humanizeIdentifier, stripDomain } from "./humanize";
 import {
   branchOutcomeWords,
   conditionBranches,
+  methodStepWording,
   sameOutcomes,
-  stepWording,
   type OutcomeKey,
 } from "./methodWords";
 import { STORED_VALUE_REFERENCE_MEMBERS, isStoredValueConcept } from "./nativeConcepts";
@@ -626,7 +626,7 @@ function stepTitlesInside(
     const children = childrenOf(nodeId);
     if (children.length === 0) {
       if (spec?.kind === "operator") {
-        titles.push(stepWording(spec, spec.pipe_code ?? "").title);
+        titles.push(methodStepWording(spec, spec.pipe_code ?? "").title);
       }
       return;
     }
@@ -723,7 +723,7 @@ function decisionOutcomes(
       target,
       outcomes,
       label,
-      leadsToTitle: stepWording(branch, code).title,
+      leadsToTitle: methodStepWording(branch, code).title,
       ...words,
     };
     // The arrow is found by the outcomes it is taken on, never by its label,

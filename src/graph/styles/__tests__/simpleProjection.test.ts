@@ -6,6 +6,8 @@ import type { GraphEdge, GraphNode, GraphSpec } from "@graph/types";
 import {
   EDGE_TYPE_SIMPLE_FLOW,
   NODE_TYPE_SIMPLE_BAND,
+  NODE_TYPE_SIMPLE_DECISION,
+  NODE_TYPE_SIMPLE_FRAME,
   NODE_TYPE_SIMPLE_JUNCTION,
   NODE_TYPE_SIMPLE_STEP,
 } from "@graph/types";
@@ -16,7 +18,7 @@ import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec
 import { projectStyle, MEANING_METHOD_DIRS, type MeaningMethodName } from "./styleTestUtils";
 
 // What the simple projection draws
-// of the five meaning methods once the meaning is laid on: a layout step folded into
+// of the meaning methods once the meaning is laid on: a layout step folded into
 // its writer, a combined value's junction, the pulse, and the stage bands.
 
 const ROOT = join(__dirname, "../../../../data/pipelines");
@@ -272,7 +274,7 @@ describe("the author's spelling", () => {
     const projected = projectStyle(method("nda_redline"), "simple");
     const titles = projected.nodes.map((node) => node.data.labelText);
     expect(titles).toContain("NDA");
-    expect(titles).toContain("Reading the NDA");
+    expect(titles).toContain("Read the NDA");
     expect(titles.some((title) => /\bNda\b/.test(title))).toBe(false);
   });
 });
@@ -454,5 +456,427 @@ describe("a write-and-layout pair that is its group's whole content", () => {
     const { nodes } = projectStyle(spec, "simple", [], [group]);
     expect(marksOf(nodeOf(nodes, writer)?.data ?? {})).toMatchObject({ fileOut: null });
     expect(marksOf(nodeOf(nodes, layout)?.data ?? {})).toMatchObject({ fileOut: "pdf" });
+  });
+});
+
+describe("a hint that asks for emphasis on plumbing", () => {
+  const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { brief = "Text" }
+output = "Text"
+steps = [
+  { pipe = "stamp", result = "stamped" },
+  { pipe = "check", result = "checked" },
+  { pipe = "tidy", result = "tidied" },
+  { pipe = "write", result = "out" },
+]
+[pipe.stamp]
+type = "PipeCompose"
+description = "Stamps the brief"
+hints = { stakes = "high" }
+inputs = { brief = "Text" }
+output = "Text"
+template = "Brief: $brief"
+[pipe.check]
+type = "PipeLLM"
+description = "Checks the brief"
+hints = { stage = "support", focus = "key" }
+inputs = { stamped = "Text" }
+output = "Text"
+prompt = "@stamped"
+[pipe.tidy]
+type = "PipeLLM"
+description = "Tidies the brief"
+hints = { stage = "support" }
+inputs = { checked = "Text" }
+output = "Text"
+prompt = "@checked"
+[pipe.write]
+type = "PipeLLM"
+description = "Writes the answer"
+inputs = { tidied = "Text" }
+output = "Text"
+prompt = "@tidied"
+`).spec;
+  const projected = projectStyle(spec, "simple");
+  const marksOfPipe = (pipeCode: string) =>
+    marksOf(projected.nodes.find((node) => node.id === idOf(spec, pipeCode))?.data ?? {});
+
+  it("keeps the card of a support step the method states high stakes for", () => {
+    // Guessed support (a PipeCompose step), stated high stakes: the flag needs the card.
+    expect(marksOfPipe("stamp")).toMatchObject({ stage: "support", stakes: "high", dot: false });
+  });
+
+  it("keeps the card of a step stated support and key", () => {
+    expect(marksOfPipe("check")).toMatchObject({ stage: "support", focus: "key", dot: false });
+  });
+
+  it("still draws a support step that asks for nothing as a dot", () => {
+    expect(marksOfPipe("tidy")).toMatchObject({ stage: "support", dot: true });
+  });
+});
+
+describe("a merged pair keeps what its steps state", () => {
+  const pairSpec = (writerHints: string, layoutHints: string, grouped: boolean) =>
+    buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[concept.Letter]
+description = "A letter"
+[concept.Letter.structure]
+body = { type = "text", description = "Body", hints = { part = "body" } }
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { brief = "Text" }
+output = "Text"
+steps = [
+  ${grouped ? '{ pipe = "send", result = "file" },' : '{ pipe = "write", result = "letter" }, { pipe = "print", result = "file" },'}
+  { pipe = "log", result = "logged" },
+]
+[pipe.send]
+type = "PipeSequence"
+description = "Writes and prints the letter"
+inputs = { brief = "Text" }
+output = "Document"
+steps = [{ pipe = "write", result = "letter" }, { pipe = "print", result = "file" }]
+[pipe.write]
+type = "PipeLLM"
+description = "Writes the letter"
+${writerHints}
+inputs = { brief = "Text" }
+output = "Letter"
+prompt = "@brief"
+[pipe.print]
+type = "PipeDocGen"
+description = "Prints the letter"
+${layoutHints}
+inputs = { letter = "Letter" }
+output = "Document"
+format = "pdf"
+[pipe.log]
+type = "PipeLLM"
+description = "Logs the file"
+inputs = { file = "Document" }
+output = "Text"
+prompt = "$file"
+`).spec;
+
+  const boxOf = (spec: GraphSpec, pipeCode: string) => {
+    const { nodes } = projectStyle(spec, "simple");
+    return marksOf(nodes.find((node) => node.id === idOf(spec, pipeCode))?.data ?? {});
+  };
+
+  it("carries the layout step's stated stakes and focus onto the writer it folds into", () => {
+    const spec = pairSpec("", 'hints = { stakes = "high", focus = "key" }', false);
+    const { nodes } = projectStyle(spec, "simple");
+    // The layout step is drawn as part of its writer.
+    expect(nodes.some((node) => node.id === idOf(spec, "print"))).toBe(false);
+    expect(boxOf(spec, "write")).toMatchObject({ fileOut: "pdf", stakes: "high", focus: "key" });
+  });
+
+  it("keeps the strongest focus stated across the pair", () => {
+    const spec = pairSpec('hints = { focus = "key" }', 'hints = { focus = "minor" }', false);
+    expect(boxOf(spec, "write")).toMatchObject({ focus: "key" });
+  });
+
+  it("never lets a stated minor replace a stronger focus the writer has by its guess", () => {
+    // A judgment step's focus is guessed key; the layout step states minor.
+    const judged = pairSpec('hints = { stage = "judgment" }', 'hints = { focus = "minor" }', false);
+    expect(boxOf(judged, "write")).toMatchObject({ stage: "judgment", focus: "key" });
+    const plain = pairSpec("", 'hints = { focus = "minor" }', false);
+    expect(boxOf(plain, "write")).toMatchObject({ focus: "standard" });
+  });
+
+  it("keeps the card of a support writer that shows the file it absorbed", () => {
+    const spec = pairSpec('hints = { stage = "support" }', "", false);
+    expect(boxOf(spec, "write")).toMatchObject({ stage: "support", fileOut: "pdf", dot: false });
+  });
+
+  it("carries the writer's and the layout step's stated stakes and focus onto the folded pair group", () => {
+    const spec = pairSpec('hints = { stakes = "high" }', 'hints = { focus = "key" }', true);
+    expect(boxOf(spec, "send")).toMatchObject({ fileOut: "pdf", stakes: "high", focus: "key" });
+  });
+});
+
+describe("a support step that produces a file", () => {
+  it("keeps its card and its file badge", () => {
+    const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[concept.Letter]
+description = "A letter"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { letter = "Letter" }
+output = "Text"
+steps = [{ pipe = "print", result = "file" }, { pipe = "log", result = "logged" }]
+[pipe.print]
+type = "PipeDocGen"
+description = "Prints the letter"
+hints = { stage = "support" }
+inputs = { letter = "Letter" }
+output = "Document"
+format = "pdf"
+[pipe.log]
+type = "PipeLLM"
+description = "Logs the file"
+inputs = { file = "Document" }
+output = "Text"
+prompt = "$file"
+`).spec;
+    const { nodes } = projectStyle(spec, "simple");
+    const print = nodes.find((node) => node.id === idOf(spec, "print"));
+    expect(marksOf(print?.data ?? {})).toMatchObject({
+      stage: "support",
+      fileOut: "pdf",
+      dot: false,
+    });
+  });
+});
+
+describe("the AI mark among emphasised support steps", () => {
+  it("counts a support step kept as a card, so a card without a model keeps the sparkles apart", () => {
+    const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { brief = "Text" }
+output = "Text"
+steps = [
+  { pipe = "stamp", result = "stamped" },
+  { pipe = "draft", result = "drafted" },
+  { pipe = "review", result = "reviewed" },
+]
+[pipe.stamp]
+type = "PipeCompose"
+description = "Stamps the brief"
+hints = { stakes = "high" }
+inputs = { brief = "Text" }
+output = "Text"
+template = "Brief: $brief"
+[pipe.draft]
+type = "PipeLLM"
+description = "Drafts the answer"
+inputs = { stamped = "Text" }
+output = "Text"
+prompt = "@stamped"
+[pipe.review]
+type = "PipeLLM"
+description = "Reviews the answer"
+inputs = { drafted = "Text" }
+output = "Text"
+prompt = "@drafted"
+`).spec;
+    const { nodes } = projectStyle(spec, "simple");
+    const marksOfPipe = (code: string) =>
+      marksOf(nodes.find((node) => node.id === idOf(spec, code))?.data ?? {});
+    expect(marksOfPipe("stamp")).toMatchObject({ dot: false, callsModel: false });
+    expect(marksOfPipe("draft")).toMatchObject({ callsModel: true });
+    expect(marksOfPipe("review")).toMatchObject({ callsModel: true });
+  });
+});
+
+describe("a batch drawn as one card", () => {
+  const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { pages = "Text[]" }
+output = "Text"
+steps = [{ pipe = "every_page", result = "readings" }, { pipe = "sum_up", result = "summary" }]
+[pipe.every_page]
+type = "PipeBatch"
+description = "Reads the pages"
+action = "Read every page"
+hints = { stakes = "high", task = "ranking" }
+inputs = { pages = "Text[]" }
+output = "Text[]"
+branch_pipe_code = "read_page"
+input_list_name = "pages"
+input_item_name = "page"
+[pipe.read_page]
+type = "PipeLLM"
+description = "Reads a page"
+hints = { task = "writing", focus = "key" }
+inputs = { page = "Text" }
+output = "Text"
+prompt = "@page"
+[pipe.sum_up]
+type = "PipeLLM"
+description = "Sums up"
+inputs = { readings = "Text[]" }
+output = "Text"
+prompt = "@readings"
+`).spec;
+  const batch = idOf(spec, "every_page");
+  const cardOf = (folded: boolean) => {
+    const { nodes } = folded
+      ? projectStyle(spec, "simple", [batch])
+      : projectStyle(spec, "simple", [], [batch]);
+    const card = nodes.find(
+      (node) =>
+        node.type === NODE_TYPE_SIMPLE_STEP &&
+        (node.data.simple as { title: string }).title === "Read every page",
+    );
+    return marksOf(card?.data ?? {});
+  };
+
+  it.each([
+    ["folded", true],
+    ["opened", false],
+  ])(
+    "takes the batch's stated hints and the branch's where the batch states none, %s",
+    (_how, folded) => {
+      expect(cardOf(folded)).toMatchObject({ stakes: "high", task: "ranking", focus: "key" });
+    },
+  );
+});
+
+describe("a batch inside a batch", () => {
+  const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { books = "Text[]" }
+output = "Text"
+steps = [{ pipe = "every_book", result = "readings" }, { pipe = "sum_up", result = "summary" }]
+[pipe.every_book]
+type = "PipeBatch"
+description = "Reads the books"
+action = "Read every book"
+hints = { stakes = "high", task = "ranking" }
+inputs = { books = "Text[]" }
+output = "Text[]"
+branch_pipe_code = "every_page"
+input_list_name = "books"
+input_item_name = "book"
+[pipe.every_page]
+type = "PipeBatch"
+description = "Reads the pages"
+inputs = { book = "Text[]" }
+output = "Text[]"
+branch_pipe_code = "read_page"
+input_list_name = "book"
+input_item_name = "page"
+[pipe.read_page]
+type = "PipeLLM"
+description = "Reads a page"
+inputs = { page = "Text" }
+output = "Text"
+prompt = "@page"
+[pipe.sum_up]
+type = "PipeLLM"
+description = "Sums up"
+inputs = { readings = "Text[]" }
+output = "Text"
+prompt = "@readings"
+`).spec;
+
+  it("draws the folded inner batch with the outer batch's words and hints when the outer opens", () => {
+    const outer = idOf(spec, "every_book");
+    const inner = idOf(spec, "every_page");
+    const { nodes } = projectStyle(spec, "simple", [inner], [outer]);
+    const card = nodes.find((node) => node.id === inner);
+    expect((card?.data.simple as { title: string } | undefined)?.title).toBe("Read every book");
+    expect(marksOf(card?.data ?? {})).toMatchObject({ stakes: "high", task: "ranking" });
+  });
+});
+
+describe("an opened batch of several steps", () => {
+  const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { pages = "Text[]" }
+output = "Text"
+steps = [{ pipe = "every_page", result = "readings" }, { pipe = "sum_up", result = "summary" }]
+[pipe.every_page]
+type = "PipeBatch"
+description = "Reads the pages"
+action = "Read every page"
+hints = { stakes = "high" }
+inputs = { pages = "Text[]" }
+output = "Text[]"
+branch_pipe_code = "page_steps"
+input_list_name = "pages"
+input_item_name = "page"
+[pipe.page_steps]
+type = "PipeSequence"
+description = "Reads and checks a page"
+inputs = { page = "Text" }
+output = "Text"
+steps = [{ pipe = "read_page", result = "read" }, { pipe = "check_page", result = "checked" }]
+[pipe.read_page]
+type = "PipeLLM"
+description = "Reads a page"
+inputs = { page = "Text" }
+output = "Text"
+prompt = "@page"
+[pipe.check_page]
+type = "PipeLLM"
+description = "Checks a page"
+inputs = { read = "Text" }
+output = "Text"
+prompt = "@read"
+[pipe.sum_up]
+type = "PipeLLM"
+description = "Sums up"
+inputs = { readings = "Text[]" }
+output = "Text"
+prompt = "@readings"
+`).spec;
+  const batch = idOf(spec, "every_page");
+
+  it("keeps the high-stakes flag on its frame, and on its card once folded again", () => {
+    const opened = projectStyle(spec, "simple", [], [batch]).nodes.find(
+      (node) => node.id === batch,
+    );
+    expect(opened?.type).toBe(NODE_TYPE_SIMPLE_FRAME);
+    expect(marksOf(opened?.data ?? {})).toEqual({ kind: "frame", stakes: "high" });
+    const folded = projectStyle(spec, "simple", [batch]).nodes.find((node) => node.id === batch);
+    expect(folded?.type).toBe(NODE_TYPE_SIMPLE_STEP);
+    expect(marksOf(folded?.data ?? {})).toMatchObject({ stakes: "high" });
+  });
+});
+
+describe("a support decision and the bands", () => {
+  function laidDecision(id: string, y: number, stage: string): GraphNode {
+    return {
+      id,
+      type: NODE_TYPE_SIMPLE_DECISION,
+      position: { x: 0, y },
+      data: {
+        isPipe: true,
+        isStuff: false,
+        labelText: id,
+        _estimatedWidth: 160,
+        _estimatedHeight: 60,
+        marks: { kind: "decision", stage, onThread: false, routesOnVerdict: false, asks: false },
+      },
+    };
+  }
+
+  it("never labels a band Support, so later bands keep their stages", () => {
+    const bands = bandsOf([
+      laidStep("a", 0, "intake"),
+      laidDecision("b", 100, "support"),
+      laidStep("c", 200, "analysis"),
+      laidStep("d", 300, "delivery"),
+    ]);
+    expect(bands.map((band) => band.stage)).toEqual(["intake", "analysis", "delivery"]);
   });
 });

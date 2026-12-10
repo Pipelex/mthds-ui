@@ -126,6 +126,7 @@ describe("parseInputSlot", () => {
       missingConcept: false,
       unknownKeys: [],
       hints: null,
+      fileFormats: null,
     });
   });
 
@@ -135,6 +136,7 @@ describe("parseInputSlot", () => {
       missingConcept: false,
       unknownKeys: [],
       hints: null,
+      fileFormats: null,
     });
   });
 
@@ -161,6 +163,7 @@ describe("parseInputSlot", () => {
       missingConcept: false,
       unknownKeys: [],
       hints: { intent: "prose", role: "guidance" },
+      fileFormats: null,
     });
     expect(
       Object.keys(
@@ -177,6 +180,21 @@ describe("parseInputSlot", () => {
     ).toEqual({
       role: "context",
     });
+  });
+
+  it("keeps the slot's own file formats as written, in order, passing over a token that is not a string", () => {
+    expect(parseInputSlot({ concept: "Document", file_formats: ["pdf", "docx"] })).toEqual({
+      ref: parseConceptRef("Document"),
+      missingConcept: false,
+      unknownKeys: [],
+      hints: null,
+      fileFormats: ["pdf", "docx"],
+    });
+    expect(parseInputSlot({ concept: "Document", file_formats: ["pdf", 3] }).fileFormats).toEqual([
+      "pdf",
+    ]);
+    expect(parseInputSlot({ concept: "Document", file_formats: [] }).fileFormats).toBeNull();
+    expect(parseInputSlot({ concept: "Document", file_formats: "pdf" }).fileFormats).toBeNull();
   });
 
   it("names keys the slot form does not define, and still reads the concept", () => {
@@ -215,12 +233,14 @@ describe("parseInputSlot", () => {
       missingConcept: false,
       unknownKeys: [],
       hints: null,
+      fileFormats: null,
     });
     expect(parseInputSlot(["Text"])).toEqual({
       ref: null,
       missingConcept: false,
       unknownKeys: [],
       hints: null,
+      fileFormats: null,
     });
   });
 });
