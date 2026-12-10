@@ -218,6 +218,62 @@ export const EmphasisAndFormats: Story = {
 };
 
 /**
+ * A condition the method states high stakes for. Pattern: the diamond carries
+ * the same flag a step's card does, with its accessible name.
+ */
+const HIGH_STAKES_DECISION = buildStaticGraphSpecFromToml(`
+domain = "claims"
+main_pipe = "route_claim"
+[concept.Claim]
+description = "An insurance claim"
+[concept.Claim.structure]
+kind = { type = "text", description = "simple or complex", required = true }
+[pipe.route_claim]
+type = "PipeCondition"
+description = "Routes the claim"
+action = "Route the claim"
+hints = { stakes = "high" }
+inputs = { claim = "Claim" }
+output = "Text"
+expression = "claim.kind"
+default_outcome = "fail"
+[pipe.route_claim.outcomes]
+simple = "settle_claim"
+complex = "escalate_claim"
+[pipe.settle_claim]
+type = "PipeLLM"
+description = "Settles the claim"
+action = "Settle the claim"
+inputs = { claim = "Claim" }
+output = "Text"
+prompt = "Settle $claim"
+[pipe.escalate_claim]
+type = "PipeLLM"
+description = "Escalates the claim"
+action = "Escalate the claim"
+inputs = { claim = "Claim" }
+output = "Text"
+prompt = "Escalate $claim"
+`).spec;
+
+export const HighStakesDecision: Story = {
+  args: { ...BASE_ARGS, graph: graphOf(HIGH_STAKES_DECISION) },
+  play: async ({ canvasElement }) => {
+    await playDrawn({ canvasElement });
+    const canvas = within(canvasElement);
+    const diamond = (await canvas.findByText("Route the claim")).closest<HTMLElement>(
+      ".simple-decision",
+    );
+    await expect(diamond).not.toBeNull();
+    const marks = (diamond as HTMLElement).querySelector<HTMLElement>(".simple-decision-marks");
+    await expect(marks).not.toBeNull();
+    await expect(
+      within(marks as HTMLElement).getByRole("img", { name: "high stakes" }),
+    ).toBeInTheDocument();
+  },
+};
+
+/**
  * A batch of several steps the method states high stakes for. Pattern: the
  * flag stays on the batch whether it is folded into one card or opened into
  * its frame.

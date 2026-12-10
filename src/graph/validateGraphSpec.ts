@@ -545,6 +545,9 @@ function validateHints(
     }
     fail(`${path}.hints.${key}`, `expected a string, got ${describe(word)}`);
   }
+  // A table left with no word states none, and a method that states none has
+  // no `hints` at all.
+  if (Object.keys(hints).length === 0) delete owner.hints;
 }
 
 function validateUnit(owner: Record<string, unknown>, path: string): void {

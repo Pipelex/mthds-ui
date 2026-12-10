@@ -639,16 +639,25 @@ export function statedEmphasis(
  * The step a batch is drawn as, one card standing for the whole batch: the
  * branch's meaning, with each step key the batch's own hint states put in its
  * place, so the batch's stated words lead and the branch's fill in where it
- * states none (`speakingStep` in `simpleMarks.ts`).
+ * states none (`speakingStep` in `simpleMarks.ts`). When the batch states the
+ * stage and neither the batch nor the branch states a focus, the focus is
+ * guessed again from that stage, as it is for any step, so a batch stated
+ * `support` over a step guessed `key` is minor.
  */
 export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMeaning {
   const stated = <T>(own: Sourced<T>, fallback: Sourced<T>): Sourced<T> =>
     own.source.from === "hint" ? own : fallback;
+  const stage = stated(batch.stage, branch.stage);
+  const focusStated = batch.focus.source.from === "hint" || branch.focus.source.from === "hint";
+  const focus =
+    !focusStated && batch.stage.source.from === "hint"
+      ? guessFocus(stage.value)
+      : stated(batch.focus, branch.focus);
   return {
     ...branch,
-    stage: stated(batch.stage, branch.stage),
+    stage,
     task: stated(batch.task, branch.task),
-    focus: stated(batch.focus, branch.focus),
+    focus,
     stakes: stated(batch.stakes, branch.stakes),
   };
 }
@@ -815,20 +824,35 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const printedFormat = new Map<string, FileFormat>();
   // A value is read off the step that produced it: a controller forwarding it
   // (a sequence returning its last step's result) may name a wider concept, so
-  // the operators are read first and a controller's output only for a value no
-  // operator produced.
-  const producersFirst = [
-    ...spec.nodes.filter((node) => !CONTROLLER_TYPES.has(node.pipe_type)),
-    ...spec.nodes.filter((node) => CONTROLLER_TYPES.has(node.pipe_type)),
-  ];
-  for (const node of producersFirst) {
+  // the operator that produced it is read first. Only a producer with a
+  // blueprint says anything: a binding step has none, so a value it picks is
+  // read off the controller that returns it. When several operators may produce
+  // the value, as a condition's branches do, none of them is the one that
+  // produced it, so it is read off the controller's own output rather than off
+  // whichever branch the spec happens to list first.
+  const operatorPipesOf = new Map<string, Set<PipeBlueprintUnion>>();
+  const controllerOutputOf = new Map<string, StuffSpecInfo>();
+  for (const node of spec.nodes) {
     const pipe = blueprintOf(spec, node);
     for (const item of node.io.outputs) {
-      if (item.digest && !outputSpecOf.has(item.digest))
-        outputSpecOf.set(item.digest, pipe?.output ?? null);
-      const format = layoutFormat(pipe);
-      if (item.digest && format) printedFormat.set(item.digest, format);
+      if (!item.digest) continue;
+      if (!outputSpecOf.has(item.digest)) outputSpecOf.set(item.digest, null);
+      if (!pipe) continue;
+      if (!CONTROLLER_TYPES.has(node.pipe_type)) {
+        const pipes = operatorPipesOf.get(item.digest) ?? new Set<PipeBlueprintUnion>();
+        pipes.add(pipe);
+        operatorPipesOf.set(item.digest, pipes);
+      } else if (!controllerOutputOf.has(item.digest)) {
+        controllerOutputOf.set(item.digest, pipe.output);
+      }
     }
+  }
+  for (const digest of outputSpecOf.keys()) {
+    const operators = [...(operatorPipesOf.get(digest) ?? [])];
+    const sole = operators.length === 1 ? operators[0] : null;
+    outputSpecOf.set(digest, sole?.output ?? controllerOutputOf.get(digest) ?? null);
+    const format = layoutFormat(sole);
+    if (format) printedFormat.set(digest, format);
   }
   for (const input of inputs) {
     values[input.digest] = {

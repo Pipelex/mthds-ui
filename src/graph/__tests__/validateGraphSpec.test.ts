@@ -1265,6 +1265,19 @@ describe("validateGraphSpec — meaning facts", () => {
     });
   });
 
+  it("drops a hints table left with no word, so it is absent as when the method states none", () => {
+    const spec = withSlot({ hints: { weight: 2 } });
+    const pipe = (spec.pipe_registry as Record<string, Record<string, unknown>>)["demo.summarize"];
+    pipe.hints = { owner: { team: "legal" } };
+    const validated = validateGraphSpec(spec).pipe_registry?.["demo.summarize"];
+    expect(validated).not.toHaveProperty("hints");
+    expect(validated?.inputs.text).not.toHaveProperty("hints");
+    const conceptSpec = withConcept({ hints: { score: [1, 2] } });
+    expect(validateGraphSpec(conceptSpec).concept_registry?.["demo.Assessment"]).not.toHaveProperty(
+      "hints",
+    );
+  });
+
   it("checks the facts of a concept a pipe embeds too", () => {
     const spec = withSlot({});
     const pipe = (spec.pipe_registry as Record<string, { output: { concept: object } }>)[

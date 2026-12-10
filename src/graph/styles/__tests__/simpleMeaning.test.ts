@@ -1306,6 +1306,99 @@ prompt = "$brief"
   });
 });
 
+describe("round 3 of the pipe hints' review: whose output a value is read off", () => {
+  const mainOutputOf = (toml: string) => {
+    const spec = specOf(toml);
+    const root = spec.nodes.find((node) => node.pipe_code === spec.pipeline_ref?.main_pipe);
+    const digest = root?.io.outputs[0]?.digest ?? "";
+    return buildMethodMeaning(spec).values[digest];
+  };
+
+  it("reads a value a binding step picks off the sequence that returns it", () => {
+    const value = mainOutputOf(`
+domain = "claim_files"
+main_pipe = "get_contract"
+[concept.Contract]
+description = "An insurance contract"
+refines = "Document"
+file_formats = ["pdf", "docx"]
+hints = { intent = "contract" }
+[concept.Claim]
+description = "An insurance claim"
+[concept.Claim.structure]
+claimant = { type = "text", description = "Who makes the claim", required = true }
+contract = { type = "concept", concept_ref = "Contract", description = "The contract", file_formats = ["pdf"] }
+[pipe.get_contract]
+type = "PipeSequence"
+description = "Summarize then return the contract"
+inputs = { claim = "Claim" }
+output = "Contract"
+steps = [
+  { pipe = "summarize", result = "summary" },
+  { from = "claim.contract", result = "contract" },
+]
+[pipe.summarize]
+type = "PipeLLM"
+description = "Summarize the claim"
+inputs = { claim = "Claim" }
+output = "Text"
+prompt = "Summarize the claim made by $claim.claimant."
+`);
+    expect(value?.concept?.code).toBe("Contract");
+    expect(value?.intent).toBe("contract");
+    expect(value?.fileFormats).toEqual(["pdf", "docx"]);
+    expect(value?.isFile).toBe(true);
+  });
+
+  const pictureRoute = (outcomes: string) => `
+domain = "pics"
+main_pipe = "route"
+[concept.PngPicture]
+description = "A PNG picture"
+refines = "Image"
+file_formats = ["png"]
+[concept.WebpPicture]
+description = "A WebP picture"
+refines = "Image"
+file_formats = ["webp"]
+[concept.Req]
+description = "A request"
+[concept.Req.structure]
+kind = { type = "text", description = "png or webp", required = true }
+[pipe.route]
+type = "PipeCondition"
+description = "Routes"
+inputs = { req = "Req" }
+output = "Image"
+expression = "req.kind"
+default_outcome = "fail"
+[pipe.route.outcomes]
+${outcomes}
+[pipe.make_png]
+type = "PipeImgGen"
+description = "Makes a png"
+inputs = { req = "Req" }
+output = "PngPicture"
+prompt = "a cat"
+[pipe.make_webp]
+type = "PipeImgGen"
+description = "Makes a webp"
+inputs = { req = "Req" }
+output = "WebpPicture"
+prompt = "a cat"
+`;
+
+  it("reads a value two branches may produce off the condition, whatever the branches' order", () => {
+    const pngFirst = mainOutputOf(pictureRoute('png = "make_png"\nwebp = "make_webp"'));
+    const webpFirst = mainOutputOf(pictureRoute('webp = "make_webp"\npng = "make_png"'));
+    expect(pngFirst?.concept?.code).toBe("Image");
+    expect(pngFirst?.fileFormats).toBeNull();
+    expect(pngFirst?.isFile).toBe(true);
+    // The digest is named after the first branch's output; the meaning is not.
+    expect({ ...webpFirst, digest: null }).toEqual({ ...pngFirst, digest: null });
+  });
+});
+
 describe("the consolidation task", () => {
   it("reads a step's stated consolidation task as a hint", () => {
     const meaning = buildMethodMeaning(

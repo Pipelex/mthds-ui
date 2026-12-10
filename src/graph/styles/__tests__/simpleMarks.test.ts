@@ -561,3 +561,219 @@ prompt = "@readings"
     expect(titles(batchOf(null), folded)[0]).toBe("Reading a page");
   });
 });
+
+describe("round 3 of the pipe hints' review", () => {
+  const stepMarksOf = (spec: GraphSpec, folds: string[] = [], opened: string[] = []) => {
+    const idOfCode = (code: string) => spec.nodes.find((node) => node.pipe_code === code)?.id ?? "";
+    const projection = projectStyle(spec, "simple", folds.map(idOfCode), opened.map(idOfCode));
+    return projection.nodes
+      .filter((node) => node.type === NODE_TYPE_SIMPLE_STEP)
+      .map((node) => marksOf(node.data))
+      .filter((marks) => marks?.kind === "step");
+  };
+
+  const batchOfBatch = (outerHints: string) =>
+    buildStaticGraphSpecFromToml(`
+domain = "wh"
+main_pipe = "label_all"
+[concept]
+Crate = "A crate."
+CrateLabel = "A label."
+[pipe.label_all]
+type = "PipeSequence"
+description = "Labels every pallet"
+inputs = { pallets = "Crate[]" }
+output = "CrateLabel[]"
+steps = [{ pipe = "label_every_pallet", result = "labels" }]
+[pipe.label_every_pallet]
+type = "PipeBatch"
+description = "Labels each pallet"
+${outerHints}
+inputs = { pallets = "Crate[]" }
+output = "CrateLabel[]"
+branch_pipe_code = "label_every_crate"
+input_list_name = "pallets"
+input_item_name = "crates"
+[pipe.label_every_crate]
+type = "PipeBatch"
+description = "Labels each crate"
+hints = { stakes = "high", task = "decision" }
+inputs = { crates = "Crate[]" }
+output = "CrateLabel[]"
+branch_pipe_code = "label_one_crate"
+input_list_name = "crates"
+input_item_name = "crate"
+[pipe.label_one_crate]
+type = "PipeLLM"
+description = "Writes the label for a single crate"
+inputs = { crate = "Crate" }
+output = "CrateLabel"
+prompt = "Label $crate."
+`).spec;
+
+  it("keeps the inner batch's hints and the innermost step's on an outer batch folded over it", () => {
+    const [folded] = stepMarksOf(batchOfBatch(""), ["label_every_pallet"]);
+    expect(folded).toMatchObject({
+      stakes: "high",
+      task: "decision",
+      stage: "analysis",
+      focus: "standard",
+      callsModel: true,
+    });
+  });
+
+  it("lets the outer batch override only the keys its own hints state", () => {
+    const [folded] = stepMarksOf(batchOfBatch('hints = { focus = "key" }'), ["label_every_pallet"]);
+    expect(folded).toMatchObject({ stakes: "high", task: "decision", focus: "key" });
+  });
+
+  const supportBatch = (batchHints: string) =>
+    buildStaticGraphSpecFromToml(`
+domain = "wh"
+main_pipe = "judge_all"
+[concept]
+Crate = "A crate."
+[concept.Verdict]
+description = "A verdict"
+[concept.Verdict.structure]
+decision = { description = "Keep or drop", required = true, hints = { part = "verdict" }, choices = ["keep", "drop"] }
+[pipe.judge_all]
+type = "PipeSequence"
+description = "Judges every crate"
+inputs = { crates = "Crate[]" }
+output = "Verdict[]"
+steps = [{ pipe = "judge_every_crate", result = "verdicts" }]
+[pipe.judge_every_crate]
+type = "PipeBatch"
+description = "Judges each crate"
+hints = ${batchHints}
+inputs = { crates = "Crate[]" }
+output = "Verdict[]"
+branch_pipe_code = "judge_one"
+input_list_name = "crates"
+input_item_name = "crate"
+[pipe.judge_one]
+type = "PipeLLM"
+description = "Judges one crate"
+inputs = { crate = "Crate" }
+output = "Verdict"
+prompt = "Judge $crate."
+`).spec;
+
+  it.each([
+    ["opened", [], ["judge_every_crate"]],
+    ["folded", ["judge_every_crate"], []],
+  ])(
+    "guesses the focus again from the stage a batch states, when it is %s",
+    (_how, folds, opened) => {
+      const [step] = stepMarksOf(supportBatch('{ stage = "support" }'), folds, opened);
+      expect(step).toMatchObject({ stage: "support", focus: "minor" });
+    },
+  );
+
+  it("keeps the focus a batch states over the one its stage would guess", () => {
+    const [step] = stepMarksOf(supportBatch('{ stage = "support", focus = "key" }'));
+    expect(step).toMatchObject({ stage: "support", focus: "key" });
+  });
+
+  it("flags a condition the method states high stakes for on its diamond", () => {
+    const spec = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "route"
+[concept.Req]
+description = "A request"
+[concept.Req.structure]
+kind = { type = "text", description = "a or b", required = true }
+[pipe.route]
+type = "PipeCondition"
+description = "Routes the request"
+hints = { stakes = "high" }
+inputs = { req = "Req" }
+output = "Text"
+expression = "req.kind"
+default_outcome = "fail"
+[pipe.route.outcomes]
+a = "do_a"
+b = "do_b"
+[pipe.do_a]
+type = "PipeLLM"
+description = "Does a"
+inputs = { req = "Req" }
+output = "Text"
+prompt = "a $req"
+[pipe.do_b]
+type = "PipeLLM"
+description = "Does b"
+inputs = { req = "Req" }
+output = "Text"
+prompt = "b $req"
+`).spec;
+    const decision = projectStyle(spec, "simple").nodes.find(
+      (node) => node.type === NODE_TYPE_SIMPLE_DECISION,
+    );
+    expect(decision && marksOf(decision.data)).toMatchObject({ kind: "decision", stakes: "high" });
+  });
+
+  const quoteThinkWrite = (quoteStep: string) =>
+    buildStaticGraphSpecFromToml(`
+domain = "sp"
+main_pipe = "go"
+[concept]
+Note = "A note."
+[pipe.go]
+type = "PipeSequence"
+description = "Do it"
+output = "Text"
+steps = [
+  ${quoteStep},
+  { pipe = "think", result = "thought" },
+  { pipe = "write", result = "out" },
+]
+[pipe.go.inputs]
+subject = { concept = "Note", hints = { role = "subject" } }
+refs = { concept = "Text[]", hints = { role = "reference" } }
+[pipe.read_ref]
+type = "PipeCompose"
+description = "Quotes a reference"
+inputs = { ref = "Text" }
+output = "Text"
+template = "> $ref"
+[pipe.think]
+type = "PipeLLM"
+description = "Thinks"
+inputs = { subject = "Note", ref_pages = "Text[]" }
+output = "Text"
+prompt = "Think about $subject @ref_pages"
+[pipe.write]
+type = "PipeLLM"
+description = "Writes"
+inputs = { thought = "Text" }
+output = "Text"
+prompt = "Write $thought"
+`).spec;
+  const sparkles = (spec: GraphSpec) =>
+    stepMarksOf(spec).map((step) => step?.kind === "step" && step.callsModel);
+
+  it("counts a support step drawn as a card because it repeats, so the sparkles stay", () => {
+    const spec = quoteThinkWrite(
+      '{ pipe = "read_ref", batch_over = "refs", batch_as = "ref", result = "ref_pages" }',
+    );
+    const marks = stepMarksOf(spec);
+    // The template step is support, but a card marked "for each", not a dot,
+    // and calls no model, so the steps that do keep their sparkle.
+    expect(marks.map((step) => step?.kind === "step" && step.dot)).toEqual([false, false, false]);
+    expect(sparkles(spec)).toEqual([false, true, true]);
+  });
+
+  it("counts a support step that failed, drawn as a card, so the sparkles stay", () => {
+    const quoted = '{ pipe = "read_ref", result = "ref_pages" }';
+    // Drawn as a dot, the template step is not counted: every card calls a model.
+    const dotted = stepMarksOf(quoteThinkWrite(quoted));
+    expect(dotted.map((step) => step?.kind === "step" && step.dot)).toEqual([true, false, false]);
+    expect(sparkles(quoteThinkWrite(quoted))).toEqual([false, false, false]);
+    const spec = quoteThinkWrite(quoted);
+    const failed = spec.nodes.find((node) => node.pipe_code === "read_ref");
+    if (failed) failed.status = "failed";
+    expect(sparkles(spec)).toEqual([false, true, true]);
+  });
+});

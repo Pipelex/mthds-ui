@@ -89,6 +89,8 @@ export interface SimpleDecisionMarks {
   routesOnVerdict: boolean;
   /** Whether the diamond holds the question the condition asks, rather than its title. */
   asks: boolean;
+  /** The condition's stakes, flagged on the diamond as on a step's card. */
+  stakes: PipeStakes | null;
 }
 
 /** What the frame of an opened batch draws in its header, beyond its title. */
@@ -172,6 +174,27 @@ export function fieldWords(field: string): string {
 }
 
 /**
+ * The step a batch's branch is drawn as, with the batch's hints laid over it:
+ * the branch's step, or for a batch of a batch the innermost step, each
+ * enclosing batch overriding, from the inside out, only the keys its own hints
+ * state. Null when the branch is a group other than a batch, which is drawn
+ * as its own steps.
+ */
+function batchBranchStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
+  const batch = meaning.steps[id];
+  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
+  const inner = branch ? meaning.steps[branch] : undefined;
+  if (!batch || !branch || !inner) return null;
+  const leaf =
+    inner.pipeType === PIPE_BATCH_TYPE
+      ? batchBranchStep(meaning, spec, branch)
+      : inner.isGroup
+        ? null
+        : inner;
+  return leaf ? withBatchHints(leaf, batch) : null;
+}
+
+/**
  * The meaning a drawn step box speaks with. A batch drawn as one step, folded
  * or as the single step of its branch marked "for each", is worded by the
  * batch's own `action` or `activity` when the author wrote one, which words
@@ -187,13 +210,8 @@ function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): Step
     // A folded batch is drawn as its branch's one step: that step's meaning,
     // with the batch's own words and hints. A batch with no words of its own
     // already carries its branch's title (`buildMethodMeaning`).
-    const branch = spec.edges.find(
-      (edge) => edge.kind === "contains" && edge.source === id,
-    )?.target;
-    const inner = branch ? meaning.steps[branch] : undefined;
-    if (inner && !inner.isGroup) {
-      speaking = { ...withBatchHints(inner, step), nodeId: id, title: step.title };
-    }
+    const inner = batchBranchStep(meaning, spec, id);
+    if (inner) speaking = { ...inner, nodeId: id, title: step.title };
   }
   // The one step of a batch's branch, a folded inner batch included, stands
   // for that batch: the batch's words and hints lead.
@@ -224,9 +242,25 @@ export function applySimpleMarks(args: {
   // Read off every working step of the method, not the drawn ones, so folding
   // a group never makes the sparkles come and go.
   // A plumbing step is left out by the rule that draws it as a dot (`isPlumbing`),
-  // so a support step kept as a card for its emphasis or its file counts.
+  // so a support step kept as a card for its emphasis or its file counts, and
+  // so does one kept as a card wherever it is drawn: the one step of a batch's
+  // branch, which repeats, and one that failed. Neither depends on the folds.
+  const specById = new Map(graphspec.nodes.map((node) => [node.id, node]));
+  const batchBranches = new Set(
+    graphspec.edges
+      .filter(
+        (edge) =>
+          edge.kind === "contains" && meaning.steps[edge.source]?.pipeType === PIPE_BATCH_TYPE,
+      )
+      .map((edge) => edge.target),
+  );
+  const alwaysACard = (step: StepMeaning) =>
+    batchBranches.has(step.nodeId) || specById.get(step.nodeId)?.status === "failed";
   const workingSteps = Object.values(meaning.steps).filter(
-    (step) => !step.isGroup && step.pipeType !== PIPE_CONDITION_TYPE && !isPlumbing(step),
+    (step) =>
+      !step.isGroup &&
+      step.pipeType !== PIPE_CONDITION_TYPE &&
+      (!isPlumbing(step) || alwaysACard(step)),
   );
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
@@ -303,6 +337,7 @@ export function applySimpleMarks(args: {
         onThread: step.onThread,
         routesOnVerdict: step.routesOnVerdict !== null,
         asks: step.question !== null,
+        stakes: step.stakes.value,
       } satisfies SimpleDecisionMarks;
       if (simple?.kind === "decision") {
         // The diamond asks the condition's question; its title, which names

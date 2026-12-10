@@ -328,6 +328,7 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
   const statusClass = decision.graphMode !== "static" ? ` simple-decision--${decision.status}` : "";
   const marks = marksOf(data);
   const onThread = marks?.kind === "decision" && marks.onThread;
+  const stakes = marks?.kind === "decision" && marks.stakes === "high";
   return (
     <Handles sourcePosition={sourcePosition} targetPosition={targetPosition}>
       <div
@@ -345,6 +346,7 @@ export function SimpleDecisionNode({ data, sourcePosition, targetPosition }: Sim
           {decision.title}
         </div>
         <div className="simple-decision-marks">
+          {stakes && <StakesMark />}
           <StatusMark status={decision.status} graphMode={decision.graphMode} />
           <ValidationMark validation={data.validation} onClick={data.onValidationBadgeClick} />
         </div>
