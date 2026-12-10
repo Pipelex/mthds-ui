@@ -17,6 +17,7 @@ import type {
   ExampleSource as CoreExampleSource,
   ExampleSourcePage,
   ExampleSourceQuery,
+  FileFormatToken,
   FormExample,
   GateRefusal,
   IntentWord,
@@ -208,6 +209,17 @@ describe("the ./form entry", () => {
     expectTypeOf(form.intentOf).returns.toEqualTypeOf<IntentWord | undefined>();
     expectTypeOf<"webpage">().toExtend<IntentWord>();
     expect(form.INTENT_WORDS).toContain("webpage");
+  });
+
+  it("carries the formats a file site takes from what its method states (kernel 0.52.0)", () => {
+    // A site's `file_formats` are the `mthds` client's tokens, re-exported as
+    // `FileFormatToken`; a site stating Markdown takes it although the
+    // document kind's default table does not, and one stating nothing keeps
+    // that table.
+    expectTypeOf<"md">().toExtend<FileFormatToken>();
+    expect(form.formatsForSite("document", ["md"]).map((row) => row.token)).toEqual(["md"]);
+    expect(form.everyFormatForKind("image").map((row) => row.token)).toContain("svg");
+    expect(form.formatsForSite("document", undefined)).toEqual(form.formatsForKind("document"));
   });
 });
 
