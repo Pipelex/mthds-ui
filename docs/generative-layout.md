@@ -19,7 +19,7 @@ Both entries are re-exported wholesale (`export *`), so they follow the kernel f
 
 ## Which entry, where
 
-The two entries are one layer split by where its code may run. **`./form/generative/headless` renders nothing**: the designer's catalog and the frames' vocabularies (`designerCatalog`, `frameCatalog`, `FRAMES`), the brief (`inputBrief`, `resultBrief`), the concepts the designer's inputs travel under, the prompt pin (`PROMPT_HASH`, `promptHashSubject`), `seedLine`, the JSONL compiler (`specFromJsonl`, `specToJsonl`), the checks (`validateAgainstCatalog`, `layoutFits`, `layoutProblems`, `layoutCheck`, `layoutCheckProblems`, `REPAIR_ATTEMPTS`), the check on a sample the designer wrote (`writtenSampleOf`), the state paths and `payloadToState`. It has no React and no `"use client"` directive. **`./form/generative` is all of that, plus what renders**: `GenerativePage`, `FrameHostProvider`, `createStateStore`, `useCheckedField`, `RevealPanel` and the rest of the page's React surface. Its first line is `"use client"`.
+The two entries are one layer split by where its code may run. **`./form/generative/headless` renders nothing**: the designer's catalog and the frames' vocabularies (`designerCatalog`, `frameCatalog`, `FRAMES`), the brief (`inputBrief`, `resultBrief`), the concepts the designer's inputs travel under, the prompt pin (`PROMPT_HASH`, `promptHashSubject`), the provenance a stored layout records (`LayoutProvenance`, `LAYOUT_PRODUCERS`, `isLayoutCurrent`), `seedLine`, the JSONL compiler (`specFromJsonl`, `specToJsonl`), the checks (`validateAgainstCatalog`, `layoutFits`, `layoutProblems`, `layoutCheck`, `layoutCheckProblems`, `REPAIR_ATTEMPTS`), the check on a sample the designer wrote (`writtenSampleOf`), the state paths and `payloadToState`. It has no React and no `"use client"` directive. **`./form/generative` is all of that, plus what renders**: `GenerativePage`, `FrameHostProvider`, `createStateStore`, `useCheckedField`, `RevealPanel` and the rest of the page's React surface. Its first line is `"use client"`.
 
 The directive is why the split exists. In a host running React Server Components, the server's module graph sees every export of a client module as a client reference, the plain functions included, and calling one there throws. So:
 
@@ -41,7 +41,7 @@ A host compiles the stored JSONL, runs the checks, and renders the page only whe
 import { useState } from "react";
 import {
   GenerativePage,
-  PROMPT_HASH,
+  isLayoutCurrent,
   layoutFits,
   specFromJsonl,
   validateAgainstCatalog,
@@ -55,7 +55,7 @@ function MethodPage({ stored, fields, store, onRun, plainForm }) {
   const renderable =
     !broken &&
     spec !== null &&
-    stored.promptHash === PROMPT_HASH &&
+    isLayoutCurrent(stored.provenance) &&
     validateAgainstCatalog(spec).ok &&
     layoutFits({ inputs: fields }, spec);
 
@@ -71,6 +71,8 @@ function MethodPage({ stored, fields, store, onRun, plainForm }) {
   );
 }
 ```
+
+**Who wrote a layout decides whether the prompt hash binds it.** Since kernel 0.53.0 a stored layout records its provenance as a `LayoutProvenance`: `{ producer: "designer-method", promptHash }` for a layout the designer method produced, stamped with the `PROMPT_HASH` it ran under, or `{ producer: "agent", agent? }` for one an agent wrote itself against a frame's catalog, which carries no hash because no designer prompt was involved. `isLayoutCurrent(provenance)` is the hash condition alone: true for a designer-method layout whose hash is the installed pin and for an agent's, false for a stale hash, a missing or malformed record and a producer it does not know, and it never throws. A layout it calls current is still held to the two checks before it renders. A host whose stored records predate the provenance builds one from the hash it kept, `{ producer: "designer-method", promptHash: record.promptHash }`, since a missing record reads as stale. `LAYOUT_PRODUCERS` lists the producers a record may name. The kernel's document, under "The prompt hash binds only the designer method's layouts", is the full rule.
 
 `fields` is the descriptor the host already derives for the plain form, through `@pipelex/mthds-ui/form`, and `plainForm` is that form, such as a `RunPanel` from `@pipelex/mthds-ui/form/react`. `store` is the json-render state store the host owns, made with the entry's own `createStateStore`, seeded with `seedInputs(fields)` and read back to start the run. The kernel's document, under "Rendering a page", says what the store and the scope each carry.
 
@@ -152,7 +154,7 @@ An export map cannot point into a dependency, so the two files this package expo
 Two things keep the two in step, and the second has had one exception:
 
 - **`make smoke-pack` compares them, byte for byte**, in a consumer that installed the packed tarball: each file resolved through `@pipelex/mthds-ui/form/` from the consumer's root against the kernel's own file resolved from this package. CI runs it on every pull request, the release pull request included, so a release whose copies drifted from the kernel a consumer installs does not ship.
-- **The kernel ships a changed method in a minor release, never in a patch.** A changed `layout-design.mthds` moves `PROMPT_HASH` and stales every stored layout at once, a change a host observes in what it stores and compares, and the kernel's release rule keeps such a change out of a patch; an edit to `layout-sample.mthds` stales no stored layout, but it moves what the designer writes for itself, and the same rule ships it in a minor. A caret range below 1.0 does not bridge a minor, so a kernel with a new method reaches a host only through a release of this package that moves the kernel's range, and that release's build copies the new file.
+- **The kernel ships a changed method in a minor release, never in a patch.** A changed `layout-design.mthds` moves `PROMPT_HASH` and stales every stored layout the designer method produced at once, a change a host observes in what it stores and compares, and the kernel's release rule keeps such a change out of a patch; an edit to `layout-sample.mthds` stales no stored layout, but it moves what the designer writes for itself, and the same rule ships it in a minor. A caret range below 1.0 does not bridge a minor, so a kernel with a new method reaches a host only through a release of this package that moves the kernel's range, and that release's build copies the new file.
 - **The exception was a kernel patch to `layout-sample.mthds`, which this package followed with a patch.** `0.45.1` fixed that file, which still copied the brief's former `style` member instead of `shell`, so a producer running the written-sample entry lost the shell it named. Nothing a layout records hashes that file, so the repair moved no `PROMPT_HASH`; a patch to `layout-design.mthds` would, and stays ruled out. A caret range lets a host install such a patch at once, but the copy this package ships stays the one its last build took, so this package moves its kernel floor and releases to ship the fixed file. `src/form/__tests__/generativeEntry.test.ts` reads the files the build copies and holds the brief the written-sample entry rebuilds to exactly the members the designer's `Brief` declares, each copied from the member of the same name.
 
 ## Styling
