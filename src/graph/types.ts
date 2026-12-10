@@ -60,6 +60,11 @@ export const BINDING_STEP_TYPE = "BindingStep" as const;
 
 export type BindingStepType = typeof BINDING_STEP_TYPE;
 
+/** The batch controller's pipe type, for comparing a node's or a step's type against it. */
+export const PIPE_BATCH_TYPE = "PipeBatch" as const satisfies PipeControllerType;
+/** The condition controller's pipe type, for comparing a node's or a step's type against it. */
+export const PIPE_CONDITION_TYPE = "PipeCondition" as const satisfies PipeControllerType;
+
 /** What a GraphSpec node's `pipe_type` names: a pipe class, or the binding step that runs none. */
 export type NodePipeType = PipeType | BindingStepType;
 

@@ -12,6 +12,8 @@ import {
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_STEP,
   NODE_TYPE_SIMPLE_TERMINAL,
+  PIPE_BATCH_TYPE,
+  PIPE_CONDITION_TYPE,
   isStuffNodeId,
   stuffDigestFromId,
 } from "@graph/types";
@@ -89,7 +91,18 @@ export interface SimpleDecisionMarks {
   asks: boolean;
 }
 
-export type SimpleMarks = SimpleStepMarks | SimpleTerminalMarks | SimpleDecisionMarks;
+/** What the frame of an opened batch draws in its header, beyond its title. */
+export interface SimpleFrameMarks {
+  kind: "frame";
+  /** The batch's stakes, flagged in the header as on its folded card. */
+  stakes: PipeStakes | null;
+}
+
+export type SimpleMarks =
+  | SimpleStepMarks
+  | SimpleTerminalMarks
+  | SimpleDecisionMarks
+  | SimpleFrameMarks;
 
 /** A node's marks, when the simple style laid them. */
 export function marksOf(data: Record<string, unknown>): SimpleMarks | undefined {
@@ -169,23 +182,28 @@ export function fieldWords(field: string): string {
 function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
   const step = meaning.steps[id];
   if (!step) return null;
-  if (step.pipeType !== "PipeBatch") {
-    const parent = spec.edges.find(
-      (edge) => edge.kind === "contains" && edge.target === id,
-    )?.source;
-    const batch = parent ? meaning.steps[parent] : undefined;
-    if (batch?.pipeType !== "PipeBatch") return step;
-    const hinted = withBatchHints(step, batch);
-    return batch.title.source === "action" || batch.title.source === "activity"
-      ? { ...hinted, title: batch.title }
-      : hinted;
+  let speaking = step;
+  if (step.pipeType === PIPE_BATCH_TYPE) {
+    // A folded batch is drawn as its branch's one step: that step's meaning,
+    // with the batch's own words and hints. A batch with no words of its own
+    // already carries its branch's title (`buildMethodMeaning`).
+    const branch = spec.edges.find(
+      (edge) => edge.kind === "contains" && edge.source === id,
+    )?.target;
+    const inner = branch ? meaning.steps[branch] : undefined;
+    if (inner && !inner.isGroup) {
+      speaking = { ...withBatchHints(inner, step), nodeId: id, title: step.title };
+    }
   }
-  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
-  const inner = branch ? meaning.steps[branch] : undefined;
-  // A batch with no activity already carries its branch's title (`buildMethodMeaning`).
-  return inner && !inner.isGroup
-    ? { ...withBatchHints(inner, step), nodeId: id, title: step.title }
-    : step;
+  // The one step of a batch's branch, a folded inner batch included, stands
+  // for that batch: the batch's words and hints lead.
+  const parent = spec.edges.find((edge) => edge.kind === "contains" && edge.target === id)?.source;
+  const batch = parent ? meaning.steps[parent] : undefined;
+  if (batch?.pipeType !== PIPE_BATCH_TYPE) return speaking;
+  const hinted = withBatchHints(speaking, batch);
+  return batch.title.source === "action" || batch.title.source === "activity"
+    ? { ...hinted, title: batch.title }
+    : hinted;
 }
 
 /**
@@ -205,8 +223,10 @@ export function applySimpleMarks(args: {
   const onThreadById = new Map<string, boolean>();
   // Read off every working step of the method, not the drawn ones, so folding
   // a group never makes the sparkles come and go.
+  // A plumbing step is left out by the rule that draws it as a dot (`isPlumbing`),
+  // so a support step kept as a card for its emphasis or its file counts.
   const workingSteps = Object.values(meaning.steps).filter(
-    (step) => !step.isGroup && step.pipeType !== "PipeCondition" && step.stage.value !== "support",
+    (step) => !step.isGroup && step.pipeType !== PIPE_CONDITION_TYPE && !isPlumbing(step),
   );
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
@@ -323,6 +343,10 @@ export function applySimpleMarks(args: {
       const title = spell(simple.title);
       data.simple = { ...simple, title };
       data.labelText = title;
+      data.marks = {
+        kind: "frame",
+        stakes: meaning.steps[node.id]?.stakes.value ?? null,
+      } satisfies SimpleFrameMarks;
       return { ...node, data };
     }
     return node;

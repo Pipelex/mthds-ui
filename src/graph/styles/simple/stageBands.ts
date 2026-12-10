@@ -64,14 +64,9 @@ function boxOf(node: GraphNode): Box | null {
  */
 function stageOf(node: GraphNode): { stage: PipeStage; weight: number } | null {
   const marks = marksOf(node.data);
-  const stage =
-    marks?.kind === "step" && !marks.dot
-      ? marks.stage
-      : marks?.kind === "decision"
-        ? marks.stage
-        : null;
-  if (!stage || stage === "support" || !marks) return null;
-  return { stage, weight: marks.onThread ? 2 : 1 };
+  const drawn = (marks?.kind === "step" && !marks.dot) || marks?.kind === "decision" ? marks : null;
+  if (!drawn?.stage || drawn.stage === "support") return null;
+  return { stage: drawn.stage, weight: drawn.onThread ? 2 : 1 };
 }
 
 /** The bands, and each step whose stage is not its band's, with its own stage's word. */

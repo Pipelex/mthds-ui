@@ -612,28 +612,27 @@ const FOCUS_STRENGTH: Record<PipeFocus, number> = { minor: 0, standard: 1, key: 
 
 /**
  * The focus and stakes of a box that stands for several steps (a writer drawn
- * with the layout step it folds in, a group folded into one such pair): of the
- * words the box and the steps it stands for state, the strongest, so a step's
- * stated `focus = "key"` or `stakes = "high"` is never lost in the merge; the
- * box's own guess where none states one.
+ * with the layout step it folds in, a group folded into one such pair): the
+ * strongest focus of the box and the steps it stands for, stated or guessed,
+ * `key` over `standard` over `minor`, so neither a step's stated `key` nor a
+ * writer's guessed `key` is lost to another step's `minor`; on a tie the
+ * stated one, so the box says the method stated it. The stakes are `high` when
+ * any of them is.
  */
 export function statedEmphasis(
   box: StepMeaning,
   merged: readonly StepMeaning[],
 ): Pick<StepMeaning, "focus" | "stakes"> {
   const all = [box, ...merged];
+  const stronger = (best: Sourced<PipeFocus>, next: Sourced<PipeFocus>) => {
+    const by = FOCUS_STRENGTH[next.value] - FOCUS_STRENGTH[best.value];
+    return by > 0 || (by === 0 && next.source.from === "hint" && best.source.from !== "hint");
+  };
   const focus = all
     .map((step) => step.focus)
-    .filter((sourced) => sourced.source.from === "hint")
-    .reduce<Sourced<PipeFocus> | null>(
-      (best, sourced) =>
-        best && FOCUS_STRENGTH[best.value] >= FOCUS_STRENGTH[sourced.value] ? best : sourced,
-      null,
-    );
-  const stakes = all
-    .map((step) => step.stakes)
-    .find((sourced) => sourced.source.from === "hint" && sourced.value === "high");
-  return { focus: focus ?? box.focus, stakes: stakes ?? box.stakes };
+    .reduce((best, next) => (stronger(best, next) ? next : best));
+  const stakes = all.map((step) => step.stakes).find((sourced) => sourced.value === "high");
+  return { focus, stakes: stakes ?? box.stakes };
 }
 
 /**
@@ -656,13 +655,16 @@ export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMea
 
 /**
  * Whether a step is drawn as plumbing, a dot on the arrow: a support step
- * that asks for no emphasis. A step whose focus is `key` or whose stakes are
- * `high` keeps its card, the only place those marks are drawn.
+ * that asks for no emphasis and produces no file. A step whose focus is `key`
+ * or whose stakes are `high`, or one that shows the file it produces (a
+ * layout step, or a writer drawn with the one it absorbed), keeps its card,
+ * the only place those marks and the file's badge are drawn.
  */
 export function isPlumbing(step: StepMeaning): boolean {
   return (
     step.stage.value === "support" &&
     !step.isGroup &&
+    step.fileOut === null &&
     step.focus.value !== "key" &&
     step.stakes.value !== "high"
   );

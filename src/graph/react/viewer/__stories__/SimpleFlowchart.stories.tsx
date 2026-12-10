@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { GRAPH_STYLE, type GraphSpec } from "@graph/types";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
@@ -214,5 +214,92 @@ export const EmphasisAndFormats: Story = {
     const stamp = await canvas.findByText("Stamp the contract");
     await expect(stamp.closest(".simple-step")).toHaveClass("simple-step--stakes");
     await expect(stamp.closest(".simple-dot")).toBeNull();
+  },
+};
+
+/**
+ * A batch of several steps the method states high stakes for. Pattern: the
+ * flag stays on the batch whether it is folded into one card or opened into
+ * its frame.
+ */
+const HIGH_STAKES_BATCH = buildStaticGraphSpecFromToml(`
+domain = "review"
+main_pipe = "review_pages"
+[pipe.review_pages]
+type = "PipeSequence"
+description = "Reviews every page"
+inputs = { pages = "Text[]" }
+output = "Text"
+steps = [{ pipe = "every_page", result = "readings" }, { pipe = "sum_up", result = "summary" }]
+[pipe.every_page]
+type = "PipeBatch"
+description = "Reads the pages"
+action = "Read every page"
+hints = { stakes = "high" }
+inputs = { pages = "Text[]" }
+output = "Text[]"
+branch_pipe_code = "page_steps"
+input_list_name = "pages"
+input_item_name = "page"
+[pipe.page_steps]
+type = "PipeSequence"
+description = "Reads and checks a page"
+inputs = { page = "Text" }
+output = "Text"
+steps = [{ pipe = "read_page", result = "read" }, { pipe = "check_page", result = "checked" }]
+[pipe.read_page]
+type = "PipeLLM"
+description = "Reads a page"
+action = "Read the page"
+inputs = { page = "Text" }
+output = "Text"
+prompt = "@page"
+[pipe.check_page]
+type = "PipeLLM"
+description = "Checks a page"
+action = "Check the page"
+inputs = { read = "Text" }
+output = "Text"
+prompt = "@read"
+[pipe.sum_up]
+type = "PipeLLM"
+description = "Sums up"
+action = "Sum up the readings"
+inputs = { readings = "Text[]" }
+output = "Text"
+prompt = "@readings"
+`).spec;
+
+export const HighStakesBatch: Story = {
+  args: { ...BASE_ARGS, graph: graphOf(HIGH_STAKES_BATCH) },
+  play: async ({ canvasElement }) => {
+    await playDrawn({ canvasElement });
+    const canvas = within(canvasElement);
+    /** The batch's box, as a card or as a frame, once its flag is drawn there. */
+    const flaggedBox = async (kind: ".simple-step" | ".simple-frame") => {
+      let box: HTMLElement | null = null;
+      await waitFor(() => {
+        box = canvas.getByText("Read every page").closest<HTMLElement>(kind);
+        if (!box) throw new Error(`the batch is not drawn as ${kind}`);
+      });
+      const found = box as unknown as HTMLElement;
+      const flag =
+        kind === ".simple-frame"
+          ? found.querySelector(".simple-frame-header .simple-stakes")
+          : found.querySelector(".simple-stakes");
+      await expect(flag).not.toBeNull();
+      return found;
+    };
+    const fold = async (frame: HTMLElement) => {
+      await userEvent.click(within(frame).getByLabelText("Fold into one step"));
+      return flaggedBox(".simple-step");
+    };
+    const open = async (card: HTMLElement) => {
+      await userEvent.click(within(card).getByRole("button", { name: /steps inside/ }));
+      return flaggedBox(".simple-frame");
+    };
+    // Its interest opens it at first; folded and opened again, it keeps its flag.
+    const frame = await flaggedBox(".simple-frame");
+    await open(await fold(frame));
   },
 };
