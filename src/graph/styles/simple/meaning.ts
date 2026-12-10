@@ -31,7 +31,11 @@ import { BINDING_STEP_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
-import { isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
+import {
+  isFileValuedOutput,
+  methodOwnWording,
+  registryConceptLookup,
+} from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
@@ -497,19 +501,21 @@ export function firstSentence(text: string): string {
 
 /**
  * A step's title: its `action`, the task it does in the imperative, else its
- * `activity`, else the first sentence of its description, else its code in
- * words (MTHDS, "What a Step Does"). None is rewritten: a title is the
- * author's words, never a verb form guessed from another, which would work on
- * English progressives alone.
+ * `activity`, by the method view's one wording rule (`methodOwnWording`, which
+ * the frames, the decisions and the detail panel read too), else the first
+ * sentence of its description, else its code in words (MTHDS, "What a Step
+ * Does"). None is rewritten: a title is the author's words, never a verb form
+ * guessed from another, which would work on English progressives alone.
  */
 export function stepTitle(
   node: GraphSpecNode,
   pipe: PipeBlueprintUnion | null,
 ): { text: string; source: TitleSource } {
-  const action = pipe?.action ?? node.action;
-  if (action && action.trim() !== "") return { text: action.trim(), source: "action" };
-  const activity = pipe?.activity ?? node.activity;
-  if (activity && activity.trim() !== "") return { text: activity.trim(), source: "activity" };
+  const own = methodOwnWording({
+    action: pipe?.action ?? node.action,
+    activity: pipe?.activity ?? node.activity,
+  });
+  if (own) return { text: own.title, source: own.source as "action" | "activity" };
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
     return { text: firstSentence(description.trim()).replace(/[.]$/, ""), source: "description" };
@@ -597,6 +603,69 @@ function guessFocus(stage: PipeStage | null): Sourced<PipeFocus> {
   if (stage === "support") return guessed("minor", "a support step");
   if (stage === "judgment") return guessed("key", "a judgment step");
   return guessed("standard", "the default");
+}
+
+// ─── Merged boxes ────────────────────────────────────────────────────────────
+
+/** How strongly a focus asks for the eye, for choosing among the words several steps state. */
+const FOCUS_STRENGTH: Record<PipeFocus, number> = { minor: 0, standard: 1, key: 2 };
+
+/**
+ * The focus and stakes of a box that stands for several steps (a writer drawn
+ * with the layout step it folds in, a group folded into one such pair): of the
+ * words the box and the steps it stands for state, the strongest, so a step's
+ * stated `focus = "key"` or `stakes = "high"` is never lost in the merge; the
+ * box's own guess where none states one.
+ */
+export function statedEmphasis(
+  box: StepMeaning,
+  merged: readonly StepMeaning[],
+): Pick<StepMeaning, "focus" | "stakes"> {
+  const all = [box, ...merged];
+  const focus = all
+    .map((step) => step.focus)
+    .filter((sourced) => sourced.source.from === "hint")
+    .reduce<Sourced<PipeFocus> | null>(
+      (best, sourced) =>
+        best && FOCUS_STRENGTH[best.value] >= FOCUS_STRENGTH[sourced.value] ? best : sourced,
+      null,
+    );
+  const stakes = all
+    .map((step) => step.stakes)
+    .find((sourced) => sourced.source.from === "hint" && sourced.value === "high");
+  return { focus: focus ?? box.focus, stakes: stakes ?? box.stakes };
+}
+
+/**
+ * The step a batch is drawn as, one card standing for the whole batch: the
+ * branch's meaning, with each step key the batch's own hint states put in its
+ * place, so the batch's stated words lead and the branch's fill in where it
+ * states none (`speakingStep` in `simpleMarks.ts`).
+ */
+export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMeaning {
+  const stated = <T>(own: Sourced<T>, fallback: Sourced<T>): Sourced<T> =>
+    own.source.from === "hint" ? own : fallback;
+  return {
+    ...branch,
+    stage: stated(batch.stage, branch.stage),
+    task: stated(batch.task, branch.task),
+    focus: stated(batch.focus, branch.focus),
+    stakes: stated(batch.stakes, branch.stakes),
+  };
+}
+
+/**
+ * Whether a step is drawn as plumbing, a dot on the arrow: a support step
+ * that asks for no emphasis. A step whose focus is `key` or whose stakes are
+ * `high` keeps its card, the only place those marks are drawn.
+ */
+export function isPlumbing(step: StepMeaning): boolean {
+  return (
+    step.stage.value === "support" &&
+    !step.isGroup &&
+    step.focus.value !== "key" &&
+    step.stakes.value !== "high"
+  );
 }
 
 // ─── The model ───────────────────────────────────────────────────────────────
@@ -979,6 +1048,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     step.callsModel = writer.callsModel;
     if (step.task.source.from !== "hint") step.task = writer.task;
     if (step.stage.source.from !== "hint") step.stage = layout.stage;
+    Object.assign(step, statedEmphasis(step, [writer, layout]));
   }
 
   // ── A folded group looks like what it holds ──
@@ -1204,7 +1274,7 @@ function scoreGroup(
   if (inside.some((step) => step.focus.value === "key" && step.focus.source.from === "hint")) {
     add(2, "holds a key step");
   }
-  if (operators.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
+  if (inside.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
   if (operators.some((step) => step.fileOut)) add(1, "produces a file");
   if (group.onThread) add(1, "on the subject's thread");
   if (operators.length > 0 && operators.every((step) => step.focus.value === "minor")) {

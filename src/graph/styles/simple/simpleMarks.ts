@@ -26,7 +26,14 @@ import type {
 } from "./meaning";
 import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./vocabularies";
 import { hasIntentIcon } from "./vocabularies";
-import { authorSpellings, ownEntry, spellAsAuthor } from "./meaning";
+import {
+  authorSpellings,
+  isPlumbing,
+  ownEntry,
+  spellAsAuthor,
+  statedEmphasis,
+  withBatchHints,
+} from "./meaning";
 import type { MetricFact } from "./meaning";
 import { humanizeName, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
@@ -120,7 +127,8 @@ function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): SimpleStepM
     footSplit: false,
     thinksInside: step.isGroup && step.thinksInside,
     fileOut: step.fileOut,
-    dot: step.stage.value === "support" && !step.isGroup,
+    // Plumbing shrinks to a dot, unless the method asks for emphasis on it.
+    dot: isPlumbing(step),
   };
 }
 
@@ -154,8 +162,9 @@ export function fieldWords(field: string): string {
  * The meaning a drawn step box speaks with. A batch drawn as one step, folded
  * or as the single step of its branch marked "for each", is worded by the
  * batch's own `action` or `activity` when the author wrote one, which words
- * the whole batch, and otherwise by the inner step's words;
- * the other marks are the inner step's.
+ * the whole batch, and otherwise by the inner step's words; its stage, task,
+ * focus and stakes are the batch's where the batch's hints state them and the
+ * inner step's elsewhere (`withBatchHints`), and its other marks the inner step's.
  */
 function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
   const step = meaning.steps[id];
@@ -165,15 +174,18 @@ function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): Step
       (edge) => edge.kind === "contains" && edge.target === id,
     )?.source;
     const batch = parent ? meaning.steps[parent] : undefined;
-    return batch?.pipeType === "PipeBatch" &&
-      (batch.title.source === "action" || batch.title.source === "activity")
-      ? { ...step, title: batch.title }
-      : step;
+    if (batch?.pipeType !== "PipeBatch") return step;
+    const hinted = withBatchHints(step, batch);
+    return batch.title.source === "action" || batch.title.source === "activity"
+      ? { ...hinted, title: batch.title }
+      : hinted;
   }
   const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
   const inner = branch ? meaning.steps[branch] : undefined;
   // A batch with no activity already carries its branch's title (`buildMethodMeaning`).
-  return inner && !inner.isGroup ? { ...inner, nodeId: id, title: step.title } : step;
+  return inner && !inner.isGroup
+    ? { ...withBatchHints(inner, step), nodeId: id, title: step.title }
+    : step;
 }
 
 /**
@@ -199,12 +211,38 @@ export function applySimpleMarks(args: {
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
 
+  // A layout step that only lays out what the step before it wrote is drawn
+  // as part of that step, which shows the file (`laidOutBy` in the meaning
+  // model), and which keeps what the layout step states (`statedEmphasis`).
+  const drawnIds = new Set(args.nodes.map((node) => node.id));
+  const absorbed = new Map<string, string>();
+  const absorbedInto = new Map<string, StepMeaning[]>();
+  for (const node of args.nodes) {
+    const writer = node.type === NODE_TYPE_SIMPLE_STEP ? meaning.steps[node.id]?.laysOut : null;
+    // Only when every arrow into the layout step comes from its writer, and
+    // not when the pair is a group's whole content: that group, folded, is the
+    // merged step, and opened, it shows the two.
+    const fed = args.edges.filter((edge) => edge.target === node.id);
+    const inPairGroup = meaning.steps[node.id]?.pairGroup != null;
+    if (
+      writer &&
+      !inPairGroup &&
+      drawnIds.has(writer) &&
+      fed.every((edge) => edge.source === writer)
+    ) {
+      absorbed.set(node.id, writer);
+      absorbedInto.set(writer, [...(absorbedInto.get(writer) ?? []), meaning.steps[node.id]]);
+    }
+  }
+
   const nodes = args.nodes.map((node): GraphNode => {
     const data = { ...node.data };
     const simple = data.simple;
     if (node.type === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
-      const step = speakingStep(meaning, graphspec, node.id);
-      if (!step) return node;
+      const speaking = speakingStep(meaning, graphspec, node.id);
+      if (!speaking) return node;
+      const merged = absorbedInto.get(node.id);
+      const step = merged ? { ...speaking, ...statedEmphasis(speaking, merged) } : speaking;
       // A dot is plumbing only: a step that failed, repeats or holds steps keeps its card,
       // since the card is what carries the status, the "for each" and the open button.
       const plumbing =
@@ -289,27 +327,6 @@ export function applySimpleMarks(args: {
     }
     return node;
   });
-
-  // A layout step that only lays out what the step before it wrote is drawn
-  // as part of that step, which shows the file (`laidOutBy` in the meaning model).
-  const drawnIds = new Set(nodes.map((node) => node.id));
-  const absorbed = new Map<string, string>();
-  for (const node of nodes) {
-    const writer = node.type === NODE_TYPE_SIMPLE_STEP ? meaning.steps[node.id]?.laysOut : null;
-    // Only when every arrow into the layout step comes from its writer, and
-    // not when the pair is a group's whole content: that group, folded, is the
-    // merged step, and opened, it shows the two.
-    const fed = args.edges.filter((edge) => edge.target === node.id);
-    const inPairGroup = meaning.steps[node.id]?.pairGroup != null;
-    if (
-      writer &&
-      !inPairGroup &&
-      drawnIds.has(writer) &&
-      fed.every((edge) => edge.source === writer)
-    ) {
-      absorbed.set(node.id, writer);
-    }
-  }
 
   const decisionIds = new Set(
     nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),

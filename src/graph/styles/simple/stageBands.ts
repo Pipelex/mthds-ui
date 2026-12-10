@@ -56,16 +56,21 @@ function boxOf(node: GraphNode): Box | null {
   return { x: node.position.x, y: node.position.y, width, height };
 }
 
-/** A drawn step's stage, and how much it counts in its row: a step on the subject's thread counts double. */
+/**
+ * A drawn step's or decision's stage, and how much it counts in its row: one
+ * on the subject's thread counts double. Support labels no band, whether a
+ * step or a decision states it: the bands only move forward along the arc,
+ * so a Support band would relabel every band after it.
+ */
 function stageOf(node: GraphNode): { stage: PipeStage; weight: number } | null {
   const marks = marksOf(node.data);
   const stage =
-    marks?.kind === "step" && !marks.dot && marks.stage !== "support"
+    marks?.kind === "step" && !marks.dot
       ? marks.stage
       : marks?.kind === "decision"
         ? marks.stage
         : null;
-  if (!stage || !marks) return null;
+  if (!stage || stage === "support" || !marks) return null;
   return { stage, weight: marks.onThread ? 2 : 1 };
 }
 

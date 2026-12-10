@@ -15,11 +15,12 @@ import {
   type StepMeaning,
 } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
+import { methodStepWording } from "@graph/styles/methodWords";
 import { reviewSpec } from "@graph/react/viewer/__stories__/styleReviewFixtures";
 import { DRY_CLAIM_TRIAGE } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_36";
 
 // The simple style's meaning model,
-// rule by rule on small specs, then each of the five meaning methods against what the
+// rule by rule on small specs, then each of the meaning methods against what the
 // campaign design says it stresses.
 
 const ROOT = join(__dirname, "../../../../data/pipelines");
@@ -533,6 +534,84 @@ prompt = "@pages @annex $scan $photo"
   });
 });
 
+describe("round 1 of the pipe hints' review", () => {
+  it("counts a nested group's stated high stakes toward its parent's interest", () => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { brief = "Text" }
+output = "Text"
+steps = [{ pipe = "outer", result = "done" }, { pipe = "after", result = "out" }]
+[pipe.outer]
+type = "PipeSequence"
+description = "Outer"
+inputs = { brief = "Text" }
+output = "Text"
+steps = [{ pipe = "inner", result = "done" }]
+[pipe.inner]
+type = "PipeSequence"
+description = "Inner"
+hints = { stakes = "high" }
+inputs = { brief = "Text" }
+output = "Text"
+steps = [{ pipe = "a", result = "done" }]
+[pipe.a]
+type = "PipeLLM"
+description = "A"
+inputs = { brief = "Text" }
+output = "Text"
+prompt = "@brief"
+[pipe.after]
+type = "PipeLLM"
+description = "After"
+inputs = { done = "Text" }
+output = "Text"
+prompt = "@done"
+`),
+    );
+    expect(groupOf(meaning, "outer").reasons).toContain("+1 holds a high-stakes step");
+  });
+
+  it("titles a step by the method view's one wording rule", () => {
+    const spec = specOf(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+output = "Text"
+steps = [{ pipe = "a", result = "x" }, { pipe = "b", result = "y" }]
+[pipe.a]
+type = "PipeLLM"
+description = "Reads"
+action = "read   the NDA."
+output = "Text"
+prompt = "x"
+[pipe.b]
+type = "PipeLLM"
+description = "Decides"
+activity = "deciding whether to sign."
+inputs = { x = "Text" }
+output = "Text"
+prompt = "@x"
+`);
+    const meaning = buildMethodMeaning(spec);
+    for (const code of ["a", "b"]) {
+      const pipe = step(meaning, code).pipe;
+      expect(step(meaning, code).title.text).toBe(methodStepWording(pipe, code).title);
+    }
+    expect(step(meaning, "a").title).toEqual({ text: "Read the NDA", source: "action" });
+    expect(step(meaning, "b").title).toEqual({
+      text: "Deciding whether to sign",
+      source: "activity",
+    });
+  });
+});
+
 describe("review regressions", () => {
   it("keeps off the thread a result a sub-method makes from context alone", () => {
     const meaning = buildMethodMeaning(
@@ -734,7 +813,7 @@ prompt = "Decline @assessment"
   });
 });
 
-describe("the five meaning methods", () => {
+describe("the meaning methods", () => {
   it("claim_triage: the verdict is assess_coverage's, and the decision opens", () => {
     const meaning = methodMeaning("claim_triage");
     expect(step(meaning, "assess_coverage").verdict?.field).toBe("decision");
