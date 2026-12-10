@@ -341,6 +341,10 @@
       {
         "concept_ref": "nda_redline.Nda",
         "description": "The non-disclosure agreement the counterparty sent",
+        "file_formats": [
+          "docx",
+          "pdf"
+        ],
         "gating": true,
         "kind": "document",
         "name": "nda",
@@ -357,6 +361,10 @@
       {
         "concept_ref": "nda_redline.Playbook",
         "description": "The legal team's playbook: the positions the company takes on each kind of clause",
+        "file_formats": [
+          "pdf",
+          "docx"
+        ],
         "gating": true,
         "kind": "document",
         "name": "playbook",
@@ -373,6 +381,10 @@
       {
         "concept_ref": "nda_redline.Nda",
         "description": "The non-disclosure agreement the counterparty sent",
+        "file_formats": [
+          "docx",
+          "pdf"
+        ],
         "gating": true,
         "hints": {
           "role": "subject"
@@ -428,6 +440,10 @@
       {
         "concept_ref": "nda_redline.Playbook",
         "description": "The legal team's playbook: the positions the company takes on each kind of clause",
+        "file_formats": [
+          "pdf",
+          "docx"
+        ],
         "gating": true,
         "hints": {
           "role": "reference"

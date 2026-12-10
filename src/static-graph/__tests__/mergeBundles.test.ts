@@ -183,6 +183,45 @@ prompt = "Go"
     expect(merged.diagnostics).toEqual([]);
   });
 
+  it("gives an implementation's unlisted slot its signature's formats, in either order", () => {
+    const header = `
+domain = "d"
+[concept.Contract]
+description = "A contract"
+refines = "Document"
+file_formats = ["pdf", "docx", "txt"]
+[pipe.p]
+description = "Contract only"
+output = "Text"
+[pipe.p.inputs]
+contract = { concept = "Contract", file_formats = ["pdf", "docx"] }
+annex = { concept = "Contract", file_formats = ["pdf", "docx"] }
+`;
+    const concrete = `
+domain = "d"
+[pipe.p]
+type = "PipeLLM"
+description = "The implementation"
+output = "Text"
+prompt = "Go"
+[pipe.p.inputs]
+contract = "Contract"
+annex = { concept = "Contract", file_formats = ["pdf"] }
+`;
+    for (const files of [
+      [header, concrete],
+      [concrete, header],
+    ]) {
+      const merged = mergeBundles(files.map(parsed));
+      const pipe = merged.domains.d.pipes.p;
+      expect(pipe.type).toBe("PipeLLM");
+      // Unlisted: the signature's list, not the concept's wider one.
+      expect(pipe.inputs.contract.file_formats).toEqual(["pdf", "docx"]);
+      // Listed: the implementation's narrower list stands.
+      expect(pipe.inputs.annex.file_formats).toEqual(["pdf"]);
+    }
+  });
+
   it("still reports two signatures for the same code as a duplicate", () => {
     const signature = `
 domain = "d"
@@ -342,6 +381,41 @@ ${field} = { type = "number", description = "The value", unit = "${unit}" }
     expect(fee.json_schema?.properties).not.toBe(baseSchema?.properties);
     expect(refinement.concepts).toEqual(before);
     expect(refinement.concepts.Fee.json_schema).toBeUndefined();
+  });
+
+  it("resolves file formats along refines, the nearer list winning whole, and a field's from the concept it holds", () => {
+    const merged = mergeBundles([
+      parsed(`
+domain = "d"
+[concept.Report]
+description = "A report"
+refines = "Document"
+file_formats = ["pdf", "docx"]
+[concept.Annual]
+description = "An annual report"
+refines = "Report"
+[concept.Brief]
+description = "A brief"
+refines = "Report"
+file_formats = ["pdf"]
+[concept.Pack]
+description = "A pack"
+[concept.Pack.structure]
+report = { type = "concept", concept_ref = "Annual", description = "The report" }
+cover = { type = "concept", concept_ref = "Report", description = "The cover", file_formats = ["docx"] }
+note = { type = "text", description = "A note" }
+`),
+    ]);
+    const concepts = merged.domains.d.concepts;
+    expect(concepts.Annual.file_formats).toEqual(["pdf", "docx"]);
+    expect(concepts.Brief.file_formats).toEqual(["pdf"]);
+    expect(concepts.Pack).not.toHaveProperty("file_formats");
+    expect(concepts.Pack.fields).toEqual({
+      report: { file_formats: ["pdf", "docx"] },
+      cover: { file_formats: ["docx"] },
+    });
+    // Each concept holds its own copy of what it inherits.
+    expect(concepts.Annual.file_formats).not.toBe(concepts.Report.file_formats);
   });
 
   it("leaves a refinement of a native, or of an unknown base, with no schema", () => {

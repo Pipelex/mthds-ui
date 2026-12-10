@@ -3486,6 +3486,7 @@ export const INPUT_FORM_CANDIDATE_SHORTLIST = {
       {
         concept_ref: "candidate_shortlist.JobDescription",
         description: "The job description the hiring team published",
+        file_formats: ["pdf", "docx"],
         gating: true,
         kind: "document",
         name: "job_description",
@@ -3700,6 +3701,7 @@ export const INPUT_FORM_CANDIDATE_SHORTLIST = {
         item: {
           concept_ref: "candidate_shortlist.CandidateCV",
           description: "The CV a candidate sent for the job",
+          file_formats: ["pdf", "docx"],
           hints: {
             role: "subject",
           },
@@ -3716,6 +3718,7 @@ export const INPUT_FORM_CANDIDATE_SHORTLIST = {
       {
         concept_ref: "candidate_shortlist.JobDescription",
         description: "The job description the hiring team published",
+        file_formats: ["pdf", "docx"],
         gating: true,
         hints: {
           role: "reference",
@@ -3825,6 +3828,7 @@ export const OUTPUT_FORM_CANDIDATE_SHORTLIST = {
     field: {
       concept_ref: "candidate_shortlist.ShortlistSheet",
       description: "The shortlist as a spreadsheet the hiring team can sort and annotate",
+      file_formats: ["xlsx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],
@@ -4374,6 +4378,7 @@ export const OUTPUT_FORM_CANDIDATE_SHORTLIST = {
     field: {
       concept_ref: "candidate_shortlist.ShortlistSheet",
       description: "The shortlist as a spreadsheet the hiring team can sort and annotate",
+      file_formats: ["xlsx"],
       kind: "document",
       name: "output",
       refines: ["native.Document"],

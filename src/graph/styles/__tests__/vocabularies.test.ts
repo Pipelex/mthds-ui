@@ -2,9 +2,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import {
+  FILE_FORMATS as STANDARD_FILE_FORMATS,
+  FOCUS_WORDS as STANDARD_FOCUSES,
   INTENT_WORDS as STANDARD_INTENTS,
   PART_WORDS as STANDARD_PARTS,
   ROLE_WORDS as STANDARD_ROLES,
+  STAGE_WORDS as STANDARD_STAGES,
+  STAKES_WORDS as STANDARD_STAKES,
+  TASK_WORDS as STANDARD_TASKS,
 } from "mthds/protocol";
 import { describe, expect, it } from "vitest";
 
@@ -13,6 +18,10 @@ import {
   FILE_FORMATS,
   INTENT_WORDS,
   PART_WORDS,
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
   ROLE_WORDS,
   TONE_WORDS,
   inVocabulary,
@@ -49,6 +58,17 @@ describe("the standard's words the simple style restates", () => {
     expect([...ROLE_WORDS].sort()).toEqual([...STANDARD_ROLES].sort());
     expect([...INTENT_WORDS].sort()).toEqual([...STANDARD_INTENTS].sort());
     expect([...PART_WORDS].sort()).toEqual([...STANDARD_PARTS].sort());
+  });
+
+  it("names the standard's step words, in the standard's order", () => {
+    expect(PIPE_STAGES).toEqual(STANDARD_STAGES);
+    expect(PIPE_TASKS).toEqual(STANDARD_TASKS);
+    expect(PIPE_FOCUSES).toEqual(STANDARD_FOCUSES);
+    expect(PIPE_STAKES).toEqual(STANDARD_STAKES);
+  });
+
+  it("names the standard's file format tokens", () => {
+    expect([...FILE_FORMATS].sort()).toEqual([...STANDARD_FILE_FORMATS].sort());
   });
 });
 

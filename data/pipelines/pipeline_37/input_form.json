@@ -462,6 +462,10 @@
       {
         "concept_ref": "candidate_shortlist.JobDescription",
         "description": "The job description the hiring team published",
+        "file_formats": [
+          "pdf",
+          "docx"
+        ],
         "gating": true,
         "kind": "document",
         "name": "job_description",
@@ -690,6 +694,10 @@
         "item": {
           "concept_ref": "candidate_shortlist.CandidateCV",
           "description": "The CV a candidate sent for the job",
+          "file_formats": [
+            "pdf",
+            "docx"
+          ],
           "hints": {
             "role": "subject"
           },
@@ -710,6 +718,10 @@
       {
         "concept_ref": "candidate_shortlist.JobDescription",
         "description": "The job description the hiring team published",
+        "file_formats": [
+          "pdf",
+          "docx"
+        ],
         "gating": true,
         "hints": {
           "role": "reference"

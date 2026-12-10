@@ -74,11 +74,11 @@ import {
   isGenericConcept,
 } from "@graph/styles/humanize";
 import {
-  activityTitle,
   conditionBranches,
+  methodOwnWording,
+  methodStepWording,
   outcomeArrowLabel,
   outcomeKeysFromTag,
-  stepWording,
   type OutcomeKey,
 } from "@graph/styles/methodWords";
 import { estimateWrap, textWidthPx, type WrapEstimate } from "@graph/styles/textMetrics";
@@ -1016,9 +1016,9 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
   }
 
   /**
-   * What a step box says: its `activity`, else its description. A batch is
-   * worded by its own `activity` when it states one, which words the whole
-   * batch (MTHDS, "What a Run Shows"): on its folded step, and on the one step
+   * What a step box says: its `action`, else its `activity`, else its
+   * description (MTHDS, "What a Step Does"). A batch is worded by its own
+   * words when it states them, which word the whole batch: on its folded step, and on the one step
    * of its branch it is drawn as; without one, either reads as its branch. The
    * marks pass words the box again from the meaning model by the same rule
    * (`speakingStep` in `simple/simpleMarks.ts`), so the two agree. A
@@ -1031,14 +1031,14 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
       return humanizeIdentifier(spec.pipe_code?.split(".").pop() ?? "");
     }
     const markingBatch = markedSteps[spec.id] ? specById.get(markedSteps[spec.id]) : undefined;
-    const batchWords = activityTitle(markingBatch);
+    const batchWords = methodOwnWording(markingBatch)?.title;
     if (batchWords) return batchWords;
     let source = spec;
-    if (folded && spec.pipe_type === "PipeBatch" && !activityTitle(spec)) {
+    if (folded && spec.pipe_type === "PipeBatch" && !methodOwnWording(spec)) {
       const branch = specById.get(rawAnalysis.containmentTree[spec.id]?.[0] ?? "");
       if (branch) source = branch;
     }
-    return stepWording(source, source.pipe_code ?? "").title;
+    return methodStepWording(source, source.pipe_code ?? "").title;
   }
 
   const stepById = new Map(drawnSteps.map((card) => [card.id, card]));
@@ -1088,7 +1088,7 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
       continue;
     }
     if (decisionSet.has(spec.id)) {
-      const title = stepWording(spec, spec.pipe_code ?? "").title;
+      const title = methodStepWording(spec, spec.pipe_code ?? "").title;
       simpleNodes.push({
         id: spec.id,
         type: NODE_TYPE_SIMPLE_DECISION,
@@ -1145,7 +1145,7 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
     const spec = specById.get(frameId);
     if (!spec) continue;
     // A batch that words itself is titled so; else its frame says "for each".
-    const title = activityTitle(spec) ?? forEachLabel(itemName(frameId) || "item");
+    const title = methodOwnWording(spec)?.title ?? forEachLabel(itemName(frameId) || "item");
     simpleNodes.push({
       id: frameId,
       type: NODE_TYPE_SIMPLE_FRAME,

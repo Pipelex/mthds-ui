@@ -1455,12 +1455,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     {
       "id": "edge_6",
       "source": "GID:node_10",
-      "target": "stuff_d12",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_7",
       "source": "GID:node_11",
-      "target": "stuff_d10",
+      "target": "stuff_d12",
     },
     {
       "id": "edge_8",
@@ -1529,7 +1529,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     },
     {
       "id": "edge_21",
-      "source": "stuff_d16",
+      "source": "stuff_d15",
       "target": "GID:node_10",
     },
     {
@@ -1544,7 +1544,7 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     },
     {
       "id": "edge_24",
-      "source": "stuff_d15",
+      "source": "stuff_d16",
       "target": "GID:node_11",
     },
     {
@@ -1716,12 +1716,12 @@ exports[`snapshot regression — DRY catalog > DRY DRY_CANDIDATE_SHORTLIST match
     },
     {
       "id": "GID:node_10",
-      "parentId": "GID:node_5",
+      "parentId": "GID:node_4",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_11",
-      "parentId": "GID:node_4",
+      "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {
@@ -8482,12 +8482,12 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     {
       "id": "edge_6",
       "source": "GID:node_10",
-      "target": "stuff_d12",
+      "target": "stuff_d10",
     },
     {
       "id": "edge_7",
       "source": "GID:node_11",
-      "target": "stuff_d10",
+      "target": "stuff_d12",
     },
     {
       "id": "edge_8",
@@ -8556,7 +8556,7 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     },
     {
       "id": "edge_21",
-      "source": "stuff_d16",
+      "source": "stuff_d15",
       "target": "GID:node_10",
     },
     {
@@ -8571,7 +8571,7 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     },
     {
       "id": "edge_24",
-      "source": "stuff_d15",
+      "source": "stuff_d16",
       "target": "GID:node_11",
     },
     {
@@ -8743,12 +8743,12 @@ exports[`snapshot regression — LIVE catalog > LIVE LIVE_CANDIDATE_SHORTLIST ma
     },
     {
       "id": "GID:node_10",
-      "parentId": "GID:node_5",
+      "parentId": "GID:node_4",
       "type": "pipeCard",
     },
     {
       "id": "GID:node_11",
-      "parentId": "GID:node_4",
+      "parentId": "GID:node_5",
       "type": "pipeCard",
     },
     {

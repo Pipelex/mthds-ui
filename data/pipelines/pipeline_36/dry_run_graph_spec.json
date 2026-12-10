@@ -1,6 +1,6 @@
 {
-  "graph_id": "2c8f36f7-6a50-4520-b45b-5199a2674351",
-  "created_at": "2026-12-09T21:15:32.554806Z",
+  "graph_id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8",
+  "created_at": "2026-12-10T04:56:52.496041Z",
   "pipeline_ref": {
     "domain": "claim_triage",
     "main_pipe": "triage_claim",
@@ -8,30 +8,31 @@
   },
   "nodes": [
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
       "path": "claim_triage.triage_claim",
       "kind": "controller",
       "pipe_code": "triage_claim",
       "pipe_type": "PipeSequence",
       "description": "Reads the claim and its photos, checks them against the policy, decides, and answers",
       "activity": "Triaging the claim",
+      "action": "Triage the claim",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.554806Z",
-        "ended_at": "2026-12-09T21:15:32.604301Z",
-        "duration": 0.049495
+        "started_at": "2026-12-10T04:56:52.496041Z",
+        "ended_at": "2026-12-10T04:56:52.555198Z",
+        "duration": 0.059157
       },
       "io": {
         "inputs": [
           {
             "name": "claim_form",
             "concept": "ClaimForm",
-            "content_type": "IjMtIyqybbIBoCQdzCjZ",
+            "content_type": "cqQePhqDHDVkGtHtMLDd",
             "preview": null,
             "size": null,
-            "digest": "RFifr",
+            "digest": "Nm4NY",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -42,7 +43,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3dGJ6",
+            "digest": "akfyc",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -50,10 +51,10 @@
           {
             "name": "policy",
             "concept": "Policy",
-            "content_type": "WGyXZcCndNScopiRcWgl",
+            "content_type": "AkyyAWYqaEzCMCHppJIK",
             "preview": null,
             "size": null,
-            "digest": "VBckF",
+            "digest": "MxZM9",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -64,7 +65,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6ywWq",
+            "digest": "8Jykm",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -75,7 +76,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -86,7 +87,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -99,7 +100,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -142,30 +143,31 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_1",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_1",
       "path": "claim_triage.triage_claim/step_1",
       "kind": "operator",
       "pipe_code": "read_claim_form",
       "pipe_type": "PipeExtract",
       "description": "Reads the pages of the scanned claim form",
       "activity": "Reading the claim form",
+      "action": "Read the claim form",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.557017Z",
-        "ended_at": "2026-12-09T21:15:32.559376Z",
-        "duration": 0.002359
+        "started_at": "2026-12-10T04:56:52.498546Z",
+        "ended_at": "2026-12-10T04:56:52.500968Z",
+        "duration": 0.002422
       },
       "io": {
         "inputs": [
           {
             "name": "claim_form",
             "concept": "ClaimForm",
-            "content_type": "IjMtIyqybbIBoCQdzCjZ",
+            "content_type": "cqQePhqDHDVkGtHtMLDd",
             "preview": null,
             "size": null,
-            "digest": "RFifr",
+            "digest": "Nm4NY",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -178,7 +180,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "aP7bH",
+            "digest": "hMHdt",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -215,20 +217,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
       "path": "claim_triage.triage_claim/step_2",
       "kind": "operator",
       "pipe_code": "extract_claim_details",
       "pipe_type": "PipeLLM",
       "description": "Pulls what happened and what is claimed out of the form's pages",
       "activity": "Working out what is claimed",
+      "action": "Work out what is claimed",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.559705Z",
-        "ended_at": "2026-12-09T21:15:32.564407Z",
-        "duration": 0.004702
+        "started_at": "2026-12-10T04:56:52.501367Z",
+        "ended_at": "2026-12-10T04:56:52.506394Z",
+        "duration": 0.005027
       },
       "io": {
         "inputs": [
@@ -238,7 +241,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "aP7bH",
+            "digest": "hMHdt",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -251,7 +254,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -308,7 +311,7 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
       "path": "claim_triage.triage_claim/step_3",
       "kind": "controller",
       "pipe_code": "inspect_photo_batch",
@@ -319,9 +322,9 @@
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.564574Z",
-        "ended_at": "2026-12-09T21:15:32.573530Z",
-        "duration": 0.008956
+        "started_at": "2026-12-10T04:56:52.506604Z",
+        "ended_at": "2026-12-10T04:56:52.518112Z",
+        "duration": 0.011508
       },
       "io": {
         "inputs": [
@@ -331,7 +334,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "3dGJ6",
+            "digest": "akfyc",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -344,7 +347,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CVqpV",
+            "digest": "88wJD",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -388,30 +391,31 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_4",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_4",
       "path": "claim_triage.triage_claim/step_3/item_1",
       "kind": "operator",
       "pipe_code": "inspect_photo",
       "pipe_type": "PipeLLM",
       "description": "Looks at one photo of the damage and says what it shows and how bad it is",
       "activity": "Looking at a photo of the damage",
+      "action": "Look at a photo of the damage",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.565893Z",
-        "ended_at": "2026-12-09T21:15:32.572898Z",
-        "duration": 0.007005
+        "started_at": "2026-12-10T04:56:52.508134Z",
+        "ended_at": "2026-12-10T04:56:52.517405Z",
+        "duration": 0.009271
       },
       "io": {
         "inputs": [
           {
             "name": "photo",
             "concept": "DamagePhoto",
-            "content_type": "YkDljMEpvlMnNOtfYlRi",
+            "content_type": "UhHtWmeVLRUDbucBAhRI",
             "preview": null,
             "size": null,
-            "digest": "3dGJ6-branch-0",
+            "digest": "akfyc-branch-0",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -422,7 +426,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -435,7 +439,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7S82A-branch-0",
+            "digest": "RqT23-branch-0",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -487,35 +491,36 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Here is what the claimant says happened:\n\n<details.incident>\nAgoWIFoHLqtaxrKQjSUi\n</details.incident>\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__DamageObservation(StructuredContent):\n    \"\"\"What one photo shows of the damage\"\"\"\n    what_is_shown: str  # What the photo shows, in one sentence\n    severity: int  # How severe the damage looks, from 1 to 5\n    consistent: bool  # Whether the photo matches the incident the form describes\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Here is what the claimant says happened:\n\n<details.incident>\nkzotlXftPdFlHZpJcjxl\n</details.incident>\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__DamageObservation(StructuredContent):\n    \"\"\"What one photo shows of the damage\"\"\"\n    what_is_shown: str  # What the photo shows, in one sentence\n    severity: int  # How severe the damage looks, from 1 to 5\n    consistent: bool  # Whether the photo matches the incident the form describes\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_5",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_5",
       "path": "claim_triage.triage_claim/step_3/item_2",
       "kind": "operator",
       "pipe_code": "inspect_photo",
       "pipe_type": "PipeLLM",
       "description": "Looks at one photo of the damage and says what it shows and how bad it is",
       "activity": "Looking at a photo of the damage",
+      "action": "Look at a photo of the damage",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.569225Z",
-        "ended_at": "2026-12-09T21:15:32.573180Z",
-        "duration": 0.003955
+        "started_at": "2026-12-10T04:56:52.511813Z",
+        "ended_at": "2026-12-10T04:56:52.517740Z",
+        "duration": 0.005927
       },
       "io": {
         "inputs": [
           {
             "name": "photo",
             "concept": "DamagePhoto",
-            "content_type": "wAcevjBOTbVVwxohBrQc",
+            "content_type": "yFThfOECqBoBVWKWiEuD",
             "preview": null,
             "size": null,
-            "digest": "3dGJ6-branch-1",
+            "digest": "akfyc-branch-1",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -526,7 +531,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -539,7 +544,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "7S82A-branch-1",
+            "digest": "RqT23-branch-1",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -591,35 +596,36 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Here is what the claimant says happened:\n\n<details.incident>\nAgoWIFoHLqtaxrKQjSUi\n</details.incident>\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__DamageObservation(StructuredContent):\n    \"\"\"What one photo shows of the damage\"\"\"\n    what_is_shown: str  # What the photo shows, in one sentence\n    severity: int  # How severe the damage looks, from 1 to 5\n    consistent: bool  # Whether the photo matches the incident the form describes\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Here is what the claimant says happened:\n\n<details.incident>\nkzotlXftPdFlHZpJcjxl\n</details.incident>\n\nDescribe what this photo shows, rate the damage from 1 to 5, and say whether it matches the story:\n\n[Image 1]\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__DamageObservation(StructuredContent):\n    \"\"\"What one photo shows of the damage\"\"\"\n    what_is_shown: str  # What the photo shows, in one sentence\n    severity: int  # How severe the damage looks, from 1 to 5\n    consistent: bool  # Whether the photo matches the incident the form describes\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_6",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_6",
       "path": "claim_triage.triage_claim/step_4",
       "kind": "operator",
       "pipe_code": "read_policy",
       "pipe_type": "PipeExtract",
       "description": "Reads the pages of the policy",
       "activity": "Reading the policy",
+      "action": "Read the policy",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.573653Z",
-        "ended_at": "2026-12-09T21:15:32.575617Z",
-        "duration": 0.001964
+        "started_at": "2026-12-10T04:56:52.518242Z",
+        "ended_at": "2026-12-10T04:56:52.520397Z",
+        "duration": 0.002155
       },
       "io": {
         "inputs": [
           {
             "name": "policy",
             "concept": "Policy",
-            "content_type": "WGyXZcCndNScopiRcWgl",
+            "content_type": "AkyyAWYqaEzCMCHppJIK",
             "preview": null,
             "size": null,
-            "digest": "VBckF",
+            "digest": "MxZM9",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -632,7 +638,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "J4k6v",
+            "digest": "RJoaf",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -669,20 +675,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
       "path": "claim_triage.triage_claim/step_5",
       "kind": "operator",
       "pipe_code": "assess_coverage",
       "pipe_type": "PipeLLM",
       "description": "Checks the claim and the photos against the policy's clauses and decides what to do",
       "activity": "Checking the claim against the policy",
+      "action": "Check the claim against the policy",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.575999Z",
-        "ended_at": "2026-12-09T21:15:32.582515Z",
-        "duration": 0.006516
+        "started_at": "2026-12-10T04:56:52.520869Z",
+        "ended_at": "2026-12-10T04:56:52.526973Z",
+        "duration": 0.006104
       },
       "io": {
         "inputs": [
@@ -692,7 +699,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -703,7 +710,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "CVqpV",
+            "digest": "88wJD",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -714,7 +721,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "J4k6v",
+            "digest": "RJoaf",
             "data": null,
             "multiplicity": true,
             "extra": {}
@@ -725,7 +732,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "6ywWq",
+            "digest": "8Jykm",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -738,7 +745,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -790,25 +797,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Decide whether this claim is covered, how much the policy pays, and whether to approve it, send an adjuster, or deny it.\nCite the clauses you rely on.\n\nThe claim:\n<details>\n# claim_number: eNiYEaVTIAfFdcWtCfbF\n\n# incident: AgoWIFoHLqtaxrKQjSUi\n\n# incident_date\n\n## date: 2020-12-08\n\n## __class__: date\n\n## __module__: datetime\n\n# amount_claimed: 43575357.416866\n</details>\n\nWhat the photos show:\n<observations>\n\n • item #1:\n\n# what_is_shown: eZLrcrMnoMsQvceLOnIR\n\n# severity: 3\n\n# consistent: True\n\n • item #2:\n\n# what_is_shown: JVrCXlbdzySjfLgkMayO\n\n# severity: 4\n\n# consistent: False\n\n</observations>\n\nThe adjuster's notes: euWwFbEGKxmZjkWYAXkf\n\nThe policy:\n<policy_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</policy_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__CoverageAssessment(StructuredContent):\n    \"\"\"Whether the policy covers the claim, how much it pays, and why\"\"\"\n    headline: str  # The assessment in a few words\n    decision: Literal[\n        \"approve\",\n        \"investigate\",\n        \"deny\",\n    ]  # What to do with the claim\n    covered_amount: float  # The amount the policy covers, in euros\n    reasoning: str  # Why, in two sentences\n    clauses_cited: List[str] | None = None  # The policy clauses the assessment rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Decide whether this claim is covered, how much the policy pays, and whether to approve it, send an adjuster, or deny it.\nCite the clauses you rely on.\n\nThe claim:\n<details>\n# claim_number: UnAGwkyDMSIXCIjXDFZK\n\n# incident: kzotlXftPdFlHZpJcjxl\n\n# incident_date\n\n## date: 2021-01-27\n\n## __class__: date\n\n## __module__: datetime\n\n# amount_claimed: 29597585.6070107\n</details>\n\nWhat the photos show:\n<observations>\n\n • item #1:\n\n# what_is_shown: QxrcLFIUXPCOVyDWuctr\n\n# severity: 2\n\n# consistent: True\n\n • item #2:\n\n# what_is_shown: vrhSjckphOLlFcZUBpAm\n\n# severity: 3\n\n# consistent: True\n\n</observations>\n\nThe adjuster's notes: RITQFTQfiMoznecLGEfd\n\nThe policy:\n<policy_pages>\n\n • item #1:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #2:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #3:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n • item #4:\n\n# text_and_images\n\n## text: ### text: DRY RUN: OCR text\n\n## images: \n\n## raw_html: None\n\n# page_view: None\n\n</policy_pages>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__CoverageAssessment(StructuredContent):\n    \"\"\"Whether the policy covers the claim, how much it pays, and why\"\"\"\n    headline: str  # The assessment in a few words\n    decision: Literal[\n        \"approve\",\n        \"investigate\",\n        \"deny\",\n    ]  # What to do with the claim\n    covered_amount: float  # The amount the policy covers, in euros\n    reasoning: str  # Why, in two sentences\n    clauses_cited: List[str] | None = None  # The policy clauses the assessment rests on\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
       "path": "claim_triage.triage_claim/step_6",
       "kind": "controller",
       "pipe_code": "answer_claim",
       "pipe_type": "PipeCondition",
       "description": "Answers the claim the way the decision says",
       "activity": "Answering the claimant",
+      "action": "Answer the claimant",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.582734Z",
-        "ended_at": "2026-12-09T21:15:32.604055Z",
-        "duration": 0.021321
+        "started_at": "2026-12-10T04:56:52.527246Z",
+        "ended_at": "2026-12-10T04:56:52.554926Z",
+        "duration": 0.02768
       },
       "io": {
         "inputs": [
@@ -818,7 +826,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -829,7 +837,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -840,7 +848,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -851,7 +859,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -864,7 +872,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -908,20 +916,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_9",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_9",
       "path": "claim_triage.triage_claim/step_6/outcome_deny",
       "kind": "controller",
       "pipe_code": "decline_claim",
       "pipe_type": "PipeSequence",
       "description": "Writes the decline letter and lays it out as a PDF",
       "activity": "Declining the claim",
+      "action": "Decline the claim",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.584592Z",
-        "ended_at": "2026-12-09T21:15:32.590820Z",
-        "duration": 0.006228
+        "started_at": "2026-12-10T04:56:52.529601Z",
+        "ended_at": "2026-12-10T04:56:52.537473Z",
+        "duration": 0.007872
       },
       "io": {
         "inputs": [
@@ -931,7 +940,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -942,7 +951,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -953,7 +962,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -964,7 +973,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -977,7 +986,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1020,20 +1029,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_10",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_10",
       "path": "claim_triage.triage_claim/step_6/outcome_deny/step_1",
       "kind": "operator",
       "pipe_code": "write_decline_letter",
       "pipe_type": "PipeLLM",
       "description": "Writes the letter explaining, clause by clause, why the claim is declined",
       "activity": "Writing the decline letter",
+      "action": "Write the decline letter",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.585694Z",
-        "ended_at": "2026-12-09T21:15:32.589020Z",
-        "duration": 0.003326
+        "started_at": "2026-12-10T04:56:52.530929Z",
+        "ended_at": "2026-12-10T04:56:52.535181Z",
+        "duration": 0.004252
       },
       "io": {
         "inputs": [
@@ -1043,7 +1053,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1054,7 +1064,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1065,7 +1075,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1076,7 +1086,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1089,7 +1099,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "48T3U",
+            "digest": "d5ME7",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1141,25 +1151,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write, in WTeQZWBkjzUWlBeksDpx, a respectful letter to IjuJkqWkQlJdgmNKSzGx declining claim eNiYEaVTIAfFdcWtCfbF.\nExplain the clauses it falls under:\n\n<assessment>\n# headline: rBexyInWKsIBGFmWiXFZ\n\n# decision: investigate\n\n# covered_amount: 6799066.39256963\n\n# reasoning: gjsUiKpRlIITFVVGDXGJ\n\n# clauses_cited: - loJxatRKrCpcysnrYIiq\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write, in dNzKpwAaKJNBGNUlgkol, a respectful letter to nVFCGHqkFJJGtySdwUaW declining claim UnAGwkyDMSIXCIjXDFZK.\nExplain the clauses it falls under:\n\n<assessment>\n# headline: aEBVuSbRpQmCLeCULPUP\n\n# decision: investigate\n\n# covered_amount: 5.65600900213602\n\n# reasoning: bfhqVYsWAeiqDUEotFOi\n\n# clauses_cited: - thByCfLsYqYuPMfbLrVv\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_11",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_11",
       "path": "claim_triage.triage_claim/step_6/outcome_deny/step_2",
       "kind": "operator",
       "pipe_code": "print_decline_letter",
       "pipe_type": "PipeDocGen",
       "description": "Lays the decline letter out as a PDF",
       "activity": "Laying out the decline letter",
+      "action": "Lay out the decline letter",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.589237Z",
-        "ended_at": "2026-12-09T21:15:32.590560Z",
-        "duration": 0.001323
+        "started_at": "2026-12-10T04:56:52.535460Z",
+        "ended_at": "2026-12-10T04:56:52.537177Z",
+        "duration": 0.001717
       },
       "io": {
         "inputs": [
@@ -1169,7 +1180,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "48T3U",
+            "digest": "d5ME7",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1182,7 +1193,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1227,20 +1238,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_12",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_12",
       "path": "claim_triage.triage_claim/step_6/outcome_approve",
       "kind": "controller",
       "pipe_code": "pay_out",
       "pipe_type": "PipeSequence",
       "description": "Writes the payout letter and lays it out as a Word document",
       "activity": "Paying out",
+      "action": "Pay out",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.591263Z",
-        "ended_at": "2026-12-09T21:15:32.597445Z",
-        "duration": 0.006182
+        "started_at": "2026-12-10T04:56:52.538032Z",
+        "ended_at": "2026-12-10T04:56:52.546426Z",
+        "duration": 0.008394
       },
       "io": {
         "inputs": [
@@ -1250,7 +1262,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1261,7 +1273,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1272,7 +1284,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1283,7 +1295,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1296,7 +1308,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1339,20 +1351,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_13",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_13",
       "path": "claim_triage.triage_claim/step_6/outcome_approve/step_1",
       "kind": "operator",
       "pipe_code": "write_payout_letter",
       "pipe_type": "PipeLLM",
       "description": "Writes the letter telling the claimant what will be paid",
       "activity": "Writing the payout letter",
+      "action": "Write the payout letter",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.592348Z",
-        "ended_at": "2026-12-09T21:15:32.595806Z",
-        "duration": 0.003458
+        "started_at": "2026-12-10T04:56:52.539654Z",
+        "ended_at": "2026-12-10T04:56:52.544257Z",
+        "duration": 0.004603
       },
       "io": {
         "inputs": [
@@ -1362,7 +1375,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1373,7 +1386,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1384,7 +1397,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1395,7 +1408,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1408,7 +1421,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X3TqP",
+            "digest": "4DL2t",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1460,25 +1473,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write, in WTeQZWBkjzUWlBeksDpx, a warm letter to IjuJkqWkQlJdgmNKSzGx confirming the payout for claim eNiYEaVTIAfFdcWtCfbF.\n\n<assessment>\n# headline: rBexyInWKsIBGFmWiXFZ\n\n# decision: investigate\n\n# covered_amount: 6799066.39256963\n\n# reasoning: gjsUiKpRlIITFVVGDXGJ\n\n# clauses_cited: - loJxatRKrCpcysnrYIiq\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write, in dNzKpwAaKJNBGNUlgkol, a warm letter to nVFCGHqkFJJGtySdwUaW confirming the payout for claim UnAGwkyDMSIXCIjXDFZK.\n\n<assessment>\n# headline: aEBVuSbRpQmCLeCULPUP\n\n# decision: investigate\n\n# covered_amount: 5.65600900213602\n\n# reasoning: bfhqVYsWAeiqDUEotFOi\n\n# clauses_cited: - thByCfLsYqYuPMfbLrVv\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_14",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_14",
       "path": "claim_triage.triage_claim/step_6/outcome_approve/step_2",
       "kind": "operator",
       "pipe_code": "print_payout_letter",
       "pipe_type": "PipeDocGen",
       "description": "Lays the payout letter out as a Word document",
       "activity": "Laying out the payout letter",
+      "action": "Lay out the payout letter",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.596044Z",
-        "ended_at": "2026-12-09T21:15:32.597193Z",
-        "duration": 0.001149
+        "started_at": "2026-12-10T04:56:52.544599Z",
+        "ended_at": "2026-12-10T04:56:52.546121Z",
+        "duration": 0.001522
       },
       "io": {
         "inputs": [
@@ -1488,7 +1502,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "X3TqP",
+            "digest": "4DL2t",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1501,7 +1515,7 @@
             "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1546,20 +1560,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_15",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_15",
       "path": "claim_triage.triage_claim/step_6/outcome_investigate",
       "kind": "controller",
       "pipe_code": "send_adjuster",
       "pipe_type": "PipeSequence",
       "description": "Writes the brief an adjuster takes on the visit and lays it out as a PDF",
       "activity": "Sending an adjuster",
+      "action": "Send an adjuster",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.597546Z",
-        "ended_at": "2026-12-09T21:15:32.603732Z",
-        "duration": 0.006186
+        "started_at": "2026-12-10T04:56:52.546578Z",
+        "ended_at": "2026-12-10T04:56:52.554543Z",
+        "duration": 0.007965
       },
       "io": {
         "inputs": [
@@ -1569,7 +1584,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1580,7 +1595,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1591,7 +1606,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1602,7 +1617,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1615,7 +1630,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1658,20 +1673,21 @@
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_16",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_16",
       "path": "claim_triage.triage_claim/step_6/outcome_investigate/step_1",
       "kind": "operator",
       "pipe_code": "brief_adjuster",
       "pipe_type": "PipeLLM",
       "description": "Writes what the adjuster must look at on the visit",
       "activity": "Briefing the adjuster",
+      "action": "Brief the adjuster",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.598614Z",
-        "ended_at": "2026-12-09T21:15:32.602052Z",
-        "duration": 0.003438
+        "started_at": "2026-12-10T04:56:52.548033Z",
+        "ended_at": "2026-12-10T04:56:52.552294Z",
+        "duration": 0.004261
       },
       "io": {
         "inputs": [
@@ -1681,7 +1697,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "cLZ97",
+            "digest": "AmvuG",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1692,7 +1708,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "dCFJr",
+            "digest": "ZhpTT",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1703,7 +1719,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "WqLMZ",
+            "digest": "StwcV",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1714,7 +1730,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "SWDQa",
+            "digest": "juBve",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1727,7 +1743,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hS59F",
+            "digest": "MQfeU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1779,25 +1795,26 @@
         "resolved_model_for_object": "gpt-5.6-terra",
         "is_multiple_output": false,
         "rendered_system_prompt": null,
-        "rendered_user_prompt": "Write, in WTeQZWBkjzUWlBeksDpx, a brief for the adjuster visiting IjuJkqWkQlJdgmNKSzGx about claim eNiYEaVTIAfFdcWtCfbF.\nList what to check on site, given these doubts:\n\n<assessment>\n# headline: rBexyInWKsIBGFmWiXFZ\n\n# decision: investigate\n\n# covered_amount: 6799066.39256963\n\n# reasoning: gjsUiKpRlIITFVVGDXGJ\n\n# clauses_cited: - loJxatRKrCpcysnrYIiq\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
+        "rendered_user_prompt": "Write, in dNzKpwAaKJNBGNUlgkol, a brief for the adjuster visiting nVFCGHqkFJJGtySdwUaW about claim UnAGwkyDMSIXCIjXDFZK.\nList what to check on site, given these doubts:\n\n<assessment>\n# headline: aEBVuSbRpQmCLeCULPUP\n\n# decision: investigate\n\n# covered_amount: 5.65600900213602\n\n# reasoning: bfhqVYsWAeiqDUEotFOi\n\n# clauses_cited: - thByCfLsYqYuPMfbLrVv\n</assessment>\n\n---\nThe instance we want to generate will be for the following class:\nclass claim_triage__LetterContent(StructuredContent):\n    \"\"\"The words of a letter, before it is laid out on a page\"\"\"\n    subject: str  # The letter's subject line\n    body: str  # The letter itself\n\nDO NOT create information.\nIf some information is not present for an attribute, output the default value or None according to the attribute definition.",
         "structuring_path": "object_direct"
       }
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_17",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_17",
       "path": "claim_triage.triage_claim/step_6/outcome_investigate/step_2",
       "kind": "operator",
       "pipe_code": "print_adjuster_brief",
       "pipe_type": "PipeDocGen",
       "description": "Lays the adjuster's brief out as a PDF",
       "activity": "Laying out the brief",
+      "action": "Lay out the brief",
       "domain_code": "claim_triage",
       "status": "succeeded",
       "skip_reason": null,
       "timing": {
-        "started_at": "2026-12-09T21:15:32.602262Z",
-        "ended_at": "2026-12-09T21:15:32.603483Z",
-        "duration": 0.001221
+        "started_at": "2026-12-10T04:56:52.552577Z",
+        "ended_at": "2026-12-10T04:56:52.554251Z",
+        "duration": 0.001674
       },
       "io": {
         "inputs": [
@@ -1807,7 +1824,7 @@
             "content_type": null,
             "preview": null,
             "size": null,
-            "digest": "hS59F",
+            "digest": "MQfeU",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1820,7 +1837,7 @@
             "content_type": "application/pdf",
             "preview": null,
             "size": null,
-            "digest": "5vDBT",
+            "digest": "kPAro",
             "data": null,
             "multiplicity": null,
             "extra": {}
@@ -1867,9 +1884,9 @@
   ],
   "edges": [
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_0",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_1",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_0",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_1",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1878,9 +1895,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_1",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_1",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1889,9 +1906,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_2",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_2",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1900,9 +1917,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_3",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_4",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_3",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_4",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1911,9 +1928,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_4",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_5",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_4",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_5",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1922,9 +1939,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_5",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_6",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_5",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_6",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1933,9 +1950,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_6",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_6",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1944,9 +1961,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_7",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_0",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_7",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_0",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1955,9 +1972,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_8",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_9",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_8",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_9",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1966,9 +1983,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_9",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_9",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_10",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_9",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_9",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_10",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1977,9 +1994,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_10",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_9",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_11",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_10",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_9",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_11",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1988,9 +2005,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_11",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_12",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_11",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_12",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -1999,9 +2016,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_12",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_12",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_13",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_12",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_12",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_13",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -2010,9 +2027,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_13",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_12",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_14",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_13",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_12",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_14",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -2021,9 +2038,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_14",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_15",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_14",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_15",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -2032,9 +2049,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_15",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_15",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_16",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_15",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_15",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_16",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -2043,9 +2060,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:edge_16",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_15",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_17",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:edge_16",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_15",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_17",
       "kind": "contains",
       "optional": false,
       "label": null,
@@ -2054,9 +2071,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_0",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_1",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_0",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_1",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
       "kind": "data",
       "optional": false,
       "label": "claim_pages",
@@ -2065,9 +2082,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_1",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_4",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_1",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_4",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2076,9 +2093,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_2",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_5",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_2",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_5",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2087,9 +2104,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_3",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_3",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2098,9 +2115,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_4",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_4",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
       "kind": "data",
       "optional": false,
       "label": "observations",
@@ -2109,9 +2126,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_5",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_6",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_5",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_6",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
       "kind": "data",
       "optional": false,
       "label": "policy_pages",
@@ -2120,9 +2137,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_6",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_6",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2131,9 +2148,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_7",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_8",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_7",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_8",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2142,9 +2159,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_8",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_9",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_8",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_9",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2153,9 +2170,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_9",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_9",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_9",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_9",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2164,9 +2181,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_10",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_10",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_10",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_10",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2175,9 +2192,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_11",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_10",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_11",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_10",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2186,9 +2203,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_12",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_10",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_11",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_12",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_10",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_11",
       "kind": "data",
       "optional": false,
       "label": "letter",
@@ -2197,9 +2214,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_13",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_12",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_13",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_12",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2208,9 +2225,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_14",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_12",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_14",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_12",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2219,9 +2236,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_15",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_13",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_15",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_13",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2230,9 +2247,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_16",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_13",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_16",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_13",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2241,9 +2258,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_17",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_13",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_14",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_17",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_13",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_14",
       "kind": "data",
       "optional": false,
       "label": "letter",
@@ -2252,9 +2269,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_18",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_15",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_18",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_15",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2263,9 +2280,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_19",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_15",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_19",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_15",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2274,9 +2291,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_20",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_7",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_16",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_20",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_7",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_16",
       "kind": "data",
       "optional": false,
       "label": "assessment",
@@ -2285,9 +2302,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_21",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_2",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_16",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_21",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_2",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_16",
       "kind": "data",
       "optional": false,
       "label": "details",
@@ -2296,9 +2313,9 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_22",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_16",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_17",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_22",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_16",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_17",
       "kind": "data",
       "optional": false,
       "label": "brief",
@@ -2307,47 +2324,47 @@
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_23",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_4",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_23",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_4",
       "kind": "batch_item",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "3dGJ6",
-      "target_stuff_digest": "3dGJ6-branch-0",
+      "source_stuff_digest": "akfyc",
+      "target_stuff_digest": "akfyc-branch-0",
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_24",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_5",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_24",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_5",
       "kind": "batch_item",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "3dGJ6",
-      "target_stuff_digest": "3dGJ6-branch-1",
+      "source_stuff_digest": "akfyc",
+      "target_stuff_digest": "akfyc-branch-1",
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_25",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_4",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_25",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_4",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[0]",
-      "source_stuff_digest": "7S82A-branch-0",
-      "target_stuff_digest": "CVqpV",
+      "source_stuff_digest": "RqT23-branch-0",
+      "target_stuff_digest": "88wJD",
       "meta": {}
     },
     {
-      "id": "2c8f36f7-6a50-4520-b45b-5199a2674351:asm_edge_26",
-      "source": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_5",
-      "target": "2c8f36f7-6a50-4520-b45b-5199a2674351:node_3",
+      "id": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:asm_edge_26",
+      "source": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_5",
+      "target": "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8:node_3",
       "kind": "batch_aggregate",
       "optional": false,
       "label": "[1]",
-      "source_stuff_digest": "7S82A-branch-1",
-      "target_stuff_digest": "CVqpV",
+      "source_stuff_digest": "RqT23-branch-1",
+      "target_stuff_digest": "88wJD",
       "meta": {}
     }
   ],
@@ -2419,6 +2436,7 @@
       "domain_code": "claim_triage",
       "description": "Reads the claim and its photos, checks them against the policy, decides, and answers",
       "activity": "Triaging the claim",
+      "action": "Triage the claim",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2436,7 +2454,11 @@
           "choice_values": null,
           "hints": {
             "role": "subject"
-          }
+          },
+          "file_formats": [
+            "pdf",
+            "jpeg"
+          ]
         },
         "photos": {
           "concept": {
@@ -2452,7 +2474,12 @@
           "choice_values": null,
           "hints": {
             "role": "subject"
-          }
+          },
+          "file_formats": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
         },
         "policy": {
           "concept": {
@@ -2468,7 +2495,10 @@
           "choice_values": null,
           "hints": {
             "role": "reference"
-          }
+          },
+          "file_formats": [
+            "pdf"
+          ]
         },
         "claimant_name": {
           "concept": {
@@ -2533,7 +2563,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "sequential_sub_pipes": [
         {
@@ -2585,6 +2619,7 @@
       "domain_code": "claim_triage",
       "description": "Reads the pages of the scanned claim form",
       "activity": "Reading the claim form",
+      "action": "Read the claim form",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2599,7 +2634,11 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "pdf",
+            "jpeg"
+          ]
         }
       },
       "output": {
@@ -2632,6 +2671,10 @@
       "domain_code": "claim_triage",
       "description": "Pulls what happened and what is claimed out of the form's pages",
       "activity": "Working out what is claimed",
+      "action": "Work out what is claimed",
+      "hints": {
+        "task": "extraction"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2733,6 +2776,10 @@
       "domain_code": "claim_triage",
       "description": "Looks at one photo of the damage and says what it shows and how bad it is",
       "activity": "Looking at a photo of the damage",
+      "action": "Look at a photo of the damage",
+      "hints": {
+        "task": "inspection"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2747,7 +2794,12 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
         },
         "details": {
           "concept": {
@@ -2810,6 +2862,7 @@
       "domain_code": "claim_triage",
       "description": "Reads the pages of the policy",
       "activity": "Reading the policy",
+      "action": "Read the policy",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2824,7 +2877,10 @@
           "multiplicity": null,
           "presence": "plain",
           "contract_facts": {},
-          "choice_values": null
+          "choice_values": null,
+          "file_formats": [
+            "pdf"
+          ]
         }
       },
       "output": {
@@ -2857,6 +2913,12 @@
       "domain_code": "claim_triage",
       "description": "Checks the claim and the photos against the policy's clauses and decides what to do",
       "activity": "Checking the claim against the policy",
+      "action": "Check the claim against the policy",
+      "hints": {
+        "focus": "key",
+        "stakes": "high",
+        "task": "decision"
+      },
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -2953,6 +3015,7 @@
       "domain_code": "claim_triage",
       "description": "Answers the claim the way the decision says",
       "activity": "Answering the claimant",
+      "action": "Answer the claimant",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3020,7 +3083,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "expression": "{{ assessment.decision }}",
       "expression_field": "expression",
@@ -3057,6 +3124,7 @@
       "domain_code": "claim_triage",
       "description": "Writes the decline letter and lays it out as a PDF",
       "activity": "Declining the claim",
+      "action": "Decline the claim",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3124,7 +3192,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "sequential_sub_pipes": [
         {
@@ -3148,6 +3220,7 @@
       "domain_code": "claim_triage",
       "description": "Writes the letter explaining, clause by clause, why the claim is declined",
       "activity": "Writing the decline letter",
+      "action": "Write the decline letter",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3244,6 +3317,7 @@
       "domain_code": "claim_triage",
       "description": "Lays the decline letter out as a PDF",
       "activity": "Laying out the decline letter",
+      "action": "Lay out the decline letter",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3272,7 +3346,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "doc_gen_format": "pdf",
       "doc_gen_choice": null,
@@ -3297,6 +3375,7 @@
       "domain_code": "claim_triage",
       "description": "Writes the payout letter and lays it out as a Word document",
       "activity": "Paying out",
+      "action": "Pay out",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3364,7 +3443,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "sequential_sub_pipes": [
         {
@@ -3388,6 +3471,7 @@
       "domain_code": "claim_triage",
       "description": "Writes the letter telling the claimant what will be paid",
       "activity": "Writing the payout letter",
+      "action": "Write the payout letter",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3484,6 +3568,7 @@
       "domain_code": "claim_triage",
       "description": "Lays the payout letter out as a Word document",
       "activity": "Laying out the payout letter",
+      "action": "Lay out the payout letter",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3512,7 +3597,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "doc_gen_format": "docx",
       "doc_gen_choice": null,
@@ -3537,6 +3626,7 @@
       "domain_code": "claim_triage",
       "description": "Writes the brief an adjuster takes on the visit and lays it out as a PDF",
       "activity": "Sending an adjuster",
+      "action": "Send an adjuster",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3604,7 +3694,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "sequential_sub_pipes": [
         {
@@ -3628,6 +3722,7 @@
       "domain_code": "claim_triage",
       "description": "Writes what the adjuster must look at on the visit",
       "activity": "Briefing the adjuster",
+      "action": "Brief the adjuster",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3724,6 +3819,7 @@
       "domain_code": "claim_triage",
       "description": "Lays the adjuster's brief out as a PDF",
       "activity": "Laying out the brief",
+      "action": "Lay out the brief",
       "output_filename": null,
       "result_line": null,
       "inputs": {
@@ -3752,7 +3848,11 @@
         "multiplicity": null,
         "presence": "plain",
         "contract_facts": {},
-        "choice_values": null
+        "choice_values": null,
+        "file_formats": [
+          "docx",
+          "pdf"
+        ]
       },
       "doc_gen_format": "pdf",
       "doc_gen_choice": null,
@@ -3857,7 +3957,11 @@
         ],
         "title": "claim_triage__ClaimResponse",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "docx",
+        "pdf"
+      ]
     },
     "claim_triage.ClaimForm": {
       "code": "ClaimForm",
@@ -3947,7 +4051,11 @@
       },
       "hints": {
         "intent": "scan"
-      }
+      },
+      "file_formats": [
+        "pdf",
+        "jpeg"
+      ]
     },
     "claim_triage.DamagePhoto": {
       "code": "DamagePhoto",
@@ -4078,7 +4186,12 @@
       },
       "hints": {
         "intent": "photo"
-      }
+      },
+      "file_formats": [
+        "jpeg",
+        "png",
+        "webp"
+      ]
     },
     "claim_triage.Policy": {
       "code": "Policy",
@@ -4165,7 +4278,10 @@
         ],
         "title": "claim_triage__Policy",
         "type": "object"
-      }
+      },
+      "file_formats": [
+        "pdf"
+      ]
     },
     "native.Text": {
       "code": "Text",
@@ -4784,58 +4900,58 @@
     }
   },
   "stuff_data": {
-    "RFifr": {
+    "Nm4NY": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "HkRlXCFORfLjVzXbnwZS",
-      "mime_type": "IjMtIyqybbIBoCQdzCjZ",
-      "filename": "jNEIAMuFlHqrIJspOuIF",
-      "title": "SMWTtjAkvzxITnnhYapS",
-      "snippet": "mpxWkZNBiHfbyLIgRUNe"
+      "public_url": "GiguKwwlMtrujRqfFwqu",
+      "mime_type": "cqQePhqDHDVkGtHtMLDd",
+      "filename": "upxUoepYlrchSdHMEOKi",
+      "title": "FpKyZqoVAzrRhlOpREAY",
+      "snippet": "DYgfWunIyKqtHAcguRKL"
     },
-    "3dGJ6": {
+    "akfyc": {
       "items": [
         {
-          "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-          "public_url": "LzUfVWroUqfJKmcNpAHA",
-          "source_prompt": "jMSXiAVWHfAADlaoNXdq",
-          "source_negative_prompt": "ZmYYxMIQEyfvFYmoSfBg",
-          "caption": "VDMuEMbVRCnTSntiKuLL",
-          "mime_type": "YkDljMEpvlMnNOtfYlRi",
+          "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+          "public_url": "VsIklFCiDqLKeYhKRdQf",
+          "source_prompt": "XETgYTBJHRNDfDUHNydL",
+          "source_negative_prompt": "ScKavxeAtafIEbMqnNPk",
+          "caption": "NywYwCrXNcBYdWYHgECN",
+          "mime_type": "UhHtWmeVLRUDbucBAhRI",
           "width": 1,
-          "height": 2,
-          "filename": "RriuuvRoKFjBbvNgzSfD"
+          "height": 7,
+          "filename": "YLPsOVRSgttiEbZhEhTz"
         },
         {
-          "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-          "public_url": "kkhDHjCIiZFtSdFITzey",
-          "source_prompt": "PiJDwQUJJuYYQypzGWNb",
-          "source_negative_prompt": "PaYTbolpRJQiChFKWKpo",
-          "caption": "ZEzWySWwkQhbdyJGXGmT",
-          "mime_type": "wAcevjBOTbVVwxohBrQc",
-          "width": 7,
-          "height": 2,
-          "filename": "rsyMpyBMYHkaUAhlWyXu"
+          "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+          "public_url": "ezMYuHBxMgRIdSAYWmgb",
+          "source_prompt": "lhMSxOMssfDFTTOhuIrd",
+          "source_negative_prompt": "WZxxaRlxUjTMWFjUHqxy",
+          "caption": "PceRTNEtjzutDJKCAmCK",
+          "mime_type": "yFThfOECqBoBVWKWiEuD",
+          "width": 4,
+          "height": 7,
+          "filename": "fCqXjhnqEzVKXBCPhZOW"
         }
       ]
     },
-    "VBckF": {
+    "MxZM9": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
-      "public_url": "JwFYNiSeVfAUgHDdAVIG",
-      "mime_type": "WGyXZcCndNScopiRcWgl",
-      "filename": "LlLBpRiRjtLxIDRFMYKV",
-      "title": "rcqHEcKUJzxIywxMlZlG",
-      "snippet": "UOtWBayTQCqhJnawkDdo"
+      "public_url": "euXdrtnaDMeIeeOrWUrR",
+      "mime_type": "AkyyAWYqaEzCMCHppJIK",
+      "filename": "BrSWqtHqpDdWbooChOLC",
+      "title": "gXzRKAdiiaZaoUZcwxED",
+      "snippet": "IhjeEsmYalvMXgqqdvCg"
     },
-    "6ywWq": {
-      "text": "euWwFbEGKxmZjkWYAXkf"
+    "8Jykm": {
+      "text": "RITQFTQfiMoznecLGEfd"
     },
-    "WqLMZ": {
-      "text": "IjuJkqWkQlJdgmNKSzGx"
+    "StwcV": {
+      "text": "nVFCGHqkFJJGtySdwUaW"
     },
-    "SWDQa": {
-      "text": "WTeQZWBkjzUWlBeksDpx"
+    "juBve": {
+      "text": "dNzKpwAaKJNBGNUlgkol"
     },
-    "aP7bH": {
+    "hMHdt": {
       "items": [
         {
           "text_and_images": {
@@ -4879,59 +4995,59 @@
         }
       ]
     },
-    "dCFJr": {
-      "claim_number": "eNiYEaVTIAfFdcWtCfbF",
-      "incident": "AgoWIFoHLqtaxrKQjSUi",
-      "incident_date": "2020-12-08",
-      "amount_claimed": 43575357.416866
+    "ZhpTT": {
+      "claim_number": "UnAGwkyDMSIXCIjXDFZK",
+      "incident": "kzotlXftPdFlHZpJcjxl",
+      "incident_date": "2021-01-27",
+      "amount_claimed": 29597585.6070107
     },
-    "3dGJ6-branch-0": {
-      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-      "public_url": "LzUfVWroUqfJKmcNpAHA",
-      "source_prompt": "jMSXiAVWHfAADlaoNXdq",
-      "source_negative_prompt": "ZmYYxMIQEyfvFYmoSfBg",
-      "caption": "VDMuEMbVRCnTSntiKuLL",
-      "mime_type": "YkDljMEpvlMnNOtfYlRi",
+    "akfyc-branch-0": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "VsIklFCiDqLKeYhKRdQf",
+      "source_prompt": "XETgYTBJHRNDfDUHNydL",
+      "source_negative_prompt": "ScKavxeAtafIEbMqnNPk",
+      "caption": "NywYwCrXNcBYdWYHgECN",
+      "mime_type": "UhHtWmeVLRUDbucBAhRI",
       "width": 1,
-      "height": 2,
-      "filename": "RriuuvRoKFjBbvNgzSfD"
+      "height": 7,
+      "filename": "YLPsOVRSgttiEbZhEhTz"
     },
-    "3dGJ6-branch-1": {
-      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_2.png",
-      "public_url": "kkhDHjCIiZFtSdFITzey",
-      "source_prompt": "PiJDwQUJJuYYQypzGWNb",
-      "source_negative_prompt": "PaYTbolpRJQiChFKWKpo",
-      "caption": "ZEzWySWwkQhbdyJGXGmT",
-      "mime_type": "wAcevjBOTbVVwxohBrQc",
-      "width": 7,
-      "height": 2,
-      "filename": "rsyMpyBMYHkaUAhlWyXu"
+    "akfyc-branch-1": {
+      "url": "https://storage.googleapis.com/public_test_files_7fa6_4277_9ab/fashion/fashion_photo_1.jpg",
+      "public_url": "ezMYuHBxMgRIdSAYWmgb",
+      "source_prompt": "lhMSxOMssfDFTTOhuIrd",
+      "source_negative_prompt": "WZxxaRlxUjTMWFjUHqxy",
+      "caption": "PceRTNEtjzutDJKCAmCK",
+      "mime_type": "yFThfOECqBoBVWKWiEuD",
+      "width": 4,
+      "height": 7,
+      "filename": "fCqXjhnqEzVKXBCPhZOW"
     },
-    "7S82A-branch-0": {
-      "what_is_shown": "eZLrcrMnoMsQvceLOnIR",
+    "RqT23-branch-0": {
+      "what_is_shown": "QxrcLFIUXPCOVyDWuctr",
+      "severity": 2,
+      "consistent": true
+    },
+    "RqT23-branch-1": {
+      "what_is_shown": "vrhSjckphOLlFcZUBpAm",
       "severity": 3,
       "consistent": true
     },
-    "7S82A-branch-1": {
-      "what_is_shown": "JVrCXlbdzySjfLgkMayO",
-      "severity": 4,
-      "consistent": false
-    },
-    "CVqpV": {
+    "88wJD": {
       "items": [
         {
-          "what_is_shown": "eZLrcrMnoMsQvceLOnIR",
-          "severity": 3,
+          "what_is_shown": "QxrcLFIUXPCOVyDWuctr",
+          "severity": 2,
           "consistent": true
         },
         {
-          "what_is_shown": "JVrCXlbdzySjfLgkMayO",
-          "severity": 4,
-          "consistent": false
+          "what_is_shown": "vrhSjckphOLlFcZUBpAm",
+          "severity": 3,
+          "consistent": true
         }
       ]
     },
-    "J4k6v": {
+    "RJoaf": {
       "items": [
         {
           "text_and_images": {
@@ -4975,28 +5091,28 @@
         }
       ]
     },
-    "cLZ97": {
-      "headline": "rBexyInWKsIBGFmWiXFZ",
+    "AmvuG": {
+      "headline": "aEBVuSbRpQmCLeCULPUP",
       "decision": "investigate",
-      "covered_amount": 6799066.39256963,
-      "reasoning": "gjsUiKpRlIITFVVGDXGJ",
+      "covered_amount": 5.65600900213602,
+      "reasoning": "bfhqVYsWAeiqDUEotFOi",
       "clauses_cited": [
-        "loJxatRKrCpcysnrYIiq"
+        "thByCfLsYqYuPMfbLrVv"
       ]
     },
-    "48T3U": {
-      "subject": "ZCZecAuYldQcMiNEqxlh",
-      "body": "qlUHTXYKDuDcAdEDHOMZ"
+    "d5ME7": {
+      "subject": "VXiHtXWDbXMlPkKHarBa",
+      "body": "lAAAtulmlQxHcHjuRdKN"
     },
-    "X3TqP": {
-      "subject": "hRTRhDXQDVseWfHrbOBt",
-      "body": "yvNswbfSJesPYMXrYkkt"
+    "4DL2t": {
+      "subject": "pgnIxfYkmTssgHpTbMXH",
+      "body": "WqhwbeJrvVZXEJjFaMBV"
     },
-    "hS59F": {
-      "subject": "dHQjOrmwsAidVetkEDEM",
-      "body": "cGHDmeErnZpDKOsUxZHm"
+    "MQfeU": {
+      "subject": "XnvFvXtILwdsGCxxtXid",
+      "body": "miuTLfKPNzedzJzUZBjV"
     },
-    "5vDBT": {
+    "kPAro": {
       "url": "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
       "public_url": null,
       "mime_type": "application/pdf",

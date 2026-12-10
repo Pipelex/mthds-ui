@@ -116,7 +116,7 @@ function sharedRuns(edges: readonly GraphEdge[], axis: "x" | "y"): string[] {
   return found;
 }
 
-describe("the five methods' arrows", () => {
+describe("the meaning methods' arrows", () => {
   for (const name of METHODS) {
     for (const direction of ["TB", "LR"] as GraphDirection[]) {
       it(`${name} ${direction}: no two unrelated arrows share a line`, async () => {

@@ -3,9 +3,10 @@
 // method is, so the drawing code only maps facts to visuals. Every answer
 // carries its source: the method's own hint, or the guess and the rule that
 // made it (guessing comes first, the hint corrects it). The facts it reads are
-// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`, `.fields`, an
-// input slot's `hints`), the outcome words, `activity` and the pipe types; the
-// guesses are written down in docs/graph-styles.md.
+// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`,
+// `.file_formats`, `.fields`, an input slot's `hints` and `file_formats`, a
+// pipe's `action` and `hints`), the outcome words, `activity` and the pipe
+// types; the guesses are written down in docs/graph-styles.md.
 //
 // For each step: its stage, task, focus and stakes; its title; whether it calls
 // an AI model; whether it lies on the subject's thread; what it produces (a
@@ -31,11 +32,19 @@ import { BINDING_STEP_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
-import { isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
+import {
+  isFileValuedOutput,
+  methodOwnWording,
+  registryConceptLookup,
+} from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
   FILE_FORMATS,
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
   ROLE_WORDS,
   inVocabulary,
   type FileFormat,
@@ -93,7 +102,7 @@ const WEIGHT_OF_ROLE: Record<InputRole, InputWeight> = {
 export type ValueStanding = "deliverable" | "finding" | "working";
 
 /** Where a step's title comes from. */
-export type TitleSource = "activity" | "description" | "code";
+export type TitleSource = "action" | "activity" | "description" | "code";
 
 // ─── What the model says ─────────────────────────────────────────────────────
 
@@ -492,16 +501,22 @@ export function firstSentence(text: string): string {
 }
 
 /**
- * A step's title: its `activity`, else the first sentence of its description,
- * else its code in words. Neither is rewritten: a title is the author's words,
- * never a guessed verb form, which would work on English progressives alone.
+ * A step's title: its `action`, the task it does in the imperative, else its
+ * `activity`, by the method view's one wording rule (`methodOwnWording`, which
+ * the frames, the decisions and the detail panel read too), else the first
+ * sentence of its description, else its code in words (MTHDS, "What a Step
+ * Does"). None is rewritten: a title is the author's words, never a verb form
+ * guessed from another, which would work on English progressives alone.
  */
 export function stepTitle(
   node: GraphSpecNode,
   pipe: PipeBlueprintUnion | null,
 ): { text: string; source: TitleSource } {
-  const activity = pipe?.activity ?? node.activity;
-  if (activity && activity.trim() !== "") return { text: activity.trim(), source: "activity" };
+  const own = methodOwnWording({
+    action: pipe?.action ?? node.action,
+    activity: pipe?.activity ?? node.activity,
+  });
+  if (own) return { text: own.title, source: own.source as "action" | "activity" };
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
     return { text: firstSentence(description.trim()).replace(/[.]$/, ""), source: "description" };
@@ -591,6 +606,80 @@ function guessFocus(stage: PipeStage | null): Sourced<PipeFocus> {
   return guessed("standard", "the default");
 }
 
+// ─── Merged boxes ────────────────────────────────────────────────────────────
+
+/** How strongly a focus asks for the eye, for choosing among the words several steps state. */
+const FOCUS_STRENGTH: Record<PipeFocus, number> = { minor: 0, standard: 1, key: 2 };
+
+/**
+ * The focus and stakes of a box that stands for several steps (a writer drawn
+ * with the layout step it folds in, a group folded into one such pair): the
+ * strongest focus of the box and the steps it stands for, stated or guessed,
+ * `key` over `standard` over `minor`, so neither a step's stated `key` nor a
+ * writer's guessed `key` is lost to another step's `minor`; on a tie the
+ * stated one, so the box says the method stated it. The stakes are `high` when
+ * any of them is.
+ */
+export function statedEmphasis(
+  box: StepMeaning,
+  merged: readonly StepMeaning[],
+): Pick<StepMeaning, "focus" | "stakes"> {
+  const all = [box, ...merged];
+  const stronger = (best: Sourced<PipeFocus>, next: Sourced<PipeFocus>) => {
+    const by = FOCUS_STRENGTH[next.value] - FOCUS_STRENGTH[best.value];
+    return by > 0 || (by === 0 && next.source.from === "hint" && best.source.from !== "hint");
+  };
+  const focus = all
+    .map((step) => step.focus)
+    .reduce((best, next) => (stronger(best, next) ? next : best));
+  const stakes = all.map((step) => step.stakes).find((sourced) => sourced.value === "high");
+  return { focus, stakes: stakes ?? box.stakes };
+}
+
+/**
+ * The step a batch is drawn as, one card standing for the whole batch: the
+ * branch's meaning, with each step key the batch's own hint states put in its
+ * place, so the batch's stated words lead and the branch's fill in where it
+ * states none (`speakingStep` in `simpleMarks.ts`). When the batch states the
+ * stage and neither the batch nor the branch states a focus, the focus is
+ * guessed again from that stage, as it is for any step, so a batch stated
+ * `support` over a step guessed `key` is minor.
+ */
+export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMeaning {
+  const stated = <T>(own: Sourced<T>, fallback: Sourced<T>): Sourced<T> =>
+    own.source.from === "hint" ? own : fallback;
+  const stage = stated(batch.stage, branch.stage);
+  const focusStated = batch.focus.source.from === "hint" || branch.focus.source.from === "hint";
+  const focus =
+    !focusStated && batch.stage.source.from === "hint"
+      ? guessFocus(stage.value)
+      : stated(batch.focus, branch.focus);
+  return {
+    ...branch,
+    stage,
+    task: stated(batch.task, branch.task),
+    focus,
+    stakes: stated(batch.stakes, branch.stakes),
+  };
+}
+
+/**
+ * Whether a step is drawn as plumbing, a dot on the arrow: a support step
+ * that asks for no emphasis and produces no file. A step whose focus is `key`
+ * or whose stakes are `high`, or one that shows the file it produces (a
+ * layout step, or a writer drawn with the one it absorbed), keeps its card,
+ * the only place those marks and the file's badge are drawn.
+ */
+export function isPlumbing(step: StepMeaning): boolean {
+  return (
+    step.stage.value === "support" &&
+    !step.isGroup &&
+    step.fileOut === null &&
+    step.focus.value !== "key" &&
+    step.stakes.value !== "high"
+  );
+}
+
 // ─── The model ───────────────────────────────────────────────────────────────
 
 /** The format a layout step prints, when it is one the style draws. */
@@ -598,6 +687,33 @@ function layoutFormat(pipe: PipeBlueprintUnion | null): FileFormat | null {
   return pipe?.type === "PipeDocGen" && inVocabulary(FILE_FORMATS, pipe.doc_gen_format)
     ? pipe.doc_gen_format
     : null;
+}
+
+/**
+ * The format tokens of a site's `file_formats` the style draws a badge for, in
+ * their order; null when it states none of them. A token outside the
+ * standard's table is passed over.
+ */
+function drawnFormats(formats: readonly string[] | null | undefined): FileFormat[] | null {
+  const drawn = [
+    ...new Set(
+      (formats ?? []).filter((token): token is FileFormat => inVocabulary(FILE_FORMATS, token)),
+    ),
+  ];
+  return drawn.length > 0 ? drawn : null;
+}
+
+/**
+ * A pipe's own hint for one of the step keys, when it is a word of the key's
+ * vocabulary; otherwise the guess. An unknown word reads as no hint, so the
+ * guess stands (MTHDS, "Intent Hints": a consumer ignores a word it does not know).
+ */
+function hintOr<T extends string, U extends T | null>(
+  words: readonly T[],
+  word: string | undefined,
+  guess: Sourced<U>,
+): Sourced<U> {
+  return inVocabulary(words, word) ? hinted(word as U) : guess;
 }
 
 /** The role a slot's hint gives, when it is a word of the vocabulary. */
@@ -777,8 +893,8 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       role,
       weight: WEIGHT_OF_ROLE[role.value],
       intent: slot?.hints?.intent ?? conceptIntent(ctx, concept),
-      // A method's inputs state no file format the drawing can read yet.
-      fileFormats: null,
+      // The slot's effective list, else its concept's as the registry resolves it.
+      fileFormats: drawnFormats(slot?.file_formats ?? concept?.file_formats),
     });
   }
   // One subject leads: when several inputs are subjects, the first the method
@@ -830,14 +946,37 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const outputSpecOf = new Map<string, StuffSpecInfo | null>();
   // The file a layout step prints is in its format.
   const printedFormat = new Map<string, FileFormat>();
+  // A value is read off the step that produced it: a controller forwarding it
+  // (a sequence returning its last step's result) may name a wider concept, so
+  // the operator that produced it is read first. Only a producer with a
+  // blueprint says anything: a binding step has none, so a value it picks is
+  // read off the controller that returns it. When several operators may produce
+  // the value, as a condition's branches do, none of them is the one that
+  // produced it, so it is read off the controller's own output rather than off
+  // whichever branch the spec happens to list first.
+  const operatorPipesOf = new Map<string, Set<PipeBlueprintUnion>>();
+  const controllerOutputOf = new Map<string, StuffSpecInfo>();
   for (const node of spec.nodes) {
     const pipe = blueprintOf(spec, node);
     for (const item of node.io.outputs) {
-      if (item.digest && !outputSpecOf.has(item.digest))
-        outputSpecOf.set(item.digest, pipe?.output ?? null);
-      const format = layoutFormat(pipe);
-      if (item.digest && format) printedFormat.set(item.digest, format);
+      if (!item.digest) continue;
+      if (!outputSpecOf.has(item.digest)) outputSpecOf.set(item.digest, null);
+      if (!pipe) continue;
+      if (!CONTROLLER_TYPES.has(node.pipe_type)) {
+        const pipes = operatorPipesOf.get(item.digest) ?? new Set<PipeBlueprintUnion>();
+        pipes.add(pipe);
+        operatorPipesOf.set(item.digest, pipes);
+      } else if (!controllerOutputOf.has(item.digest)) {
+        controllerOutputOf.set(item.digest, pipe.output);
+      }
     }
+  }
+  for (const digest of outputSpecOf.keys()) {
+    const operators = [...(operatorPipesOf.get(digest) ?? [])];
+    const sole = operators.length === 1 ? operators[0] : null;
+    outputSpecOf.set(digest, sole?.output ?? controllerOutputOf.get(digest) ?? null);
+    const format = layoutFormat(sole);
+    if (format) printedFormat.set(digest, format);
   }
   for (const input of inputs) {
     values[input.digest] = {
@@ -868,7 +1007,11 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       digest,
       concept,
       intent: conceptIntent(ctx, concept),
-      fileFormats: printed ? [printed] : null,
+      // The format a layout step prints is the one the file is in; otherwise
+      // the formats the output's site, else its concept, allows.
+      fileFormats: printed
+        ? [printed]
+        : drawnFormats(outputSpec?.file_formats ?? concept?.file_formats),
       isFile,
       standing,
       onThread: thread.has(digest),
@@ -941,12 +1084,18 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       ),
       routesOnVerdict,
     };
-    // A step's stage, task, focus and stakes are guessed: the language states
-    // none of them yet.
-    const stage = guessStage(facts);
-    const task = guessTask(facts);
-    const focus = guessFocus(stage.value);
-    const stakes = guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it");
+    // A step's stage, task, focus and stakes are guessed, and the pipe's own
+    // hints correct the guesses (MTHDS 11.2.0); the focus is guessed from the
+    // stage the step ends up with.
+    const hints = pipe?.hints;
+    const stage = hintOr(PIPE_STAGES, hints?.stage, guessStage(facts));
+    const task = hintOr(PIPE_TASKS, hints?.task, guessTask(facts));
+    const focus = hintOr(PIPE_FOCUSES, hints?.focus, guessFocus(stage.value));
+    const stakes = hintOr(
+      PIPE_STAKES,
+      hints?.stakes,
+      guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it"),
+    );
     steps[node.id] = {
       nodeId: node.id,
       pipeType: node.pipe_type,
@@ -1018,7 +1167,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   const titleBatch = (step: StepMeaning): void => {
     if (batchTitled.has(step.nodeId)) return;
     batchTitled.add(step.nodeId);
-    if (step.title.source === "activity") return;
+    if (step.title.source === "action" || step.title.source === "activity") return;
     const branch = (ctx.children.get(step.nodeId) ?? []).map((id) => steps[id]).find(Boolean);
     if (!branch) return;
     if (branch.pipeType === "PipeBatch") titleBatch(branch);
@@ -1059,6 +1208,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     step.callsModel = writer.callsModel;
     if (step.task.source.from !== "hint") step.task = writer.task;
     if (step.stage.source.from !== "hint") step.stage = layout.stage;
+    Object.assign(step, statedEmphasis(step, [writer, layout]));
   }
 
   // ── A folded group looks like what it holds ──
@@ -1284,7 +1434,7 @@ function scoreGroup(
   if (inside.some((step) => step.focus.value === "key" && step.focus.source.from === "hint")) {
     add(2, "holds a key step");
   }
-  if (operators.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
+  if (inside.some((step) => step.stakes.value === "high")) add(1, "holds a high-stakes step");
   if (operators.some((step) => step.fileOut)) add(1, "produces a file");
   if (group.onThread) add(1, "on the subject's thread");
   if (operators.length > 0 && operators.every((step) => step.focus.value === "minor")) {
@@ -1311,7 +1461,7 @@ function scoreGroup(
 
 // ─── The author's spelling ───────────────────────────────────────────────────
 
-const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity"]);
+const PROSE_KEYS: ReadonlySet<string> = new Set(["description", "activity", "action"]);
 
 function proseOf(value: unknown, out: string[], depth = 0): void {
   if (depth > 8 || value === null || typeof value !== "object") return;

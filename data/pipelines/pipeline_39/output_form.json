@@ -318,6 +318,9 @@
     "field": {
       "concept_ref": "quarterly_review_deck.ReviewDeck",
       "description": "The quarterly review as a PowerPoint deck",
+      "file_formats": [
+        "pptx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -608,6 +611,9 @@
     "field": {
       "concept_ref": "quarterly_review_deck.FiguresAppendix",
       "description": "The quarter's figures as a spreadsheet, for the appendix",
+      "file_formats": [
+        "xlsx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
@@ -620,6 +626,9 @@
     "field": {
       "concept_ref": "quarterly_review_deck.ReviewDeck",
       "description": "The quarterly review as a PowerPoint deck",
+      "file_formats": [
+        "pptx"
+      ],
       "kind": "document",
       "name": "output",
       "refines": [
