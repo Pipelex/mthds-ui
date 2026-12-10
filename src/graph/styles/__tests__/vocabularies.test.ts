@@ -44,6 +44,14 @@ function schemaEnum(name: string): string[] {
   return values;
 }
 
+/**
+ * Task words the standard has ruled in but the protocol package this
+ * repository pins does not list yet, each appended after the standard's words.
+ * Once the pin reaches the release that lists one, the test below fails until
+ * the word is removed from here, so the list never outlives the gap.
+ */
+const AWAITING_THE_STANDARD: readonly string[] = ["consolidation"];
+
 describe("the standard's words the simple style restates", () => {
   it("names the schema's tones", () => {
     expect([...TONE_WORDS].sort()).toEqual([...schemaEnum("Tone")].sort());
@@ -62,9 +70,16 @@ describe("the standard's words the simple style restates", () => {
 
   it("names the standard's step words, in the standard's order", () => {
     expect(PIPE_STAGES).toEqual(STANDARD_STAGES);
-    expect(PIPE_TASKS).toEqual(STANDARD_TASKS);
+    expect(PIPE_TASKS).toEqual([...STANDARD_TASKS, ...AWAITING_THE_STANDARD]);
     expect(PIPE_FOCUSES).toEqual(STANDARD_FOCUSES);
     expect(PIPE_STAKES).toEqual(STANDARD_STAKES);
+  });
+
+  it("awaits only task words the pinned standard does not list yet", () => {
+    for (const word of AWAITING_THE_STANDARD) {
+      expect(STANDARD_TASKS as readonly string[]).not.toContain(word);
+    }
+    expect(PIPE_TASKS).toContain("consolidation");
   });
 
   it("names the standard's file format tokens", () => {

@@ -1305,3 +1305,25 @@ prompt = "$brief"
     expect(mainOutput(spec)?.fileFormats).toEqual(["png", "jpeg"]);
   });
 });
+
+describe("the consolidation task", () => {
+  it("reads a step's stated consolidation task as a hint", () => {
+    const meaning = buildMethodMeaning(
+      specOf(`
+domain = "t"
+main_pipe = "merge_notes"
+[pipe.merge_notes]
+type = "PipeLLM"
+description = "Merges the partial notes"
+hints = { task = "consolidation" }
+inputs = { notes = "Text[]" }
+output = "Text"
+prompt = "@notes"
+`),
+    );
+    expect(step(meaning, "merge_notes").task).toMatchObject({
+      value: "consolidation",
+      source: { from: "hint" },
+    });
+  });
+});
