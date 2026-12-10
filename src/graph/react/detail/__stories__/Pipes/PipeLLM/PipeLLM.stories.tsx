@@ -23,6 +23,46 @@ export const Analyze: Story = {
   render: () => <PipeStory node={NODE_ANALYZE_CANDIDATE} spec={ENRICHED_SPEC} />,
 };
 
+/**
+ * A step that states its `action` and its `activity`: the panel shows the
+ * method's own words for it, its action, as every method view titles it.
+ */
+export const OwnWordsAction: Story = {
+  name: "The method's own words: action",
+  render: () => (
+    <PipeStory
+      node={{
+        ...NODE_ANALYZE_CANDIDATE,
+        action: "Analyze the candidate",
+        activity: "Analyzing the candidate",
+      }}
+      spec={ENRICHED_SPEC}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(await canvas.findByText("What it does")).toBeVisible();
+    expect(canvas.getByText("Analyze the candidate")).toBeVisible();
+    expect(canvas.queryByText("Analyzing the candidate")).toBeNull();
+  },
+};
+
+/** A step that states only its `activity`: the panel shows it, as the words read during a run. */
+export const OwnWordsActivity: Story = {
+  name: "The method's own words: activity",
+  render: () => (
+    <PipeStory
+      node={{ ...NODE_ANALYZE_CANDIDATE, activity: "Analyzing the candidate" }}
+      spec={ENRICHED_SPEC}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(await canvas.findByText("During a run")).toBeVisible();
+    expect(canvas.getByText("Analyzing the candidate")).toBeVisible();
+  },
+};
+
 export const Score: Story = {
   render: () => <PipeStory node={NODE_SCORE_MATCH} spec={ENRICHED_SPEC} />,
 };
