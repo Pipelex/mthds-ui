@@ -304,17 +304,36 @@ function computeDepths(
   return depthCache;
 }
 
+/** The side of its layer a node is aligned to when the layer starts level: the side the flow enters by. */
+function layerStartAlignment(direction: GraphDirection): string {
+  switch (direction) {
+    case "LR":
+      return "LEFT";
+    case "RL":
+      return "RIGHT";
+    case "BT":
+      return "BOTTOM";
+    default:
+      return "TOP"; // TB
+  }
+}
+
 // ─── Leaf node builder ──────────────────────────────────────────────────────
 
-function makeLeafNode(nodeId: string, dims: NodeDimensions, direction: GraphDirection): ElkNode {
+function makeLeafNode(
+  nodeId: string,
+  dims: NodeDimensions,
+  direction: GraphDirection,
+  alignLayerStart: boolean,
+): ElkNode {
+  const layoutOptions: LayoutOptions = { "elk.portConstraints": "FIXED_POS" };
+  if (alignLayerStart) layoutOptions["elk.alignment"] = layerStartAlignment(direction);
   return {
     id: nodeId,
     width: dims.width,
     height: dims.height,
     ports: makePorts(nodeId, dims, direction),
-    layoutOptions: {
-      "elk.portConstraints": "FIXED_POS",
-    },
+    layoutOptions,
   };
 }
 
@@ -358,6 +377,7 @@ export function buildElkGraph(
   const nodesep = layoutConfig?.nodesep ?? 80;
   const ranksep = layoutConfig?.ranksep ?? 70;
   const routeEdges = layoutConfig?.routeEdges ?? false;
+  const alignLayerStart = layoutConfig?.alignLayerStart ?? false;
   const groupPadding = layoutConfig?.groupPadding ?? {
     x: CONTROLLER_PADDING_X,
     top: CONTROLLER_PADDING_TOP,
@@ -391,7 +411,7 @@ export function buildElkGraph(
     const elkChildren: ElkNode[] = nodes.map((node) => {
       const dims = estimateNodeDimensions(node, isHorizontal);
       dimensionMap[node.id] = dims;
-      return makeLeafNode(node.id, dims, direction);
+      return makeLeafNode(node.id, dims, direction, alignLayerStart);
     });
 
     const elkEdges: ElkExtendedEdge[] = edges.map((edge) => makeElkEdge(edge, routeEdges));
@@ -435,6 +455,9 @@ export function buildElkGraph(
       "elk.spacing.edgeNode": edgeNodeSpacing,
       "elk.layered.spacing.edgeNodeBetweenLayers": edgeNodeSpacing,
     };
+    // A frame starts level with what sits beside it as a step does, or a
+    // smaller frame is centred on the room its larger neighbour takes.
+    if (alignLayerStart) ctrlLayoutOptions["elk.alignment"] = layerStartAlignment(direction);
 
     const children: ElkNode[] = [];
     const directChildren = analysis.containmentTree[ctrlId] || [];
@@ -450,7 +473,7 @@ export function buildElkGraph(
         if (graphNode) {
           const dims = estimateNodeDimensions(graphNode, isHorizontal);
           dimensionMap[childId] = dims;
-          children.push(makeLeafNode(childId, dims, direction));
+          children.push(makeLeafNode(childId, dims, direction, alignLayerStart));
         }
       }
     }
@@ -461,7 +484,7 @@ export function buildElkGraph(
         if (!children.some((c) => c.id === node.id)) {
           const dims = estimateNodeDimensions(node, isHorizontal);
           dimensionMap[node.id] = dims;
-          children.push(makeLeafNode(node.id, dims, direction));
+          children.push(makeLeafNode(node.id, dims, direction, alignLayerStart));
         }
       }
     }
@@ -489,7 +512,7 @@ export function buildElkGraph(
     if (!childToCtrl[node.id] && !analysis.controllerNodeIds.has(node.id)) {
       const dims = estimateNodeDimensions(node, isHorizontal);
       dimensionMap[node.id] = dims;
-      rootChildren.push(makeLeafNode(node.id, dims, direction));
+      rootChildren.push(makeLeafNode(node.id, dims, direction, alignLayerStart));
     }
   }
 

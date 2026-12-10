@@ -13,6 +13,7 @@ import type {
   PipeOperatorType,
   PipeStatus,
   GraphSpecNodeIo,
+  GraphSpecNodeIoItem,
 } from "../types";
 import { NODE_TYPE_PIPE_CARD, NODE_TYPE_STUFF, stuffNodeId } from "../types";
 import type { Problem } from "mthds/errors";
@@ -700,6 +701,92 @@ export function makeNestedBatchSpec(failedId?: string): GraphSpec {
       target: `summarize_${d}`,
       kind: "contains",
     });
+  }
+  return finalizeSpec(nodes, edges);
+}
+
+/**
+ * A run over one document of two batches side by side, both reading the same
+ * list: Batch(documents) > Seq(split, read, summarize), whose branch is three
+ * steps long, and Batch(documents) > Seq(classify, label), two steps long. In
+ * the simple style each is a "for each" frame, of different sizes.
+ */
+export function makeSiblingBatchesSpec(): GraphSpec {
+  const nodes: GraphSpecNode[] = [];
+  const edges: GraphSpecEdge[] = [];
+  const documents = { digest: "documents", name: "documents", concept: "Document" };
+  const operator = (
+    id: string,
+    pipeType: PipeOperatorType,
+    input: GraphSpecNodeIoItem,
+    output: GraphSpecNodeIoItem,
+  ): GraphSpecNode => ({
+    id,
+    kind: "operator",
+    pipe_type: pipeType,
+    pipe_code: id.replace(/_1$/, ""),
+    status: "succeeded",
+    io: { inputs: [input], outputs: [output] },
+  });
+  const branches = [
+    {
+      batch: "summarize_each",
+      branch: "summarize_document_1",
+      item: "document_1",
+      steps: [
+        ["split_1", "PipeExtract", "pages_1", "Page"],
+        ["read_1", "PipeLLM", "notes_1", "Text"],
+        ["summarize_1", "PipeLLM", "summary_1", "Text"],
+      ],
+      results: "summaries",
+    },
+    {
+      batch: "label_each",
+      branch: "label_document_1",
+      item: "labelled_document_1",
+      steps: [
+        ["classify_1", "PipeLLM", "kind_1", "Text"],
+        ["label_1", "PipeLLM", "tag_1", "Text"],
+      ],
+      results: "tags",
+    },
+  ] as const;
+  for (const { batch, branch, item, steps, results } of branches) {
+    const itemIo = { digest: item, name: "document", concept: "Document" };
+    const [, , resultDigest, resultConcept] = steps[steps.length - 1];
+    const resultIo = { digest: resultDigest, name: "result", concept: resultConcept };
+    nodes.push({
+      id: batch,
+      kind: "controller",
+      pipe_type: "PipeBatch",
+      pipe_code: batch,
+      status: "succeeded",
+      io: {
+        inputs: [{ ...documents, multiplicity: true }],
+        outputs: [{ digest: results, name: results, concept: resultConcept, multiplicity: true }],
+      },
+    });
+    nodes.push({
+      id: branch,
+      kind: "controller",
+      pipe_type: "PipeSequence",
+      pipe_code: branch.replace(/_1$/, ""),
+      status: "succeeded",
+      io: { inputs: [itemIo], outputs: [resultIo] },
+    });
+    batchItemEdges(edges, batch, branch, {
+      list: "documents",
+      item,
+      result: resultDigest,
+      results,
+    });
+    let previous: GraphSpecNodeIoItem = itemIo;
+    for (const [id, pipeType, digest, concept] of steps) {
+      const output = { digest, name: digest.replace(/_1$/, ""), concept };
+      nodes.push(operator(id, pipeType, previous, output));
+      edges.push({ id: `e_${id}`, source: branch, target: id, kind: "contains" });
+      previous = output;
+    }
   }
   return finalizeSpec(nodes, edges);
 }
