@@ -7,6 +7,7 @@ import type { GraphSpec } from "@graph/types";
 import {
   authorSpellings,
   buildMethodMeaning,
+  descriptionTitle,
   firstSentence,
   spellAsAuthor,
   questionOf,
@@ -106,6 +107,39 @@ prompt = "@z"
     ["Checks the y.\n\nThen more.", "Checks the y."],
   ])("keeps %j to its first sentence, %j", (text, sentence) => {
     expect(firstSentence(text)).toBe(sentence);
+  });
+
+  it.each([
+    // A semicolon, a colon or a dash ends the first clause.
+    [
+      "Route the reader to its model; a model no pipe runs on fails the run",
+      "Route the reader to its model",
+    ],
+    ["Extract the totals: one row per invoice line", "Extract the totals"],
+    ["Draft the reply — short and polite", "Draft the reply"],
+    ["Draft the reply—short and polite", "Draft the reply"],
+    ["Draft the reply - short and polite", "Draft the reply"],
+    ["Draft the reply – short and polite", "Draft the reply"],
+    // A clause of one word is no title, and a hyphen or a time is no clause's end.
+    ["Note: the totals are summed per line", "Note: the totals are summed per line"],
+    ["Write a follow-up at 10:30 sharp", "Write a follow-up at 10:30 sharp"],
+    // Past twelve words, the title stops at the last comma within them.
+    [
+      "Route the reader to the pipe that runs on its model, which the CLI names as reader_model",
+      "Route the reader to the pipe that runs on its model",
+    ],
+    [
+      "The reader looks at what came in, its pictures among it, and at the result as the app shows it, and writes what struck it",
+      "The reader looks at what came in, its pictures among it",
+    ],
+    // With no comma to stop at, it is cut after twelve words.
+    [
+      "Read every page of the contract and list each clause that binds the client to pay",
+      "Read every page of the contract and list each clause that binds…",
+    ],
+    ["Score the CV vs. the job", "Score the CV vs. the job"],
+  ])("titles a description %j as %j", (description, title) => {
+    expect(descriptionTitle(description)).toBe(title);
   });
 
   it("titles a step by a first sentence that runs past an abbreviation", () => {

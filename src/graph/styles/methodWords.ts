@@ -246,23 +246,56 @@ export function sameOutcomes(a: readonly OutcomeKey[], b: readonly OutcomeKey[])
 }
 
 /**
+ * Where a clause ends inside a sentence: a semicolon, a colon before a space
+ * (never a time's, "10:30"), an em dash, or an en dash or a hyphen set off by
+ * spaces (never a compound's, "follow-up").
+ */
+const CLAUSE_END = /\s*(?:;|:(?=\s|$)|—|\s[–-](?=\s))/u;
+
+/**
+ * A text's first clause: up to its first semicolon, colon or dash
+ * (`CLAUSE_END`), so "Not reviewed: client ambiguous" reads "Not reviewed".
+ * A first clause of one word is no clause ("Note: the totals…" stays whole),
+ * nor is an empty one.
+ */
+export function firstClause(text: string): string {
+  const match = CLAUSE_END.exec(text);
+  if (!match) return text;
+  const head = text.slice(0, match.index).trim();
+  return head.split(/\s+/).length >= 2 ? head : text;
+}
+
+/**
  * A branch's outcomes as one label, as an arrow or a row says them: each
  * outcome by its label when the condition gives it one, else in plain words
  * (`outcomeKeyLabel`; the default outcome reads "Otherwise"), joined by "or".
  * Plain words after the first go in lower case, unless they open with an
- * acronym, as `humanizeInSentence` keeps one ("Text or PDF").
+ * acronym, as `humanizeInSentence` keeps one ("Text or PDF"). A branch taken
+ * on several outcomes says each label by its first clause (`firstClause`),
+ * once, so "Not reviewed: client ambiguous" and "Not reviewed: client not a
+ * party" with the default read "Not reviewed or otherwise"; a branch taken on
+ * one keeps its label whole.
  */
 export function outcomeArrowLabel(
   outcomes: readonly OutcomeKey[],
   condition: PipeBlueprintUnion | null | undefined,
 ): string {
+  const several = outcomes.length > 1;
   const labels = outcomes.map((key, index) => {
     const words = outcomeWordsOf(condition, key);
-    if (words?.label) return words.label;
+    if (words?.label) return several ? firstClause(words.label) : words.label;
     const label = key === null ? DEFAULT_OUTCOME_WORDS : outcomeKeyLabel(key);
     return index === 0 ? label : wordsInSentence(label);
   });
-  return labels.join(" or ");
+  const said = new Set<string>();
+  return labels
+    .filter((label) => {
+      const spoken = label.toLowerCase();
+      if (said.has(spoken)) return false;
+      said.add(spoken);
+      return true;
+    })
+    .join(" or ");
 }
 
 /** What the default outcome is called when the method does not name it. */

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **A step's title stops at its first clause**: the simple style titled a step by its description's whole first sentence, so a long one was set small and cut with an ellipsis, a decision's diamond ran past a semicolon, and two branches sharing one description read identically. A title taken from a description now stops before a semicolon, a colon or a dash and at twelve words, at the last comma within them when there is one, two first steps of one decision's branches that would read alike are each followed by their arrow's words ("… (Claude 5.5 opus)"), and a support dot's label takes a second line rather than being cut. A branch taken on several outcomes says each outcome's label by its first clause, once, so "Not reviewed: client ambiguous" and "Not reviewed: client not a party" with the default read "Not reviewed or otherwise", in the simple graph and timeline styles alike; the rule is `firstClause`, new in `./graph`. See [docs/graph-styles.md](docs/graph-styles.md#what-the-simple-style-draws).
+
 ## [v0.68.1] - 2026-12-10
 
 ### Added

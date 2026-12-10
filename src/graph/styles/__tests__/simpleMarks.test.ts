@@ -9,7 +9,7 @@ import {
   NODE_TYPE_SIMPLE_DECISION,
   NODE_TYPE_SIMPLE_STEP,
 } from "@graph/types";
-import { applySimpleMarks, chipRows, marksOf } from "@graph/styles/simple/simpleMarks";
+import { applySimpleMarks, chipRows, DOT_SIZE, marksOf } from "@graph/styles/simple/simpleMarks";
 import { simpleDecisionSize, simpleEdgeLabelSize } from "@graph/styles/simpleStyle";
 import { buildMethodMeaning } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
@@ -504,5 +504,85 @@ prompt = "@readings"
     ["folded", true],
   ])("takes the inner step's words when the batch states no activity and is %s", (_how, folded) => {
     expect(titles(batchOf(null), folded)[0]).toBe("Reading a page");
+  });
+});
+
+describe("long titles", () => {
+  // A panel review's shape: a decision whose two branches share one long
+  // description, and a template step drawn as a dot.
+  const panel = buildStaticGraphSpecFromToml(`
+domain = "panel"
+main_pipe = "review_result"
+[concept.ReaderReview]
+description = "What one reader says"
+[concept.ReaderReview.structure]
+struck = { type = "text", description = "What struck the reader", required = true }
+[concept.PanelReview]
+description = "A reader's review"
+[concept.PanelReview.structure]
+review = { type = "concept", concept_ref = "ReaderReview", description = "The review", required = true }
+[pipe.review_result]
+type = "PipeSequence"
+description = "Have the reader review the result"
+inputs = { reader_model = "Text", pages = "Image[]" }
+output = "PanelReview"
+steps = [{ pipe = "write_review", result = "review" }, { pipe = "assemble_review", result = "panel_review" }]
+[pipe.write_review]
+type = "PipeCondition"
+description = "Route the reader to the pipe that runs on its model, which the CLI names as reader_model; a model no pipe runs on fails the run"
+inputs = { reader_model = "Text", pages = "Image[]" }
+output = "ReaderReview"
+expression = "reader_model.text"
+default_outcome = "fail"
+[pipe.write_review.outcomes]
+"claude-5.5-opus" = "write_review_on_claude"
+"gemini-3.5-flash" = "write_review_on_gemini"
+[pipe.write_review_on_claude]
+type = "PipeLLM"
+description = "The reader looks at what came in, its pictures among it, and at the result as the app shows it, and writes what struck it"
+inputs = { pages = "Image[]" }
+output = "ReaderReview"
+prompt = "@pages"
+[pipe.write_review_on_gemini]
+type = "PipeLLM"
+description = "The reader looks at what came in, its pictures among it, and at the result as the app shows it, and writes what struck it"
+inputs = { pages = "Image[]" }
+output = "ReaderReview"
+prompt = "@pages"
+[pipe.assemble_review]
+type = "PipeCompose"
+description = "Put the reader's review in the panel's output"
+inputs = { review = "ReaderReview" }
+output = "PanelReview"
+[pipe.assemble_review.construct]
+review = { from = "review" }
+`).spec;
+  const projection = projectStyle(panel, "simple");
+  const titleOf = (pipeCode: string) => {
+    const id = panel.nodes.find((node) => node.pipe_code === pipeCode)?.id;
+    const node = projection.nodes.find((candidate) => candidate.id === id);
+    return (node?.data.simple as { title: string } | undefined)?.title;
+  };
+
+  it("asks the decision in its first clause, short of the word cap", () => {
+    expect(titleOf("write_review")).toBe("Route the reader to the pipe that runs on its model");
+  });
+
+  it("tells two branches that would read alike apart by their outcomes", () => {
+    expect(titleOf("write_review_on_claude")).toBe(
+      "The reader looks at what came in, its pictures among it (Claude 5.5 opus)",
+    );
+    expect(titleOf("write_review_on_gemini")).toBe(
+      "The reader looks at what came in, its pictures among it (Gemini 3.5 flash)",
+    );
+  });
+
+  it("gives a dot's label a second line rather than cutting it", () => {
+    const id = panel.nodes.find((node) => node.pipe_code === "assemble_review")?.id;
+    const dot = projection.nodes.find((candidate) => candidate.id === id);
+    expect(marksOf(dot?.data ?? {})).toMatchObject({ dot: true });
+    expect(titleOf("assemble_review")).toBe("Put the reader's review in the panel's output");
+    expect(dot?.data.layoutSize?.height).toBeGreaterThan(DOT_SIZE.height);
+    expect(dot?.data.layoutSize?.width).toBe(DOT_SIZE.width);
   });
 });

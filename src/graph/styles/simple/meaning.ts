@@ -30,7 +30,7 @@ import { BINDING_STEP_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
-import { isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
+import { firstClause, isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
@@ -490,10 +490,42 @@ export function firstSentence(text: string): string {
   return text;
 }
 
+/** The most words a title taken from a description runs to (`descriptionTitle`). */
+export const TITLE_MAX_WORDS = 12;
+
+/** The fewest words a title cut at a comma keeps, so a short opening phrase is no title. */
+const TITLE_MIN_WORDS = 3;
+
 /**
- * A step's title: its `activity`, else the first sentence of its description,
- * else its code in words. Neither is rewritten: a title is the author's words,
- * never a guessed verb form, which would work on English progressives alone.
+ * A title taken from a description: its first sentence (`firstSentence`), that
+ * sentence's first clause (`firstClause`: up to a semicolon, a colon or a
+ * dash), without its closing full stop, and at most `TITLE_MAX_WORDS` words.
+ * A longer clause stops at the last comma within them, so "Route the reader
+ * to the pipe that runs on its model, which the CLI names…" reads "Route the
+ * reader to the pipe that runs on its model"; a clause with no comma there is
+ * cut after them with an ellipsis. The full description stays in the detail
+ * panel.
+ */
+export function descriptionTitle(description: string): string {
+  const clause = firstClause(firstSentence(description.trim()).replace(/[.]$/, ""));
+  const words = clause.split(/\s+/);
+  if (words.length <= TITLE_MAX_WORDS) return clause;
+  const kept = words.slice(0, TITLE_MAX_WORDS);
+  for (let last = kept.length - 1; last >= TITLE_MIN_WORDS - 1; last -= 1) {
+    if (kept[last].endsWith(","))
+      return kept
+        .slice(0, last + 1)
+        .join(" ")
+        .slice(0, -1);
+  }
+  return `${kept.join(" ").replace(/[,;:]$/, "")}…`;
+}
+
+/**
+ * A step's title: its `activity`, else its description's title
+ * (`descriptionTitle`), else its code in words. Neither is rewritten: a title
+ * is the author's words, never a guessed verb form, which would work on
+ * English progressives alone.
  */
 export function stepTitle(
   node: GraphSpecNode,
@@ -503,7 +535,7 @@ export function stepTitle(
   if (activity && activity.trim() !== "") return { text: activity.trim(), source: "activity" };
   const description = pipe?.description || node.description;
   if (description && description !== node.pipe_code) {
-    return { text: firstSentence(description.trim()).replace(/[.]$/, ""), source: "description" };
+    return { text: descriptionTitle(description), source: "description" };
   }
   return { text: sentenceCase(humanizeIdentifier(node.pipe_code ?? node.id)), source: "code" };
 }

@@ -89,8 +89,31 @@ export function marksOf(data: Record<string, unknown>): SimpleMarks | undefined 
   return data.marks as SimpleMarks | undefined;
 }
 
-/** The size of a plumbing dot with its short label. */
+/** The size of a plumbing dot with a label of one line. */
 export const DOT_SIZE = { width: 196, height: 30 };
+
+/** A dot's label: its font size and line height (`.simple-dot` in the stylesheet), and its lines. */
+const DOT_LABEL_FONT_PX = 10.5;
+const DOT_LABEL_LINE_PX = 13;
+const DOT_LABEL_MAX_LINES = 2;
+/**
+ * The width a dot's label wraps at: the dot less its padding (8 pixels a
+ * side), its border, its mark (8) and the gap after it (6), room for a run's
+ * status mark and its gap, and the slack every wrap keeps.
+ */
+const DOT_LABEL_WIDTH_PX = DOT_SIZE.width - 2 * 8 - 2 * 1 - (8 + 6) - (18 + 6) - 2;
+
+/**
+ * The size of a plumbing dot for its label: one line, or two when the label
+ * needs them, where it is cut with an ellipsis past the second.
+ */
+export function simpleDotSize(title: string): { width: number; height: number } {
+  const wrap = estimateWrap(title, DOT_LABEL_WIDTH_PX, DOT_LABEL_FONT_PX, DOT_LABEL_MAX_LINES);
+  return {
+    width: DOT_SIZE.width,
+    height: DOT_SIZE.height + (Math.max(1, wrap.drawnLines) - 1) * DOT_LABEL_LINE_PX,
+  };
+}
 
 const THREAD_STROKE = "var(--simple-thread)";
 
@@ -198,6 +221,21 @@ export function applySimpleMarks(args: {
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
 
+  // A binding step is named after its field, and a step with no words of its
+  // own after its code, both by the projection; the meaning model has nothing better.
+  const stepTitleOf = (step: StepMeaning, projected: string): string =>
+    spell(
+      step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
+        ? projected
+        : step.title.text,
+    );
+  const siblingTitles = distinguishSiblings(args, meaning, (node) => {
+    const simple = node.data.simple;
+    if (node.type !== NODE_TYPE_SIMPLE_STEP || simple?.kind !== "step") return null;
+    const step = speakingStep(meaning, graphspec, node.id);
+    return step ? stepTitleOf(step, simple.title) : null;
+  });
+
   const nodes = args.nodes.map((node): GraphNode => {
     const data = { ...node.data };
     const simple = data.simple;
@@ -212,13 +250,7 @@ export function applySimpleMarks(args: {
         simple.innerStepCount === undefined;
       const stepped = stepMarks(step, everyStepCallsModel);
       const marks = { ...stepped, dot: stepped.dot && plumbing };
-      // A binding step is named after its field, and a step with no words of its
-      // own after its code, both by the projection; the meaning model has nothing better.
-      const title = spell(
-        step.pipeType === BINDING_STEP_TYPE || step.title.source === "code"
-          ? simple.title
-          : step.title.text,
-      );
+      const title = siblingTitles.get(node.id) ?? stepTitleOf(step, simple.title);
       data.marks = marks;
       data.labelText = title;
       data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
@@ -231,7 +263,7 @@ export function applySimpleMarks(args: {
         );
         marks.footSplit = size.footSplit;
         data.layoutSize = { width: size.width, height: size.height };
-      } else data.layoutSize = { ...DOT_SIZE };
+      } else data.layoutSize = simpleDotSize(title);
       onThreadById.set(node.id, marks.onThread);
       return { ...node, data };
     }
@@ -373,6 +405,55 @@ export function applySimpleMarks(args: {
     return next;
   });
   return { nodes: nodes.filter((node) => !absorbed.has(node.id)), edges, absorbed };
+}
+
+/**
+ * The titles of a decision's branch steps that would read alike, case aside,
+ * each followed by the words its arrow is labelled with, so two branches
+ * whose steps share one description ("The reader looks at what came in")
+ * read "… (Claude 5.5 opus)" and "… (Gemini 3.5 flash)". The arrow's words
+ * are the verdict option it answers with (`answerLabel`), else its outcome
+ * words. A step reached by no arrow of the decision, or by arrows of several
+ * branches, keeps its title.
+ */
+function distinguishSiblings(
+  args: { nodes: GraphNode[]; edges: GraphEdge[] },
+  meaning: MethodMeaning,
+  titleOf: (node: GraphNode) => string | null,
+): Map<string, string> {
+  const byId = new Map(args.nodes.map((node) => [node.id, node]));
+  const decisions = new Set(
+    args.nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),
+  );
+  const branchWords = new Map<string, Map<string, Set<string>>>();
+  for (const edge of args.edges) {
+    if (!decisions.has(edge.source)) continue;
+    const words = answerLabel(meaning, edge) ?? edge.label;
+    if (!words) continue;
+    const byTarget = branchWords.get(edge.source) ?? new Map<string, Set<string>>();
+    branchWords.set(edge.source, byTarget);
+    const said = byTarget.get(edge.target) ?? new Set<string>();
+    byTarget.set(edge.target, said);
+    said.add(words);
+  }
+  const titles = new Map<string, string>();
+  for (const byTarget of branchWords.values()) {
+    const alike = new Map<string, { id: string; title: string; words: string }[]>();
+    for (const [id, said] of byTarget) {
+      const node = byId.get(id);
+      const title = node ? titleOf(node) : null;
+      if (title === null || said.size !== 1) continue;
+      const spoken = title.toLowerCase();
+      const group = alike.get(spoken) ?? [];
+      alike.set(spoken, group);
+      group.push({ id, title, words: [...said][0] });
+    }
+    for (const group of alike.values()) {
+      if (group.length < 2) continue;
+      for (const { id, title, words } of group) titles.set(id, `${title} (${words})`);
+    }
+  }
+  return titles;
 }
 
 /**

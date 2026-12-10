@@ -23,9 +23,6 @@ const SAME_NODE_COUNT: readonly ReviewFixtureId[] = [
   "SIMPLE_CONDITION",
 ];
 
-/** Fixtures with an authored description too long even for the smallest title fit: cut with a tooltip, by design. */
-const LONG_DESCRIPTIONS: readonly ReviewFixtureId[] = ["CV_BATCH_SCREENING"];
-
 /**
  * Methods larger than one screen holds legibly at fit view, left to right: the
  * five methods the meaning marks were designed on, with and without their facts,
@@ -86,12 +83,10 @@ describe.each(REVIEW_FIXTURE_IDS)("the review rubric on %s", (id) => {
     }
   });
 
-  it("R3: sets every step title whole, unless its author wrote more than the smallest fit holds", () => {
-    if (LONG_DESCRIPTIONS.includes(id)) {
-      expect(simple.cutTitles.length).toBeGreaterThan(0);
-    } else {
-      expect(simple.cutTitles).toEqual([]);
-    }
+  // A title taken from a description stops at its first clause and at twelve
+  // words, so even a long description is set whole (descriptionTitle).
+  it("R3: sets every step title whole", () => {
+    expect(simple.cutTitles).toEqual([]);
   });
 
   // A long title set smaller than full size falls below the full-size bar at fit

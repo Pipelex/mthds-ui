@@ -117,6 +117,25 @@ describe("outcome words", () => {
     expect(outcomeArrowLabel(["high", null], null)).toBe("High or otherwise");
   });
 
+  it("says a branch taken on several outcomes by each label's first clause, once", () => {
+    const condition: PipeConditionBlueprint = {
+      ...CONDITION,
+      outcome_map: { ambiguous: "skip", not_party: "skip", party: "review" },
+      default_outcome: "skip",
+      outcome_words: {
+        ambiguous: { label: "Not reviewed: client ambiguous", description: null, tone: null },
+        not_party: { label: "Not reviewed: client not a party", description: null, tone: null },
+        party: { label: "Reviewed: client is a party", description: null, tone: null },
+      },
+      default_outcome_words: null,
+    };
+    expect(outcomeArrowLabel(["ambiguous", "not_party", null], condition)).toBe(
+      "Not reviewed or otherwise",
+    );
+    // A branch taken on one outcome keeps its label whole.
+    expect(outcomeArrowLabel(["party"], condition)).toBe("Reviewed: client is a party");
+  });
+
   it("labels an outcome named like an inherited property in plain words", () => {
     expect(outcomeArrowLabel(["constructor"], null)).toBe("Constructor");
     expect(outcomeArrowLabel(["high", "constructor"], null)).toBe("High or constructor");
