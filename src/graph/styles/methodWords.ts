@@ -127,6 +127,11 @@ export function activityTitle(pipe: StepWordingSource | null | undefined): strin
   return sentenceCase(pipe?.activity ?? "") || null;
 }
 
+/** A pipe's `action` as a title, or `null` when it states none. */
+export function actionTitle(pipe: StepWordingSource | null | undefined): string | null {
+  return sentenceCase(pipe?.action ?? "") || null;
+}
+
 // ─── A condition's outcome words ─────────────────────────────────────────────
 
 /** An outcome's words for people, each `null` when the method does not give it. */

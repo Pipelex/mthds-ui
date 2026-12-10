@@ -24,11 +24,12 @@ export const Analyze: Story = {
 };
 
 /**
- * A step that states its `action` and its `activity`: the panel shows the
- * method's own words for it, its action, as every method view titles it.
+ * A step that states its `action` and its `activity`: the panel shows both,
+ * what the step does and what a run shows while it works, since neither is
+ * derived from the other.
  */
 export const OwnWordsAction: Story = {
-  name: "The method's own words: action",
+  name: "The method's own words: action and activity",
   render: () => (
     <PipeStory
       node={{
@@ -43,7 +44,8 @@ export const OwnWordsAction: Story = {
     const canvas = within(canvasElement);
     expect(await canvas.findByText("What it does")).toBeVisible();
     expect(canvas.getByText("Analyze the candidate")).toBeVisible();
-    expect(canvas.queryByText("Analyzing the candidate")).toBeNull();
+    expect(canvas.getByText("During a run")).toBeVisible();
+    expect(canvas.getByText("Analyzing the candidate")).toBeVisible();
   },
 };
 
@@ -60,6 +62,7 @@ export const OwnWordsActivity: Story = {
     const canvas = within(canvasElement);
     expect(await canvas.findByText("During a run")).toBeVisible();
     expect(canvas.getByText("Analyzing the candidate")).toBeVisible();
+    expect(canvas.queryByText("What it does")).toBeNull();
   },
 };
 
