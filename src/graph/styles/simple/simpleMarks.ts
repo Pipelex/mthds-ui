@@ -30,6 +30,8 @@ import { authorSpellings, ownEntry, spellAsAuthor } from "./meaning";
 import type { MetricFact } from "./meaning";
 import { humanizeName, sentenceCase } from "@graph/styles/humanize";
 import { estimateWrap, textWidthPx } from "@graph/styles/textMetrics";
+import { branchLabel } from "@graph/styles/methodWords";
+import type { SpokenOutcome } from "@graph/styles/methodWords";
 import {
   simpleDecisionSize,
   simpleEdgeLabelSize,
@@ -102,6 +104,28 @@ const DOT_LABEL_MAX_LINES = 2;
  * status mark and its gap, and the slack every wrap keeps.
  */
 const DOT_LABEL_WIDTH_PX = DOT_SIZE.width - 2 * 8 - 2 * 1 - (8 + 6) - (18 + 6) - 2;
+
+/**
+ * A dot's label for a title followed by the words that tell it from its
+ * siblings (`distinguishSiblings`): the title is cut, a word at a time and
+ * with an ellipsis, until the whole label fits the dot's two lines, so the
+ * words in brackets are never the ones the dot loses.
+ */
+function dotTitleWithSuffix(title: string, suffix: string): string {
+  const fits = (label: string) =>
+    !estimateWrap(label, DOT_LABEL_WIDTH_PX, DOT_LABEL_FONT_PX, DOT_LABEL_MAX_LINES).clamped;
+  const whole = `${title} (${suffix})`;
+  if (fits(whole)) return whole;
+  const words = title.split(/\s+/);
+  for (let kept = words.length - 1; kept >= 1; kept -= 1) {
+    const label = `${words
+      .slice(0, kept)
+      .join(" ")
+      .replace(/[,;:]$/, "")}… (${suffix})`;
+    if (fits(label) || kept === 1) return label;
+  }
+  return whole;
+}
 
 /**
  * The size of a plumbing dot for its label: one line, or two when the label
@@ -250,7 +274,12 @@ export function applySimpleMarks(args: {
         simple.innerStepCount === undefined;
       const stepped = stepMarks(step, everyStepCallsModel);
       const marks = { ...stepped, dot: stepped.dot && plumbing };
-      const title = siblingTitles.get(node.id) ?? stepTitleOf(step, simple.title);
+      const sibling = siblingTitles.get(node.id);
+      const title = !sibling
+        ? stepTitleOf(step, simple.title)
+        : marks.dot
+          ? dotTitleWithSuffix(sibling.title, sibling.words)
+          : `${sibling.title} (${sibling.words})`;
       data.marks = marks;
       data.labelText = title;
       data.simple = { ...simple, title, titleFit: simpleTitleFit(title).fit };
@@ -413,14 +442,17 @@ export function applySimpleMarks(args: {
  * whose steps share one description ("The reader looks at what came in")
  * read "… (Claude 5.5 opus)" and "… (Gemini 3.5 flash)". The arrow's words
  * are the verdict option it answers with (`answerLabel`), else its outcome
- * words. A step reached by no arrow of the decision, or by arrows of several
- * branches, keeps its title.
+ * words. Only titles that branches with different words share are followed:
+ * a branch that fans out to several steps reading alike, a parallel's, gives
+ * each the same words, which would tell nothing apart. A step reached by no
+ * arrow of the decision, or by arrows of several branches, keeps its title;
+ * a dot's title is cut to keep the words (`dotTitleWithSuffix`).
  */
 function distinguishSiblings(
   args: { nodes: GraphNode[]; edges: GraphEdge[] },
   meaning: MethodMeaning,
   titleOf: (node: GraphNode) => string | null,
-): Map<string, string> {
+): Map<string, { title: string; words: string }> {
   const byId = new Map(args.nodes.map((node) => [node.id, node]));
   const decisions = new Set(
     args.nodes.filter((node) => node.type === NODE_TYPE_SIMPLE_DECISION).map((node) => node.id),
@@ -436,7 +468,7 @@ function distinguishSiblings(
     byTarget.set(edge.target, said);
     said.add(words);
   }
-  const titles = new Map<string, string>();
+  const titles = new Map<string, { title: string; words: string }>();
   for (const byTarget of branchWords.values()) {
     const alike = new Map<string, { id: string; title: string; words: string }[]>();
     for (const [id, said] of byTarget) {
@@ -449,8 +481,9 @@ function distinguishSiblings(
       group.push({ id, title, words: [...said][0] });
     }
     for (const group of alike.values()) {
-      if (group.length < 2) continue;
-      for (const { id, title, words } of group) titles.set(id, `${title} (${words})`);
+      const told = new Set(group.map(({ words }) => words.toLowerCase()));
+      if (told.size < 2) continue;
+      for (const { id, title, words } of group) titles.set(id, { title, words });
     }
   }
   return titles;
@@ -473,9 +506,11 @@ function branchKey(edge: GraphEdge): string | null {
 /**
  * The words a decision's arrow answers its question with: the verdict
  * option it is taken on, when the condition routes on a verdict and every
- * outcome the arrow carries is one option; null otherwise. The detail panel
- * reads it too, so an arrow whose label went to another arrow of its branch
- * still says its outcome.
+ * outcome the arrow carries is one option; null otherwise. Several options
+ * are said as `branchLabel` says several outcomes, by their first clauses when
+ * those still tell the branch from the other options. The detail panel reads
+ * it too, so an arrow whose label went to another arrow of its branch still
+ * says its outcome.
  */
 export function answerLabel(
   meaning: MethodMeaning,
@@ -484,11 +519,21 @@ export function answerLabel(
   const decision = meaning.steps[edge.source];
   const keys = edge.outcomes ?? [];
   if (!decision?.question || keys.length === 0) return null;
-  const labels = keys.map((key) => {
-    const option = key === null ? undefined : ownEntry(decision.answers, key);
-    return option ? (option.label ?? sentenceCase(humanizeName(option.value))) : null;
+  const spoken = (option: ChoiceOptionWords): SpokenOutcome => ({
+    words: option.label ?? sentenceCase(humanizeName(option.value)),
+    labelled: Boolean(option.label),
   });
-  return labels.every((label) => label !== null) ? [...new Set(labels)].join(" or ") : null;
+  const own: SpokenOutcome[] = [];
+  for (const key of keys) {
+    const option = key === null ? undefined : ownEntry(decision.answers, key);
+    if (!option) return null;
+    own.push(spoken(option));
+  }
+  const taken = new Set(keys);
+  const off = Object.entries(decision.answers)
+    .filter(([value]) => !taken.has(value))
+    .map(([, option]) => spoken(option));
+  return branchLabel(own, off);
 }
 
 /**

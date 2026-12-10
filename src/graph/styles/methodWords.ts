@@ -246,23 +246,106 @@ export function sameOutcomes(a: readonly OutcomeKey[], b: readonly OutcomeKey[])
 }
 
 /**
- * Where a clause ends inside a sentence: a semicolon, a colon before a space
- * (never a time's, "10:30"), an em dash, or an en dash or a hyphen set off by
- * spaces (never a compound's, "follow-up").
+ * Where a clause may end inside a sentence: a semicolon, a colon before a
+ * space (never a time's, "10:30"), an em dash, or an en dash or a hyphen set
+ * off by spaces (never a compound's, "follow-up"). `clauseEnd` says which of
+ * them end one.
  */
-const CLAUSE_END = /\s*(?:;|:(?=\s|$)|—|\s[–-](?=\s))/u;
+const CLAUSE_END = /\s*(?:;|:(?=\s|$)|—|\s[–-](?=\s))/gu;
+
+const OPENING_BRACKETS = "([{";
+const CLOSING_BRACKETS = ")]}";
+
+/**
+ * Where a text's outermost bracket that is never closed opens, or null when
+ * every bracket it opens is closed: "Rank the offers (cheapest first" has one
+ * open at 16.
+ */
+export function unclosedBracket(text: string): number | null {
+  let open = 0;
+  let outermost: number | null = null;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (OPENING_BRACKETS.includes(char)) {
+      if (open === 0) outermost = index;
+      open += 1;
+    } else if (CLOSING_BRACKETS.includes(char) && open > 0) {
+      open -= 1;
+      if (open === 0) outermost = null;
+    }
+  }
+  return outermost;
+}
+
+/**
+ * Where a text's first clause ends (`CLAUSE_END`), or null: never inside an
+ * open bracket ("Score each candidate (1 = weak; 5 = strong)") nor between
+ * two numbers ("a scale of 0 - 100").
+ */
+function clauseEnd(text: string): number | null {
+  for (const match of text.matchAll(CLAUSE_END)) {
+    if (unclosedBracket(text.slice(0, match.index)) !== null) continue;
+    const before = text.slice(0, match.index).trimEnd().slice(-1);
+    const after = text
+      .slice(match.index + match[0].length)
+      .trimStart()
+      .charAt(0);
+    if (/\d/u.test(before) && /\d/u.test(after)) continue;
+    return match.index;
+  }
+  return null;
+}
 
 /**
  * A text's first clause: up to its first semicolon, colon or dash
- * (`CLAUSE_END`), so "Not reviewed: client ambiguous" reads "Not reviewed".
+ * (`clauseEnd`), so "Not reviewed: client ambiguous" reads "Not reviewed".
  * A first clause of one word is no clause ("Note: the totals…" stays whole),
  * nor is an empty one.
  */
 export function firstClause(text: string): string {
-  const match = CLAUSE_END.exec(text);
-  if (!match) return text;
-  const head = text.slice(0, match.index).trim();
+  const end = clauseEnd(text);
+  if (end === null) return text;
+  const head = text.slice(0, end).trim();
   return head.split(/\s+/).length >= 2 ? head : text;
+}
+
+/** One outcome as a branch's label says it: its words, and whether they are its author's label. */
+export interface SpokenOutcome {
+  words: string;
+  labelled: boolean;
+}
+
+/**
+ * A branch's outcomes said as one label, each once, case aside, joined by
+ * "or". A branch taken on several outcomes says each author's label by its
+ * first clause (`firstClause`) when those clauses still tell the branch apart
+ * from the decision's other ways: when an outcome off the branch has a label
+ * of its own and none off it reads as one of the clauses. So "Not reviewed:
+ * client ambiguous" and "Not reviewed: client not a party" beside "Reviewed:
+ * client is a party" read "Not reviewed", but "Risk level: high" and "Risk
+ * level: critical" beside "Risk level: low" stay whole, the clause they share
+ * being what every branch says. A branch taken on one outcome keeps its words
+ * whole.
+ */
+export function branchLabel(own: readonly SpokenOutcome[], off: readonly SpokenOutcome[]): string {
+  const offClauses = new Set(off.map(({ words }) => firstClause(words).toLowerCase()));
+  const shorten =
+    own.length > 1 &&
+    off.some(({ labelled }) => labelled) &&
+    own.every(({ words, labelled }) => {
+      const clause = firstClause(words);
+      return !labelled || clause === words || !offClauses.has(clause.toLowerCase());
+    });
+  const said = new Set<string>();
+  return own
+    .map(({ words, labelled }) => (shorten && labelled ? firstClause(words) : words))
+    .filter((words) => {
+      const spoken = words.toLowerCase();
+      if (said.has(spoken)) return false;
+      said.add(spoken);
+      return true;
+    })
+    .join(" or ");
 }
 
 /**
@@ -271,31 +354,30 @@ export function firstClause(text: string): string {
  * (`outcomeKeyLabel`; the default outcome reads "Otherwise"), joined by "or".
  * Plain words after the first go in lower case, unless they open with an
  * acronym, as `humanizeInSentence` keeps one ("Text or PDF"). A branch taken
- * on several outcomes says each label by its first clause (`firstClause`),
- * once, so "Not reviewed: client ambiguous" and "Not reviewed: client not a
- * party" with the default read "Not reviewed or otherwise"; a branch taken on
- * one keeps its label whole.
+ * on several outcomes says its labels by their first clauses when those still
+ * tell it apart (`branchLabel`), so "Not reviewed: client ambiguous" and "Not
+ * reviewed: client not a party" with the default read "Not reviewed or
+ * otherwise"; a branch taken on one keeps its label whole.
  */
 export function outcomeArrowLabel(
   outcomes: readonly OutcomeKey[],
   condition: PipeBlueprintUnion | null | undefined,
 ): string {
-  const several = outcomes.length > 1;
-  const labels = outcomes.map((key, index) => {
-    const words = outcomeWordsOf(condition, key);
-    if (words?.label) return several ? firstClause(words.label) : words.label;
-    const label = key === null ? DEFAULT_OUTCOME_WORDS : outcomeKeyLabel(key);
-    return index === 0 ? label : wordsInSentence(label);
-  });
-  const said = new Set<string>();
-  return labels
-    .filter((label) => {
-      const spoken = label.toLowerCase();
-      if (said.has(spoken)) return false;
-      said.add(spoken);
-      return true;
-    })
-    .join(" or ");
+  const spoken = (key: OutcomeKey, inSentence: boolean): SpokenOutcome => {
+    const label = outcomeWordsOf(condition, key)?.label;
+    if (label) return { words: label, labelled: true };
+    const words = key === null ? DEFAULT_OUTCOME_WORDS : outcomeKeyLabel(key);
+    return { words: inSentence ? wordsInSentence(words) : words, labelled: false };
+  };
+  const own = outcomes.map((key, index) => spoken(key, index > 0));
+  const taken = new Set(outcomes);
+  const off =
+    condition?.type === "PipeCondition"
+      ? [...Object.keys(condition.outcome_map), ...(condition.default_outcome ? [null] : [])]
+          .filter((key) => !taken.has(key))
+          .map((key) => spoken(key, false))
+      : [];
+  return branchLabel(own, off);
 }
 
 /** What the default outcome is called when the method does not name it. */

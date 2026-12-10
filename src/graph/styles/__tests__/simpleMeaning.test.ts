@@ -138,6 +138,17 @@ prompt = "@z"
       "Read every page of the contract and list each clause that binds…",
     ],
     ["Score the CV vs. the job", "Score the CV vs. the job"],
+    // A cut never falls inside a bracket: its commas are passed over, a comma
+    // after it still ends the title, and an ellipsis goes before it.
+    ["Score each candidate (1 = weak; 5 = strong)", "Score each candidate (1 = weak; 5 = strong)"],
+    [
+      "Rank the offers (cheapest first, then fastest, then the one with most reviews) and pick one",
+      "Rank the offers…",
+    ],
+    [
+      "Compare the two quotes side by side (price, delivery, warranty and rating), then pick one",
+      "Compare the two quotes side by side (price, delivery, warranty and rating)",
+    ],
   ])("titles a description %j as %j", (description, title) => {
     expect(descriptionTitle(description)).toBe(title);
   });

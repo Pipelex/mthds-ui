@@ -30,7 +30,12 @@ import { BINDING_STEP_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
-import { firstClause, isFileValuedOutput, registryConceptLookup } from "@graph/styles/methodWords";
+import {
+  firstClause,
+  isFileValuedOutput,
+  registryConceptLookup,
+  unclosedBracket,
+} from "@graph/styles/methodWords";
 import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
@@ -503,8 +508,11 @@ const TITLE_MIN_WORDS = 3;
  * A longer clause stops at the last comma within them, so "Route the reader
  * to the pipe that runs on its model, which the CLI names…" reads "Route the
  * reader to the pipe that runs on its model"; a clause with no comma there is
- * cut after them with an ellipsis. The full description stays in the detail
- * panel.
+ * cut after them with an ellipsis. Neither cut falls inside a bracket: a comma
+ * in one is passed over, and a cut that would leave one open is made before
+ * it, "Rank the offers (cheapest first, then fastest, …" reading "Rank the
+ * offers…", when that leaves `TITLE_MIN_WORDS`. The full description stays in
+ * the detail panel.
  */
 export function descriptionTitle(description: string): string {
   const clause = firstClause(firstSentence(description.trim()).replace(/[.]$/, ""));
@@ -512,13 +520,15 @@ export function descriptionTitle(description: string): string {
   if (words.length <= TITLE_MAX_WORDS) return clause;
   const kept = words.slice(0, TITLE_MAX_WORDS);
   for (let last = kept.length - 1; last >= TITLE_MIN_WORDS - 1; last -= 1) {
-    if (kept[last].endsWith(","))
-      return kept
-        .slice(0, last + 1)
-        .join(" ")
-        .slice(0, -1);
+    if (!kept[last].endsWith(",")) continue;
+    const head = kept.slice(0, last + 1).join(" ");
+    if (unclosedBracket(head) === null) return head.slice(0, -1);
   }
-  return `${kept.join(" ").replace(/[,;:]$/, "")}…`;
+  const cut = kept.join(" ");
+  const open = unclosedBracket(cut);
+  const before = open === null ? "" : cut.slice(0, open).trimEnd();
+  const head = before.split(/\s+/).length >= TITLE_MIN_WORDS && before !== "" ? before : cut;
+  return `${head.replace(/[,;:]$/, "")}…`;
 }
 
 /**

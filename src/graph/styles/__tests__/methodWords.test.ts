@@ -11,6 +11,7 @@ import reviewNdaBundle from "@timeline/react/__stories__/methods/review_nda.mthd
 import {
   WORDING_SOURCE,
   conditionBranches,
+  firstClause,
   isFileValuedOutput,
   isPlumbingStep,
   outcomeArrowLabel,
@@ -134,6 +135,47 @@ describe("outcome words", () => {
     );
     // A branch taken on one outcome keeps its label whole.
     expect(outcomeArrowLabel(["party"], condition)).toBe("Reviewed: client is a party");
+  });
+
+  it("keeps several labels whole when their first clause is what every branch says", () => {
+    const words = (label: string) => ({ label, description: null, tone: null });
+    const condition: PipeConditionBlueprint = {
+      ...CONDITION,
+      outcome_map: { high: "escalate", critical: "escalate", low: "file" },
+      default_outcome: "file",
+      outcome_words: {
+        high: words("Risk level: high"),
+        critical: words("Risk level: critical"),
+        low: words("Risk level: low"),
+      },
+      default_outcome_words: null,
+    };
+    expect(outcomeArrowLabel(["high", "critical"], condition)).toBe(
+      "Risk level: high or Risk level: critical",
+    );
+    // Beside unlabelled outcomes alone, nothing says the first clause tells the branch apart.
+    const alone: PipeConditionBlueprint = {
+      ...condition,
+      outcome_map: { high: "escalate", critical: "escalate" },
+      outcome_words: { high: words("Risk level: high"), critical: words("Risk level: critical") },
+    };
+    expect(outcomeArrowLabel(["high", "critical"], alone)).toBe(
+      "Risk level: high or Risk level: critical",
+    );
+  });
+
+  it.each([
+    ["Not reviewed: client ambiguous", "Not reviewed"],
+    // Never inside a bracket, nor between two numbers.
+    ["Score each candidate (1 = weak; 5 = strong)", "Score each candidate (1 = weak; 5 = strong)"],
+    ["Rate the answer on a scale of 0 - 100", "Rate the answer on a scale of 0 - 100"],
+    [
+      "Rate the answer on a scale of 0 – 100; then file it",
+      "Rate the answer on a scale of 0 – 100",
+    ],
+    ["Check it [step 1; then 2] works: twice", "Check it [step 1; then 2] works"],
+  ])("takes the first clause of %j as %j", (text, clause) => {
+    expect(firstClause(text)).toBe(clause);
   });
 
   it("labels an outcome named like an inherited property in plain words", () => {
