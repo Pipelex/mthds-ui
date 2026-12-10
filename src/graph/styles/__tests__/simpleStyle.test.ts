@@ -704,3 +704,46 @@ describe("applySimpleFrames", () => {
     expect(nodes).toEqual(laid.nodes);
   });
 });
+
+describe("sibling steps in a layer", () => {
+  const BRANCH_STEPS = ["pay_out", "send_adjuster", "decline_claim"];
+  // Where each step starts along the flow: its top going down, its left going
+  // right, its bottom going up and its right going left.
+  const startOf = (node: GraphNode, direction: "TB" | "LR" | "BT" | "RL"): number => {
+    const width = node.data.layoutSize?.width ?? 0;
+    const height = node.data.layoutSize?.height ?? 0;
+    if (direction === "TB") return node.position.y;
+    if (direction === "LR") return node.position.x;
+    if (direction === "BT") return node.position.y + height;
+    return node.position.x + width;
+  };
+
+  it.each(["TB", "LR", "BT", "RL"] as const)(
+    "starts a decision's branches level with one another when the flow runs %s",
+    async (direction) => {
+      const spec = reviewSpec("CLAIM_TRIAGE", "static");
+      const ids = BRANCH_STEPS.map((code) => {
+        const node = spec.nodes.find((candidate) => candidate.pipe_code === code);
+        if (!node) throw new Error(`no ${code}`);
+        return node.id;
+      });
+      const laid = await layoutStyle(spec, "simple", direction);
+      const branches = ids.map((id) => {
+        const node = laid.nodes.find((candidate) => candidate.id === id);
+        if (!node) throw new Error(`${id} not drawn`);
+        return node;
+      });
+      // The branches differ in size, which is what would set them apart.
+      const sizes = new Set(
+        branches.map((node) =>
+          direction === "TB" || direction === "BT"
+            ? node.data.layoutSize?.height
+            : node.data.layoutSize?.width,
+        ),
+      );
+      if (direction === "TB" || direction === "BT") expect(sizes.size).toBeGreaterThan(1);
+      const starts = branches.map((node) => startOf(node, direction));
+      for (const start of starts) expect(start).toBeCloseTo(starts[0], 0);
+    },
+  );
+});

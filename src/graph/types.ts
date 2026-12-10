@@ -1571,6 +1571,14 @@ export interface LayoutConfig {
    * `CONTROLLER_PADDING_X`, `CONTROLLER_PADDING_TOP` and `CONTROLLER_PADDING_BOTTOM`.
    */
   groupPadding?: { x: number; top: number; bottom: number };
+  /**
+   * Align the nodes of each layer at the edge the flow enters it by (their
+   * tops going down, their left edges going right, and the opposite edges in
+   * the two reversed directions) rather than centring them on the layer, so
+   * sibling boxes of different sizes start level. Off by default: the
+   * detailed style centres them.
+   */
+  alignLayerStart?: boolean;
 }
 
 // Controller padding constants (shared between layout and controller modules)

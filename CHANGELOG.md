@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **Sibling steps start level in the simple style**: the layout centred every box on its row, so a shorter card sat lower than its siblings, as claim triage's "Paying out" did by ten pixels beside "Sending an adjuster" and "Declining the claim" when drawn top to bottom. The simple style now aligns the boxes of each layer at the edge the flow enters by, through `alignLayerStart`, a new `LayoutConfig` option a style's `layout` may set; the detailed style still centres them. See [docs/graph-styles.md](docs/graph-styles.md#legibility).
+
 ## [v0.68.1] - 2026-12-10
 
 ### Added
