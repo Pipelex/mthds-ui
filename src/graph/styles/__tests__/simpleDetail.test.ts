@@ -388,6 +388,18 @@ describe("buildSimpleNodeDetail: a frame", () => {
     ]);
     expect(frame.items).toEqual({ total: 3, byStatus: { succeeded: 3 } });
   });
+
+  it("counts no items beside a status a host's statusMap gave the frame", () => {
+    const { projection, input } = fixture("BATCH_WITH_INNER_SEQ", "live");
+    const frameId = nodeIdByTitle(projection, "For each record");
+    const code = projection.nodes.find((n) => n.id === frameId)?.data.pipeCode;
+    if (!code) throw new Error("the frame has no pipe code");
+    const nodes = applyStatusOverrides(toAppNodes(projection.nodes), { [code]: "running" });
+    const drawnNodes = nodes.map((n) => ({ id: n.id, type: n.type ?? "", data: n.data }));
+    const frame = detailOf({ ...input, nodes: drawnNodes }, frameId, "frame");
+    expect(frame.run?.status).toBe("running");
+    expect(frame.items).toBeUndefined();
+  });
 });
 
 describe("buildSimpleNodeDetail: an input or an output", () => {

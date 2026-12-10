@@ -563,7 +563,8 @@ export function buildSimpleNodeDetail(
     const listName = batchListName(graphspec, spec);
     const list = listName ? spec.io.inputs.find((item) => item.name === listName) : undefined;
     if (list) detail.over = value(list, node.id);
-    if (specRan) {
+    // A host's status is not the spec's run, so the trace's item counts are not its.
+    if (specRan && !simple.statusOverlaid) {
       const items = (runs.get(node.id) ?? [node.id]).flatMap((id) =>
         childrenOf(id).map((child) => specById.get(child)?.status),
       );

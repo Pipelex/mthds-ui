@@ -169,7 +169,7 @@ export function PipeDetailPanel({
           </div>
         )}
 
-        {showsGeneratedData && node.usage && usageExpanded && (
+        {showsRunMetrics && node.usage && usageExpanded && (
           <UsageDetails usage={node.usage} isController={isController} />
         )}
 
