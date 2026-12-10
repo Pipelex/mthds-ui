@@ -6,6 +6,18 @@ import { STATIC_CLAIM_TRIAGE } from "./staticGraphSpec";
 import { waitForGraphRender } from "./storyTestUtils";
 
 /**
+ * Claim triage with its payout step worded long enough to need the wide box,
+ * so its three branches are cards of different sizes.
+ */
+const WIDENED_CLAIM_TRIAGE = (() => {
+  const spec = structuredClone(STATIC_CLAIM_TRIAGE);
+  const payOut = spec.pipe_registry?.["claim_triage.pay_out"];
+  if (!payOut) throw new Error("no pay_out in claim triage");
+  payOut.action = "Pay out the agreed settlement to the policyholder's account";
+  return spec;
+})();
+
+/**
  * Sibling steps start level in the simple style (docs/graph-styles.md,
  * "Legibility"): claim triage's three branches, drawn top to bottom, have
  * cards of different heights, and their tops sit on one line rather than
@@ -22,7 +34,7 @@ const meta: Meta<typeof GraphViewer> = {
     ),
   ],
   args: {
-    graph: { graphSpec: STATIC_CLAIM_TRIAGE },
+    graph: { graphSpec: WIDENED_CLAIM_TRIAGE },
     graphStyle: "simple",
     initialDirection: "TB",
   },
@@ -35,7 +47,7 @@ const BRANCH_STEPS = ["pay_out", "send_adjuster", "decline_claim"];
 
 /** The drawn box of the step a pipe is drawn as. */
 function boxOf(canvasElement: HTMLElement, pipeCode: string): DOMRect {
-  const id = STATIC_CLAIM_TRIAGE.nodes.find((node) => node.pipe_code === pipeCode)?.id;
+  const id = WIDENED_CLAIM_TRIAGE.nodes.find((node) => node.pipe_code === pipeCode)?.id;
   if (!id) throw new Error(`no node for ${pipeCode}`);
   const element = canvasElement.querySelector<HTMLElement>(
     `.react-flow__node[data-id="${CSS.escape(id)}"]`,
