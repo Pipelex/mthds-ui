@@ -66,6 +66,7 @@ src/
         StyleMenu.css             # Its stylesheet, imported by the graph's React entry
         foldViewport.ts           # Where a fold moves the view: the clicked group kept in place, the guardrails, pure
         foldMotion.ts             # A fold's glide: its duration, its curve, the clock the view follows, the node order, pure
+        fitPadding.ts             # Every fit's padding, with room for the toolbar on the side it covers, pure
         StillFit.tsx              # The still presentation's viewport and height (interactive={false})
         stillViewport.ts          # Its geometry, pure: fit to width, height follows
         graphArtifacts.ts         # GraphArtifacts: the spec + its descriptors, the viewer's one `graph` prop

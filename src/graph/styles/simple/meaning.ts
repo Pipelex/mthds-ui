@@ -23,6 +23,7 @@ import type {
   NodePipeType,
   OutcomeWords,
   PipeBlueprintUnion,
+  PipeConditionBlueprint,
   StuffSpecInfo,
 } from "@graph/types";
 import { BINDING_STEP_TYPE } from "@graph/types";
@@ -1011,14 +1012,63 @@ interface RoutedVerdict {
   options: ChoiceOptionWords[];
 }
 
+const IDENTIFIER = "[A-Za-z_][A-Za-z0-9_]*";
+/** A bare path, as an `expression` is written: `assessment.decision`. */
+const BARE_PATH = new RegExp(`^\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*$`);
+/**
+ * The same path as a template, `{{ assessment.decision }}`, with the text
+ * around it captured: the whitespace before (1), the whitespace-control
+ * markers (2, 5) and the whitespace after (6).
+ */
+const TEMPLATED_PATH = new RegExp(
+  `^(\\s*)\\{\\{(-?)\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*(-?)\\}\\}(\\s*)$`,
+);
+
+/**
+ * The input and field a condition's expression reads, when it reads nothing
+ * else (`assessment.decision`), or null. The path is read bare, as the static
+ * builder holds an `expression`, or wrapped in `{{ … }}`, as a run holds it and
+ * as an `expression_template` may write it; a bare path in an
+ * `expression_template` is literal text, which reads no field.
+ *
+ * An `expression_template` is rendered as written, and its outcome looked up
+ * verbatim, so whitespace around its `{{ … }}` is part of the verdict
+ * (`" approve"`) and the template routes on no option: it is read only where
+ * Jinja drops that whitespace, a `{{-` before and a `-}}` after, or the single
+ * trailing newline Jinja drops by default. An `expression` is wrapped in
+ * `{{ … }}` by the runner, which reads its path alone, so it is trimmed.
+ *
+ * A condition with no `expression_field` is either the static builder's, which
+ * holds a bare path, or a run's stored by an older pipelex, which holds the
+ * template it rendered: a text wrapped in `{{ … }}` with no field is read by
+ * the template's whitespace rules, and a bare path with no field as a path.
+ */
+export function routedPath(
+  pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
+): { inputName: string; field: string } | null {
+  const isTemplate = pipe.expression_field === "expression_template";
+  const templated = TEMPLATED_PATH.exec(pipe.expression);
+  if (templated) {
+    const [, before, stripBefore, inputName, field, stripAfter, after] = templated;
+    if (pipe.expression_field !== "expression") {
+      if (before !== "" && stripBefore !== "-") return null;
+      if (stripAfter !== "-" && !/^(?:\r?\n|\r)?$/.test(after)) return null;
+    }
+    return { inputName, field };
+  }
+  if (isTemplate) return null;
+  const bare = BARE_PATH.exec(pipe.expression);
+  return bare ? { inputName: bare[1], field: bare[2] } : null;
+}
+
 /** The verdict field a condition's expression routes on (`assessment.decision`), or null. */
 function routedVerdict(
   ctx: Ctx,
   pipe: Extract<PipeBlueprintUnion, { type: "PipeCondition" }>,
 ): RoutedVerdict | null {
-  const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(pipe.expression);
-  if (!match) return null;
-  const [, inputName, field] = match;
+  const path = routedPath(pipe);
+  if (!path) return null;
+  const { inputName, field } = path;
   const concept = fullConcept(ctx, ownEntry(pipe.inputs, inputName)?.concept);
   if (!concept || fieldFacts(concept, field)?.hints?.part !== "verdict") return null;
   const properties = concept.json_schema?.properties as

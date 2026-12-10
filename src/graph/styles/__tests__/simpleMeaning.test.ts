@@ -10,11 +10,13 @@ import {
   firstSentence,
   spellAsAuthor,
   questionOf,
+  routedPath,
   type MethodMeaning,
   type StepMeaning,
 } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 import { reviewSpec } from "@graph/react/viewer/__stories__/styleReviewFixtures";
+import { DRY_CLAIM_TRIAGE } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_36";
 
 // The simple style's meaning model,
 // rule by rule on small specs, then each of the five meaning methods against what the
@@ -641,6 +643,86 @@ describe("conditions ask a question (drawing v02)", () => {
       Object.fromEntries(Object.entries(condition.answers).map(([key, o]) => [key, o.label])),
     ).toEqual({ approve: "Approve", investigate: "Investigate", deny: "Deny" });
     expect(step(meaning, "assess_coverage").verdictRouted).toBe(true);
+  });
+
+  it("claim_triage's run graph: a templated expression asks the same question as the static one", () => {
+    // pipelex holds a run's `expression` as the template it renders, `{{ assessment.decision }}`.
+    const meaning = buildMethodMeaning(DRY_CLAIM_TRIAGE);
+    const condition = step(meaning, "answer_claim");
+    expect(condition.routesOnVerdict).toBe("decision");
+    expect(condition.question).toBe("What to do with the claim?");
+    expect(
+      Object.fromEntries(Object.entries(condition.answers).map(([key, o]) => [key, o.label])),
+    ).toEqual({ approve: "Approve", investigate: "Investigate", deny: "Deny" });
+    expect(step(meaning, "assess_coverage").verdictRouted).toBe(true);
+  });
+
+  it.each([
+    [{ expression: "assessment.decision" }, "assessment", "decision"],
+    [
+      { expression: "assessment.decision", expression_field: "expression" },
+      "assessment",
+      "decision",
+    ],
+    [
+      { expression: "{{ assessment.decision }}", expression_field: "expression" },
+      "assessment",
+      "decision",
+    ],
+    [{ expression: "{{assessment.decision}}" }, "assessment", "decision"],
+    [
+      { expression: "{{- assessment.decision -}}", expression_field: "expression_template" },
+      "assessment",
+      "decision",
+    ],
+    // Jinja's whitespace control strips the whitespace outside the markers.
+    [
+      { expression: "  {{- assessment.decision -}}  ", expression_field: "expression_template" },
+      "assessment",
+      "decision",
+    ],
+    // Jinja drops a template's single trailing newline by default.
+    [
+      { expression: "{{ assessment.decision }}\n", expression_field: "expression_template" },
+      "assessment",
+      "decision",
+    ],
+    // The runner wraps an `expression` in `{{ … }}` itself, so it is trimmed.
+    [
+      { expression: " {{ assessment.decision }} ", expression_field: "expression" },
+      "assessment",
+      "decision",
+    ],
+    // With no field, as an older pipelex stored a run's condition, a text in
+    // `{{ … }}` is the template it rendered: the same whitespace rules hold.
+    [{ expression: "  {{- assessment.decision -}}  " }, "assessment", "decision"],
+    [{ expression: "{{ assessment.decision }}\n" }, "assessment", "decision"],
+    [{ expression: "{{ assessment.decision }}", expression_field: null }, "assessment", "decision"],
+  ] as const)("routedPath(%j) reads %s.%s", (pipe, inputName, field) => {
+    expect(routedPath(pipe)).toEqual({ inputName, field });
+  });
+
+  it.each([
+    // In a template, text outside `{{ … }}` is literal: it reads no field.
+    { expression: "assessment.decision", expression_field: "expression_template" },
+    { expression: "Route on {{ assessment.decision }}", expression_field: "expression_template" },
+    // A template renders the whitespace around `{{ … }}`, and the outcome is
+    // looked up with it (" approve"), so it routes on no option.
+    { expression: " {{ assessment.decision }}", expression_field: "expression_template" },
+    { expression: "{{ assessment.decision }} ", expression_field: "expression_template" },
+    { expression: "{{ assessment.decision }}\n\n", expression_field: "expression_template" },
+    { expression: " {{ assessment.decision -}}", expression_field: "expression_template" },
+    // With no field, the template an older pipelex stored for a run is
+    // rendered as written: the whitespace around `{{ … }}` stays in the verdict.
+    { expression: " {{ assessment.decision }}" },
+    { expression: "{{ assessment.decision }} " },
+    { expression: "{{ assessment.decision }}\n\n" },
+    { expression: " {{ assessment.decision }}", expression_field: null },
+    { expression: "{{ assessment.decision | lower }}", expression_field: "expression" },
+    { expression: "assessment.score > 5" },
+    { expression: "{{ assessment }}" },
+  ] as const)("routedPath(%j) is null", (pipe) => {
+    expect(routedPath(pipe)).toBeNull();
   });
 
   it("nda_redline: a verdict no condition routes on stays its producer's", () => {

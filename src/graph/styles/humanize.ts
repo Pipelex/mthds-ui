@@ -118,22 +118,41 @@ function spellWord(lower: string, wasAllCaps: boolean): string {
   return lower;
 }
 
+/** Stands in for the dot of a number while an identifier is split on its dots. */
+const NUMBER_DOT = "\u0000";
+
 /**
  * Split an identifier into its words: on `_`, `-`, `.` and spaces, and at the
  * case boundaries of camel and Pascal case, keeping a run of capitals together
  * (`PDFDocument` is `PDF` and `Document`).
  */
-function splitIdentifier(identifier: string): { word: string; wasAllCaps: boolean }[] {
-  const parts = identifier
+function splitIdentifier(
+  identifier: string,
+  keepNumbers = false,
+): { word: string; wasAllCaps: boolean }[] {
+  // A number written with dots (a version, `5.5`) is one word when asked:
+  // its dots are set aside before the split and put back after it.
+  const guarded = keepNumbers ? identifier.replace(/(\d)\.(?=\d)/g, `$1${NUMBER_DOT}`) : identifier;
+  const parts = guarded
     .replace(/([a-z\d])([A-Z])/g, "$1 $2")
     .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
     .replace(/([A-Za-z])(\d)/g, "$1 $2")
     .split(/[\s_\-.]+/)
-    .filter((p) => p.length > 0);
+    .filter((p) => p.length > 0)
+    .map((p) => p.replaceAll(NUMBER_DOT, "."));
   return parts.map((p) => ({
     word: p.toLowerCase(),
     wasAllCaps: p.length >= 2 && p === p.toUpperCase() && /[A-Z]/.test(p),
   }));
+}
+
+/**
+ * A word table's own entry for a key, or undefined: a key named like an
+ * inherited property (`constructor`, `__proto__`) is not in the table, and
+ * plain indexing would return the property instead of falling through.
+ */
+function ownWords(table: Readonly<Record<string, string>>, key: string): string | undefined {
+  return Object.hasOwn(table, key) ? table[key] : undefined;
 }
 
 /** Capitalize the first letter, leaving the rest as written. */
@@ -158,10 +177,23 @@ export function humanizeIdentifier(identifier: string): string {
   return capitalizeFirst(words.map((w) => spellWord(w.word, w.wasAllCaps)).join(" "));
 }
 
+/**
+ * A name as words, all of it: like `humanizeIdentifier`, but a dot separates
+ * two words rather than a domain from a code, and a number written with dots
+ * stays whole, so `claude-5.5-opus` is "Claude 5.5 opus", not "5 opus". For
+ * names that carry no domain, such as a condition's outcomes and a choice's
+ * values.
+ */
+export function humanizeName(name: string): string {
+  const words = splitIdentifier(name.trim(), true);
+  if (words.length === 0) return "";
+  return capitalizeFirst(words.map((w) => spellWord(w.word, w.wasAllCaps)).join(" "));
+}
+
 /** A concept's plain name, from its code or ref: a native's own plain name, or the humanized code. */
 export function conceptPlainName(conceptRef: string): string {
   const code = stripDomain(conceptRef.trim());
-  return NATIVE_PLAIN_NAMES[code] ?? humanizeIdentifier(code);
+  return ownWords(NATIVE_PLAIN_NAMES, code) ?? humanizeIdentifier(code);
 }
 
 /** Whether a concept is a native that names no particular kind of content (`Anything`, `Dynamic`, `Composite`). */
@@ -211,10 +243,11 @@ const OUTCOME_KEY_WORDS: Readonly<Record<string, string>> = {
 
 /**
  * One key of a condition's outcome map in plain words: `high_priority` →
- * "High priority", a yes-or-no test's `true` and `false` → "Yes" and "No". A
- * key is always the method's own outcome, so one the method names `default`
- * reads "Default", never the default outcome's "Otherwise".
+ * "High priority", a yes-or-no test's `true` and `false` → "Yes" and "No",
+ * every word of a dotted key kept (`claude-5.5-opus` → "Claude 5.5 opus",
+ * `humanizeName`). A key is always the method's own outcome, so one the method
+ * names `default` reads "Default", never the default outcome's "Otherwise".
  */
 export function outcomeKeyLabel(key: string): string {
-  return OUTCOME_KEY_WORDS[key.toLowerCase()] ?? humanizeIdentifier(key);
+  return ownWords(OUTCOME_KEY_WORDS, key.toLowerCase()) ?? humanizeName(key);
 }

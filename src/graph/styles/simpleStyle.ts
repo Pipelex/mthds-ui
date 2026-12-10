@@ -1302,6 +1302,14 @@ export function projectSimpleGraph(input: SimpleProjectionInput): SimpleProjecti
       children.splice(0, children.length, ...kept);
     }
     for (const id of marked.absorbed.keys()) childNodeIds.delete(id);
+    // The host learns them from the drawn step itself, as it learns the rest
+    // of what the step says: its `onNodeSelect` receives the step's data.
+    marked.nodes.forEach((node, index) => {
+      const absorbed = absorbedRuns.get(node.id);
+      const simple = node.data.simple;
+      if (!absorbed || simple?.kind !== "step") return;
+      marked.nodes[index] = { ...node, data: { ...node.data, simple: { ...simple, absorbed } } };
+    });
   }
   // A value combined from several branches and read by several steps meets at a junction.
   const onThread = new Map(
@@ -1410,7 +1418,10 @@ function simpleEdge(
       fontSize: `${EDGE_LABEL_FONT_PX}px`,
       fontFamily: "var(--font-sans)",
       fontWeight: 600,
-      fill: "var(--ctrl-condition-text)",
+      // A decision's outcome in the neutral tone until the marks pass gives
+      // the outcomes that state a tone theirs: one that states none is never
+      // drawn in a tone's colour, the decision's amber included.
+      fill: "var(--simple-tone-neutral)",
     };
     // A variable rather than the surface colour itself, so the still
     // presentation can drop the backing (`SimpleStyle.css`): an inline fill

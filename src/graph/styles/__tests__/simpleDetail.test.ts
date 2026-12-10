@@ -525,6 +525,25 @@ describe("buildSimpleNodeDetail: a step drawn with the layout step it absorbs", 
     expect(step.run?.tally).toBeUndefined();
   });
 
+  it("tells the host which steps the drawn box stands for besides its own", () => {
+    // A host's `onNodeSelect` receives the box's id and data: the print's id
+    // must be in that data, or a failed print reads as done in the host's panel.
+    const spec = reviewSpec("CANDIDATE_SHORTLIST", "dry");
+    const { projection } = drawn(spec);
+    const writerId = nodeIdByTitle(projection, writerTitle);
+    const box = projection.nodes.find((node) => node.id === writerId);
+    const simple = box?.data.simple;
+    const printId = spec.nodes.find((n) => n.pipe_code === "print_shortlist")?.id;
+    expect(printId).toBeDefined();
+    expect(simple?.kind === "step" ? simple.absorbed : undefined).toEqual([printId]);
+    expect(projection.nodes.some((node) => node.id === printId)).toBe(false);
+    for (const node of projection.nodes) {
+      if (node.id === writerId) continue;
+      const other = node.data.simple;
+      expect(other?.kind === "step" ? other.absorbed : undefined).toBeUndefined();
+    }
+  });
+
   it("stands failed, with the print's problem, when the absorbed print failed", () => {
     const spec = structuredClone(reviewSpec("CANDIDATE_SHORTLIST", "dry"));
     const before = drawn(spec).projection;

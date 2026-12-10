@@ -249,6 +249,7 @@ french = "translate_french"
 `);
     const condition = bundle.pipes.route as PipeConditionBlueprint;
     expect(condition.expression).toBe("classified.language");
+    expect(condition.expression_field).toBe("expression");
     expect(condition.outcome_map).toEqual({ english: "passthrough", french: "translate_french" });
     expect(condition.default_outcome).toBe("fail");
     expect(condition.add_alias_from_expression_to).toBe("lang");
@@ -265,7 +266,10 @@ expression_template = "{{ x }}"
 default_outcome = "other"
 outcomes = { a = "pa" }
 `);
-    expect((bundle.pipes.route as PipeConditionBlueprint).expression).toBe("{{ x }}");
+    const condition = bundle.pipes.route as PipeConditionBlueprint;
+    expect(condition.expression).toBe("{{ x }}");
+    // Which field it came from, as pipelex states it: outside `{{ … }}` a template is literal.
+    expect(condition.expression_field).toBe("expression_template");
   });
 
   it("normalizes PipeBatch to runtime batch_params", () => {

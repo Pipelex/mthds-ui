@@ -361,6 +361,48 @@ prompt = "@claim"
   });
 });
 
+describe("a decision's outcome that states no tone", () => {
+  // Two branches named by model, as a panel review routes: no tone stated.
+  const untoned = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "route"
+[pipe.route]
+type = "PipeCondition"
+description = "Picks the reviewer"
+inputs = { draft = "Text" }
+output = "Text"
+expression = "draft"
+outcomes = { "claude-5.5-opus" = "review_a", "gemini-3.5-flash" = "review_b" }
+default_outcome = "fail"
+[pipe.review_a]
+type = "PipeLLM"
+description = "Reviews with one model"
+inputs = { draft = "Text" }
+output = "Text"
+prompt = "@draft"
+[pipe.review_b]
+type = "PipeLLM"
+description = "Reviews with another"
+inputs = { draft = "Text" }
+output = "Text"
+prompt = "@draft"
+`).spec;
+  const projected = projectStyle(untoned, "simple");
+  const route = untoned.nodes.find((node) => node.pipe_code === "route")?.id;
+  const branches = projected.edges.filter((edge) => edge.source === route && edge.label);
+
+  it("labels its branch in the neutral tone, never the decision's amber", () => {
+    expect(branches.map((edge) => edge.label).sort()).toEqual([
+      "Claude 5.5 opus",
+      "Gemini 3.5 flash",
+    ]);
+    for (const edge of branches) {
+      expect(edge.labelStyle?.fill).toBe("var(--simple-tone-neutral)");
+      expect(edge.style?.stroke).not.toMatch(/caution/);
+    }
+  });
+});
+
 describe("an intent word with no icon", () => {
   // A word the standard does not have, `constructor` among them, a key every
   // plain object's prototype holds: kept in the model, drawn with no icon row.

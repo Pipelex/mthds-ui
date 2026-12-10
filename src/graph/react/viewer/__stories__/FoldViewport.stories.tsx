@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { GraphViewer } from "../GraphViewer";
 import {
+  STATIC_CLAIM_TRIAGE,
   STATIC_CV_BATCH_SCREENING,
   STATIC_CV_SCREENING,
   STATIC_WIDE_PARALLEL,
@@ -313,5 +314,104 @@ export const FoldAllReframesWholeChart: Story = {
     );
     await waitForSettledView(canvasElement);
     await expectWholeChartInView(canvasElement);
+  },
+};
+
+/**
+ * Every node of the drawing lies below the toolbar, which covers the top of
+ * the canvas: the fit left room for it (`fitPadding.ts`).
+ */
+async function expectDrawingClearOfToolbar(
+  canvasElement: HTMLElement,
+  after: string,
+): Promise<void> {
+  const toolbar = canvasElement.querySelector<HTMLElement>(".graph-toolbar-panel");
+  if (!toolbar) throw new Error("no toolbar");
+  const toolbarBottom = toolbar.getBoundingClientRect().bottom;
+  const nodes = Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"));
+  await expect(nodes.length).toBeGreaterThan(0);
+  for (const node of nodes) {
+    await expect(
+      node.getBoundingClientRect().top,
+      `${node.dataset.id} after ${after}`,
+    ).toBeGreaterThanOrEqual(toolbarBottom);
+  }
+  await expectWholeChartInView(canvasElement);
+}
+
+/** Where the view and every drawn node stand on screen, as one string. */
+function drawingSignature(canvasElement: HTMLElement): string {
+  const nodes = Array.from(canvasElement.querySelectorAll<HTMLElement>(".react-flow__node"));
+  return [
+    viewportTransform(canvasElement),
+    ...nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      return `${node.dataset.id}:${Math.round(box.left)},${Math.round(box.top)}`;
+    }),
+  ].join("|");
+}
+
+/**
+ * Click a toolbar button and wait until the drawing it changes has landed:
+ * first a change (the layout runs before anything moves, and the view stays
+ * still meanwhile), then the view and every node still on several reads, the
+ * glide included.
+ */
+async function clickAndSettle(canvasElement: HTMLElement, button: HTMLElement): Promise<void> {
+  const before = drawingSignature(canvasElement);
+  await userEvent.click(button);
+  await waitFor(
+    () => {
+      if (drawingSignature(canvasElement) === before) throw new Error("nothing moved yet");
+    },
+    { timeout: 8000, interval: 100 },
+  );
+  let previous = "";
+  let stableReads = 0;
+  await waitFor(
+    () => {
+      const current = drawingSignature(canvasElement);
+      stableReads = current === previous ? stableReads + 1 : 0;
+      previous = current;
+      if (stableReads < 4) throw new Error("the drawing is still moving");
+    },
+    { timeout: 10000, interval: 150 },
+  );
+}
+
+/**
+ * A short canvas, as an inline explorer draws one about 300 pixels tall: the
+ * first fit, fold-all, expand-all and "Back to the suggested folds" each fit
+ * the drawing below the toolbar, so no step and no stage band's label sits
+ * under its buttons.
+ */
+export const ToolbarClearsDrawingInShortCanvas: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ width: "100%", height: 300, position: "relative" }}>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    graph: { graphSpec: STATIC_CLAIM_TRIAGE },
+    graphStyle: "simple",
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await waitForSettledView(canvasElement);
+    await expectDrawingClearOfToolbar(canvasElement, "the first fit");
+    const canvas = within(canvasElement);
+
+    for (const label of [
+      "Fold all controllers",
+      /^Expand all controllers/,
+      /^Back to the suggested folds/,
+    ]) {
+      const button = canvas.getByLabelText(label);
+      if ((button as HTMLButtonElement).disabled) continue;
+      await clickAndSettle(canvasElement, button);
+      await expectDrawingClearOfToolbar(canvasElement, String(label));
+    }
   },
 };

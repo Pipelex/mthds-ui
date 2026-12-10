@@ -867,9 +867,23 @@ export interface PipeParallelBlueprint extends PipeBlueprintBase {
   combined_output?: string | null;
 }
 
+/** The field a condition's expression is written in, in the method (`expression` or `expression_template`). */
+export type ConditionExpressionField = "expression" | "expression_template";
+
 export interface PipeConditionBlueprint extends PipeBlueprintBase {
   type: "PipeCondition";
+  /**
+   * The expression the condition routes on. A run's registry holds it as the
+   * Jinja2 template the run renders, an `expression` wrapped in `{{ … }}`
+   * (`{{ assessment.decision }}`); the static builder holds it as written.
+   */
   expression: string;
+  /**
+   * The field the method writes the expression in: `expression`, a bare path
+   * or test, or `expression_template`, a template whose text outside `{{ … }}`
+   * is literal. Absent from a host's older spec.
+   */
+  expression_field?: ConditionExpressionField | null;
   /** Expression result → pipe reference (or `fail` / `continue`), whichever form each outcome was written in. */
   outcome_map: Record<string, string>;
   default_outcome: string;
@@ -1375,6 +1389,15 @@ export type SimpleNodePayload =
       innerStepCount?: number;
       /** For a folded controller: unfolds it. */
       onExpand?: (options?: FoldToggleOptions) => void;
+      /**
+       * The spec node ids of the steps drawn as part of this one, which the
+       * drawing does not show on their own: the layout step that prints what
+       * this step wrote, every run of it for a step drawn once for several
+       * runs. The node's own id stays this step's, so a host that shows a
+       * selected step's facts (its status, its cost, the file it printed)
+       * reads these nodes too. Absent when the step absorbs none.
+       */
+      absorbed?: readonly string[];
     }
   | {
       kind: "input" | "output";
