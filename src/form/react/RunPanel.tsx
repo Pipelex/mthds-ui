@@ -772,7 +772,9 @@ export function RunPanel({
   // it holds no run state a later render could disagree with.
   const justSubmittedRef = React.useRef(false);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  // Both ways in, the Run button's click and the form's `submit`, end here, and
+  // each cancels the browser's own submission, so a press starts one run.
+  const handleSubmit = (event: React.SyntheticEvent) => {
     event.preventDefault();
     // The submit PATH owns the gate, not the button's `disabled` attribute —
     // see `blocked` above for why each term is there and why none is covered by
@@ -911,6 +913,14 @@ export function RunPanel({
             type="submit"
             className="mthds-run-panel-run"
             disabled={blocked}
+            // The click starts the run itself rather than leaving it to the
+            // form's `submit`: in a frame whose `sandbox` withholds
+            // `allow-forms`, as Mistral Vibe's does around an MCP App's view,
+            // the browser drops the submission before it fires `submit`, and Run
+            // would do nothing. Enter in a single-line input comes here too, as
+            // the browser clicks the default button, which is why the type stays
+            // `submit`.
+            onClick={handleSubmit}
             aria-describedby={readinessText ? readinessHintId : undefined}
           >
             {running ? "Running…" : "Run"}

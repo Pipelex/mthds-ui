@@ -1,5 +1,5 @@
 import * as React from "react";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import {
@@ -1499,8 +1499,65 @@ export const UploadDiscardedOnUnmount: Story = {
  * `runGate.test.ts`. **Running**: a second run over the first is a duplicate
  * execution. Each panel is blocked by exactly one of them.
  */
+const sandboxedRunSpy = fn();
 const doubleSubmitSpy = fn();
 const noStateOnRunSpy = fn();
+
+/**
+ * Run works in a frame that forbids native form submission.
+ *
+ * A chat host draws an MCP App's view in a sandboxed frame, and Mistral Vibe's
+ * withholds `allow-forms`. The browser then refuses a form's submission before it
+ * fires `submit`, so a panel that started its run only from that event had a Run
+ * button that did nothing and said nothing. The panel is drawn through a portal
+ * into such a frame, and the last assertion shows that the frame does refuse the
+ * native path, without which the first one would prove nothing.
+ */
+export const RunsInAFrameThatForbidsFormSubmission: Story = {
+  args: { ...NOTICE, title: "draft_notice" },
+  render: function Render(args) {
+    const [body, setBody] = React.useState<HTMLElement | null>(null);
+    return (
+      <>
+        <iframe
+          title="sandboxed"
+          sandbox="allow-scripts allow-same-origin"
+          srcDoc="<!doctype html><body></body>"
+          onLoad={(event) => setBody(event.currentTarget.contentDocument?.body ?? null)}
+          style={{ width: 620, height: 320, border: 0 }}
+        />
+        {body &&
+          createPortal(
+            <RunPanel
+              contract={args.contract}
+              descriptor={args.descriptor}
+              values={{ subject: "Bridge closure" }}
+              onValuesChange={() => {}}
+              theme={GRAPH_THEME.DARK}
+              onRun={sandboxedRunSpy}
+              title="draft_notice"
+            />,
+            body,
+          )}
+      </>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    sandboxedRunSpy.mockClear();
+    const frame = canvasElement.querySelector("iframe");
+    const form = await waitFor(() => {
+      const found = frame?.contentDocument?.querySelector<HTMLFormElement>("form.mthds-run-panel");
+      if (!found) throw new Error("the panel is not in the frame yet");
+      return found;
+    });
+
+    within(form).getByRole("button", { name: "Run" }).click();
+    await expect(sandboxedRunSpy).toHaveBeenCalledTimes(1);
+
+    form.requestSubmit();
+    await expect(sandboxedRunSpy).toHaveBeenCalledTimes(1);
+  },
+};
 
 /**
  * Two `requestSubmit()` calls in one synchronous block start ONE run.
