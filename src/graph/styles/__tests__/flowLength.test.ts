@@ -11,9 +11,15 @@ import {
   shortenSimpleFlow,
   simpleFlowLength,
   withMergedStatuses,
+  type MergedStep,
   type PlannedFlow,
 } from "../flowLength";
 import { everyGroup, projectStyle } from "./styleTestUtils";
+
+/** A step in a merged card, as the plan names it for a host's statuses. */
+function step(code: string, holds: readonly MergedStep[] = [], alternatives = false): MergedStep {
+  return { code, holds, alternatives };
+}
 
 /** The projection of a plan: its folds and no others, as the viewer draws it. */
 function projectPlan({ graphspec, folds }: PlannedFlow) {
@@ -47,7 +53,7 @@ interface ChainStep {
  */
 function chain(steps: readonly ChainStep[]): GraphSpec {
   const value = (index: number) => ({ name: `value_${index}`, digest: `value_${index}` });
-  const step = (index: number): GraphSpecNode => ({
+  const nodeAt = (index: number): GraphSpecNode => ({
     id: steps[index].code,
     kind: "operator",
     pipe_code: steps[index].code,
@@ -75,7 +81,7 @@ function chain(steps: readonly ChainStep[]): GraphSpec {
         status: "succeeded",
         io: { inputs: [value(0)], outputs: [value(steps.length)] },
       },
-      ...steps.map((_, index) => step(index)),
+      ...steps.map((_, index) => nodeAt(index)),
     ],
     edges: steps.map(({ code }) => ({
       id: `holds_${code}`,
@@ -130,7 +136,7 @@ describe("shortenSimpleFlow", () => {
     const projected = projectPlan(plan);
     expect(lengthOf(projected)).toBe(5);
     // One pair is enough: six items become five.
-    expect(plan.merged).toEqual(new Map([[`${MERGED_STEPS_PREFIX}a`, ["a", "b"]]]));
+    expect(plan.merged).toEqual(new Map([[`${MERGED_STEPS_PREFIX}a`, [step("a"), step("b")]]]));
     expect(titles(projected)).toEqual(["Do a, do b", "Do c", "Do d"]);
     const card = projected.nodes.find((node) => node.id.startsWith(MERGED_STEPS_PREFIX));
     expect(card?.data.simple).toMatchObject({ kind: "step", innerStepCount: 2 });
@@ -182,6 +188,23 @@ describe("shortenSimpleFlow", () => {
     }
   });
 
+  it("holds the limit when a merged card takes the writer of a layout step", () => {
+    // Laying out the shortlist is drawn as part of ranking it, and comes back
+    // as a card of its own once the ranking is inside a merged one.
+    const { spec } = STATIC_RUN_CATALOG.STATIC_CANDIDATE_SHORTLIST;
+    for (const limit of [3, 4, 5]) {
+      expect(lengthOf(projectPlan(planned(spec, limit)))).toBeLessThanOrEqual(limit);
+    }
+  });
+
+  it("tries no longer run than it needs on a long method", () => {
+    const spec = chain(Array.from({ length: 120 }, (_, index) => ({ code: `s${index}` })));
+    const started = performance.now();
+    expect(lengthOf(projectPlan(planned(spec, 5)))).toBe(5);
+    // Trying every run of steps on every merge took seconds.
+    expect(performance.now() - started).toBeLessThan(1500);
+  });
+
   it("does not change the spec it is given", () => {
     const spec = makeMinimalSpec(8);
     const copy = structuredClone(spec);
@@ -209,22 +232,37 @@ describe("shortenSimpleFlow", () => {
 });
 
 describe("withMergedStatuses", () => {
-  const merged = new Map([["merged-steps:a", ["a", "b"]]]);
-  const statusOf = (statusMap: Record<string, PipeStatus>) =>
-    withMergedStatuses(statusMap, merged)?.["merged-steps:a"];
+  const CARD = `${MERGED_STEPS_PREFIX}a`;
+  const statusOf = (steps: readonly MergedStep[], statusMap: Record<string, PipeStatus>) =>
+    withMergedStatuses(statusMap, new Map([[CARD, steps]]))?.[CARD];
+  const flat = [step("a"), step("b")];
 
   it("gives a merged card the worst of its steps' statuses", () => {
-    expect(statusOf({ a: "succeeded", b: "succeeded" })).toBe("succeeded");
-    expect(statusOf({ a: "succeeded", b: "failed" })).toBe("failed");
+    expect(statusOf(flat, { a: "succeeded", b: "succeeded" })).toBe("succeeded");
+    expect(statusOf(flat, { a: "succeeded", b: "failed" })).toBe("failed");
   });
 
   it("does not call a card done while one of its steps has no status", () => {
-    expect(statusOf({ a: "succeeded" })).toBe("scheduled");
+    expect(statusOf(flat, { a: "succeeded" })).toBe("scheduled");
+  });
+
+  it("reads a controller with no status of its own off the steps it holds", () => {
+    const nested = [step("group", [step("a"), step("b")]), step("c")];
+    expect(statusOf(nested, { a: "succeeded", b: "succeeded", c: "succeeded" })).toBe("succeeded");
+    expect(statusOf(nested, { a: "succeeded", b: "failed", c: "succeeded" })).toBe("failed");
+    expect(statusOf(nested, { a: "succeeded", c: "succeeded" })).toBe("scheduled");
+    expect(statusOf(nested, { group: "succeeded", c: "succeeded" })).toBe("succeeded");
+  });
+
+  it("does not wait for a decision's branches that were not taken", () => {
+    const routed = [step("a"), step("route", [step("yes"), step("no")], true)];
+    expect(statusOf(routed, { a: "succeeded", yes: "succeeded" })).toBe("succeeded");
+    expect(statusOf(routed, { a: "succeeded" })).toBe("scheduled");
   });
 
   it("leaves a map that says nothing of the card, and no map, as they are", () => {
-    expect(statusOf({ other: "running" })).toBeUndefined();
-    expect(withMergedStatuses(undefined, merged)).toBeUndefined();
+    expect(statusOf(flat, { other: "running" })).toBeUndefined();
+    expect(withMergedStatuses(undefined, new Map([[CARD, flat]]))).toBeUndefined();
     const statuses: Record<string, PipeStatus> = { a: "running" };
     expect(withMergedStatuses(statuses, undefined)).toBe(statuses);
   });

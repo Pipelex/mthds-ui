@@ -48,8 +48,17 @@ export interface PlannedFlow {
   graphspec: GraphSpec;
   /** Every controller to fold, the added sequences and the style's own folds included. */
   folds: ReadonlySet<string>;
-  /** The pipe codes of the steps each added sequence holds, by the sequence's own code. */
-  merged: ReadonlyMap<string, readonly string[]>;
+  /** The steps each added sequence holds, by the sequence's own code. */
+  merged: ReadonlyMap<string, readonly MergedStep[]>;
+}
+
+/** A step drawn inside a merged card, by the code a host's statuses name it with. */
+export interface MergedStep {
+  code: string;
+  /** The steps it holds when it is a controller, else empty. */
+  holds: readonly MergedStep[];
+  /** A decision's branches: not all of them run, so one with no status is not still to come. */
+  alternatives: boolean;
 }
 
 /**
@@ -100,6 +109,8 @@ interface FlowMeasure {
   length: number;
   /** By how much the paths through each item pass the limit, summed: 0 once every path fits. */
   excess: number;
+  /** The clusters on a path that passes the limit: shortening the flow means merging these. */
+  overlong: ReadonlySet<string>;
 }
 
 /** Measure a graph whose items are drawn as their clusters. */
@@ -134,7 +145,9 @@ function measure(
       if (left === 0) order.push(next);
     }
   }
-  if (order.length < after.size) return { length: Infinity, excess: Infinity };
+  if (order.length < after.size) {
+    return { length: Infinity, excess: Infinity, overlong: new Set(after.keys()) };
+  }
   const longest = (ids: readonly string[], neighbours: ReadonlyMap<string, Set<string>>) => {
     const lengths = new Map<string, number>();
     for (const id of ids) {
@@ -147,12 +160,14 @@ function measure(
   const from = longest([...order].reverse(), after);
   let length = 0;
   let excess = 0;
+  const overlong = new Set<string>();
   for (const id of order) {
     const through = (upTo.get(id) ?? 0) + (from.get(id) ?? 0) - 1;
     length = Math.max(length, through);
     excess += Math.max(0, through - maxLength);
+    if (through > maxLength) overlong.add(id);
   }
-  return { length, excess };
+  return { length, excess, overlong };
 }
 
 /**
@@ -225,6 +240,11 @@ class FlowPlanner {
   /** The drawn steps and decisions each controller holds, at any depth. */
   private readonly drawnIn = new Map<string, string[]>();
   private readonly reluctances = new Map<string, number>();
+  /**
+   * The step each layout step is drawn as part of, while that step is drawn
+   * itself: folded or merged away, it leaves the layout step a card of its own.
+   */
+  private readonly writers = new Map<string, string>();
 
   constructor(
     private readonly graphspec: GraphSpec,
@@ -249,16 +269,45 @@ class FlowPlanner {
     for (const root of this.roots) visit(root, []);
 
     const projection = drawn(graphspec, analysis, this.baseFolds);
-    this.graph = flowGraphOf(projection.nodes, projection.edges);
-    for (const node of projection.nodes) {
-      if (node.type !== NODE_TYPE_SIMPLE_STEP && node.type !== NODE_TYPE_SIMPLE_DECISION) continue;
-      this.reluctances.set(node.id, this.reluctanceOf(node.id));
-      for (const holder of [...(this.holders.get(node.id) ?? []), node.id]) {
+    const steps = new Set(
+      projection.nodes
+        .filter(
+          (node) => node.type === NODE_TYPE_SIMPLE_STEP || node.type === NODE_TYPE_SIMPLE_DECISION,
+        )
+        .map((node) => node.id),
+    );
+    for (const id of [...steps]) {
+      const layout = this.meaning.steps[id]?.laidOutBy;
+      if (!layout || steps.has(layout)) continue;
+      if ((this.holders.get(layout) ?? []).some((holder) => this.baseFolds.has(holder))) continue;
+      this.writers.set(layout, id);
+      steps.add(layout);
+    }
+    this.graph = this.withLayoutSteps(flowGraphOf(projection.nodes, projection.edges));
+    for (const id of steps) {
+      this.reluctances.set(id, this.reluctanceOf(id));
+      for (const holder of [...(this.holders.get(id) ?? []), id]) {
         const list = this.drawnIn.get(holder);
-        if (list) list.push(node.id);
-        else this.drawnIn.set(holder, [node.id]);
+        if (list) list.push(id);
+        else this.drawnIn.set(holder, [id]);
       }
     }
+  }
+
+  /**
+   * The graph with each layout step after the step it is drawn as part of. The
+   * layout step is the only reader of what its writer wrote, so every arrow out
+   * of the pair is the layout step's.
+   */
+  private withLayoutSteps({ items, links }: FlowGraph): FlowGraph {
+    const layoutOf = new Map([...this.writers].map(([layout, writer]) => [writer, layout]));
+    return {
+      items: [...items, ...this.writers.keys()],
+      links: [
+        ...links.map(([from, to]): [string, string] => [layoutOf.get(from) ?? from, to]),
+        ...[...layoutOf].map(([writer, layout]): [string, string] => [writer, layout]),
+      ],
+    };
   }
 
   /** The plan, or null when the fresh drawing already fits or nothing shortens it. */
@@ -283,8 +332,17 @@ class FlowPlanner {
     return measure(this.graph, (item) => this.clusterOf(state, item), this.maxLength);
   }
 
-  /** What an item is drawn as: itself, or the outermost fold or run holding it. */
+  /**
+   * What an item is drawn as: itself, the outermost fold or run holding it, or,
+   * for a layout step nothing holds, the writer it is drawn as part of.
+   */
   private clusterOf(state: FlowState, item: string): string {
+    const held = this.heldBy(state, item);
+    const writer = held === item ? this.writers.get(item) : undefined;
+    return writer !== undefined && this.heldBy(state, writer) === writer ? writer : held;
+  }
+
+  private heldBy(state: FlowState, item: string): string {
     const chain = [...(this.holders.get(item) ?? []), item];
     for (const [depth, id] of chain.entries()) {
       if (state.folds.has(id)) return id;
@@ -340,11 +398,7 @@ class FlowPlanner {
       const next = this.improving(state, this.withFold(state, id));
       if (next) return next;
     }
-    for (const { sequence, run } of this.mergeable(state, round)) {
-      const next = this.improving(state, this.withRun(state, sequence, run));
-      if (next) return next;
-    }
-    return null;
+    return this.merging(state, round);
   }
 
   /**
@@ -374,32 +428,57 @@ class FlowPlanner {
   }
 
   /**
-   * The runs of neighbours a round may merge: two or more consecutive children
-   * of an open sequence, a run already merged standing as one child. The
-   * shortest runs come first, and the cheapest among those, so three are drawn
-   * as one only where no two would help, as when the middle one reads nothing
-   * of the first. A child that draws nothing, such as a binding step, goes with
-   * its neighbours. A run that is a sequence's whole content is left to the
-   * sequence's own fold.
+   * The state after the cheapest merge that shortens the flow: two or more
+   * consecutive children of an open sequence, a run already merged standing as
+   * one child. The shortest runs are tried first, so three are drawn as one
+   * only where no two would help, as when the middle one reads nothing of the
+   * first, and a long method costs no more than its pairs. A run starts and
+   * ends on a path that is too long, since one that does not is no better than
+   * the shorter run within it. A child that draws nothing, such as a binding
+   * step, goes with its neighbours. A run that is a sequence's whole content is
+   * left to the sequence's own fold.
    */
-  private mergeable(state: FlowState, round: number): { sequence: string; run: ChildRun }[] {
-    const candidates: { sequence: string; run: ChildRun; count: number; cost: number }[] = [];
-    for (const sequence of this.analysis.controllerNodeIds) {
-      if (this.specById.get(sequence)?.pipe_type !== SEQUENCE_TYPE) continue;
-      if (this.inBatch(sequence) || !this.isOpen(state, sequence)) continue;
-      const units = this.unitsOf(state, sequence);
-      for (const [first, { start }] of units.entries()) {
-        for (let last = first + 1; last < units.length; last++) {
-          const count = last - first + 1;
-          const run = { start, end: units[last].end };
-          const children = this.childrenIn(sequence, run);
-          // Every longer run from here holds these children too.
-          if (count === units.length || this.reluctanceIn(children) > round) break;
-          candidates.push({ sequence, run, count, cost: this.mergeCost(children) });
-        }
+  private merging(state: FlowState, round: number): FlowState | null {
+    const { overlong } = this.measure(state);
+    const isOverlong = (ids: readonly string[]) =>
+      ids
+        .flatMap((id) => this.drawnIn.get(id) ?? [])
+        .some((id) => overlong.has(this.clusterOf(state, id)));
+    const sequences = [...this.analysis.controllerNodeIds]
+      .filter(
+        (id) =>
+          this.specById.get(id)?.pipe_type === SEQUENCE_TYPE &&
+          !this.inBatch(id) &&
+          this.isOpen(state, id),
+      )
+      .map((sequence) => ({
+        sequence,
+        units: this.unitsOf(state, sequence).map((unit) => {
+          const children = this.childrenIn(sequence, unit);
+          return {
+            ...unit,
+            allowed: this.reluctanceIn(children) <= round,
+            overlong: isOverlong(children),
+          };
+        }),
+      }));
+    const longest = Math.max(0, ...sequences.map(({ units }) => units.length - 1));
+    for (let count = 2; count <= longest; count++) {
+      const candidates = sequences.flatMap(({ sequence, units }) =>
+        units.slice(0, units.length - count + 1).flatMap((first, index) => {
+          const last = units[index + count - 1];
+          if (count === units.length || !first.overlong || !last.overlong) return [];
+          if (!units.slice(index, index + count).every((unit) => unit.allowed)) return [];
+          const run = { start: first.start, end: last.end };
+          return [{ sequence, run, cost: this.mergeCost(this.childrenIn(sequence, run)) }];
+        }),
+      );
+      for (const { sequence, run } of candidates.sort((a, b) => a.cost - b.cost)) {
+        const next = this.improving(state, this.withRun(state, sequence, run));
+        if (next) return next;
       }
     }
-    return candidates.sort((a, b) => a.count - b.count || a.cost - b.cost);
+    return null;
   }
 
   private childrenIn(sequence: string, run: ChildRun): readonly string[] {
@@ -452,7 +531,7 @@ class FlowPlanner {
 
   private build(state: FlowState): PlannedFlow {
     const folds = new Set(state.folds);
-    const merged = new Map<string, readonly string[]>();
+    const merged = new Map<string, readonly MergedStep[]>();
     let { nodes, edges } = this.graphspec;
     for (const [sequence, runs] of state.runs) {
       if (!this.isOpen(state, sequence)) continue;
@@ -461,13 +540,7 @@ class FlowPlanner {
         const group = this.groupNode(children);
         const members = new Set(children);
         folds.add(group.id);
-        merged.set(
-          group.pipe_code ?? group.id,
-          children.flatMap((child) => {
-            const spec = this.specById.get(child);
-            return spec?.pipe_code && spec.pipe_type !== BINDING_STEP_TYPE ? [spec.pipe_code] : [];
-          }),
-        );
+        merged.set(group.pipe_code ?? group.id, this.mergedSteps(children));
         // Before its first step, so what is read in the spec's order meets it there.
         const first = nodes.findIndex((node) => members.has(node.id));
         nodes = [...nodes.slice(0, first), group, ...nodes.slice(first)];
@@ -487,6 +560,21 @@ class FlowPlanner {
       }
     }
     return { graphspec: { ...this.graphspec, nodes, edges }, folds, merged };
+  }
+
+  /** Steps by the codes a host's statuses use. A binding step runs no pipe, so no status is its own. */
+  private mergedSteps(ids: readonly string[]): MergedStep[] {
+    return ids.flatMap((id) => {
+      const spec = this.specById.get(id);
+      if (!spec?.pipe_code || spec.pipe_type === BINDING_STEP_TYPE) return [];
+      return [
+        {
+          code: spec.pipe_code,
+          holds: this.mergedSteps(this.tree[id] ?? []),
+          alternatives: spec.pipe_type === PIPE_CONDITION_TYPE,
+        },
+      ];
+    });
   }
 
   /** The sequence added around a run of steps. */
@@ -511,11 +599,13 @@ class FlowPlanner {
   /**
    * What a merged card says: its steps' own titles, in order, as many as fit
    * whole; the card says how many steps it holds, so the ones left out are
-   * counted there.
+   * counted there. A layout step beside its writer is not named, as it is not
+   * when the two are drawn as one step.
    */
   private groupTitle(children: readonly string[]): string {
-    const titles = children
-      .flatMap((child) => this.drawnIn.get(child) ?? [])
+    const ids = children.flatMap((child) => this.drawnIn.get(child) ?? []);
+    const titles = ids
+      .filter((id) => !ids.includes(this.writers.get(id) ?? ""))
       .map((id) => this.meaning.steps[id]?.title.text ?? "")
       .filter((title) => title.length > 0);
     return titles.reduce((text, title) => {
@@ -573,7 +663,9 @@ export function shortenSimpleFlow(graphspec: GraphSpec, maxLength: number): Plan
 
 /**
  * A host's statuses with one for each merged card: the worst of those its steps
- * were given, a step with none yet being still to come. A card none of whose
+ * were given, a step with none yet being still to come. A controller in the card
+ * that the host gave no status has the worst of what it holds, so a host that
+ * reports only the steps doing the work is read the same. A card none of whose
  * steps has a status is given none.
  */
 export function withMergedStatuses(
@@ -582,11 +674,17 @@ export function withMergedStatuses(
 ): Record<string, PipeStatus> | undefined {
   if (!statusMap || !merged || merged.size === 0) return statusMap;
   const next = { ...statusMap };
-  for (const [code, steps] of merged) {
-    if (!steps.some((step) => Object.hasOwn(statusMap, step))) continue;
-    const status = aggregateStatus(
-      steps.map((step) => (Object.hasOwn(statusMap, step) ? statusMap[step] : "scheduled")),
+  const worst = (steps: readonly MergedStep[], alternatives: boolean): PipeStatus | undefined => {
+    const known = steps.map(({ code, holds, alternatives: oneOf }) =>
+      Object.hasOwn(statusMap, code) ? statusMap[code] : worst(holds, oneOf),
     );
+    if (known.every((status) => status === undefined)) return undefined;
+    return aggregateStatus(
+      known.flatMap((status) => status ?? (alternatives ? [] : ["scheduled" as const])),
+    );
+  };
+  for (const [code, steps] of merged) {
+    const status = worst(steps, false);
     if (status) next[code] = status;
   }
   return next;

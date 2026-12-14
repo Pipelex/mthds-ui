@@ -1,5 +1,6 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { GraphViewer } from "../GraphViewer";
 import { STILL_PLACEHOLDER_HEIGHT_PX } from "../stillViewport";
 import { waitForGraphRender } from "./storyTestUtils";
@@ -158,5 +159,43 @@ export const ShortenedOnAPhone: Story = {
   play: async ({ canvasElement }) => {
     const { container } = await expectStill(canvasElement);
     await expect(container.querySelector('[data-id^="merged-steps:"]')).not.toBeNull();
+  },
+};
+
+/**
+ * A page that switches one viewer between the canvas and the shortened still
+ * picture: what the reader opened on the canvas is open again on the way back.
+ */
+export const ShortenedAndBack: Story = {
+  args: { graph: { graphSpec: reviewSpec("CLAIM_TRIAGE", "static") }, maxFlowLength: 5 },
+  render: (args) => {
+    const [interactive, setInteractive] = useState(true);
+    return (
+      <>
+        <button type="button" onClick={() => setInteractive((shown) => !shown)}>
+          Switch
+        </button>
+        <div style={interactive ? { position: "relative", height: 500 } : undefined}>
+          <GraphViewer {...args} interactive={interactive} />
+        </div>
+      </>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const folded = () => within(canvasElement).queryAllByRole("button", { name: /steps inside/ });
+    const merged = () => canvasElement.querySelector('[data-id^="merged-steps:"]');
+    const flip = () =>
+      userEvent.click(within(canvasElement).getByRole("button", { name: "Switch" }));
+    await waitForGraphRender(canvasElement);
+    const before = folded().length;
+    await expect(before).toBeGreaterThan(1);
+    await userEvent.click(folded()[0]);
+    await waitFor(() => expect(folded()).toHaveLength(before - 1));
+    await flip();
+    await waitFor(() => expect(merged()).not.toBeNull());
+    await expectStill(canvasElement);
+    await flip();
+    await waitFor(() => expect(merged()).toBeNull());
+    await waitFor(() => expect(folded()).toHaveLength(before - 1));
   },
 };
