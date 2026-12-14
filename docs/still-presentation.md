@@ -44,7 +44,7 @@ It is the most items drawn one after the other along the flow, the inputs and th
 3. Steps the method states `focus = "key"` or `stakes = "high"` join in only when the others were not enough, and a decision is folded only after those.
 4. The whole method becomes one card when nothing less gets there.
 
-Every input and the result are always drawn. A shortened drawing has no stage bands, since a card standing for steps of several stages belongs under no single stage's name. A card of merged steps shows the worst status `statusMap` gives the steps it holds, at any depth, and is still to come while one of them has none.
+Every input and the result are always drawn, so a limit too small to hold them beside that one card is passed, and the drawing is as short as the method allows. A shortened drawing has no stage bands, since a card standing for steps of several stages belongs under no single stage's name. A card of merged steps shows the worst status `statusMap` gives the steps it holds, at any depth, and is still to come while one of them has none. The outcomes a decision did not take are the exception: they never get a status, so they do not hold the card back once the outcome taken has one.
 
 The limit applies to the simple style's still picture alone: the detailed style ignores it, the interactive canvas always draws the method whole, and `initialFoldMode="folded"` already draws less than any limit asks for. The prop is reactive, and the groups a reader opened or folded on the canvas are as they left them when the host switches back to it. The planning is `shortenSimpleFlow` in `src/graph/styles/flowLength.ts`, pure and React-free, and `simpleFlowLength` measures a projected graph.
 
