@@ -84,6 +84,7 @@ import type { ControllerRect } from "@graph/graphControllers";
 import { DEFAULT_GRAPH_CONFIG, getPaletteForTheme } from "@graph/graphConfig";
 import { GRAPH_STYLES, resolveGraphStyle, resolveStyleMenu } from "@graph/styles/graphStyles";
 import { GRAPH_STYLE_PIPELINES } from "@graph/styles/stylePipelines";
+import { withMergedStatuses } from "@graph/styles/flowLength";
 import type { SimpleValueFlow } from "@graph/styles/simpleStyle";
 import { hydrateLabels } from "./renderLabel";
 import {
@@ -459,6 +460,18 @@ export interface GraphViewerProps {
    * `docs/still-presentation.md`.
    */
   interactive?: boolean;
+  /**
+   * The most items a still picture (`interactive={false}`) in the simple style
+   * puts one after the other along the flow, the inputs and the result
+   * included, whichever direction it runs. A longer method is drawn with more
+   * of its groups folded, then with neighbouring steps drawn as one, and its
+   * decisions folded last, only as far as the limit asks, so it stays legible
+   * at the width the page gives it. Absent, the drawing is the style's own. The
+   * interactive canvas and the detailed style always draw the method whole, and
+   * `initialFoldMode="folded"` is already shorter. Reactive. See
+   * `docs/still-presentation.md`.
+   */
+  maxFlowLength?: number;
   /**
    * Theme *mode*: `dark | light | system`. Reactive: passing it as a prop drives
    * the active mode, and clearing it back to `undefined` hands control back to
@@ -964,6 +977,7 @@ function GraphViewerCanvas(
     initialFoldMode,
     hideToolbar = false,
     interactive = true,
+    maxFlowLength,
     theme: themeProp,
     graphStyle: graphStyleProp,
     onGraphStyleChange,
@@ -1007,10 +1021,38 @@ function GraphViewerCanvas(
   // A refused spec comes back as a value, never a throw: thrown here, inside
   // render, it would unmount the host's whole tree. It draws the error state,
   // and `graphspec` is null, so every effect below clears the graph.
-  const { graphspec, failure: specFailure } = React.useMemo(
+  const { graphspec: graphspecRead, failure: specFailure } = React.useMemo(
     () => readGraphSpec(graphspecProp),
     [graphspecProp],
   );
+
+  // The style follows the same controlled + reactive contract as the theme
+  // mode: resolved from (prop, config, default) on every render, adopted when
+  // that resolution changes, and changeable from the toolbar menu in between.
+  const externalStyle = resolveGraphStyle(graphStyleProp, config.graphStyle);
+  const [graphStyle, setGraphStyle] = React.useState<GraphStyleId>(externalStyle);
+  const effectiveFoldMode: FoldMode =
+    initialFoldMode ?? config.foldMode ?? DEFAULT_GRAPH_CONFIG.foldMode ?? FOLD_MODE.EXPANDED;
+
+  // A still picture's shorter drawing. It comes with a spec of its own, which
+  // everything below lays out as it would a new one, and with its own folds:
+  // the ones the reader chose on the canvas are kept aside and drawn again when
+  // the host switches back (`wholeFoldsRef`). A fully folded method is left
+  // alone: the host asked for less than any limit does.
+  const shortens =
+    !interactive && maxFlowLength !== undefined && effectiveFoldMode !== FOLD_MODE.FOLDED;
+  const shortened = React.useMemo(
+    () =>
+      graphspecRead && shortens
+        ? (GRAPH_STYLE_PIPELINES[graphStyle].shorten?.(graphspecRead, maxFlowLength) ?? null)
+        : null,
+    [graphspecRead, shortens, graphStyle, maxFlowLength],
+  );
+  const shortenedRef = React.useRef(shortened);
+  shortenedRef.current = shortened;
+  const graphspecReadRef = React.useRef(graphspecRead);
+  graphspecReadRef.current = graphspecRead;
+  const graphspec = shortened?.graphspec ?? graphspecRead;
   // The spec drawn now, which an asynchronous layout reads after its await to
   // learn whether the spec it laid out is still the one drawn (`isLayoutStale`).
   const graphspecRef = React.useRef(graphspec);
@@ -1080,11 +1122,6 @@ function GraphViewerCanvas(
     }
   }, [mode, resolvedTheme]);
 
-  // The style follows the same controlled + reactive contract as the theme
-  // mode: resolved from (prop, config, default) on every render, adopted when
-  // that resolution changes, and changeable from the toolbar menu in between.
-  const externalStyle = resolveGraphStyle(graphStyleProp, config.graphStyle);
-  const [graphStyle, setGraphStyle] = React.useState<GraphStyleId>(externalStyle);
   const prevExternalStyleRef = React.useRef<GraphStyleId>(externalStyle);
   React.useEffect(() => {
     if (externalStyle !== prevExternalStyleRef.current) {
@@ -1104,9 +1141,6 @@ function GraphViewerCanvas(
   const graphStyleRef = React.useRef(graphStyle);
   graphStyleRef.current = graphStyle;
   const styleCapabilities = GRAPH_STYLES[graphStyle].capabilities;
-
-  const effectiveFoldMode: FoldMode =
-    initialFoldMode ?? config.foldMode ?? DEFAULT_GRAPH_CONFIG.foldMode ?? FOLD_MODE.EXPANDED;
 
   // Folded mode requires showControllers — without it the toolbar's expand-all
   // button is hidden and the user has no global path to unfold the graph.
@@ -1172,9 +1206,12 @@ function GraphViewerCanvas(
   const [stillHeight, setStillHeight] = React.useState<number>(STILL_PLACEHOLDER_HEIGHT_PX);
 
   const [nodes, setNodes, onNodesChange] = useNodesState<AppNode>([]);
+  // A shortened drawing has no stage bands: a card standing for steps of
+  // several stages would put all of them under one stage's name.
+  const drawsStageBands = showStageBands && !shortened;
   const shownNodes = React.useMemo(
     () =>
-      showStageBands
+      drawsStageBands
         ? nodes
         : nodes
             .filter((node) => node.type !== NODE_TYPE_SIMPLE_BAND)
@@ -1184,7 +1221,7 @@ function GraphViewerCanvas(
                 ? node
                 : { ...node, data: { ...node.data, stageStray: undefined } },
             ),
-    [nodes, showStageBands],
+    [nodes, drawsStageBands],
   );
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>([]);
   const reactFlowRef = React.useRef<AppRFInstance | null>(null);
@@ -1277,6 +1314,11 @@ function GraphViewerCanvas(
   // changes later, without a new spec, was never what the drawing opened with.
   const hostSeedFoldsRef = React.useRef<Set<string>>(new Set());
   const readerOpenedRef = React.useRef<Set<string>>(new Set());
+  // The method the folds belong to, as the host gave it, and while a shortened
+  // drawing is up, the folds the whole one had: null when it was never drawn.
+  const foldsMethodRef = React.useRef<GraphSpec | null>(null);
+  const drawnShortRef = React.useRef(false);
+  const wholeFoldsRef = React.useRef<ReadonlySet<string> | null>(null);
   const markReaderFolds = React.useCallback((ids: Iterable<string>, folded: boolean) => {
     for (const id of ids) {
       styleDefaultFoldsRef.current.delete(id);
@@ -1410,7 +1452,10 @@ function GraphViewerCanvas(
         initialDataRef.current?._standIns,
       );
       const decorated = applyValidationDecorations(
-        applyStatusOverrides(toAppNodes(hydrateLabels(nodes)), statusMapRef.current),
+        applyStatusOverrides(
+          toAppNodes(hydrateLabels(nodes)),
+          withMergedStatuses(statusMapRef.current, shortenedRef.current?.merged),
+        ),
         decorations,
         validationWidgetAvailableRef.current ? openValidationPanel : undefined,
       );
@@ -1644,6 +1689,7 @@ function GraphViewerCanvas(
       rawGraphDataRef.current = null;
       layoutCacheRef.current = null;
       drawnSpecRef.current = null;
+      foldsMethodRef.current = null;
       setNodes([]);
       setEdges([]);
       setLayoutFailure(null);
@@ -1658,16 +1704,20 @@ function GraphViewerCanvas(
     // failed first layout goes to the boundary, a switch's failure over the
     // canvas, which keeps the toolbar to switch back with (`reportLayoutFailure`).
     const sameSpec = rawGraphDataRef.current?.graphspec === graphspec;
+    // A shortened drawing has a spec of its own, but it is the same method, so
+    // what the reader opened and folded outlives it.
+    const sameMethod = foldsMethodRef.current === graphspecReadRef.current;
+    foldsMethodRef.current = graphspecReadRef.current;
 
     // Reset expand overrides when graph changes. Update the ref synchronously
     // so any in-flight reads see the cleared state, not the previous graphspec's
     // expand set. Fold state is seeded below after we know the controller IDs.
     // The previous spec's relayout failure goes with it.
-    if (!sameSpec) {
+    if (!sameMethod) {
       setExpandedControllers(new Set());
       expandedRef.current = new Set();
-      setLayoutFailure(null);
     }
+    if (!sameSpec) setLayoutFailure(null);
 
     const style = graphStyleRef.current;
     const pipeline = GRAPH_STYLE_PIPELINES[style];
@@ -1687,26 +1737,35 @@ function GraphViewerCanvas(
     // The host's fold mode on a new spec, or the folds already there on a
     // switch less the previous style's own, plus whatever this style folds
     // that the reader has not opened.
-    if (!sameSpec) {
+    const plan = shortenedRef.current;
+    const wholeFolds = drawnShortRef.current ? wholeFoldsRef.current : foldedRef.current;
+    wholeFoldsRef.current = plan && sameMethod ? wholeFolds : null;
+    drawnShortRef.current = plan !== null;
+    if (!sameMethod) {
       readerOpenedRef.current = new Set();
       hostSeedFoldsRef.current = analysis
         ? seedFoldedControllers(foldModeRef.current, analysis.controllerNodeIds)
         : new Set();
     }
     let seedSet = new Set<string>();
-    const styleDefaults = new Set<string>();
-    if (analysis) {
-      const kept = sameSpec
-        ? [...foldedRef.current].filter((id) => !styleDefaultFoldsRef.current.has(id))
-        : [...hostSeedFoldsRef.current];
-      seedSet = new Set(kept);
-      for (const id of pipeline.defaultFolds(graphspec, analysis)) {
-        if (seedSet.has(id) || readerOpenedRef.current.has(id)) continue;
-        styleDefaults.add(id);
-        seedSet.add(id);
+    if (plan) {
+      seedSet = new Set(plan.folds);
+    } else {
+      const styleDefaults = new Set<string>();
+      if (analysis) {
+        const kept =
+          sameMethod && wholeFolds
+            ? [...wholeFolds].filter((id) => !styleDefaultFoldsRef.current.has(id))
+            : [...hostSeedFoldsRef.current];
+        seedSet = new Set(kept);
+        for (const id of pipeline.defaultFolds(graphspec, analysis)) {
+          if (seedSet.has(id) || readerOpenedRef.current.has(id)) continue;
+          styleDefaults.add(id);
+          seedSet.add(id);
+        }
       }
+      styleDefaultFoldsRef.current = styleDefaults;
     }
-    styleDefaultFoldsRef.current = styleDefaults;
     setFoldedControllers(seedSet);
     foldedRef.current = seedSet;
     // The state update above schedules a re-render that would fire the

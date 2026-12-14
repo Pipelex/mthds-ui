@@ -4,9 +4,7 @@ import { fileURLToPath } from "node:url";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 const dirname =
-  typeof __dirname !== "undefined"
-    ? __dirname
-    : path.dirname(fileURLToPath(import.meta.url));
+  typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
@@ -37,6 +35,7 @@ export default defineConfig({
         "src/graph/styles/humanize.ts",
         "src/graph/styles/textMetrics.ts",
         "src/graph/styles/simpleStyle.ts",
+        "src/graph/styles/flowLength.ts",
         "src/graph/styles/stylePipelines.ts",
         "src/graph/styles/styleMetrics.ts",
         "src/form/runGate.ts",
