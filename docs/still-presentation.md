@@ -29,6 +29,25 @@ The box fitted is the nodes' bounds grown to take in every bend of a routed edge
 
 This is the one place the container does not fill a sized parent (README, "Container sizing"): a still container flows in its parent like any block, `position: relative`, at the height it sets on itself.
 
+## Keeping a long method legible
+
+Since the drawing is scaled to its width, a method with many steps in a row is drawn too small to read. `maxFlowLength` limits how long it gets:
+
+```tsx
+<GraphViewer graph={{ graphSpec }} interactive={false} graphStyle="simple" maxFlowLength={5} />
+```
+
+It is the most items drawn one after the other along the flow, the inputs and the result included, so it means the same thing left to right on a wide page and top to bottom on a phone. Steps side by side, such as the branches of a decision, count once. A method within the limit is drawn as it would be without it. A longer one is simplified, and only as far as the limit asks:
+
+1. The open groups are folded, the least interesting first.
+2. Neighbouring steps of a sequence are drawn as one card, titled by the steps it holds ("Read the NDA, read the playbook, put the brief together", "5 steps inside"). Steps of one stage are put together before steps of different stages, and the card names as many of its steps as fit.
+3. Steps the method states `focus = "key"` or `stakes = "high"` join in only when the others were not enough, and a decision is folded only after those.
+4. The whole method becomes one card when nothing less gets there.
+
+Every input and the result are always drawn, so a limit too small to hold them beside that one card is passed, and the drawing is as short as the method allows. A shortened drawing has no stage bands, since a card standing for steps of several stages belongs under no single stage's name. A card of merged steps shows the worst status `statusMap` gives the steps it holds, at any depth, and is still to come while one of them has none. The outcomes a decision did not take are the exception: they never get a status, so they do not hold the card back once the outcome taken has one.
+
+The limit applies to the simple style's still picture alone: the detailed style ignores it, the interactive canvas always draws the method whole, and `initialFoldMode="folded"` already draws less than any limit asks for. The prop is reactive, and the groups a reader opened or folded on the canvas are as they left them when the host switches back to it. The planning is `shortenSimpleFlow` in `src/graph/styles/flowLength.ts`, pure and React-free, and `simpleFlowLength` measures a projected graph.
+
 ## Switching to the canvas
 
 The prop is reactive. A host that switches it to `true` gets the canvas, fitted to view as after a layout, and must then size the parent as for any canvas. Switching back to `false` closes the detail panel and the validation dropdown. A host that offers an "Explore" button can as well mount a second viewer in the first one's place, with its own props: an initial style or fold mode is read once per viewer, so a fresh mount is how the canvas starts from different ones.

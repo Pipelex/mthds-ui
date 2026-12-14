@@ -11,6 +11,8 @@ import { applyControllers } from "@graph/graphControllers";
 import type { ControllerRect } from "@graph/graphControllers";
 import { applySimpleFrames, projectSimpleGraph, simpleDefaultFolds } from "./simpleStyle";
 import type { SimpleValueFlow } from "./simpleStyle";
+import { shortenSimpleFlow } from "./flowLength";
+import type { PlannedFlow } from "./flowLength";
 
 /** What a style's projection receives: the dataflow graph after the folds, for one spec. */
 export interface StyleProjectionArgs {
@@ -68,6 +70,12 @@ export interface StyleFrameArgs {
  */
 export interface GraphStylePipeline {
   defaultFolds(graphspec: GraphSpec, rawAnalysis: DataflowAnalysis): Set<string>;
+  /**
+   * For a style that can draw a method shorter: the spec and the folds, in
+   * place of the spec's own and `defaultFolds`, that put at most `maxLength`
+   * items one after the other along the flow. Null when nothing needs to change.
+   */
+  shorten?(graphspec: GraphSpec, maxLength: number): PlannedFlow | null;
   project(args: StyleProjectionArgs): StyleProjection;
   frame(args: StyleFrameArgs): { nodes: GraphNode[]; edges: GraphEdge[] };
 }
@@ -93,6 +101,7 @@ export const GRAPH_STYLE_PIPELINES: Record<GraphStyleId, GraphStylePipeline> = {
   },
   [GRAPH_STYLE.SIMPLE]: {
     defaultFolds: simpleDefaultFolds,
+    shorten: shortenSimpleFlow,
     project: ({ graphspec, nodes, analysis, rawAnalysis }) =>
       analysis && rawAnalysis
         ? projectSimpleGraph({ graphspec, nodes, analysis, rawAnalysis })
