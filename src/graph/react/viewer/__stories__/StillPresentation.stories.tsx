@@ -124,3 +124,39 @@ export const Dark: Story = {
     await expectStill(canvasElement);
   },
 };
+
+/**
+ * A long method limited to five items along the flow, as a page's overview
+ * shows it: groups folded and neighbouring steps drawn as one, so the drawing
+ * is scaled down far less than the method whole.
+ */
+export const Shortened: Story = {
+  args: { graph: { graphSpec: reviewSpec("BUG_REPORT_TRIAGE", "static") }, maxFlowLength: 5 },
+  play: async ({ canvasElement }) => {
+    const { container, zoom } = await expectStill(canvasElement);
+    await expect(zoom).toBeGreaterThan(0.45);
+    // The decision is still drawn, and the steps before it are one card.
+    await expect(container.querySelectorAll(".react-flow__node-simpleDecision")).toHaveLength(1);
+    await expect(container.querySelector('[data-id^="merged-steps:"]')).not.toBeNull();
+  },
+};
+
+/** The same limit top to bottom, in a phone's width: the same cards, stacked. */
+export const ShortenedOnAPhone: Story = {
+  args: {
+    graph: { graphSpec: reviewSpec("QUARTERLY_REVIEW_DECK", "static") },
+    maxFlowLength: 5,
+    initialDirection: "TB",
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const { container } = await expectStill(canvasElement);
+    await expect(container.querySelector('[data-id^="merged-steps:"]')).not.toBeNull();
+  },
+};

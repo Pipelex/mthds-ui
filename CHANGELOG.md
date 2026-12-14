@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`maxFlowLength` on `GraphViewer`**: the most items a still picture (`interactive={false}`) in the simple style draws one after the other along the flow, the inputs and the result included, in either direction, so a long method stays legible at the width a page gives it. A longer method is drawn with more of its groups folded, then with neighbouring steps drawn as one card titled by them, its key and high-stakes steps and its decisions kept as long as the limit allows; the interactive canvas and the detailed style always draw the method whole. `shortenSimpleFlow`, `simpleFlowLength` and `withMergedStatuses` are new in `./graph`. See [docs/still-presentation.md](docs/still-presentation.md#keeping-a-long-method-legible).
+
 ## [v0.71.0] - 2026-12-10
 
 ### Changed

@@ -36,6 +36,7 @@ src/
       graphStyles.ts              #   GRAPH_STYLES, the typed registry: name, description, capabilities, layout
       stylePipelines.ts           #   Each style's default folds, projection and frame pass
       simpleStyle.ts              #   The simple style's projection: steps, decisions, inputs, outputs
+      flowLength.ts               #   maxFlowLength: folds and merges steps until a still picture is short enough
       simple/                     #   The simple style's meaning (docs/graph-styles.md, "The meaning the simple style draws"):
         meaning.ts                #     buildMethodMeaning: what each step, input, value and group is, each answer hinted or guessed
         simpleMarks.ts            #     applySimpleMarks: the meaning laid onto the projected nodes as data.marks
