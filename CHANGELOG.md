@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.72.1] - 2026-12-14
+
+### Fixed
+
+- **`RunPanel`'s Run works in a frame that forbids form submission**: in a sandboxed frame without `allow-forms`, as Mistral Vibe draws an MCP App's view in, the browser dropped the form's submission before the panel heard it, so Run did nothing and said nothing. The button now starts the run from its own click, as does Enter in a single-line input, through the same gate and once per press. `form.requestSubmit()` still needs a frame that allows submission.
+
 ## [v0.72.0] - 2026-12-14
 
 ### Added
