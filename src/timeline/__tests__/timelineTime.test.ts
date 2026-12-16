@@ -10,6 +10,7 @@ import {
   barFollowsClock,
   formatClockTime,
   formatDuration,
+  formatElapsed,
   invocationBar,
   invocationTimes,
   readingClockMs,
@@ -267,23 +268,37 @@ describe("invocationBar", () => {
 });
 
 describe("ticks and durations", () => {
-  it("ticks the axis at a round step, no more than six intervals", () => {
+  it("ticks in whole seconds, at the smallest step that keeps the axis to eight intervals", () => {
+    const labels = (seconds: number, maxIntervals?: number) =>
+      timelineTicks({ startMs: 0, endMs: seconds * 1_000 }, maxIntervals).map((tick) => tick.label);
+    expect(labels(5.2)).toEqual(["0s", "1s", "2s", "3s", "4s", "5s"]);
+    expect(labels(114)).toEqual(["0s", "15s", "30s", "45s", "60s", "75s", "90s", "105s"]);
+    // Never below a second, however short the run.
+    expect(labels(0.6)).toEqual(["0s"]);
+    // Each step of the design holds up to eight of it, and the next takes over past that.
+    const steps = [1, 2, 5, 10, 15, 20, 30, 60];
+    for (const [index, step] of steps.entries()) {
+      expect(labels(step * 8)).toHaveLength(9);
+      expect(labels(step * 8)[1]).toBe(`${step}s`);
+      if (index > 0) expect(labels(steps[index - 1] * 8 + 0.1)[1]).toBe(`${step}s`);
+    }
+    // A narrow axis takes fewer, still read in seconds.
+    expect(labels(400, 4)).toEqual(["0s", "120s", "240s", "360s"]);
     const ticks = timelineTicks({ startMs: 0, endMs: 80_408 });
-    expect(ticks.map((tick) => tick.label)).toEqual(["0s", "15s", "30s", "45s", "1m", "1m 15s"]);
     expect(ticks[1].percent).toBeCloseTo((15_000 / 80_408) * 100, 6);
-    expect(timelineTicks({ startMs: 0, endMs: 900 }).map((tick) => tick.label)).toEqual([
-      "0s",
-      "200ms",
-      "400ms",
-      "600ms",
-      "800ms",
-    ]);
+  });
+
+  it("reads an axis longer than eight minutes in minutes and hours", () => {
+    const labels = (seconds: number) =>
+      timelineTicks({ startMs: 0, endMs: seconds * 1_000 }).map((tick) => tick.label);
+    expect(labels(481)).toEqual(["0s", "2m", "4m", "6m", "8m"]);
+    expect(labels(5_400)).toEqual(["0s", "15m", "30m", "45m", "1h", "1h 15m", "1h 30m"]);
   });
 
   it("steps by whole days past its largest step, still keeping to the budget", () => {
     const day = 24 * 3_600_000;
     // A week over six intervals: one day would make seven, so the step is two days.
-    expect(timelineTicks({ startMs: 0, endMs: 7 * day }).map((tick) => tick.offsetMs)).toEqual([
+    expect(timelineTicks({ startMs: 0, endMs: 7 * day }, 6).map((tick) => tick.offsetMs)).toEqual([
       0,
       2 * day,
       4 * day,
@@ -314,17 +329,27 @@ describe("ticks and durations", () => {
     ]);
   });
 
-  it("formats durations in a few characters", () => {
-    expect(formatDuration(0)).toBe("0s");
-    expect(formatDuration(-20)).toBe("0s");
-    expect(formatDuration(340)).toBe("340ms");
-    expect(formatDuration(999.7)).toBe("1s");
-    expect(formatDuration(6_739)).toBe("6.7s");
-    expect(formatDuration(42_400)).toBe("42s");
-    expect(formatDuration(59_600)).toBe("1m");
-    expect(formatDuration(125_000)).toBe("2m 05s");
+  it("formats durations in milliseconds, then in seconds with one decimal, then in minutes", () => {
+    expect(formatDuration(0)).toBe("0ms");
+    expect(formatDuration(-20)).toBe("0ms");
+    expect(formatDuration(600)).toBe("600ms");
+    expect(formatDuration(999.7)).toBe("1.0s");
+    expect(formatDuration(1_400)).toBe("1.4s");
+    expect(formatDuration(42_000)).toBe("42.0s");
+    expect(formatDuration(114_000)).toBe("114.0s");
+    expect(formatDuration(480_000)).toBe("480.0s");
+    expect(formatDuration(485_000)).toBe("8m 05s");
     expect(formatDuration(3_599_700)).toBe("1h");
     expect(formatDuration(4_320_000)).toBe("1h 12m");
+  });
+
+  it("formats a running clock in the whole seconds gone by", () => {
+    expect(formatElapsed(-20)).toBe("0s");
+    expect(formatElapsed(999)).toBe("0s");
+    expect(formatElapsed(12_960)).toBe("12s");
+    expect(formatElapsed(114_200)).toBe("114s");
+    expect(formatElapsed(480_900)).toBe("480s");
+    expect(formatElapsed(485_900)).toBe("8m 05s");
   });
 
   it("formats a moment as its UTC time of day", () => {

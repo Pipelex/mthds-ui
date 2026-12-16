@@ -1,5 +1,23 @@
 # Changelog
 
+## [v0.73.0] - 2026-12-16
+
+### Added
+
+- **`formatElapsed`, `entryStepCount`, `MAX_TICK_INTERVALS` and `SECONDS_READING_MAX_MS`** in `./timeline`: a running clock in whole seconds, how many steps a run's entry sequence has, the most intervals an axis is cut into, and how long a time reads in seconds alone.
+- **A recording's size on its card, wherever it came from**: from the `size` of the `SourceFile` a host's picker hands back, or from `env.loadFileSize` (`LoadFileSize`, from `./form/react`) for a stored recording the run form holds by its address alone. See [docs/run-form-panel.md](docs/run-form-panel.md).
+- **`amountsHaveCents`** in `./form`, and a `cents` option on `formatFieldNumber`, write a column of money in a host's own table as the result view does.
+
+### Changed
+
+- **The run timeline's head is the same in both styles (Breaking)**: the detailed style now opens with the headline the simple style has, "Working on it · 12s" after a spinner, in place of its status word, counting on while the run finishes and no bar grows, and a finished run reads "Done in 6.4s" in both, where the simple style read "Done · 6.4s". Under it, the detailed style shows a "Running" pill beside the snapshot's `summary` while the run works and "All 5 steps done" in place of "Completed" once it is done. The headline's class is `.mthds-run-timeline-headline`, where it was `.mthds-run-timeline-status` or `.mthds-simple-progress-headline`.
+- **The style switch is labelled "How to show the progress" (Breaking)**, where it was "Timeline style", and its buttons are named "Simple" and "Detailed" alone, without what each style draws. `TIMELINE_STYLE_IDS`, and the switch for `styleMenu: true`, list the simple style first. A test that finds either by its name changes with it.
+- **The detailed style's axis ticks in whole seconds (Breaking)**, every 1, 2, 5, 10, 15, 20, 30 or 60 seconds, the smallest step that keeps it to eight intervals, with a faint gridline at each tick, and reads in seconds up to eight minutes. `timelineTicks` takes eight intervals by default, where it took six, and never ticks below a second.
+- **Durations read alike in both styles (Breaking)**: in milliseconds under a second ("600ms", where the simple style read "<1s"), in seconds with one decimal above ("42.0s", "114.0s", where both read "42s" and "1m 54s"), and in minutes and hours past eight minutes. `formatDuration` follows the same rule.
+- **`@pipelex/mthds-form` ^0.55.0 (Breaking)**: the form kernel's range moves from `^0.53.0` to `^0.55.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.55` with this release, or it ends up with a second copy. `FilePickerRequest` has a new required `recordings`, and `FieldStrings` the new `typeName` and `typeList`: a host that builds a whole one itself adds them.
+- **A result's table ends with its totals (Breaking)**: in the graph's data panel, a "Total" or "Average" row sets each figure under its own column, where the totals were a strip under the table, so `data-aggregates` is now on the table's `tfoot` and `data-aggregate` on each figure's cell. Every column header is a tab stop whose tooltip gives the column's name in the method, its type and its description, a title column is bold and an identifier's is in the host's `font-mono`. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md#a-table-of-records).
+- **Amounts, negative numbers, untoned choices and absent values read differently (Breaking)**: a whole amount of money has no decimals (`€4,120`), a negative number takes the true minus sign (`−€971.05`, U+2212), a choice whose method gives it no tones is a neutral badge and an absent value shows `—`. A test or a comparison that reads the written text changes with it.
+
 ## [v0.72.1] - 2026-12-14
 
 ### Fixed

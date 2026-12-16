@@ -1,23 +1,29 @@
 /**
- * Every phrase the simple timeline style shows, in one table. The projection
- * (`buildSimpleProgress`) is language-free; this table words it. English only
+ * Every phrase the simple timeline style shows, and those of the head both
+ * styles share, in one table. The projection (`buildSimpleProgress`) is
+ * language-free; this table words it. English only
  * for now, and shaped so a host can pass its own table later: every phrase is a
  * string or a function of the values it carries, and none is assembled from
  * fragments elsewhere, since another language orders its words differently.
  */
 import type { SimpleItemTally, SimpleLineState } from "@timeline/styles/simpleProgress";
 import { outcomeKeyLabel } from "@graph/styles/humanize";
-import { formatDuration } from "@timeline/timelineTime";
+import { formatDuration, formatElapsed } from "@timeline/timelineTime";
 
 export interface SimpleProgressStrings {
   /** The headline before anything started. */
   waiting: string;
   /** The headline while the run goes on, with its elapsed time, when known. */
   working: (elapsed: string | null) => string;
+  /** The headline of a run that ended with its result, with how long it took, when known. */
   done: (elapsed: string | null) => string;
   /** The headline of a failed run, with the title of the top-level line it failed in, when one holds the failure. */
   failed: (where: string | null, elapsed: string | null) => string;
   canceled: (elapsed: string | null) => string;
+  /** The pill beside the detailed style's line while the run goes on. */
+  running: string;
+  /** The detailed style's line under a finished run's headline, given how many steps its entry sequence has. */
+  stepsDone: (count: number) => string;
   /** The headline of a run that ended before anything started. */
   nothingRecorded: string;
   /** The badge beside the headline on a dry run. */
@@ -82,12 +88,9 @@ export interface SimpleProgressStrings {
   expand: (title: string) => string;
   collapse: (title: string) => string;
 
-  /** How long a line or the run took, once it ended. */
+  /** How long a line or the run took, or how long a running line has been going. */
   duration: (ms: number) => string;
-  /**
-   * How long a line or the run has been going, while it runs: in whole seconds,
-   * since the clock moves once a second.
-   */
+  /** How long the run has been going, on the headline's clock: in whole seconds. */
   elapsed: (ms: number) => string;
   /** A moment as a clock time in the reader's zone, for "until 09:45". */
   clockTime: (ms: number) => string;
@@ -111,10 +114,12 @@ function itemCount(count: number, item: string | null): string {
 export const DEFAULT_SIMPLE_PROGRESS_STRINGS: SimpleProgressStrings = {
   waiting: "Waiting to start",
   working: (elapsed) => withElapsed("Working on it", elapsed),
-  done: (elapsed) => withElapsed("Done", elapsed),
+  done: (elapsed) => (elapsed === null ? "Done" : `Done in ${elapsed}`),
   failed: (where, elapsed) =>
     withElapsed(where === null ? "Failed" : `Failed in ${where}`, elapsed),
   canceled: (elapsed) => withElapsed("Canceled", elapsed),
+  running: "Running",
+  stepsDone: (count) => (count === 1 ? "1 step done" : `All ${count} steps done`),
   nothingRecorded: "No progress was recorded",
   dryRun: "Dry run",
   checklistLabel: "Steps of the run",
@@ -182,8 +187,8 @@ export const DEFAULT_SIMPLE_PROGRESS_STRINGS: SimpleProgressStrings = {
   expand: (title) => `Show the steps of ${title}`,
   collapse: (title) => `Hide the steps of ${title}`,
 
-  duration: (ms) => (ms < 1_000 ? "<1s" : formatDuration(ms)),
-  elapsed: (ms) => (ms < 1_000 ? "<1s" : formatDuration(Math.floor(ms / 1_000) * 1_000)),
+  duration: formatDuration,
+  elapsed: formatElapsed,
   clockTime: (ms) =>
     new Intl.DateTimeFormat(undefined, {
       hour: "2-digit",

@@ -82,3 +82,13 @@ export function isOutcomeNode(node: InvocationTreeNode): boolean {
     node.segment?.kind === PATH_SEGMENT_KIND.DEFAULT
   );
 }
+
+/**
+ * How many steps the run's entry sequence has, as its rows count them (`step 2
+ * of 4`), or `null` when the snapshot holds no invocation or its first pipe is
+ * no sequence. The snapshot lists every invocation before its descendants, so
+ * its first is the entry pipe's.
+ */
+export function entryStepCount(snapshot: ProgressSnapshot): number | null {
+  return snapshot.invocations[0]?.step_count ?? null;
+}
