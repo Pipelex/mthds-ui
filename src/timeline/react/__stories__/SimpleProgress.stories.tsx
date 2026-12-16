@@ -261,7 +261,7 @@ export const InTheMethodsWords: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done/));
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in \d+\.\ds$/));
     await expect(canvas.getByText("Reading the NDA")).toBeInTheDocument();
     expect(canvas.getByText("Preparing the PDF")).toBeInTheDocument();
     const decision = lineAt(canvasElement, `${NDA_ROOT}/step_4`);
@@ -291,7 +291,7 @@ export const BatchedPlumbing: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done/));
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in \d+\.\ds$/));
     await expect(canvas.getByText("Reading the lines")).toBeInTheDocument();
     expect(canvas.getByText("Writing the ledger")).toBeInTheDocument();
     expect(lineAt(canvasElement, `${POST_ROOT}/step_2`)).toBeNull();
@@ -316,7 +316,7 @@ export const BatchedPlumbingWithActivity: Story = {
     },
   },
   play: async ({ canvasElement }) => {
-    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done/));
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in \d+\.\ds$/));
     const batch = lineAt(canvasElement, `${POST_ROOT}/step_2`);
     await expect(batch?.textContent).toContain("Checking each line");
   },

@@ -11,7 +11,7 @@ import {
 
 describe("the timeline style registry", () => {
   it("describes every style it lists, under its own id", () => {
-    expect(TIMELINE_STYLE_IDS).toEqual(["detailed", "simple"]);
+    expect(TIMELINE_STYLE_IDS).toEqual(["simple", "detailed"]);
     for (const id of TIMELINE_STYLE_IDS) {
       expect(TIMELINE_STYLES[id].id).toBe(id);
       expect(TIMELINE_STYLES[id].name.length).toBeGreaterThan(0);
@@ -56,7 +56,7 @@ describe("resolveTimelineStyleMenu", () => {
   });
 
   it("offers every style for true, in registry order", () => {
-    expect(resolveTimelineStyleMenu(true)).toEqual(["detailed", "simple"]);
+    expect(resolveTimelineStyleMenu(true)).toEqual(["simple", "detailed"]);
   });
 
   it("offers the listed styles in their order, once each, and none for fewer than two", () => {

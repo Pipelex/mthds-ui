@@ -6,8 +6,8 @@
 /* the container: a host changes a colour through the `paletteColors` prop.   */
 /* Its layout hooks are the `--mthds-run-timeline-*` variables set on the     */
 /* root below, which a host may override on the container's class.            */
-/* `--mthds-run-timeline-axis-span` is no hook: the component sets it on its  */
-/* body as the axis grows.                                                    */
+/* `--mthds-run-timeline-axis-span` and `--mthds-run-timeline-tick-step` are  */
+/* no hooks: the component sets them on its body as the axis grows.           */
 
 /* The tone roles (`OUTCOME_TONE_COLORS` in `graphConfig.ts`), which colour a */
 /* decision's outcome. Not in the inline palette: they are the form kernel's */
@@ -59,16 +59,38 @@
   box-sizing: border-box;
 }
 
-/* ─── Header: the run's status and its one-line summary ─────────────────── */
+/* ─── Head: the headline and the style switch, then the detailed line ────── */
 
 .mthds-run-timeline-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 8px 10px;
 }
 
-.mthds-run-timeline-status,
+.mthds-run-timeline-spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: mthds-run-timeline-spin 0.8s linear infinite;
+}
+
+.mthds-run-timeline-headline {
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.mthds-run-timeline-headline--failed {
+  color: var(--color-error);
+}
+
 .mthds-run-timeline-mode {
   padding: 2px 8px;
   border-radius: 999px;
@@ -81,26 +103,42 @@
   background: var(--surface-pill);
 }
 
-.mthds-run-timeline-status--running {
+.mthds-run-timeline-now {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mthds-run-timeline-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
   color: var(--color-accent);
-  border-color: currentColor;
+  font-weight: 600;
+  line-height: 20px;
 }
 
-.mthds-run-timeline-status--succeeded {
-  color: var(--color-success);
-  border-color: currentColor;
-}
-
-.mthds-run-timeline-status--failed {
-  color: var(--color-error);
-  border-color: currentColor;
+.mthds-run-timeline-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: mthds-run-timeline-pulse 1s ease-in-out infinite;
 }
 
 .mthds-run-timeline-summary {
-  flex: 1 1 16rem;
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
@@ -297,6 +335,16 @@
   position: relative;
   align-self: stretch;
   min-height: 26px;
+  /* Faint gridlines, one at each tick of the axis. */
+  --mthds-run-timeline-grid-step: calc(
+    var(--mthds-run-timeline-tick-step) * 100% / var(--mthds-run-timeline-axis-span)
+  );
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--mthds-run-timeline-grid-step) - 1px),
+    color-mix(in srgb, var(--border-default) 70%, transparent)
+      calc(var(--mthds-run-timeline-grid-step) - 1px) var(--mthds-run-timeline-grid-step)
+  );
 }
 
 .mthds-run-timeline-bar {
@@ -656,6 +704,18 @@
   }
 }
 
+@keyframes mthds-run-timeline-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mthds-run-timeline-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 @keyframes mthds-run-timeline-stripes {
   from {
     background-position: 0 0;
@@ -668,6 +728,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mthds-run-timeline-row,
   .mthds-run-timeline-pager,
+  .mthds-run-timeline-spinner,
+  .mthds-run-timeline-pill::before,
   .mthds-run-timeline-bar--growing {
     animation: none;
   }

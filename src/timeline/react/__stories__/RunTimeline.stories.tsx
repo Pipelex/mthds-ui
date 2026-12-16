@@ -61,6 +61,10 @@ function rowAt(canvasElement: HTMLElement, path: string): HTMLElement | null {
   return canvasElement.querySelector<HTMLElement>(`li[data-path="${path}"]`);
 }
 
+function headlineOf(canvasElement: HTMLElement): string {
+  return canvasElement.querySelector('[data-testid="run-timeline-status"]')?.textContent ?? "";
+}
+
 function timelineOf(canvasElement: HTMLElement): HTMLElement {
   const timeline = canvasElement.querySelector<HTMLElement>("section.mthds-run-timeline");
   if (!timeline) throw new Error("no timeline drawn");
@@ -131,7 +135,7 @@ export const RecordedRunStepByStep: Story = {
       expect(done()).toBe(true);
     };
 
-    await expect(canvas.getByText("Waiting to start")).toBeInTheDocument();
+    expect(headlineOf(canvasElement)).toBe("Waiting to start");
     expect(rowAt(canvasElement, ROOT)).toBeNull();
 
     await stepUntil(() => rowAt(canvasElement, ROOT) !== null);
@@ -161,7 +165,9 @@ export const RecordedRunStepByStep: Story = {
     expect(rowAt(canvasElement, `${BATCH}/item_2/step_2`)?.textContent).toContain("2 attempts");
 
     await stepUntil(() => timelineOf(canvasElement).dataset.runStatus === "succeeded");
-    await expect(canvas.getByText("Completed")).toBeInTheDocument();
+    expect(headlineOf(canvasElement)).toMatch(/^Done in \d+\.\ds$/);
+    await expect(canvas.getByText("All 4 steps done")).toBeInTheDocument();
+    expect(canvas.queryByText("Completed")).toBeNull();
     expect(rowAt(canvasElement, `${ROOT}/step_4`)?.dataset.status).toBe("succeeded");
     // The entry pipe's row was never redrawn: the same element from its first snapshot to its last.
     expect(rowAt(canvasElement, ROOT)).toBe(rootRow);
@@ -241,6 +247,8 @@ export const DryRunCondition: Story = {
     },
   },
   play: async ({ canvasElement }) => {
+    // Its entry pipe has no steps to count, so the line stays the snapshot's summary.
+    await expect(within(canvasElement).getByText("Completed")).toBeInTheDocument();
     const keyed = rowAt(canvasElement, `${ROOT}/outcome_high%20risk`);
     const fallback = rowAt(canvasElement, `${ROOT}/default`);
     await expect(keyed).toBeInTheDocument();
@@ -248,6 +256,165 @@ export const DryRunCondition: Story = {
     expect(keyed?.title).toContain("The branch for the outcome high risk");
     expect(fallback?.title).toContain("The branch for the default outcome");
     for (const row of [keyed, fallback]) expect(row?.title).not.toMatch(/Took/);
+  },
+};
+
+const SHORT_ROOT = "legal.review_nda";
+const SHORT_START = Date.parse("2026-12-16T09:00:00.000Z");
+const SHORT_LENGTH_MS = 5_200;
+
+interface ShortInvocation {
+  /** Its path under the entry pipe's. */
+  segments: string;
+  code: string;
+  type: string;
+  startMs: number;
+  lengthMs: number;
+}
+
+const SHORT_RUN: ShortInvocation[] = [
+  { segments: "", code: "review_nda", type: "PipeSequence", startMs: 0, lengthMs: SHORT_LENGTH_MS },
+  { segments: "/step_1", code: "read_nda", type: "PipeExtract", startMs: 0, lengthMs: 1_200 },
+  { segments: "/step_2", code: "find_clauses", type: "PipeLLM", startMs: 1_200, lengthMs: 1_400 },
+  {
+    segments: "/step_3",
+    code: "review_clauses",
+    type: "PipeParallel",
+    startMs: 2_600,
+    lengthMs: 1_400,
+  },
+  {
+    segments: "/step_3/branch_1",
+    code: "compare_to_playbook",
+    type: "PipeLLM",
+    startMs: 2_600,
+    lengthMs: 1_400,
+  },
+  {
+    segments: "/step_3/branch_2",
+    code: "check_term_length",
+    type: "PipeLLM",
+    startMs: 2_600,
+    lengthMs: 600,
+  },
+  { segments: "/step_4", code: "write_review", type: "PipeLLM", startMs: 4_000, lengthMs: 1_200 },
+];
+
+/** A run of a few seconds, of four steps, one of them a parallel of two branches, read at one moment of it. */
+function shortRunAt(elapsedMs: number, summary: string): ProgressSnapshot {
+  const at = (ms: number) => new Date(SHORT_START + ms).toISOString();
+  return {
+    pipeline_run_id: "run_short",
+    mode: "live",
+    status: elapsedMs >= SHORT_LENGTH_MS ? "succeeded" : "running",
+    version: elapsedMs,
+    assembled_at: at(elapsedMs),
+    summary,
+    invocations: SHORT_RUN.filter(({ startMs }) => startMs <= elapsedMs).map(
+      ({ segments, code, type, startMs, lengthMs }) => {
+        const ended = startMs + lengthMs <= elapsedMs;
+        return {
+          path: `${SHORT_ROOT}${segments}`,
+          pipe_code: code,
+          pipe_ref: `legal.${code}`,
+          pipe_type: type,
+          status: ended ? "succeeded" : "running",
+          started_at: at(startMs),
+          ended_at: ended ? at(startMs + lengthMs) : null,
+          ...(type === "PipeSequence" && { step_count: 4 }),
+          ...(type === "PipeParallel" && { branch_count: 2 }),
+        };
+      },
+    ),
+  };
+}
+
+function axisLabels(canvasElement: HTMLElement): string[] {
+  return Array.from(canvasElement.querySelectorAll(".mthds-run-timeline-tick")).map(
+    (tick) => tick.textContent ?? "",
+  );
+}
+
+/**
+ * A run of a few seconds while it works, its clock pinned: the spinner and the
+ * whole seconds in the headline, the Running pill beside the summary, the axis
+ * in whole seconds with a gridline at each tick, and what still runs timed to
+ * the tenth.
+ */
+export const ShortRunWorking: Story = {
+  args: {
+    snapshot: shortRunAt(2_400, "Running find_clauses (step 2 of 4)"),
+    now: SHORT_START + 2_400,
+    styleMenu: true,
+    pipeRegistry: undefined,
+    entryPipeRef: undefined,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(headlineOf(canvasElement)).toBe("Working on it · 2s");
+    expect(canvasElement.querySelector(".mthds-run-timeline-spinner")).toBeInTheDocument();
+    await expect(canvas.getByText("Running")).toBeVisible();
+    expect(canvas.getByText("Running find_clauses (step 2 of 4)")).toBeVisible();
+    expect(axisLabels(canvasElement)).toEqual(["0s", "1s", "2s"]);
+    const step = rowAt(canvasElement, `${SHORT_ROOT}/step_2`);
+    const track = step?.querySelector(".mthds-run-timeline-track");
+    if (!track) throw new Error("no track drawn for step 2");
+    expect(getComputedStyle(track).backgroundImage).toContain("repeating-linear-gradient");
+    expect(step?.textContent).toContain("1.2s");
+  },
+};
+
+/**
+ * The same run once done: how long it took in the headline, with no spinner
+ * and no pill, and every step counted in the line under it, the same headline
+ * in the simple style.
+ */
+export const ShortRunDone: Story = {
+  args: {
+    snapshot: shortRunAt(SHORT_LENGTH_MS, "Completed"),
+    styleMenu: true,
+    pipeRegistry: undefined,
+    entryPipeRef: undefined,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(headlineOf(canvasElement)).toBe("Done in 5.2s");
+    await expect(canvas.getByText("All 4 steps done")).toBeVisible();
+    expect(canvasElement.querySelector(".mthds-run-timeline-spinner")).toBeNull();
+    expect(canvas.queryByText("Running")).toBeNull();
+    expect(axisLabels(canvasElement)).toEqual(["0s", "1s", "2s", "3s", "4s", "5s"]);
+    expect(rowAt(canvasElement, `${SHORT_ROOT}/step_3/branch_2`)?.textContent).toContain("600ms");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Simple" }));
+    await waitFor(() =>
+      expect(canvasElement.querySelector(".mthds-simple-progress")).toBeInTheDocument(),
+    );
+    expect(headlineOf(canvasElement)).toBe("Done in 5.2s");
+    expect(canvas.queryByText("All 4 steps done")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Detailed" }));
+    await waitFor(() => expect(canvas.getByText("All 4 steps done")).toBeVisible());
+  },
+};
+
+/** The same run once done, in the light theme. */
+export const ShortRunDoneLight: Story = {
+  args: { ...ShortRunDone.args, theme: "light" },
+};
+
+/** The same run once done, in a narrow container: its axis takes the whole width. */
+export const ShortRunDoneNarrow: Story = {
+  args: ShortRunDone.args,
+  decorators: [
+    (Story) => (
+      <div style={{ width: 343 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    await waitFor(() =>
+      expect(axisLabels(canvasElement)).toEqual(["0s", "1s", "2s", "3s", "4s", "5s"]),
+    );
   },
 };
 
@@ -462,7 +629,7 @@ export const WaitingToStart: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Nothing has started yet.")).toBeInTheDocument();
-    await expect(canvas.getByText("Waiting to start")).toBeInTheDocument();
+    expect(headlineOf(canvasElement)).toBe("Waiting to start");
     // Nothing follows the clock, so the timeline keeps no clock ticking for nothing.
     expect(timelineOf(canvasElement).classList.contains(SELF_CLOCKED_CLASS)).toBe(false);
   },

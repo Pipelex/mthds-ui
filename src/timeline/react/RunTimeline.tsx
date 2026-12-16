@@ -6,13 +6,13 @@ import { GRAPH_THEME_MODE, type GraphTheme, type GraphThemeMode } from "@graph/t
 import { useSystemTheme } from "@graph/react/viewer/useSystemTheme";
 import {
   INVOCATION_STATUS,
-  PROGRESS_MODE,
+  RUN_PROGRESS_STATUS,
   isRunEnded,
   type ProgressInvocation,
   type ProgressSnapshot,
   type ProgressTimestamp,
-  type RunProgressStatus,
 } from "@timeline/progressSnapshot";
+import { entryStepCount } from "@timeline/invocationTree";
 import { progressStreamKey } from "@timeline/snapshotFreshness";
 import {
   TIMELINE_STYLE,
@@ -31,6 +31,8 @@ import {
   type TimelineRow,
 } from "@timeline/timelineRows";
 import {
+  MAX_TICK_INTERVALS,
+  SECONDS_READING_MAX_MS,
   barFollowsClock,
   formatClockTime,
   formatDuration,
@@ -47,6 +49,11 @@ import {
 import { useHeldSnapshot, useReadingClock } from "@timeline/react/readingClock";
 import { useStreamRecord } from "@timeline/react/streamRecord";
 import { SimpleProgressView } from "@timeline/react/styles/simple/SimpleProgressView";
+import {
+  DEFAULT_SIMPLE_PROGRESS_STRINGS,
+  type SimpleProgressStrings,
+} from "@timeline/react/styles/simple/simpleProgressStrings";
+import { TimelineHead, runHeadline } from "@timeline/react/TimelineHead";
 import { TimelineStyleMenu } from "@timeline/react/TimelineStyleMenu";
 
 export interface RunTimelineProps {
@@ -142,56 +149,49 @@ export interface RunTimelineProps {
   className?: string;
 }
 
-/**
- * How often the reading clock ticks under each style: as often as what it draws
- * moves. The detailed style's bars grow continuously; nothing the simple style
- * draws does, so once a second is enough for its durations.
- */
-const CLOCK_TICK_MS: Record<TimelineStyleId, number> = {
-  [TIMELINE_STYLE.DETAILED]: 250,
-  [TIMELINE_STYLE.SIMPLE]: 1_000,
-};
+/** How often the reading clock ticks: both styles time what is going on to the tenth of a second. */
+const CLOCK_TICK_MS = 250;
 /** Past this point on the axis a tick's label ends at its tick rather than centring on it. */
 const TICK_RIGHT_ALIGN_PERCENT = 92;
-/** The room one tick's label takes on the axis, which sets how many ticks fit. */
-const TICK_SPACING_PX = 64;
-const DEFAULT_MAX_TICKS = 6;
+/** The room one tick's label takes on an axis read in seconds (`120s`), which sets how many ticks fit. */
+const SECONDS_TICK_SPACING_PX = 40;
+/** The same on a longer axis, read in minutes and hours (`1h 30m`). */
+const LONG_TICK_SPACING_PX = 64;
 
-/**
- * How many tick intervals the axis has room for, from its measured width. Until
- * it is measured, and where nothing measures it, the default holds.
- */
-function useTickBudget(): [React.RefCallback<HTMLElement>, number] {
-  const [budget, setBudget] = React.useState(DEFAULT_MAX_TICKS);
+/** An element's measured width, `null` until it is measured and where nothing measures it. */
+function useMeasuredWidth(): [React.RefCallback<HTMLElement>, number | null] {
+  const [width, setWidth] = React.useState<number | null>(null);
   const observer = React.useRef<ResizeObserver | null>(null);
   const ref = React.useCallback((element: HTMLElement | null) => {
     observer.current?.disconnect();
     observer.current = null;
     if (!element || typeof ResizeObserver === "undefined") return;
     observer.current = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect.width ?? 0;
-      if (width > 0) setBudget(Math.max(1, Math.floor(width / TICK_SPACING_PX)));
+      const measured = entries[0]?.contentRect.width ?? 0;
+      if (measured > 0) setWidth(measured);
     });
     observer.current.observe(element);
   }, []);
-  return [ref, budget];
+  return [ref, width];
 }
 
-const RUN_STATUS_WORD: Record<RunProgressStatus, string> = {
-  pending: "Pending",
-  running: "Running",
-  succeeded: "Succeeded",
-  failed: "Failed",
-  canceled: "Canceled",
-};
+/** The most tick intervals the axis takes: the design's, or fewer where its labels would run into each other. */
+function tickBudget(axis: TimelineWindow, width: number | null): number {
+  if (width === null) return MAX_TICK_INTERVALS;
+  const inSeconds = axis.endMs - axis.startMs <= SECONDS_READING_MAX_MS;
+  const spacing = inSeconds ? SECONDS_TICK_SPACING_PX : LONG_TICK_SPACING_PX;
+  return Math.min(MAX_TICK_INTERVALS, Math.max(1, Math.floor(width / spacing)));
+}
 
 /**
- * A status word, or the raw value for a word this version does not know: a
- * reader keeps drawing what a later contract adds rather than failing on it.
- * An invocation's status needs no table: its words are drawn as they are.
+ * The line under the detailed style's headline: the snapshot's `summary`, or,
+ * once the run is done, how many steps that was. The summary only says a done
+ * run is `Completed`, and stands for a run whose entry pipe has no steps.
  */
-function wordFor<K extends string>(table: Record<K, string>, value: string): string {
-  return Object.prototype.hasOwnProperty.call(table, value) ? table[value as K] : value;
+function detailedLine(held: ProgressSnapshot, strings: SimpleProgressStrings): string {
+  if (held.status !== RUN_PROGRESS_STATUS.SUCCEEDED) return held.summary;
+  const count = entryStepCount(held);
+  return count === null ? held.summary : strings.stepsDone(count);
 }
 
 function batchCountsText(batch: TimelineBatch): string | null {
@@ -282,6 +282,8 @@ function BatchStrip({ batch }: BatchStripProps) {
  * layout hook for a host.
  */
 const AXIS_SPAN_VAR = "--mthds-run-timeline-axis-span";
+/** The time between two ticks, in milliseconds, which the timeline sets beside the span: the tracks' gridlines repeat at it. */
+const TICK_STEP_VAR = "--mthds-run-timeline-tick-step";
 
 /** A number as CSS reads it: rounded to the microsecond, so never in exponent notation. */
 function cssNumber(value: number): string {
@@ -680,8 +682,8 @@ export function RunTimeline({
 
   // What every style shares lives above the switch between them, so changing
   // style never moves the clock back or forgets what the reader opened: the
-  // snapshot's moments, one reading clock ticking as often as the active
-  // style's drawing moves, each style's expansion, and the detailed style's pages.
+  // snapshot's moments, one reading clock, each style's expansion, and the
+  // detailed style's pages.
   const times = React.useMemo(() => snapshotTimes(held), [held]);
   const followsClock = React.useMemo(
     () =>
@@ -694,8 +696,9 @@ export function RunTimeline({
     now,
     live,
     followsClock,
-    tickMs: CLOCK_TICK_MS[activeStyle],
+    tickMs: CLOCK_TICK_MS,
   });
+  const clockFollowed = live || now !== undefined;
   const detailedExpansion = useStreamRecord<boolean>(streamKey);
   const detailedPages = useStreamRecord<number>(streamKey);
   const simpleExpansion = useStreamRecord<boolean>(streamKey);
@@ -709,6 +712,7 @@ export function RunTimeline({
         times={times}
         nowMs={clock.nowMs}
         ticking={clock.ticking}
+        clockFollowed={clockFollowed}
         expanded={simpleExpansion.values}
         onToggle={simpleExpansion.set}
         pipeRegistry={pipeRegistry}
@@ -725,6 +729,7 @@ export function RunTimeline({
         times={times}
         nowMs={clock.nowMs}
         ticking={clock.ticking}
+        clockFollowed={clockFollowed}
         expandedBatches={detailedExpansion.values}
         onToggleBatch={detailedExpansion.set}
         batchPages={detailedPages.values}
@@ -747,6 +752,8 @@ interface DetailedTimelineProps {
   /** The reading clock, and whether it ticks on its own. */
   nowMs: number | null;
   ticking: boolean;
+  /** Whether that clock is followed, by the timeline or by its host. */
+  clockFollowed: boolean;
   /** The batches the reader opened or closed, by path. */
   expandedBatches: Readonly<Record<string, boolean>>;
   onToggleBatch: (path: string, expanded: boolean) => void;
@@ -777,6 +784,7 @@ function DetailedTimeline({
   times,
   nowMs,
   ticking,
+  clockFollowed,
   expandedBatches,
   onToggleBatch: toggleBatch,
   batchPages,
@@ -807,11 +815,16 @@ function DetailedTimeline({
     [entries, times],
   );
   const axis = timelineWindowAt(times, nowMs);
-  const [axisTrackRef, tickBudget] = useTickBudget();
-  const ticks = axis ? timelineTicks(axis, tickBudget) : [];
+  const [axisTrackRef, axisWidth] = useMeasuredWidth();
+  const ticks = axis ? timelineTicks(axis, tickBudget(axis, axisWidth)) : [];
   const bodyStyle = axis
-    ? ({ [AXIS_SPAN_VAR]: cssNumber(axis.endMs - axis.startMs) } as React.CSSProperties)
+    ? ({
+        [AXIS_SPAN_VAR]: cssNumber(axis.endMs - axis.startMs),
+        // Unset while the first tick is the only one, which leaves the tracks without gridlines.
+        [TICK_STEP_VAR]: ticks.length > 1 ? cssNumber(ticks[1].offsetMs) : undefined,
+      } as React.CSSProperties)
     : undefined;
+  const strings = DEFAULT_SIMPLE_PROGRESS_STRINGS;
 
   const containerClasses = [containerClassName, ticking && "mthds-run-timeline--self-clocked"]
     .filter(Boolean)
@@ -825,21 +838,31 @@ function DetailedTimeline({
       data-run-status={held.status}
       data-version={held.version}
     >
-      <header className="mthds-run-timeline-header">
-        <span
-          className={`mthds-run-timeline-status mthds-run-timeline-status--${held.status}`}
-          data-testid="run-timeline-status"
+      <TimelineHead
+        held={held}
+        headline={runHeadline({ status: held.status, times, nowMs }, strings)}
+        clockFollowed={clockFollowed}
+        strings={strings}
+        headerEnd={headerEnd}
+      >
+        {/* The headline already says a pending or a canceled run's whole summary, so the line
+            is then left to a screen reader alone, whose live region it is. */}
+        <div
+          className={
+            held.status === RUN_PROGRESS_STATUS.PENDING ||
+            held.status === RUN_PROGRESS_STATUS.CANCELED
+              ? "mthds-run-timeline-sr"
+              : "mthds-run-timeline-now"
+          }
         >
-          {wordFor(RUN_STATUS_WORD, held.status)}
-        </span>
-        {held.mode === PROGRESS_MODE.DRY && (
-          <span className="mthds-run-timeline-mode">Dry run</span>
-        )}
-        <p className="mthds-run-timeline-summary" aria-live="polite">
-          {held.summary}
-        </p>
-        {headerEnd}
-      </header>
+          {held.status === RUN_PROGRESS_STATUS.RUNNING && (
+            <span className="mthds-run-timeline-pill">{strings.running}</span>
+          )}
+          <p className="mthds-run-timeline-summary" aria-live="polite">
+            {detailedLine(held, strings)}
+          </p>
+        </div>
+      </TimelineHead>
       {held.degradation && (
         <p className="mthds-run-timeline-degradation" role="status">
           {held.degradation.message}

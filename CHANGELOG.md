@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`formatElapsed`, `entryStepCount`, `MAX_TICK_INTERVALS` and `SECONDS_READING_MAX_MS`** in `./timeline`: a running clock in whole seconds, how many steps a run's entry sequence has, the most intervals an axis is cut into, and how long a time reads in seconds alone.
+
+### Changed
+
+- **The run timeline's head is the same in both styles (Breaking)**: the detailed style now opens with the headline the simple style has, "Working on it · 12s" after a spinner, in place of its status word, and a finished run reads "Done in 6.4s" in both, where the simple style read "Done · 6.4s". Under it, the detailed style shows a "Running" pill beside the snapshot's `summary` while the run works and "All 5 steps done" in place of "Completed" once it is done. The headline's class is `.mthds-run-timeline-headline`, where it was `.mthds-run-timeline-status` or `.mthds-simple-progress-headline`.
+- **The style switch is labelled "How to show the progress" (Breaking)**, where it was "Timeline style", and its buttons are named "Simple" and "Detailed" alone, without what each style draws. `TIMELINE_STYLE_IDS`, and the switch for `styleMenu: true`, list the simple style first. A test that finds either by its name changes with it.
+- **The detailed style's axis ticks in whole seconds (Breaking)**, every 1, 2, 5, 10, 15, 20, 30 or 60 seconds, the smallest step that keeps it to eight intervals, with a faint gridline at each tick, and reads in seconds up to eight minutes. `timelineTicks` takes eight intervals by default, where it took six, and never ticks below a second.
+- **Durations read alike in both styles (Breaking)**: in milliseconds under a second ("600ms", where the simple style read "<1s"), in seconds with one decimal above ("42.0s", "114.0s", where both read "42s" and "1m 54s"), and in minutes and hours past eight minutes. `formatDuration` follows the same rule.
+
 ## [v0.72.1] - 2026-12-14
 
 ### Fixed

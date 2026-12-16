@@ -100,7 +100,7 @@ src/
     snapshotFreshness.ts          #   fresherSnapshot: the rule a reader keeps the fresher snapshot by
     timelineRows.ts               #   Snapshot → rows: nesting, place labels, batch collapse and strip, condition outcome
     timelineTime.ts               #   The shared axis, each bar on it, ticks and duration labels
-    invocationTree.ts             #   The snapshot's invocations as the tree their paths make
+    invocationTree.ts             #   The snapshot's invocations as the tree their paths make, and the entry sequence's step count
     styles/                       #   Timeline styles, pure and React-free:
       timelineStyles.ts           #     TIMELINE_STYLES, the typed registry: detailed (the default) and simple
       registryJoin.ts             #     The join between a snapshot and the method's pipe registry
@@ -109,6 +109,7 @@ src/
       RunTimeline.tsx             #   The component (./timeline/react), its stylesheet imported by the entry
       readingClock.ts             #   The held snapshot and the reading clock both styles share
       streamRecord.ts             #   What the reader chose, per stream (expansion, batch pages), held above the style switch
+      TimelineHead.tsx            #   The head both styles share: the spinner, the headline, the dry-run badge, the switch's place
       TimelineStyleMenu.tsx       #   The header's opt-in style switch: one pressed icon button per timeline style
       styles/simple/              #   The simple style's view, its phrase table and its stylesheet (docs/timeline-styles.md)
       __stories__/                #   Hand-recorded runs, the recorder that projects them, the replay harness

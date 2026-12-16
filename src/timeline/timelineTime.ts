@@ -215,17 +215,19 @@ export interface TimelineTick {
 
 const DAY_MS = 86_400_000;
 
+/** The most intervals the axis is cut into, whatever its width. */
+export const MAX_TICK_INTERVALS = 8;
+
 const TICK_STEPS_MS = [
-  100,
-  200,
-  500,
   1_000,
   2_000,
   5_000,
   10_000,
   15_000,
+  20_000,
   30_000,
   60_000,
+  // Past the eight minutes that a tick a minute covers.
   120_000,
   300_000,
   600_000,
@@ -240,43 +242,47 @@ const TICK_STEPS_MS = [
 ];
 
 /**
- * The axis's ticks, at the smallest round step that keeps them to `maxTicks`
- * intervals or fewer, labelled with their offset from the first start. Past the
- * table's largest step, a day, the step is the smallest whole number of days
- * that still keeps to `maxTicks`, so no axis is ever crowded with labels. An
- * axis whose span is not a finite positive number has no ticks: an infinite
- * one would otherwise take an infinite step and never reach its end.
+ * How long a time reads in seconds alone, on the axis, on a row and on the
+ * run's clock alike: the eight minutes an axis ticking once a minute covers.
+ * Anything longer reads in minutes and hours.
  */
-export function timelineTicks(window: TimelineWindow, maxTicks = 6): TimelineTick[] {
+export const SECONDS_READING_MAX_MS = MAX_TICK_INTERVALS * 60_000;
+
+/**
+ * The axis's ticks, in whole seconds, at the smallest round step that keeps
+ * them to `maxIntervals` intervals or fewer, labelled with their offset from
+ * the first start: in seconds alone up to `SECONDS_READING_MAX_MS` of axis, in
+ * minutes and hours on a longer one. Past the table's largest step, a day, the
+ * step is the smallest whole number of days that still keeps to
+ * `maxIntervals`, so no axis is ever crowded with labels. An axis whose span is
+ * not a finite positive number has no ticks: an infinite one would otherwise
+ * take an infinite step and never reach its end.
+ */
+export function timelineTicks(
+  window: TimelineWindow,
+  maxIntervals = MAX_TICK_INTERVALS,
+): TimelineTick[] {
   const span = window.endMs - window.startMs;
   if (!Number.isFinite(span) || span <= 0) return [];
-  const budget = Math.max(1, maxTicks);
+  const budget = Math.max(1, maxIntervals);
   const step =
     TICK_STEPS_MS.find((candidate) => span / candidate <= budget) ??
     Math.ceil(span / budget / DAY_MS) * DAY_MS;
+  const inSeconds = span <= SECONDS_READING_MAX_MS;
   const ticks: TimelineTick[] = [];
   for (let offsetMs = 0; offsetMs <= span; offsetMs += step) {
+    const seconds = offsetMs / 1_000;
     ticks.push({
       offsetMs,
       percent: axisPercent(window.startMs + offsetMs, window),
-      label: formatDuration(offsetMs),
+      label: inSeconds ? `${seconds}s` : minutesText(seconds),
     });
   }
   return ticks;
 }
 
-/**
- * A duration in a few characters: `340ms`, `6.7s`, `42s`, `2m 05s`, `1h 12m`.
- * Negative durations, which only clock skew produces, read as zero.
- */
-export function formatDuration(ms: number): string {
-  const safe = Math.max(0, ms);
-  if (safe === 0) return "0s";
-  if (Math.round(safe) < 1_000) return `${Math.round(safe)}ms`;
-  const tenths = Math.round(safe / 100) / 10;
-  if (tenths < 10) return `${tenths}s`;
-  // Rounded once, then split, so 59.6 seconds reads `1m` rather than `60s`.
-  const totalSeconds = Math.round(safe / 1_000);
+/** Whole seconds split into minutes, or hours and minutes: `45s`, `10m`, `12m 05s`, `1h 12m`. */
+function minutesText(totalSeconds: number): string {
   if (totalSeconds < 60) return `${totalSeconds}s`;
   if (totalSeconds < 3_600) {
     const minutes = Math.floor(totalSeconds / 60);
@@ -287,6 +293,29 @@ export function formatDuration(ms: number): string {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   return minutes === 0 ? `${hours}h` : `${hours}h ${String(minutes).padStart(2, "0")}m`;
+}
+
+/**
+ * A duration in a few characters: in milliseconds under a second (`600ms`), in
+ * seconds with one decimal above (`1.4s`, `114.0s`), and past
+ * `SECONDS_READING_MAX_MS` in minutes and hours (`12m 05s`, `1h 12m`).
+ * Negative durations, which only clock skew produces, read as zero.
+ */
+export function formatDuration(ms: number): string {
+  const whole = Math.round(Math.max(0, ms));
+  if (whole < 1_000) return `${whole}ms`;
+  if (whole <= SECONDS_READING_MAX_MS) return `${(Math.round(whole / 100) / 10).toFixed(1)}s`;
+  return minutesText(Math.round(whole / 1_000));
+}
+
+/**
+ * How long a run has been going, as a clock ticking up shows it: the whole
+ * seconds gone by (`0s`, `12s`, `114s`), and past `SECONDS_READING_MAX_MS`
+ * minutes and hours, as `formatDuration`.
+ */
+export function formatElapsed(ms: number): string {
+  const seconds = Math.floor(Math.max(0, ms) / 1_000);
+  return seconds * 1_000 <= SECONDS_READING_MAX_MS ? `${seconds}s` : minutesText(seconds);
 }
 
 /** A moment as its UTC time of day, to the millisecond: `09:30:07.034 UTC`. */
