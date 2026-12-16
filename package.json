@@ -148,7 +148,7 @@
     "react": "^19",
     "shiki": "^3.22.0",
     "storybook": "^10.3.3",
-    "tsup": "^8.5.0",
+    "tsup": "^9.0.0",
     "typescript": "^5.4.5",
     "typescript-eslint": "^8.35.1",
     "vitest": "^4.1.0"
