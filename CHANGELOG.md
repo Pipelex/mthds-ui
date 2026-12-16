@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Another source for a recording the browser refuses**, in `./form/react`: `resolveAudioCopy` (`ResolveAudioCopy`) on the kernel's `ResultEnvProvider`, for an audio result and the recording beside a transcript, and `askCopy` and `onSourceState` on `AudioPlayer`, for a host that draws the player itself. An `.amr` voice memo then plays from the copy its host made, and the player's place says when the copy is being prepared or none came. `GraphViewer` takes no such prop. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md#a-recording-a-transcript-and-a-spoken-result).
+- **A form shows that its host is filling it**, in `./form/react`: `filling` on `MethodForm`, `InputsFillingProvider` around the `InputCard`s of a host's own layout, and `generated` on `InputCard`. See [docs/run-form-panel.md](docs/run-form-panel.md#what-to-know-about-the-gate).
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.56.0 (Breaking)**: the form kernel's range moves from `^0.55.0` to `^0.56.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.56` with this release, or it ends up with a second copy. `FieldStrings` gains `audioCopyPreparing`, `audioCopyFailed` and `audioCopyUnavailable`, in English and French, so a host supplying a complete `FieldStrings` adds them.
+
+### Fixed
+
+- **An optional input keeps the caret as it is filled and cleared**: in `MethodForm`'s grid, the first character typed in an empty optional input lost the focus and the rest of what was typed, and an optional input or a structure's optional field that showed because it held a value disappeared as its last character was cleared. The fix inside a structure reaches `RunPanel` too.
+- **A read-only form no longer lets an optional structure be opened or closed**: its disclosure, which writes the structure's values, is now disabled with the other controls, in `MethodForm` and in the structures `RunPanel` draws.
+
 ## [v0.73.0] - 2026-12-16
 
 ### Added
