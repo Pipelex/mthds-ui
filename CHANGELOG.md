@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The development toolchain and lockfile on current patch releases**: Storybook moves to 10.6, Vitest and its browser packages to 4.1.12 and Vite to 7.3.8, now a devDependency held on its 7 line, and the lockfile refreshes the packages beneath them within their declared ranges, among them `dompurify`, `zod`, `smol-toml` and `semver`. Nothing in the published package changes, and a host resolves its own versions as before.
+
 ## [v0.74.0] - 2026-12-16
 
 ### Added
