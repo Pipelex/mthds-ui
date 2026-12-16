@@ -4,8 +4,8 @@
  * The snapshot a timeline draws and the clock it reads it against, shared by
  * every timeline style: the fresher of the snapshots it was handed, and a
  * reading clock that starts from the snapshot's `assembled_at` and never steps
- * back within one stream of progress. `RunTimeline` keeps one clock for every
- * style, so a switch between styles never moves it.
+ * back within one stream of progress. `RunTimeline` keeps one clock, which
+ * every style shares, so a switch between styles never moves it.
  */
 import * as React from "react";
 import {

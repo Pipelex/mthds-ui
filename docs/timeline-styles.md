@@ -48,7 +48,7 @@ Both styles read the same snapshot, keep it by the same freshness rule and run t
 
 **For a screen reader**, each mark carries its state in words, a batch's bar is a `progressbar` whose value text is its counts, and a polite live region announces what changed between two snapshots: a top-level step starting, ending or failing, and the run's end in the headline's words. It announces nothing on a snapshot that changed none of them.
 
-**Its times** are the detailed style's: a line's duration, and how long a running line has been going, in milliseconds under a second and with one decimal above, the headline's clock in whole seconds. Both styles share one reading clock, which ticks four times a second by the rules in [run-timeline.md](run-timeline.md#props), "The reading clock".
+**Its times** are the detailed style's: a line's duration, and how long a running line has been going, in milliseconds under a second and with one decimal above, the headline's clock in whole seconds, and all of them in minutes and hours past eight minutes. Both styles share one reading clock, which ticks four times a second by the rules in [run-timeline.md](run-timeline.md#props), "The reading clock".
 
 **Its phrases**, and those of the head both styles share, are English, in one table (`simpleProgressStrings.ts`), each a string or a function of the values it carries rather than a sentence assembled from fragments, so another language can order its words its own way. A host cannot pass its own table yet.
 
