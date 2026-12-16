@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_c8d47beea838f5::t_4381f640016699 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f76ebd4d8d2bed7065b30d2efe1781e504253abb",
+  "prompts": {},
+  "sessions": {
+    "s_c8d47beea838f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1be0f27-753b-4065-91fc-de462efa63ac",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Thomas Hebrard <thomas@pipelex.com>"
+    }
+  }
+}
