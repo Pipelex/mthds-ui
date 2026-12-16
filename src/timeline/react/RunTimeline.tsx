@@ -87,8 +87,8 @@ export interface RunTimelineProps {
    */
   now?: ProgressTimestamp | number;
   /**
-   * While the run goes on and `now` is unset, keep running bars growing between
-   * snapshots: the timeline advances its reading clock from the snapshot's
+   * While the run goes on and `now` is unset, keep the headline's time and the
+   * running bars growing between snapshots: the timeline advances its reading clock from the snapshot's
    * `assembled_at` by the time elapsed on this page since the snapshot arrived,
    * so it never trusts the page's clock to agree with the server's. `false`
    * draws each snapshot as of its `assembled_at`. Defaults to `true`.
@@ -685,17 +685,13 @@ export function RunTimeline({
   // snapshot's moments, one reading clock, each style's expansion, and the
   // detailed style's pages.
   const times = React.useMemo(() => snapshotTimes(held), [held]);
-  const followsClock = React.useMemo(
-    () =>
-      held.invocations.some((invocation) =>
-        barFollowsClock(invocation, times.invocations.get(invocation.path)),
-      ),
-    [held, times],
-  );
   const clock = useReadingClock(held, streamKey, {
     now,
     live,
-    followsClock,
+    // The headline times the run from its first start, so the clock is followed
+    // from then until the run ends, even between two steps or while the run
+    // finishes, when no bar grows.
+    followsClock: times.recorded !== null,
     tickMs: CLOCK_TICK_MS,
   });
   const clockFollowed = live || now !== undefined;

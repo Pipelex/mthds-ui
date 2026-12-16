@@ -36,6 +36,27 @@ describe("runHeadline", () => {
     expect(read(false)).toBe("Failed");
   });
 
+  it("adds no time of its own to a run whose start is its last recorded moment", () => {
+    const [entry] = WORKED_EXAMPLE_SNAPSHOT.invocations;
+    const read = (status: "succeeded" | "canceled", endedAt: string | null) =>
+      runHeadline(
+        {
+          status,
+          times: snapshotTimes({
+            ...WORKED_EXAMPLE_SNAPSHOT,
+            status,
+            invocations: [{ ...entry, status, ended_at: endedAt, last_failure: undefined }],
+          }),
+          nowMs,
+          saysNothingRecorded: true,
+        },
+        strings,
+      );
+    expect(read("succeeded", entry.started_at ?? null)).toBe("Done in 0ms");
+    // A canceled invocation records no end, so the run's length is not known.
+    expect(read("canceled", null)).toBe("Canceled");
+  });
+
   it("draws a status it does not know as it is", () => {
     const status = "paused" as RunProgressStatus;
     expect(runHeadline({ status, times: unstarted, nowMs: null }, strings)).toBe("paused");

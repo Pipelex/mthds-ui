@@ -73,6 +73,12 @@ export interface SnapshotTimes {
    * a run that has ended.
    */
   recorded: TimelineWindow | null;
+  /**
+   * The time from the earliest start to the latest moment recorded, as it was
+   * recorded: zero when they are the same moment, where `recorded` is widened
+   * so that the axis has a length. `null` when no invocation has started.
+   */
+  recordedMs: number | null;
   /** The snapshot's `assembled_at`. */
   assembledMs: number | null;
   /** True once the run has ended. */
@@ -104,6 +110,7 @@ export function snapshotTimes(snapshot: ProgressSnapshot): SnapshotTimes {
   return {
     invocations,
     recorded,
+    recordedMs: recorded === null ? null : endMs - startMs,
     assembledMs: timestampMs(snapshot.assembled_at),
     ended: isRunEnded(snapshot.status),
   };

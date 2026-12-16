@@ -331,13 +331,23 @@
 /* `--mthds-run-timeline-axis-span`, so a bar that has stopped growing keeps  */
 /* its place on the growing axis with no redraw of its row.                   */
 
+/* The span the gridlines are drawn over: the axis's own, registered as a number
+   so that it can glide with the ticks, which a plain variable or a gradient
+   cannot. */
+@property --mthds-run-timeline-grid-span {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 .mthds-run-timeline-track {
   position: relative;
   align-self: stretch;
   min-height: 26px;
   /* Faint gridlines, one at each tick of the axis. */
+  --mthds-run-timeline-grid-span: var(--mthds-run-timeline-axis-span);
   --mthds-run-timeline-grid-step: calc(
-    var(--mthds-run-timeline-tick-step) * 100% / var(--mthds-run-timeline-axis-span)
+    var(--mthds-run-timeline-tick-step) * 100% / var(--mthds-run-timeline-grid-span)
   );
   background-image: repeating-linear-gradient(
     90deg,
@@ -358,9 +368,9 @@
 }
 
 /* While the timeline keeps its own clock, it repaints four times a second; the
-   bars glide between repaints instead of stepping, and the axis's ticks glide
-   with them over the same time, so a tick's label and a bar's end at the same
-   moment stay together throughout. A host-driven `now` moves them itself, so
+   bars glide between repaints instead of stepping, and the axis's ticks and
+   gridlines glide with them over the same time, so a tick's label, its gridline
+   and a bar's end at the same moment stay together throughout. A host-driven `now` moves them itself, so
    they follow it with no lag. */
 .mthds-run-timeline--self-clocked .mthds-run-timeline-bar {
   transition:
@@ -370,6 +380,10 @@
 
 .mthds-run-timeline--self-clocked .mthds-run-timeline-tick {
   transition: left 0.25s linear;
+}
+
+.mthds-run-timeline--self-clocked .mthds-run-timeline-track {
+  transition: --mthds-run-timeline-grid-span 0.25s linear;
 }
 
 .mthds-run-timeline-bar--growing {
@@ -735,7 +749,8 @@
   }
 
   .mthds-run-timeline--self-clocked .mthds-run-timeline-bar,
-  .mthds-run-timeline--self-clocked .mthds-run-timeline-tick {
+  .mthds-run-timeline--self-clocked .mthds-run-timeline-tick,
+  .mthds-run-timeline--self-clocked .mthds-run-timeline-track {
     transition: none;
   }
 }

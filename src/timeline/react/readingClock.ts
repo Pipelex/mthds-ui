@@ -44,7 +44,7 @@ export interface ReadingClockOptions {
   now: ProgressTimestamp | number | undefined;
   /** Whether the clock may tick on its own while the run goes on. */
   live: boolean;
-  /** Whether anything drawn follows the clock: with nothing, a tick would redraw nothing that moves. */
+  /** Whether anything drawn follows the clock, a headline or a bar: with nothing, a tick would redraw nothing that moves. */
   followsClock: boolean;
   /** How often the clock ticks, in milliseconds. */
   tickMs: number;

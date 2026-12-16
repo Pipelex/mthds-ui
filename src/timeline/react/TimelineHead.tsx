@@ -8,7 +8,12 @@ import {
 import type { SnapshotTimes } from "@timeline/timelineTime";
 import type { SimpleProgressStrings } from "@timeline/react/styles/simple/simpleProgressStrings";
 
-/** The run's elapsed time: from its first start to the reading clock while it goes on, to its last recorded moment once ended. */
+/**
+ * The run's elapsed time: from its first start to the reading clock while it
+ * goes on, to its last recorded moment once ended. `null` when nothing started,
+ * and for a canceled run that recorded nothing after its first start: a
+ * canceled invocation records no end, so how long that run took is not known.
+ */
 function runElapsedMs(
   status: RunProgressStatus,
   times: SnapshotTimes,
@@ -19,7 +24,8 @@ function runElapsedMs(
   if (status === RUN_PROGRESS_STATUS.RUNNING && nowMs !== null) {
     return Math.max(0, Math.max(nowMs, recorded.endMs) - recorded.startMs);
   }
-  return recorded.endMs - recorded.startMs;
+  if (status === RUN_PROGRESS_STATUS.CANCELED && times.recordedMs === 0) return null;
+  return times.recordedMs;
 }
 
 export interface HeadlineOptions {
@@ -45,7 +51,7 @@ export function runHeadline(
         ? strings.elapsed(elapsedMs)
         : strings.duration(elapsedMs);
   }
-  const nothing = saysNothingRecorded && elapsedMs === null;
+  const nothing = saysNothingRecorded && times.recorded === null;
   switch (status) {
     case RUN_PROGRESS_STATUS.PENDING:
       return strings.waiting;

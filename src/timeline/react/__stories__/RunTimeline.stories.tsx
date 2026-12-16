@@ -396,6 +396,28 @@ export const ShortRunDone: Story = {
   },
 };
 
+/**
+ * The same run between its last step and its end: no bar grows any more, and
+ * the timeline's own clock still counts in the headline, its gridlines gliding
+ * with the ticks.
+ */
+export const ShortRunFinishing: Story = {
+  args: {
+    snapshot: { ...shortRunAt(SHORT_LENGTH_MS, "Finishing"), status: "running" },
+    pipeRegistry: undefined,
+    entryPipeRef: undefined,
+  },
+  play: async ({ canvasElement }) => {
+    const seconds = () => Number(/· (\d+)s$/.exec(headlineOf(canvasElement))?.[1]);
+    const first = seconds();
+    expect(first).toBeGreaterThanOrEqual(5);
+    await waitFor(() => expect(seconds()).toBeGreaterThan(first), { timeout: 3_000 });
+    const track = canvasElement.querySelector(".mthds-run-timeline-track");
+    if (!track) throw new Error("no track drawn");
+    expect(getComputedStyle(track).transitionProperty).toBe("--mthds-run-timeline-grid-span");
+  },
+};
+
 /** The same run once done, in the light theme. */
 export const ShortRunDoneLight: Story = {
   args: { ...ShortRunDone.args, theme: "light" },
