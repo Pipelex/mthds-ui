@@ -50,6 +50,7 @@ import type {
   FilePickerSource,
   FormResolveUrl,
   LoadBytes,
+  LoadFileSize,
   LoadText,
   MarkdownCitation,
   MethodFormController,
@@ -202,6 +203,17 @@ describe("the ./form entry", () => {
     expect(form.isCurrencyUnit("EUR")).toBe(true);
   });
 
+  it("writes a column of money as the result view does, and words a column's type (kernel 0.55.0)", () => {
+    // A host drawing its own table asks whether the column keeps its cents. A
+    // host supplying a complete `FieldStrings` adds the two strings that word a
+    // column's type in its header's tooltip.
+    expect(form.amountsHaveCents).toBeTypeOf("function");
+    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
+      expect(strings.typeName).toBeTypeOf("function");
+      expect(strings.typeList).toBeTypeOf("function");
+    }
+  });
+
   it("types a field's intent as the client's own word, `webpage` included (kernel 0.50.0)", () => {
     // `intentOf` returns the `mthds` client's `IntentWord`, which this entry
     // re-exports, and since `mthds` 0.40.0 that word names `webpage`, so a host
@@ -253,6 +265,17 @@ describe("the ./form/react entry", () => {
       (request: FilePickerRequest) => ReactNode
     >();
     expectTypeOf<Parameters<FilePickerRequest["onUse"]>[0]>().toEqualTypeOf<SourceFile[]>();
+  });
+
+  it("carries a recording's size and the picker's knowledge of recordings (kernel 0.54.0)", () => {
+    // `FieldEnv.loadFileSize`, which `RunPanel`'s `env` passes through to every
+    // control, answers the size of a stored recording the form holds by its
+    // address alone, and `SourceFile.size` the size of one chosen in the host's
+    // picker, whose request says whether the field takes recordings.
+    expectTypeOf<FieldEnv["loadFileSize"]>().toEqualTypeOf<LoadFileSize | undefined>();
+    expectTypeOf<MethodFormProps["loadFileSize"]>().toEqualTypeOf<LoadFileSize | undefined>();
+    expectTypeOf<SourceFile["size"]>().toEqualTypeOf<number | undefined>();
+    expectTypeOf<FilePickerRequest["recordings"]>().toEqualTypeOf<boolean>();
   });
 
   it("carries the seam by which a field reports a file its camera is still making", () => {
