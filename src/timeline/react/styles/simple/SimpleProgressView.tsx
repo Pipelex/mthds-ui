@@ -3,8 +3,6 @@
 import * as React from "react";
 import type { Problem } from "mthds/errors";
 import {
-  PROGRESS_MODE,
-  RUN_PROGRESS_STATUS,
   timestampMs,
   type ProgressDegradation,
   type ProgressSnapshot,
@@ -23,6 +21,7 @@ import {
 } from "@timeline/styles/simpleProgress";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
 import { invocationTimes, type SnapshotTimes } from "@timeline/timelineTime";
+import { TimelineHead, runHeadline } from "@timeline/react/TimelineHead";
 import {
   DEFAULT_SIMPLE_PROGRESS_STRINGS,
   type SimpleProgressStrings,
@@ -41,6 +40,8 @@ export interface SimpleProgressViewProps {
   /** The reading clock, and whether it ticks on its own. */
   nowMs: number | null;
   ticking: boolean;
+  /** Whether that clock is followed, by the timeline or by its host. */
+  clockFollowed: boolean;
   /** The lines the reader opened or closed, by key. */
   expanded: Readonly<Record<string, boolean>>;
   onToggle: (key: string, expanded: boolean) => void;
@@ -286,7 +287,7 @@ function timeText(
   if (times.startedMs === null) return null;
   if (times.endedMs !== null) return strings.duration(times.endedMs - times.startedMs);
   if (line.state === SIMPLE_LINE_STATE.RUNNING && nowMs !== null) {
-    return strings.elapsed(nowMs - times.startedMs);
+    return strings.duration(nowMs - times.startedMs);
   }
   return null;
 }
@@ -413,20 +414,6 @@ const LineView = React.memo(function LineView({
   );
 });
 
-/** The run's elapsed time: from its first start to the reading clock while it goes on, to its last recorded moment once ended. */
-function runElapsedMs(
-  progress: SimpleProgress,
-  times: SnapshotTimes,
-  nowMs: number | null,
-): number | null {
-  const recorded = times.recorded;
-  if (!recorded) return null;
-  if (progress.status === RUN_PROGRESS_STATUS.RUNNING && nowMs !== null) {
-    return Math.max(0, Math.max(nowMs, recorded.endMs) - recorded.startMs);
-  }
-  return recorded.endMs - recorded.startMs;
-}
-
 function findLine(lines: SimpleProgressLine[], key: string): SimpleProgressLine | null {
   for (const line of lines) {
     if (line.key === key) return line;
@@ -434,41 +421,10 @@ function findLine(lines: SimpleProgressLine[], key: string): SimpleProgressLine 
   return null;
 }
 
-function headlineOf(
-  progress: SimpleProgress,
-  elapsedMs: number | null,
-  strings: SimpleProgressStrings,
-): string {
-  let elapsed: string | null = null;
-  if (elapsedMs !== null) {
-    elapsed =
-      progress.status === RUN_PROGRESS_STATUS.RUNNING
-        ? strings.elapsed(elapsedMs)
-        : strings.duration(elapsedMs);
-  }
-  const nothing = progress.lines.length === 0;
-  switch (progress.status) {
-    case RUN_PROGRESS_STATUS.PENDING:
-      return strings.waiting;
-    case RUN_PROGRESS_STATUS.SUCCEEDED:
-      return strings.done(elapsed);
-    case RUN_PROGRESS_STATUS.FAILED: {
-      if (nothing && elapsedMs === null) return strings.nothingRecorded;
-      const key = progress.failure?.lineKey ?? null;
-      const where = key === null ? null : (findLine(progress.lines, key)?.title ?? null);
-      return strings.failed(where, elapsed);
-    }
-    case RUN_PROGRESS_STATUS.CANCELED:
-      if (nothing && elapsedMs === null) return strings.nothingRecorded;
-      return strings.canceled(elapsed);
-    case RUN_PROGRESS_STATUS.RUNNING:
-      return strings.working(elapsed);
-    default: {
-      // A run status a later contract adds: drawn as it is.
-      const status: string = progress.status;
-      return elapsed === null ? status : `${status} · ${elapsed}`;
-    }
-  }
+/** The title of the top-level line a failed run failed in, when one holds the failure. */
+function failedLineTitle(progress: SimpleProgress): string | null {
+  const key = progress.failure?.lineKey ?? null;
+  return key === null ? null : (findLine(progress.lines, key)?.title ?? null);
 }
 
 function RunNoteView({ note, strings }: { note: SimpleRunNote; strings: SimpleProgressStrings }) {
@@ -545,6 +501,7 @@ export function SimpleProgressView({
   times,
   nowMs,
   ticking,
+  clockFollowed,
   expanded,
   onToggle: toggle,
   pipeRegistry,
@@ -565,7 +522,16 @@ export function SimpleProgressView({
       }),
     [held, pipeRegistry, entryPipeRef, expanded, wideParallelThreshold],
   );
-  const headline = headlineOf(progress, runElapsedMs(progress, times, nowMs), strings);
+  const headline = runHeadline(
+    {
+      status: held.status,
+      times,
+      nowMs,
+      failedIn: failedLineTitle(progress),
+      saysNothingRecorded: progress.lines.length === 0,
+    },
+    strings,
+  );
   const failure = progress.failure;
   const announcement = useAnnouncement(progress, stream, headline, strings);
 
@@ -585,18 +551,13 @@ export function SimpleProgressView({
       data-run-status={held.status}
       data-version={held.version}
     >
-      <header className="mthds-run-timeline-header">
-        <p
-          className={`mthds-simple-progress-headline mthds-simple-progress-headline--${held.status}`}
-          data-testid="run-timeline-status"
-        >
-          {headline}
-        </p>
-        {held.mode === PROGRESS_MODE.DRY && (
-          <span className="mthds-run-timeline-mode">{strings.dryRun}</span>
-        )}
-        {headerEnd}
-      </header>
+      <TimelineHead
+        held={held}
+        headline={headline}
+        clockFollowed={clockFollowed}
+        strings={strings}
+        headerEnd={headerEnd}
+      />
       <p className="mthds-run-timeline-sr" aria-live="polite">
         {announcement}
       </p>

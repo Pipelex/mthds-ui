@@ -6,10 +6,10 @@
 
 /** How a run's progress is drawn. */
 export const TIMELINE_STYLE = {
-  /** Every invocation, labelled by its pipe code, with a bar on a shared time axis. */
-  DETAILED: "detailed",
   /** The steps in the method's own words, as a checklist, with each batch as one line of counts. */
   SIMPLE: "simple",
+  /** Every invocation, labelled by its pipe code, with a bar on a shared time axis. */
+  DETAILED: "detailed",
 } as const;
 
 export type TimelineStyleId = (typeof TIMELINE_STYLE)[keyof typeof TIMELINE_STYLE];
@@ -24,15 +24,15 @@ export interface TimelineStyleDescriptor {
 }
 
 export const TIMELINE_STYLES: Record<TimelineStyleId, TimelineStyleDescriptor> = {
-  [TIMELINE_STYLE.DETAILED]: {
-    id: TIMELINE_STYLE.DETAILED,
-    name: "Detailed",
-    description: "Every pipe, with a bar on a time axis",
-  },
   [TIMELINE_STYLE.SIMPLE]: {
     id: TIMELINE_STYLE.SIMPLE,
     name: "Simple",
     description: "The steps in plain words, with batches as counts",
+  },
+  [TIMELINE_STYLE.DETAILED]: {
+    id: TIMELINE_STYLE.DETAILED,
+    name: "Detailed",
+    description: "Every pipe, with a bar on a time axis",
   },
 };
 

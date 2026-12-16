@@ -1,5 +1,4 @@
 import * as React from "react";
-import type { StyleMenuEntry } from "@graph/react/viewer/StyleMenu";
 import {
   TIMELINE_STYLE,
   TIMELINE_STYLES,
@@ -8,53 +7,31 @@ import {
 
 const ICON_PROPS = {
   viewBox: "0 0 24 24",
-  width: 14,
-  height: 14,
+  width: 16,
+  height: 16,
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 2,
+  strokeWidth: 1.7,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
+  "aria-hidden": true,
 };
 
-/**
- * The timeline's styles as the style menu shows them: the registry's name and
- * description with an icon each. Keyed by `TimelineStyleId`, so a new style
- * does not compile without one.
- */
-export const TIMELINE_STYLE_MENU_ENTRIES: Record<TimelineStyleId, StyleMenuEntry> = {
-  // Bars of different lengths on a shared axis.
-  [TIMELINE_STYLE.DETAILED]: {
-    ...TIMELINE_STYLES[TIMELINE_STYLE.DETAILED],
-    icon: (
-      <svg {...ICON_PROPS}>
-        <line x1="3" y1="3" x2="3" y2="21" />
-        <line x1="7" y1="6" x2="15" y2="6" />
-        <line x1="10" y1="12" x2="20" y2="12" />
-        <line x1="7" y1="18" x2="13" y2="18" />
-      </svg>
-    ),
-  },
-  // A checklist: a check, then lines of words.
-  [TIMELINE_STYLE.SIMPLE]: {
-    ...TIMELINE_STYLES[TIMELINE_STYLE.SIMPLE],
-    icon: (
-      <svg {...ICON_PROPS}>
-        <polyline points="3 6 5 8 8 4" />
-        <line x1="12" y1="6" x2="21" y2="6" />
-        <circle cx="5.5" cy="12" r="2" />
-        <line x1="12" y1="12" x2="21" y2="12" />
-        <circle cx="5.5" cy="18" r="2" />
-        <line x1="12" y1="18" x2="21" y2="18" />
-      </svg>
-    ),
-  },
+/** Each style's icon. Keyed by `TimelineStyleId`, so a new style does not compile without one. */
+export const TIMELINE_STYLE_ICONS: Record<TimelineStyleId, React.ReactElement> = {
+  // A checklist: checks, each before a line of words.
+  [TIMELINE_STYLE.SIMPLE]: (
+    <svg {...ICON_PROPS}>
+      <path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8" />
+    </svg>
+  ),
+  // Bars of different lengths, starting at different times.
+  [TIMELINE_STYLE.DETAILED]: (
+    <svg {...ICON_PROPS}>
+      <path d="M4 5h9M7 10h10M10 15h6M4 20h16" />
+    </svg>
+  ),
 };
-
-/** Accessible label of one style's button: the style's name, and what choosing it draws. */
-export function timelineStyleMenuLabel(style: TimelineStyleId): string {
-  return `${TIMELINE_STYLES[style].name}: ${TIMELINE_STYLES[style].description}`;
-}
 
 export interface TimelineStyleMenuProps {
   value: TimelineStyleId;
@@ -68,19 +45,19 @@ export interface TimelineStyleMenuProps {
 /**
  * The style switch at the end of the timeline's header: one icon button per
  * style, side by side in a small segmented group, the current one pressed.
- * Each button names its style and says what it draws, as its accessible name
- * and its tooltip. Choosing the pressed one again does nothing.
+ * Each button's accessible name and tooltip are its style's name. Choosing the
+ * pressed one again does nothing.
  */
 export function TimelineStyleMenu({ value, options, onChange, slotRef }: TimelineStyleMenuProps) {
   return (
     <div
       className="mthds-run-timeline-header-end mthds-run-timeline-style-switch"
       role="group"
-      aria-label="Timeline style"
+      aria-label="How to show the progress"
       ref={slotRef}
     >
       {options.map((style) => {
-        const entry = TIMELINE_STYLE_MENU_ENTRIES[style];
+        const name = TIMELINE_STYLES[style].name;
         const pressed = style === value;
         return (
           <button
@@ -88,13 +65,13 @@ export function TimelineStyleMenu({ value, options, onChange, slotRef }: Timelin
             type="button"
             className="mthds-run-timeline-style-btn"
             aria-pressed={pressed}
-            aria-label={timelineStyleMenuLabel(style)}
-            title={`${entry.name} — ${entry.description}`}
+            aria-label={name}
+            title={name}
             onClick={() => {
               if (!pressed) onChange(style);
             }}
           >
-            {entry.icon}
+            {TIMELINE_STYLE_ICONS[style]}
           </button>
         );
       })}

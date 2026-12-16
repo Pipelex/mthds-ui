@@ -12,19 +12,6 @@
   font-size: 13px;
 }
 
-/* ─── The headline: what the run is doing, in words ─────────────────────── */
-
-.mthds-simple-progress-headline {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.mthds-simple-progress-headline--failed {
-  color: var(--color-error);
-}
-
 /* ─── The lines ──────────────────────────────────────────────────────────── */
 
 .mthds-simple-progress-lines {

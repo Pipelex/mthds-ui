@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SIMPLE_PROGRESS_STRINGS as strings } from "@timeline/react/styles/simple/simpleProgressStrings";
 
-describe("the simple style's times", () => {
-  it("count what is still going in whole seconds, since the clock moves once a second", () => {
-    expect(strings.elapsed(400)).toBe("<1s");
-    expect(strings.elapsed(3_240)).toBe("3s");
-    expect(strings.elapsed(3_960)).toBe("3s");
-    expect(strings.elapsed(65_400)).toBe("1m 05s");
+describe("the head's phrases", () => {
+  it("say how long a finished run took, when that is known", () => {
+    expect(strings.done(strings.duration(6_400))).toBe("Done in 6.4s");
+    expect(strings.done(null)).toBe("Done");
   });
 
-  it("give what ended to the tenth of a second below ten seconds", () => {
-    expect(strings.duration(400)).toBe("<1s");
-    expect(strings.duration(3_240)).toBe("3.2s");
-    expect(strings.duration(42_000)).toBe("42s");
+  it("time a run going on in whole seconds", () => {
+    expect(strings.working(strings.elapsed(12_900))).toBe("Working on it · 12s");
+  });
+
+  it("count a finished run's steps", () => {
+    expect(strings.stepsDone(5)).toBe("All 5 steps done");
+    expect(strings.stepsDone(1)).toBe("1 step done");
   });
 });

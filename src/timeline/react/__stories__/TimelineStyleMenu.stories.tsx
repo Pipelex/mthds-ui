@@ -35,7 +35,7 @@ const meta: Meta<typeof RunTimeline> = {
 export default meta;
 type Story = StoryObj<typeof RunTimeline>;
 
-const SWITCH = "Timeline style";
+const SWITCH = "How to show the progress";
 
 /** Which style the timeline draws, read from what only that style draws. */
 function drawnStyle(canvasElement: HTMLElement): TimelineStyleId | null {
@@ -46,7 +46,7 @@ function drawnStyle(canvasElement: HTMLElement): TimelineStyleId | null {
 
 async function chooseStyle(canvasElement: HTMLElement, name: string) {
   const group = within(canvasElement).getByRole("group", { name: SWITCH });
-  await userEvent.click(within(group).getByRole("button", { name: new RegExp(`^${name}:`) }));
+  await userEvent.click(within(group).getByRole("button", { name }));
 }
 
 export const ChooseAStyle: Story = {
@@ -58,29 +58,26 @@ export const ChooseAStyle: Story = {
 
     const group = canvas.getByRole("group", { name: SWITCH });
 
-    // Two buttons, each naming its style and what it draws, the current one pressed.
-    const buttons = within(group).getAllByRole("button");
-    expect(buttons).toHaveLength(2);
-    expect(buttons[0]).toHaveAccessibleName("Detailed: Every pipe, with a bar on a time axis");
-    expect(buttons[0]).toHaveAttribute("aria-pressed", "true");
-    expect(buttons[1]).toHaveAccessibleName(/^Simple:/);
-    expect(buttons[1]).toHaveAttribute("aria-pressed", "false");
+    // Two buttons named by their styles, the simple one first, the current one pressed.
+    const [simple, detailed, ...others] = within(group).getAllByRole("button");
+    expect(others).toHaveLength(0);
+    expect(simple).toHaveAccessibleName("Simple");
+    expect(simple).toHaveAttribute("aria-pressed", "false");
+    expect(detailed).toHaveAccessibleName("Detailed");
+    expect(detailed).toHaveAttribute("aria-pressed", "true");
 
     // Pressing the current one changes nothing.
-    await userEvent.click(buttons[0]);
+    await userEvent.click(detailed);
     expect(args.onTimelineStyleChange).not.toHaveBeenCalled();
 
     // Choosing the other redraws the run and reports the choice once.
-    await userEvent.click(buttons[1]);
+    await userEvent.click(simple);
     await waitFor(() => expect(drawnStyle(canvasElement)).toBe("simple"));
     expect(args.onTimelineStyleChange).toHaveBeenCalledTimes(1);
     expect(args.onTimelineStyleChange).toHaveBeenCalledWith("simple");
     // The choice redrew the header: focus is on the pressed button, not lost to the page.
-    await waitFor(() => expect(canvas.getByRole("button", { name: /^Simple:/ })).toHaveFocus());
-    expect(canvas.getByRole("button", { name: /^Simple:/ })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Simple" })).toHaveFocus());
+    expect(canvas.getByRole("button", { name: "Simple" })).toHaveAttribute("aria-pressed", "true");
 
     // And back.
     await chooseStyle(canvasElement, "Detailed");
@@ -107,7 +104,7 @@ export const SwitchKeepsTheReading: Story = {
     const first = headlineOf(canvasElement);
     const toggle = canvas.getByRole("button", { name: /Show the steps of Summarize a filing/ });
     await userEvent.click(toggle);
-    // The clock ticks once a second here: wait for it to move past the snapshot's reading.
+    // The headline counts whole seconds: wait for it to move past the snapshot's reading.
     await waitFor(() => expect(headlineOf(canvasElement)).not.toBe(first), { timeout: 3000 });
 
     await chooseStyle(canvasElement, "Detailed");
@@ -135,7 +132,7 @@ export const OpenedLight: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const group = await canvas.findByRole("group", { name: SWITCH });
-    await expect(within(group).getByRole("button", { name: /^Simple:/ })).toHaveAttribute(
+    await expect(within(group).getByRole("button", { name: "Simple" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
