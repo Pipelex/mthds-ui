@@ -60,9 +60,10 @@ describe("resolveTimelineStyleMenu", () => {
   });
 
   it("offers the listed styles in their order, once each, and none for fewer than two", () => {
-    expect(resolveTimelineStyleMenu(["simple", "detailed", "simple"])).toEqual([
-      "simple",
+    // Not the registry's order, so a menu that fell back on it would fail here.
+    expect(resolveTimelineStyleMenu(["detailed", "simple", "detailed"])).toEqual([
       "detailed",
+      "simple",
     ]);
     expect(resolveTimelineStyleMenu(["simple"])).toEqual([]);
     expect(resolveTimelineStyleMenu(["simple", "compact" as unknown as "simple"])).toEqual([]);
