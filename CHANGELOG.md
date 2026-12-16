@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The standalone viewer bundles current `dompurify` and `smol-toml`**: `dist/standalone/graph-viewer.js` and `graph-standalone.html` now embed `dompurify` 3.5.1 and `smol-toml` 1.9.1, so a page that loads or copies the standalone viewer picks them up by replacing it with this release's. The ESM entries declare the same dependency ranges as before, so a host importing them resolves its own versions. The development toolchain moves with it: Storybook to 10.6, Vitest and its browser packages to 4.1.12, and Vite to 7.3.8, now a devDependency held on its 7 line.
+
 ## [v0.74.0] - 2026-12-16
 
 ### Added
