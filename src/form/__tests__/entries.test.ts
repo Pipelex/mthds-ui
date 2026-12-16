@@ -33,7 +33,11 @@ import type {
 import * as formReact from "@form/react/index";
 import type {
   AllowUrl,
+  AskAudioCopy,
   AskDocumentPdf,
+  AudioCopyAnswer,
+  AudioCopyAsk,
+  AudioCopyRequest,
   AudioPlayerHandle,
   AudioPlayerProps,
   BytesRequest,
@@ -61,6 +65,7 @@ import type {
   PdfWorkerSource,
   PictureOrigins,
   RenditionRequest,
+  ResolveAudioCopy,
   ResolveDocumentPdf,
   ResolveRendition,
   ResolveUrl,
@@ -547,6 +552,20 @@ describe("the ./form/react entry", () => {
     >();
   });
 
+  it("carries the state of a form its host is filling", () => {
+    // Kernel 0.56.0. `MethodForm` takes `filling`, and a host whose own layout
+    // places the inputs mounts the provider around its `InputCard`s and marks
+    // each one it filled.
+    expect(formReact.InputsFillingProvider).toBe(kernelReact.InputsFillingProvider);
+    expectTypeOf<
+      ComponentProps<typeof formReact.InputsFillingProvider>["filling"]
+    >().toEqualTypeOf<boolean>();
+    expectTypeOf<MethodFormProps["filling"]>().toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<ComponentProps<typeof formReact.InputCard>["generated"]>().toEqualTypeOf<
+      boolean | undefined
+    >();
+  });
+
   it("carries the kernel's audio player, the one the result view and the audio input draw", () => {
     // The kernel's audio release. The kernel's own component, not a copy: a host drawing a
     // recording elsewhere reaches it here, as it reaches `StuffViewer`.
@@ -559,6 +578,41 @@ describe("the ./form/react entry", () => {
       (seconds: number, options?: { play?: boolean }) => void
     >();
     expectTypeOf<AudioPlayerHandle["currentTime"]>().toEqualTypeOf<() => number>();
+  });
+
+  it("carries the seam for another source of a recording the browser refuses", () => {
+    // Kernel 0.56.0. A host rendering the result view itself passes
+    // `resolveAudioCopy` to the re-exported `ResultEnvProvider`, and one
+    // drawing `AudioPlayer` itself hands it an `askCopy`. A host supplying a
+    // complete `FieldStrings` adds the three strings of the player's place.
+    expect(formReact.useResolveAudioCopy).toBeTypeOf("function");
+    expectTypeOf<AudioCopyRequest>().toEqualTypeOf<{ filename?: string; mimeType?: string }>();
+    expectTypeOf<AudioCopyAsk>().toEqualTypeOf<{ refused: readonly string[] }>();
+    expectTypeOf<AudioCopyAnswer>().toEqualTypeOf<
+      | { state: "ready"; url: string }
+      | { state: "preparing" }
+      | { state: "failed"; message?: string; final?: boolean }
+      | { state: "unavailable" }
+    >();
+    expectTypeOf<AskAudioCopy>().toEqualTypeOf<(ask: AudioCopyAsk) => Promise<AudioCopyAnswer>>();
+    expectTypeOf<ResolveAudioCopy>().toEqualTypeOf<
+      (url: string, request: AudioCopyRequest) => AskAudioCopy | undefined
+    >();
+    expectTypeOf<
+      ComponentProps<typeof formReact.ResultEnvProvider>["resolveAudioCopy"]
+    >().toEqualTypeOf<ResolveAudioCopy | undefined>();
+    expectTypeOf<AudioPlayerProps["askCopy"]>().toEqualTypeOf<AskAudioCopy | undefined>();
+    expectTypeOf<AudioPlayerProps["onSourceState"]>().toEqualTypeOf<
+      ((state: AudioCopyAnswer["state"]) => void) | undefined
+    >();
+    const keys = [
+      "audioCopyPreparing",
+      "audioCopyFailed",
+      "audioCopyUnavailable",
+    ] as const satisfies readonly (keyof FieldStrings)[];
+    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
+      for (const key of keys) expect(strings[key], key).toBeTypeOf("string");
+    }
   });
 
   it("carries the transcript view and the result provider's seam for its recording", () => {
