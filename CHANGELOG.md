@@ -8,7 +8,7 @@
 
 ### Changed
 
-- **The MTHDS Test Corpus copy follows pipelex v0.138.2**: `data/mthds-corpus` gains the valid entries `controller_batch_shelf_books`, `feature_optionals_allergy_notice` and `feature_optionals_parcel_label`, and the invalid entries for an inadequate output multiplicity on a batch and on a condition, a batch item's list mismatching its input, an optional input with a required field and an optional input left unguarded, with the vocabulary's new error tags, so the static sweeps build a graph from them too.
+- **The MTHDS Test Corpus copy follows pipelex v0.138.2**: `data/mthds-corpus` gains the valid entries `controller_batch_shelf_books`, `feature_optionals_allergy_notice` and `feature_optionals_parcel_label`, and the invalid entries for an inadequate output multiplicity on a batch and on a condition, a batch item's list mismatching its input, an optional input with a required field and an optional input left unguarded, with the vocabulary's new `optional_input_required_field` tag. The static sweeps build a graph from the three valid entries; the invalid entries keep the vendored copy whole.
 
 ## [v0.74.0] - 2026-12-16
 
