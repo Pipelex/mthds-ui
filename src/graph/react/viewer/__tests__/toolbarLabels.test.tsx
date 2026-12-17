@@ -6,9 +6,10 @@ import {
   GRAPH_STYLE,
   GRAPH_THEME_MODE,
   VALIDATION_STATE,
+  type GraphDirectionChoice,
 } from "@graph/types";
 import { GRAPH_STYLES } from "@graph/styles/graphStyles";
-import { directionIcon, directionLabel, themeModeLabel } from "../GraphToolbar";
+import { directionIcon, themeModeLabel } from "../GraphToolbar";
 import { DEFAULT_TOOLBAR_LABELS, resolveToolbarLabels } from "../toolbarLabels";
 import { validationLabel } from "../ValidationPanel";
 import { GRAPH_IMAGE_MAX_PIXELS, graphImageFileName, graphImageScale } from "../graphImage";
@@ -59,37 +60,22 @@ describe("the English defaults", () => {
   });
 });
 
-describe("directionLabel", () => {
-  it("names the current direction and the one a click moves to", () => {
-    expect(directionLabel(GRAPH_DIRECTION_AUTO)).toBe("Direction: Automatic — switch to Top-down");
-    expect(directionLabel(GRAPH_DIRECTION.TB)).toBe("Direction: Top-down — switch to Left-right");
-    expect(directionLabel(GRAPH_DIRECTION.LR)).toBe("Direction: Left-right — switch to Automatic");
-  });
-
-  it("speaks the host's language", () => {
-    const labels = resolveToolbarLabels({
-      direction: (current, next) => `Sens : ${current} — passer à ${next}`,
-      directionNames: { auto: "Automatique", TB: "De haut en bas", LR: "De gauche à droite" },
-    });
-    expect(directionLabel(GRAPH_DIRECTION_AUTO, labels)).toBe(
-      "Sens : Automatique — passer à De haut en bas",
+describe("the direction menu's labels", () => {
+  it("name the menu and its button as the style menu's do", () => {
+    expect(DEFAULT_TOOLBAR_LABELS.directionMenu).toBe("Direction");
+    expect(DEFAULT_TOOLBAR_LABELS.directionButton("Top-down")).toBe(
+      "Direction: Top-down — choose which way the graph runs",
     );
   });
 });
 
 describe("directionIcon", () => {
-  it("draws Automatic, Top-down and Left-right apart", () => {
-    const auto = directionIcon(GRAPH_DIRECTION_AUTO);
-    const topDown = directionIcon(GRAPH_DIRECTION.TB);
-    const leftRight = directionIcon(GRAPH_DIRECTION.LR);
-    expect(auto).not.toBe(topDown);
-    expect(auto).not.toBe(leftRight);
-    expect(topDown).not.toBe(leftRight);
-  });
-
-  it("draws a bottom-up or right-to-left start as its twin", () => {
-    expect(directionIcon(GRAPH_DIRECTION.BT)).toBe(directionIcon(GRAPH_DIRECTION.TB));
-    expect(directionIcon(GRAPH_DIRECTION.RL)).toBe(directionIcon(GRAPH_DIRECTION.LR));
+  it("draws every direction apart", () => {
+    const choices: GraphDirectionChoice[] = [
+      GRAPH_DIRECTION_AUTO,
+      ...Object.values(GRAPH_DIRECTION),
+    ];
+    expect(new Set(choices.map((choice) => directionIcon(choice))).size).toBe(choices.length);
   });
 });
 

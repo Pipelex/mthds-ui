@@ -1068,7 +1068,7 @@ export type GraphDirection = (typeof GRAPH_DIRECTION)[keyof typeof GRAPH_DIRECTI
  */
 export const GRAPH_DIRECTION_AUTO = "auto";
 
-/** What a host or the toolbar's Direction button asks for: Automatic, or one direction. */
+/** What a host or the toolbar's direction menu asks for: Automatic, or one direction. */
 export type GraphDirectionChoice = GraphDirection | typeof GRAPH_DIRECTION_AUTO;
 
 export const EDGE_TYPE = {

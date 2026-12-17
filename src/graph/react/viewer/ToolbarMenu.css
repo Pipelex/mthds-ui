@@ -1,0 +1,90 @@
+/* ─── Toolbar menu ──────────────────────────────────────────────────────── */
+/* The style menu and the direction menu: a list opened from a toolbar       */
+/* button. `ToolbarMenu.tsx` sets its place and the room it has, so that it  */
+/* stays inside the viewer. Token-only, so it takes the palette of the       */
+/* viewer that holds it.                                                     */
+
+.graph-toolbar-menu-anchor {
+  display: inline-flex;
+}
+
+/* Fixed, with a popover's own frame undone: in the browser's top layer it is
+   one, above an open detail panel. */
+.graph-toolbar-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 12;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(240px, var(--graph-toolbar-menu-room, 100vw));
+  max-width: min(320px, var(--graph-toolbar-menu-room, 100vw));
+  padding: 4px;
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  font-family: var(--font-sans);
+  cursor: default;
+}
+
+.graph-toolbar-menu-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.graph-toolbar-menu-item:hover,
+.graph-toolbar-menu-item:focus-visible {
+  background: var(--surface-elevated-hover);
+  color: var(--text-primary);
+}
+.graph-toolbar-menu-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.graph-toolbar-menu-item--checked {
+  color: var(--text-primary);
+}
+.graph-toolbar-menu-icon {
+  display: inline-flex;
+  padding-top: 1px;
+  color: var(--text-muted);
+}
+.graph-toolbar-menu-item--checked .graph-toolbar-menu-icon {
+  color: var(--color-accent);
+}
+.graph-toolbar-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.graph-toolbar-menu-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.graph-toolbar-menu-description {
+  font-size: 11.5px;
+  line-height: 15px;
+  color: var(--text-muted);
+}
+.graph-toolbar-menu-check {
+  display: inline-flex;
+  width: 14px;
+  padding-top: 1px;
+  color: var(--color-accent);
+}

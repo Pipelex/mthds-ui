@@ -1,13 +1,13 @@
 import { getViewportForBounds } from "@xyflow/react";
 import { describe, expect, it } from "vitest";
 
-import { GRAPH_DIRECTION, GRAPH_DIRECTION_AUTO } from "@graph/types";
+import { GRAPH_DIRECTION, GRAPH_DIRECTION_AUTO, type GraphDirectionChoice } from "@graph/types";
 import {
   AUTO_DIRECTION_FALLBACK,
   AUTO_DIRECTION_TIE_TOLERANCE,
   chooseAutoDirection,
+  directionMenuOptions,
   fittedZoom,
-  nextDirectionChoice,
   provisionalDirection,
 } from "../autoDirection";
 
@@ -99,16 +99,23 @@ describe("fittedZoom", () => {
   });
 });
 
-describe("nextDirectionChoice", () => {
-  it("cycles Automatic → Top-down → Left-right → Automatic", () => {
-    expect(nextDirectionChoice(GRAPH_DIRECTION_AUTO)).toBe(GRAPH_DIRECTION.TB);
-    expect(nextDirectionChoice(GRAPH_DIRECTION.TB)).toBe(GRAPH_DIRECTION.LR);
-    expect(nextDirectionChoice(GRAPH_DIRECTION.LR)).toBe(GRAPH_DIRECTION_AUTO);
+describe("directionMenuOptions", () => {
+  const { TB, LR, BT, RL } = GRAPH_DIRECTION;
+  const THREE: GraphDirectionChoice[] = [GRAPH_DIRECTION_AUTO, TB, LR];
+
+  it("offers Automatic, Top-down and Left-right, whichever is chosen", () => {
+    for (const choice of THREE) {
+      expect(directionMenuOptions(choice, GRAPH_DIRECTION_AUTO)).toEqual(THREE);
+    }
   });
 
-  it("moves a bottom-up or right-to-left start on as its twin would", () => {
-    expect(nextDirectionChoice(GRAPH_DIRECTION.BT)).toBe(GRAPH_DIRECTION.LR);
-    expect(nextDirectionChoice(GRAPH_DIRECTION.RL)).toBe(GRAPH_DIRECTION_AUTO);
+  it("adds a host's bottom-up or right-to-left start, and keeps it after a pick", () => {
+    expect(directionMenuOptions(BT, BT)).toEqual([...THREE, BT]);
+    expect(directionMenuOptions(TB, RL)).toEqual([...THREE, RL]);
+  });
+
+  it("always offers the current choice, even once the host opens graphs another way", () => {
+    expect(directionMenuOptions(BT, GRAPH_DIRECTION_AUTO)).toEqual([...THREE, BT]);
   });
 });
 

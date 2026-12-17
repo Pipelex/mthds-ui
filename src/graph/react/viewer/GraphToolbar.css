@@ -324,8 +324,8 @@
   font-weight: 600;
 }
 
-/* ─── Style menu's button while its list is open ───────────────────────── */
-/* The list itself is `StyleMenu.css`, shared with the run timeline.        */
+/* ─── A menu's button while its list is open ───────────────────────────── */
+/* The list itself is `ToolbarMenu.css`.                                     */
 
 .graph-toolbar-btn--open {
   background: var(--surface-overlay-hover);
@@ -334,8 +334,8 @@
 }
 
 /* ─── Phones: 44×44 touch targets ───────────────────────────────────────── */
-/* Below 640px (Tailwind's `sm` breakpoint) every toolbar button, the style
-   menu's trigger and the validation button included, is a 44×44 target, the
+/* Below 640px (Tailwind's `sm` breakpoint) every toolbar button, the menus'
+   triggers and the validation button included, is a 44×44 target, the
    size a fingertip needs. The button itself grows rather than gaining an
    invisible extended hit area: the buttons sit 4px apart, so an area reaching
    44px would cover its neighbour's and take the taps meant for it. Desktop
