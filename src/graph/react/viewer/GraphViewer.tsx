@@ -1372,6 +1372,12 @@ function GraphViewerCanvas(
     graphStyle: GraphStyleId;
     /** The direction these nodes were laid out in. */
     direction: GraphDirection;
+    /**
+     * The projection (`initialDataRef`'s value) these nodes were laid out from:
+     * a fold or a rebuild of the same spec in the same style replaces it, and
+     * until its layout lands the cache holds the previous drawing's nodes.
+     */
+    source: unknown;
   } | null>(null);
 
   // Collapse state: tracks which controllers the user explicitly expanded.
@@ -1630,6 +1636,7 @@ function GraphViewerCanvas(
     return (
       cache !== null &&
       data !== null &&
+      cache.source === data &&
       cache.graphspec === data._graphspec &&
       cache.graphStyle === data._graphStyle
     );
@@ -1825,6 +1832,7 @@ function GraphViewerCanvas(
         graphspec: data._graphspec,
         graphStyle: data._graphStyle,
         direction: laidOutDirection,
+        source: data,
       };
       directionRef.current = laidOutDirection;
       setDirection(laidOutDirection);
@@ -1856,6 +1864,8 @@ function GraphViewerCanvas(
     (firstView = false) => {
       const data = initialDataRef.current;
       if (!data) return;
+      // A decision that supersedes a spec's first draw gives it its opening view.
+      const opening = firstView || drawnSpecRef.current !== data._graphspec;
       const method = graphspecReadRef.current;
       const revision = ++directionRevisionRef.current;
       autoDecidingForRef.current = method;
@@ -1877,7 +1887,7 @@ function GraphViewerCanvas(
           );
           if (isStale()) return;
           if (automatic.measured) autoDecidedForRef.current = method;
-          showRelayout(data, automatic.layouted, automatic.direction, isStale, firstView);
+          showRelayout(data, automatic.layouted, automatic.direction, isStale, opening);
         } catch (err) {
           reportLayoutFailure(err, data._graphspec, isStale());
         } finally {
@@ -1922,6 +1932,8 @@ function GraphViewerCanvas(
     }
     let cancelled = false;
     const revision = directionRevisionRef.current;
+    // A pick that supersedes a spec's first draw gives it its opening view.
+    const opening = drawnSpecRef.current !== data._graphspec;
     const isStale = () =>
       directionRevisionRef.current !== revision ||
       isLayoutStale(cancelled, data._graphspec, graphspecRef.current);
@@ -1937,7 +1949,7 @@ function GraphViewerCanvas(
           data._analysis,
         );
         if (isStale()) return;
-        showRelayout(data, relayouted, direction, isStale);
+        showRelayout(data, relayouted, direction, isStale, opening);
       } catch (err) {
         reportLayoutFailure(err, data._graphspec, isStale());
       }
@@ -2098,7 +2110,7 @@ function GraphViewerCanvas(
       rawAnalysis: analysis,
     });
 
-    initialDataRef.current = {
+    const builtData: NonNullable<typeof initialDataRef.current> = {
       nodes: projected.nodes,
       edges: projected.edges,
       _analysis: projected.analysis,
@@ -2109,6 +2121,7 @@ function GraphViewerCanvas(
       ...(projected.runs ? { _runs: projected.runs } : {}),
       ...(projected.absorbedRuns ? { _absorbedRuns: projected.absorbedRuns } : {}),
     };
+    initialDataRef.current = builtData;
 
     // The direction: the one picked, else what Automatic decided for this
     // method, else, on the method's first interactive draw, Automatic decides
@@ -2179,6 +2192,7 @@ function GraphViewerCanvas(
           graphspec,
           graphStyle: style,
           direction: currentDirection,
+          source: builtData,
         };
         // Decided only once the drawing is put in place: a run cancelled by a
         // style switch leaves the decision to the run that replaces it.
@@ -2271,7 +2285,7 @@ function GraphViewerCanvas(
       analysis: folded.analysis,
       rawAnalysis: currentAnalysis,
     });
-    initialDataRef.current = {
+    const foldedData: NonNullable<typeof initialDataRef.current> = {
       nodes: projected.nodes,
       edges: projected.edges,
       _analysis: projected.analysis,
@@ -2282,6 +2296,18 @@ function GraphViewerCanvas(
       ...(projected.runs ? { _runs: projected.runs } : {}),
       ...(projected.absorbedRuns ? { _absorbedRuns: projected.absorbedRuns } : {}),
     };
+    initialDataRef.current = foldedData;
+
+    // An Automatic decision under way decides again, on the folded drawing:
+    // it lays this drawing out itself, so the fold draws nothing of its own.
+    if (
+      directionChoiceRef.current === GRAPH_DIRECTION_AUTO &&
+      autoDecidingForRef.current !== null &&
+      autoDecidingForRef.current === graphspecReadRef.current
+    ) {
+      decideAutoNow();
+      return;
+    }
 
     const foldDirection = directionRef.current;
     // A direction asked for while the fold is laid out lays this folded
@@ -2305,6 +2331,7 @@ function GraphViewerCanvas(
           graphspec: currentGraphspec,
           graphStyle: style,
           direction: foldDirection,
+          source: foldedData,
         };
         const withControllers = frameLayout(style, layouted, currentGraphspec, projected.analysis);
         // A fold rearranges rather than redraws: the steps glide to their new
@@ -2790,13 +2817,16 @@ function GraphViewerCanvas(
     // The picture goes where the host said when it was asked for: a graph the
     // host draws in its place meanwhile neither renames nor reroutes it, and
     // a picture of a graph since replaced is not saved at all.
-    const method = graphspecReadRef.current;
+    // Only a drawing of the spec the host gives now: while a new spec is laid
+    // out, the canvas still shows the previous one.
+    const drawn = drawnSpecRef.current;
+    if (drawn === null || drawn !== graphspecRef.current) return;
     const fileName = graphImageFileName(imageFileNameRef.current);
     const save = saveFilesRef.current;
     setDownloading(true);
     try {
       const picture = await graphImage(container, flow);
-      if (graphspecReadRef.current !== method) return;
+      if (drawnSpecRef.current !== drawn || graphspecRef.current !== drawn) return;
       await saveGraphImage(picture, fileName, save);
     } catch (error) {
       const report = onImageDownloadErrorRef.current;
@@ -2828,8 +2858,11 @@ function GraphViewerCanvas(
       }
       return;
     }
+    // Leaving the browser's own full screen is recorded by `fullscreenchange`,
+    // once the canvas has its size back, so the fit that follows reads it.
     if (document.fullscreenElement === container) {
-      void document.exitFullscreen().catch(() => undefined);
+      document.exitFullscreen().catch(() => setFullScreen(null));
+      return;
     }
     setFullScreen(null);
   }, []);
@@ -2880,6 +2913,8 @@ function GraphViewerCanvas(
     if (fullScreen !== "overlay") return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || escapeBelongsAbove(event, containerRef.current)) return;
+      // Taken, so a host's dialog holding the viewer does not close with it.
+      event.preventDefault();
       setFullScreen(null);
     };
     window.addEventListener("keydown", onKeyDown);
@@ -2934,7 +2969,9 @@ function GraphViewerCanvas(
   React.useImperativeHandle(
     ref,
     () => ({
+      // A still drawing's viewport is `StillFit`'s alone.
       fit: () => {
+        if (!interactiveRef.current) return;
         void reactFlowRef.current?.fitView({ padding: fitPaddingNow() });
       },
       // Folded groups are opened again from their frames, so folding in a style
@@ -2953,10 +2990,10 @@ function GraphViewerCanvas(
         if (!actions.expandAllDisabled) actions.onExpandAll?.();
       },
       zoomIn: () => {
-        void reactFlowRef.current?.zoomIn();
+        if (interactiveRef.current) void reactFlowRef.current?.zoomIn();
       },
       zoomOut: () => {
-        void reactFlowRef.current?.zoomOut();
+        if (interactiveRef.current) void reactFlowRef.current?.zoomOut();
       },
     }),
     [fitPaddingNow],

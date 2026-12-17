@@ -388,6 +388,36 @@ export const FullScreenOverlayEscapeClosesTheMenuFirst: Story = {
 };
 
 /**
+ * The style menu opened over an open detail panel: Escape closes the menu,
+ * the layer on top, and leaves the panel open; the next Escape closes it.
+ */
+export const EscapeClosesTheMenuBeforeThePanel: Story = {
+  decorators: [FULL],
+  args: {
+    graph: { graphSpec: LIVE_CV_SCREENING },
+    graphStyle: GRAPH_STYLE.SIMPLE,
+    styleMenu: [GRAPH_STYLE.SIMPLE, GRAPH_STYLE.DETAILED],
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const canvas = within(canvasElement);
+    const step = canvasElement.querySelector<HTMLElement>(".react-flow__node-simpleStep")!;
+    await userEvent.click(step);
+    const panel = () => canvasElement.querySelector(".detail-panel:not(.detail-panel--closed)");
+    await waitFor(() => expect(panel()).not.toBeNull());
+
+    await userEvent.click(canvas.getByRole("button", { name: /^Graph style:/ }));
+    await waitFor(() => expect(canvas.getByRole("menu")).toBeInTheDocument());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(canvas.queryByRole("menu")).toBeNull());
+    expect(panel()).not.toBeNull();
+
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(panel()).toBeNull());
+  },
+};
+
+/**
  * A host that scales and clips the viewer's box: the overlay, in the browser's
  * top layer, still covers the whole window.
  */

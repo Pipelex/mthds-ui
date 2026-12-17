@@ -702,9 +702,14 @@ export function GraphToolbar({
   // edge, so right-anchored bars shift left by its width. Expressed as
   // `marginRight` alone (base margin + width); when the panel closes the inline
   // value is dropped and the gap falls cleanly back to the stylesheet's margin.
+  // The bar's width cap gives the panel's width up too, so a bar too long for
+  // the room left of the panel wraps there rather than running off the left.
   const dodgesDetailPanel = toolbarSide(position) === "right" && rightOffset > 0;
   const panelStyle: React.CSSProperties | undefined = dodgesDetailPanel
-    ? { marginRight: REACTFLOW_PANEL_MARGIN + rightOffset }
+    ? {
+        marginRight: REACTFLOW_PANEL_MARGIN + rightOffset,
+        maxWidth: `calc(100% - ${2 * REACTFLOW_PANEL_MARGIN + rightOffset}px)`,
+      }
     : undefined;
 
   const button = (
