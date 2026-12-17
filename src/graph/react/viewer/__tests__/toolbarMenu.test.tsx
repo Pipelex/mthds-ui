@@ -26,7 +26,7 @@ describe("directionMenuEntries", () => {
       GRAPH_DIRECTION.TB,
     );
     expect(entries.auto.name).toBe("Automatic");
-    expect(entries.auto.description).toBe("Top-down fits best here");
+    expect(entries.auto.description).toBe("Drawn now: Top-down");
     expect(entries.TB.description).toBe("The graph runs from top to bottom");
   });
 

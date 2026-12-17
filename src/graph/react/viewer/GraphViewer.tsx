@@ -1164,6 +1164,9 @@ function GraphViewerCanvas(
   openingDirectionRef.current = openingDirection;
   const [directionChoice, setDirectionChoice] =
     React.useState<GraphDirectionChoice>(openingDirection);
+  // The one the graph on screen opened in, which the direction menu keeps
+  // offering when the host has since changed it for the next graph.
+  const [openedDirection, setOpenedDirection] = React.useState(openingDirection);
   const directionChoiceRef = React.useRef(directionChoice);
   directionChoiceRef.current = directionChoice;
   const [direction, setDirection] = React.useState<GraphDirection>(() =>
@@ -2018,6 +2021,7 @@ function GraphViewerCanvas(
       // held for the previous one.
       directionChoiceRef.current = openingDirectionRef.current;
       setDirectionChoice(openingDirectionRef.current);
+      setOpenedDirection(openingDirectionRef.current);
       autoDecidedForRef.current = null;
     }
     if (!sameSpec) setLayoutFailure(null);
@@ -3082,7 +3086,7 @@ function GraphViewerCanvas(
                 buttons={toolbarButtonSet}
                 directionChoice={directionChoice}
                 direction={direction}
-                openingDirection={openingDirection}
+                openingDirection={openedDirection}
                 onDirectionChoiceChange={chooseDirection}
                 showControllers={showControllers}
                 onShowControllersChange={

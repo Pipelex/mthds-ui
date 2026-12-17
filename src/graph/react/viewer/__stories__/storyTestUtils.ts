@@ -39,6 +39,16 @@ export function expectMenuInsideViewer(menu: HTMLElement): void {
       `the menu leaves the viewer: ${JSON.stringify(box)} in ${JSON.stringify(outer)}`,
     );
   }
+  const button = menu.parentElement?.querySelector("button")?.getBoundingClientRect();
+  if (
+    button &&
+    box.left < button.right &&
+    box.right > button.left &&
+    box.top < button.bottom &&
+    box.bottom > button.top
+  ) {
+    throw new Error("the menu covers its own button");
+  }
   if (menu.scrollWidth > menu.clientWidth) throw new Error("the menu's rows are cut at its side");
   Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitemradio"]')).forEach((item) => {
     const row = item.getBoundingClientRect();

@@ -9,7 +9,7 @@
 
 ### Fixed
 
-- **The style menu stays inside the viewer**: on a phone, and in a narrow drawing with a step's panel open, it ran past the viewer's left edge and its style names were cut off. Both menus now open inside the viewer at every width and toolbar position, over the detail panel where there is no room beside it, so a host needs no CSS of its own for them. See [docs/graph-toolbar.md](docs/graph-toolbar.md#the-menus).
+- **The style menu stays inside the viewer**: on a phone, and in a narrow drawing with a step's panel open, it ran past the viewer's left edge and its style names were cut off. Both menus now open inside the viewer at every width and toolbar position, over the detail panel where there is no room beside it, so a host needs no CSS of its own for them. In a host's scrolling pane a menu keeps to what the pane shows, follows its button, and closes when the button scrolls out of sight. See [docs/graph-toolbar.md](docs/graph-toolbar.md#the-menus).
 
 ## [v0.75.0] - 2026-12-17
 

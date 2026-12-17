@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { TOOLBAR_POSITION } from "@graph/types";
-import { MENU_GAP, MENU_MARGIN, menuPosition, menuRoom, type MenuBox } from "../menuPosition";
+import {
+  clippedBox,
+  MENU_GAP,
+  MENU_MARGIN,
+  menuPosition,
+  menuRoom,
+  type MenuBox,
+} from "../menuPosition";
 import { validationPanelPlacement } from "../ValidationPanel";
 
 const box = (left: number, top: number, width: number, height: number): MenuBox => ({
@@ -10,37 +17,33 @@ const box = (left: number, top: number, width: number, height: number): MenuBox 
   bottom: top + height,
 });
 
-const SCREEN = { width: 1280, height: 800 };
+describe("clippedBox", () => {
+  it("is the part of the viewer the window and a host's pane leave in sight", () => {
+    const screen = box(0, 0, 1280, 800);
+    const pane = box(100, 0, 600, 250);
+    expect(clippedBox(box(50, -200, 2000, 2000), [screen, pane])).toEqual(pane);
+  });
+});
 
 describe("menuRoom", () => {
   it("is the viewer less a margin", () => {
-    expect(menuRoom(box(100, 50, 600, 400), SCREEN, 0)).toEqual(
+    expect(menuRoom(box(100, 50, 600, 400))).toEqual(
       box(100 + MENU_MARGIN, 50 + MENU_MARGIN, 600 - 2 * MENU_MARGIN, 400 - 2 * MENU_MARGIN),
     );
   });
 
-  it("is the part of the viewer on screen", () => {
-    const room = menuRoom(box(-50, -200, 2000, 2000), SCREEN, 0);
-    expect(room).toEqual({
-      left: MENU_MARGIN,
-      top: MENU_MARGIN,
-      right: SCREEN.width - MENU_MARGIN,
-      bottom: SCREEN.height - MENU_MARGIN,
-    });
-  });
-
   it("keeps clear of an open detail panel where the rest holds a menu", () => {
-    expect(menuRoom(box(0, 0, 1000, 600), SCREEN, 380).right).toBe(1000 - 380 - MENU_MARGIN);
+    expect(menuRoom(box(0, 0, 1000, 600), 620).right).toBe(620 - MENU_MARGIN);
   });
 
   it("takes the whole viewer where the panel leaves too little", () => {
-    expect(menuRoom(box(0, 0, 500, 600), SCREEN, 380).right).toBe(500 - MENU_MARGIN);
-    expect(menuRoom(box(0, 0, 375, 600), SCREEN, 380).right).toBe(375 - MENU_MARGIN);
+    expect(menuRoom(box(0, 0, 500, 600), 120).right).toBe(500 - MENU_MARGIN);
+    expect(menuRoom(box(0, 0, 375, 600), -5).right).toBe(375 - MENU_MARGIN);
   });
 });
 
 describe("menuPosition", () => {
-  const room = menuRoom(box(0, 0, 1000, 600), SCREEN, 0);
+  const room = menuRoom(box(0, 0, 1000, 600));
   const menu = { width: 300, height: 150 };
 
   it("opens on the side its placement names, aligned on its button", () => {
@@ -62,7 +65,7 @@ describe("menuPosition", () => {
   });
 
   it("is moved back inside the viewer, from a phone's first button", () => {
-    const phone = menuRoom(box(0, 0, 375, 600), { width: 375, height: 600 }, 0);
+    const phone = menuRoom(box(0, 0, 375, 600));
     const button = box(68, 15, 44, 44);
     expect(menuPosition(button, menu, phone, "down-end")).toEqual({
       left: MENU_MARGIN,
@@ -77,9 +80,19 @@ describe("menuPosition", () => {
     expect(menuPosition(high, menu, room, "up-start").top).toBe(48 + MENU_GAP);
   });
 
+  it("leaves a side bar's button in reach where the menu has no room beside it", () => {
+    const narrow = menuRoom(box(0, 0, 240, 400));
+    const button = box(15, 100, 28, 28);
+    const size = { width: 224, height: 150 };
+    expect(menuPosition(button, size, narrow, "side-end").top).toBe(128 + MENU_GAP);
+    expect(menuPosition(box(197, 100, 28, 28), size, narrow, "side-start").top).toBe(
+      128 + MENU_GAP,
+    );
+  });
+
   it("stays inside a small viewer at every toolbar position, from any button", () => {
     const viewer = box(40, 30, 340, 260);
-    const small = menuRoom(viewer, SCREEN, 0);
+    const small = menuRoom(viewer);
     const size = { width: 300, height: 200 };
     for (const position of Object.values(TOOLBAR_POSITION)) {
       for (let x = 40; x <= 340; x += 50) {

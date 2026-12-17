@@ -21,26 +21,35 @@ export interface MenuBox {
 }
 
 /**
- * The room a menu may take: the part of the viewer on screen, less a margin.
- * An open detail panel covers the viewer's right side, so the menu keeps clear
- * of it where the rest of the viewer holds a menu, and lies over the panel
- * where it does not.
+ * The part of `box` inside every one of `clips`: what the reader sees of it.
+ * Empty (its right not past its left, or its bottom not past its top) when
+ * they hide it whole.
  */
-export function menuRoom(
-  viewer: MenuBox,
-  screen: { width: number; height: number },
-  detailPanelWidth: number,
-): MenuBox {
-  const left = Math.max(viewer.left, 0) + MENU_MARGIN;
-  const top = Math.max(viewer.top, 0) + MENU_MARGIN;
-  const right = Math.min(viewer.right, screen.width) - MENU_MARGIN;
-  const bottom = Math.min(viewer.bottom, screen.height) - MENU_MARGIN;
-  const besidePanel = Math.min(right, viewer.right - detailPanelWidth - MENU_MARGIN);
+export function clippedBox(box: MenuBox, clips: readonly MenuBox[]): MenuBox {
+  return {
+    left: Math.max(box.left, ...clips.map((clip) => clip.left)),
+    top: Math.max(box.top, ...clips.map((clip) => clip.top)),
+    right: Math.min(box.right, ...clips.map((clip) => clip.right)),
+    bottom: Math.min(box.bottom, ...clips.map((clip) => clip.bottom)),
+  };
+}
+
+/**
+ * The room a menu may take: the part of the viewer in sight, less a margin. An
+ * open detail panel covers the viewer from `panelLeft` on, so the menu keeps
+ * clear of it where the rest of the viewer holds a menu, and lies over the
+ * panel where it does not.
+ */
+export function menuRoom(inSight: MenuBox, panelLeft = Infinity): MenuBox {
+  const left = inSight.left + MENU_MARGIN;
+  const top = inSight.top + MENU_MARGIN;
+  const right = inSight.right - MENU_MARGIN;
+  const besidePanel = Math.min(right, panelLeft - MENU_MARGIN);
   return {
     left,
     top,
     right: Math.max(left, besidePanel - left >= MENU_MIN_WIDTH ? besidePanel : right),
-    bottom: Math.max(top, bottom),
+    bottom: Math.max(top, inSight.bottom - MENU_MARGIN),
   };
 }
 
@@ -51,9 +60,11 @@ function held(start: number, size: number, min: number, max: number): number {
 
 /**
  * The menu's top left corner, for a menu no larger than `room`. It opens on the
- * side of its button that `placement` names; a menu under or over its button
- * takes the other side when only that one holds it. It is then moved back into
- * the room by as much as it would leave it.
+ * side of its button that `placement` names. A menu under or over its button
+ * takes the other side when only that one holds it, and one beside its button,
+ * in a room too narrow for it there, opens under or over it, so it leaves the
+ * button in reach. It is then moved back into the room by as much as it would
+ * leave it.
  */
 export function menuPosition(
   button: MenuBox,
@@ -90,11 +101,11 @@ export function menuPosition(
       break;
     case "side-end":
       left = button.right + MENU_GAP;
-      top = button.top;
+      top = left + menu.width <= room.right ? button.top : vertical("under");
       break;
     case "side-start":
       left = button.left - MENU_GAP - menu.width;
-      top = button.top;
+      top = left >= room.left ? button.top : vertical("under");
       break;
     default: {
       const _exhaustive: never = placement;

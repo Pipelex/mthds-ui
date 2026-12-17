@@ -51,7 +51,7 @@ export interface GraphToolbarProps {
   /** The direction the graph is drawn in now, which Automatic resolved to. */
   direction: GraphDirection;
   /**
-   * The direction the host opens each graph in. The menu offers it beside its
+   * The direction the graph on screen opened in, the host's. The menu offers it beside its
    * own three when it is none of them (bottom-up, right to left).
    */
   openingDirection: GraphDirectionChoice;

@@ -146,7 +146,7 @@ export const DirectionMenu: Story = {
     expect(rowsOf(menu)).toEqual({
       names: ["Automatic", "Top-down", "Left-right"],
       descriptions: [
-        "Top-down fits best here",
+        "Drawn now: Top-down",
         "The graph runs from top to bottom",
         "The graph runs from left to right",
       ],
@@ -339,6 +339,75 @@ function menusBesideThePanelStory(width: string): Story {
   };
 }
 
+/** A host's pane that scrolls, shorter than the viewer in it, with the host's own words around. */
+function ScrollingHost(props: GraphViewerProps) {
+  return (
+    <div>
+      <p>Host: above the pane</p>
+      <div data-testid="pane" style={{ width: 600, height: 260, overflow: "auto" }}>
+        <div style={{ height: 700, position: "relative" }}>
+          <GraphViewer {...props} />
+        </div>
+      </div>
+      <p style={{ height: 800 }}>Host: under the pane</p>
+    </div>
+  );
+}
+
+/**
+ * In a host's scrolling pane, an open menu keeps to what the pane shows of the
+ * viewer, follows its button as the pane scrolls or the host moves it, and
+ * closes when the button leaves sight.
+ */
+export const MenuInAScrollingPane: Story = {
+  render: (args) => <ScrollingHost {...args} />,
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const canvas = within(canvasElement);
+    const pane = canvas.getByTestId("pane");
+    const button = directionButton(canvasElement);
+    const menu = await openDirectionMenu(canvasElement);
+    expect(menu.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      pane.getBoundingClientRect().bottom,
+    );
+
+    // The host moves the viewer without resizing it.
+    const before = menu.getBoundingClientRect().left;
+    pane.style.marginLeft = "40px";
+    await waitFor(() => expect(menu.getBoundingClientRect().left).toBeCloseTo(before + 40, 0));
+
+    pane.scrollTop = 300;
+    await waitFor(() => expect(canvas.queryByRole("menu")).toBeNull());
+    expect(button).toHaveFocus();
+  },
+};
+
+/** The entry of the direction a graph opened in outlives the host choosing another for the next. */
+export const OpeningDirectionChangedByTheHost: Story = {
+  render: function Render(args) {
+    const [next, setNext] = React.useState<GraphViewerProps["initialDirection"]>("BT");
+    return (
+      <div style={{ height: "100vh", position: "relative" }}>
+        <button type="button" onClick={() => setNext("TB")}>
+          Host: open the next graph top-down
+        </button>
+        <GraphViewer {...args} initialDirection={next} />
+      </div>
+    );
+  },
+  args: { graph: { graphSpec: LIVE_CV_SCREENING } },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await pickDirection(canvasElement, "Left-right");
+    within(canvasElement)
+      .getByRole("button", { name: /^Host:/, hidden: true })
+      .click();
+    const menu = await openDirectionMenu(canvasElement);
+    expect(rowsOf(menu).names).toContain("Bottom-up");
+  },
+};
+
 export const MenusBesideThePanel = menusBesideThePanelStory("900px");
 export const MenusOverThePanel = menusBesideThePanelStory("520px");
 
@@ -451,7 +520,7 @@ const FRENCH: GraphToolbarLabelOverrides = {
     TB: "Le flux se lit de haut en bas",
     LR: "Le flux se lit de gauche à droite",
   },
-  directionAutomaticDrawn: (direction) => `Le sens le plus lisible ici : ${direction}`,
+  directionAutomaticDrawn: (direction) => `Sens actuel : ${direction}`,
   foldAll: "Replier tous les groupes",
   foldAllDone: "Replier tous les groupes",
   expandAll: "Afficher toutes les étapes",
@@ -510,7 +579,7 @@ export const ChosenButtonsInFrench: Story = {
     expect(rowsOf(canvas.getByRole("menu", { name: "Sens" }))).toEqual({
       names: ["Automatique", "De haut en bas", "De gauche à droite"],
       descriptions: [
-        expect.stringMatching(/^Le sens le plus lisible ici : De /),
+        expect.stringMatching(/^Sens actuel : De /),
         "Le flux se lit de haut en bas",
         "Le flux se lit de gauche à droite",
       ],

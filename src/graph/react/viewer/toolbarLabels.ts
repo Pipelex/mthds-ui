@@ -51,7 +51,7 @@ export interface GraphToolbarLabels {
   directionDescriptions: Record<GraphDirectionChoice, string>;
   /**
    * The description of Automatic while it is the choice, in place of its own,
-   * given the name of the direction it drew the graph in (from `directionNames`).
+   * given the name of the direction the graph is drawn in now (from `directionNames`).
    */
   directionAutomaticDrawn: (directionName: string) => string;
   /** Fold every group into one card or step. */
@@ -124,7 +124,7 @@ export const DEFAULT_TOOLBAR_LABELS: GraphToolbarLabels = {
     [GRAPH_DIRECTION.BT]: "The graph runs from bottom to top",
     [GRAPH_DIRECTION.RL]: "The graph runs from right to left",
   },
-  directionAutomaticDrawn: (directionName) => `${directionName} fits best here`,
+  directionAutomaticDrawn: (directionName) => `Drawn now: ${directionName}`,
   foldAll: "Fold all controllers",
   foldAllDone: "Fold all controllers (nothing to fold)",
   expandAll: "Expand all controllers",
