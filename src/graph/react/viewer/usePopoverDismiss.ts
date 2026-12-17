@@ -4,7 +4,7 @@ import React from "react";
 export type PopoverDismissReason = "outside" | "escape";
 
 /**
- * Close a toolbar popover (the validation dropdown, the style menu) on a press
+ * Close a toolbar popover (the validation dropdown, a menu) on a press
  * outside its wrapper or on Escape, while it is open. The listeners live on the
  * document only while `open` is true. `onDismiss` may change between renders
  * without re-registering them.

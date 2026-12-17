@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **The Direction button opens a menu (Breaking)**: Automatic, Top-down and Left-right by name, the current one checked and Automatic saying which way it drew the graph, in place of a button whose every click moved to the next. A graph the host opens bottom-up or right to left has an entry of its own. In `toolbarLabels`, `direction(current, next)` is removed, and `directionMenu`, `directionButton(directionName)`, `directionDescriptions` and `directionAutomaticDrawn(directionName)` are added. `nextDirectionChoice` is no longer exported.
+- **The style menu's stylesheet and classes are the toolbar menu's (Breaking)**: the direction menu shares them, so `./graph/react/viewer/StyleMenu.css` is now `./graph/react/viewer/ToolbarMenu.css`, and the classes `graph-style-menu…` and `graph-toolbar-style` are now `graph-toolbar-menu…` and `graph-toolbar-menu-anchor`. Opening one menu closes the other.
+
+### Fixed
+
+- **The style menu stays inside the viewer**: on a phone, and in a narrow drawing with a step's panel open, it ran past the viewer's left edge and its style names were cut off. Both menus now open inside the viewer at every width and toolbar position, over the detail panel where there is no room beside it, so a host needs no CSS of its own for them. An open menu follows its button when the host scrolls or moves the viewer, and closes when the button leaves sight. See [docs/graph-toolbar.md](docs/graph-toolbar.md#the-menus).
+
 ## [v0.75.0] - 2026-12-17
 
 ### Added

@@ -33,7 +33,7 @@ const [style, setStyle] = useState<GraphStyleId>(loadSavedStyle() ?? "simple");
 
 ## The toolbar menu
 
-The menu's button shows the active style's icon. It opens a list of `menuitemradio` rows, one per offered style, each with the style's icon, name and description, and a check on the active one. Arrow keys, Home and End move between rows, Enter or Space chooses, and Tab or Escape closes it, Escape returning focus to the button. A press anywhere outside it closes it, including a press on the graph's canvas. It opens away from the toolbar's anchor, the way the validation dropdown does, in both the horizontal and the vertical toolbar (see [toolbar-position.md](toolbar-position.md)).
+The menu's button shows the active style's icon. It opens a list of `menuitemradio` rows, one per offered style, each with the style's icon, name and description, and a check on the active one. Its keyboard, its place inside the viewer and how it closes are those of every toolbar menu ([graph-toolbar.md](graph-toolbar.md#the-menus)).
 
 A style declares what it supports, and the toolbar hides the controls it does not: the simple style has no controller groups, so the button that shows and hides them is not drawn while it is active. Folding and unfolding all controllers stays.
 

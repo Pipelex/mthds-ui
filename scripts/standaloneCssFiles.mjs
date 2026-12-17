@@ -28,7 +28,7 @@ export const STANDALONE_CSS_FILES = [
   "src/graph/react/graph-core.css",
   "src/graph/react/detail/DetailPanel.css",
   "src/graph/react/viewer/GraphToolbar.css",
-  "src/graph/react/viewer/StyleMenu.css",
+  "src/graph/react/viewer/ToolbarMenu.css",
   // The standalone page can be told to draw the simple style through its
   // config embed (`graphStyle`), so its node sheet and its detail panel's sheet
   // ship with the viewer.

@@ -15,7 +15,7 @@ sb.mock("../src/graph/react/detail/StuffResultPanel.tsx", { spy: true });
 import "../src/graph/react/graph-core.css";
 import "../src/graph/react/detail/DetailPanel.css";
 import "../src/graph/react/viewer/GraphToolbar.css";
-import "../src/graph/react/viewer/StyleMenu.css";
+import "../src/graph/react/viewer/ToolbarMenu.css";
 import "../src/graph/react/styles/simple/SimpleStyle.css";
 import "../src/graph/react/styles/simple/SimpleDetailPanel.css";
 // The run timeline's stylesheet, which only the `./timeline/react` entry imports.

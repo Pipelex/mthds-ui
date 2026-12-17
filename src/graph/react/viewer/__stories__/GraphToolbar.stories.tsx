@@ -7,6 +7,7 @@ import {
   GRAPH_STYLE,
   NODE_TYPE_SIMPLE_BAND,
   TOOLBAR_BUTTON,
+  TOOLBAR_POSITION,
   type ToolbarButton,
 } from "@graph/types";
 import type { SaveFile, SaveFiles } from "@pipelex/mthds-form";
@@ -14,18 +15,32 @@ import { GraphViewer, type GraphViewerHandle, type GraphViewerProps } from "../G
 import type { GraphToolbarLabelOverrides } from "../toolbarLabels";
 import { makeWideParallel } from "./extremeGraphSpecs";
 import { STATIC_NDA_REDLINE } from "./staticGraphSpec";
-import { waitForGraphRender } from "./storyTestUtils";
+import { expectMenuInsideViewer, waitForGraphRender } from "./storyTestUtils";
 import { LIVE_CV_SCREENING } from "./pipelines/specs/_generated/live/pipeline_09";
+
+const PHONE = "phone375";
+const PHONE_GLOBALS = { viewport: { value: PHONE, isRotated: false } };
 
 /**
  * The toolbar a host uses as its own: the buttons it chooses, its labels in
- * the host's language, the Automatic direction, the stage bands, Download as
+ * the host's language, the direction menu, the stage bands, Download as
  * image and Full screen, and the handle a host acts through from outside it.
  * See docs/graph-toolbar.md.
  */
 const meta: Meta<typeof GraphViewer> = {
   title: "Misc/Toolbar",
   component: GraphViewer,
+  parameters: {
+    viewport: {
+      options: {
+        [PHONE]: {
+          name: "Phone 375×812",
+          styles: { width: "375px", height: "812px" },
+          type: "mobile",
+        },
+      },
+    },
+  },
 };
 
 export default meta;
@@ -50,6 +65,33 @@ function directionButton(canvasElement: HTMLElement): HTMLButtonElement {
   return within(canvasElement).getByRole("button", { name: /^Direction:/ });
 }
 
+/** Open the direction menu. */
+async function openDirectionMenu(canvasElement: HTMLElement): Promise<HTMLElement> {
+  await userEvent.click(directionButton(canvasElement));
+  return within(canvasElement).findByRole("menu", { name: "Direction" });
+}
+
+/** Pick a direction by its name in the menu, which closes with the pick. */
+async function pickDirection(canvasElement: HTMLElement, name: string) {
+  const menu = await openDirectionMenu(canvasElement);
+  await userEvent.click(within(menu).getByRole("menuitemradio", { name: new RegExp(`^${name}`) }));
+  expect(within(canvasElement).queryByRole("menu")).toBeNull();
+}
+
+/** The name and description of each row of a menu, in order, and the checked rows' names. */
+function rowsOf(menu: HTMLElement) {
+  const rows = within(menu).getAllByRole("menuitemradio");
+  const text = (row: HTMLElement, part: string) =>
+    row.querySelector(`.graph-toolbar-menu-${part}`)!.textContent;
+  return {
+    names: rows.map((row) => text(row, "name")),
+    descriptions: rows.map((row) => text(row, "description")),
+    checked: rows
+      .filter((row) => row.getAttribute("aria-checked") === "true")
+      .map((row) => text(row, "name")),
+  };
+}
+
 /** Wait until the graph is drawn in `direction`, as the Direction button reports it. */
 async function drawnIn(canvasElement: HTMLElement, direction: string) {
   await waitFor(
@@ -72,7 +114,7 @@ export const AutomaticInAWideCanvas: Story = {
     await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
     expect(directionButton(canvasElement).dataset.direction).toBe("auto");
     expect(directionButton(canvasElement)).toHaveAccessibleName(
-      "Direction: Automatic — switch to Top-down",
+      "Direction: Automatic — choose which way the graph runs",
     );
   },
 };
@@ -89,34 +131,313 @@ export const AutomaticInANarrowCanvas: Story = {
 };
 
 /**
- * The Direction button's three states, Automatic, Top-down and Left-right,
- * each click moving to the next and redrawing the graph that way; Automatic
- * picked again decides again.
+ * The direction menu: Automatic, Top-down and Left-right by name, the current
+ * one checked, Automatic saying which way it drew the graph. A pick closes the
+ * menu and redraws the graph that way; Automatic picked again decides again.
  */
-export const DirectionCycle: Story = {
+export const DirectionMenu: Story = {
   decorators: [sized("1200px", "420px")],
   args: { graph: { graphSpec: WIDE_PARALLEL }, showThemeToggle: false },
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
 
-    await userEvent.click(directionButton(canvasElement));
+    const menu = await openDirectionMenu(canvasElement);
+    expect(rowsOf(menu)).toEqual({
+      names: ["Automatic", "Top-down", "Left-right"],
+      descriptions: [
+        "Drawn now: Top-down",
+        "The graph runs from top to bottom",
+        "The graph runs from left to right",
+      ],
+      checked: ["Automatic"],
+    });
+    await userEvent.keyboard("{Escape}");
+
+    await pickDirection(canvasElement, "Top-down");
     expect(directionButton(canvasElement)).toHaveAccessibleName(
-      "Direction: Top-down — switch to Left-right",
+      "Direction: Top-down — choose which way the graph runs",
     );
+    expect(directionButton(canvasElement)).toHaveFocus();
     await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
 
-    await userEvent.click(directionButton(canvasElement));
-    expect(directionButton(canvasElement)).toHaveAccessibleName(
-      "Direction: Left-right — switch to Automatic",
-    );
+    await pickDirection(canvasElement, "Left-right");
     await drawnIn(canvasElement, GRAPH_DIRECTION.LR);
+    expect(rowsOf(await openDirectionMenu(canvasElement)).checked).toEqual(["Left-right"]);
+    await userEvent.keyboard("{Escape}");
 
-    await userEvent.click(directionButton(canvasElement));
+    await pickDirection(canvasElement, "Automatic");
     expect(directionButton(canvasElement).dataset.direction).toBe("auto");
     await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
+    // Left open, to look at.
+    await openDirectionMenu(canvasElement);
   },
 };
+
+/** The direction menu by the keyboard alone, as the style menu is used. */
+export const DirectionMenuByKeyboard: Story = {
+  decorators: [sized("1200px", "420px")],
+  args: { graph: { graphSpec: WIDE_PARALLEL }, showThemeToggle: false },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
+    const canvas = within(canvasElement);
+    const button = directionButton(canvasElement);
+    button.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const items = within(canvas.getByRole("menu")).getAllByRole("menuitemradio");
+    await waitFor(() => expect(items[0]).toHaveFocus());
+    await userEvent.keyboard("{ArrowUp}");
+    expect(items[2]).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(canvas.queryByRole("menu")).toBeNull();
+    expect(button).toHaveFocus();
+    expect(button.dataset.direction).toBe("auto");
+
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(canvas.getAllByRole("menuitemradio")[0]).toHaveFocus());
+    await userEvent.keyboard("{End}{Enter}");
+    expect(canvas.queryByRole("menu")).toBeNull();
+    await drawnIn(canvasElement, GRAPH_DIRECTION.LR);
+  },
+};
+
+/** Opening one menu closes the other, pressed or opened by a script or a screen reader. */
+export const OneMenuAtATime: Story = {
+  decorators: [FULL],
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const canvas = within(canvasElement);
+    const styleButton = canvas.getByRole("button", { name: /^Graph style:/ });
+    await userEvent.click(styleButton);
+    expect(canvas.getByRole("menu")).toHaveAccessibleName("Graph style");
+    await userEvent.click(directionButton(canvasElement));
+    expect(canvas.getByRole("menu")).toHaveAccessibleName("Direction");
+    // A click with no pointer press before it, which no outside press announces.
+    styleButton.click();
+    await waitFor(() => expect(canvas.getByRole("menu")).toHaveAccessibleName("Graph style"));
+    directionButton(canvasElement).click();
+    await waitFor(() => expect(canvas.getByRole("menu")).toHaveAccessibleName("Direction"));
+  },
+};
+
+/**
+ * A host that opens its graphs bottom-up: the menu has an entry for it,
+ * checked, and keeps it after a pick so the reader can come back.
+ */
+export const HostDirectionOutsideTheThree: Story = {
+  decorators: [FULL],
+  args: {
+    graph: { graphSpec: LIVE_CV_SCREENING },
+    initialDirection: GRAPH_DIRECTION.BT,
+    showThemeToggle: false,
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const names = ["Automatic", "Top-down", "Left-right", "Bottom-up"];
+    const menu = await openDirectionMenu(canvasElement);
+    expect(rowsOf(menu)).toMatchObject({ names, checked: ["Bottom-up"] });
+    await userEvent.keyboard("{Escape}");
+    await pickDirection(canvasElement, "Left-right");
+    await drawnIn(canvasElement, GRAPH_DIRECTION.LR);
+    expect(rowsOf(await openDirectionMenu(canvasElement))).toMatchObject({
+      names,
+      checked: ["Left-right"],
+    });
+    await userEvent.keyboard("{Escape}");
+    await pickDirection(canvasElement, "Bottom-up");
+    await drawnIn(canvasElement, GRAPH_DIRECTION.BT);
+  },
+};
+
+// ─── The menus in a small viewer ────────────────────────────────────────
+
+const BOTH_MENUS = [/^Graph style:/, /^Direction:/] as const;
+
+/** Open each menu of a viewer in turn and hold that it lies inside the viewer. */
+async function expectMenusInside(viewer: HTMLElement): Promise<void> {
+  const canvas = within(viewer);
+  for (const name of BOTH_MENUS) {
+    await userEvent.click(canvas.getByRole("button", { name }));
+    expectMenuInsideViewer(canvas.getByRole("menu"));
+    await userEvent.keyboard("{Escape}");
+    expect(canvas.queryByRole("menu")).toBeNull();
+  }
+}
+
+/** One menu open in the toolbar of a phone, which wraps it into rows. */
+function phoneMenuStory(name: RegExp): Story {
+  return {
+    globals: PHONE_GLOBALS,
+    decorators: [FULL],
+    parameters: { layout: "fullscreen" },
+    args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+    play: async ({ canvasElement }) => {
+      await waitForGraphRender(canvasElement);
+      expect(window.innerWidth).toBe(375);
+      const canvas = within(canvasElement);
+      await userEvent.click(canvas.getByRole("button", { name }));
+      expectMenuInsideViewer(canvas.getByRole("menu"));
+    },
+  };
+}
+
+export const PhoneStyleMenu = phoneMenuStory(/^Graph style:/);
+export const PhoneDirectionMenu = phoneMenuStory(/^Direction:/);
+
+/** Both menus, at every place a host may put the toolbar, in a viewer a phone wide. */
+export const MenusAtEveryPosition: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+      {Object.values(TOOLBAR_POSITION).map((position) => (
+        <div
+          key={position}
+          style={{
+            width: 340,
+            height: 420,
+            position: "relative",
+            overflow: "hidden",
+            border: "1px dashed #888",
+          }}
+        >
+          <GraphViewer {...args} toolbarPosition={position} />
+        </div>
+      ))}
+    </div>
+  ),
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+  play: async ({ canvasElement }) => {
+    const viewers = Array.from(
+      canvasElement.querySelectorAll<HTMLElement>(".react-flow-container"),
+    );
+    expect(viewers).toHaveLength(Object.values(TOOLBAR_POSITION).length);
+    for (const viewer of viewers) {
+      await waitForGraphRender(viewer);
+      viewer.scrollIntoView({ block: "center" });
+      await expectMenusInside(viewer);
+    }
+  },
+};
+
+/**
+ * A drawing with a step's panel open: the menus keep clear of the panel where
+ * the rest of the drawing holds them, and lie over it where it does not.
+ */
+function menusBesideThePanelStory(width: string): Story {
+  return {
+    decorators: [sized(width, "600px")],
+    args: {
+      graph: { graphSpec: LIVE_CV_SCREENING },
+      graphStyle: GRAPH_STYLE.SIMPLE,
+      styleMenu: true,
+    },
+    play: async ({ canvasElement }) => {
+      await waitForGraphRender(canvasElement);
+      canvasElement.querySelector<HTMLElement>(".react-flow__node-simpleStep")!.click();
+      const viewer = canvasElement.querySelector<HTMLElement>(".react-flow-container")!;
+      await waitFor(() =>
+        expect(viewer.querySelector(".detail-panel:not(.detail-panel--closed)")).not.toBeNull(),
+      );
+      await expectMenusInside(viewer);
+      await userEvent.click(directionButton(canvasElement));
+    },
+  };
+}
+
+/** A host's pane that scrolls, shorter than the viewer in it, with the host's own words around. */
+function ScrollingHost(props: GraphViewerProps) {
+  return (
+    <div>
+      <p>Host: above the pane</p>
+      <div data-testid="pane" style={{ width: 600, height: 260, overflow: "auto" }}>
+        <div style={{ height: 700, position: "relative" }}>
+          <GraphViewer {...props} />
+        </div>
+      </div>
+      <p style={{ height: 800 }}>Host: under the pane</p>
+    </div>
+  );
+}
+
+/**
+ * In a host's scrolling pane, an open menu follows its button as the pane
+ * scrolls or the host moves it, and closes when the button leaves sight.
+ */
+export const MenuInAScrollingPane: Story = {
+  render: (args) => <ScrollingHost {...args} />,
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const canvas = within(canvasElement);
+    const pane = canvas.getByTestId("pane");
+    const button = directionButton(canvasElement);
+    const menu = await openDirectionMenu(canvasElement);
+    // The host moves the viewer without resizing it.
+    const before = menu.getBoundingClientRect().left;
+    pane.style.marginLeft = "40px";
+    await waitFor(() => expect(menu.getBoundingClientRect().left).toBeCloseTo(before + 40, 0));
+
+    const top = menu.getBoundingClientRect().top;
+    pane.scrollTop = 10;
+    await waitFor(() => expect(menu.getBoundingClientRect().top).toBeCloseTo(top - 10, 0));
+
+    pane.scrollTop = 300;
+    await waitFor(() => expect(canvas.queryByRole("menu")).toBeNull());
+    expect(button).toHaveFocus();
+  },
+};
+
+/** A drawing too short for the whole menu: it scrolls beside its button, which stays in reach. */
+export const MenuInAShortDrawing: Story = {
+  decorators: [sized("600px", "160px")],
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const menu = await openDirectionMenu(canvasElement);
+    const button = directionButton(canvasElement);
+    expect(menu.getBoundingClientRect().top).toBeGreaterThan(button.getBoundingClientRect().bottom);
+    expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+    await userEvent.keyboard("{End}");
+    const last = document.activeElement!;
+    expect(last).toHaveTextContent("Left-right");
+    await waitFor(() =>
+      expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        menu.getBoundingClientRect().bottom,
+      ),
+    );
+    button.click();
+    await waitFor(() => expect(within(canvasElement).queryByRole("menu")).toBeNull());
+  },
+};
+
+/** The entry of the direction a graph opened in outlives the host choosing another for the next. */
+export const OpeningDirectionChangedByTheHost: Story = {
+  render: function Render(args) {
+    const [next, setNext] = React.useState<GraphViewerProps["initialDirection"]>("BT");
+    return (
+      <div style={{ height: "100vh", position: "relative" }}>
+        <button type="button" onClick={() => setNext("TB")}>
+          Host: open the next graph top-down
+        </button>
+        <GraphViewer {...args} initialDirection={next} />
+      </div>
+    );
+  },
+  args: { graph: { graphSpec: LIVE_CV_SCREENING } },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    await pickDirection(canvasElement, "Left-right");
+    within(canvasElement)
+      .getByRole("button", { name: /^Host:/, hidden: true })
+      .click();
+    const menu = await openDirectionMenu(canvasElement);
+    expect(rowsOf(menu).names).toContain("Bottom-up");
+  },
+};
+
+export const MenusBesideThePanel = menusBesideThePanelStory("900px");
+export const MenusOverThePanel = menusBesideThePanelStory("520px");
 
 /**
  * A Direction pick made while Automatic is still laying the first draw out
@@ -129,7 +450,7 @@ export const PickDuringFirstLayout: Story = {
   play: async ({ canvasElement }) => {
     // Automatic would draw this canvas left to right; the reader picks Top-down at once.
     await waitFor(() => expect(directionButton(canvasElement)).toBeInTheDocument());
-    await userEvent.click(directionButton(canvasElement));
+    await pickDirection(canvasElement, "Top-down");
     expect(directionButton(canvasElement).dataset.direction).toBe(GRAPH_DIRECTION.TB);
     await waitForGraphRender(canvasElement);
     await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
@@ -219,8 +540,15 @@ const FRENCH: GraphToolbarLabelOverrides = {
   },
   showStageBands: "Afficher les bandes d’étapes",
   hideStageBands: "Masquer les bandes d’étapes",
-  direction: (current, next) => `Sens : ${current} — passer à ${next}`,
+  directionMenu: "Sens",
+  directionButton: (direction) => `Sens : ${direction}`,
   directionNames: { auto: "Automatique", TB: "De haut en bas", LR: "De gauche à droite" },
+  directionDescriptions: {
+    auto: "Le sens qui dessine le flux en plus grand",
+    TB: "Le flux se lit de haut en bas",
+    LR: "Le flux se lit de gauche à droite",
+  },
+  directionAutomaticDrawn: (direction) => `Sens actuel : ${direction}`,
   foldAll: "Replier tous les groupes",
   foldAllDone: "Replier tous les groupes",
   expandAll: "Afficher toutes les étapes",
@@ -257,7 +585,7 @@ export const ChosenButtonsInFrench: Story = {
       expect.arrayContaining([
         "Vue : Simple",
         "Masquer les bandes d’étapes",
-        expect.stringMatching(/^Sens : Automatique — passer à De haut en bas$/),
+        "Sens : Automatique",
         "Télécharger en image",
         "Dézoomer",
         "Zoomer",
@@ -273,6 +601,18 @@ export const ChosenButtonsInFrench: Story = {
     const menu = canvas.getByRole("menu", { name: "Vue" });
     expect(within(menu).getByText("Détaillée")).toBeInTheDocument();
     expect(within(menu).getByText("Les étapes de la méthode en mots simples")).toBeInTheDocument();
+
+    // And so does the direction menu.
+    await userEvent.click(canvas.getByRole("button", { name: "Sens : Automatique" }));
+    expect(rowsOf(canvas.getByRole("menu", { name: "Sens" }))).toEqual({
+      names: ["Automatique", "De haut en bas", "De gauche à droite"],
+      descriptions: [
+        expect.stringMatching(/^Sens actuel : De /),
+        "Le flux se lit de haut en bas",
+        "Le flux se lit de gauche à droite",
+      ],
+      checked: ["Automatique"],
+    });
   },
 };
 

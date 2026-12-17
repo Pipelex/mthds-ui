@@ -65,7 +65,7 @@ export default defineConfig({
     /graph-core\.css$/,
     /detail\/DetailPanel\.css$/,
     /viewer\/GraphToolbar\.css$/,
-    /viewer\/StyleMenu\.css$/,
+    /viewer\/ToolbarMenu\.css$/,
     /styles\/simple\/SimpleStyle\.css$/,
     /styles\/simple\/SimpleDetailPanel\.css$/,
     /RunPanel\.css$/,
@@ -89,7 +89,7 @@ export default defineConfig({
     cpSync("src/graph/react/detail/DetailPanel.css", "dist/graph/react/detail/DetailPanel.css");
     mkdirSync("dist/graph/react/viewer", { recursive: true });
     cpSync("src/graph/react/viewer/GraphToolbar.css", "dist/graph/react/viewer/GraphToolbar.css");
-    cpSync("src/graph/react/viewer/StyleMenu.css", "dist/graph/react/viewer/StyleMenu.css");
+    cpSync("src/graph/react/viewer/ToolbarMenu.css", "dist/graph/react/viewer/ToolbarMenu.css");
     mkdirSync("dist/graph/react/styles/simple", { recursive: true });
     cpSync(
       "src/graph/react/styles/simple/SimpleStyle.css",
