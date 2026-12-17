@@ -11,13 +11,13 @@ The buttons come in groups, always in this order, with a separator between two g
 3. **How the graph is drawn**: the controller frames (`controllers`) in a style that has them, the **stage bands** (`stageBands`) in a style that draws them, and the **Direction** (`direction`), a menu.
 4. **The folds**: fold every group (`foldAll`), open every group (`expandAll`) and go back to the suggested folds (`resetFolds`); the one that would change nothing is greyed out.
 5. **Download as image** (`download`).
-6. **Zoom out** (`zoomOut`), **Zoom in** (`zoomIn`) and **Fit view** (`fit`).
-7. **Full screen** (`fullScreen`).
+6. **Zoom out** (`zoomOut`), **Zoom in** (`zoomIn`) and **Fit view** (`fit`), whose icon is the chart in a frame: four corner brackets around a small box.
+7. **Full screen** (`fullScreen`), two arrows pulling opposite corners apart, and a cross while the viewer is full screen.
 8. **The theme** (`theme`), unless `showThemeToggle` is `false`.
 
 ## Choosing the buttons
 
-`toolbarButtons` lists the buttons the host lets show, by the names above (the `TOOLBAR_BUTTON` constant, the `ToolbarButton` type). Every button shows by default (`TOOLBAR_BUTTONS`). A listed button still shows only where it applies: the stage bands in a style that draws them, the style menu when the host offers one, the validation widget when the host sets its state, the fold buttons when the graph has groups. The host cannot reorder the buttons or add its own, and a toolbar with no button left draws nothing, so every fit then uses the plain padding. The prop is reactive.
+`toolbarButtons` lists the buttons the host lets show, by the names above (the `TOOLBAR_BUTTON` constant, the `ToolbarButton` type). Every button shows by default (`TOOLBAR_BUTTONS`). A listed button still shows only where it applies: the stage bands in a style that draws them and once the graph has some, the style menu when the host offers one, the validation widget when the host sets its state, the fold buttons when the graph has groups. The host cannot reorder the buttons or add its own, and a toolbar with no button left draws nothing, so every fit then uses the plain padding. The prop is reactive.
 
 ```tsx
 import { GraphViewer } from "@pipelex/mthds-ui/graph/react";
@@ -86,7 +86,7 @@ A menu stays inside the viewer wherever its button is, on a phone and at every t
 
 ## Stage bands
 
-In a style that draws stage bands (the simple style), the stage bands button shows or hides the bands that group the steps by stage. Its label says what a click does, "Hide the stage bands" while they show and "Show the stage bands" while they are hidden, and it is a toggle (`aria-pressed`). Hiding them draws nothing again: the bands are drawn after the layout. A style that draws no bands, such as the detailed style, has no such button.
+In a style that draws stage bands (the simple style), the stage bands button shows or hides the bands that group the steps by stage. Its label says what a click does, "Hide the stage bands" while they show and "Show the stage bands" while they are hidden, and it is a toggle (`aria-pressed`). Hiding them draws nothing again: the bands are drawn after the layout. A style that draws no bands, such as the detailed style, has no such button, and neither has a graph whose drawing has no band, where it would do nothing: a method all in one stage, one whose first steps are already in its last stage, or one folded into a single card. The button shows once a drawing of the graph has bands, so it can appear when the reader opens a group, and then stays for that graph whatever the reader folds, whichever direction they pick, and while the bands are hidden; a style without bands hides it, and it is back with the style that draws them. A new graph starts over, and one opened while the bands are hidden still has its button when it has bands to show. The answer is read from the bands the drawing holds (`stageBands` in `src/graph/styles/simple/stageBands.ts`), which are there even while they are hidden.
 
 ## Download as image
 
@@ -96,7 +96,51 @@ The host names the file with `imageFileName`, `.png` added when it lacks it; the
 
 ## Full screen
 
-Full screen shows the same drawing over the whole screen, with its folds, its selection and its open detail panel kept, fitted to its new size; leaving it fits the drawing again. It uses the browser's Fullscreen API on the viewer's container, and where that is missing or refused, as on an iPhone, which lets only a video go full screen, or in a frame without `allowfullscreen`, the container lies over the page instead, fixed to the window. That overlay is put in the browser's top layer through the Popover API where the browser has it, so a host's CSS `transform`, clipping or stacking cannot hold it inside the host's box; it is the same element either way, so the drawing keeps its state. The button turns into **Close full screen**, a cross, which takes the focus as the full screen opens, and Escape leaves it either way; in the overlay, an Escape that closes something above the drawing first (the style menu, the validation panel, the detail panel, a dialog) closes only that. The container carries `react-flow-container--full-screen` while it is full screen, and `react-flow-container--overlay` as the overlay. A still drawing, an error state, or a host that hides the toolbar or takes the full-screen button out of `toolbarButtons` leaves the full screen, so a reader on a touch screen is never left without a way out.
+Full screen shows the same drawing over the whole screen, with its folds, its selection and its open detail panel kept, fitted to its new size; leaving it fits the drawing again. It uses the browser's Fullscreen API on the viewer's container, and where that is missing or refused, as on an iPhone, which lets only a video go full screen, or in a frame without `allowfullscreen`, the container lies over the page instead, fixed to the window. That overlay is put in the browser's top layer through the Popover API where the browser has it, so a host's CSS `transform`, clipping or stacking cannot hold it inside the host's box; it is the same element either way, so the drawing keeps its state. The button turns into **Close full screen**, a cross, which takes the focus as the full screen opens, and Escape leaves it either way, once nothing above it wants the key ([Escape in full screen](#escape-in-full-screen)). The container carries `react-flow-container--full-screen` while it is full screen, and `react-flow-container--overlay` as the overlay. A still drawing, an error state, or a host that hides the toolbar or takes the full-screen button out of `toolbarButtons` leaves the full screen, so a reader on a touch screen is never left without a way out.
+
+### The host's own layers in full screen
+
+While the viewer is full screen, everything outside it is behind it, so a host's panel, toast or choice list drawn elsewhere on the page is out of sight. `onFullScreenChange` hands the host the element to draw them in: it is called with the element (`.graph-full-screen-box`) once the viewer is full screen, and with `null` when it leaves the full screen or unmounts. It works the same in the browser's own full screen and in the overlay, and a React state setter is enough:
+
+```tsx
+const [box, setBox] = React.useState<HTMLElement | null>(null);
+const panel = step ? <StepPanel step={step} onClose={() => setStep(null)} /> : null;
+return (
+  <>
+    <GraphViewer
+      graph={graph}
+      hideDetailPanel
+      onNodeSelect={setStep}
+      onPaneClick={() => setStep(null)}
+      onFullScreenChange={setBox}
+    />
+    {box ? createPortal(panel, box) : panel}
+  </>
+);
+```
+
+- **Where a layer lands.** The element covers the whole viewer and lies over everything the viewer draws except an open toolbar menu, which is in the browser's top layer where it has the Popover API. The host places its layers in it with its own CSS: `position: absolute` is relative to the viewer, `position: fixed` to the window. A layer that covers the toolbar covers the close button with it, so keep a panel clear of the toolbar, which wraps onto more rows on a phone, or move the bar with `toolbarPosition` meanwhile. The viewer does not move its toolbar or its fit aside for a host's layer.
+- **What a layer hears.** It takes presses, the focus and the wheel like any other element, and the chart hears none of them, since the element is outside the flow. Where the host draws nothing, a press goes through to the chart. A wrapper that fills the element takes every press, so give such a wrapper `pointer-events: none` and its content `auto`.
+- **What the move costs.** React mounts the panel again when it moves between the page and the element, so what it holds, such as typed text or a scroll position, is lost unless the host keeps it above the panel. A video or a document in a layer may go full screen itself: the viewer stays full screen beneath it.
+- **What changes for the chart.** Nothing: it is the same drawing, not mounted again, with its folds, its selection and its zoom controls.
+- **Overlays that take a container**, such as Radix's portals and what is built on them, or a toaster, take this element as theirs while it is there. The viewer's palette is declared on its container, so a host whose own tokens share a name with it (`--surface-panel`, `--text-primary`, `--positive`) reads the viewer's value inside, as it does in `renderDetailExtra`.
+
+### Escape in full screen
+
+Escape closes the topmost layer first: an open toolbar menu or the validation panel, then the detail panel, then the full screen. A host's layer takes part by **taking the key**: whatever closes on Escape calls `event.preventDefault()`, and the viewer, which listens last, on the window, then leaves its full screen alone. Radix's overlays already do this. A host's own panel listens on `document` and leaves a key that something above it took:
+
+```tsx
+const onKeyDown = (event: KeyboardEvent) => {
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+  event.preventDefault();
+  closePanel();
+};
+document.addEventListener("keydown", onKeyDown);
+```
+
+A layer the host opens over the viewer's own detail panel or over its own panel listens in the capture phase, as Radix does, so it hears the key before the panel beneath. A key pressed inside a dialog (`<dialog>`, `role="dialog"` or `role="alertdialog"`) that does not hold the viewer is left to that dialog. A layer that does not take the key stays open while Escape leaves the full screen.
+
+In its own full screen a browser keeps Escape for itself unless the page asks for it, so the viewer asks: with the Keyboard Lock API in Chromium, and with the `keyboardLock` option of `requestFullscreen` in the browsers that have it. The browser then tells the reader to press and hold Escape to leave, and one press still does when nothing is open above. In a browser that gives neither, the first Escape leaves the full screen whatever is open, and the host's layer, cleared from the element, is back in the host's page.
 
 ## The host's handle
 
@@ -121,4 +165,4 @@ return <GraphViewer graph={graph} ref={viewer} />;
 
 ## The stories
 
-`Misc/Toolbar` (`src/graph/react/viewer/__stories__/GraphToolbar.stories.tsx`) shows each state and checks it: Automatic in a wide canvas and in a narrow one, the direction menu by pointer and by keyboard, a host's own direction, one outside the menu's three included, one menu open at a time, each menu on a phone, both at every toolbar position, beside an open detail panel and in a host's scrolling pane, a host's direction changed while a graph is on screen, the stage bands' toggle and its absence in the detailed style, a host's chosen buttons in French and a toolbar with none, Download as image handed to `saveFiles`, the full-screen overlay with Escape and the close button, and fold all, show all and fit called through the handle.
+`Misc/Toolbar` (`src/graph/react/viewer/__stories__/GraphToolbar.stories.tsx`) shows each state and checks it: Automatic in a wide canvas and in a narrow one, the direction menu by pointer and by keyboard, a host's own direction, one outside the menu's three included, one menu open at a time, each menu on a phone, both at every toolbar position, beside an open detail panel and in a host's scrolling pane, a host's direction changed while a graph is on screen, the stage bands' toggle and its absence in the detailed style and on a graph without bands, a button that comes with the first bands a group's opening brings, a host's chosen buttons in French and a toolbar with none, Download as image handed to `saveFiles`, the full-screen overlay with Escape and the close button, and fold all, show all and fit called through the handle. `Misc/Host panel` (`HostPanel.stories.tsx`) shows a host's own panel of the picked step: with the viewer's off, followed into the overlay and into the browser's full screen, at the foot of the screen on a phone, and cleared when the host takes the viewer away. `ByHand` opens with nothing played, to try the browser's real full screen, which a script's click may not open.
