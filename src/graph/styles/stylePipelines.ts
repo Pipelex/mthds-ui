@@ -11,6 +11,7 @@ import { applyControllers } from "@graph/graphControllers";
 import type { ControllerRect } from "@graph/graphControllers";
 import { applySimpleFrames, projectSimpleGraph, simpleDefaultFolds } from "./simpleStyle";
 import type { SimpleValueFlow } from "./simpleStyle";
+import { hasStageBands } from "./simple/stageBands";
 import { shortenSimpleFlow } from "./flowLength";
 import type { PlannedFlow } from "./flowLength";
 
@@ -76,6 +77,11 @@ export interface GraphStylePipeline {
    * items one after the other along the flow. Null when nothing needs to change.
    */
   shorten?(graphspec: GraphSpec, maxLength: number): PlannedFlow | null;
+  /**
+   * For a style that draws stage bands (`stageBandToggle`): whether this method
+   * has any to show or hide, whatever its folds.
+   */
+  hasStageBands?(graphspec: GraphSpec): boolean;
   project(args: StyleProjectionArgs): StyleProjection;
   frame(args: StyleFrameArgs): { nodes: GraphNode[]; edges: GraphEdge[] };
 }
@@ -102,6 +108,7 @@ export const GRAPH_STYLE_PIPELINES: Record<GraphStyleId, GraphStylePipeline> = {
   [GRAPH_STYLE.SIMPLE]: {
     defaultFolds: simpleDefaultFolds,
     shorten: shortenSimpleFlow,
+    hasStageBands,
     project: ({ graphspec, nodes, analysis, rawAnalysis }) =>
       analysis && rawAnalysis
         ? projectSimpleGraph({ graphspec, nodes, analysis, rawAnalysis })

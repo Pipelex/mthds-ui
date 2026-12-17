@@ -65,7 +65,7 @@ export interface GraphToolbarProps {
   onShowControllersChange?: (showControllers: boolean) => void;
   /** Whether the stage bands are drawn. */
   showStageBands?: boolean;
-  /** The stage bands' toggle renders when this is set: the style draws bands (`stageBandToggle`). */
+  /** The stage bands' toggle renders when this is set: the method has bands in this style. */
   onShowStageBandsChange?: (showStageBands: boolean) => void;
   /** The active graph style, shown on the style menu's button. */
   graphStyle?: GraphStyleId;

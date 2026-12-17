@@ -1296,6 +1296,15 @@ function GraphViewerCanvas(
   // The stage bands are drawn after the layout (`stageBandToggle`), so hiding
   // them filters their nodes out and lays nothing out again.
   const [showStageBands, setShowStageBands] = React.useState(true);
+  // Offered only on a method with bands to show or hide, read from its spec so
+  // that neither a fold nor the toggle itself takes the button away.
+  const offersStageBands = React.useMemo(
+    () =>
+      styleCapabilities.stageBandToggle &&
+      graphspecRead !== null &&
+      (GRAPH_STYLE_PIPELINES[graphStyle].hasStageBands?.(graphspecRead) ?? false),
+    [styleCapabilities.stageBandToggle, graphspecRead, graphStyle],
+  );
   // Read by the fold's re-framing, which runs outside a render.
   const showStageBandsRef = React.useRef(showStageBands);
   showStageBandsRef.current = showStageBands;
@@ -3164,9 +3173,7 @@ function GraphViewerCanvas(
                   styleCapabilities.controllerFrameToggle ? setShowControllers : undefined
                 }
                 showStageBands={showStageBands}
-                onShowStageBandsChange={
-                  styleCapabilities.stageBandToggle ? setShowStageBands : undefined
-                }
+                onShowStageBandsChange={offersStageBands ? setShowStageBands : undefined}
                 graphStyle={graphStyle}
                 styleMenuOptions={styleMenuOptions}
                 onGraphStyleChange={setGraphStyle}

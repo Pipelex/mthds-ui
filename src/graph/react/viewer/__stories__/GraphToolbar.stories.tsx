@@ -8,6 +8,7 @@ import {
   NODE_TYPE_SIMPLE_BAND,
   TOOLBAR_BUTTON,
   TOOLBAR_POSITION,
+  type GraphSpec,
   type ToolbarButton,
 } from "@graph/types";
 import type { SaveFile, SaveFiles } from "@pipelex/mthds-form";
@@ -59,6 +60,9 @@ const FULL = sized("100%", "100vh");
 
 /** A parallel with many branches: wide drawn top-down, tall drawn left to right. */
 const WIDE_PARALLEL = makeWideParallel(12);
+
+/** A method drawn in bands, with every pipe put in one stage. */
+const ONE_STAGE = inOneStage(STATIC_NDA_REDLINE, "analysis");
 
 /** The Direction button. */
 function directionButton(canvasElement: HTMLElement): HTMLButtonElement {
@@ -510,6 +514,65 @@ export const NoStageBandsInDetailed: Story = {
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     expect(within(canvasElement).queryByRole("button", { name: /stage bands/ })).toBeNull();
+  },
+};
+
+/** A graph whose every pipe states one stage, so it has no band to show. */
+function inOneStage(spec: GraphSpec, stage: string): GraphSpec {
+  const registry = Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [
+    ref,
+    { ...pipe, hints: { ...pipe.hints, stage } },
+  ]);
+  return { ...spec, pipe_registry: Object.fromEntries(registry) } as GraphSpec;
+}
+
+/**
+ * A graph all in one stage draws no band, so it has no stage bands button,
+ * though the host lists it, and no separator is left for it. The button comes
+ * and goes as the host passes another graph, and a fold or the toggle itself
+ * leaves it in place.
+ */
+export const NoStageBandsInOneStage: Story = {
+  render: function Render(args) {
+    const [staged, setStaged] = React.useState(false);
+    return (
+      <div style={{ height: "100vh", position: "relative" }}>
+        <button type="button" onClick={() => setStaged((was) => !was)}>
+          Host: another graph
+        </button>
+        <GraphViewer {...args} graph={staged ? args.graph : { graphSpec: ONE_STAGE }} />
+      </div>
+    );
+  },
+  args: {
+    graph: { graphSpec: STATIC_NDA_REDLINE },
+    graphStyle: GRAPH_STYLE.SIMPLE,
+    toolbarButtons: [TOOLBAR_BUTTON.STAGE_BANDS, TOOLBAR_BUTTON.FOLD_ALL, TOOLBAR_BUTTON.FIT],
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const canvas = within(canvasElement);
+    const bandsButton = () => canvas.queryByRole("button", { name: /the stage bands$/ });
+    const bands = () =>
+      canvasElement.querySelectorAll(`.react-flow__node-${NODE_TYPE_SIMPLE_BAND}`);
+    const separators = () => canvasElement.querySelectorAll(".graph-toolbar-separator").length;
+    const anotherGraph = () =>
+      canvas.getByRole("button", { name: "Host: another graph", hidden: true }).click();
+    expect(bands()).toHaveLength(0);
+    expect(bandsButton()).toBeNull();
+    expect(separators()).toBe(1);
+
+    anotherGraph();
+    await waitFor(() => expect(bandsButton()).not.toBeNull());
+    expect(separators()).toBe(2);
+    await waitFor(() => expect(bands().length).toBeGreaterThan(0), { timeout: 10000 });
+    await userEvent.click(canvas.getByRole("button", { name: /^Fold all/ }));
+    await userEvent.click(bandsButton()!);
+    await waitFor(() => expect(bands()).toHaveLength(0));
+    expect(bandsButton()).toHaveAccessibleName("Show the stage bands");
+
+    anotherGraph();
+    await waitFor(() => expect(bandsButton()).toBeNull());
   },
 };
 
