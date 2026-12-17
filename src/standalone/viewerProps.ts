@@ -6,7 +6,7 @@
 import type {
   GraphSpec,
   GraphConfig,
-  GraphDirection,
+  GraphDirectionChoice,
   FoldMode,
   GraphStyleId,
   GraphThemeMode,
@@ -14,13 +14,19 @@ import type {
   ValidationIssue,
   ValidationState,
 } from "@graph/types";
-import { FOLD_MODE, GRAPH_DIRECTION, GRAPH_THEME_MODE, TOOLBAR_POSITION } from "@graph/types";
+import {
+  FOLD_MODE,
+  GRAPH_DIRECTION,
+  GRAPH_DIRECTION_AUTO,
+  GRAPH_THEME_MODE,
+  TOOLBAR_POSITION,
+} from "@graph/types";
 import { GRAPH_STYLE_IDS, isGraphStyleId } from "@graph/styles/graphStyles";
 
 export interface StandaloneViewerProps {
   graphspec: GraphSpec | null;
   config: GraphConfig;
-  initialDirection: GraphDirection;
+  initialDirection: GraphDirectionChoice;
   initialShowControllers: boolean;
   initialFoldMode: FoldMode;
   theme: GraphThemeMode;
@@ -75,14 +81,16 @@ function parseTheme(raw: unknown): GraphThemeMode {
 }
 
 /**
- * An absent `direction` key legitimately defaults to `LR`. A *present* but
+ * An absent `direction` key legitimately defaults to the Automatic direction
+ * (`auto`), as `GraphViewer`'s own default does. A *present* but
  * unrecognized value is a malformed config — throw rather than silently
  * coercing (a bad direction crashes layout when `portSides[direction]` is
  * undefined).
  */
-function parseDirection(raw: unknown): GraphDirection {
-  if (raw === undefined || raw === null) return GRAPH_DIRECTION.LR;
+function parseDirection(raw: unknown): GraphDirectionChoice {
+  if (raw === undefined || raw === null) return GRAPH_DIRECTION_AUTO;
   if (
+    raw === GRAPH_DIRECTION_AUTO ||
     raw === GRAPH_DIRECTION.LR ||
     raw === GRAPH_DIRECTION.RL ||
     raw === GRAPH_DIRECTION.TB ||
@@ -92,7 +100,7 @@ function parseDirection(raw: unknown): GraphDirection {
   }
   throw new Error(
     `Invalid direction in standalone config: ${JSON.stringify(raw)} — ` +
-      `expected one of "TB", "BT", "LR", "RL".`,
+      `expected one of "auto", "TB", "BT", "LR", "RL".`,
   );
 }
 

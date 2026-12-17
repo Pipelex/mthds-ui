@@ -92,20 +92,27 @@ A failed node carries the MTHDS Protocol's problem document in its `error` (the 
 
 ### GraphViewer props
 
-| Prop                 | Type                                              | Default                | Description                                                    |
-| -------------------- | ------------------------------------------------- | ---------------------- | -------------------------------------------------------------- |
-| `graph`              | `GraphArtifacts \| null`                          | —                      | The spec and its descriptors, one source                       |
-| `config`             | `GraphConfig`                                     | `DEFAULT_GRAPH_CONFIG` | Layout and visual configuration                                |
-| `direction`          | `GraphDirection`                                  | `"LR"`                 | Layout direction: `TB`, `LR`, `RL`, `BT`                       |
-| `showControllers`    | `boolean`                                         | `false`                | Show controller group outlines                                 |
-| `onNavigateToPipe`   | `(pipeCode: string, status?: PipeStatus) => void` | —                      | Callback when a pipe node is clicked                           |
-| `onReactFlowInit`    | `(instance: AppRFInstance) => void`               | —                      | Access the underlying ReactFlow instance                       |
-| `graphStyle`         | `GraphStyleId`                                    | `"detailed"`           | The style the graph is drawn in: `detailed` or `simple`        |
-| `styleMenu`          | `boolean \| GraphStyleId[]`                       | —                      | Offer a style menu in the toolbar (opt-in)                     |
-| `onGraphStyleChange` | `(style: GraphStyleId) => void`                   | —                      | Called when the style changes, so the host can keep the choice |
-| `interactive`        | `boolean`                                         | `true`                 | `false` draws a still picture sized to its content             |
+| Prop                     | Type                                              | Default                | Description                                                    |
+| ------------------------ | ------------------------------------------------- | ---------------------- | -------------------------------------------------------------- |
+| `graph`                  | `GraphArtifacts \| null`                          | —                      | The spec and its descriptors, one source                       |
+| `config`                 | `GraphConfig`                                     | `DEFAULT_GRAPH_CONFIG` | Layout and visual configuration                                |
+| `initialDirection`       | `GraphDirectionChoice`                            | `"auto"`               | Each graph's opening direction: `auto`, `TB`, `LR`, `RL`, `BT` |
+| `initialShowControllers` | `boolean`                                         | `false`                | Show controller group outlines                                 |
+| `onNavigateToPipe`       | `(pipeCode: string, status?: PipeStatus) => void` | —                      | Callback when a pipe node is clicked                           |
+| `onReactFlowInit`        | `(instance: AppRFInstance) => void`               | —                      | Access the underlying ReactFlow instance                       |
+| `graphStyle`             | `GraphStyleId`                                    | `"detailed"`           | The style the graph is drawn in: `detailed` or `simple`        |
+| `styleMenu`              | `boolean \| GraphStyleId[]`                       | —                      | Offer a style menu in the toolbar (opt-in)                     |
+| `onGraphStyleChange`     | `(style: GraphStyleId) => void`                   | —                      | Called when the style changes, so the host can keep the choice |
+| `interactive`            | `boolean`                                         | `true`                 | `false` draws a still picture sized to its content             |
+| `toolbarButtons`         | `ToolbarButton[]`                                 | every button           | The toolbar's buttons the host lets show                       |
+| `toolbarLabels`          | `GraphToolbarLabelOverrides`                      | English                | The toolbar's labels and tooltips, translated                  |
+| `imageFileName`          | `string`                                          | `"graph.png"`          | The name Download as image saves the picture under             |
+| `onImageDownloadError`   | `(error: unknown) => void`                        | —                      | Download as image failed, for the host to say so               |
+| `ref`                    | `Ref<GraphViewerHandle>`                          | —                      | Fit, fold all, show all and zoom from outside the toolbar      |
 
 The `simple` style draws the method as a flowchart in plain words: steps titled by their descriptions, only the method's inputs and final output as data, decisions with their outcomes, and loops as "for each". See [docs/graph-styles.md](docs/graph-styles.md).
+
+The toolbar is complete enough for a host to use as its own: it chooses the buttons that show, passes their labels in its language, and gets the Automatic direction, the stage bands, Download as image and Full screen built in. See [docs/graph-toolbar.md](docs/graph-toolbar.md).
 
 ### Container sizing
 
@@ -254,7 +261,7 @@ const myConfig = {
 
 | Field             | Type                     | Default       | Description                            |
 | ----------------- | ------------------------ | ------------- | -------------------------------------- |
-| `direction`       | `GraphDirection`         | `"LR"`        | Layout direction                       |
+| `direction`       | `GraphDirectionChoice`   | `"auto"`      | Each graph's opening direction         |
 | `graphStyle`      | `GraphStyleId`           | `"detailed"`  | The style the graph is drawn in        |
 | `showControllers` | `boolean`                | `false`       | Show controller group boxes            |
 | `nodesep`         | `number`                 | `50`          | Horizontal spacing between nodes       |

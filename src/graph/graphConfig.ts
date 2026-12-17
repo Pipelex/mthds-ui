@@ -2,6 +2,7 @@ import type { GraphConfig, GraphStyleId, GraphTheme, ToolbarPosition } from "./t
 import {
   EDGE_TYPE,
   FOLD_MODE,
+  GRAPH_DIRECTION_AUTO,
   GRAPH_STYLE,
   GRAPH_THEME,
   GRAPH_THEME_MODE,
@@ -272,7 +273,8 @@ export const DEFAULT_GRAPH_CONFIG: GraphConfig & {
   toolbarPosition: ToolbarPosition;
   graphStyle: GraphStyleId;
 } = {
-  direction: "LR",
+  // Each graph opens in the direction that draws it larger in its canvas.
+  direction: GRAPH_DIRECTION_AUTO,
   showControllers: false,
   foldMode: FOLD_MODE.EXPANDED,
   // `system` follows the host environment (OS/browser, or editor theme) out of

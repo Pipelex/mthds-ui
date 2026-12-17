@@ -47,7 +47,7 @@ const DIALOG_LAYER_SELECTOR = 'dialog, [role="dialog"], [role="alertdialog"]';
  * from a script, as a story's play function does, runs no microtask in
  * between, which is why a check that holds only for one of the two is a trap.
  */
-function escapeBelongsAbove(event: KeyboardEvent, panel: Element | null): boolean {
+export function escapeBelongsAbove(event: KeyboardEvent, panel: Element | null): boolean {
   if (event.defaultPrevented) return true;
   const target = event.target;
   if (!(target instanceof Element)) return false;
@@ -68,7 +68,10 @@ export function DetailPanel({
   React.useEffect(() => {
     if (!isOpen || !closeOnEscape) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !escapeBelongsAbove(e, panelRef.current)) onClose();
+      if (e.key !== "Escape" || escapeBelongsAbove(e, panelRef.current)) return;
+      // Taken, so the full screen the panel may sit in does not close with it.
+      e.preventDefault();
+      onClose();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
