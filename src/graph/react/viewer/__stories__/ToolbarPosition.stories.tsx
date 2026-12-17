@@ -60,7 +60,7 @@ export const Playground: Story = {
 
     // The toolbar renders inside the ReactFlow pane (it needs <Panel> context).
     // ReactFlow may place nodes off-viewport, so assert presence, not visibility.
-    const toolbar = canvas.getByLabelText(/Switch to (horizontal|vertical) layout/);
+    const toolbar = canvas.getByLabelText(/^Direction:/);
     expect(toolbar).toBeInTheDocument();
 
     // Default arg is top-right → horizontal bar anchored top-right.

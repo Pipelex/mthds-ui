@@ -33,7 +33,16 @@ import "./styles/simple/SimpleDetailPanel.css";
 
 // Viewer
 export { GraphViewer, applyStatusOverrides } from "./viewer/GraphViewer";
-export type { GraphViewerProps } from "./viewer/GraphViewer";
+export type { GraphViewerHandle, GraphViewerProps } from "./viewer/GraphViewer";
+// The toolbar's labels, for a host translating them (`toolbarLabels`), and
+// the Automatic direction's rule.
+export { DEFAULT_TOOLBAR_LABELS, resolveToolbarLabels } from "./viewer/toolbarLabels";
+export type { GraphToolbarLabelOverrides, GraphToolbarLabels } from "./viewer/toolbarLabels";
+export {
+  AUTO_DIRECTION_TIE_TOLERANCE,
+  chooseAutoDirection,
+  nextDirectionChoice,
+} from "./viewer/autoDirection";
 // The one object GraphViewer draws: a graph and the descriptors from its source.
 export { graphArtifactsFrom, resultDescriptors } from "./viewer/graphArtifacts";
 export type {

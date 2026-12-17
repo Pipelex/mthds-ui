@@ -100,6 +100,8 @@ export interface ValidationPanelProps {
   placement: ValidationPanelPlacement;
   /** Id of the panel root, referenced by the toolbar button's aria-controls. */
   id?: string;
+  /** The panel's heading, the toolbar's label for the state; `validationLabel` by default. */
+  heading?: string;
 }
 
 /**
@@ -113,6 +115,7 @@ export function ValidationPanel({
   onIssueClick,
   placement,
   id,
+  heading,
 }: ValidationPanelProps) {
   return (
     <div
@@ -121,7 +124,9 @@ export function ValidationPanel({
       role="region"
       aria-label="Validation issues"
     >
-      <div className="graph-validation-panel-header">{validationLabel(state, issues.length)}</div>
+      <div className="graph-validation-panel-header">
+        {heading ?? validationLabel(state, issues.length)}
+      </div>
       {/* Explicit role="list": list-style:none strips implicit list semantics in Safari. */}
       {issues.length === 0 ? (
         <div className="graph-validation-empty">{validationEmptyText(state)}</div>

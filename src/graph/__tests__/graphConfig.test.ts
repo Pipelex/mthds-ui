@@ -11,8 +11,8 @@ import {
 } from "../graphConfig";
 
 describe("DEFAULT_GRAPH_CONFIG", () => {
-  it("has direction 'LR'", () => {
-    expect(DEFAULT_GRAPH_CONFIG.direction).toBe("LR");
+  it("has the Automatic direction", () => {
+    expect(DEFAULT_GRAPH_CONFIG.direction).toBe("auto");
   });
 
   it("has showControllers false", () => {

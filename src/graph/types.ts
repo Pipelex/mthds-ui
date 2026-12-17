@@ -1060,6 +1060,17 @@ export const GRAPH_DIRECTION = {
 
 export type GraphDirection = (typeof GRAPH_DIRECTION)[keyof typeof GRAPH_DIRECTION];
 
+/**
+ * The Automatic direction: the viewer lays the graph out both top to bottom and
+ * left to right when it first draws it, and keeps the one whose fit to the
+ * canvas draws the nodes larger (a tie keeps left to right). It is decided once
+ * per graph, never again on a resize or a fold. See docs/graph-toolbar.md.
+ */
+export const GRAPH_DIRECTION_AUTO = "auto";
+
+/** What a host or the toolbar's Direction button asks for: Automatic, or one direction. */
+export type GraphDirectionChoice = GraphDirection | typeof GRAPH_DIRECTION_AUTO;
+
 export const EDGE_TYPE = {
   /** Bezier curve — ReactFlow v12 renamed this type from "bezier" to "default". */
   DEFAULT: "default",
@@ -1131,6 +1142,34 @@ export const TOOLBAR_POSITION = {
 } as const;
 
 export type ToolbarPosition = (typeof TOOLBAR_POSITION)[keyof typeof TOOLBAR_POSITION];
+
+/**
+ * The buttons of the built-in toolbar, each named by the value a host lists in
+ * `GraphViewer`'s `toolbarButtons` to show it. A listed button still shows only
+ * where it applies: the stage bands in a style that draws them, the style menu
+ * when the host offers one, the validation widget when the host sets its state.
+ */
+export const TOOLBAR_BUTTON = {
+  VALIDATION: "validation",
+  STYLE: "style",
+  CONTROLLERS: "controllers",
+  STAGE_BANDS: "stageBands",
+  DIRECTION: "direction",
+  FOLD_ALL: "foldAll",
+  EXPAND_ALL: "expandAll",
+  RESET_FOLDS: "resetFolds",
+  DOWNLOAD: "download",
+  ZOOM_OUT: "zoomOut",
+  ZOOM_IN: "zoomIn",
+  FIT: "fit",
+  FULL_SCREEN: "fullScreen",
+  THEME: "theme",
+} as const;
+
+export type ToolbarButton = (typeof TOOLBAR_BUTTON)[keyof typeof TOOLBAR_BUTTON];
+
+/** Every toolbar button, the default of `toolbarButtons`. */
+export const TOOLBAR_BUTTONS: readonly ToolbarButton[] = Object.values(TOOLBAR_BUTTON);
 
 export type ToolbarOrientation = "horizontal" | "vertical";
 
@@ -1268,7 +1307,11 @@ export interface NodeValidationSummary {
 }
 
 export interface GraphConfig {
-  direction?: GraphDirection;
+  /**
+   * The direction each graph opens in, unless the host passes
+   * `initialDirection` (default `auto`, the Automatic direction).
+   */
+  direction?: GraphDirectionChoice;
   showControllers?: boolean;
   foldMode?: FoldMode;
   /**

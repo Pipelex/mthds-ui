@@ -45,6 +45,8 @@ export default defineConfig({
   external: [
     "elkjs",
     "@xyflow/react",
+    // Download as image imports it only when a picture is asked for.
+    "modern-screenshot",
     "@shikijs/core",
     "@shikijs/engine-oniguruma",
     "@shikijs/themes",

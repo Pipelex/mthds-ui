@@ -2,20 +2,28 @@ import React from "react";
 import { Panel, type PanelPosition } from "@xyflow/react";
 import {
   GRAPH_DIRECTION,
+  GRAPH_DIRECTION_AUTO,
+  GRAPH_STYLE,
   GRAPH_THEME_MODE,
+  TOOLBAR_BUTTON,
+  TOOLBAR_BUTTONS,
   VALIDATION_STATE,
   toolbarOrientation,
   toolbarSide,
   type GraphDirection,
+  type GraphDirectionChoice,
   type GraphStyleId,
   type GraphThemeMode,
+  type ToolbarButton,
   type ToolbarPosition,
   type ValidationIssue,
   type ValidationState,
 } from "@graph/types";
-import { ValidationPanel, validationLabel, validationPanelPlacement } from "./ValidationPanel";
-import { GRAPH_STYLE_MENU_ENTRIES, StyleMenu, styleMenuLabel } from "./StyleMenu";
+import { ValidationPanel, validationPanelPlacement } from "./ValidationPanel";
+import { GRAPH_STYLE_MENU_ENTRIES, StyleMenu, type StyleMenuEntry } from "./StyleMenu";
 import { usePopoverDismiss } from "./usePopoverDismiss";
+import { nextDirectionChoice } from "./autoDirection";
+import { DEFAULT_TOOLBAR_LABELS, type GraphToolbarLabels } from "./toolbarLabels";
 
 /**
  * ReactFlow's default `<Panel>` margin (`.react-flow__panel { margin: 15px }`).
@@ -34,8 +42,16 @@ const _toolbarPositionCompat: _AssertToolbarPositionIsPanelPosition = true;
 void _toolbarPositionCompat;
 
 export interface GraphToolbarProps {
+  /** Every label and tooltip, the host's over the English (`resolveToolbarLabels`). */
+  labels?: GraphToolbarLabels;
+  /** The buttons the host lets show; each still shows only where it applies. */
+  buttons?: ReadonlySet<ToolbarButton>;
+  /** What the Direction button shows: Automatic, or the direction picked. */
+  directionChoice: GraphDirectionChoice;
+  /** The direction the graph is drawn in now, which Automatic resolved to. */
   direction: GraphDirection;
-  onDirectionChange: (direction: GraphDirection) => void;
+  /** The Direction button pressed: the state it moves to. */
+  onDirectionChoiceChange: (choice: GraphDirectionChoice) => void;
   showControllers: boolean;
   /**
    * Toggle handler for the controller frames. The toggle renders only when this
@@ -78,6 +94,16 @@ export interface GraphToolbarProps {
   themeMode?: GraphThemeMode;
   /** Theme mode change handler. Renders the theme toggle when both this and `themeMode` are set. */
   onThemeModeChange?: (mode: GraphThemeMode) => void;
+  /** Download the graph as a picture. Renders the download button when set. */
+  onDownload?: () => void;
+  /** A picture is being made: the download button is greyed out meanwhile. */
+  downloading?: boolean;
+  /** Whether the graph is shown over the whole screen. */
+  fullScreen?: boolean;
+  /** Open or leave the full screen. Renders the full-screen button when set. */
+  onFullScreenChange?: (fullScreen: boolean) => void;
+  /** The full-screen button, which takes the focus as the full screen opens. */
+  fullScreenButtonRef?: React.Ref<HTMLButtonElement>;
   /** Pixel offset from the right edge (e.g. detail panel width when open). */
   rightOffset?: number;
   /**
@@ -135,6 +161,78 @@ const ARROW_DOWN_ICON = (
   >
     <line x1="12" y1="5" x2="12" y2="19" />
     <polyline points="19 12 12 19 5 12" />
+  </svg>
+);
+
+// The Automatic direction: one arrow running right and one running down from
+// the same corner, the two directions it chooses between.
+const AUTO_DIRECTION_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <polyline points="5 19 5 5 19 5" />
+    <polyline points="15 1 19 5 15 9" />
+    <polyline points="1 15 5 19 9 15" />
+  </svg>
+);
+
+// Download as image: a framed picture with a down arrow.
+const DOWNLOAD_IMAGE_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
+    <path d="m3 17 5-5 4 4 2-2 4 4" />
+    <line x1="18" y1="2" x2="18" y2="9" />
+    <polyline points="15 6 18 9 21 6" />
+  </svg>
+);
+
+const FULL_SCREEN_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <polyline points="15 3 21 3 21 9" />
+    <polyline points="9 21 3 21 3 15" />
+    <polyline points="21 15 21 21 15 21" />
+    <polyline points="3 9 3 3 9 3" />
+  </svg>
+);
+
+const CLOSE_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
   </svg>
 );
 
@@ -469,19 +567,76 @@ export function themeModeIcon(mode: GraphThemeMode): React.ReactElement {
 }
 
 /** Accessible label naming the current mode and the one a click switches to. */
-export function themeModeLabel(mode: GraphThemeMode): string {
-  const names: Record<GraphThemeMode, string> = {
-    [GRAPH_THEME_MODE.SYSTEM]: "system",
-    [GRAPH_THEME_MODE.LIGHT]: "light",
-    [GRAPH_THEME_MODE.DARK]: "dark",
-  };
-  const next = nextThemeMode(mode);
-  return `Theme: ${names[mode]} — switch to ${names[next]}`;
+export function themeModeLabel(
+  mode: GraphThemeMode,
+  labels: GraphToolbarLabels = DEFAULT_TOOLBAR_LABELS,
+): string {
+  return labels.theme(labels.themeNames[mode], labels.themeNames[nextThemeMode(mode)]);
 }
 
+// ─── Direction: the button's icon and label ─────────────────────────────────
+
+/**
+ * The icon shown for a direction choice: the state, not the next action. A
+ * bottom-up or right-to-left start shows its top-down or left-to-right twin.
+ */
+export function directionIcon(choice: GraphDirectionChoice): React.ReactElement {
+  switch (choice) {
+    case GRAPH_DIRECTION_AUTO:
+      return AUTO_DIRECTION_ICON;
+    case GRAPH_DIRECTION.TB:
+    case GRAPH_DIRECTION.BT:
+      return ARROW_DOWN_ICON;
+    case GRAPH_DIRECTION.LR:
+    case GRAPH_DIRECTION.RL:
+      return ARROW_RIGHT_ICON;
+    default: {
+      const _exhaustive: never = choice;
+      return _exhaustive;
+    }
+  }
+}
+
+/** Accessible label naming the current direction choice and the one a click moves to. */
+export function directionLabel(
+  choice: GraphDirectionChoice,
+  labels: GraphToolbarLabels = DEFAULT_TOOLBAR_LABELS,
+): string {
+  return labels.direction(
+    labels.directionNames[choice],
+    labels.directionNames[nextDirectionChoice(choice)],
+  );
+}
+
+/** The style menu's entries, named and described in the toolbar's labels. */
+function styleMenuEntries(labels: GraphToolbarLabels): Record<GraphStyleId, StyleMenuEntry> {
+  const entry = (style: GraphStyleId): StyleMenuEntry => ({
+    name: labels.styleNames[style],
+    description: labels.styleDescriptions[style],
+    icon: GRAPH_STYLE_MENU_ENTRIES[style].icon,
+  });
+  return {
+    [GRAPH_STYLE.DETAILED]: entry(GRAPH_STYLE.DETAILED),
+    [GRAPH_STYLE.SIMPLE]: entry(GRAPH_STYLE.SIMPLE),
+  };
+}
+
+const ALL_BUTTONS: ReadonlySet<ToolbarButton> = new Set(TOOLBAR_BUTTONS);
+
+/**
+ * The floating toolbar. Its buttons come in groups, in this order, a separator
+ * between two groups that show: validation; the style menu; how the graph is
+ * drawn (controller frames, stage bands, direction); the folds (fold all,
+ * expand all, back to the suggested folds); the picture; the zoom and the fit;
+ * the full screen; the theme. A button shows when the host lists it in
+ * `buttons` and it applies; a toolbar with no button to show draws nothing.
+ */
 export function GraphToolbar({
+  labels = DEFAULT_TOOLBAR_LABELS,
+  buttons = ALL_BUTTONS,
+  directionChoice,
   direction,
-  onDirectionChange,
+  onDirectionChoiceChange,
   showControllers,
   onShowControllersChange,
   showStageBands = true,
@@ -500,6 +655,11 @@ export function GraphToolbar({
   resetFoldsDisabled = false,
   themeMode,
   onThemeModeChange,
+  onDownload,
+  downloading = false,
+  fullScreen = false,
+  onFullScreenChange,
+  fullScreenButtonRef,
   rightOffset = 0,
   position,
   validationState,
@@ -508,8 +668,8 @@ export function GraphToolbar({
   validationOpen = false,
   onValidationOpenChange,
 }: GraphToolbarProps) {
-  const themeToggleEnabled = themeMode !== undefined && onThemeModeChange !== undefined;
   const orientation = toolbarOrientation(position);
+  const shows = (button: ToolbarButton) => buttons.has(button);
 
   // The dropdown's open state is controlled by GraphViewer (so node badges can
   // open the panel too); the toolbar owns the toggle button and the
@@ -520,14 +680,15 @@ export function GraphToolbar({
   const validationRef = React.useRef<HTMLDivElement | null>(null);
   // useId, not a constant: several viewers can coexist on one page (Storybook grids).
   const validationPanelId = React.useId();
-  // The widget can be hidden (validationState undefined) while GraphToolbar stays
-  // mounted; drop the open state so re-enabling doesn't resurrect the dropdown.
+  const validationShown = validationState !== undefined && shows(TOOLBAR_BUTTON.VALIDATION);
+  // The widget can be hidden (validationState undefined, or the host leaving it
+  // out) while GraphToolbar stays mounted; drop the open state so re-enabling
+  // doesn't resurrect the dropdown.
   React.useEffect(() => {
-    if (validationState === undefined) setValidationOpenRef.current(false);
-  }, [validationState]);
+    if (!validationShown) setValidationOpenRef.current(false);
+  }, [validationShown]);
   usePopoverDismiss(validationOpen, validationRef, () => setValidationOpenRef.current(false));
-  const styleMenuEnabled =
-    graphStyle !== undefined && onGraphStyleChange !== undefined && styleMenuOptions.length >= 2;
+  const styleEntries = React.useMemo(() => styleMenuEntries(labels), [labels]);
   // ReactFlow's <Panel> owns all base positioning: the anchor, its default 15px
   // margin, and the center-anchor transforms calibrated to cancel exactly that
   // margin. We deliberately do NOT set the `margin` shorthand here —
@@ -545,22 +706,218 @@ export function GraphToolbar({
   const panelStyle: React.CSSProperties | undefined = dodgesDetailPanel
     ? { marginRight: REACTFLOW_PANEL_MARGIN + rightOffset }
     : undefined;
-  const isVertical = direction === GRAPH_DIRECTION.TB || direction === GRAPH_DIRECTION.BT;
-  const directionLabel = isVertical ? "Switch to horizontal layout" : "Switch to vertical layout";
-  const controllersLabel = showControllers
-    ? "Hide pipe controllers"
-    : "Show pipe controllers — groups pipes by their controlling pipe";
 
-  const foldAllSection = onFoldAll || onExpandAll || onResetFolds;
-  const resetFoldsTitle = resetFoldsDisabled
-    ? "Back to the suggested folds (already there)"
-    : "Back to the suggested folds";
-  const foldAllTitle = foldAllDisabled
-    ? "Fold all controllers (nothing to fold)"
-    : "Fold all controllers";
-  const expandAllTitle = expandAllDisabled
-    ? "Expand all controllers (nothing to expand)"
-    : "Expand all controllers";
+  const button = (
+    key: string,
+    label: string,
+    icon: React.ReactElement,
+    onClick: () => void,
+    extra: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+      [data: `data-${string}`]: string | undefined;
+      active?: boolean;
+      ref?: React.Ref<HTMLButtonElement>;
+    } = {},
+  ) => {
+    const { active, ref, ...attributes } = extra;
+    return (
+      <button
+        key={key}
+        ref={ref}
+        type="button"
+        className={`graph-toolbar-btn${active ? " graph-toolbar-btn--active" : ""}`}
+        onClick={onClick}
+        title={label}
+        aria-label={label}
+        {...attributes}
+      >
+        {icon}
+      </button>
+    );
+  };
+
+  const validationGroup: React.ReactNode[] = [];
+  if (validationShown) {
+    const label = labels.validation(validationState, validationIssues.length);
+    validationGroup.push(
+      <div key="validation" className="graph-toolbar-validation" ref={validationRef}>
+        <button
+          type="button"
+          className={`graph-toolbar-btn graph-toolbar-validation-btn graph-toolbar-validation-btn--${validationState}`}
+          onClick={() => setValidationOpen(!validationOpen)}
+          title={label}
+          aria-label={label}
+          aria-expanded={validationOpen}
+          aria-haspopup="true"
+          aria-controls={validationPanelId}
+        >
+          {validationIcon(validationState)}
+          {validationIssues.length > 0 && (
+            <span className="graph-toolbar-validation-badge">
+              {validationIssues.length > 99 ? "99+" : validationIssues.length}
+            </span>
+          )}
+        </button>
+        {validationOpen && (
+          <ValidationPanel
+            id={validationPanelId}
+            state={validationState}
+            issues={validationIssues}
+            onIssueClick={onValidationIssueClick}
+            placement={validationPanelPlacement(position)}
+            heading={label}
+          />
+        )}
+      </div>,
+    );
+  }
+
+  const styleGroup: React.ReactNode[] = [];
+  if (
+    shows(TOOLBAR_BUTTON.STYLE) &&
+    graphStyle !== undefined &&
+    onGraphStyleChange !== undefined &&
+    styleMenuOptions.length >= 2
+  ) {
+    styleGroup.push(
+      <StyleMenu
+        key="style"
+        value={graphStyle}
+        options={styleMenuOptions}
+        onChange={onGraphStyleChange}
+        placement={validationPanelPlacement(position)}
+        entries={styleEntries}
+        menuLabel={labels.styleMenu}
+        buttonLabel={(style) => labels.styleButton(labels.styleNames[style])}
+        buttonClassName="graph-toolbar-btn"
+      />,
+    );
+  }
+
+  const drawingGroup: React.ReactNode[] = [];
+  if (onShowControllersChange && shows(TOOLBAR_BUTTON.CONTROLLERS)) {
+    drawingGroup.push(
+      button(
+        "controllers",
+        showControllers ? labels.hideControllers : labels.showControllers,
+        BOXES_ICON,
+        () => onShowControllersChange(!showControllers),
+        { active: showControllers },
+      ),
+    );
+  }
+  if (onShowStageBandsChange && shows(TOOLBAR_BUTTON.STAGE_BANDS)) {
+    drawingGroup.push(
+      button(
+        "stageBands",
+        showStageBands ? labels.hideStageBands : labels.showStageBands,
+        BANDS_ICON,
+        () => onShowStageBandsChange(!showStageBands),
+        { active: showStageBands, "aria-pressed": showStageBands },
+      ),
+    );
+  }
+  if (shows(TOOLBAR_BUTTON.DIRECTION)) {
+    drawingGroup.push(
+      button(
+        "direction",
+        directionLabel(directionChoice, labels),
+        directionIcon(directionChoice),
+        () => onDirectionChoiceChange(nextDirectionChoice(directionChoice)),
+        // Automatic says which way it drew the graph, for a test or a host's style.
+        { "data-direction": directionChoice, "data-drawn-direction": direction },
+      ),
+    );
+  }
+
+  const foldGroup: React.ReactNode[] = [];
+  if (onFoldAll && shows(TOOLBAR_BUTTON.FOLD_ALL)) {
+    foldGroup.push(
+      button(
+        "foldAll",
+        foldAllDisabled ? labels.foldAllDone : labels.foldAll,
+        FOLD_ALL_ICON,
+        onFoldAll,
+        { disabled: foldAllDisabled },
+      ),
+    );
+  }
+  if (onExpandAll && shows(TOOLBAR_BUTTON.EXPAND_ALL)) {
+    foldGroup.push(
+      button(
+        "expandAll",
+        expandAllDisabled ? labels.expandAllDone : labels.expandAll,
+        EXPAND_ALL_ICON,
+        onExpandAll,
+        { disabled: expandAllDisabled },
+      ),
+    );
+  }
+  if (onResetFolds && shows(TOOLBAR_BUTTON.RESET_FOLDS)) {
+    foldGroup.push(
+      button(
+        "resetFolds",
+        resetFoldsDisabled ? labels.resetFoldsDone : labels.resetFolds,
+        RESET_FOLDS_ICON,
+        onResetFolds,
+        { disabled: resetFoldsDisabled },
+      ),
+    );
+  }
+
+  const pictureGroup: React.ReactNode[] = [];
+  if (onDownload && shows(TOOLBAR_BUTTON.DOWNLOAD)) {
+    pictureGroup.push(
+      button("download", labels.download, DOWNLOAD_IMAGE_ICON, onDownload, {
+        disabled: downloading,
+        "aria-busy": downloading || undefined,
+      }),
+    );
+  }
+
+  const zoomGroup: React.ReactNode[] = [];
+  if (onZoomOut && shows(TOOLBAR_BUTTON.ZOOM_OUT)) {
+    zoomGroup.push(button("zoomOut", labels.zoomOut, MINUS_ICON, onZoomOut));
+  }
+  if (onZoomIn && shows(TOOLBAR_BUTTON.ZOOM_IN)) {
+    zoomGroup.push(button("zoomIn", labels.zoomIn, PLUS_ICON, onZoomIn));
+  }
+  if (onFitView && shows(TOOLBAR_BUTTON.FIT)) {
+    zoomGroup.push(button("fit", labels.fit, FIT_VIEW_ICON, onFitView));
+  }
+
+  const fullScreenGroup: React.ReactNode[] = [];
+  if (onFullScreenChange && shows(TOOLBAR_BUTTON.FULL_SCREEN)) {
+    fullScreenGroup.push(
+      button(
+        "fullScreen",
+        fullScreen ? labels.closeFullScreen : labels.fullScreen,
+        fullScreen ? CLOSE_ICON : FULL_SCREEN_ICON,
+        () => onFullScreenChange(!fullScreen),
+        { ref: fullScreenButtonRef, active: fullScreen, "aria-pressed": fullScreen },
+      ),
+    );
+  }
+
+  const themeGroup: React.ReactNode[] = [];
+  if (themeMode !== undefined && onThemeModeChange !== undefined && shows(TOOLBAR_BUTTON.THEME)) {
+    themeGroup.push(
+      button("theme", themeModeLabel(themeMode, labels), themeModeIcon(themeMode), () =>
+        onThemeModeChange(nextThemeMode(themeMode)),
+      ),
+    );
+  }
+
+  const groups = [
+    validationGroup,
+    styleGroup,
+    drawingGroup,
+    foldGroup,
+    pictureGroup,
+    zoomGroup,
+    fullScreenGroup,
+    themeGroup,
+  ].filter((group) => group.length > 0);
+  if (groups.length === 0) return null;
 
   return (
     <Panel
@@ -568,185 +925,18 @@ export function GraphToolbar({
       className={`graph-toolbar-panel graph-toolbar-panel--${orientation}`}
       style={panelStyle}
     >
-      <div className={`graph-toolbar graph-toolbar--${orientation}`}>
-        {validationState !== undefined && (
-          <>
-            <div className="graph-toolbar-validation" ref={validationRef}>
-              <button
-                type="button"
-                className={`graph-toolbar-btn graph-toolbar-validation-btn graph-toolbar-validation-btn--${validationState}`}
-                onClick={() => setValidationOpen(!validationOpen)}
-                title={validationLabel(validationState, validationIssues.length)}
-                aria-label={validationLabel(validationState, validationIssues.length)}
-                aria-expanded={validationOpen}
-                aria-haspopup="true"
-                aria-controls={validationPanelId}
-              >
-                {validationIcon(validationState)}
-                {validationIssues.length > 0 && (
-                  <span className="graph-toolbar-validation-badge">
-                    {validationIssues.length > 99 ? "99+" : validationIssues.length}
-                  </span>
-                )}
-              </button>
-              {validationOpen && (
-                <ValidationPanel
-                  id={validationPanelId}
-                  state={validationState}
-                  issues={validationIssues}
-                  onIssueClick={onValidationIssueClick}
-                  placement={validationPanelPlacement(position)}
-                />
-              )}
-            </div>
-            <div className="graph-toolbar-separator" />
-          </>
-        )}
-
-        {styleMenuEnabled && (
-          <>
-            <StyleMenu
-              value={graphStyle}
-              options={styleMenuOptions}
-              onChange={onGraphStyleChange}
-              placement={validationPanelPlacement(position)}
-              entries={GRAPH_STYLE_MENU_ENTRIES}
-              menuLabel="Graph style"
-              buttonLabel={styleMenuLabel}
-              buttonClassName="graph-toolbar-btn"
-            />
-            <div className="graph-toolbar-separator" />
-          </>
-        )}
-
-        {onFoldAll && (
-          <button
-            type="button"
-            className="graph-toolbar-btn"
-            onClick={onFoldAll}
-            disabled={foldAllDisabled}
-            title={foldAllTitle}
-            aria-label={foldAllTitle}
-          >
-            {FOLD_ALL_ICON}
-          </button>
-        )}
-
-        {onExpandAll && (
-          <button
-            type="button"
-            className="graph-toolbar-btn"
-            onClick={onExpandAll}
-            disabled={expandAllDisabled}
-            title={expandAllTitle}
-            aria-label={expandAllTitle}
-          >
-            {EXPAND_ALL_ICON}
-          </button>
-        )}
-
-        {onResetFolds && (
-          <button
-            type="button"
-            className="graph-toolbar-btn"
-            onClick={onResetFolds}
-            disabled={resetFoldsDisabled}
-            title={resetFoldsTitle}
-            aria-label={resetFoldsTitle}
-          >
-            {RESET_FOLDS_ICON}
-          </button>
-        )}
-
-        {foldAllSection && <div className="graph-toolbar-separator" />}
-
-        {onShowControllersChange && (
-          <button
-            type="button"
-            className={`graph-toolbar-btn${showControllers ? " graph-toolbar-btn--active" : ""}`}
-            onClick={() => onShowControllersChange(!showControllers)}
-            title={controllersLabel}
-            aria-label={controllersLabel}
-          >
-            {BOXES_ICON}
-          </button>
-        )}
-
-        {onShowStageBandsChange && (
-          <button
-            type="button"
-            className={`graph-toolbar-btn${showStageBands ? " graph-toolbar-btn--active" : ""}`}
-            onClick={() => onShowStageBandsChange(!showStageBands)}
-            title={showStageBands ? "Hide the stage bands" : "Show the stage bands"}
-            aria-label={showStageBands ? "Hide the stage bands" : "Show the stage bands"}
-            aria-pressed={showStageBands}
-          >
-            {BANDS_ICON}
-          </button>
-        )}
-
-        <button
-          type="button"
-          className="graph-toolbar-btn"
-          onClick={() => onDirectionChange(isVertical ? GRAPH_DIRECTION.LR : GRAPH_DIRECTION.TB)}
-          title={directionLabel}
-          aria-label={directionLabel}
-        >
-          {isVertical ? ARROW_RIGHT_ICON : ARROW_DOWN_ICON}
-        </button>
-
-        {(onZoomOut || onZoomIn || onFitView) && <div className="graph-toolbar-separator" />}
-
-        {onZoomOut && (
-          <button
-            type="button"
-            className="graph-toolbar-btn"
-            onClick={onZoomOut}
-            title="Zoom out"
-            aria-label="Zoom out"
-          >
-            {MINUS_ICON}
-          </button>
-        )}
-
-        {onZoomIn && (
-          <button
-            type="button"
-            className="graph-toolbar-btn"
-            onClick={onZoomIn}
-            title="Zoom in"
-            aria-label="Zoom in"
-          >
-            {PLUS_ICON}
-          </button>
-        )}
-
-        {onFitView && (
-          <button
-            type="button"
-            className="graph-toolbar-btn"
-            onClick={onFitView}
-            title="Fit view"
-            aria-label="Fit view"
-          >
-            {FIT_VIEW_ICON}
-          </button>
-        )}
-
-        {themeToggleEnabled && (
-          <>
-            <div className="graph-toolbar-separator" />
-            <button
-              type="button"
-              className="graph-toolbar-btn"
-              onClick={() => onThemeModeChange(nextThemeMode(themeMode))}
-              title={themeModeLabel(themeMode)}
-              aria-label={themeModeLabel(themeMode)}
-            >
-              {themeModeIcon(themeMode)}
-            </button>
-          </>
-        )}
+      <div
+        className={`graph-toolbar graph-toolbar--${orientation}`}
+        role="toolbar"
+        aria-label={labels.toolbar}
+        aria-orientation={orientation}
+      >
+        {groups.map((group, index) => (
+          <React.Fragment key={index}>
+            {index > 0 && <div className="graph-toolbar-separator" />}
+            {group}
+          </React.Fragment>
+        ))}
       </div>
     </Panel>
   );
