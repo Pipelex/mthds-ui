@@ -27,6 +27,39 @@
   margin: 2px 0;
 }
 
+/* A bar longer than the canvas it floats over (every button showing, in a
+   short or narrow canvas) wraps rather than running off its edge, at every
+   size, never reaching past ReactFlow's 15px panel margin. A column wraps into
+   a second column, which grows toward the graph. */
+.graph-toolbar-panel {
+  /* Not the shrink-to-fit width: for a `top-center` / `bottom-center` bar
+     that is the half of the viewer `left: 50%` leaves it. */
+  width: max-content;
+  max-width: calc(100% - 2 * 15px);
+  max-height: calc(100% - 2 * 15px);
+}
+
+.graph-toolbar {
+  flex-wrap: wrap;
+}
+
+.graph-toolbar-panel--vertical {
+  display: flex;
+}
+
+.graph-toolbar-panel--vertical.right .graph-toolbar {
+  flex-wrap: wrap-reverse;
+}
+
+/* A row bar's short last row sits under the side it is anchored to. */
+.graph-toolbar-panel--horizontal.right .graph-toolbar {
+  justify-content: flex-end;
+}
+
+.graph-toolbar-panel--horizontal.center .graph-toolbar {
+  justify-content: center;
+}
+
 .graph-toolbar-btn {
   all: unset;
   box-sizing: border-box;
@@ -287,8 +320,7 @@
   color: var(--text-secondary);
 }
 
-.graph-validation-issue-fix::before {
-  content: "Fix: ";
+.graph-validation-issue-fix-label {
   font-weight: 600;
 }
 
@@ -309,45 +341,12 @@
    44px would cover its neighbour's and take the taps meant for it. Desktop
    sizes are untouched.
 
-   A bar of 44px buttons can be wider than a phone (or, on an edge anchor,
-   taller than the viewer), so below 640px it wraps, never reaching past
-   ReactFlow's 15px panel margin. The group separators are hidden there, since
-   a wrapped row would end on one. */
+   A bar of 44px buttons wraps far sooner than a desktop one (see the wrapping
+   rule above), so below 640px the group separators are hidden, since a
+   wrapped row would end on one. */
 @media (max-width: 639.98px) {
-  .graph-toolbar-panel {
-    /* Not the shrink-to-fit width: for a `top-center` / `bottom-center` bar
-       that is the half of the viewer `left: 50%` leaves it. */
-    width: max-content;
-    max-width: calc(100% - 2 * 15px);
-    max-height: calc(100% - 2 * 15px);
-  }
-
-  .graph-toolbar {
-    flex-wrap: wrap;
-  }
-
   .graph-toolbar-separator {
     display: none;
-  }
-
-  /* A row bar's short last row sits under the side it is anchored to. */
-  .graph-toolbar-panel--horizontal.right .graph-toolbar {
-    justify-content: flex-end;
-  }
-
-  .graph-toolbar-panel--horizontal.center .graph-toolbar {
-    justify-content: center;
-  }
-
-  /* An edge anchor's column, as a flex item of the panel, is held to the
-     panel's capped height, so it wraps into a second column, which grows
-     toward the graph rather than off the viewer's edge. */
-  .graph-toolbar-panel--vertical {
-    display: flex;
-  }
-
-  .graph-toolbar-panel--vertical.right .graph-toolbar {
-    flex-wrap: wrap-reverse;
   }
 
   .graph-toolbar-btn {

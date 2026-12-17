@@ -65,6 +65,10 @@ src/
         graphFailure.ts           # readGraphSpec, the validator's refusal as a value; the pure rules that settle an async layout
         StyleMenu.tsx             # The style menu: the toolbar's opt-in graph style menu, generic over its styles
         StyleMenu.css             # Its stylesheet, imported by the graph's React entry
+        GraphToolbar.tsx          # The floating toolbar: the host's chosen buttons, in groups (docs/graph-toolbar.md)
+        toolbarLabels.ts          # Its labels, English by default, a host's translation over them
+        autoDirection.ts          # The Automatic direction and the Direction button's cycle, pure
+        graphImage.ts             # Download as image: the whole graph as a PNG (modern-screenshot, lazy)
         foldViewport.ts           # Where a fold moves the view: the clicked group kept in place, the guardrails, pure
         foldMotion.ts             # A fold's glide: its duration, its curve, the clock the view follows, the node order, pure
         fitPadding.ts             # Every fit's padding, with room for the toolbar on the side it covers, pure
@@ -134,6 +138,7 @@ docs/
   run-timeline.md                 # RunTimeline: the snapshot it reads, the freshness rule, what it draws
   timeline-styles.md              # The timeline's styles: choosing one, the style menu, what the simple style draws
   error-state.md                  # What GraphViewer draws when it cannot draw a spec, and why it never throws
+  graph-toolbar.md                # The toolbar: chosen buttons, labels, Automatic direction, download, full screen, handle
   generative-layout.md            # ./form/generative and the designer method files: importing them, and why the files are copies
 ```
 

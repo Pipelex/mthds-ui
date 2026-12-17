@@ -29,14 +29,19 @@ export function usePopoverDismiss(
         onDismissRef.current("outside");
       }
     };
+    // The popover, the topmost layer, hears the key first (the capture phase)
+    // and takes it (`preventDefault`), so a layer below it, the detail panel or
+    // the full screen, does not close with it, whichever was opened first.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onDismissRef.current("escape");
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      onDismissRef.current("escape");
     };
     document.addEventListener("pointerdown", onPointerDown, true);
-    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown, true);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown, true);
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
     };
   }, [open, wrapperRef]);
 }

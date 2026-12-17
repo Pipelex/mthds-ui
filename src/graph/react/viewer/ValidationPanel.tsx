@@ -72,6 +72,11 @@ export function validationPanelPlacement(position: ToolbarPosition): ValidationP
   }
 }
 
+/** The panel's accessible name, by default. */
+export const VALIDATION_PANEL_LABEL = "Validation issues";
+/** The words before an issue's suggested fix, by default. */
+export const VALIDATION_FIX_LABEL = "Fix:";
+
 /** Fallback body text when the host supplied no issues for the current state. */
 export function validationEmptyText(state: ValidationState): string {
   switch (state) {
@@ -100,6 +105,14 @@ export interface ValidationPanelProps {
   placement: ValidationPanelPlacement;
   /** Id of the panel root, referenced by the toolbar button's aria-controls. */
   id?: string;
+  /** The panel's heading, the toolbar's label for the state; `validationLabel` by default. */
+  heading?: string;
+  /** The panel's accessible name; `VALIDATION_PANEL_LABEL` by default. */
+  regionLabel?: string;
+  /** The text shown when there is no issue to list; `validationEmptyText` by default. */
+  emptyText?: (state: ValidationState) => string;
+  /** The words before a suggested fix; `VALIDATION_FIX_LABEL` by default. */
+  fixLabel?: string;
 }
 
 /**
@@ -113,18 +126,24 @@ export function ValidationPanel({
   onIssueClick,
   placement,
   id,
+  heading,
+  regionLabel = VALIDATION_PANEL_LABEL,
+  emptyText = validationEmptyText,
+  fixLabel = VALIDATION_FIX_LABEL,
 }: ValidationPanelProps) {
   return (
     <div
       id={id}
       className={`graph-validation-panel graph-validation-panel--${placement}`}
       role="region"
-      aria-label="Validation issues"
+      aria-label={regionLabel}
     >
-      <div className="graph-validation-panel-header">{validationLabel(state, issues.length)}</div>
+      <div className="graph-validation-panel-header">
+        {heading ?? validationLabel(state, issues.length)}
+      </div>
       {/* Explicit role="list": list-style:none strips implicit list semantics in Safari. */}
       {issues.length === 0 ? (
-        <div className="graph-validation-empty">{validationEmptyText(state)}</div>
+        <div className="graph-validation-empty">{emptyText(state)}</div>
       ) : (
         <ul className="graph-validation-issues" role="list">
           {issues.map((issue, index) => {
@@ -166,7 +185,10 @@ export function ValidationPanel({
                   {meta}
                   <div className="graph-validation-issue-message">{issue.message}</div>
                   {issue.suggestedFix && (
-                    <div className="graph-validation-issue-fix">{issue.suggestedFix}</div>
+                    <div className="graph-validation-issue-fix">
+                      <span className="graph-validation-issue-fix-label">{fixLabel}</span>{" "}
+                      <span>{issue.suggestedFix}</span>
+                    </div>
                   )}
                 </div>
               </li>

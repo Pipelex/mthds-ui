@@ -138,6 +138,31 @@
   background: transparent;
   pointer-events: none;
 }
+/* Full screen (the toolbar's Full screen button). Through the browser's
+   Fullscreen API the container is the full-screen element and the browser's
+   own `:fullscreen` rules size it; this keeps its ground. Where that API is
+   missing (an iPhone) the container lies over the page instead, fixed to the
+   window, in the browser's top layer where it has the Popover API, so a host's
+   transform or clipping cannot hold it, and above the host's layers elsewhere. */
+.react-flow-container:fullscreen {
+  background: var(--color-bg);
+}
+.react-flow-container--overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 10000;
+  /* In the top layer it is a popover: its default box and frame undone. */
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: inherit;
+  background: var(--color-bg);
+}
 /* The error state (`GraphErrorState`), drawn in place of the graph when the
    viewer cannot draw the spec it was given. It fills the canvas's area, centred,
    and scrolls when its message does not fit. In the still presentation it flows

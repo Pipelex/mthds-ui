@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { FOLD_MODE, GRAPH_DIRECTION, GRAPH_STYLE, GRAPH_THEME_MODE } from "@graph/types";
+import {
+  FOLD_MODE,
+  GRAPH_DIRECTION,
+  GRAPH_DIRECTION_AUTO,
+  GRAPH_STYLE,
+  GRAPH_THEME_MODE,
+} from "@graph/types";
 import { DEFAULT_GRAPH_CONFIG } from "@graph/graphConfig";
 import { buildViewerProps } from "../viewerProps";
 
@@ -79,9 +85,9 @@ describe("buildViewerProps", () => {
   });
 
   describe("other config fields (existing behavior preserved)", () => {
-    it("defaults direction to LR and showControllers to false when missing", () => {
+    it("defaults direction to Automatic and showControllers to false when missing", () => {
       const props = buildViewerProps({}, null);
-      expect(props.initialDirection).toBe(GRAPH_DIRECTION.LR);
+      expect(props.initialDirection).toBe(GRAPH_DIRECTION_AUTO);
       expect(props.initialShowControllers).toBe(false);
     });
 
@@ -93,14 +99,17 @@ describe("buildViewerProps", () => {
       expect(props.config.showControllers).toBe(true);
     });
 
-    it.each([GRAPH_DIRECTION.TB, GRAPH_DIRECTION.BT, GRAPH_DIRECTION.LR, GRAPH_DIRECTION.RL])(
-      "propagates valid direction %s verbatim",
-      (dir) => {
-        const props = buildViewerProps({ direction: dir }, null);
-        expect(props.initialDirection).toBe(dir);
-        expect(props.config.direction).toBe(dir);
-      },
-    );
+    it.each([
+      GRAPH_DIRECTION_AUTO,
+      GRAPH_DIRECTION.TB,
+      GRAPH_DIRECTION.BT,
+      GRAPH_DIRECTION.LR,
+      GRAPH_DIRECTION.RL,
+    ])("propagates valid direction %s verbatim", (dir) => {
+      const props = buildViewerProps({ direction: dir }, null);
+      expect(props.initialDirection).toBe(dir);
+      expect(props.config.direction).toBe(dir);
+    });
 
     it("throws on a present but invalid direction instead of silently coercing", () => {
       // A truthy invalid direction (e.g. "horizontal") would crash layout when

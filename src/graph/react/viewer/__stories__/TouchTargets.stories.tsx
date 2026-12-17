@@ -71,8 +71,9 @@ const meta: Meta<typeof GraphViewer> = {
       </div>
     ),
   ],
-  // Every control the toolbar can show: validation, the style menu, fold and
-  // expand all, controller frames, direction, zoom, fit and theme. The graph
+  // Every control the toolbar can show: validation, the style menu, controller
+  // frames, direction, fold and expand all, download, zoom, fit, full screen
+  // and theme. The graph
   // carries its descriptors, so a data node's panel holds the kernel's controls.
   args: {
     graph: {
@@ -238,9 +239,9 @@ function phoneToolbarStory(position: ToolbarPosition, viewerHeight?: number): St
       await waitForGraphRender(canvasElement);
       expect(window.innerWidth).toBe(375);
       const buttons = toolbarButtons(canvasElement);
-      // Validation, style, fold, expand, back to the suggested folds, frames,
-      // direction, out, in, fit, theme.
-      expect(buttons).toHaveLength(11);
+      // Validation, style, frames, direction, fold, expand, back to the
+      // suggested folds, download, out, in, fit, full screen, theme.
+      expect(buttons).toHaveLength(13);
       const viewer = canvasElement.querySelector<HTMLElement>(".react-flow")!;
       const bounds = viewer.getBoundingClientRect();
 
