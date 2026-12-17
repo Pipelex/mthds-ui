@@ -63,11 +63,12 @@ src/
         GraphViewer.tsx           # Unified ReactFlow viewer component
         GraphErrorState.tsx       # The error state drawn in place of a graph, the boundary around the canvas, the relayout alert over it
         graphFailure.ts           # readGraphSpec, the validator's refusal as a value; the pure rules that settle an async layout
-        StyleMenu.tsx             # The style menu: the toolbar's opt-in graph style menu, generic over its styles
-        StyleMenu.css             # Its stylesheet, imported by the graph's React entry
+        ToolbarMenu.tsx           # The toolbar's menu: the style menu and the direction menu, generic over its choices
+        menuPosition.ts           # Where it opens, always inside the viewer, pure
+        ToolbarMenu.css           # Its stylesheet, imported by the graph's React entry
         GraphToolbar.tsx          # The floating toolbar: the host's chosen buttons, in groups (docs/graph-toolbar.md)
         toolbarLabels.ts          # Its labels, English by default, a host's translation over them
-        autoDirection.ts          # The Automatic direction and the Direction button's cycle, pure
+        autoDirection.ts          # The Automatic direction and what the direction menu offers, pure
         graphImage.ts             # Download as image: the whole graph as a PNG (modern-screenshot, lazy)
         foldViewport.ts           # Where a fold moves the view: the clicked group kept in place, the guardrails, pure
         foldMotion.ts             # A fold's glide: its duration, its curve, the clock the view follows, the node order, pure

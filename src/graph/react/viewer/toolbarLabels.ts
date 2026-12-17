@@ -41,13 +41,19 @@ export interface GraphToolbarLabels {
   showStageBands: string;
   /** The stage bands' toggle, while they are shown. */
   hideStageBands: string;
-  /**
-   * The Direction button, given the current direction's name and the next one's
-   * (from `directionNames`).
-   */
-  direction: (current: string, next: string) => string;
-  /** Each direction's name. */
+  /** The direction menu's accessible name. */
+  directionMenu: string;
+  /** The direction menu's button, given the current choice's name (from `directionNames`). */
+  directionButton: (directionName: string) => string;
+  /** Each direction's name, in the menu and on its button. */
   directionNames: Record<GraphDirectionChoice, string>;
+  /** Each direction's one-line description, under its name in the menu. */
+  directionDescriptions: Record<GraphDirectionChoice, string>;
+  /**
+   * The description of Automatic while it is the choice, in place of its own,
+   * given the name of the direction the graph is drawn in now (from `directionNames`).
+   */
+  directionAutomaticDrawn: (directionName: string) => string;
   /** Fold every group into one card or step. */
   foldAll: string;
   /** The same, greyed out: every group is folded already. */
@@ -101,7 +107,9 @@ export const DEFAULT_TOOLBAR_LABELS: GraphToolbarLabels = {
   hideControllers: "Hide pipe controllers",
   showStageBands: "Show the stage bands",
   hideStageBands: "Hide the stage bands",
-  direction: (current, next) => `Direction: ${current} — switch to ${next}`,
+  directionMenu: "Direction",
+  directionButton: (directionName) =>
+    `Direction: ${directionName} — choose which way the graph runs`,
   directionNames: {
     [GRAPH_DIRECTION_AUTO]: "Automatic",
     [GRAPH_DIRECTION.TB]: "Top-down",
@@ -109,6 +117,14 @@ export const DEFAULT_TOOLBAR_LABELS: GraphToolbarLabels = {
     [GRAPH_DIRECTION.BT]: "Bottom-up",
     [GRAPH_DIRECTION.RL]: "Right-left",
   },
+  directionDescriptions: {
+    [GRAPH_DIRECTION_AUTO]: "Whichever way fits the graph best",
+    [GRAPH_DIRECTION.TB]: "The graph runs from top to bottom",
+    [GRAPH_DIRECTION.LR]: "The graph runs from left to right",
+    [GRAPH_DIRECTION.BT]: "The graph runs from bottom to top",
+    [GRAPH_DIRECTION.RL]: "The graph runs from right to left",
+  },
+  directionAutomaticDrawn: (directionName) => `Drawn now: ${directionName}`,
   foldAll: "Fold all controllers",
   foldAllDone: "Fold all controllers (nothing to fold)",
   expandAll: "Expand all controllers",
@@ -134,7 +150,12 @@ export const DEFAULT_TOOLBAR_LABELS: GraphToolbarLabels = {
 };
 
 /** The name tables of the labels, each merged key by key over the English. */
-type LabelTable = "styleNames" | "styleDescriptions" | "directionNames" | "themeNames";
+type LabelTable =
+  | "styleNames"
+  | "styleDescriptions"
+  | "directionNames"
+  | "directionDescriptions"
+  | "themeNames";
 
 /**
  * What a host passes as `toolbarLabels`: any label, and any entry of a name
@@ -156,13 +177,24 @@ function defined<T extends object>(overrides: T | undefined): Partial<T> {
 export function resolveToolbarLabels(overrides?: GraphToolbarLabelOverrides): GraphToolbarLabels {
   if (!overrides) return DEFAULT_TOOLBAR_LABELS;
   const defaults = DEFAULT_TOOLBAR_LABELS;
-  const { styleNames, styleDescriptions, directionNames, themeNames, ...plain } = overrides;
+  const {
+    styleNames,
+    styleDescriptions,
+    directionNames,
+    directionDescriptions,
+    themeNames,
+    ...plain
+  } = overrides;
   return {
     ...defaults,
     ...defined(plain),
     styleNames: { ...defaults.styleNames, ...defined(styleNames) },
     styleDescriptions: { ...defaults.styleDescriptions, ...defined(styleDescriptions) },
     directionNames: { ...defaults.directionNames, ...defined(directionNames) },
+    directionDescriptions: {
+      ...defaults.directionDescriptions,
+      ...defined(directionDescriptions),
+    },
     themeNames: { ...defaults.themeNames, ...defined(themeNames) },
   };
 }

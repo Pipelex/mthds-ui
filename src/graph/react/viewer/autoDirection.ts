@@ -1,4 +1,4 @@
-// The Automatic direction and the Direction button's three states, pure, so the
+// The Automatic direction and what the direction menu offers, pure, so the
 // choice is tested without a browser. The viewer lays the graph out both ways,
 // measures each drawing and its canvas, and hands the two fitted zooms here.
 // See docs/graph-toolbar.md, "Direction".
@@ -64,26 +64,24 @@ export function chooseAutoDirection(
     : GRAPH_DIRECTION.LR;
 }
 
+/** The direction menu's choices, in order. */
+const DIRECTION_MENU: readonly GraphDirectionChoice[] = [
+  GRAPH_DIRECTION_AUTO,
+  GRAPH_DIRECTION.TB,
+  GRAPH_DIRECTION.LR,
+];
+
 /**
- * The state the Direction button moves to from `current`: Automatic, then
- * Top-down, then Left-right, then Automatic again. A host's bottom-up or
- * right-to-left start moves on as its top-down or left-to-right twin would.
+ * What the direction menu offers: Automatic, Top-down and Left-right, then the
+ * host's opening direction and the current choice when they are none of these,
+ * so a graph a host opens bottom-up or right to left has its own entry, checked,
+ * and the reader can come back to it.
  */
-export function nextDirectionChoice(current: GraphDirectionChoice): GraphDirectionChoice {
-  switch (current) {
-    case GRAPH_DIRECTION_AUTO:
-      return GRAPH_DIRECTION.TB;
-    case GRAPH_DIRECTION.TB:
-    case GRAPH_DIRECTION.BT:
-      return GRAPH_DIRECTION.LR;
-    case GRAPH_DIRECTION.LR:
-    case GRAPH_DIRECTION.RL:
-      return GRAPH_DIRECTION_AUTO;
-    default: {
-      const _exhaustive: never = current;
-      return _exhaustive;
-    }
-  }
+export function directionMenuOptions(
+  choice: GraphDirectionChoice,
+  opening: GraphDirectionChoice,
+): GraphDirectionChoice[] {
+  return [...new Set([...DIRECTION_MENU, opening, choice])];
 }
 
 /**

@@ -6,7 +6,7 @@
 import "./graph-core.css";
 import "./detail/DetailPanel.css";
 import "./viewer/GraphToolbar.css";
-import "./viewer/StyleMenu.css";
+import "./viewer/ToolbarMenu.css";
 import "./styles/simple/SimpleStyle.css";
 import "./styles/simple/SimpleDetailPanel.css";
 // No form kernel stylesheet is imported here, on purpose. The detail panel
@@ -38,11 +38,7 @@ export type { GraphViewerHandle, GraphViewerProps } from "./viewer/GraphViewer";
 // the Automatic direction's rule.
 export { DEFAULT_TOOLBAR_LABELS, resolveToolbarLabels } from "./viewer/toolbarLabels";
 export type { GraphToolbarLabelOverrides, GraphToolbarLabels } from "./viewer/toolbarLabels";
-export {
-  AUTO_DIRECTION_TIE_TOLERANCE,
-  chooseAutoDirection,
-  nextDirectionChoice,
-} from "./viewer/autoDirection";
+export { AUTO_DIRECTION_TIE_TOLERANCE, chooseAutoDirection } from "./viewer/autoDirection";
 // The one object GraphViewer draws: a graph and the descriptors from its source.
 export { graphArtifactsFrom, resultDescriptors } from "./viewer/graphArtifacts";
 export type {

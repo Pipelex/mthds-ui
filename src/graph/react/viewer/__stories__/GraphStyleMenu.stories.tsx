@@ -3,8 +3,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { GRAPH_STYLE, TOOLBAR_POSITION, type ToolbarPosition } from "@graph/types";
 import { makeNestedSpec } from "@graph/__tests__/testUtils";
 import { GraphViewer } from "../GraphViewer";
-import { validationPanelPlacement } from "../ValidationPanel";
-import { waitForGraphRender } from "./storyTestUtils";
+import { expectMenuInsideViewer, waitForGraphRender } from "./storyTestUtils";
 import { STATIC_CV_SCREENING } from "./staticGraphSpec";
 
 /**
@@ -267,14 +266,8 @@ function positionStory(position: ToolbarPosition): Story {
     args: { toolbarPosition: position },
     play: async ({ canvasElement }) => {
       const { menu } = await openMenu(canvasElement);
-      expect(menu).toHaveClass(`graph-style-menu--${validationPanelPlacement(position)}`);
-      // The menu opens inside the viewport, wherever the toolbar sits.
-      const rect = menu.getBoundingClientRect();
-      const viewport = canvasElement.getBoundingClientRect();
-      expect(rect.left).toBeGreaterThanOrEqual(viewport.left - 1);
-      expect(rect.right).toBeLessThanOrEqual(viewport.right + 1);
-      expect(rect.top).toBeGreaterThanOrEqual(viewport.top - 1);
-      expect(rect.bottom).toBeLessThanOrEqual(viewport.bottom + 1);
+      // The menu opens inside the viewer, wherever the toolbar sits.
+      expectMenuInsideViewer(menu);
     },
   };
 }

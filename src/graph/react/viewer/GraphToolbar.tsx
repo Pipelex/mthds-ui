@@ -20,9 +20,9 @@ import {
   type ValidationState,
 } from "@graph/types";
 import { ValidationPanel, validationPanelPlacement } from "./ValidationPanel";
-import { GRAPH_STYLE_MENU_ENTRIES, StyleMenu, type StyleMenuEntry } from "./StyleMenu";
+import { ToolbarMenu, type ToolbarMenuEntry } from "./ToolbarMenu";
 import { usePopoverDismiss } from "./usePopoverDismiss";
-import { nextDirectionChoice } from "./autoDirection";
+import { directionMenuOptions } from "./autoDirection";
 import { DEFAULT_TOOLBAR_LABELS, type GraphToolbarLabels } from "./toolbarLabels";
 
 /**
@@ -46,11 +46,16 @@ export interface GraphToolbarProps {
   labels?: GraphToolbarLabels;
   /** The buttons the host lets show; each still shows only where it applies. */
   buttons?: ReadonlySet<ToolbarButton>;
-  /** What the Direction button shows: Automatic, or the direction picked. */
+  /** The direction menu's current choice: Automatic, or the direction picked. */
   directionChoice: GraphDirectionChoice;
   /** The direction the graph is drawn in now, which Automatic resolved to. */
   direction: GraphDirection;
-  /** The Direction button pressed: the state it moves to. */
+  /**
+   * The direction the graph on screen opened in, the host's. The menu offers it beside its
+   * own three when it is none of them (bottom-up, right to left).
+   */
+  openingDirection: GraphDirectionChoice;
+  /** Another direction picked in the menu. */
   onDirectionChoiceChange: (choice: GraphDirectionChoice) => void;
   showControllers: boolean;
   /**
@@ -164,6 +169,38 @@ const ARROW_DOWN_ICON = (
   </svg>
 );
 
+const ARROW_LEFT_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="19" y1="12" x2="5" y2="12" />
+    <polyline points="12 19 5 12 12 5" />
+  </svg>
+);
+
+const ARROW_UP_ICON = (
+  <svg
+    viewBox="0 0 24 24"
+    width="14"
+    height="14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <line x1="12" y1="19" x2="12" y2="5" />
+    <polyline points="5 12 12 5 19 12" />
+  </svg>
+);
+
 // The Automatic direction: one arrow running right and one running down from
 // the same corner, the two directions it chooses between.
 const AUTO_DIRECTION_ICON = (
@@ -182,6 +219,50 @@ const AUTO_DIRECTION_ICON = (
     <polyline points="1 15 5 19 9 15" />
   </svg>
 );
+
+/**
+ * Each style's icon, on the style menu's button (the current style) and in its
+ * row. Keyed by `GraphStyleId`, so a new style does not compile without one.
+ */
+const STYLE_ICONS: Record<GraphStyleId, React.ReactElement> = {
+  // Cards with their rows: every pipe with its slots.
+  [GRAPH_STYLE.DETAILED]: (
+    <svg
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <line x1="14" y1="4" x2="21" y2="4" />
+      <line x1="14" y1="9" x2="21" y2="9" />
+      <line x1="14" y1="15" x2="21" y2="15" />
+      <line x1="14" y1="20" x2="21" y2="20" />
+    </svg>
+  ),
+  // Two steps and the arrow between them: a flowchart.
+  [GRAPH_STYLE.SIMPLE]: (
+    <svg
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="8" height="8" rx="2" />
+      <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+      <rect x="13" y="13" width="8" height="8" rx="2" />
+    </svg>
+  ),
+};
 
 // Download as image: a framed picture with a down arrow.
 const DOWNLOAD_IMAGE_ICON = (
@@ -574,22 +655,21 @@ export function themeModeLabel(
   return labels.theme(labels.themeNames[mode], labels.themeNames[nextThemeMode(mode)]);
 }
 
-// ─── Direction: the button's icon and label ─────────────────────────────────
+// ─── The menus' entries ─────────────────────────────────────────────────────
 
-/**
- * The icon shown for a direction choice: the state, not the next action. A
- * bottom-up or right-to-left start shows its top-down or left-to-right twin.
- */
+/** A direction choice's icon, on the menu's button and in its row. */
 export function directionIcon(choice: GraphDirectionChoice): React.ReactElement {
   switch (choice) {
     case GRAPH_DIRECTION_AUTO:
       return AUTO_DIRECTION_ICON;
     case GRAPH_DIRECTION.TB:
-    case GRAPH_DIRECTION.BT:
       return ARROW_DOWN_ICON;
+    case GRAPH_DIRECTION.BT:
+      return ARROW_UP_ICON;
     case GRAPH_DIRECTION.LR:
-    case GRAPH_DIRECTION.RL:
       return ARROW_RIGHT_ICON;
+    case GRAPH_DIRECTION.RL:
+      return ARROW_LEFT_ICON;
     default: {
       const _exhaustive: never = choice;
       return _exhaustive;
@@ -597,29 +677,50 @@ export function directionIcon(choice: GraphDirectionChoice): React.ReactElement 
   }
 }
 
-/** Accessible label naming the current direction choice and the one a click moves to. */
-export function directionLabel(
+/**
+ * The direction menu's entries, named and described in the toolbar's labels.
+ * While Automatic is the choice, its description says which way it drew the
+ * graph (`drawn`).
+ */
+export function directionMenuEntries(
+  labels: GraphToolbarLabels,
   choice: GraphDirectionChoice,
-  labels: GraphToolbarLabels = DEFAULT_TOOLBAR_LABELS,
-): string {
-  return labels.direction(
-    labels.directionNames[choice],
-    labels.directionNames[nextDirectionChoice(choice)],
-  );
+  drawn: GraphDirection,
+): Record<GraphDirectionChoice, ToolbarMenuEntry> {
+  const entry = (direction: GraphDirectionChoice): ToolbarMenuEntry => ({
+    name: labels.directionNames[direction],
+    description:
+      direction === GRAPH_DIRECTION_AUTO && choice === GRAPH_DIRECTION_AUTO
+        ? labels.directionAutomaticDrawn(labels.directionNames[drawn])
+        : labels.directionDescriptions[direction],
+    icon: directionIcon(direction),
+  });
+  return {
+    [GRAPH_DIRECTION_AUTO]: entry(GRAPH_DIRECTION_AUTO),
+    [GRAPH_DIRECTION.TB]: entry(GRAPH_DIRECTION.TB),
+    [GRAPH_DIRECTION.LR]: entry(GRAPH_DIRECTION.LR),
+    [GRAPH_DIRECTION.BT]: entry(GRAPH_DIRECTION.BT),
+    [GRAPH_DIRECTION.RL]: entry(GRAPH_DIRECTION.RL),
+  };
 }
 
 /** The style menu's entries, named and described in the toolbar's labels. */
-function styleMenuEntries(labels: GraphToolbarLabels): Record<GraphStyleId, StyleMenuEntry> {
-  const entry = (style: GraphStyleId): StyleMenuEntry => ({
+export function styleMenuEntries(
+  labels: GraphToolbarLabels,
+): Record<GraphStyleId, ToolbarMenuEntry> {
+  const entry = (style: GraphStyleId): ToolbarMenuEntry => ({
     name: labels.styleNames[style],
     description: labels.styleDescriptions[style],
-    icon: GRAPH_STYLE_MENU_ENTRIES[style].icon,
+    icon: STYLE_ICONS[style],
   });
   return {
     [GRAPH_STYLE.DETAILED]: entry(GRAPH_STYLE.DETAILED),
     [GRAPH_STYLE.SIMPLE]: entry(GRAPH_STYLE.SIMPLE),
   };
 }
+
+/** The toolbar's menus. One is open at a time. */
+type ToolbarMenuName = "style" | "direction";
 
 const ALL_BUTTONS: ReadonlySet<ToolbarButton> = new Set(TOOLBAR_BUTTONS);
 
@@ -636,6 +737,7 @@ export function GraphToolbar({
   buttons = ALL_BUTTONS,
   directionChoice,
   direction,
+  openingDirection,
   onDirectionChoiceChange,
   showControllers,
   onShowControllersChange,
@@ -688,7 +790,13 @@ export function GraphToolbar({
     if (!validationShown) setValidationOpenRef.current(false);
   }, [validationShown]);
   usePopoverDismiss(validationOpen, validationRef, () => setValidationOpenRef.current(false));
-  const styleEntries = React.useMemo(() => styleMenuEntries(labels), [labels]);
+  const [openMenu, setOpenMenu] = React.useState<ToolbarMenuName | null>(null);
+  // Opening a menu closes the other; a menu closing leaves the other alone.
+  const menuState = (name: ToolbarMenuName) => ({
+    open: openMenu === name,
+    onOpenChange: (open: boolean) =>
+      setOpenMenu((current) => (open ? name : current === name ? null : current)),
+  });
   // ReactFlow's <Panel> owns all base positioning: the anchor, its default 15px
   // margin, and the center-anchor transforms calibrated to cancel exactly that
   // margin. We deliberately do NOT set the `margin` shorthand here —
@@ -787,16 +895,16 @@ export function GraphToolbar({
     styleMenuOptions.length >= 2
   ) {
     styleGroup.push(
-      <StyleMenu
+      <ToolbarMenu
         key="style"
+        {...menuState("style")}
         value={graphStyle}
         options={styleMenuOptions}
         onChange={onGraphStyleChange}
         placement={validationPanelPlacement(position)}
-        entries={styleEntries}
+        entries={styleMenuEntries(labels)}
         menuLabel={labels.styleMenu}
-        buttonLabel={(style) => labels.styleButton(labels.styleNames[style])}
-        buttonClassName="graph-toolbar-btn"
+        buttonLabel={labels.styleButton(labels.styleNames[graphStyle])}
       />,
     );
   }
@@ -826,14 +934,19 @@ export function GraphToolbar({
   }
   if (shows(TOOLBAR_BUTTON.DIRECTION)) {
     drawingGroup.push(
-      button(
-        "direction",
-        directionLabel(directionChoice, labels),
-        directionIcon(directionChoice),
-        () => onDirectionChoiceChange(nextDirectionChoice(directionChoice)),
-        // Automatic says which way it drew the graph, for a test or a host's style.
-        { "data-direction": directionChoice, "data-drawn-direction": direction },
-      ),
+      <ToolbarMenu
+        key="direction"
+        {...menuState("direction")}
+        value={directionChoice}
+        options={directionMenuOptions(directionChoice, openingDirection)}
+        onChange={onDirectionChoiceChange}
+        placement={validationPanelPlacement(position)}
+        entries={directionMenuEntries(labels, directionChoice, direction)}
+        menuLabel={labels.directionMenu}
+        buttonLabel={labels.directionButton(labels.directionNames[directionChoice])}
+        // Which way the graph is drawn, for a test or a host's style.
+        buttonData={{ "data-direction": directionChoice, "data-drawn-direction": direction }}
+      />,
     );
   }
 
