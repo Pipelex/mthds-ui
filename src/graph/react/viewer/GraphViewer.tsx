@@ -2581,16 +2581,24 @@ function GraphViewerCanvas(
     ],
   );
 
-  // With the panel hidden, the record of the picked node follows its mark:
-  // ReactFlow takes the mark off when Escape is pressed on the node, and a
-  // rebuild must not bring it back.
+  // With the panel hidden, the mark is the node the host was told of. ReactFlow
+  // also marks a node that is dragged, or on Enter, without a click the host
+  // hears: the mark then stays on the picked node. Escape on that node takes the
+  // mark off, and its record with it, or a rebuild would bring it back.
   const handleNodesChange = React.useCallback(
     (changes: NodeChange<AppNode>[]) => {
+      const picked = selectedNodeIdRef.current;
+      const marks = changes.some((change) => change.type === "select" && change.selected);
+      if (hideDetailPanel && marks) {
+        onNodesChange(
+          changes.map((change) =>
+            change.type === "select" ? { ...change, selected: change.id === picked } : change,
+          ),
+        );
+        return;
+      }
       onNodesChange(changes);
-      const unmarked = changes.some(
-        (change) =>
-          change.type === "select" && !change.selected && change.id === selectedNodeIdRef.current,
-      );
+      const unmarked = changes.some((change) => change.type === "select" && change.id === picked);
       if (hideDetailPanel && unmarked) setDetailSelection(null);
     },
     [onNodesChange, hideDetailPanel],
@@ -2941,7 +2949,9 @@ function GraphViewerCanvas(
     }
     // Leaving the browser's own full screen is recorded by `fullscreenchange`,
     // once the canvas has its size back, so the fit that follows reads it.
-    if (document.fullscreenElement === container) {
+    // A video of the host's full screen over the viewer is the topmost, so it
+    // is the one that leaves.
+    if (container.contains(document.fullscreenElement)) {
       document.exitFullscreen().catch(() => setFullScreen(null));
       return;
     }
@@ -2950,13 +2960,14 @@ function GraphViewerCanvas(
   React.useEffect(() => {
     const container = containerRef.current;
     const onChange = () => {
-      setFullScreen((current) =>
-        container && document.fullscreenElement === container
-          ? "native"
-          : current === "native"
-            ? null
-            : current,
-      );
+      const element = document.fullscreenElement;
+      setFullScreen((current) => {
+        if (container && element === container) return "native";
+        // A video in the host's layer went full screen over the viewer, which
+        // is still full screen beneath it.
+        if (current === "native" && !container?.contains(element)) return null;
+        return current;
+      });
     };
     document.addEventListener("fullscreenchange", onChange);
     return () => {

@@ -223,6 +223,26 @@ export const BuiltInPanelOff: Story = {
     await userEvent.click(document.elementFromPoint(middle.x, middle.y)!);
     expect(hostPanel(canvasElement)).toBeVisible();
     expect(marked()).toEqual([id]);
+
+    // Nor does moving another step, or Enter on one, which the host does not
+    // hear of: the mark stays on the step its panel shows.
+    const other = stepsOf(canvasElement).find((node) => node.dataset.id !== id)!;
+    const from = other.getBoundingClientRect();
+    const at = { clientX: from.left + 20, clientY: from.top + 10 };
+    const drag = { view: window, bubbles: true, cancelable: true, button: 0 };
+    other.dispatchEvent(new MouseEvent("mousedown", { ...drag, ...at }));
+    [10, 20, 30].forEach((by) =>
+      window.dispatchEvent(
+        new MouseEvent("mousemove", { ...drag, ...at, clientX: at.clientX + by }),
+      ),
+    );
+    window.dispatchEvent(new MouseEvent("mouseup", { ...drag, ...at, clientX: at.clientX + 30 }));
+    await waitFor(() => expect(other.getBoundingClientRect().left).toBeGreaterThan(from.left + 5));
+    expect(marked()).toEqual([id]);
+    other.focus();
+    await userEvent.keyboard("{Enter}");
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(marked()).toEqual([id]);
     await userEvent.keyboard("{Backspace}");
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(step).toBeInTheDocument();
@@ -262,26 +282,29 @@ export const BuiltInPanelOff: Story = {
 
 /**
  * The browser's own full screen, played: a script's click is no press of the
- * reader's, so the real one refuses it. Returns what puts the page back.
+ * reader's, so the real one refuses it. Returns what sends another element full
+ * screen over the first, as a video's own button does, and what puts the page back.
  */
-function playNativeFullScreen(container: HTMLElement): () => void {
-  let element: Element | null = null;
-  const change = (next: Element | null) => {
-    element = next;
+function playNativeFullScreen(container: HTMLElement) {
+  let shown: Element[] = [];
+  const change = (next: Element[]) => {
+    shown = next;
     document.dispatchEvent(new Event("fullscreenchange"));
     return Promise.resolve();
   };
+  const enter = (element: Element) => change([...shown, element]);
   Object.defineProperties(document, {
     fullscreenEnabled: { value: true, configurable: true },
-    fullscreenElement: { get: () => element, configurable: true },
-    exitFullscreen: { value: () => change(null), configurable: true },
+    fullscreenElement: { get: () => shown.at(-1) ?? null, configurable: true },
+    exitFullscreen: { value: () => change(shown.slice(0, -1)), configurable: true },
   });
-  container.requestFullscreen = () => change(container);
-  return () => {
+  container.requestFullscreen = () => enter(container);
+  const restore = () => {
     ["fullscreenEnabled", "fullscreenElement", "exitFullscreen"].forEach((name) =>
       Reflect.deleteProperty(document, name),
     );
   };
+  return { enter, restore };
 }
 
 /**
@@ -392,7 +415,7 @@ export const FollowsIntoFullScreen: Story = {
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     const container = containerOf(canvasElement);
-    const restore = playNativeFullScreen(container);
+    const { enter, restore } = playNativeFullScreen(container);
     const lock = fn(() => Promise.resolve());
     const unlock = fn();
     Object.defineProperty(navigator, "keyboard", { value: { lock, unlock }, configurable: true });
@@ -407,6 +430,18 @@ export const FollowsIntoFullScreen: Story = {
       await userEvent.keyboard("{Escape}");
       await waitFor(() => expect(hostPanel(canvasElement)).toBeNull());
       expect(document.fullscreenElement).toBe(container);
+
+      // A video of the host's goes full screen over the viewer and comes back.
+      const calls = onFullScreenChange.mock.calls.length;
+      const video = document.createElement("video");
+      container.querySelector(".graph-full-screen-box")!.append(video);
+      await enter(video);
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(document.fullscreenElement).toBe(container));
+      expect(video.isConnected).toBe(true);
+      expect(onFullScreenChange).toHaveBeenCalledTimes(calls);
+      video.remove();
+
       await userEvent.keyboard("{Escape}");
       await waitFor(() => expect(document.fullscreenElement).toBeNull());
       await waitFor(() => expect(container).not.toHaveClass("react-flow-container--full-screen"));
