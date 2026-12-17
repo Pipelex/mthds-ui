@@ -163,6 +163,20 @@
   color: inherit;
   background: var(--color-bg);
 }
+/* Where a host draws its own layers while the viewer is full screen
+   (`onFullScreenChange`): over everything the viewer draws, outside the flow so
+   its pan and wheel never hear what happens there, and letting a press through
+   wherever the host draws nothing. At no specificity, so any rule of the host's
+   on its own layer wins. */
+.graph-full-screen-box {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+:where(.graph-full-screen-box > *) {
+  pointer-events: auto;
+}
 /* The error state (`GraphErrorState`), drawn in place of the graph when the
    viewer cannot draw the spec it was given. It fills the canvas's area, centred,
    and scrolls when its message does not fit. In the still presentation it flows

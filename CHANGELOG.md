@@ -1,5 +1,22 @@
 # Changelog
 
+## [v0.77.0] - 2026-12-17
+
+### Added
+
+- **`onFullScreenChange` on `GraphViewer`**: called with the element a host draws its own panel, toasts and lists in while the viewer is full screen, and with `null` when it leaves the full screen or unmounts, in the browser's own full screen and in the overlay alike. See [docs/graph-toolbar.md](docs/graph-toolbar.md#the-hosts-own-layers-in-full-screen).
+- **`hideDetailPanel` on `GraphViewer`**: the viewer opens no detail panel of its own, for a host that draws one from `onNodeSelect`. The callbacks still fire and the picked node stays marked. See [docs/graph-styles.md](docs/graph-styles.md#the-detail-panel).
+
+### Changed
+
+- **Fit view and Full screen have new icons**: Fit view is the chart in a frame, and Full screen takes the two diagonal arrows Fit view had.
+- **Escape closes the topmost layer first in the browser's own full screen too**: the viewer asks the browser for the key, where the browser gives it, so the first press closes an open menu, the detail panel or a layer of the host's that takes it, and the next leaves the full screen. The browser then tells the reader to press and hold Escape to leave.
+
+### Fixed
+
+- **No Stage bands button on a graph without bands**: in the simple style the toolbar showed the button, looking switched on, on a graph it draws no band for. It now shows once a drawing of the graph has bands, which can be when the reader opens a group, and then stays for that graph. See [docs/graph-toolbar.md](docs/graph-toolbar.md#stage-bands).
+- **Backspace no longer removes the selected node or arrow from the drawing.**
+
 ## [v0.76.0] - 2026-12-17
 
 ### Changed

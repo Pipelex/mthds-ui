@@ -6,6 +6,7 @@ import {
   Background,
   BackgroundVariant,
   getViewportForBounds,
+  type NodeChange,
   type ReactFlowProps,
 } from "@xyflow/react";
 
@@ -491,6 +492,20 @@ export interface GraphViewerProps {
    */
   onImageDownloadError?: (error: unknown) => void;
   /**
+   * Called when the viewer goes full screen, with the element the host draws
+   * its own layers in meanwhile (a panel, a toast, a list), and with `null`
+   * when it leaves the full screen or unmounts. While the viewer is full screen
+   * everything outside that element is behind it, so a host portals into it:
+   * `const [box, setBox] = useState<HTMLElement | null>(null)`,
+   * `onFullScreenChange={setBox}`, then `box && createPortal(<Panel />, box)`.
+   * The element lies over the whole viewer, the toolbar included, lets a press
+   * through wherever the host draws nothing, and is the same in the browser's
+   * own full screen and in the overlay drawn where that is missing. For Escape
+   * to close the host's layer before the full screen, the host takes the key
+   * with `preventDefault()`. See `docs/graph-toolbar.md`.
+   */
+  onFullScreenChange?: (box: HTMLElement | null) => void;
+  /**
    * The viewer's handle (`GraphViewerHandle`): fit, fold every group, show
    * every step and zoom, for a host acting on the graph from outside the
    * toolbar. Null while no graph canvas is drawn.
@@ -606,6 +621,15 @@ export interface GraphViewerProps {
   onNodeSelect?: (nodeId: string, nodeData: GraphNodeData, event: React.MouseEvent) => void;
   /** Called when the graph background (pane) is clicked. Use to dismiss detail panels. */
   onPaneClick?: () => void;
+  /**
+   * Draw no detail panel, for a host that draws its own from `onNodeSelect`. A
+   * node click still fires every callback and marks the node, which stays marked
+   * until another node or the background is clicked, or Escape is pressed on it;
+   * a second click on it changes nothing here, the host deciding whether it
+   * closes its panel. A click on an arrow, which opens nothing but that panel,
+   * then does nothing, and `renderDetailExtra` is not called. Reactive. See `docs/graph-styles.md`.
+   */
+  hideDetailPanel?: boolean;
   /** Render extra content below the built-in detail panel content for the selected node. */
   renderDetailExtra?: (nodeId: string, nodeData: GraphNodeData) => React.ReactNode;
   /**
@@ -945,6 +969,19 @@ export function applyStatusOverrides(
   });
 }
 
+const ignoreClick = () => undefined;
+
+/**
+ * Asks the browser to hand Escape to the page in its own full screen, so it
+ * closes the topmost layer first (Firefox and Safari; the others ignore it).
+ */
+const FULL_SCREEN_OPTIONS = { keyboardLock: "browser" } as FullscreenOptions;
+
+/** Chromium's Keyboard Lock API, which the DOM types leave out. */
+type NavigatorWithKeyboardLock = Navigator & {
+  keyboard?: { lock?: (keys: readonly string[]) => Promise<void>; unlock: () => void };
+};
+
 /**
  * The viewer container's classes: its theme, its mode, the still presentation,
  * the error state drawn in place of the flow (`failed`), and a relayout's
@@ -1051,6 +1088,7 @@ function GraphViewerCanvas(
     toolbarLabels,
     imageFileName,
     onImageDownloadError,
+    onFullScreenChange,
     ref,
     interactive = true,
     maxFlowLength,
@@ -1068,6 +1106,7 @@ function GraphViewerCanvas(
     statusMap,
     onNodeSelect,
     onPaneClick,
+    hideDetailPanel = false,
     renderDetailExtra,
     resolveUrl,
     loadText,
@@ -1327,6 +1366,25 @@ function GraphViewerCanvas(
             ),
     [nodes, drawsStageBands],
   );
+  // The spec the nodes on the canvas were laid out for: set by each layout that
+  // lands, cleared with the nodes. A failure of a spec with no drawing yet,
+  // a new spec's first layout above all, has nothing to go back to.
+  const drawnSpecRef = React.useRef<GraphSpec | null>(null);
+  // The stage bands' button shows once a drawing of this graph has bands, and
+  // then stays for the graph whatever its folds, so that it never shows with
+  // nothing to show or hide and never leaves under the reader's pointer.
+  // `nodes` holds the bands `stageBands` drew even while the toggle hides them.
+  const bandsDrawnForRef = React.useRef<GraphSpec | null>(null);
+  if (nodes.some((node) => node.type === NODE_TYPE_SIMPLE_BAND)) {
+    bandsDrawnForRef.current = drawnSpecRef.current;
+  } else if (bandsDrawnForRef.current !== drawnSpecRef.current) {
+    // Another graph is drawn: this one starts over, should it come back.
+    bandsDrawnForRef.current = null;
+  }
+  const offersStageBands =
+    styleCapabilities.stageBandToggle &&
+    drawnSpecRef.current !== null &&
+    bandsDrawnForRef.current === drawnSpecRef.current;
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>([]);
   const reactFlowRef = React.useRef<AppRFInstance | null>(null);
   const initialDataRef = React.useRef<{
@@ -1704,11 +1762,6 @@ function GraphViewerCanvas(
     },
     [setNodes],
   );
-
-  // The spec the nodes on the canvas were laid out for: set by each layout that
-  // lands, cleared with the nodes. A failure of a spec with no drawing yet,
-  // a new spec's first layout above all, has nothing to go back to.
-  const drawnSpecRef = React.useRef<GraphSpec | null>(null);
 
   // Where a failed layout goes (`routeLayoutFailure`): nowhere when it is stale,
   // to the boundary when the canvas has not drawn its spec yet, and otherwise
@@ -2491,9 +2544,11 @@ function GraphViewerCanvas(
         if (found) onStuffNodeClick(found.item);
       }
 
-      // Update detail panel (toggle off if same node clicked again)
+      // Update detail panel (toggle off if same node clicked again). With the
+      // panel hidden the selection only keeps the node marked through a
+      // rebuild, so there is nothing to toggle off.
       setConceptOverride(null);
-      if (selectedNodeId(detailSelection) === node.id && !conceptOverride) {
+      if (!hideDetailPanel && selectedNodeId(detailSelection) === node.id && !conceptOverride) {
         setDetailSelection(null);
       } else if (nodeData.isPipe || nodeData.isController) {
         setDetailSelection({ kind: "pipe", nodeId: node.id, nodeData });
@@ -2522,7 +2577,31 @@ function GraphViewerCanvas(
       graphspec,
       detailSelection,
       conceptOverride,
+      hideDetailPanel,
     ],
+  );
+
+  // With the panel hidden, the mark is the node the host was told of. ReactFlow
+  // also marks a node that is dragged, or on Enter, without a click the host
+  // hears: the mark then stays on the picked node. Escape on that node takes the
+  // mark off, and its record with it, or a rebuild would bring it back.
+  const handleNodesChange = React.useCallback(
+    (changes: NodeChange<AppNode>[]) => {
+      const picked = selectedNodeIdRef.current;
+      const marks = changes.some((change) => change.type === "select" && change.selected);
+      if (hideDetailPanel && marks) {
+        onNodesChange(
+          changes.map((change) =>
+            change.type === "select" ? { ...change, selected: change.id === picked } : change,
+          ),
+        );
+        return;
+      }
+      onNodesChange(changes);
+      const unmarked = changes.some((change) => change.type === "select" && change.id === picked);
+      if (hideDetailPanel && unmarked) setDetailSelection(null);
+    },
+    [onNodesChange, hideDetailPanel],
   );
 
   // An arrow of a style that draws values as arrows opens the values it
@@ -2645,7 +2724,12 @@ function GraphViewerCanvas(
     [graphspec],
   );
 
-  const detailOpen = detailSelection !== null || conceptOverride !== null;
+  const detailOpen = !hideDetailPanel && (detailSelection !== null || conceptOverride !== null);
+  // An arrow's click opens nothing but the viewer's own panel. With the panel
+  // hidden the arrow still takes it, or it would fall through to the background
+  // and close the host's panel.
+  const arrowsOpen = styleCapabilities.valueArrows && !hideDetailPanel;
+  const arrowClick = arrowsOpen ? onEdgeClick : hideDetailPanel ? ignoreClick : undefined;
 
   // The panel the active style opens, and what its projection says beyond the
   // nodes, read once the drawing of that style is the one in place: until a
@@ -2846,8 +2930,9 @@ function GraphViewerCanvas(
   // The same drawing, its folds, zoom and selection kept, over the whole
   // screen: through the browser's Fullscreen API on the viewer's container,
   // or, where that is missing (an iPhone), as a fixed overlay over the page.
-  // Escape leaves either; the toolbar's button turns into its close button,
-  // which takes the focus as the full screen opens.
+  // Escape leaves either, once no layer above wants the key; the toolbar's
+  // button turns into its close button, which takes the focus as the full
+  // screen opens.
   const [fullScreen, setFullScreen] = React.useState<"native" | "overlay" | null>(null);
   const fullScreenButtonRef = React.useRef<HTMLButtonElement>(null);
   const changeFullScreen = React.useCallback((open: boolean) => {
@@ -2856,7 +2941,7 @@ function GraphViewerCanvas(
     if (open) {
       if (document.fullscreenEnabled && typeof container.requestFullscreen === "function") {
         // The `fullscreenchange` listener below records it once the browser grants it.
-        container.requestFullscreen().catch(() => setFullScreen("overlay"));
+        container.requestFullscreen(FULL_SCREEN_OPTIONS).catch(() => setFullScreen("overlay"));
       } else {
         setFullScreen("overlay");
       }
@@ -2864,7 +2949,9 @@ function GraphViewerCanvas(
     }
     // Leaving the browser's own full screen is recorded by `fullscreenchange`,
     // once the canvas has its size back, so the fit that follows reads it.
-    if (document.fullscreenElement === container) {
+    // A video of the host's full screen over the viewer is the topmost, so it
+    // is the one that leaves.
+    if (container.contains(document.fullscreenElement)) {
       document.exitFullscreen().catch(() => setFullScreen(null));
       return;
     }
@@ -2873,13 +2960,14 @@ function GraphViewerCanvas(
   React.useEffect(() => {
     const container = containerRef.current;
     const onChange = () => {
-      setFullScreen((current) =>
-        container && document.fullscreenElement === container
-          ? "native"
-          : current === "native"
-            ? null
-            : current,
-      );
+      const element = document.fullscreenElement;
+      setFullScreen((current) => {
+        if (container && element === container) return "native";
+        // A video in the host's layer went full screen over the viewer, which
+        // is still full screen beneath it.
+        if (current === "native" && !container?.contains(element)) return null;
+        return current;
+      });
     };
     document.addEventListener("fullscreenchange", onChange);
     return () => {
@@ -2910,20 +2998,30 @@ function GraphViewerCanvas(
       container.removeAttribute("popover");
     };
   }, [fullScreen]);
-  // The browser takes Escape out of its own full screen; the overlay listens,
-  // on the window, so it hears the key after every layer above it (a menu,
-  // the detail panel, a dialog) has had the chance to take it.
+  // The browser's own full screen leaves on Escape before the page hears the
+  // key, unless the page asks for it: Firefox and Safari through the request's
+  // `FULL_SCREEN_OPTIONS`, Chromium through its Keyboard Lock API. A browser
+  // with neither leaves on the first Escape whatever is open above.
   React.useEffect(() => {
-    if (fullScreen !== "overlay") return;
+    if (fullScreen !== "native") return;
+    const { keyboard } = navigator as NavigatorWithKeyboardLock;
+    if (typeof keyboard?.lock !== "function") return;
+    keyboard.lock(["Escape"]).catch(() => undefined);
+    return () => keyboard.unlock();
+  }, [fullScreen]);
+  // Heard on the window, so every layer above (a menu, the detail panel, a
+  // dialog, a layer of the host's) has had the chance to take the key.
+  React.useEffect(() => {
+    if (fullScreen === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || escapeBelongsAbove(event, containerRef.current)) return;
       // Taken, so a host's dialog holding the viewer does not close with it.
       event.preventDefault();
-      setFullScreen(null);
+      changeFullScreen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [fullScreen]);
+  }, [fullScreen, changeFullScreen]);
   // A still drawing or an error state has no full screen, and neither has a
   // toolbar whose full-screen button the host took away, which would leave a
   // reader on a touch screen no way out.
@@ -2964,6 +3062,18 @@ function GraphViewerCanvas(
       clearTimeout(fallback);
     };
   }, [fullScreen, fitPaddingNow]);
+  // The host draws its own layers in the box while the viewer is full screen.
+  // Told after the close button took the focus, so a layer of the host's that
+  // takes it as it opens keeps it.
+  const fullScreenBoxRef = React.useRef<HTMLDivElement>(null);
+  const onFullScreenChangeRef = React.useRef(onFullScreenChange);
+  onFullScreenChangeRef.current = onFullScreenChange;
+  const isFullScreen = fullScreen !== null;
+  React.useEffect(() => {
+    if (!isFullScreen) return;
+    onFullScreenChangeRef.current?.(fullScreenBoxRef.current);
+    return () => onFullScreenChangeRef.current?.(null);
+  }, [isFullScreen]);
 
   // ─── The host's handle ───────────────────────────────────────────────
   const foldActionsRef = React.useRef(foldActions);
@@ -3018,7 +3128,7 @@ function GraphViewerCanvas(
         interactive,
         failed,
         relayoutFailed: canvasFailure.overFlow !== null,
-        valueArrows: styleCapabilities.valueArrows,
+        valueArrows: arrowsOpen,
         foldMotion,
         fullScreen,
       })}
@@ -3040,15 +3150,19 @@ function GraphViewerCanvas(
             edges={edges}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
-            onNodesChange={onNodesChange}
+            onNodesChange={handleNodesChange}
             onEdgesChange={onEdgesChange}
             onNodeClick={interactive ? onNodeClick : undefined}
-            onEdgeClick={interactive && styleCapabilities.valueArrows ? onEdgeClick : undefined}
+            onEdgeClick={interactive ? arrowClick : undefined}
             onPaneClick={interactive ? handlePaneClick : undefined}
             onInit={onInit}
             fitView={interactive}
             fitViewOptions={initialFitOptions}
-            defaultEdgeOptions={{ type: edgeType }}
+            // With the panel hidden a click on an arrow must not take the mark
+            // off the node the host's panel shows.
+            defaultEdgeOptions={
+              hideDetailPanel ? { type: edgeType, selectable: false } : { type: edgeType }
+            }
             panOnScroll={interactive}
             // A still drawing wider than its container is scaled down to fit it,
             // as far as it takes (`StillFit`).
@@ -3059,6 +3173,9 @@ function GraphViewerCanvas(
             // window-level keydown handler that can swallow spacebar input in
             // text editors embedded alongside the graph (e.g. Monaco).
             panActivationKeyCode={null}
+            // Nor may Backspace, heard on the whole document, take the picked
+            // node out of the drawing.
+            deleteKeyCode={null}
             {...(interactive ? {} : STILL_FLOW_PROPS)}
           >
             {interactive ? (
@@ -3093,9 +3210,7 @@ function GraphViewerCanvas(
                   styleCapabilities.controllerFrameToggle ? setShowControllers : undefined
                 }
                 showStageBands={showStageBands}
-                onShowStageBandsChange={
-                  styleCapabilities.stageBandToggle ? setShowStageBands : undefined
-                }
+                onShowStageBandsChange={offersStageBands ? setShowStageBands : undefined}
                 graphStyle={graphStyle}
                 styleMenuOptions={styleMenuOptions}
                 onGraphStyleChange={setGraphStyle}
@@ -3135,7 +3250,7 @@ function GraphViewerCanvas(
               />
             )}
           </ReactFlow>
-          {interactive && (
+          {interactive && !hideDetailPanel && (
             <DetailPanel
               isOpen={detailOpen}
               onClose={handlePaneClick}
@@ -3167,6 +3282,7 @@ function GraphViewerCanvas(
           )}
         </>
       )}
+      {fullScreen !== null && <div ref={fullScreenBoxRef} className="graph-full-screen-box" />}
     </div>
   );
 }
