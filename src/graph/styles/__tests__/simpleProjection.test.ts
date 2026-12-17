@@ -13,15 +13,9 @@ import {
 } from "@graph/types";
 import { bundleSharedReaders } from "@graph/styles/simple/junctions";
 import { marksOf } from "@graph/styles/simple/simpleMarks";
-import { hasStageBands, stageBands, type StageBandMarks } from "@graph/styles/simple/stageBands";
+import { stageBands, type StageBandMarks } from "@graph/styles/simple/stageBands";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
-import {
-  everyGroup,
-  layoutStyle,
-  projectStyle,
-  MEANING_METHOD_DIRS,
-  type MeaningMethodName,
-} from "./styleTestUtils";
+import { projectStyle, MEANING_METHOD_DIRS, type MeaningMethodName } from "./styleTestUtils";
 
 // What the simple projection draws
 // of the meaning methods once the meaning is laid on: a layout step folded into
@@ -396,51 +390,6 @@ describe("stage bands", () => {
     expect(single.strays.size).toBe(0);
     expect(stageBands([], "y").bands).toEqual([]);
   });
-
-  it("are offered on a method whose steps hold two different stages, support aside", () => {
-    // Two steps, staged by their own hints.
-    const staged = (first: string, second: string) =>
-      buildStaticGraphSpecFromToml(`
-domain = "stages"
-main_pipe = "both"
-
-[pipe.both]
-type = "PipeSequence"
-description = "Run both steps"
-output = "Text"
-steps = [{ pipe = "one", result = "first" }, { pipe = "two", result = "second" }]
-
-[pipe.one]
-type = "PipeLLM"
-description = "Write the first text"
-output = "Text"
-prompt = "Write."
-hints = { stage = "${first}" }
-
-[pipe.two]
-type = "PipeLLM"
-description = "Write the second text"
-inputs = { first = "Text" }
-output = "Text"
-prompt = "Write from @first"
-hints = { stage = "${second}" }
-`).spec;
-    expect(hasStageBands(staged("analysis", "analysis"))).toBe(false);
-    expect(hasStageBands(staged("support", "analysis"))).toBe(false);
-    expect(hasStageBands(staged("support", "support"))).toBe(false);
-    expect(hasStageBands(staged("analysis", "drafting"))).toBe(true);
-  });
-
-  it.each(Object.keys(MEANING_METHOD_DIRS) as MeaningMethodName[])(
-    "are offered wherever the drawing has some, folded or not: %s",
-    async (name) => {
-      const spec = method(name);
-      for (const opened of [[], everyGroup(spec)]) {
-        const { nodes } = await layoutStyle(spec, "simple", "TB", opened);
-        if (stageBands(nodes, "y").bands.length > 0) expect(hasStageBands(spec)).toBe(true);
-      }
-    },
-  );
 });
 
 describe("the AI mark", () => {

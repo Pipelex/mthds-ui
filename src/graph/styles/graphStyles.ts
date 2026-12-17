@@ -26,10 +26,7 @@ export interface GraphStyleCapabilities {
    * click and opens the values it carries in the detail panel.
    */
   valueArrows: boolean;
-  /**
-   * Whether the style draws stage bands under its steps, so the toolbar offers to show and hide them
-   * on a method that has any (`hasStageBands` in `stylePipelines.ts`).
-   */
+  /** Whether the toolbar's show and hide stage bands toggle applies, since the style draws bands under its steps. */
   stageBandToggle: boolean;
 }
 

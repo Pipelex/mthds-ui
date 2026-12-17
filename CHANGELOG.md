@@ -14,7 +14,7 @@
 
 ### Fixed
 
-- **No Stage bands button on a graph without bands**: in the simple style the toolbar showed the button, looking switched on, on a graph it draws no band for. It now shows only when the graph's steps hold at least two different stages that label a band, which Support does not. See [docs/graph-toolbar.md](docs/graph-toolbar.md#stage-bands).
+- **No Stage bands button on a graph without bands**: in the simple style the toolbar showed the button, looking switched on, on a graph it draws no band for. It now shows once a drawing of the graph has bands, which can be when the reader opens a group, and then stays for that graph. See [docs/graph-toolbar.md](docs/graph-toolbar.md#stage-bands).
 - **Backspace no longer removes the selected node or arrow from the drawing.**
 
 ## [v0.76.0] - 2026-12-17

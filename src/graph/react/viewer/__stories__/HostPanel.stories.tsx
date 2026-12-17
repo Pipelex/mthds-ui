@@ -215,8 +215,14 @@ export const BuiltInPanelOff: Story = {
     expect(getComputedStyle(toolbar).marginRight).toBe(marginBefore);
 
     // An arrow opens nothing here, so it takes no click from the picked step.
-    const arrow = canvasElement.querySelector<SVGGElement>(".react-flow__edge")!;
-    arrow.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    const arrow = canvasElement.querySelector<SVGPathElement>(".react-flow__edge-path")!;
+    const middle = arrow
+      .getPointAtLength(arrow.getTotalLength() / 2)
+      .matrixTransform(arrow.getScreenCTM()!);
+    // Pressed where the pointer lands, the background if the arrow lets it through.
+    await userEvent.click(document.elementFromPoint(middle.x, middle.y)!);
+    expect(hostPanel(canvasElement)).toBeVisible();
+    expect(marked()).toEqual([id]);
     await userEvent.keyboard("{Backspace}");
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(step).toBeInTheDocument();
@@ -235,6 +241,21 @@ export const BuiltInPanelOff: Story = {
 
     await userEvent.click(canvasElement.querySelector(".react-flow__pane")!);
     await waitFor(() => expect(hostPanel(canvasElement)).toBeNull());
+    expect(marked()).toEqual([]);
+
+    // Escape pressed on the step itself closes the host's panel and takes the
+    // mark off, and a redraw does not bring the mark back.
+    const again = stepsOf(canvasElement).find((node) => node.dataset.id === id)!;
+    await userEvent.click(again);
+    await waitFor(() => expect(marked()).toEqual([id]));
+    again.focus();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(hostPanel(canvasElement)).toBeNull());
+    await userEvent.click(canvas.getByRole("button", { name: /^Graph style:/ }));
+    await userEvent.click(canvas.getByRole("menuitemradio", { name: /^Detailed/ }));
+    await waitFor(() =>
+      expect(canvasElement.querySelector(".react-flow__node-simpleStep")).toBeNull(),
+    );
     expect(marked()).toEqual([]);
   },
 };

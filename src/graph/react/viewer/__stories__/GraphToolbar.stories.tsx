@@ -15,7 +15,8 @@ import type { SaveFile, SaveFiles } from "@pipelex/mthds-form";
 import { GraphViewer, type GraphViewerHandle, type GraphViewerProps } from "../GraphViewer";
 import type { GraphToolbarLabelOverrides } from "../toolbarLabels";
 import { makeWideParallel } from "./extremeGraphSpecs";
-import { STATIC_NDA_REDLINE } from "./staticGraphSpec";
+import { DEFAULT_GRAPH_CONFIG } from "@graph/graphConfig";
+import { STATIC_CANDIDATE_SHORTLIST, STATIC_NDA_REDLINE } from "./staticGraphSpec";
 import { expectMenuInsideViewer, waitForGraphRender } from "./storyTestUtils";
 import { LIVE_CV_SCREENING } from "./pipelines/specs/_generated/live/pipeline_09";
 
@@ -60,9 +61,6 @@ const FULL = sized("100%", "100vh");
 
 /** A parallel with many branches: wide drawn top-down, tall drawn left to right. */
 const WIDE_PARALLEL = makeWideParallel(12);
-
-/** A method drawn in bands, with every pipe put in one stage. */
-const ONE_STAGE = inOneStage(STATIC_NDA_REDLINE, "analysis");
 
 /** The Direction button. */
 function directionButton(canvasElement: HTMLElement): HTMLButtonElement {
@@ -517,62 +515,162 @@ export const NoStageBandsInDetailed: Story = {
   },
 };
 
-/** A graph whose every pipe states one stage, so it has no band to show. */
-function inOneStage(spec: GraphSpec, stage: string): GraphSpec {
-  const registry = Object.entries(spec.pipe_registry ?? {}).map(([ref, pipe]) => [
-    ref,
-    { ...pipe, hints: { ...pipe.hints, stage } },
-  ]);
-  return { ...spec, pipe_registry: Object.fromEntries(registry) } as GraphSpec;
+/** The stage bands' button, whichever way it goes. */
+const bandsButton = (canvasElement: HTMLElement) =>
+  within(canvasElement).queryByRole("button", { name: /the stage bands$/ });
+const bandsOf = (canvasElement: HTMLElement) =>
+  canvasElement.querySelectorAll(`.react-flow__node-${NODE_TYPE_SIMPLE_BAND}`);
+const separatorsOf = (canvasElement: HTMLElement) =>
+  canvasElement.querySelectorAll(".graph-toolbar-separator").length;
+
+/** The buttons of the two stories below: three groups, or two without the bands' own. */
+const BANDS_AND_FOLDS: readonly ToolbarButton[] = [
+  TOOLBAR_BUTTON.STAGE_BANDS,
+  TOOLBAR_BUTTON.FOLD_ALL,
+  TOOLBAR_BUTTON.EXPAND_ALL,
+  TOOLBAR_BUTTON.FIT,
+];
+
+/** A host that passes other graphs, and a status of the run on screen. */
+function HostOfSeveralGraphs({
+  graphs,
+  ...props
+}: Omit<GraphViewerProps, "graph"> & { graphs: readonly GraphSpec[] }) {
+  const [shown, setShown] = React.useState(0);
+  const [failed, setFailed] = React.useState(false);
+  const graph = React.useMemo(() => ({ graphSpec: graphs[shown] }), [graphs, shown]);
+  return (
+    <div style={{ height: "100vh", position: "relative" }}>
+      <button type="button" onClick={() => setShown((was) => (was + 1) % graphs.length)}>
+        Host: next graph
+      </button>
+      <button type="button" onClick={() => setFailed(true)}>
+        Host: a status
+      </button>
+      <GraphViewer {...props} graph={graph} statusMap={failed ? FAILED_STEP : undefined} />
+    </div>
+  );
 }
+const FAILED_STEP = { compare_clauses: "failed" } as const;
+/** Without bands, with some, without again, and with some the viewer has not drawn yet. */
+const GRAPHS: readonly GraphSpec[] = [
+  STATIC_CANDIDATE_SHORTLIST,
+  STATIC_NDA_REDLINE,
+  STATIC_CANDIDATE_SHORTLIST,
+  { ...STATIC_NDA_REDLINE },
+];
 
 /**
- * A graph all in one stage draws no band, so it has no stage bands button,
- * though the host lists it, and no separator is left for it. The button comes
- * and goes as the host passes another graph, and a fold or the toggle itself
- * leaves it in place.
+ * The candidate shortlist starts in a late stage, so its drawing has no band
+ * in either direction, and no stage bands button though the host lists it, nor
+ * a separator for it. The button comes with a graph that has bands, stays while
+ * they are hidden, also on the next such graph, and goes with the graph.
  */
-export const NoStageBandsInOneStage: Story = {
-  render: function Render(args) {
-    const [staged, setStaged] = React.useState(false);
-    return (
-      <div style={{ height: "100vh", position: "relative" }}>
-        <button type="button" onClick={() => setStaged((was) => !was)}>
-          Host: another graph
-        </button>
-        <GraphViewer {...args} graph={staged ? args.graph : { graphSpec: ONE_STAGE }} />
-      </div>
-    );
-  },
+export const NoStageBandsWithoutBands: Story = {
+  render: ({ graph: _graph, ...args }) => <HostOfSeveralGraphs {...args} graphs={GRAPHS} />,
   args: {
-    graph: { graphSpec: STATIC_NDA_REDLINE },
     graphStyle: GRAPH_STYLE.SIMPLE,
-    toolbarButtons: [TOOLBAR_BUTTON.STAGE_BANDS, TOOLBAR_BUTTON.FOLD_ALL, TOOLBAR_BUTTON.FIT],
+    toolbarButtons: [...BANDS_AND_FOLDS, TOOLBAR_BUTTON.DIRECTION],
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const host = (name: string) =>
+      within(canvasElement).getByRole("button", { name, hidden: true }).click();
+    for (const [name, direction] of [
+      ["Top-down", GRAPH_DIRECTION.TB],
+      ["Left-right", GRAPH_DIRECTION.LR],
+    ]) {
+      await pickDirection(canvasElement, name);
+      await drawnIn(canvasElement, direction);
+      expect(bandsOf(canvasElement)).toHaveLength(0);
+      expect(bandsButton(canvasElement)).toBeNull();
+    }
+    const without = separatorsOf(canvasElement);
+
+    host("Host: next graph");
+    await waitFor(() => expect(bandsOf(canvasElement).length).toBeGreaterThan(0), {
+      timeout: 10000,
+    });
+    expect(bandsButton(canvasElement)).toHaveAccessibleName("Hide the stage bands");
+    await userEvent.click(bandsButton(canvasElement)!);
+    await waitFor(() => expect(bandsOf(canvasElement)).toHaveLength(0));
+    expect(bandsButton(canvasElement)).toHaveAccessibleName("Show the stage bands");
+
+    host("Host: next graph");
+    await waitFor(() => expect(bandsButton(canvasElement)).toBeNull(), { timeout: 10000 });
+    expect(separatorsOf(canvasElement)).toBe(without);
+
+    // Opened with its bands hidden, the graph has its button all the same.
+    host("Host: next graph");
+    await waitFor(
+      () => expect(bandsButton(canvasElement)).toHaveAccessibleName("Show the stage bands"),
+      { timeout: 10000 },
+    );
+    expect(bandsOf(canvasElement)).toHaveLength(0);
+  },
+};
+
+const FOLDED_GRAPHS: readonly GraphSpec[] = [STATIC_NDA_REDLINE, STATIC_CANDIDATE_SHORTLIST];
+
+/**
+ * A method opened folded into one card has no band yet, so no button: opening
+ * its groups brings both. Folding it again takes the bands away and leaves the
+ * button, which a status, another direction and another style do not move either.
+ * Another graph takes it away, and the first one starts over when it is back.
+ */
+export const StageBandsOnceAGroupOpens: Story = {
+  render: ({ graph: _graph, ...args }) => <HostOfSeveralGraphs {...args} graphs={FOLDED_GRAPHS} />,
+  args: {
+    graphStyle: undefined,
+    config: { ...DEFAULT_GRAPH_CONFIG, graphStyle: GRAPH_STYLE.SIMPLE },
+    styleMenu: [GRAPH_STYLE.SIMPLE, GRAPH_STYLE.DETAILED],
+    initialFoldMode: "folded",
+    initialDirection: GRAPH_DIRECTION.TB,
+    toolbarButtons: [TOOLBAR_BUTTON.STYLE, TOOLBAR_BUTTON.DIRECTION, ...BANDS_AND_FOLDS],
   },
   play: async ({ canvasElement }) => {
     await waitForGraphRender(canvasElement);
     const canvas = within(canvasElement);
-    const bandsButton = () => canvas.queryByRole("button", { name: /the stage bands$/ });
-    const bands = () =>
-      canvasElement.querySelectorAll(`.react-flow__node-${NODE_TYPE_SIMPLE_BAND}`);
-    const separators = () => canvasElement.querySelectorAll(".graph-toolbar-separator").length;
-    const anotherGraph = () =>
-      canvas.getByRole("button", { name: "Host: another graph", hidden: true }).click();
-    expect(bands()).toHaveLength(0);
-    expect(bandsButton()).toBeNull();
-    expect(separators()).toBe(1);
+    expect(bandsButton(canvasElement)).toBeNull();
 
-    anotherGraph();
-    await waitFor(() => expect(bandsButton()).not.toBeNull());
-    expect(separators()).toBe(2);
-    await waitFor(() => expect(bands().length).toBeGreaterThan(0), { timeout: 10000 });
+    await userEvent.click(canvas.getByRole("button", { name: /^Expand all/ }));
+    await waitFor(() => expect(bandsOf(canvasElement).length).toBeGreaterThan(0), {
+      timeout: 10000,
+    });
+    expect(bandsButton(canvasElement)).not.toBeNull();
+
     await userEvent.click(canvas.getByRole("button", { name: /^Fold all/ }));
-    await userEvent.click(bandsButton()!);
-    await waitFor(() => expect(bands()).toHaveLength(0));
-    expect(bandsButton()).toHaveAccessibleName("Show the stage bands");
+    await waitFor(() => expect(bandsOf(canvasElement)).toHaveLength(0), { timeout: 10000 });
+    expect(bandsButton(canvasElement)).not.toBeNull();
+    canvas.getByRole("button", { name: "Host: a status", hidden: true }).click();
+    await pickDirection(canvasElement, "Left-right");
+    await drawnIn(canvasElement, GRAPH_DIRECTION.LR);
+    expect(bandsButton(canvasElement)).not.toBeNull();
 
-    anotherGraph();
-    await waitFor(() => expect(bandsButton()).toBeNull());
+    const pickStyle = async (name: RegExp, drawn: string) => {
+      await userEvent.click(canvas.getByRole("button", { name: /^Graph style:/ }));
+      await userEvent.click(canvas.getByRole("menuitemradio", { name }));
+      await waitFor(() => expect(canvasElement.querySelector(drawn)).not.toBeNull(), {
+        timeout: 10000,
+      });
+    };
+    await pickStyle(/^Detailed/, ".react-flow__node-pipeCard");
+    expect(bandsButton(canvasElement)).toBeNull();
+    await pickStyle(/^Simple/, ".react-flow__node-simpleStep");
+    expect(bandsButton(canvasElement)).not.toBeNull();
+    expect(bandsOf(canvasElement)).toHaveLength(0);
+
+    const card = () =>
+      canvasElement.querySelector<HTMLElement>(".react-flow__node-simpleStep")?.dataset.id;
+    const first = card();
+    const next = () =>
+      canvas.getByRole("button", { name: "Host: next graph", hidden: true }).click();
+    next();
+    await waitFor(() => expect(card()).not.toBe(first), { timeout: 10000 });
+    expect(bandsButton(canvasElement)).toBeNull();
+    next();
+    await waitFor(() => expect(card()).toBe(first), { timeout: 10000 });
+    expect(bandsButton(canvasElement)).toBeNull();
   },
 };
 

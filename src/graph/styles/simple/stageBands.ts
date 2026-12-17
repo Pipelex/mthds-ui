@@ -10,9 +10,8 @@
 // band of another stage is named a stray, so its card can say its own stage.
 // Pure and React-free.
 
-import type { GraphNode, GraphSpec } from "@graph/types";
+import type { GraphNode } from "@graph/types";
 import { NODE_TYPE_SIMPLE_BAND } from "@graph/types";
-import { buildMethodMeaning } from "./meaning";
 import { marksOf } from "./simpleMarks";
 import { PIPE_STAGES, type PipeStage } from "./vocabularies";
 import type { FlowAxis } from "./flowPath";
@@ -58,40 +57,15 @@ function boxOf(node: GraphNode): Box | null {
 }
 
 /**
- * Whether a stage names a band. Support names none, whether a step or a
- * decision states it: the bands only move forward along the arc, so a Support
- * band would relabel every band after it.
- */
-function namesBand(stage: PipeStage | null | undefined): stage is PipeStage {
-  return !!stage && stage !== "support";
-}
-
-/**
- * Whether these stages make bands: at least two different ones that name a
- * band, since one band under the whole drawing says nothing.
- */
-function makeBands(stages: Iterable<PipeStage | null | undefined>): boolean {
-  return new Set([...stages].filter(namesBand)).size >= 2;
-}
-
-/**
- * Whether a method has stage bands to show or hide: its steps' stages, the ones
- * their hints state or the meaning guesses, make bands. Read from the spec, so
- * it holds whichever steps the folds draw; where it is false no drawing of the
- * method has a band.
- */
-export function hasStageBands(spec: GraphSpec): boolean {
-  return makeBands(Object.values(buildMethodMeaning(spec).steps).map((step) => step.stage.value));
-}
-
-/**
- * A drawn step's or decision's stage when it names a band, and how much it
- * counts in its row: one on the subject's thread counts double.
+ * A drawn step's or decision's stage, and how much it counts in its row: one
+ * on the subject's thread counts double. Support labels no band, whether a
+ * step or a decision states it: the bands only move forward along the arc,
+ * so a Support band would relabel every band after it.
  */
 function stageOf(node: GraphNode): { stage: PipeStage; weight: number } | null {
   const marks = marksOf(node.data);
   const drawn = (marks?.kind === "step" && !marks.dot) || marks?.kind === "decision" ? marks : null;
-  if (!drawn || !namesBand(drawn.stage)) return null;
+  if (!drawn?.stage || drawn.stage === "support") return null;
   return { stage: drawn.stage, weight: drawn.onThread ? 2 : 1 };
 }
 
@@ -176,7 +150,6 @@ export function stageBands(
     if (stage && PIPE_STAGES.indexOf(stage) > PIPE_STAGES.indexOf(carried)) carried = stage;
     filled[index] = carried;
   }
-  if (!makeBands(filled)) return NO_BANDS;
 
   // Bands are built in coordinate order, which their geometry reads; numbered
   // along the flow, so the first band of the arc is band 0 whichever way it runs.
@@ -186,6 +159,7 @@ export function stageBands(
     if (last && last.stage === filled[index]) last.end = Math.max(last.end, row.end);
     else bands.push({ stage: filled[index], start: row.start, end: row.end });
   });
+  if (bands.length < 2) return NO_BANDS;
   const strays = new Map<string, string>();
   rows.forEach((row, index) => {
     for (const step of row.staged) {

@@ -6,6 +6,7 @@ import {
   Background,
   BackgroundVariant,
   getViewportForBounds,
+  type NodeChange,
   type ReactFlowProps,
 } from "@xyflow/react";
 
@@ -623,10 +624,10 @@ export interface GraphViewerProps {
   /**
    * Draw no detail panel, for a host that draws its own from `onNodeSelect`. A
    * node click still fires every callback and marks the node, which stays marked
-   * until another node or the background is clicked; a second click on it
-   * changes nothing here, the host deciding whether it closes its panel. An
-   * arrow, whose click opens nothing but that panel, then takes no click, and
-   * `renderDetailExtra` is not called. Reactive. See `docs/graph-styles.md`.
+   * until another node or the background is clicked, or Escape is pressed on it;
+   * a second click on it changes nothing here, the host deciding whether it
+   * closes its panel. A click on an arrow, which opens nothing but that panel,
+   * then does nothing, and `renderDetailExtra` is not called. Reactive. See `docs/graph-styles.md`.
    */
   hideDetailPanel?: boolean;
   /** Render extra content below the built-in detail panel content for the selected node. */
@@ -968,6 +969,8 @@ export function applyStatusOverrides(
   });
 }
 
+const ignoreClick = () => undefined;
+
 /**
  * Asks the browser to hand Escape to the page in its own full screen, so it
  * closes the topmost layer first (Firefox and Safari; the others ignore it).
@@ -1296,15 +1299,6 @@ function GraphViewerCanvas(
   // The stage bands are drawn after the layout (`stageBandToggle`), so hiding
   // them filters their nodes out and lays nothing out again.
   const [showStageBands, setShowStageBands] = React.useState(true);
-  // Offered only on a method with bands to show or hide, read from its spec so
-  // that neither a fold nor the toggle itself takes the button away.
-  const offersStageBands = React.useMemo(
-    () =>
-      styleCapabilities.stageBandToggle &&
-      graphspecRead !== null &&
-      (GRAPH_STYLE_PIPELINES[graphStyle].hasStageBands?.(graphspecRead) ?? false),
-    [styleCapabilities.stageBandToggle, graphspecRead, graphStyle],
-  );
   // Read by the fold's re-framing, which runs outside a render.
   const showStageBandsRef = React.useRef(showStageBands);
   showStageBandsRef.current = showStageBands;
@@ -1372,6 +1366,25 @@ function GraphViewerCanvas(
             ),
     [nodes, drawsStageBands],
   );
+  // The spec the nodes on the canvas were laid out for: set by each layout that
+  // lands, cleared with the nodes. A failure of a spec with no drawing yet,
+  // a new spec's first layout above all, has nothing to go back to.
+  const drawnSpecRef = React.useRef<GraphSpec | null>(null);
+  // The stage bands' button shows once a drawing of this graph has bands, and
+  // then stays for the graph whatever its folds, so that it never shows with
+  // nothing to show or hide and never leaves under the reader's pointer.
+  // `nodes` holds the bands `stageBands` drew even while the toggle hides them.
+  const bandsDrawnForRef = React.useRef<GraphSpec | null>(null);
+  if (nodes.some((node) => node.type === NODE_TYPE_SIMPLE_BAND)) {
+    bandsDrawnForRef.current = drawnSpecRef.current;
+  } else if (bandsDrawnForRef.current !== drawnSpecRef.current) {
+    // Another graph is drawn: this one starts over, should it come back.
+    bandsDrawnForRef.current = null;
+  }
+  const offersStageBands =
+    styleCapabilities.stageBandToggle &&
+    drawnSpecRef.current !== null &&
+    bandsDrawnForRef.current === drawnSpecRef.current;
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>([]);
   const reactFlowRef = React.useRef<AppRFInstance | null>(null);
   const initialDataRef = React.useRef<{
@@ -1749,11 +1762,6 @@ function GraphViewerCanvas(
     },
     [setNodes],
   );
-
-  // The spec the nodes on the canvas were laid out for: set by each layout that
-  // lands, cleared with the nodes. A failure of a spec with no drawing yet,
-  // a new spec's first layout above all, has nothing to go back to.
-  const drawnSpecRef = React.useRef<GraphSpec | null>(null);
 
   // Where a failed layout goes (`routeLayoutFailure`): nowhere when it is stale,
   // to the boundary when the canvas has not drawn its spec yet, and otherwise
@@ -2573,6 +2581,21 @@ function GraphViewerCanvas(
     ],
   );
 
+  // With the panel hidden, the record of the picked node follows its mark:
+  // ReactFlow takes the mark off when Escape is pressed on the node, and a
+  // rebuild must not bring it back.
+  const handleNodesChange = React.useCallback(
+    (changes: NodeChange<AppNode>[]) => {
+      onNodesChange(changes);
+      const unmarked = changes.some(
+        (change) =>
+          change.type === "select" && !change.selected && change.id === selectedNodeIdRef.current,
+      );
+      if (hideDetailPanel && unmarked) setDetailSelection(null);
+    },
+    [onNodesChange, hideDetailPanel],
+  );
+
   // An arrow of a style that draws values as arrows opens the values it
   // carries (toggled off by a second click, as a node is). It is found again by
   // its two ends, which a relayout keeps, rather than by its id, which a new
@@ -2694,8 +2717,11 @@ function GraphViewerCanvas(
   );
 
   const detailOpen = !hideDetailPanel && (detailSelection !== null || conceptOverride !== null);
-  // An arrow's click opens nothing but the viewer's own panel.
+  // An arrow's click opens nothing but the viewer's own panel. With the panel
+  // hidden the arrow still takes it, or it would fall through to the background
+  // and close the host's panel.
   const arrowsOpen = styleCapabilities.valueArrows && !hideDetailPanel;
+  const arrowClick = arrowsOpen ? onEdgeClick : hideDetailPanel ? ignoreClick : undefined;
 
   // The panel the active style opens, and what its projection says beyond the
   // nodes, read once the drawing of that style is the one in place: until a
@@ -3113,10 +3139,10 @@ function GraphViewerCanvas(
             edges={edges}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
-            onNodesChange={onNodesChange}
+            onNodesChange={handleNodesChange}
             onEdgesChange={onEdgesChange}
             onNodeClick={interactive ? onNodeClick : undefined}
-            onEdgeClick={interactive && arrowsOpen ? onEdgeClick : undefined}
+            onEdgeClick={interactive ? arrowClick : undefined}
             onPaneClick={interactive ? handlePaneClick : undefined}
             onInit={onInit}
             fitView={interactive}
