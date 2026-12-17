@@ -765,6 +765,9 @@ export function GraphToolbar({
             onIssueClick={onValidationIssueClick}
             placement={validationPanelPlacement(position)}
             heading={label}
+            regionLabel={labels.validationPanel}
+            emptyText={labels.validationEmpty}
+            fixLabel={labels.validationFix}
           />
         )}
       </div>,
@@ -907,16 +910,21 @@ export function GraphToolbar({
     );
   }
 
-  const groups = [
-    validationGroup,
-    styleGroup,
-    drawingGroup,
-    foldGroup,
-    pictureGroup,
-    zoomGroup,
-    fullScreenGroup,
-    themeGroup,
-  ].filter((group) => group.length > 0);
+  // Each group keyed by its name, so one appearing or leaving (the validation
+  // widget, the stage bands) remounts none of the others: an open style menu
+  // stays open and the focused button keeps the focus.
+  const groups = (
+    [
+      ["validation", validationGroup],
+      ["style", styleGroup],
+      ["drawing", drawingGroup],
+      ["folds", foldGroup],
+      ["picture", pictureGroup],
+      ["zoom", zoomGroup],
+      ["fullScreen", fullScreenGroup],
+      ["theme", themeGroup],
+    ] as const
+  ).filter(([, group]) => group.length > 0);
   if (groups.length === 0) return null;
 
   return (
@@ -931,8 +939,8 @@ export function GraphToolbar({
         aria-label={labels.toolbar}
         aria-orientation={orientation}
       >
-        {groups.map((group, index) => (
-          <React.Fragment key={index}>
+        {groups.map(([name, group], index) => (
+          <React.Fragment key={name}>
             {index > 0 && <div className="graph-toolbar-separator" />}
             {group}
           </React.Fragment>

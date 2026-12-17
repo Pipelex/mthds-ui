@@ -12,6 +12,8 @@ export const GRAPH_IMAGE_MARGIN_PX = 32;
 export const GRAPH_IMAGE_SCALE = 2;
 /** The longest side a browser draws a picture at without failing, in pixels. */
 export const GRAPH_IMAGE_LONGEST_SIDE_PX = 8192;
+/** The most pixels a browser draws one picture with, iOS Safari's canvas limit being the lowest. */
+export const GRAPH_IMAGE_MAX_PIXELS = 16_777_216;
 /** The file name a picture is saved under when the host names none. */
 export const GRAPH_IMAGE_DEFAULT_NAME = "graph";
 
@@ -19,10 +21,15 @@ const PNG = "image/png";
 
 /**
  * The scale a picture of a `width` by `height` drawing is made at: twice its
- * size, or less when that would take its longest side past the browser's limit.
+ * size, or less when that would take its longest side or its pixel count past
+ * what a browser draws.
  */
 export function graphImageScale(width: number, height: number): number {
-  return Math.min(GRAPH_IMAGE_SCALE, GRAPH_IMAGE_LONGEST_SIDE_PX / Math.max(width, height));
+  return Math.min(
+    GRAPH_IMAGE_SCALE,
+    GRAPH_IMAGE_LONGEST_SIDE_PX / Math.max(width, height),
+    Math.sqrt(GRAPH_IMAGE_MAX_PIXELS / (width * height)),
+  );
 }
 
 /** The file name a picture is saved under: the host's, ending in `.png`, or the default. */

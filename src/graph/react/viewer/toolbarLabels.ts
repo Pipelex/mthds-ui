@@ -15,7 +15,12 @@ import {
   type ValidationState,
 } from "@graph/types";
 import { GRAPH_STYLES } from "@graph/styles/graphStyles";
-import { validationLabel } from "./ValidationPanel";
+import {
+  VALIDATION_FIX_LABEL,
+  VALIDATION_PANEL_LABEL,
+  validationEmptyText,
+  validationLabel,
+} from "./ValidationPanel";
 
 export interface GraphToolbarLabels {
   /** The toolbar's own accessible name. */
@@ -71,6 +76,12 @@ export interface GraphToolbarLabels {
   themeNames: Record<GraphThemeMode, string>;
   /** The validation button and its panel's heading, given the state and the issue count. */
   validation: (state: ValidationState, issueCount: number) => string;
+  /** The validation panel's accessible name. */
+  validationPanel: string;
+  /** The validation panel's text when it lists no issue, given the state. */
+  validationEmpty: (state: ValidationState) => string;
+  /** The words before an issue's suggested fix. */
+  validationFix: string;
 }
 
 /** The toolbar's English words, the default of every label. */
@@ -117,6 +128,9 @@ export const DEFAULT_TOOLBAR_LABELS: GraphToolbarLabels = {
     [GRAPH_THEME_MODE.DARK]: "dark",
   },
   validation: validationLabel,
+  validationPanel: VALIDATION_PANEL_LABEL,
+  validationEmpty: validationEmptyText,
+  validationFix: VALIDATION_FIX_LABEL,
 };
 
 /** The name tables of the labels, each merged key by key over the English. */

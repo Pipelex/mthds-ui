@@ -29,8 +29,12 @@ export function usePopoverDismiss(
         onDismissRef.current("outside");
       }
     };
+    // The popover takes the key (`preventDefault`), so a layer below it, the
+    // detail panel or the full screen, does not close with it.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onDismissRef.current("escape");
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      onDismissRef.current("escape");
     };
     document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("keydown", onKeyDown);

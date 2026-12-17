@@ -67,7 +67,7 @@ import type {
   ResolveUrl,
 } from "@pipelex/mthds-form/react";
 import type { GraphArtifacts } from "./graphArtifacts";
-import { DetailPanel } from "../detail/DetailPanel";
+import { DetailPanel, escapeBelongsAbove } from "../detail/DetailPanel";
 import { useResizable } from "../detail/useResizable";
 import { ConceptDetailPanel } from "../detail/ConceptDetailPanel";
 import { STYLE_DETAIL_PANELS, selectedNodeId } from "./styleDetailPanels";
@@ -1172,6 +1172,17 @@ function GraphViewerCanvas(
   // The method (the spec as the host gave it) Automatic last decided for: it
   // decides once per method, on its first interactive draw.
   const autoDecidedForRef = React.useRef<GraphSpec | null>(null);
+  // The method Automatic is deciding for now, while its two layouts run: a
+  // resize or a switch from the still drawing meanwhile starts no second pair.
+  const autoDecidingForRef = React.useRef<GraphSpec | null>(null);
+  // Moves on with every request for a direction, the reader's pick and each
+  // Automatic decision: a layout that started under an older one, the first
+  // draw's included, draws nothing over the newer request when it lands.
+  const directionRevisionRef = React.useRef(0);
+  // Bumped by every pick of a direction, so the relayout effect runs even
+  // when the pick leaves the direction state as it was: the first draw it
+  // supersedes draws nothing, and the pick's relayout draws in its place.
+  const [directionRequest, setDirectionRequest] = React.useState(0);
 
   // Resolve the externally-driven mode on every render so prop AND config
   // changes both propagate (regression for PR-41 review comments: prop
@@ -1746,8 +1757,8 @@ function GraphViewerCanvas(
 
   // The Automatic direction: the drawing laid out both ways, and the direction
   // whose fit draws its nodes larger (`chooseAutoDirection`), with its layout.
-  // `measured` is false when the canvas could not be measured (drawn out of
-  // sight), so left to right was kept for want of a comparison.
+  // `measured` is false when the canvas has no size (drawn out of sight), so
+  // left to right was kept for want of a comparison.
   const layoutAutomatically = React.useCallback(
     async (
       nodes: GraphNode[],
@@ -1764,17 +1775,37 @@ function GraphViewerCanvas(
       const leftRightZoom = fitZoomOfLayout(style, leftRight, spec, analysis);
       const topDownZoom = fitZoomOfLayout(style, topDown, spec, analysis);
       const chosen = chooseAutoDirection(leftRightZoom, topDownZoom);
+      // A canvas with a size has decided, even for a drawing with nothing to
+      // measure; only a canvas out of sight waits for a size to decide in.
+      const container = containerRef.current;
+      const view = container ? visibleFlowSize(container) : null;
       return {
         direction: chosen,
         layouted: chosen === GRAPH_DIRECTION.TB ? topDown : leftRight,
-        measured: leftRightZoom !== null && topDownZoom !== null,
+        measured: view !== null && view.width > 0 && view.height > 0,
       };
     },
     [fitZoomOfLayout],
   );
 
+  // The view a drawing opens with: fitted, then the host's zoom and its pan to
+  // the top, when it set them.
+  const fitFirstView = React.useCallback(() => {
+    const flow = reactFlowRef.current;
+    if (!flow) return;
+    void flow.fitView({ padding: fitPaddingNow() });
+    if (initialZoomRef.current !== undefined && initialZoomRef.current !== null) {
+      void flow.zoomTo(initialZoomRef.current);
+    }
+    if (panToTopRef.current) {
+      const vp = flow.getViewport();
+      void flow.setViewport({ x: vp.x, y: 20, zoom: vp.zoom });
+    }
+  }, [fitPaddingNow]);
+
   // A relayout of the drawing on screen put in place: cached, framed, drawn in
-  // the direction it was laid out in, then fitted to view.
+  // the direction it was laid out in, then fitted to view, or given the view a
+  // drawing opens with when it is the first the reader sees (`firstView`).
   const showRelayout = React.useCallback(
     (
       data: NonNullable<typeof initialDataRef.current>,
@@ -1785,6 +1816,7 @@ function GraphViewerCanvas(
       },
       laidOutDirection: GraphDirection,
       isStale: () => boolean,
+      firstView = false,
     ) => {
       layoutCacheRef.current = {
         nodes: relayouted.nodes,
@@ -1807,45 +1839,54 @@ function GraphViewerCanvas(
       drawnSpecRef.current = data._graphspec;
       setLayoutFailure(null);
       setTimeout(() => {
-        if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-          void reactFlowRef.current.fitView({ padding: fitPaddingNow() });
-        }
+        if (isStale() || !reactFlowRef.current || !interactiveRef.current) return;
+        if (firstView) fitFirstView();
+        else void reactFlowRef.current.fitView({ padding: fitPaddingNow() });
       }, 50);
     },
-    [frameLayout, decorateNodes, decorateEdges, fitPaddingNow],
+    [frameLayout, decorateNodes, decorateEdges, fitPaddingNow, fitFirstView],
   );
 
   // Automatic decided again for the drawing on screen, at its folds and in the
   // canvas as it stands: when the reader picks Automatic, when a still drawing
   // becomes the canvas, or when a canvas drawn out of sight first gets a size,
-  // the last two only for a method not decided yet.
-  const decideAutoNow = React.useCallback(() => {
-    const data = initialDataRef.current;
-    if (!data) return;
-    const method = graphspecReadRef.current;
-    // Stale once another spec is drawn, or the drawing changed (a fold) while
-    // both layouts ran: this one would undo it.
-    const isStale = () =>
-      initialDataRef.current !== data ||
-      isLayoutStale(false, data._graphspec, graphspecRef.current);
-    void (async () => {
-      try {
-        const automatic = await layoutAutomatically(
-          data.nodes,
-          data.edges,
-          data._graphStyle,
-          data._graphspec,
-          data._analysis,
-        );
-        // A pick made while both layouts ran wins over this one.
-        if (isStale() || directionChoiceRef.current !== GRAPH_DIRECTION_AUTO) return;
-        if (automatic.measured) autoDecidedForRef.current = method;
-        showRelayout(data, automatic.layouted, automatic.direction, isStale);
-      } catch (err) {
-        reportLayoutFailure(err, data._graphspec, isStale());
-      }
-    })();
-  }, [layoutAutomatically, showRelayout, reportLayoutFailure]);
+  // the last two only for a method not decided yet. `firstView` gives the
+  // drawing the view it opens with, for the first one the reader sees.
+  const decideAutoNow = React.useCallback(
+    (firstView = false) => {
+      const data = initialDataRef.current;
+      if (!data) return;
+      const method = graphspecReadRef.current;
+      const revision = ++directionRevisionRef.current;
+      autoDecidingForRef.current = method;
+      // Stale once another spec is drawn, the drawing changed (a fold) while
+      // both layouts ran, which this one would undo, or a newer direction was
+      // asked for meanwhile, the reader's pick included.
+      const isStale = () =>
+        initialDataRef.current !== data ||
+        directionRevisionRef.current !== revision ||
+        isLayoutStale(false, data._graphspec, graphspecRef.current);
+      void (async () => {
+        try {
+          const automatic = await layoutAutomatically(
+            data.nodes,
+            data.edges,
+            data._graphStyle,
+            data._graphspec,
+            data._analysis,
+          );
+          if (isStale()) return;
+          if (automatic.measured) autoDecidedForRef.current = method;
+          showRelayout(data, automatic.layouted, automatic.direction, isStale, firstView);
+        } catch (err) {
+          reportLayoutFailure(err, data._graphspec, isStale());
+        } finally {
+          if (directionRevisionRef.current === revision) autoDecidingForRef.current = null;
+        }
+      })();
+    },
+    [layoutAutomatically, showRelayout, reportLayoutFailure],
+  );
 
   // The Direction button: Top-down or Left-right redraws the graph that way;
   // Automatic decides again, now. The pick holds for this graph only.
@@ -1853,8 +1894,14 @@ function GraphViewerCanvas(
     (choice: GraphDirectionChoice) => {
       directionChoiceRef.current = choice;
       setDirectionChoice(choice);
-      if (choice === GRAPH_DIRECTION_AUTO) decideAutoNow();
-      else setDirection(choice);
+      if (choice === GRAPH_DIRECTION_AUTO) {
+        decideAutoNow();
+        return;
+      }
+      directionRevisionRef.current += 1;
+      autoDecidingForRef.current = null;
+      setDirection(choice);
+      setDirectionRequest((request) => request + 1);
     },
     [decideAutoNow],
   );
@@ -1874,7 +1921,10 @@ function GraphViewerCanvas(
       return;
     }
     let cancelled = false;
-    const isStale = () => isLayoutStale(cancelled, data._graphspec, graphspecRef.current);
+    const revision = directionRevisionRef.current;
+    const isStale = () =>
+      directionRevisionRef.current !== revision ||
+      isLayoutStale(cancelled, data._graphspec, graphspecRef.current);
 
     void (async () => {
       try {
@@ -1896,7 +1946,7 @@ function GraphViewerCanvas(
     return () => {
       cancelled = true;
     };
-  }, [direction, layoutConfig]);
+  }, [direction, layoutConfig, directionRequest]);
 
   // Rebuild controllers when showControllers or collapse state changes (reuses cached layout)
   React.useEffect(() => {
@@ -2069,6 +2119,11 @@ function GraphViewerCanvas(
       choice === GRAPH_DIRECTION_AUTO &&
       interactiveRef.current &&
       autoDecidedForRef.current !== method;
+    // A direction asked for while this build runs (the reader's pick, or the
+    // Automatic decision of a still drawing that became the canvas) draws
+    // instead of it: its own relayout lays out this same drawing.
+    const revision = decidesAuto ? ++directionRevisionRef.current : directionRevisionRef.current;
+    if (decidesAuto) autoDecidingForRef.current = method;
     const plannedDirection: GraphDirection =
       choice !== GRAPH_DIRECTION_AUTO
         ? choice
@@ -2113,7 +2168,10 @@ function GraphViewerCanvas(
                   { x: number; y: number; width: number; height: number }
                 >,
               };
-        if (isStale()) return;
+        if (decidesAuto && directionRevisionRef.current === revision) {
+          autoDecidingForRef.current = null;
+        }
+        if (isStale() || directionRevisionRef.current !== revision) return;
         layoutCacheRef.current = {
           nodes: layouted.nodes,
           edges: layouted.edges,
@@ -2138,18 +2196,12 @@ function GraphViewerCanvas(
 
         // Fit view after render, then apply zoom/pan overrides
         setTimeout(() => {
-          if (!isStale() && reactFlowRef.current && interactiveRef.current) {
-            void reactFlowRef.current.fitView({ padding: fitPaddingNow() });
-            if (initialZoomRef.current !== undefined && initialZoomRef.current !== null) {
-              void reactFlowRef.current.zoomTo(initialZoomRef.current);
-            }
-            if (panToTopRef.current) {
-              const vp = reactFlowRef.current.getViewport();
-              void reactFlowRef.current.setViewport({ x: vp.x, y: 20, zoom: vp.zoom });
-            }
-          }
+          if (!isStale() && reactFlowRef.current && interactiveRef.current) fitFirstView();
         }, 100);
       } catch (err) {
+        if (decidesAuto && directionRevisionRef.current === revision) {
+          autoDecidingForRef.current = null;
+        }
         reportLayoutFailure(err, graphspec, isStale());
       }
     })();
@@ -2232,6 +2284,9 @@ function GraphViewerCanvas(
     };
 
     const foldDirection = directionRef.current;
+    // A direction asked for while the fold is laid out lays this folded
+    // drawing out itself, in its own direction, so the fold draws nothing.
+    const foldRevision = directionRevisionRef.current;
     void (async () => {
       try {
         const layouted = await getLayoutedElements(
@@ -2242,7 +2297,7 @@ function GraphViewerCanvas(
           currentGraphspec,
           projected.analysis,
         );
-        if (isStale()) return;
+        if (isStale() || directionRevisionRef.current !== foldRevision) return;
         layoutCacheRef.current = {
           nodes: layouted.nodes,
           edges: layouted.edges,
@@ -2506,7 +2561,7 @@ function GraphViewerCanvas(
       directionChoiceRef.current === GRAPH_DIRECTION_AUTO &&
       autoDecidedForRef.current !== graphspecReadRef.current
     ) {
-      decideAutoNow();
+      if (autoDecidingForRef.current !== graphspecReadRef.current) decideAutoNow(true);
       return;
     }
     const timer = setTimeout(() => {
@@ -2526,13 +2581,14 @@ function GraphViewerCanvas(
       if (
         directionChoiceRef.current !== GRAPH_DIRECTION_AUTO ||
         autoDecidedForRef.current === graphspecReadRef.current ||
+        autoDecidingForRef.current === graphspecReadRef.current ||
         !initialDataRef.current ||
         initialDataRef.current._graphspec !== drawnSpecRef.current
       ) {
         return;
       }
       const view = visibleFlowSize(container);
-      if (view && view.width > 0 && view.height > 0) decideAutoNow();
+      if (view && view.width > 0 && view.height > 0) decideAutoNow(true);
     });
     observer.observe(container);
     return () => observer.disconnect();
@@ -2640,12 +2696,13 @@ function GraphViewerCanvas(
   // Use the RAW analysis (pre-fold) so we can refold already-folded controllers.
   const rawAnalysis = rawGraphDataRef.current?.analysis;
   const allControllerIds = rawAnalysis?.controllerNodeIds;
-  // Fold-all and expand-all, where the style supports them; a style whose folds
-  // are undone from controller frames offers them only while those are shown.
+  // Fold-all and expand-all, where the style supports them (`foldActions`, which
+  // the host's handle calls); a style whose folds are undone from controller
+  // frames offers them in the toolbar only while those are shown.
   const foldControlsAvailable =
     styleCapabilities.foldAll && (!styleCapabilities.controllerFrameToggle || showControllers);
-  const foldAllProps = React.useMemo(() => {
-    if (!foldControlsAvailable || !allControllerIds || allControllerIds.size === 0) {
+  const foldActions = React.useMemo(() => {
+    if (!styleCapabilities.foldAll || !allControllerIds || allControllerIds.size === 0) {
       return {
         onFoldAll: undefined as undefined | (() => void),
         onExpandAll: undefined as undefined | (() => void),
@@ -2696,13 +2753,25 @@ function GraphViewerCanvas(
       resetFoldsDisabled: atSuggested,
     };
   }, [
-    foldControlsAvailable,
+    styleCapabilities.foldAll,
     allControllerIds,
     rawAnalysis,
     graphStyle,
     foldedControllers,
     markReaderFolds,
   ]);
+  const foldAllProps = React.useMemo(
+    () =>
+      foldControlsAvailable
+        ? foldActions
+        : {
+            ...foldActions,
+            onFoldAll: undefined,
+            onExpandAll: undefined,
+            onResetFolds: undefined,
+          },
+    [foldControlsAvailable, foldActions],
+  );
 
   const styleMenuOptions = React.useMemo(() => resolveStyleMenu(styleMenu), [styleMenu]);
 
@@ -2718,14 +2787,17 @@ function GraphViewerCanvas(
     const container = containerRef.current;
     const flow = reactFlowRef.current;
     if (!container || !flow) return;
+    // The picture goes where the host said when it was asked for: a graph the
+    // host draws in its place meanwhile neither renames nor reroutes it, and
+    // a picture of a graph since replaced is not saved at all.
+    const method = graphspecReadRef.current;
+    const fileName = graphImageFileName(imageFileNameRef.current);
+    const save = saveFilesRef.current;
     setDownloading(true);
     try {
       const picture = await graphImage(container, flow);
-      await saveGraphImage(
-        picture,
-        graphImageFileName(imageFileNameRef.current),
-        saveFilesRef.current,
-      );
+      if (graphspecReadRef.current !== method) return;
+      await saveGraphImage(picture, fileName, save);
     } catch (error) {
       const report = onImageDownloadErrorRef.current;
       if (report) report(error);
@@ -2780,19 +2852,48 @@ function GraphViewerCanvas(
       }
     };
   }, []);
-  // The browser takes Escape out of its own full screen; the overlay listens.
+  // The overlay is put in the browser's top layer, where a host's transform,
+  // clipping or stacking cannot reach it, through the Popover API where the
+  // browser has it; elsewhere it stays a fixed overlay. The container is the
+  // same element either way, so the drawing keeps its state.
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (fullScreen !== "overlay" || !container || typeof container.showPopover !== "function") {
+      return;
+    }
+    container.setAttribute("popover", "manual");
+    try {
+      container.showPopover();
+    } catch {
+      container.removeAttribute("popover");
+      return;
+    }
+    return () => {
+      if (container.matches(":popover-open")) container.hidePopover();
+      container.removeAttribute("popover");
+    };
+  }, [fullScreen]);
+  // The browser takes Escape out of its own full screen; the overlay listens,
+  // on the window, so it hears the key after every layer above it (a menu,
+  // the detail panel, a dialog) has had the chance to take it.
   React.useEffect(() => {
     if (fullScreen !== "overlay") return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFullScreen(null);
+      if (event.key !== "Escape" || escapeBelongsAbove(event, containerRef.current)) return;
+      setFullScreen(null);
     };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [fullScreen]);
-  // A still drawing or an error state has no full screen.
+  // A still drawing or an error state has no full screen, and neither has a
+  // toolbar whose full-screen button the host took away, which would leave a
+  // reader on a touch screen no way out.
+  const fullScreenClosable = !hideToolbar && toolbarButtonSet.has(TOOLBAR_BUTTON.FULL_SCREEN);
   React.useEffect(() => {
-    if ((!interactive || failed) && fullScreen !== null) changeFullScreen(false);
-  }, [interactive, failed, fullScreen, changeFullScreen]);
+    if ((!interactive || failed || !fullScreenClosable) && fullScreen !== null) {
+      changeFullScreen(false);
+    }
+  }, [interactive, failed, fullScreenClosable, fullScreen, changeFullScreen]);
   // Opening or leaving it fits the drawing to its new size, once the canvas
   // has taken that size, and opening hands the focus to the close button.
   const prevFullScreenRef = React.useRef(fullScreen);
@@ -2826,21 +2927,30 @@ function GraphViewerCanvas(
   }, [fullScreen, fitPaddingNow]);
 
   // ─── The host's handle ───────────────────────────────────────────────
-  const foldAllPropsRef = React.useRef(foldAllProps);
-  foldAllPropsRef.current = foldAllProps;
+  const foldActionsRef = React.useRef(foldActions);
+  foldActionsRef.current = foldActions;
+  const styleCapabilitiesRef = React.useRef(styleCapabilities);
+  styleCapabilitiesRef.current = styleCapabilities;
   React.useImperativeHandle(
     ref,
     () => ({
       fit: () => {
         void reactFlowRef.current?.fitView({ padding: fitPaddingNow() });
       },
+      // Folded groups are opened again from their frames, so folding in a style
+      // that draws frames on request shows them, as a folded first draw does.
       foldAll: () => {
-        const props = foldAllPropsRef.current;
-        if (!props.foldAllDisabled) props.onFoldAll?.();
+        const actions = foldActionsRef.current;
+        if (actions.foldAllDisabled || !actions.onFoldAll) return;
+        if (styleCapabilitiesRef.current.controllerFrameToggle && !showControllersRef.current) {
+          showControllersRef.current = true;
+          setShowControllers(true);
+        }
+        actions.onFoldAll();
       },
       showAll: () => {
-        const props = foldAllPropsRef.current;
-        if (!props.expandAllDisabled) props.onExpandAll?.();
+        const actions = foldActionsRef.current;
+        if (!actions.expandAllDisabled) actions.onExpandAll?.();
       },
       zoomIn: () => {
         void reactFlowRef.current?.zoomIn();

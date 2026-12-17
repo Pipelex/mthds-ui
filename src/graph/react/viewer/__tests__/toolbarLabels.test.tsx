@@ -11,7 +11,7 @@ import { GRAPH_STYLES } from "@graph/styles/graphStyles";
 import { directionIcon, directionLabel, themeModeLabel } from "../GraphToolbar";
 import { DEFAULT_TOOLBAR_LABELS, resolveToolbarLabels } from "../toolbarLabels";
 import { validationLabel } from "../ValidationPanel";
-import { graphImageFileName, graphImageScale } from "../graphImage";
+import { GRAPH_IMAGE_MAX_PIXELS, graphImageFileName, graphImageScale } from "../graphImage";
 
 describe("resolveToolbarLabels", () => {
   it("is the English labels when the host passes none", () => {
@@ -126,5 +126,27 @@ describe("graphImageScale", () => {
   it("holds the longest side to 8192 pixels", () => {
     expect(graphImageScale(6000, 1000)).toBeCloseTo(8192 / 6000);
     expect(graphImageScale(1000, 6000) * 6000).toBeCloseTo(8192);
+  });
+
+  it("holds the whole picture to the pixels iOS Safari draws", () => {
+    // Twice 3000 by 2500 would be 30 million pixels, both sides under 8192.
+    const scale = graphImageScale(3000, 2500);
+    expect(scale).toBeLessThan(2);
+    expect(3000 * scale * (2500 * scale)).toBeCloseTo(GRAPH_IMAGE_MAX_PIXELS);
+  });
+});
+
+describe("the validation panel's labels", () => {
+  it("are English by default and a host's when it passes them", () => {
+    expect(DEFAULT_TOOLBAR_LABELS.validationPanel).toBe("Validation issues");
+    expect(DEFAULT_TOOLBAR_LABELS.validationFix).toBe("Fix:");
+    expect(DEFAULT_TOOLBAR_LABELS.validationEmpty(VALIDATION_STATE.VALID)).toBe("No issues found.");
+    const labels = resolveToolbarLabels({
+      validationPanel: "Problèmes de validation",
+      validationEmpty: () => "Aucun problème.",
+    });
+    expect(labels.validationPanel).toBe("Problèmes de validation");
+    expect(labels.validationEmpty(VALIDATION_STATE.VALID)).toBe("Aucun problème.");
+    expect(labels.validationFix).toBe("Fix:");
   });
 });

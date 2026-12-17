@@ -118,6 +118,28 @@ export const DirectionCycle: Story = {
   },
 };
 
+/**
+ * A Direction pick made while Automatic is still laying the first draw out
+ * both ways is the one drawn: the first draw, landing later, draws nothing
+ * over it.
+ */
+export const PickDuringFirstLayout: Story = {
+  decorators: [sized("420px", "900px")],
+  args: { graph: { graphSpec: makeWideParallel(40) }, showThemeToggle: false },
+  play: async ({ canvasElement }) => {
+    // Automatic would draw this canvas left to right; the reader picks Top-down at once.
+    await waitFor(() => expect(directionButton(canvasElement)).toBeInTheDocument());
+    await userEvent.click(directionButton(canvasElement));
+    expect(directionButton(canvasElement).dataset.direction).toBe(GRAPH_DIRECTION.TB);
+    await waitForGraphRender(canvasElement);
+    await drawnIn(canvasElement, GRAPH_DIRECTION.TB);
+    // And it stays so once every layout has landed.
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    expect(directionButton(canvasElement).dataset.drawnDirection).toBe(GRAPH_DIRECTION.TB);
+    expect(directionButton(canvasElement).dataset.direction).toBe(GRAPH_DIRECTION.TB);
+  },
+};
+
 /** A host that asks for one direction: the graph opens that way and no measuring decides. */
 export const HostDirection: Story = {
   decorators: [sized("1200px", "420px")],
@@ -330,6 +352,96 @@ export const FullScreenOverlay: Story = {
   },
 };
 
+/** The overlay without the Fullscreen API, as on an iPhone. */
+function withoutFullscreenApi(canvasElement: HTMLElement): HTMLElement {
+  const container = canvasElement.querySelector<HTMLElement>(".react-flow-container")!;
+  Object.defineProperty(container, "requestFullscreen", { value: undefined, configurable: true });
+  return container;
+}
+
+/**
+ * In the overlay, an Escape that closes the style menu closes only the menu;
+ * the next one leaves the full screen.
+ */
+export const FullScreenOverlayEscapeClosesTheMenuFirst: Story = {
+  decorators: [sized("600px", "400px")],
+  args: {
+    graph: { graphSpec: LIVE_CV_SCREENING },
+    styleMenu: [GRAPH_STYLE.SIMPLE, GRAPH_STYLE.DETAILED],
+  },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const container = withoutFullscreenApi(canvasElement);
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Full screen" }));
+    await waitFor(() => expect(container).toHaveClass("react-flow-container--overlay"));
+
+    await userEvent.click(canvas.getByRole("button", { name: /^Graph style:/ }));
+    await waitFor(() => expect(canvas.getByRole("menu")).toBeInTheDocument());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(canvas.queryByRole("menu")).toBeNull());
+    expect(container).toHaveClass("react-flow-container--overlay");
+
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(container).not.toHaveClass("react-flow-container--full-screen"));
+  },
+};
+
+/**
+ * A host that scales and clips the viewer's box: the overlay, in the browser's
+ * top layer, still covers the whole window.
+ */
+export const FullScreenOverlayInATransformedHost: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ transform: "scale(0.5)", overflow: "hidden", width: 600, height: 400 }}>
+        <div style={{ width: "100%", height: "100%", position: "relative" }}>
+          <Story />
+        </div>
+      </div>
+    ),
+  ],
+  args: { graph: { graphSpec: LIVE_CV_SCREENING } },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const container = withoutFullscreenApi(canvasElement);
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Full screen" }));
+    await waitFor(() => expect(container).toHaveClass("react-flow-container--overlay"));
+    const box = container.getBoundingClientRect();
+    expect(box.left).toBe(0);
+    expect(box.top).toBe(0);
+    expect(box.width).toBe(window.innerWidth);
+  },
+};
+
+/** A host that hides the toolbar while the overlay is open takes the reader out of it. */
+function HostHidingTheToolbar(props: GraphViewerProps) {
+  const [hidden, setHidden] = React.useState(false);
+  return (
+    <div style={{ width: 600, height: 400, position: "relative" }}>
+      <GraphViewer {...props} hideToolbar={hidden} />
+      <button type="button" onClick={() => setHidden(true)}>
+        Host: hide the toolbar
+      </button>
+    </div>
+  );
+}
+
+export const FullScreenLeftWhenItsButtonGoes: Story = {
+  render: (args) => <HostHidingTheToolbar {...args} />,
+  args: { graph: { graphSpec: LIVE_CV_SCREENING } },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const container = withoutFullscreenApi(canvasElement);
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Full screen" }));
+    await waitFor(() => expect(container).toHaveClass("react-flow-container--overlay"));
+    // The host's own button, under the overlay, pressed as a script would.
+    canvas.getByRole("button", { name: "Host: hide the toolbar", hidden: true }).click();
+    await waitFor(() => expect(container).not.toHaveClass("react-flow-container--full-screen"));
+  },
+};
+
 /** The close button leaves the full screen too, whichever way it was opened. */
 export const FullScreenClose: Story = {
   decorators: [sized("600px", "400px")],
@@ -388,5 +500,25 @@ export const HostHandle: Story = {
     await waitFor(() => expect(expandAll()).toBeDisabled(), { timeout: 10000 });
 
     await userEvent.click(canvas.getByRole("button", { name: "Host: fit" }));
+  },
+};
+
+/**
+ * Fold all through the handle in the detailed style with its controller frames
+ * hidden, the default: the frames show, so the folded groups can be opened.
+ */
+export const HostHandleFoldsWithFramesHidden: Story = {
+  render: (args) => <HostWithHandle {...args} />,
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, graphStyle: GRAPH_STYLE.DETAILED },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const canvas = within(canvasElement);
+    expect(canvas.queryByRole("button", { name: /^Expand all controllers/ })).toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Host: fold all" }));
+    await waitFor(
+      () => expect(canvas.getByRole("button", { name: /^Expand all controllers/ })).toBeEnabled(),
+      { timeout: 10000 },
+    );
   },
 };

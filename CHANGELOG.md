@@ -5,14 +5,15 @@
 ### Added
 
 - **`toolbarButtons` and `toolbarLabels` on `GraphViewer`**: a host lists the toolbar's buttons it lets show, by name (`TOOLBAR_BUTTON`, `ToolbarButton`, every one by default), and passes any label or tooltip translated (`GraphToolbarLabelOverrides`, over `DEFAULT_TOOLBAR_LABELS`), so it can use the viewer's toolbar as its own. See [docs/graph-toolbar.md](docs/graph-toolbar.md).
-- **Download as image and Full screen in the toolbar**: Download as image saves the whole graph as a PNG at twice its size under `imageFileName`, through `saveFiles` when the host passes it, and reports a failure to `onImageDownloadError`; Full screen shows the same drawing over the whole screen, by the browser's Fullscreen API or as an overlay where it is missing, and leaves it with its close button or Escape. `modern-screenshot` is a new dependency, imported only when a picture is asked for.
+- **Download as image and Full screen in the toolbar**: Download as image saves the whole graph as a PNG at twice its size under `imageFileName`, through `saveFiles` when the host passes it, and reports a failure to `onImageDownloadError`; Full screen shows the same drawing over the whole screen, by the browser's Fullscreen API or, where it is missing, as an overlay in the browser's top layer, and leaves it with its close button or Escape. `modern-screenshot` is a new dependency, imported only when a picture is asked for.
 - **`GraphViewerHandle` through `GraphViewer`'s `ref`**: `fit`, `foldAll`, `showAll`, `zoomIn` and `zoomOut`, for a host acting on the graph from outside the toolbar.
 
 ### Changed
 
-- **Graphs open in the Automatic direction (Breaking)**: `initialDirection` and `config.direction` take `"auto"` (`GRAPH_DIRECTION_AUTO`, `GraphDirectionChoice`), now the default in `DEFAULT_GRAPH_CONFIG` and the standalone viewer, which lays a graph out both ways on its first draw and keeps the direction that draws the nodes larger in the canvas, a tie keeping left to right. Pass `initialDirection="LR"` to keep the previous default; a still drawing is still drawn left to right.
+- **Graphs open in the Automatic direction (Breaking)**: `initialDirection` and `config.direction` take `"auto"` (`GRAPH_DIRECTION_AUTO`, `GraphDirectionChoice`), now the default in `DEFAULT_GRAPH_CONFIG` and the standalone viewer, which lays a graph out both ways on its first draw and keeps the direction that draws the nodes larger in the canvas, a tie keeping left to right. Pass `initialDirection="LR"` to keep the previous default; a still drawing Automatic has not decided for yet opens left to right.
 - **The Direction button has three states (Breaking)**: Automatic, Top-down and Left-right, each click moving to the next, labelled "Direction: Automatic — switch to Top-down" where it read "Switch to vertical layout". A pick holds for the graph on screen, and a new graph opens in the host's direction again.
-- **The toolbar's order and name**: the controller frames, the stage bands and the Direction now come before the fold buttons, and the bar is a `role="toolbar"` named "Graph tools".
+- **The toolbar's order, name and wrapping**: the controller frames, the stage bands and the Direction now come before the fold buttons, the bar is a `role="toolbar"` named "Graph tools", and a bar longer than its canvas wraps at every size rather than only on a phone.
+- **Escape closes only the topmost layer**: the style menu, the validation panel and the detail panel take the Escape that closes them (`preventDefault`), so the layer below them stays open.
 
 ### Fixed
 
