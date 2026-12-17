@@ -283,6 +283,7 @@ const DOWNLOAD_IMAGE_ICON = (
   </svg>
 );
 
+// Full screen: two arrows pulling opposite corners apart.
 const FULL_SCREEN_ICON = (
   <svg
     viewBox="0 0 24 24"
@@ -296,8 +297,8 @@ const FULL_SCREEN_ICON = (
   >
     <polyline points="15 3 21 3 21 9" />
     <polyline points="9 21 3 21 3 15" />
-    <polyline points="21 15 21 21 15 21" />
-    <polyline points="3 9 3 3 9 3" />
+    <line x1="21" y1="3" x2="14" y2="10" />
+    <line x1="3" y1="21" x2="10" y2="14" />
   </svg>
 );
 
@@ -348,6 +349,7 @@ const PLUS_ICON = (
   </svg>
 );
 
+// Fit view: the chart in a frame, four corner brackets around a small box.
 const FIT_VIEW_ICON = (
   <svg
     viewBox="0 0 24 24"
@@ -359,10 +361,11 @@ const FIT_VIEW_ICON = (
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    <polyline points="15 3 21 3 21 9" />
-    <polyline points="9 21 3 21 3 15" />
-    <line x1="21" y1="3" x2="14" y2="10" />
-    <line x1="3" y1="21" x2="10" y2="14" />
+    <path d="M3 8V5a2 2 0 0 1 2-2h3" />
+    <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+    <path d="M21 16v3a2 2 0 0 1-2 2h-3" />
+    <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+    <rect x="7.5" y="8.5" width="9" height="7" rx="1" />
   </svg>
 );
 
