@@ -21,37 +21,27 @@ export interface MenuBox {
 }
 
 /**
- * The part of `box` inside every one of `clips`: what the reader sees of it.
- * Empty (its right not past its left, or its bottom not past its top) when
- * they hide it whole.
+ * The room a menu may take: the part of the viewer inside the window, less a
+ * margin. An open detail panel covers the viewer from `panelLeft` on, so the
+ * menu keeps clear of it where the rest of the viewer holds a menu, and lies
+ * over the panel where it does not.
  */
-export function clippedBox(box: MenuBox, clips: readonly MenuBox[]): MenuBox {
-  return {
-    left: Math.max(box.left, ...clips.map((clip) => clip.left)),
-    top: Math.max(box.top, ...clips.map((clip) => clip.top)),
-    right: Math.min(box.right, ...clips.map((clip) => clip.right)),
-    bottom: Math.min(box.bottom, ...clips.map((clip) => clip.bottom)),
-  };
-}
-
-/**
- * The room a menu may take: the part of the viewer in sight, less a margin. An
- * open detail panel covers the viewer from `panelLeft` on, so the menu keeps
- * clear of it where the rest of the viewer holds a menu, and lies over the
- * panel where it does not.
- */
-export function menuRoom(inSight: MenuBox, panelLeft = Infinity): MenuBox {
-  const left = inSight.left + MENU_MARGIN;
-  const top = inSight.top + MENU_MARGIN;
-  const right = inSight.right - MENU_MARGIN;
+export function menuRoom(viewer: MenuBox, screen: MenuBox, panelLeft = Infinity): MenuBox {
+  const left = Math.max(viewer.left, screen.left) + MENU_MARGIN;
+  const top = Math.max(viewer.top, screen.top) + MENU_MARGIN;
+  const right = Math.min(viewer.right, screen.right) - MENU_MARGIN;
+  const bottom = Math.min(viewer.bottom, screen.bottom) - MENU_MARGIN;
   const besidePanel = Math.min(right, panelLeft - MENU_MARGIN);
   return {
     left,
     top,
     right: Math.max(left, besidePanel - left >= MENU_MIN_WIDTH ? besidePanel : right),
-    bottom: Math.max(top, inSight.bottom - MENU_MARGIN),
+    bottom: Math.max(top, bottom),
   };
 }
+
+/** The least height, a row's, for a menu to scroll in beside its button; under it, it covers it. */
+const MENU_MIN_HEIGHT = 60;
 
 /** `start` held so that a span of `size` from it stays between `min` and `max`. */
 function held(start: number, size: number, min: number, max: number): number {
@@ -59,26 +49,32 @@ function held(start: number, size: number, min: number, max: number): number {
 }
 
 /**
- * The menu's top left corner, for a menu no larger than `room`. It opens on the
+ * The menu's top left corner, for a menu no larger than `room`, and the height
+ * it takes there, scrolling when that is less than its own. It opens on the
  * side of its button that `placement` names. A menu under or over its button
- * takes the other side when only that one holds it, and one beside its button,
- * in a room too narrow for it there, opens under or over it, so it leaves the
- * button in reach. It is then moved back into the room by as much as it would
- * leave it.
+ * takes the other side when only that one holds it, and the taller of the two
+ * when neither does. One beside its button, in a room too narrow for it there,
+ * opens under or over it. So the menu leaves its button in reach. It is then
+ * moved back into the room by as much as it would leave it.
  */
 export function menuPosition(
   button: MenuBox,
   menu: { width: number; height: number },
   room: MenuBox,
   placement: ValidationPanelPlacement,
-): { left: number; top: number } {
-  const under = button.bottom + MENU_GAP;
-  const over = button.top - MENU_GAP - menu.height;
-  const fitsUnder = under + menu.height <= room.bottom;
-  const fitsOver = over >= room.top;
+): { left: number; top: number; height: number } {
+  const spaceUnder = room.bottom - button.bottom - MENU_GAP;
+  const spaceOver = button.top - MENU_GAP - room.top;
+  let height = menu.height;
   const vertical = (wanted: "under" | "over") => {
-    if (wanted === "under") return !fitsUnder && fitsOver ? over : under;
-    return !fitsOver && fitsUnder ? under : over;
+    const wantedSpace = wanted === "under" ? spaceUnder : spaceOver;
+    const otherSpace = wanted === "under" ? spaceOver : spaceUnder;
+    const keeps = height <= wantedSpace || (height > otherSpace && wantedSpace >= otherSpace);
+    const space = keeps ? wantedSpace : otherSpace;
+    if (space >= MENU_MIN_HEIGHT) height = Math.min(height, space);
+    return keeps === (wanted === "under")
+      ? button.bottom + MENU_GAP
+      : button.top - MENU_GAP - height;
   };
   let left: number;
   let top: number;
@@ -114,6 +110,7 @@ export function menuPosition(
   }
   return {
     left: held(left, menu.width, room.left, room.right),
-    top: held(top, menu.height, room.top, room.bottom),
+    top: held(top, height, room.top, room.bottom),
+    height,
   };
 }

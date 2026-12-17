@@ -1,6 +1,6 @@
 import React from "react";
 import type { ValidationPanelPlacement } from "./ValidationPanel";
-import { clippedBox, menuPosition, menuRoom, type MenuBox } from "./menuPosition";
+import { menuPosition, menuRoom, type MenuBox } from "./menuPosition";
 import { usePopoverDismiss } from "./usePopoverDismiss";
 
 const CHECK_ICON = (
@@ -47,11 +47,10 @@ export interface ToolbarMenuProps<Id extends string> {
   buttonData?: Readonly<Record<`data-${string}`, string>>;
 }
 
-/** Where an open menu's button is, the room the menu has, and whether the button is in sight. */
+/** Where an open menu's button is, and the room the menu has. */
 interface MenuSurroundings {
   button: MenuBox;
   room: MenuBox;
-  inSight: boolean;
 }
 
 const boxOf = (element: Element): MenuBox => {
@@ -59,19 +58,7 @@ const boxOf = (element: Element): MenuBox => {
   return { left, top, right, bottom };
 };
 
-/** The host's elements that clip what they hold, a scrolling pane say, around the viewer. */
-function clippingAncestors(viewer: Element | null): Element[] {
-  const clipping: Element[] = [];
-  // In full screen nothing of the host's is around the viewer.
-  if (!viewer || viewer.classList.contains("react-flow-container--full-screen")) return clipping;
-  // The body's overflow is the window's.
-  for (let el = viewer.parentElement; el && el !== document.body; el = el.parentElement) {
-    if (getComputedStyle(el).overflow !== "visible") clipping.push(el);
-  }
-  return clipping;
-}
-
-function menuSurroundings(button: HTMLElement, clipping: readonly Element[]): MenuSurroundings {
+function menuSurroundings(button: HTMLElement): MenuSurroundings {
   const viewer = button.closest<HTMLElement>(".react-flow-container");
   const screen: MenuBox = {
     left: 0,
@@ -80,19 +67,16 @@ function menuSurroundings(button: HTMLElement, clipping: readonly Element[]): Me
     bottom: document.documentElement.clientHeight,
   };
   const whole = viewer ? boxOf(viewer) : screen;
-  const clips = [screen, ...clipping.map(boxOf)];
   const panel = viewer?.querySelector(".detail-panel:not(.detail-panel--closed)");
-  const buttonBox = boxOf(button);
-  const shown = clippedBox(buttonBox, [whole, ...clips]);
   return {
-    button: buttonBox,
+    button: boxOf(button),
     // The panel's width rather than its box, which slides in. It is zero when
     // the host hides the panel.
     room: menuRoom(
-      clippedBox(whole, clips),
+      whole,
+      screen,
       panel ? whole.right - panel.getBoundingClientRect().width : undefined,
     ),
-    inSight: shown.right > shown.left && shown.bottom > shown.top,
   };
 }
 
@@ -106,6 +90,7 @@ function placeMenu(
   { button, room }: MenuSurroundings,
   placement: ValidationPanelPlacement,
 ): void {
+  const { scrollTop } = menu;
   menu.style.left = "0px";
   menu.style.top = "0px";
   // `offsetWidth` is rounded, so a difference under a pixel is no scale.
@@ -114,9 +99,12 @@ function placeMenu(
   menu.style.setProperty("--graph-toolbar-menu-room", `${(room.right - room.left) / scale}px`);
   menu.style.maxHeight = `${(room.bottom - room.top) / scale}px`;
   const drawn = menu.getBoundingClientRect();
-  const { left, top } = menuPosition(button, drawn, room, placement);
+  const { left, top, height } = menuPosition(button, drawn, room, placement);
+  if (height < drawn.height) menu.style.maxHeight = `${height / scale}px`;
   menu.style.left = `${(left - drawn.left) / scale}px`;
   menu.style.top = `${(top - drawn.top) / scale}px`;
+  // Measured at its full height, a menu that scrolls may have lost its place.
+  menu.scrollTop = scrollTop;
 }
 
 /**
@@ -173,29 +161,17 @@ export function ToolbarMenu<Id extends string>({
   };
   const placeRef = React.useRef(place);
   placeRef.current = place;
-  const clippingRef = React.useRef<readonly Element[]>([]);
   React.useLayoutEffect(() => {
     const button = buttonRef.current;
-    if (!open || !button) return;
-    clippingRef.current = clippingAncestors(button.closest(".react-flow-container"));
-    placeRef.current(menuSurroundings(button, clippingRef.current));
+    if (open && button) placeRef.current(menuSurroundings(button));
   });
   React.useEffect(() => {
-    if (!open) return;
+    const button = buttonRef.current;
+    if (!open || !button) return;
     let frame = 0;
     let placedFor = "";
-    let wasInSight = false;
     const follow = () => {
-      const button = buttonRef.current;
-      if (!button) return;
-      const surroundings = menuSurroundings(button, clippingRef.current);
-      // Scrolled out of sight, the button takes its menu with it.
-      if (wasInSight && !surroundings.inSight) {
-        button.focus({ preventScroll: true });
-        onOpenChangeRef.current(false);
-        return;
-      }
-      wasInSight = surroundings.inSight;
+      const surroundings = menuSurroundings(button);
       const key = JSON.stringify(surroundings);
       if (key !== placedFor) {
         placedFor = key;
@@ -205,6 +181,21 @@ export function ToolbarMenu<Id extends string>({
     };
     frame = requestAnimationFrame(follow);
     return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  // A button out of sight takes its menu with it: in the top layer, the menu
+  // would stay when the host scrolls the viewer away. The browser says when,
+  // whichever of the host's elements hides the button.
+  React.useEffect(() => {
+    const button = buttonRef.current;
+    if (!open || !button || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1]?.isIntersecting !== false) return;
+      if (menuRef.current?.contains(document.activeElement)) button.focus({ preventScroll: true });
+      onOpenChangeRef.current(false);
+    });
+    observer.observe(button);
+    return () => observer.disconnect();
   }, [open]);
 
   // Opening moves focus to the checked item, as a radio menu does.

@@ -293,7 +293,13 @@ export const MenusAtEveryPosition: Story = {
       {Object.values(TOOLBAR_POSITION).map((position) => (
         <div
           key={position}
-          style={{ width: 340, height: 420, position: "relative", border: "1px dashed #888" }}
+          style={{
+            width: 340,
+            height: 420,
+            position: "relative",
+            overflow: "hidden",
+            border: "1px dashed #888",
+          }}
         >
           <GraphViewer {...args} toolbarPosition={position} />
         </div>
@@ -355,9 +361,8 @@ function ScrollingHost(props: GraphViewerProps) {
 }
 
 /**
- * In a host's scrolling pane, an open menu keeps to what the pane shows of the
- * viewer, follows its button as the pane scrolls or the host moves it, and
- * closes when the button leaves sight.
+ * In a host's scrolling pane, an open menu follows its button as the pane
+ * scrolls or the host moves it, and closes when the button leaves sight.
  */
 export const MenuInAScrollingPane: Story = {
   render: (args) => <ScrollingHost {...args} />,
@@ -368,18 +373,41 @@ export const MenuInAScrollingPane: Story = {
     const pane = canvas.getByTestId("pane");
     const button = directionButton(canvasElement);
     const menu = await openDirectionMenu(canvasElement);
-    expect(menu.getBoundingClientRect().bottom).toBeLessThanOrEqual(
-      pane.getBoundingClientRect().bottom,
-    );
-
     // The host moves the viewer without resizing it.
     const before = menu.getBoundingClientRect().left;
     pane.style.marginLeft = "40px";
     await waitFor(() => expect(menu.getBoundingClientRect().left).toBeCloseTo(before + 40, 0));
 
+    const top = menu.getBoundingClientRect().top;
+    pane.scrollTop = 10;
+    await waitFor(() => expect(menu.getBoundingClientRect().top).toBeCloseTo(top - 10, 0));
+
     pane.scrollTop = 300;
     await waitFor(() => expect(canvas.queryByRole("menu")).toBeNull());
     expect(button).toHaveFocus();
+  },
+};
+
+/** A drawing too short for the whole menu: it scrolls beside its button, which stays in reach. */
+export const MenuInAShortDrawing: Story = {
+  decorators: [sized("600px", "160px")],
+  args: { graph: { graphSpec: LIVE_CV_SCREENING }, styleMenu: true },
+  play: async ({ canvasElement }) => {
+    await waitForGraphRender(canvasElement);
+    const menu = await openDirectionMenu(canvasElement);
+    const button = directionButton(canvasElement);
+    expect(menu.getBoundingClientRect().top).toBeGreaterThan(button.getBoundingClientRect().bottom);
+    expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+    await userEvent.keyboard("{End}");
+    const last = document.activeElement!;
+    expect(last).toHaveTextContent("Left-right");
+    await waitFor(() =>
+      expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        menu.getBoundingClientRect().bottom,
+      ),
+    );
+    button.click();
+    await waitFor(() => expect(within(canvasElement).queryByRole("menu")).toBeNull());
   },
 };
 
