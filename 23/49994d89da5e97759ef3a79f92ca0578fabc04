@@ -1,0 +1,59 @@
+CHANGELOG.md
+  s_d2d8b113c67fcb::t_7b14a5fc778fed 9-12
+data/mthds-corpus/entries/controller_batch_shelf_books/bundle.mthds
+  s_d2d8b113c67fcb::t_856c0598640f55 1-52
+data/mthds-corpus/entries/controller_batch_shelf_books/entry.toml
+  s_d2d8b113c67fcb::t_d783fb329d1a3a 1-10
+data/mthds-corpus/entries/controller_batch_shelf_books/inputs.json
+  s_d2d8b113c67fcb::t_a17aefa31320f7 1-30
+data/mthds-corpus/entries/feature_optionals_allergy_notice/bundle.mthds
+  s_d2d8b113c67fcb::t_18427f7e4b0cdf 1-56
+data/mthds-corpus/entries/feature_optionals_allergy_notice/entry.toml
+  s_d2d8b113c67fcb::t_707da7406afffa 1-10
+data/mthds-corpus/entries/feature_optionals_allergy_notice/inputs.json
+  s_d2d8b113c67fcb::t_6e9c3129c3a227 1
+data/mthds-corpus/entries/feature_optionals_parcel_label/bundle.mthds
+  s_d2d8b113c67fcb::t_31eaa054401619 1-45
+data/mthds-corpus/entries/feature_optionals_parcel_label/entry.toml
+  s_d2d8b113c67fcb::t_d8fd2e7abfbc57 1-10
+data/mthds-corpus/entries/feature_optionals_parcel_label/inputs.json
+  s_d2d8b113c67fcb::t_6b1858715d4ac5 1
+data/mthds-corpus/entries/invalid_inadequate_output_multiplicity_batch/bundle.mthds
+  s_d2d8b113c67fcb::t_51765ec1f42946 1-24
+data/mthds-corpus/entries/invalid_inadequate_output_multiplicity_batch/entry.toml
+  s_d2d8b113c67fcb::t_c332abff70d7de 1-12
+data/mthds-corpus/entries/invalid_inadequate_output_multiplicity_condition/bundle.mthds
+  s_d2d8b113c67fcb::t_35ea4ebdacab2f 1-31
+data/mthds-corpus/entries/invalid_inadequate_output_multiplicity_condition/entry.toml
+  s_d2d8b113c67fcb::t_b6a764d58ff170 1-12
+data/mthds-corpus/entries/invalid_input_stuff_spec_mismatch_batch_item_list/bundle.mthds
+  s_d2d8b113c67fcb::t_52bed806c055df 1-24
+data/mthds-corpus/entries/invalid_input_stuff_spec_mismatch_batch_item_list/entry.toml
+  s_d2d8b113c67fcb::t_dd30f2ebb12777 1-12
+data/mthds-corpus/entries/invalid_optional_input_required_field/bundle.mthds
+  s_d2d8b113c67fcb::t_8ed28717b4a4b8 1-21
+data/mthds-corpus/entries/invalid_optional_input_required_field/entry.toml
+  s_d2d8b113c67fcb::t_8845d5f158471f 1-12
+data/mthds-corpus/entries/invalid_optional_input_unguarded_construct/bundle.mthds
+  s_d2d8b113c67fcb::t_12c812bbab9cc9 1-20
+data/mthds-corpus/entries/invalid_optional_input_unguarded_construct/entry.toml
+  s_d2d8b113c67fcb::t_daf81b246117de 1-12
+data/mthds-corpus/vocabulary.toml
+  s_d2d8b113c67fcb::t_0ae57bde1b5c77 202-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2349994d89da5e97759ef3a79f92ca0578fabc04",
+  "prompts": {},
+  "sessions": {
+    "s_d2d8b113c67fcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bbadcbb7-d81d-4168-aefa-0e1c802ff46c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Thomas Hebrard <thomas@pipelex.com>"
+    }
+  }
+}
