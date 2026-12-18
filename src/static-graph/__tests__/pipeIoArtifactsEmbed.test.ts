@@ -82,6 +82,31 @@ describe("parsePipeIoArtifactsEmbed", () => {
       /\.field\.fields\[0\]\.choices is not a JSON array/,
     ],
     [
+      "a title that is not text",
+      describing({ name: "output", kind: "text", title: 5 }),
+      /\.field\.title is not a string/,
+    ],
+    [
+      "a concept that is not text",
+      describing({ name: "output", kind: "text", concept_ref: null }),
+      /\.field\.concept_ref is not a string/,
+    ],
+    [
+      "a refined concept that is not text",
+      describing({ name: "output", kind: "text", concept_ref: "demo.Note", refines: [5] }),
+      /\.field\.refines\[0\] is not a string/,
+    ],
+    [
+      "a choice whose label is not text",
+      describing({
+        name: "output",
+        kind: "enum",
+        choices: ["yes", "no"],
+        options: [{ value: "yes", label: "Yes" }, { label: {} }],
+      }),
+      /\.field\.options\[1\]\.label is not a string/,
+    ],
+    [
       "a malformed input form",
       { ...CV_SCREENING, input_form: { "demo.read": {} } },
       /input_form\["demo\.read"\]\.fields is not a JSON array/,

@@ -48,6 +48,11 @@ function readArray(value: unknown, where: string): unknown[] {
   return Array.isArray(value) ? value : refuse(where, "a JSON array");
 }
 
+/** A slot that states text when it is there. A descriptor omits an absent slot, never writes `null`. */
+function checkOptionalText(value: unknown, where: string): void {
+  if (value !== undefined && typeof value !== "string") refuse(where, "a string");
+}
+
 /** Each entry of an artifact keyed by `pipe_ref`, or of a table inside one, with its place. */
 function eachEntry(
   value: unknown,
@@ -66,10 +71,23 @@ function eachEntry(
 function checkFieldNode(value: unknown, where: string): void {
   const node = readObject(value, where);
   if (typeof node.kind !== "string") refuse(`${where}.kind`, "a string");
+  checkOptionalText(node.title, `${where}.title`);
+  checkOptionalText(node.concept_ref, `${where}.concept_ref`);
   for (const key of ["refines", "file_formats"]) {
-    if (node[key] !== undefined) readArray(node[key], `${where}.${key}`);
+    if (node[key] === undefined) continue;
+    readArray(node[key], `${where}.${key}`).forEach((entry, index) =>
+      checkOptionalText(entry, `${where}.${key}[${index}]`),
+    );
   }
-  if (node.kind === "enum") readArray(node.choices, `${where}.choices`);
+  if (node.kind === "enum") {
+    readArray(node.choices, `${where}.choices`);
+    if (node.options !== undefined) {
+      readArray(node.options, `${where}.options`).forEach((entry, index) => {
+        const option = `${where}.options[${index}]`;
+        checkOptionalText(readObject(entry, option).label, `${option}.label`);
+      });
+    }
+  }
   if (node.kind === "list") checkFieldNode(node.item, `${where}.item`);
   if (node.kind === "object") checkNamedNodes(node.fields, `${where}.fields`);
 }
@@ -100,9 +118,10 @@ function checkContract(value: unknown, where: string): void {
  * the place at fault named.
  *
  * It checks the shape the detail panel walks, down to every nested field, and
- * none of the words the entries state: an entry that passes cannot make the
- * panel fail when a reader opens a value, which would take the drawn graph off
- * the page.
+ * the type of the names and concepts it words a value with, so that an entry
+ * that passes does not make the panel fail when a reader opens a value, which
+ * would take the drawn graph off the page. A slot the panel reads safely
+ * whatever it holds, such as a constraint or an example, is not checked.
  */
 export function parsePipeIoArtifactsEmbed(raw: unknown): PipeIoArtifacts {
   const artifacts = readObject(raw, "the embedded value");
