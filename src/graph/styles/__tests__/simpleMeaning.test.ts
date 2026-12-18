@@ -1683,6 +1683,12 @@ prompt = "@pages"
     });
   });
 
+  it("holds the readings join it was built from, for a reader past the meaning", () => {
+    const spec = specOf(toml);
+    expect(buildMethodMeaning(spec).join?.readings).toBe(spec.readings);
+    expect(buildMethodMeaning({ ...spec, readings: undefined }).join).toBeNull();
+  });
+
   it("presents no reading of a spec that carries none, and draws it all the same", () => {
     const meaning = buildMethodMeaning({ ...specOf(toml), readings: undefined });
     const read = step(meaning, "read");

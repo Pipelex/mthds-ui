@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { GraphSpec } from "@graph/types";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
+import { siteOfRunPath, withDefaultReadings } from "@graph/defaultReadings";
 import type { ProgressInvocation, ProgressSnapshot } from "@timeline/progressSnapshot";
 import { buildTimelineRows, isTimelineRow, type TimelineRow } from "@timeline/timelineRows";
 import { outline } from "@timeline/__tests__/simpleOutline";
@@ -323,6 +324,14 @@ describe("readingSite", () => {
     expect(readingSite("a.b/step_2/outcome_high risk")).toBe("a.b/step_2/outcome_high%20risk");
   });
 
+  it("reads every path as the readings join reads a run's path", () => {
+    for (const key of ["high", "a b", "a%20b", "50%", "x%2Fy", "%zz", "é", "%C3%A9", "a+b"]) {
+      for (const path of [`d.m/step_1/outcome_${key}/step_2`, `d.m/step_1/item_3/outcome_${key}`]) {
+        expect(readingSite(path), path).toBe(siteOfRunPath(path));
+      }
+    }
+  });
+
   it("leaves the root, steps, branches and the default outcome as they are", () => {
     expect(readingSite("a.b")).toBe("a.b");
     expect(readingSite("a.b/branch_2/default/step_1")).toBe("a.b/branch_2/default/step_1");
@@ -372,13 +381,44 @@ describe("methodReadingsOf", () => {
     expect(direct.group).toBeNull();
   });
 
-  it("names no site for a run's graph spec whose nodes record no invocation path", () => {
+  it("reads every site of a run's graph spec whose nodes record no path as declared", () => {
     const spec = staticSpec(TWO_SITES);
     const asRun: GraphSpec = { ...spec, meta: { format: "mthds", mode: "live" } };
     const readings = methodReadingsOf(asRun);
-    expect(readings.sites).toEqual({});
+    // No node names its site, so each reads as the method's readings declare it.
+    expect(stageOf(readings.sites["notes.review/step_1"].reading)).toMatch(/^analysis/);
+    expect(stageOf(readings.sites["notes.review/step_2"].reading)).toMatch(/^drafting/);
     expect(Object.hasOwn(readings.pipes, "notes.summarize")).toBe(false);
     expect(stageOf(readings.pipes["notes.review"])).toBe("null (stage.group)");
+  });
+
+  it("reads a site a partial run has not reached as declared, not as the pipe's reached site", () => {
+    // A live run that reached the first step only, its nodes named by path.
+    const spec = staticSpec(TWO_SITES);
+    const ids = new Map(spec.nodes.map((node, index) => [node.id, `node-${index}`]));
+    const reached = (id: string) => !id.endsWith("step_2");
+    const run = withDefaultReadings(
+      {
+        ...spec,
+        readings: undefined,
+        meta: { format: "mthds", mode: "live" },
+        nodes: spec.nodes
+          .filter((node) => reached(node.id))
+          .map((node) => ({ ...node, id: ids.get(node.id) ?? node.id, path: node.id })),
+        edges: spec.edges
+          .filter((edge) => reached(edge.source) && reached(edge.target))
+          .map((edge) => ({
+            ...edge,
+            source: ids.get(edge.source) ?? edge.source,
+            target: ids.get(edge.target) ?? edge.target,
+          })),
+      },
+      [TWO_SITES],
+    );
+    const readings = methodReadingsOf(run);
+    const upcoming = invocation("notes.review/step_2", "notes.summarize", "PipeLLM", "scheduled");
+    expect(stageOf(readingAt(readings, upcoming))).toMatch(/^drafting/);
+    expect(Object.hasOwn(readings.pipes, "notes.summarize")).toBe(false);
   });
 });
 

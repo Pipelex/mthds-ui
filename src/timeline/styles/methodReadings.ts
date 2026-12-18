@@ -27,16 +27,16 @@
  * the meaning reads it there. `MethodReadings` is data, so another source of
  * readings can be handed to the projections in place of this one.
  */
-import { encodeOutcomeKey, siteOfInvocation } from "mthds/readings";
 import type { GraphSpec } from "@graph/types";
 import { isStaticGraphSpec, PIPE_BATCH_TYPE } from "@graph/types";
 import { pipeRefOf } from "@graph/stuffLookup";
-import { readingsJoin } from "@graph/defaultReadings";
+import { siteOfRunPath } from "@graph/defaultReadings";
 import {
   NO_READING,
   batchReadsAsOneStep,
   buildMethodMeaning,
   containsIndexOf,
+  stepKeysOfSite,
   speakingStep,
   type ContainsIndex,
   type MeaningSource,
@@ -51,7 +51,6 @@ import type {
   PipeTask,
   RoleWord,
 } from "@graph/styles/simple/vocabularies";
-import { PATH_SEGMENT_KIND, parsePathSegment, splitInvocationPath } from "../invocationPath";
 
 export type {
   FileFormat,
@@ -120,8 +119,10 @@ export interface SiteReading {
   /**
    * The step of the method the reading stands for, by its graph node id. One
    * step can stand at several sites, and they all name it: a batch read as
-   * one step stands at its own site and at its branch's `…/item`. A count of the
-   * method's steps counts each `step` once.
+   * one step stands at its own site and at its branch's `…/item`. A site a
+   * run's graph has no node at names its own site path instead, or its batch's
+   * for the one step of a branch. A count of the method's steps counts each
+   * `step` once.
    */
   step: string;
   reading: StepReading;
@@ -158,33 +159,21 @@ export const NO_METHOD_READINGS: MethodReadings = Object.freeze({
  */
 export const SITE_ITEM_SEGMENT = "*";
 
-/** The segment a site path writes every item of a batch as (MTHDS, "Site Paths"). */
-const SITE_PATH_ITEM_SEGMENT = "item";
-
-/**
- * One segment of an invocation path as a site path writes it: an item as
- * `item`, and an outcome group by its key, decoded from the path and encoded
- * again as the standard encodes it (`encodeOutcomeKey`), so a runtime's
- * encoding and a site's always meet.
- */
-function siteSegment(raw: string): string {
-  if (raw === SITE_ITEM_SEGMENT) return SITE_PATH_ITEM_SEGMENT;
-  const segment = parsePathSegment(raw);
-  if (segment.kind === PATH_SEGMENT_KIND.ITEM) return SITE_PATH_ITEM_SEGMENT;
-  if (segment.kind === PATH_SEGMENT_KIND.OUTCOME) return `outcome_${encodeOutcomeKey(segment.key)}`;
-  return raw;
-}
-
 /**
  * The site of an invocation path, as the standard maps a run's invocation onto
- * its site (`siteOfInvocation`): every item segment written `item`, so
- * `filings.review/step_3/item_2/step_1` and `…/item_5/step_1` are one site,
- * the first step of the batch's branch. A line's key that writes an item as
- * `*` reads the same way.
+ * its site (`siteOfRunPath`, the readings join's): every item segment written
+ * `item`, so `filings.review/step_3/item_2/step_1` and `…/item_5/step_1` are
+ * one site, the first step of the batch's branch, and an outcome key encoded
+ * as a site path encodes it. A line's key that writes an item as `*` reads the
+ * same way.
  */
 export function readingSite(path: string): string {
-  const { root, segments } = splitInvocationPath(path);
-  return siteOfInvocation([root, ...segments.map(siteSegment)].join("/"));
+  return siteOfRunPath(
+    path
+      .split("/")
+      .map((segment) => (segment === SITE_ITEM_SEGMENT ? "item" : segment))
+      .join("/"),
+  );
 }
 
 function toReading(
@@ -267,10 +256,13 @@ function stepOf(meaning: MethodMeaning, contains: ContainsIndex, id: string): st
  * read as one step (`speakingStep`). A static spec (`meta.mode` `"static"`)
  * names each step's site, which the readings join maps onto the standard's
  * site paths (`readingsJoin`); a run's graph spec names the site of each node
- * whose invocation path it records (`GraphSpecNode.path`), and its other
- * steps, like any step the run did not reach, are joined by pipe alone, where
- * the pipe reads alike everywhere. A spec carrying no readings (`spec.readings`) gives none:
- * every line and row reads `null`. The spec must be the method of the version
+ * whose invocation path it records (`GraphSpecNode.path`) or, for a binding
+ * step, its sequence's site and result. Every site the run's graph has no node
+ * at, such as a step the run did not reach, reads as the method's readings
+ * declare it, and a pipe has a reading by pipe only where the readings read it
+ * alike at every site (`readings.pipes`). The join is the meaning model's own
+ * (`MethodMeaning.join`), built once. A spec carrying no readings
+ * (`spec.readings`) gives none: every line and row reads `null`. The spec must be the method of the version
  * that ran, since an invocation path is stable only within one version.
  */
 export function methodReadingsOf(spec: GraphSpec): MethodReadings {
@@ -279,13 +271,17 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
   const pipes: Record<string, StepReading> = {};
   const ambiguous = new Set<string>();
   const contains = containsIndexOf(spec);
-  const join = readingsJoin(spec);
+  const join = meaning.join;
   const isStatic = isStaticGraphSpec(spec);
+  // A node of each pipe, whose reading lends a site the run did not reach
+  // what the readings leave to the presentation.
+  const templates = new Map<string, StepReading>();
   for (const node of spec.nodes) {
     const pipeRef = pipeRefOf(node);
     if (!pipeRef) continue;
     const reading = toReading(meaning, contains, node.id);
     if (!reading) continue;
+    if (!templates.has(pipeRef)) templates.set(pipeRef, reading);
     // A static node stands at its own sites; a run's node at the one its
     // invocation path names, when the run names it.
     const named = isStatic || (typeof node.path === "string" && node.path !== "");
@@ -294,8 +290,17 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
       sites[site] = { pipeRef, pipeType: node.pipe_type, step, reading };
     }
     // A reading some of whose keys the pipe's sites read differently is no
-    // reading of the pipe.
-    if (partlyUnread(reading)) ambiguous.add(pipeRef);
+    // reading of the pipe, nor is one the method's readings give the pipe
+    // nowhere alike (a `null` key of `readings.pipes`): a run that reached
+    // only some of its sites must not lend the others what those read.
+    const declared =
+      join && Object.hasOwn(join.readings.pipes, pipeRef)
+        ? join.readings.pipes[pipeRef]
+        : undefined;
+    const declaredAlike =
+      declared !== undefined &&
+      [declared.stage, declared.task, declared.focus, declared.stakes].every((key) => key !== null);
+    if (partlyUnread(reading) || (join && !declaredAlike)) ambiguous.add(pipeRef);
     if (ambiguous.has(pipeRef)) {
       delete pipes[pipeRef];
       continue;
@@ -305,6 +310,29 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
     else if (!readAlike(known, reading)) {
       ambiguous.add(pipeRef);
       delete pipes[pipeRef];
+    }
+  }
+  // A site the run's graph has no node at yet, such as a step it has not
+  // reached, reads as the method's readings declare it, over what a node of
+  // the same pipe says of the presentation.
+  if (join && !isStatic) {
+    for (const [path, site] of Object.entries(join.readings.sites)) {
+      if (Object.hasOwn(sites, path) || site.pipe === null) continue;
+      const template = templates.get(site.pipe);
+      if (!template) continue;
+      // The one step of a batch's branch reads as the batch read as one step.
+      const parent = site.parent !== null ? join.readings.sites[site.parent] : undefined;
+      const asOne = site.path.endsWith("/item") ? parent?.asOneStep : undefined;
+      sites[path] = {
+        pipeRef: site.pipe,
+        pipeType: site.pipeType,
+        step: asOne && site.parent !== null ? site.parent : path,
+        reading: {
+          ...template,
+          ...stepKeysOfSite(asOne ?? site),
+          onThread: site.onThread,
+        },
+      };
     }
   }
   const inputs: InputReading[] = meaning.inputs.flatMap((input) =>

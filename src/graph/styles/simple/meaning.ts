@@ -20,7 +20,7 @@
 // slot's `hints` and `file_formats`, a pipe's `action` and `hints`), the
 // outcome words, `activity` and the pipe types.
 
-import { routedPath as standardRoutedPath } from "mthds/readings";
+import { routedPath as standardRoutedPath, type StepReadings } from "mthds/readings";
 
 import type {
   ChoiceOptionWords,
@@ -103,6 +103,16 @@ const UNREAD_STEP: StepKeys = {
   focus: guessed("standard", NO_READING),
   stakes: guessed(null, NO_READING),
 };
+
+/** The four keys one site reads a step with, in the model's terms. */
+export function stepKeysOfSite(site: StepReadings): StepKeys {
+  return {
+    stage: fromDefault<PipeStage | null>(site.stage),
+    task: fromDefault<PipeTask | null>(site.task),
+    focus: fromDefault<PipeFocus>(site.focus),
+    stakes: fromDefault<PipeStakes | null>(site.stakes),
+  };
+}
 
 /** A step's four keys, each from the readings its sites share, `NO_READING` where they share none. */
 function stepKeysOf(shared: SharedStepReadings | null): StepKeys {
@@ -264,6 +274,12 @@ export interface MethodMeaning {
   groups: Record<string, GroupMeaning>;
   /** The digests on the subject's thread. */
   thread: ReadonlySet<string>;
+  /**
+   * The spec's readings joined to its nodes and values (`readingsJoin`), built
+   * once with the model, for a reader that needs them past the meaning, such
+   * as the run timeline's; `null` for a spec without readings.
+   */
+  join: ReadingsJoin | null;
 }
 
 // ─── Spec helpers ────────────────────────────────────────────────────────────
@@ -1057,7 +1073,7 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     step.thinksInside = inside.some((child) => THINKING_TYPES.has(child.pipeType));
   }
 
-  return { rootId: root?.id ?? null, steps, inputs, values, groups, thread };
+  return { rootId: root?.id ?? null, steps, inputs, values, groups, thread, join };
 }
 
 /**

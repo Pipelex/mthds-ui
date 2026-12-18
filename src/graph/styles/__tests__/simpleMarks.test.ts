@@ -130,7 +130,8 @@ describe("the simple marks", () => {
 
   it("keeps the label of each branch, though two branches' options share their words", () => {
     const decision = idOf("answer_claim");
-    const twin = structuredClone(meaning);
+    // The readings join holds functions: the clone shares it.
+    const twin = { ...structuredClone({ ...meaning, join: null }), join: meaning.join };
     const answers = twin.steps[decision].answers;
     for (const key of ["approve", "deny"]) answers[key] = { ...answers[key], label: "Same words" };
     const decisionNode = {
