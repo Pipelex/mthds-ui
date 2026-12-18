@@ -30,7 +30,7 @@ import {
 } from "mthds/readings";
 
 import type { GraphSpec, GraphSpecNode, PipeSequenceBlueprint, SequenceStepSpec } from "./types";
-import { PIPE_BATCH_TYPE, isBindingStepSpec, isStaticGraphSpec } from "./types";
+import { BINDING_STEP_TYPE, PIPE_BATCH_TYPE, isBindingStepSpec, isStaticGraphSpec } from "./types";
 import { resolveNodeBlueprint } from "./graphAnalysis";
 import { makePipeRef } from "./pipeRefs";
 import { pipeRefOf } from "./stuffLookup";
@@ -140,6 +140,17 @@ const SITE_ITEM_SEGMENT = "item";
 const OUTCOME_PREFIX = "outcome_";
 const STATIC_STEP_SEGMENT = /^step_([1-9][0-9]*)$/;
 const STATIC_BRANCH_SEGMENT = /^branch_([1-9][0-9]*)$/;
+
+/**
+ * The name a run's binding node stores its value under: the `result` its
+ * execution data records, else the name of the one value it wrote; `null`
+ * when it records neither.
+ */
+function bindingResultOf(node: GraphSpecNode): string | null {
+  const result = node.execution_data?.result;
+  if (typeof result === "string" && result !== "") return result;
+  return node.io.outputs.length === 1 ? node.io.outputs[0].name : null;
+}
 
 /** Where one child of a static graph stands under its parent, as site-path segments. */
 interface ChildSegments {
@@ -342,9 +353,11 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
   const staticSites = staticJoin?.sites ?? null;
   const nodes = new Map(spec.nodes.map((node) => [node.id, node]));
   const childrenOf = new Map<string, string[]>();
+  const parentOf = new Map<string, string>();
   for (const edge of spec.edges) {
     if (edge.kind !== "contains") continue;
     childrenOf.set(edge.source, [...(childrenOf.get(edge.source) ?? []), edge.target]);
+    parentOf.set(edge.target, edge.source);
   }
   const pipeSites = (ref: string | undefined): string[] =>
     ref !== undefined && Object.hasOwn(readings.pipes, ref)
@@ -357,6 +370,25 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
     if (typeof node.path === "string" && node.path !== "") {
       const site = siteOfRunPath(node.path);
       return Object.hasOwn(readings.sites, site) ? [site] : [];
+    }
+    // A run records no path for a binding step: an authored one stands at the
+    // binding site of its sequence's sites that writes its result. The binding
+    // a dotted `batch_over` makes binds a private name no site writes, so it
+    // stands at none, as no step of the author's.
+    if (node.pipe_type === BINDING_STEP_TYPE) {
+      const parent = parentOf.get(nodeId);
+      const result = bindingResultOf(node);
+      if (parent === undefined || result === null) return [];
+      return sitesOf(parent).flatMap((above) =>
+        Object.values(readings.sites)
+          .filter(
+            (site) =>
+              site.parent === above &&
+              site.pipeType === BINDING_STEP_TYPE &&
+              site.writes.includes(`${site.path}:${result}`),
+          )
+          .map((site) => site.path),
+      );
     }
     const ref = pipeRefOf(node);
     if (ref !== undefined && Object.hasOwn(readings.pipes, ref)) return pipeSites(ref);

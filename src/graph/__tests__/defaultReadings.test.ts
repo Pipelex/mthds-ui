@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GraphSpec, PipeSequenceBlueprint } from "@graph/types";
+import { BINDING_STEP_TYPE } from "@graph/types";
 import {
   contractStepNumbers,
   readingsJoin,
@@ -16,6 +17,7 @@ import {
 import { parseMthdsBundle } from "@static-graph/parseMthdsBundle";
 import { mergeBundles } from "@static-graph/mergeBundles";
 import { DRY_SIMPLE_BATCH } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_08";
+import { DRY_NDA_REDLINE } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_38";
 
 // How a spec carries the method's default readings (MTHDS, "Default Readings")
 // and how they meet its nodes and values: the readings themselves are the
@@ -423,6 +425,48 @@ describe("readingsJoin on a run's graph", () => {
     // Every node with a pipe the readings know stands somewhere, a batch the
     // run names after a pipe of its own included.
     for (const node of pathless.nodes) expect(join.sitesOf(node.id).length).toBeGreaterThan(0);
+  });
+
+  it("joins an authored binding step, which a run records with no path, to its site", () => {
+    const join = readingsJoin(DRY_NDA_REDLINE);
+    if (!join) throw new Error("the run spec carries no readings");
+    const bindings = DRY_NDA_REDLINE.nodes.filter((node) => node.pipe_type === BINDING_STEP_TYPE);
+    expect(bindings.map((node) => node.path ?? null)).toEqual([null, null]);
+    expect(bindings.map((node) => join.sitesOf(node.id))).toEqual([
+      ["nda_redline.redline_nda/step_7"],
+      ["nda_redline.redline_nda/step_8"],
+    ]);
+    for (const node of bindings) {
+      const value = join.valueOf(node.io.outputs[0].digest ?? "");
+      expect(value?.onThread, node.io.outputs[0].name).toBe(true);
+    }
+  });
+
+  it("joins the binding a dotted batch_over makes to no site", () => {
+    const spec = staticSpec(`
+domain = "shelf"
+main_pipe = "main"
+[concept.Catalog]
+description = "A catalog"
+[concept.Catalog.structure]
+pages = { type = "list", item_type = "text", description = "Its pages", required = true }
+[pipe.main]
+type        = "PipeSequence"
+description = "Write each page"
+inputs      = { catalog = "Catalog" }
+output      = "Text[]"
+steps = [ { pipe = "write_page", batch_over = "catalog.pages", batch_as = "page", result = "pages" } ]
+[pipe.write_page]
+type        = "PipeLLM"
+description = "Write a page"
+inputs      = { page = "Text" }
+output      = "Text"
+prompt      = "Write $page"
+`);
+    const run: GraphSpec = { ...spec, meta: { format: "mthds", mode: "live" } };
+    const binding = run.nodes.find((node) => node.pipe_type === BINDING_STEP_TYPE);
+    expect(binding).toBeDefined();
+    expect(readingsJoin(run)?.sitesOf(binding?.id ?? "")).toEqual([]);
   });
 
   it("finds every value the run's nodes read and write", () => {
