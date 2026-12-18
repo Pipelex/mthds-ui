@@ -31,7 +31,6 @@ import {
 
 import type { GraphSpec, GraphSpecNode, PipeSequenceBlueprint, SequenceStepSpec } from "./types";
 import { BINDING_STEP_TYPE, PIPE_BATCH_TYPE, isBindingStepSpec, isStaticGraphSpec } from "./types";
-import { resolveNodeBlueprint } from "./graphAnalysis";
 import { makePipeRef } from "./pipeRefs";
 import { pipeRefOf } from "./stuffLookup";
 
@@ -131,6 +130,23 @@ export function contractStepNumbers(sequence: PipeSequenceBlueprint): (number | 
     number = typeof spec.authored_index === "number" ? spec.authored_index + 1 : number + 1;
     return number;
   });
+}
+
+/**
+ * What a static graph adds to a batching step's site to name the binding a
+ * dotted `batch_over` makes: that binding is no step of the author's, so no
+ * site path names it, and the graph draws it beside the batch.
+ */
+export const DOTTED_BATCH_OVER_SUFFIX = "_batch_over";
+
+/** The site a static graph's node id names: the id itself, or the batching step's for the binding of its dotted `batch_over`. */
+export function siteOfStaticNode(nodeId: string): string {
+  // An outcome key can end the same way (`outcome_x_batch_over`), so the
+  // suffix is read after a step's number alone.
+  const segment = nodeId.slice(nodeId.lastIndexOf("/") + 1);
+  return segment.startsWith("step_") && segment.endsWith(DOTTED_BATCH_OVER_SUFFIX)
+    ? nodeId.slice(0, -DOTTED_BATCH_OVER_SUFFIX.length)
+    : nodeId;
 }
 
 // ─── The join ────────────────────────────────────────────────────────────────

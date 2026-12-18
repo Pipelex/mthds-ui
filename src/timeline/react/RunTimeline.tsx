@@ -26,7 +26,11 @@ import {
   type TimelineStyleId,
 } from "@timeline/styles/timelineStyles";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
-import { methodReadingsOf, type MethodReadings } from "@timeline/styles/methodReadings";
+import {
+  methodReadingsOf,
+  readingSite,
+  type MethodReadings,
+} from "@timeline/styles/methodReadings";
 import {
   KEPT_VISIBLE_REASON,
   TIMELINE_ENTRY_KIND,
@@ -52,6 +56,8 @@ import {
   type TimelineBar,
   type TimelineWindow,
 } from "@timeline/timelineTime";
+import type { StepHover } from "@graph/stepHover";
+import { StepHoverContext, useTimelineStepHover } from "@timeline/react/timelineStepHover";
 import { useHeldSnapshot, useReadingClock } from "@timeline/react/readingClock";
 import { useStreamRecord } from "@timeline/react/streamRecord";
 import { SimpleProgressView } from "@timeline/react/styles/simple/SimpleProgressView";
@@ -167,6 +173,15 @@ export interface RunTimelineProps {
    * folds its finished branches into one line. Defaults to `DEFAULT_WIDE_PARALLEL_THRESHOLD`.
    */
   wideParallelThreshold?: number;
+  /**
+   * The step the reader points at, shared with another view of the method
+   * (`useStepHover`): hand the same one to `GraphViewer` and a step hovered in
+   * either is highlighted in both, matched by site path, in every style. A step
+   * this timeline draws no line for is highlighted as the closest one it draws:
+   * the closed group or batch that holds it. Without it a hover changes nothing
+   * else. See docs/run-timeline.md, "Hovering a step in the timeline and in the graph".
+   */
+  stepHover?: StepHover;
   /** Appended to the container's class list. */
   className?: string;
 }
@@ -354,6 +369,9 @@ interface TimelineRowViewProps {
    */
   axis: TimelineWindow | null;
   nowMs: number | null;
+  /** The site of the step the row stands for, and whether that step is hovered, here or in another view. */
+  site: string;
+  stepHovered: boolean;
   onToggleBatch: (path: string, expanded: boolean) => void;
 }
 
@@ -362,6 +380,8 @@ const TimelineRowView = React.memo(function TimelineRowView({
   times,
   axis,
   nowMs,
+  site,
+  stepHovered,
   onToggleBatch,
 }: TimelineRowViewProps) {
   const invocation = row.invocation;
@@ -384,6 +404,7 @@ const TimelineRowView = React.memo(function TimelineRowView({
       "mthds-run-timeline-row--recovered",
     invocation.degradation && "mthds-run-timeline-row--degraded",
     row.keptVisible && "mthds-run-timeline-row--kept",
+    stepHovered && "mthds-run-timeline-row--step-hovered",
   ]
     .filter(Boolean)
     .join(" ");
@@ -409,6 +430,7 @@ const TimelineRowView = React.memo(function TimelineRowView({
       className={rowClasses}
       data-path={row.path}
       data-status={status}
+      data-step-site={site}
       title={rowTitle(row, times, bar)}
     >
       <div
@@ -635,6 +657,7 @@ export function RunTimeline({
   wideBatchThreshold,
   batchPageSize,
   wideParallelThreshold,
+  stepHover,
   className,
 }: RunTimelineProps) {
   const held = useHeldSnapshot(snapshot);
@@ -785,7 +808,11 @@ export function RunTimeline({
       />
     ),
   };
-  return views[activeStyle]();
+  return (
+    <StepHoverContext.Provider value={stepHover ?? null}>
+      {views[activeStyle]()}
+    </StepHoverContext.Provider>
+  );
 }
 
 /**
@@ -833,6 +860,8 @@ type DrawnEntry =
   | {
       kind: typeof TIMELINE_ENTRY_KIND.INVOCATION;
       row: TimelineRow;
+      /** The site of the step it stands for, shared by every item's run of it. */
+      site: string;
       times: InvocationTimes;
       followsClock: boolean;
     }
@@ -875,12 +904,23 @@ function DetailedTimeline({
         return {
           kind: entry.kind,
           row: entry,
+          site: readingSite(entry.path),
           times: rowTimes,
           followsClock: barFollowsClock(entry.invocation, rowTimes),
         };
       }),
     [entries, times],
   );
+  const drawnSites = React.useMemo(
+    () =>
+      new Set(
+        drawnEntries.flatMap((drawn) =>
+          drawn.kind === TIMELINE_ENTRY_KIND.PAGER ? [] : [drawn.site],
+        ),
+      ),
+    [drawnEntries],
+  );
+  const stepHover = useTimelineStepHover(drawnSites);
   const axis = timelineWindowAt(times, nowMs);
   const [axisTrackRef, axisWidth] = useMeasuredWidth();
   const ticks = axis ? timelineTicks(axis, tickBudget(axis, axisWidth)) : [];
@@ -904,6 +944,7 @@ function DetailedTimeline({
       aria-label="Run progress"
       data-run-status={held.status}
       data-version={held.version}
+      {...stepHover.handlers}
     >
       <TimelineHead
         held={held}
@@ -982,6 +1023,8 @@ function DetailedTimeline({
                   times={drawn.times}
                   axis={drawn.followsClock ? axis : times.recorded}
                   nowMs={drawn.followsClock ? nowMs : null}
+                  site={drawn.site}
+                  stepHovered={stepHover.hovered.has(drawn.site)}
                   onToggleBatch={toggleBatch}
                 />
               ),

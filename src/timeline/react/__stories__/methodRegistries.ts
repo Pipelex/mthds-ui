@@ -41,3 +41,7 @@ export const SCREEN_CANDIDATE_SPEC: GraphSpec =
 
 /** The static graph spec of `legal.review_nda`, which reads as two stages, intake and analysis. */
 export const REVIEW_NDA_SPEC: GraphSpec = buildStaticGraphSpecFromToml(reviewNdaBundle).spec;
+
+/** The static graph spec of `filings.review_filings`: a decision between two ways to check, and a batch over the filings. */
+export const REVIEW_FILINGS_SPEC: GraphSpec =
+  buildStaticGraphSpecFromToml(reviewFilingsBundle).spec;

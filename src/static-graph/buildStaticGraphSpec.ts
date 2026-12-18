@@ -46,7 +46,12 @@ import type {
 } from "@graph/types";
 import { BINDING_STEP_TYPE, isBindingStepSpec, isPluralMultiplicity } from "@graph/types";
 
-import { contractStepNumbers, takesStepNumber, withDefaultReadings } from "@graph/defaultReadings";
+import {
+  DOTTED_BATCH_OVER_SUFFIX,
+  contractStepNumbers,
+  takesStepNumber,
+  withDefaultReadings,
+} from "@graph/defaultReadings";
 import { makePipeRef } from "@graph/pipeRefs";
 import { deriveBinding } from "./bindingWalk";
 import { nativeConceptInfo } from "./conceptRefs";
@@ -710,12 +715,6 @@ function finishSequence(
   node.io.outputs = lastOutput === null ? [] : [ioItem(lastOutput, inv.resultName)];
   return { nodeId, output: lastOutput, eachOutputs: [] };
 }
-
-/**
- * What the id of the binding a dotted `batch_over` makes adds to its batching
- * step's: it is no step of the author's, so no site path names it.
- */
-const DOTTED_BATCH_OVER_SUFFIX = "_batch_over";
 
 /**
  * Emit a binding step's node: it reads its root's stuff and produces the

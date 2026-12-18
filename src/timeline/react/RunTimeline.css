@@ -218,6 +218,12 @@
   background: var(--surface-sunken);
 }
 
+/* The step hovered here or in the method's graph (`stepHover`). */
+.mthds-run-timeline-row--step-hovered {
+  background: var(--surface-sunken);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
 /* Each row's status colour, which its dot and bar take. */
 .mthds-run-timeline-row,
 .mthds-run-timeline-strip-cell {
