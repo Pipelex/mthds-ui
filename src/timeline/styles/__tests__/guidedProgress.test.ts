@@ -8,16 +8,22 @@ import {
   SCREEN_CANDIDATE_FAILED_SNAPSHOT,
   SCREEN_CANDIDATE_RUN,
   SCREEN_CANDIDATE_SNAPSHOTS,
+  VET_CONTRACT_FAILED_SNAPSHOT,
+  VET_CONTRACT_JUDGING_SNAPSHOT,
+  VET_CONTRACT_RUN,
+  VET_CONTRACT_SNAPSHOTS,
 } from "@timeline/react/__stories__/recordedRuns";
 import { snapshotAt, type RecordedRun } from "@timeline/react/__stories__/runRecorder";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
 import reviewNdaBundle from "@timeline/react/__stories__/methods/review_nda.mthds?raw";
 import screenCandidateBundle from "@timeline/react/__stories__/methods/screen_candidate.mthds?raw";
+import vetContractBundle from "@timeline/react/__stories__/methods/vet_contract.mthds?raw";
 import {
   NO_METHOD_READINGS,
   methodReadingsOf,
   type MethodReadings,
   type SiteReading,
+  type SourcedReading,
   type StepReading,
 } from "../methodReadings";
 import {
@@ -31,7 +37,11 @@ import {
 import {
   buildGuidedProgress,
   chapterState,
+  chapterTimeMs,
+  failedHighStakes,
+  foreseenOutcomes,
   guidedChapters,
+  staysOpen,
   type GuidedChapter,
 } from "../guidedProgress";
 
@@ -67,12 +77,13 @@ describe("buildGuidedProgress", () => {
     ]);
   });
 
-  it("carries the simple style's projection unchanged beside the chapters", () => {
+  it("carries the simple style's projection beside the chapters", () => {
     const snapshot = SCREEN_CANDIDATE_DECIDING_SNAPSHOT;
-    const { chapters, ...simple } = buildGuidedProgress(snapshot, SCREENING);
-    expect(simple).toEqual(buildSimpleProgress(snapshot, SCREENING));
+    const progress = buildGuidedProgress(snapshot, SCREENING);
+    const simple = buildSimpleProgress(snapshot, SCREENING);
+    expect(progress).toMatchObject(simple);
     // Every top-level line is in exactly one chapter, in order.
-    expect(chapters.flatMap((chapter) => chapter.lines)).toEqual(simple.lines);
+    expect(progress.chapters.flatMap((chapter) => chapter.lines)).toEqual(simple.lines);
   });
 
   it("marks the stage the run is in, those it finished and those to come", () => {
@@ -192,10 +203,12 @@ function readingOf(stage: PipeStage | null, group = false): StepReading {
     task: { value: null, source: GUESS },
     focus: { value: "standard", source: GUESS },
     stakes: { value: null, source: GUESS },
+    category: "ai",
     callsModel: true,
     onThread: true,
     fileOut: null,
     group: group ? { interest: 0, open: { value: false, source: GUESS } } : null,
+    answers: {},
   };
 }
 
@@ -218,6 +231,7 @@ function lineOf(
     tally: null,
     foldedCount: null,
     health: null,
+    pipeRef: null,
     invocation: null,
     reading,
     expandable: false,
@@ -527,5 +541,282 @@ describe("chapterState", () => {
   it("is stopped when the run entered it and ended inside it", () => {
     expect(states(S.DONE, S.NOT_RUN)).toBe(S.STOPPED);
     expect(states(S.SKIPPED, S.NOT_RUN)).toBe(S.STOPPED);
+  });
+});
+
+// ─── What the readings add to the lines ──────────────────────────────────────
+
+const CONTRACT_ROOT = "procurement.vet_contract";
+const VETTING = { ...methodOf(vetContractBundle), entryPipeRef: CONTRACT_ROOT };
+
+/** Each drawn line at any depth, as its key's last segment, with what it holds when open. */
+function drawn(lines: SimpleProgressLine[]): string[] {
+  return lines.flatMap((line) => [
+    line.key.slice(line.key.indexOf("/") + 1),
+    ...drawn(line.children),
+  ]);
+}
+
+describe("what stays open", () => {
+  it("keeps a finished group open when it reached a verdict, as the flowchart opens it", () => {
+    const snapshot = last(VET_CONTRACT_SNAPSHOTS);
+    expect(drawn(buildSimpleProgress(snapshot, VETTING).lines)).toEqual([
+      "step_1",
+      "step_2",
+      "step_3",
+      "step_4",
+    ]);
+    expect(drawn(buildGuidedProgress(snapshot, VETTING).lines)).toEqual([
+      "step_1",
+      "step_2",
+      "step_2/step_1",
+      "step_2/step_2",
+      "step_3",
+      "step_3/outcome_negotiate",
+      "step_4",
+    ]);
+  });
+
+  it("lets the reader close what the focus keeps open", () => {
+    const progress = buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), {
+      ...VETTING,
+      expanded: { [`${CONTRACT_ROOT}/step_2`]: false },
+    });
+    expect(drawn(progress.lines)).not.toContain("step_2/step_1");
+    expect(progress.lines[1].expandable).toBe(true);
+  });
+
+  it("follows the simple style's default without readings", () => {
+    const options = { pipeRegistry: VETTING.pipeRegistry, entryPipeRef: CONTRACT_ROOT };
+    const snapshot = last(VET_CONTRACT_SNAPSHOTS);
+    expect(buildGuidedProgress(snapshot, options).lines).toEqual(
+      buildSimpleProgress(snapshot, options).lines,
+    );
+  });
+
+  it("asks for a finished group alone, never for a batch, a step or work under way", () => {
+    const grouped = (interest: number, open: SourcedReading<boolean>): StepReading => ({
+      ...readingOf(null, true),
+      group: { interest, open },
+    });
+    const group = grouped(3, { value: true, source: GUESS });
+    const ask = (
+      kind: SimpleProgressLine["kind"],
+      state: SimpleLineState,
+      reading: StepReading | null = group,
+    ) => staysOpen({ kind, state, reading });
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE)).toBe(true);
+    expect(ask(SIMPLE_LINE_KIND.DECISION, SIMPLE_LINE_STATE.DONE)).toBe(true);
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.RUNNING)).toBeNull();
+    expect(ask(SIMPLE_LINE_KIND.FOR_EACH, SIMPLE_LINE_STATE.DONE)).toBeNull();
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE, readingOf(null, true))).toBeNull();
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE, null)).toBeNull();
+    // A small group the flowchart opens inside an open one folds once done, unless its focus is stated.
+    const small = grouped(1, { value: true, source: GUESS });
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE, small)).toBeNull();
+    const key = grouped(1, { value: true, source: { from: "hint" } });
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE, key)).toBe(true);
+    // A group the flowchart draws folded, as a writer and its layout step are, folds here too.
+    const pair = grouped(5, { value: false, source: GUESS });
+    expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE, pair)).toBeNull();
+  });
+
+  it("keeps the line of a support step a person waits on", () => {
+    // Reading a reference document is support in the method's arc, and no plumbing in a run.
+    const bundle = vetContractBundle.replace(
+      '{ contract = "Document", policy = "Text" }',
+      '{ contract = { concept = "Document", hints = { role = "reference" } }, policy = "Text" }',
+    );
+    expect(bundle).not.toBe(vetContractBundle);
+    const progress = buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), {
+      ...methodOf(bundle),
+      entryPipeRef: CONTRACT_ROOT,
+    });
+    expect(progress.lines[0].reading?.stage.value).toBe("support");
+    expect(progress.lines[0].title).toBe("Reading the contract");
+    expect(progress.chapters[0].lines[0]).toEqual(progress.lines[0]);
+  });
+});
+
+describe("high stakes", () => {
+  const JUDGING = {
+    key: `${CONTRACT_ROOT}/step_2/step_2`,
+    title: "Judging the terms against your policy",
+  };
+
+  it("names the high-stakes step under way, the group around it saying nothing", () => {
+    const progress = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, VETTING);
+    expect(progress.highStakes).toEqual({ running: [JUDGING], failed: [] });
+    expect(failedHighStakes(progress)).toBeNull();
+  });
+
+  it("names it still when the reader closed the group holding it", () => {
+    const progress = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, {
+      ...VETTING,
+      expanded: { [`${CONTRACT_ROOT}/step_2`]: false },
+    });
+    expect(drawn(progress.lines)).not.toContain("step_2/step_2");
+    expect(progress.highStakes.running).toEqual([JUDGING]);
+  });
+
+  it("names the high-stakes step a run failed at", () => {
+    const progress = buildGuidedProgress(VET_CONTRACT_FAILED_SNAPSHOT, VETTING);
+    expect(progress.highStakes).toEqual({ running: [], failed: [JUDGING] });
+    expect(failedHighStakes(progress)).toEqual(JUDGING);
+  });
+
+  it("names none once it ended well, in a method with none, or without readings", () => {
+    const none = { running: [], failed: [] };
+    expect(buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), VETTING).highStakes).toEqual(none);
+    expect(buildGuidedProgress(SCREEN_CANDIDATE_DECIDING_SNAPSHOT, SCREENING).highStakes).toEqual(
+      none,
+    );
+    const unread = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, {
+      pipeRegistry: VETTING.pipeRegistry,
+    });
+    expect(unread.highStakes).toEqual(none);
+  });
+
+  it("finds a high-stakes step inside a batch, whose line stays closed", () => {
+    const bundle = reviewFilingsBundle.replace(
+      'description = "Condense the filing"',
+      'description = "Condense the filing"\nhints = { stakes = "high" }',
+    );
+    const options = { ...methodOf(bundle), entryPipeRef: "filings.review_filings" };
+    const running = REVIEW_FILINGS_SNAPSHOTS.map((snapshot) =>
+      buildGuidedProgress(snapshot, options),
+    ).find((progress) => progress.highStakes.running.length > 0);
+    expect(running?.highStakes.running.map((step) => step.title)).toEqual(["Condense the filing"]);
+    expect(running?.lines[2].expanded).toBe(false);
+  });
+});
+
+describe("foreseenOutcomes", () => {
+  const decisionOf = (snapshot: Parameters<typeof buildGuidedProgress>[0], options = VETTING) =>
+    buildGuidedProgress(snapshot, options).lines[2];
+  const outlineOfOutcomes = (line: SimpleProgressLine, options = VETTING) =>
+    foreseenOutcomes(line, options.pipeRegistry).map(({ label, tone }) => `${label}: ${tone}`);
+
+  it("lists what a decision may take, in the verdict's words and tones, its guard left out", () => {
+    const line = decisionOf(VET_CONTRACT_JUDGING_SNAPSHOT);
+    expect(line.state).toBe(SIMPLE_LINE_STATE.UPCOMING);
+    expect(outlineOfOutcomes(line)).toEqual([
+      "Sign it: positive",
+      "Negotiate: caution",
+      "Refuse: negative",
+    ]);
+  });
+
+  it("prefers the condition's own words, the default outcome included", () => {
+    const options = { ...methodOf(reviewNdaBundle), entryPipeRef: "legal.review_nda" };
+    // The plumbing step before it is left out, so the decision is the third line.
+    const line = decisionOf(REVIEW_NDA_SNAPSHOTS[0], options);
+    expect(outlineOfOutcomes(line, options)).toEqual([
+      "Detailed check: caution",
+      "Standard check: positive",
+    ]);
+  });
+
+  it("gives an outcome with no words its key, and no tone", () => {
+    const options = {
+      ...methodOf(routedBundle('{ short = "draft", long = "analyze" }')),
+      entryPipeRef: "desk.main",
+    };
+    const pending = { ...VET_CONTRACT_SNAPSHOTS[0] };
+    const line = buildGuidedProgress(pending, options).lines[1];
+    expect(outlineOfOutcomes(line, { ...VETTING, ...options })).toEqual([
+      "Short: null",
+      "Long or otherwise: null",
+    ]);
+  });
+
+  it("lists none once the outcome is taken, which reads in the same words", () => {
+    const line = decisionOf(last(VET_CONTRACT_SNAPSHOTS));
+    expect(foreseenOutcomes(line, VETTING.pipeRegistry)).toEqual([]);
+    expect(line.outcome).toMatchObject({ key: "negotiate", label: "Negotiate", tone: "caution" });
+  });
+
+  it("lists none on a step never reached, on another kind of line or without the registry", () => {
+    const missed = decisionOf(VET_CONTRACT_FAILED_SNAPSHOT);
+    expect(missed.state).toBe(SIMPLE_LINE_STATE.NOT_RUN);
+    expect(foreseenOutcomes(missed, VETTING.pipeRegistry)).toEqual([]);
+    const progress = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, VETTING);
+    expect(foreseenOutcomes(progress.lines[3], VETTING.pipeRegistry)).toEqual([]);
+    expect(foreseenOutcomes(progress.lines[2], undefined)).toEqual([]);
+  });
+});
+
+describe("chapterTimeMs", () => {
+  const at = (clock: string) => Date.parse(`2026-12-18T${clock}Z`);
+  const timesOf = (clock: string) =>
+    buildGuidedProgress(snapshotAt(VET_CONTRACT_RUN, clock), VETTING).chapters.map((chapter) =>
+      chapterTimeMs(chapter, at(clock)),
+    );
+
+  it("times a stage from its first start to its last end, or to the clock while the run is in it", () => {
+    expect(timesOf("10:20:20.000")).toEqual([5_180, 14_680, null, null]);
+    expect(timesOf("10:20:50.000")).toEqual([5_180, 22_080, 12_780, 3_460]);
+  });
+
+  it("counts the moments between two steps of one stage", () => {
+    const [first, second] = buildGuidedProgress(
+      snapshotAt(SCREEN_CANDIDATE_RUN, "16:00:14.910"),
+      SCREENING,
+    ).chapters;
+    const clock = Date.parse("2026-12-01T16:00:14.910Z");
+    expect(chapterTimeMs(first, clock)).toBe(6_280);
+    // Its first step ended at 14.900 and its second starts at 14.920.
+    expect(second.state).toBe(SIMPLE_LINE_STATE.RUNNING);
+    expect(chapterTimeMs(second, clock)).toBe(8_490);
+  });
+
+  it("says nothing of a stage never started, stopped, or under way with no clock", () => {
+    const progress = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, VETTING);
+    expect(chapterTimeMs(progress.chapters[1], null)).toBeNull();
+    const canceled = buildGuidedProgress(
+      snapshotAt(
+        { ...VET_CONTRACT_RUN, stopped: { at: "10:20:20.000", status: "canceled" } },
+        "10:20:20.000",
+      ),
+      VETTING,
+    );
+    expect(canceled.chapters.map((chapter) => chapterTimeMs(chapter, null))).toEqual([
+      5_180,
+      null,
+      null,
+      null,
+    ]);
+  });
+});
+
+describe("the subject and the result", () => {
+  it("names the subject, and the entry pipe's own activity when it states one", () => {
+    const vetting = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, VETTING);
+    expect(vetting.about.activity).toBeNull();
+    expect(vetting.about.subject?.words).toBe("contract");
+    const screening = buildGuidedProgress(SCREEN_CANDIDATE_DECIDING_SNAPSHOT, SCREENING);
+    expect(screening.about.activity).toBe("Screening the candidate");
+    // Spelled as the method's prose spells it.
+    expect(screening.about.subject?.words).toBe("CV");
+  });
+
+  it("names the result, still to come, ready or never produced", () => {
+    const resultAt = (snapshot: Parameters<typeof buildGuidedProgress>[0]) =>
+      buildGuidedProgress(snapshot, VETTING).result;
+    expect(resultAt(VET_CONTRACT_JUDGING_SNAPSHOT)).toMatchObject({
+      title: "Supplier answer",
+      fileFormats: ["pdf"],
+      state: "upcoming",
+    });
+    expect(resultAt(last(VET_CONTRACT_SNAPSHOTS))?.state).toBe("done");
+    expect(resultAt(VET_CONTRACT_FAILED_SNAPSHOT)?.state).toBe("notRun");
+  });
+
+  it("names neither without readings", () => {
+    const progress = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, {
+      pipeRegistry: VETTING.pipeRegistry,
+    });
+    expect(progress.about).toEqual({ activity: null, subject: null });
+    expect(progress.result).toBeNull();
   });
 });

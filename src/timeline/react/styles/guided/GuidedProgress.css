@@ -62,6 +62,13 @@
   color: var(--text-muted);
 }
 
+/* How long the stage took, beside its name. */
+.mthds-guided-progress-arc-time {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
 .mthds-guided-progress-arc-arrow {
   flex: none;
   width: 12px;
@@ -92,6 +99,219 @@
 .mthds-guided-progress-arc-mark--stopped rect {
   fill: currentColor;
   stroke: none;
+}
+
+/* ─── The time by stage: one bar, a part per stage ───────────────────────── */
+
+.mthds-guided-progress-times {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 2px;
+  height: 6px;
+}
+
+/* A stage too short for its share to show keeps a sliver of it. */
+.mthds-guided-progress-times-part {
+  flex: 0 1 0;
+  min-width: 3px;
+  border-radius: 2px;
+  background: var(--text-dim);
+}
+
+.mthds-guided-progress-times-part--running {
+  background: var(--color-accent);
+}
+
+.mthds-guided-progress-times-part--failed {
+  background: var(--color-error);
+}
+
+/* ─── A line's marks, the flowchart's own ────────────────────────────────── */
+/* The components are the flowchart's; its stylesheet is not loaded beside a  */
+/* timeline standing alone, so the few rules they need are set here, within   */
+/* this style, through the same palette variables (`--simple-*`).             */
+
+.mthds-guided-progress .simple-color-icon,
+.mthds-guided-progress .simple-file-badge,
+.mthds-guided-progress .simple-ai-sparkle {
+  display: block;
+  flex: none;
+}
+
+.mthds-guided-progress .simple-color-icon,
+.mthds-guided-progress .simple-file-badge {
+  filter: var(--simple-icon-shadow);
+}
+
+.mthds-guided-progress .simple-ai-sparkle {
+  color: var(--simple-ai-accent);
+}
+
+.mthds-guided-progress .simple-file-badges,
+.mthds-guided-progress .simple-stakes {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mthds-guided-progress .simple-stakes > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mthds-guided-progress .simple-file-more {
+  padding: 1px 4px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+/* The icon's column, kept on a line with none so the titles stay aligned. */
+.mthds-guided-progress-icon {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+/* A step with nothing to do yet, or ever, shows its icon as quietly as its title. */
+.mthds-simple-progress-line--upcoming > .mthds-simple-progress-row > .mthds-guided-progress-icon,
+.mthds-simple-progress-line--notRun > .mthds-simple-progress-row > .mthds-guided-progress-icon,
+.mthds-simple-progress-line--skipped > .mthds-simple-progress-row > .mthds-guided-progress-icon {
+  opacity: 0.6;
+}
+
+/* What stands under a title stays under it, past the icon's column. */
+.mthds-guided-progress--icons .mthds-simple-progress-batch,
+.mthds-guided-progress--icons .mthds-simple-progress-notes,
+.mthds-guided-progress--icons .mthds-simple-progress-outcome-description,
+.mthds-guided-progress--icons .mthds-guided-progress-outcomes {
+  margin-left: calc(var(--mthds-simple-progress-mark-size) + 32px);
+}
+
+.mthds-guided-progress-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* A high-stakes step that failed is what the reader must see first. */
+.mthds-guided-progress-line--stakes.mthds-simple-progress-line--failed {
+  margin: 0 -8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-error);
+}
+
+.mthds-guided-progress-line--stakes.mthds-simple-progress-line--failed
+  > .mthds-simple-progress-row
+  .mthds-simple-progress-name {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* A file ready is a milestone: its line weighs more than the steps around it. */
+.mthds-guided-progress-line--milestone > .mthds-simple-progress-row .mthds-simple-progress-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mthds-guided-progress-ready {
+  color: var(--positive);
+  font-weight: 600;
+}
+
+/* ─── A decision's outcomes ahead ────────────────────────────────────────── */
+
+.mthds-guided-progress-outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-left: calc(var(--mthds-simple-progress-mark-size) + 8px);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.mthds-guided-progress .simple-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mthds-guided-progress .simple-verdict-chip {
+  max-width: 100%;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--simple-tone) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--simple-tone) 14%, transparent);
+  color: var(--simple-tone);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.mthds-guided-progress .simple-tone--positive {
+  --simple-tone: var(--positive);
+}
+
+.mthds-guided-progress .simple-tone--caution {
+  --simple-tone: var(--caution);
+}
+
+.mthds-guided-progress .simple-tone--negative {
+  --simple-tone: var(--negative);
+}
+
+.mthds-guided-progress .simple-tone--neutral {
+  --simple-tone: var(--neutral);
+}
+
+/* ─── The result, the checklist's last line ──────────────────────────────── */
+
+.mthds-guided-progress-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-default);
+  color: var(--text-muted);
+}
+
+.mthds-guided-progress-result > .mthds-simple-progress-mark {
+  align-self: center;
+  margin-top: 0;
+}
+
+.mthds-guided-progress-result > p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mthds-guided-progress-result-label,
+.mthds-guided-progress-result-state {
+  color: var(--text-muted);
+}
+
+.mthds-guided-progress-result--done .mthds-guided-progress-result-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mthds-guided-progress-result--done .mthds-guided-progress-result-state {
+  color: var(--positive);
+  font-weight: 600;
 }
 
 /* ─── The chapters ───────────────────────────────────────────────────────── */

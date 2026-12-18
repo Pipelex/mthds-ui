@@ -1,14 +1,25 @@
+import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { RunTimeline } from "../RunTimeline";
 import { SnapshotReplay } from "./SnapshotReplay";
-import { REVIEW_NDA_REGISTRY, REVIEW_NDA_SPEC, SCREEN_CANDIDATE_SPEC } from "./methodRegistries";
+import {
+  REVIEW_NDA_REGISTRY,
+  REVIEW_NDA_SPEC,
+  SCREEN_CANDIDATE_SPEC,
+  VET_CONTRACT_SPEC,
+} from "./methodRegistries";
 import {
   REVIEW_NDA_SNAPSHOTS,
   SCREEN_CANDIDATE_DECIDING_SNAPSHOT,
   SCREEN_CANDIDATE_FAILED_SNAPSHOT,
   SCREEN_CANDIDATE_SNAPSHOTS,
+  VET_CONTRACT_FAILED_RUN,
+  VET_CONTRACT_FAILED_SNAPSHOT,
+  VET_CONTRACT_JUDGING_SNAPSHOT,
+  VET_CONTRACT_SNAPSHOTS,
 } from "./recordedRuns";
+import { snapshotAt } from "./runRecorder";
 
 /**
  * The run timeline in its guided style: the simple style's checklist laid out
@@ -87,7 +98,10 @@ export const Deciding: Story = {
   args: { snapshot: SCREEN_CANDIDATE_DECIDING_SNAPSHOT, live: false },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Working on it/));
+    // The headline is the method's own activity, in place of "Working on it".
+    await waitFor(() =>
+      expect(headlineOf(canvasElement)).toMatch(/^Screening the candidate · \d+s$/),
+    );
     const arc = canvas.getByRole("list", { name: ARC });
     expect(arcOf(canvasElement)).toEqual([
       "intake:done",
@@ -225,6 +239,163 @@ export const OpenALine: Story = {
       canvas.getByText("Checking each clause against your playbook"),
     ).toBeInTheDocument();
   },
+};
+
+const CONTRACT = {
+  graphSpec: VET_CONTRACT_SPEC,
+  entryPipeRef: "procurement.vet_contract",
+} as const;
+
+/** The line a key ends with, whatever it stands beneath. */
+function lineAt(canvasElement: HTMLElement, suffix: string): HTMLElement {
+  const line = canvasElement.querySelector<HTMLElement>(`li[data-key$="/${suffix}"]`);
+  if (!line) throw new Error(`no line at ${suffix}`);
+  return line;
+}
+
+/** The contract vetted from before it starts to its end: every mark of the style as it comes. */
+export const MarksRecordedRun: Story = {
+  render: (args) => (
+    <SnapshotReplay
+      snapshots={VET_CONTRACT_SNAPSHOTS}
+      autoplay
+      initialSpeed={5}
+      theme={args.theme}
+      timelineStyle="guided"
+      {...CONTRACT}
+    />
+  ),
+};
+
+/**
+ * The contract while its terms are judged, a high-stakes step: the headline
+ * names the subject and the step, the step carries the flag, each line its
+ * task's icon, the decision ahead its outcomes in their tones, and the last
+ * line the file to come.
+ */
+export const HighStakesUnderWay: Story = {
+  args: { snapshot: VET_CONTRACT_JUDGING_SNAPSHOT, live: false, ...CONTRACT },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(headlineOf(canvasElement)).toMatch(
+        /^Reviewing your contract · High stakes: Judging the terms against your policy · /,
+      ),
+    );
+    const judging = within(lineAt(canvasElement, "step_2/step_2"));
+    await expect(judging.getByRole("img", { name: "high stakes" })).toBeInTheDocument();
+    await expect(judging.getByRole("img", { name: "decides" })).toBeInTheDocument();
+    await expect(judging.getByRole("img", { name: "Calls an AI model" })).toBeInTheDocument();
+    const decision = lineAt(canvasElement, "step_3");
+    const chips = decision.querySelectorAll(".simple-verdict-chip");
+    expect(Array.from(chips, (chip) => chip.textContent)).toEqual([
+      "Sign it",
+      "Negotiate",
+      "Refuse",
+    ]);
+    expect(chips[0].classList.contains("simple-tone--positive")).toBe(true);
+    // The file to come shows its format, and nothing says it is ready.
+    const layout = within(lineAt(canvasElement, "step_4"));
+    await expect(layout.getByRole("img", { name: "PDF" })).toBeInTheDocument();
+    expect(layout.queryByText("PDF ready")).toBeNull();
+    await expect(canvas.getByText("Supplier answer")).toBeInTheDocument();
+    // How long the stages took: the two the run went through.
+    expect(canvasElement.querySelectorAll(".mthds-guided-progress-times-part")).toHaveLength(2);
+    await expect(canvas.getByText("Intake, Done, 5.2s")).toBeInTheDocument();
+  },
+};
+
+/**
+ * The contract vetted: the groups that reached a verdict and took a decision
+ * stay open, the PDF is a milestone, and the last line says the result is ready.
+ */
+export const MarksDone: Story = {
+  args: { snapshot: VET_CONTRACT_SNAPSHOTS[VET_CONTRACT_SNAPSHOTS.length - 1], ...CONTRACT },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in/));
+    await expect(canvas.getByText("Judging the terms against your policy")).toBeInTheDocument();
+    await expect(canvas.getByText("→ Negotiate")).toHaveClass(
+      "mthds-simple-progress-outcome--caution",
+    );
+    await expect(canvas.getByText("PDF ready")).toBeInTheDocument();
+    expect(lineAt(canvasElement, "step_4")).toHaveClass("mthds-guided-progress-line--milestone");
+    const result = canvasElement.querySelector(".mthds-guided-progress-result");
+    expect(result?.textContent).toContain("Supplier answer");
+    expect(result?.textContent).toContain("Ready");
+    expect(canvasElement.querySelectorAll(".mthds-guided-progress-times-part")).toHaveLength(4);
+  },
+};
+
+/** The contract failing at its high-stakes step: the headline says so and the line stands out. */
+export const HighStakesFailed: Story = {
+  args: { snapshot: VET_CONTRACT_FAILED_SNAPSHOT, ...CONTRACT },
+  play: async ({ canvasElement }) => {
+    await waitFor(() =>
+      expect(headlineOf(canvasElement)).toMatch(
+        /^Failed at a high-stakes step: Judging the terms against your policy · /,
+      ),
+    );
+    expect(lineAt(canvasElement, "step_2/step_2")).toHaveClass(
+      "mthds-guided-progress-line--stakes",
+    );
+    const result = canvasElement.querySelector<HTMLElement>(".mthds-guided-progress-result");
+    expect(result?.dataset.state).toBe("notRun");
+    expect(result?.textContent).toContain("Not produced");
+  },
+};
+
+/** The live region says a high-stakes step starts, and that the run failed at it, each once. */
+export const HighStakesAnnouncements: Story = {
+  render: (args) => {
+    const [frame, setFrame] = React.useState(0);
+    const frames = [
+      snapshotAt(VET_CONTRACT_FAILED_RUN, "10:20:10.000"),
+      snapshotAt(VET_CONTRACT_FAILED_RUN, "10:20:20.000"),
+      VET_CONTRACT_FAILED_SNAPSHOT,
+    ];
+    return (
+      <div>
+        <button type="button" onClick={() => setFrame((each) => Math.min(each + 1, 2))}>
+          Next reading
+        </button>
+        <RunTimeline {...args} {...CONTRACT} snapshot={frames[frame]} live={false} />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const region = () =>
+      canvasElement.querySelector('.mthds-guided-progress [aria-live="polite"]')?.textContent;
+    expect(region()).toBe("");
+    await userEvent.click(canvas.getByRole("button", { name: "Next reading" }));
+    await waitFor(() =>
+      expect(region()).toBe("Now, a high-stakes step: Judging the terms against your policy."),
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Next reading" }));
+    await waitFor(() =>
+      expect(region()).toBe(
+        "Failed: Assessing the contract. Failed at a high-stakes step: Judging the terms against your policy · 23.9s.",
+      ),
+    );
+  },
+};
+
+/** The contract while its terms are judged, in the light theme. */
+export const HighStakesUnderWayLight: Story = {
+  args: { snapshot: VET_CONTRACT_JUDGING_SNAPSHOT, live: false, theme: "light", ...CONTRACT },
+};
+
+/** The contract while its terms are judged, in a narrow container. */
+export const HighStakesUnderWayNarrow: Story = {
+  args: { snapshot: VET_CONTRACT_JUDGING_SNAPSHOT, live: false, ...CONTRACT },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 320 }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 /** The screening deciding, in the light theme. */
