@@ -71,6 +71,7 @@ export default defineConfig({
     /RunPanel\.css$/,
     /RunTimeline\.css$/,
     /styles\/simple\/SimpleProgress\.css$/,
+    /styles\/guided\/GuidedProgress\.css$/,
   ],
   esbuildOptions(options) {
     options.alias = {
@@ -107,6 +108,11 @@ export default defineConfig({
     cpSync(
       "src/timeline/react/styles/simple/SimpleProgress.css",
       "dist/timeline/react/styles/simple/SimpleProgress.css",
+    );
+    mkdirSync("dist/timeline/react/styles/guided", { recursive: true });
+    cpSync(
+      "src/timeline/react/styles/guided/GuidedProgress.css",
+      "dist/timeline/react/styles/guided/GuidedProgress.css",
     );
     // The stylesheets a HOST imports, never this package's JavaScript, so they
     // have no `external` pattern: only this copy and an `exports` entry.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **The `guided` timeline style**: `RunTimeline` draws the simple style's steps laid out by the method's stages, one chapter per stage, with the method's arc in the head ("Intake ✓ → Analysis ✓ → Judgment → Delivery"), read through `graphSpec`. A host turns it on with `timelineStyle="guided"`, or offers it in the style switch with `styleMenu={true}` or by adding `"guided"` to its list. See [docs/timeline-styles.md](docs/timeline-styles.md#the-guided-style).
+
 ## [v0.78.0] - 2026-12-18
 
 ### Added

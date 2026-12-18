@@ -29,6 +29,7 @@ import { isStaticGraphSpec, PIPE_BATCH_TYPE } from "@graph/types";
 import { pipeRefOf } from "@graph/stuffLookup";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import {
+  batchReadsAsOneStep,
   buildMethodMeaning,
   containsIndexOf,
   speakingStep,
@@ -112,6 +113,14 @@ export interface SiteReading {
   pipeRef: string;
   /** Its pipe type. */
   pipeType: string;
+  /**
+   * The step of the method the reading stands for, by its graph node id. One
+   * step can stand at several sites, and they all name it: an outcome several
+   * condition keys route to stands at one site per key, and a batch read as
+   * one step stands at its own site and at its branch's `…/*`. A count of the
+   * method's steps counts each `step` once.
+   */
+  step: string;
   reading: StepReading;
 }
 
@@ -302,6 +311,20 @@ function staticSites(spec: GraphSpec, rootId: string): Map<string, string[]> {
 }
 
 /**
+ * The node whose step a node's reading stands for: the outermost batch it is
+ * folded into, as the one step of that batch's branch, or else itself.
+ */
+function stepOf(meaning: MethodMeaning, contains: ContainsIndex, id: string): string {
+  let step = id;
+  let parent = contains.parentOf.get(step);
+  while (parent !== undefined && batchReadsAsOneStep(meaning, contains, parent)) {
+    step = parent;
+    parent = contains.parentOf.get(step);
+  }
+  return step;
+}
+
+/**
  * How a method reads, from its graph spec, built once per method and handed to
  * every projection of its runs.
  *
@@ -327,8 +350,9 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
     if (!pipeRef) continue;
     const reading = toReading(meaning, contains, node.id);
     if (!reading) continue;
+    const step = stepOf(meaning, contains, node.id);
     for (const site of siteOf?.get(node.id) ?? []) {
-      sites[site] = { pipeRef, pipeType: node.pipe_type, reading };
+      sites[site] = { pipeRef, pipeType: node.pipe_type, step, reading };
     }
     if (ambiguous.has(pipeRef)) continue;
     const known = Object.hasOwn(pipes, pipeRef) ? pipes[pipeRef] : undefined;

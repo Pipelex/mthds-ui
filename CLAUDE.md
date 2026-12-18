@@ -107,17 +107,19 @@ src/
     timelineTime.ts               #   The shared axis, each bar on it, ticks and duration labels
     invocationTree.ts             #   The snapshot's invocations as the tree their paths make, and the entry sequence's step count
     styles/                       #   Timeline styles, pure and React-free:
-      timelineStyles.ts           #     TIMELINE_STYLES, the typed registry: detailed (the default) and simple
+      timelineStyles.ts           #     TIMELINE_STYLES, the typed registry: detailed (the default), simple and guided
       registryJoin.ts             #     The join between a snapshot and the method's pipe registry
       methodReadings.ts           #     How the method reads (the flowchart's meaning model), joined to each invocation by path
       simpleProgress.ts           #     The simple style's projection: snapshot → checklist lines
+      guidedProgress.ts           #     The guided style's projection: those lines as chapters, one per stage of the method's arc
     react/
       RunTimeline.tsx             #   The component (./timeline/react), its stylesheet imported by the entry
-      readingClock.ts             #   The held snapshot and the reading clock both styles share
+      readingClock.ts             #   The held snapshot and the reading clock every style shares
       streamRecord.ts             #   What the reader chose, per stream (expansion, batch pages), held above the style switch
-      TimelineHead.tsx            #   The head both styles share: the spinner, the headline, the dry-run badge, the switch's place
+      TimelineHead.tsx            #   The head every style shares: the spinner, the headline, the dry-run badge, the switch's place
       TimelineStyleMenu.tsx       #   The header's opt-in style switch: one pressed icon button per timeline style
       styles/simple/              #   The simple style's view, its phrase table and its stylesheet (docs/timeline-styles.md)
+      styles/guided/              #   The guided style's view (the simple style's frame and lines, by stage), phrases, stylesheet
       __stories__/                #   Hand-recorded runs, the recorder that projects them, the replay harness
   styles/                         # Stylesheets a HOST imports to style the kernel's controls; no JS imports them:
     tailwind.css                  #   ./tailwind.css — the kernel's @source paths, for a Tailwind 4 host
@@ -138,7 +140,7 @@ src/
 docs/
   static-graph.md                 # Static GraphSpec API, mode contract, display behavior, standalone embed
   run-timeline.md                 # RunTimeline: the snapshot it reads, the freshness rule, what it draws
-  timeline-styles.md              # The timeline's styles: choosing one, the style menu, what the simple style draws
+  timeline-styles.md              # The timeline's styles: choosing one, the style menu, what the simple and guided styles draw
   error-state.md                  # What GraphViewer draws when it cannot draw a spec, and why it never throws
   graph-toolbar.md                # The toolbar: chosen buttons, labels, Automatic direction, download, full screen, handle
   generative-layout.md            # ./form/generative and the designer method files: importing them, and why the files are copies
