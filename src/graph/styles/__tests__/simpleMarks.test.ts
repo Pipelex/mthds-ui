@@ -1023,4 +1023,39 @@ prompt = "Write $thought"
     if (failed) failed.status = "failed";
     expect(sparkles(spec)).toEqual([false, true, true]);
   });
+
+  it("never counts a binding step, so a dotted batch of model steps draws no sparkle", () => {
+    const spec = buildStaticGraphSpecFromToml(`
+domain = "shelf"
+main_pipe = "main"
+[concept.Catalog]
+description = "A catalog"
+[concept.Catalog.structure]
+pages = { type = "list", item_type = "text", description = "Its pages", required = true }
+[pipe.main]
+type        = "PipeSequence"
+description = "Write each page, then summarize"
+inputs      = { catalog = "Catalog" }
+output      = "Text"
+steps = [
+  { pipe = "write_page", batch_over = "catalog.pages", batch_as = "page", result = "a" },
+  { pipe = "summarize", result = "s" },
+]
+[pipe.write_page]
+type        = "PipeLLM"
+description = "Write a page"
+inputs      = { page = "Text" }
+output      = "Text"
+prompt      = "Write $page"
+[pipe.summarize]
+type        = "PipeLLM"
+description = "Summarize"
+inputs      = { a = "Text[]" }
+output      = "Text"
+prompt      = "Summarize @a"
+`).spec;
+    // The binding the dotted batch_over makes has no reading, and is no step of
+    // the author's: both model steps are every working step, so neither sparkles.
+    expect(sparkles(spec).filter((sparkle) => sparkle)).toEqual([]);
+  });
 });

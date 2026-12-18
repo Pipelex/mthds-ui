@@ -254,10 +254,14 @@ export function applySimpleMarks(args: {
   );
   const alwaysACard = (step: StepMeaning) =>
     batchBranches.has(step.nodeId) || specById.get(step.nodeId)?.status === "failed";
+  // A binding step is never a working step: it moves a value and calls
+  // nothing, whatever the readings make of it, and the binding a dotted
+  // `batch_over` makes has no reading at all.
   const workingSteps = Object.values(meaning.steps).filter(
     (step) =>
       !step.isGroup &&
       step.pipeType !== PIPE_CONDITION_TYPE &&
+      step.pipeType !== BINDING_STEP_TYPE &&
       (!isQuietSupportStep(step) || alwaysACard(step)),
   );
   const everyStepCallsModel =
