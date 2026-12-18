@@ -16,6 +16,11 @@
 - **A static graph's node ids are the standard's site paths (Breaking)**: a batch's one branch is `item` (it was `batch_branch`), an outcome's key is percent-encoded and a pipe several keys route to is named by the first key the method declares, whether the keys spell the pipe bare or with its domain, and a dotted `batch_over` takes one step number, its binding being `step_<n>_batch_over`. Digests follow, and a batch's item is `<batch id>:item:<name>`. A host that stored or matched static node ids, such as a persisted selection or list of folds, matches the new ones. See [docs/static-graph.md](docs/static-graph.md#node-ids).
 - **The `guided` style keeps a finished group open** when the flowchart's interest score would, as one that reached a verdict or holds a key step, where it folded every group that ended well. The `simple` and `detailed` styles are unchanged.
 - **`MethodReadings` carries the method's `output`, `StepReading` its `category` and `answers`, and `InputReading` its `words` and `isFile` (Breaking)** for a host that builds readings of its own: all of them are required. A `StepReading`'s `category`, `callsModel` and `onThread` may be `null`, and its source `host`, where the readings were given by pipe, which do not say.
+- **`mthds` ^0.48.0**: the range moves from `^0.46.0`, and the order a condition declares its outcomes in is read by the package's own `outcomeOrderReader` (`mthds/readings`), the one its default readings name their sites by, so a static graph and its readings name an outcome group alike however the method spells its `outcomes` table.
+
+### Fixed
+
+- **Keyboard focus stays on a step's toggle in the timeline** when the step is drawn elsewhere, as when the `guided` style's first chapters appear. It used to fall back to the page.
 
 ## [v0.79.0] - 2026-12-18
 

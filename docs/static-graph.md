@@ -129,7 +129,7 @@ So `screening.process_cv/step_2/item/step_1` is the first step of what the secon
 
 One node stands at no site, because no author wrote it as a step: the binding a dotted `batch_over` makes (see [Binding Steps](#binding-steps)). Its id is its batching step's site with `_batch_over` added.
 
-A condition's outcomes are named in the order the method declares them, which a JavaScript object does not keep for a key that reads as an integer. `PipeConditionBlueprint.outcome_order` lists the keys as written when that order differs from `outcome_map`'s own.
+A condition's outcomes are named in the order the method declares them, which a JavaScript object does not keep for a key that reads as an integer. `PipeConditionBlueprint.outcome_order` lists the keys as written when that order differs from `outcome_map`'s own. The order is read from the bundle's text by `outcomeOrderReader` (`mthds/readings`), the reader the default readings name their own sites by, so the two always agree.
 
 A value's digest is the site that writes it and its name, `<site>:<name>`; a method's input is `input:<name>`, and a batch's item is `<batch site>:item:<name>`. Everything above is an identifier for a program: the graph shows none of it.
 

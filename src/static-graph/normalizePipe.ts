@@ -7,6 +7,8 @@
 // a diagnostic, and a pipe is dropped entirely only when it names no usable
 // `type` and is not a signature (see `resolvePipeTypeTag`).
 
+import type { OutcomeOrderReader } from "mthds/readings";
+
 import type {
   BindingStepSpec,
   ConceptInfo,
@@ -46,8 +48,12 @@ export interface NormalizePipeContext {
   /** The bundle's declared concepts, keyed by bare code. */
   concepts: Record<string, ConceptInfo>;
   diagnostics: Diagnostic[];
-  /** The keys of a pipe's `outcomes` table in the order the bundle writes them (`declaredOutcomeOrder`). */
-  outcomeOrder: (pipeCode: string, keys: readonly string[]) => string[];
+  /**
+   * The keys of a pipe's `outcomes` table in the order the bundle writes them,
+   * the first of an outcome group's naming its site. Read by the standard's own
+   * reader, so a static node's site is the one the default readings name.
+   */
+  outcomeOrder: OutcomeOrderReader;
 }
 
 // ─── Small shared builders ───────────────────────────────────────────────────
