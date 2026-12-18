@@ -28,7 +28,7 @@ import type {
   PipeConditionBlueprint,
   StuffSpecInfo,
 } from "@graph/types";
-import { BINDING_STEP_TYPE } from "@graph/types";
+import { BINDING_STEP_TYPE, PIPE_BATCH_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
@@ -703,13 +703,19 @@ export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMea
 }
 
 /**
- * Whether a step is drawn as plumbing, a dot on the arrow: a support step
- * that asks for no emphasis and produces no file. A step whose focus is `key`
- * or whose stakes are `high`, or one that shows the file it produces (a
- * layout step, or a writer drawn with the one it absorbed), keeps its card,
- * the only place those marks and the file's badge are drawn.
+ * Whether a step is a quiet support step, which the flowchart draws as a dot
+ * on the arrow: a support step that asks for no emphasis and produces no file.
+ * A step whose focus is `key` or whose stakes are `high`, or one that shows the
+ * file it produces (a layout step, or a writer drawn with the one it
+ * absorbed), keeps its card, the only place those marks and the file's badge
+ * are drawn.
+ *
+ * It answers what part a step plays in the method, and is not the run's rule:
+ * "plumbing" names only a step a run does not show (`isPlumbingStep`, after
+ * the standard's "What a Run Shows"), which asks whether a person waits on the
+ * step. The two may treat one step differently (docs/graph-styles.md).
  */
-export function isPlumbing(step: StepMeaning): boolean {
+export function isQuietSupportStep(step: StepMeaning): boolean {
   return (
     step.stage.value === "support" &&
     !step.isGroup &&
@@ -717,6 +723,65 @@ export function isPlumbing(step: StepMeaning): boolean {
     step.focus.value !== "key" &&
     step.stakes.value !== "high"
   );
+}
+
+// ─── The step a node speaks as ───────────────────────────────────────────────
+
+/**
+ * The step a batch's branch is read as, with the batch's hints laid over it:
+ * the branch's step, or for a batch of a batch the innermost step, each
+ * enclosing batch overriding, from the inside out, only the keys its own hints
+ * state. Null when the branch is a group other than a batch, which is read as
+ * its own steps.
+ */
+function batchBranchStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
+  const batch = meaning.steps[id];
+  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
+  const inner = branch ? meaning.steps[branch] : undefined;
+  if (!batch || !branch || !inner) return null;
+  const leaf =
+    inner.pipeType === PIPE_BATCH_TYPE
+      ? batchBranchStep(meaning, spec, branch)
+      : inner.isGroup
+        ? null
+        : inner;
+  return leaf ? withBatchHints(leaf, batch) : null;
+}
+
+/**
+ * The meaning a node speaks with, where a batch is concerned. A batch read as
+ * one step, as the flowchart draws it folded and the run timeline draws it as
+ * one line, is worded by the batch's own `action` or `activity` when the author
+ * wrote one, which words the whole batch, and otherwise by the inner step's
+ * words; its stage, task, focus and stakes are the batch's where the batch's
+ * hints state them and the inner step's elsewhere (`withBatchHints`), and its
+ * other answers the inner step's. The one step of a batch's branch speaks the
+ * same way, since it stands for the batch. Any other node speaks as itself.
+ */
+export function speakingStep(
+  meaning: MethodMeaning,
+  spec: GraphSpec,
+  id: string,
+): StepMeaning | null {
+  const step = meaning.steps[id];
+  if (!step) return null;
+  let speaking = step;
+  if (step.pipeType === PIPE_BATCH_TYPE) {
+    // A folded batch is drawn as its branch's one step: that step's meaning,
+    // with the batch's own words and hints. A batch with no words of its own
+    // already carries its branch's title (`buildMethodMeaning`).
+    const inner = batchBranchStep(meaning, spec, id);
+    if (inner) speaking = { ...inner, nodeId: id, title: step.title };
+  }
+  // The one step of a batch's branch, a folded inner batch included, stands
+  // for that batch: the batch's words and hints lead.
+  const parent = spec.edges.find((edge) => edge.kind === "contains" && edge.target === id)?.source;
+  const batch = parent ? meaning.steps[parent] : undefined;
+  if (batch?.pipeType !== PIPE_BATCH_TYPE) return speaking;
+  const hinted = withBatchHints(speaking, batch);
+  return batch.title.source === "action" || batch.title.source === "activity"
+    ? { ...hinted, title: batch.title }
+    : hinted;
 }
 
 // ─── The model ───────────────────────────────────────────────────────────────

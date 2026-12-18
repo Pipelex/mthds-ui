@@ -3,8 +3,8 @@
  * method's pipe registry, as a checklist of lines in the method's own words.
  *
  * Pure and language-free. A line carries its kind, its state, its title as the
- * author wrote it (the pipe's `activity`, else its description), its counts, its outcome and its health as data, never a
- * sentence: the React view words them through its strings table, and a host can
+ * author wrote it (the pipe's `activity`, else its description), its counts, its outcome, its health and
+ * how its step reads in the method as data, never a sentence: the React view words them through its strings table, and a host can
  * read the same lines to word progress elsewhere. It keys nothing on time, so
  * the view keeps every line it drew in place across snapshots and only the
  * durations move with the clock.
@@ -59,6 +59,7 @@ import {
   type NumberedStep,
   type TimelinePipeRegistry,
 } from "./registryJoin";
+import { readingAt, type MethodReadings, type StepReading } from "./methodReadings";
 
 /** What a line stands for. */
 export const SIMPLE_LINE_KIND = {
@@ -228,6 +229,15 @@ export interface SimpleProgressLine {
   health: SimpleLineHealth | null;
   /** The invocation it stands for; `null` on an upcoming, branch-step or finished line. */
   invocation: ProgressInvocation | null;
+  /**
+   * How the step it stands for reads in the method (`MethodReadings`): its
+   * stage, task, focus, stakes, file and place on the subject's thread, joined
+   * by the line's path. A for-each line reads as its batch, the batch's hints
+   * over its branch's step; a branch step as that step of the branch; a "now"
+   * line as the step it names. `null` without readings, on a finished line, and
+   * where the readings hold none for the step. The style draws nothing from it.
+   */
+  reading: StepReading | null;
   /** True when the reader can open or close it. */
   expandable: boolean;
   /** True when its children are drawn. */
@@ -275,6 +285,12 @@ export interface SimpleProgressOptions {
    * drawn.
    */
   pipeRegistry?: TimelinePipeRegistry;
+  /**
+   * How the method reads (`methodReadingsOf`), built once per method: each line
+   * carries its step's reading, joined by path. Without it every line's
+   * `reading` is `null`; nothing else changes.
+   */
+  readings?: MethodReadings;
   /**
    * The `pipe_ref` of the run's entry pipe. A snapshot names it once the entry
    * pipe starts; before that, it is what lets a pending run list the steps it
@@ -465,6 +481,7 @@ function healthOf(
 
 interface Context {
   registry: TimelinePipeRegistry | undefined;
+  readings: MethodReadings | undefined;
   expanded: Readonly<Record<string, boolean>>;
   wideParallelThreshold: number;
   showPlumbing: boolean;
@@ -578,6 +595,7 @@ function blankLine(
     foldedCount: null,
     health: null,
     invocation: null,
+    reading: null,
     expandable: false,
     expanded: false,
     children: [],
@@ -596,6 +614,12 @@ function upcomingLine(ctx: Context, sequencePath: string, step: NumberedStep): S
   );
   const itemName = step.spec.batch_params?.input_item_stuff_name;
   if (batching && itemName) line.forEachItem = humanizeInSentence(itemName);
+  // A batching step runs the batch the runtime makes for it, which reads as the batch.
+  line.reading = readingAt(ctx.readings, {
+    path: line.key,
+    pipe_ref: step.pipeRef,
+    pipe_type: batching ? "PipeBatch" : (pipe?.type ?? ""),
+  });
   return line;
 }
 
@@ -673,6 +697,7 @@ function nowLine(
     titleOf(ctx.registry, invocation.pipe_ref, invocation.pipe_code),
   );
   line.invocation = invocation;
+  line.reading = readingAt(ctx.readings, invocation);
   line.health = healthOf(state, invocation, gatherBeneath(target), true);
   return { line, target };
 }
@@ -793,6 +818,7 @@ function branchStepLines(
       titleOf(ctx.registry, first.pipe_ref, first.pipe_code),
     );
     line.tally = tally;
+    line.reading = readingAt(ctx.readings, first);
     line.counts = sumCounts(group.map((node) => node.invocation));
     line.skippedItems = line.counts ? skippedItems : 0;
     // Counted across the items rather than given an attempt: each item has its own.
@@ -868,6 +894,7 @@ function forEachLine(
   const joined = joinBatch(ctx.registry, node, parentSequence);
   const line = blankLine(invocation.path, SIMPLE_LINE_KIND.FOR_EACH, state, joined.title);
   line.invocation = invocation;
+  line.reading = readingAt(ctx.readings, invocation);
   line.forEachItem = joined.itemName;
   line.counts = invocation.batch ?? null;
   line.skippedItems = skippedItemsOf(node);
@@ -1025,6 +1052,7 @@ function lineOf(
     titleOf(ctx.registry, invocation.pipe_ref, invocation.pipe_code),
   );
   line.invocation = invocation;
+  line.reading = readingAt(ctx.readings, invocation);
   line.outcome =
     kind === SIMPLE_LINE_KIND.DECISION && invocation.condition
       ? outcomeOf(ctx, invocation.pipe_ref, invocation.condition.selected_outcome, true)
@@ -1077,14 +1105,18 @@ function previewLines(ctx: Context, entryPipeRef: string): SimpleProgressLine[] 
   }
   const pipe = pipeOf(ctx.registry, entryPipeRef);
   if (!pipe) return [];
-  return [
-    blankLine(
-      entryPipeRef,
-      kindOfPipe(pipe, false),
-      SIMPLE_LINE_STATE.UPCOMING,
-      titleOf(ctx.registry, entryPipeRef),
-    ),
-  ];
+  const line = blankLine(
+    entryPipeRef,
+    kindOfPipe(pipe, false),
+    SIMPLE_LINE_STATE.UPCOMING,
+    titleOf(ctx.registry, entryPipeRef),
+  );
+  line.reading = readingAt(ctx.readings, {
+    path: entryPipeRef,
+    pipe_ref: entryPipeRef,
+    pipe_type: pipe.type,
+  });
+  return [line];
 }
 
 function walkLines(lines: SimpleProgressLine[], visit: (line: SimpleProgressLine) => void): void {
@@ -1173,7 +1205,9 @@ function runNoteOf(snapshot: ProgressSnapshot, lines: SimpleProgressLine[]): Sim
  * humanized code, and a decision's outcome carries the words its outcome table
  * gives it. Plumbing (`isPlumbingStep`: a PipeCompose, a binding step, a
  * PipeFunc that writes no file) has no line unless it failed, is retrying or is
- * stuck, or `showPlumbing` asks for every step.
+ * stuck, or `showPlumbing` asks for every step. With `readings`, each line
+ * carries how its step reads in the method (`reading`), joined by its path;
+ * the lines drawn, their titles and their order do not depend on it.
  *
  * Pure, and a function of its arguments alone.
  */
@@ -1183,6 +1217,7 @@ export function buildSimpleProgress(
 ): SimpleProgress {
   const ctx: Context = {
     registry: options.pipeRegistry,
+    readings: options.readings,
     expanded: options.expanded ?? {},
     wideParallelThreshold: options.wideParallelThreshold ?? DEFAULT_WIDE_PARALLEL_THRESHOLD,
     showPlumbing: options.showPlumbing ?? false,

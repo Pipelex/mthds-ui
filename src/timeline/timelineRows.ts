@@ -17,6 +17,7 @@ import {
   isOutcomeNode,
   type InvocationTreeNode,
 } from "./invocationTree";
+import { readingAt, type MethodReadings, type StepReading } from "./styles/methodReadings";
 
 /**
  * A batch holding more items than this starts collapsed into its one row. A
@@ -53,6 +54,12 @@ export interface TimelineRowsOptions {
    * not. Defaults to `DEFAULT_BATCH_PAGE_SIZE`; a size below one takes the default.
    */
   batchPageSize?: number;
+  /**
+   * How the method reads (`methodReadingsOf`), built once per method: each row
+   * carries its step's reading, joined by its path. Without it every row's
+   * `reading` is `null`; nothing else changes.
+   */
+  readings?: MethodReadings;
 }
 
 /** A run of consecutive items sharing one status, in item order: one cell of a batch's strip. */
@@ -185,6 +192,13 @@ export interface TimelineRow {
   batch: TimelineBatch | null;
   /** Set on an item row drawn under a collapsed batch, saying why. */
   keptVisible: KeptVisibleReason | null;
+  /**
+   * How the step it runs reads in the method (`MethodReadings`), joined by its
+   * path: a batch's row reads as the batch, its hints over its branch's step,
+   * and an item's row as the branch, the batch's hints over it. `null` without
+   * readings and where they hold none for the step.
+   */
+  reading: StepReading | null;
 }
 
 /**
@@ -438,6 +452,9 @@ function viewBatch(
  * is stuck first, then the failed ones, each by item number, and when more are in trouble a pager entry stands after them saying
  * so. The pager carries the jump to the first item in trouble left out.
  *
+ * With `readings`, each row carries how its step reads in the method; which rows
+ * are drawn, and in what order, does not depend on it.
+ *
  * Pure, and a function of the snapshot and the options alone: the same snapshot
  * always yields the same rows, so repainting with a newer snapshot keeps every
  * row it still holds at its place relative to the others, and a page keeps its
@@ -493,6 +510,7 @@ export function buildTimelineRows(
       childCount: node.children.length,
       batch,
       keptVisible,
+      reading: readingAt(options.readings, invocation),
     });
     if (!view) {
       for (const child of node.children) visit(child, node, depth + 1, null);

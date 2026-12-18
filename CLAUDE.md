@@ -109,6 +109,7 @@ src/
     styles/                       #   Timeline styles, pure and React-free:
       timelineStyles.ts           #     TIMELINE_STYLES, the typed registry: detailed (the default) and simple
       registryJoin.ts             #     The join between a snapshot and the method's pipe registry
+      methodReadings.ts           #     How the method reads (the flowchart's meaning model), joined to each invocation by path
       simpleProgress.ts           #     The simple style's projection: snapshot → checklist lines
     react/
       RunTimeline.tsx             #   The component (./timeline/react), its stylesheet imported by the entry
