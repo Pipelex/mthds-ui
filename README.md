@@ -23,12 +23,12 @@ If you render the React components, one setup step follows the install: the form
 
 ### Bundled dependencies
 
-| Dependency            | License | Used by                                                    |
-| --------------------- | ------- | ---------------------------------------------------------- |
-| `elkjs`               | EPL-2.0 | Graph layout engine                                        |
-| `@xyflow/react`       | MIT     | Graph rendering (`graph/react`)                            |
-| `@pipelex/mthds-form` | MIT     | Run form panel + result view (`form/react`, `graph/react`) |
-| `mthds`               | MIT     | The problem document's type on a failed node, types only   |
+| Dependency            | License | Used by                                                                                          |
+| --------------------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `elkjs`               | EPL-2.0 | Graph layout engine                                                                              |
+| `@xyflow/react`       | MIT     | Graph rendering (`graph/react`)                                                                  |
+| `@pipelex/mthds-form` | MIT     | Run form panel + result view (`form/react`, `graph/react`)                                       |
+| `mthds`               | MIT     | A method's default readings (`mthds/readings`), and the problem document's type on a failed node |
 
 `elkjs` (Eclipse Layout Kernel) is licensed under the [Eclipse Public License 2.0](https://www.eclipse.org/legal/epl-2.0/). See [NOTICE](./NOTICE) for details.
 

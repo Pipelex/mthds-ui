@@ -4,7 +4,7 @@ A node that failed carries why in its `error`: the MTHDS Protocol's problem docu
 
 ## The type
 
-`GraphSpecNode.error` is `Problem`, imported from `mthds/errors`, the standard's own client, which generates it from the MTHDS core error registry. It is not redeclared here, so the viewer and every other reader of the standard read one shape. `mthds` is a dependency of this package for that type alone: no module here imports anything of it at run time, so the React-free entries, the standalone viewer included, carry none of its code. A host that builds a spec imports the type from `mthds/errors`.
+`GraphSpecNode.error` is `Problem`, imported from `mthds/errors`, the standard's own client, which generates it from the MTHDS core error registry. It is not redeclared here, so the viewer and every other reader of the standard read one shape. Of `mthds/errors` this package imports that type alone, never code, so no module here runs any of it; the package does run `mthds/readings`, the standard's default readings, which the graph's React-free entry imports and the standalone viewer carries ([static-graph.md](static-graph.md#default-readings)). A host that builds a spec imports the type from `mthds/errors`.
 
 ## What the panel shows
 
