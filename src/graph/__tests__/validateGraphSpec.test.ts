@@ -1314,8 +1314,15 @@ inputs = { text = "Text" }
 output = "Text"
 prompt = "@text"
 `).spec.readings;
-    const mutated = (mutate: (readings: Record<string, any>) => void) => {
-      const copy = JSON.parse(JSON.stringify(real)) as Record<string, any>;
+    /** The readings loosely typed, so a test can break them where the join reads. */
+    interface Loose {
+      inputs: unknown[];
+      values: Record<string, Record<string, unknown>>;
+      pipes: Record<string, unknown>;
+      sites: Record<string, Record<string, Record<string, unknown>>>;
+    }
+    const mutated = (mutate: (readings: Loose) => void) => {
+      const copy = JSON.parse(JSON.stringify(real)) as Loose;
       mutate(copy);
       return { ...makeValidSpec(), readings: copy };
     };

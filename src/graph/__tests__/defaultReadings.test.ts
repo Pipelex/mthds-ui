@@ -261,7 +261,10 @@ prompt = "Write @topic"
   const sitesByPipe = (spec: GraphSpec) => {
     const join = readingsJoin(spec);
     return Object.fromEntries(
-      spec.nodes.map((node) => [node.pipe_code, join?.sitesOf(node.id) ?? []]),
+      spec.nodes.map((node): [string, readonly string[]] => [
+        node.pipe_code ?? node.id,
+        join?.sitesOf(node.id) ?? [],
+      ]),
     );
   };
 
