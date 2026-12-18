@@ -19,6 +19,7 @@ import {
 } from "./conceptRefs";
 import { readConceptFacts } from "./meaningFacts";
 import { normalizePipe } from "./normalizePipe";
+import { declaredOutcomeOrder } from "./outcomeOrder";
 import type {
   ConceptStructure,
   Diagnostic,
@@ -303,7 +304,13 @@ export function parseMthdsBundle(tomlText: string): ParseMthdsBundleResult {
         path: "pipe",
       });
     } else {
-      const ctx = { domain, concepts: bundle.concepts, diagnostics };
+      const ctx = {
+        domain,
+        concepts: bundle.concepts,
+        diagnostics,
+        outcomeOrder: (code: string, keys: readonly string[]) =>
+          declaredOutcomeOrder(tomlText, code, keys),
+      };
       for (const [code, entry] of Object.entries(pipeTable)) {
         if (!isPlainObject(entry)) {
           diagnostics.push({

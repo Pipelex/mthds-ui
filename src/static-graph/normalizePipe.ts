@@ -46,6 +46,8 @@ export interface NormalizePipeContext {
   /** The bundle's declared concepts, keyed by bare code. */
   concepts: Record<string, ConceptInfo>;
   diagnostics: Diagnostic[];
+  /** The keys of a pipe's `outcomes` table in the order the bundle writes them (`declaredOutcomeOrder`). */
+  outcomeOrder: (pipeCode: string, keys: readonly string[]) => string[];
 }
 
 // ─── Small shared builders ───────────────────────────────────────────────────
@@ -907,6 +909,12 @@ export function normalizePipe(
           }
         }
       }
+      const listed = Object.keys(outcomeMap);
+      const declared = ctx.outcomeOrder(
+        code,
+        isPlainObject(raw.outcomes) ? Object.keys(raw.outcomes) : [],
+      );
+      const outcomeOrder = declared.filter((outcome) => Object.hasOwn(outcomeMap, outcome));
       const defaultOutcome = readOutcome(raw.default_outcome);
       return {
         ...base,
@@ -918,6 +926,9 @@ export function normalizePipe(
             ? "expression_template"
             : "expression",
         outcome_map: outcomeMap,
+        ...(outcomeOrder.some((outcome, index) => outcome !== listed[index])
+          ? { outcome_order: outcomeOrder }
+          : {}),
         default_outcome: defaultOutcome?.pipe ?? "",
         ...(Object.keys(outcomeWords).length > 0 ? { outcome_words: outcomeWords } : {}),
         ...(defaultOutcome?.words ? { default_outcome_words: defaultOutcome.words } : {}),

@@ -472,7 +472,9 @@ export function conditionBranches(condition: PipeConditionBlueprint): ConditionB
       : pipeRef;
   };
   const byTarget = new Map<string, OutcomeKey[]>();
-  const named: [OutcomeKey, string | null | undefined][] = Object.entries(condition.outcome_map);
+  const named: [OutcomeKey, string | null | undefined][] = (
+    condition.outcome_order ?? Object.keys(condition.outcome_map)
+  ).map((key) => [key, condition.outcome_map[key]]);
   named.push([null, condition.default_outcome]);
   for (const [key, pipeRef] of named) {
     if (!pipeRef) continue;

@@ -4,9 +4,13 @@
 // GraphSpec with `meta.mode: "static"` that the existing GraphViewer renders
 // unchanged.
 //
-// Identity is deterministic: node ids are invocation paths
-// (`screening.process_cv/step_2/...`) and stuff digests are the raw strings
-// `<producer_node_id>:<name>` (external inputs: `input:<name>`). The UI treats
+// Identity is deterministic: a node's id is the standard's site path of the
+// place it stands at in the method (MTHDS, "Site Paths"):
+// `screening.process_cv/step_2/item`, `desk.route/outcome_high%20risk`. The
+// one node that stands at no site, the binding a dotted `batch_over` makes, is
+// named after its batching step's site, with a suffix no site path has.
+// Stuff digests are the raw strings `<producer site>:<name>` (external inputs:
+// `input:<name>`, a batch's item: `<batch site>:item:<name>`). The UI treats
 // digests as opaque unique keys, so the raw string — collision-free by
 // construction and readable in snapshots — is preferred over a hash.
 //
@@ -19,6 +23,8 @@
 // as leaves, dependency-alias refs (`alias->pipe`) render as opaque leaf
 // cards, and a path the walk cannot follow binds `native.Anything` with a
 // diagnostic. This module never throws on content.
+
+import { encodeOutcomeKey } from "mthds/readings";
 
 import type {
   BindingStepSpec,
@@ -40,7 +46,8 @@ import type {
 } from "@graph/types";
 import { BINDING_STEP_TYPE, isBindingStepSpec, isPluralMultiplicity } from "@graph/types";
 
-import { withDefaultReadings } from "@graph/defaultReadings";
+import { contractStepNumbers, takesStepNumber, withDefaultReadings } from "@graph/defaultReadings";
+import { makePipeRef } from "@graph/pipeRefs";
 import { deriveBinding } from "./bindingWalk";
 import { nativeConceptInfo } from "./conceptRefs";
 import { mergeBundles } from "./mergeBundles";
@@ -665,14 +672,18 @@ function finishSequence(
   inv: Invocation,
 ): WalkResult {
   let lastOutput: StuffRecord | null = null;
-  // Steps are numbered as the runtime holds them, so a dotted `batch_over`,
-  // held as a binding then the batch, takes two numbers.
+  // Steps are numbered as the author wrote them, a skipped entry leaving its
+  // number unused. A dotted `batch_over` is held as a binding then the batch,
+  // and the one number is the batch's: the binding is drawn beside it, and the
+  // list it binds belongs to the batch's site, as the standard addresses it.
+  const numbers = contractStepNumbers(blueprint);
   blueprint.sequential_sub_pipes.forEach((sub, index) => {
-    const stepId = `${nodeId}/step_${index + 1}`;
+    const stepId = `${nodeId}/step_${numbers[index] ?? numbers[index + 1] ?? index + 1}`;
     if (isBindingStepSpec(sub)) {
       // A binding stores its result as the main stuff, so a sequence ending
       // with one outputs what it binds.
-      const bound = walkBindingStep(ctx, sub, blueprint, stepId, nodeId, scope);
+      const bindingId = takesStepNumber(sub) ? stepId : `${stepId}${DOTTED_BATCH_OVER_SUFFIX}`;
+      const bound = walkBindingStep(ctx, sub, blueprint, bindingId, stepId, nodeId, scope);
       scope.set(sub.output_name, bound);
       lastOutput = bound;
       return;
@@ -701,19 +712,27 @@ function finishSequence(
 }
 
 /**
+ * What the id of the binding a dotted `batch_over` makes adds to its batching
+ * step's: it is no step of the author's, so no site path names it.
+ */
+const DOTTED_BATCH_OVER_SUFFIX = "_batch_over";
+
+/**
  * Emit a binding step's node: it reads its root's stuff and produces the
  * bound one, named by the step's `result` and typed by the binding walk —
  * the shape a run graph gives a binding (`kind: "binding"`, `pipe_type:
  * "BindingStep"`, the `from` path as its `pipe_code`, `{ from, result }` as its
  * execution data). A root nothing in scope holds is a dangling input, as for
  * any unbound name; a path the walk cannot follow binds `native.Anything` and
- * is reported.
+ * is reported. `siteId` is the site whose value the bound stuff is: the
+ * binding step's own, or the batching step's for a dotted `batch_over`.
  */
 function walkBindingStep(
   ctx: WalkCtx,
   step: BindingStepSpec,
   sequence: PipeSequenceBlueprint,
   nodeId: string,
+  siteId: string,
   parentId: string,
   scope: Scope,
 ): StuffRecord {
@@ -757,7 +776,7 @@ function walkBindingStep(
   }
   const output = mintStuff(
     ctx,
-    `${nodeId}:${step.output_name}`,
+    `${siteId}:${step.output_name}`,
     step.output_name,
     concept,
     multiplicity,
@@ -781,7 +800,7 @@ function finishParallel(
       ctx,
       sub,
       blueprint.domain_code,
-      `${nodeId}/branch_${index + 1}`,
+      `${nodeId}/branch_${(sub.authored_index ?? index) + 1}`,
       nodeId,
       new Map(scope),
     );
@@ -855,25 +874,32 @@ function finishCondition(
   const byRef = new Map<string, RouteEntry>();
   const addRoute = (value: string, ref: string, isDefault: boolean): void => {
     if (ref === "" || ref === "fail" || ref === "continue") return;
-    const existing = byRef.get(ref);
+    // Two spellings of one pipe, bare and qualified, are one target.
+    const resolution = resolvePipeRef(ctx.set, ref, blueprint.domain_code);
+    const target =
+      resolution.kind === "resolved" ? makePipeRef(resolution.domain, resolution.code) : ref;
+    const existing = byRef.get(target);
     if (existing !== undefined) {
       existing.values.push(value);
       existing.viaDefault ||= isDefault;
       return;
     }
     const entry = { values: [value], ref, viaDefault: isDefault };
-    byRef.set(ref, entry);
+    byRef.set(target, entry);
     targets.push(entry);
   };
-  for (const [value, target] of Object.entries(blueprint.outcome_map)) {
-    addRoute(value, target, false);
+  // In the order the method declares them: a group is named by its first key.
+  for (const value of blueprint.outcome_order ?? Object.keys(blueprint.outcome_map)) {
+    addRoute(value, blueprint.outcome_map[value], false);
   }
   addRoute("default", blueprint.default_outcome, true);
 
   const results: { entry: RouteEntry; result: WalkResult }[] = [];
   for (const entry of targets) {
     const idSegment =
-      entry.viaDefault && entry.values.length === 1 ? "default" : `outcome_${entry.values[0]}`;
+      entry.viaDefault && entry.values.length === 1
+        ? "default"
+        : `outcome_${encodeOutcomeKey(entry.values[0])}`;
     const result = walkPipe(
       ctx,
       entry.ref,
@@ -990,7 +1016,7 @@ function finishBatch(
     // The item is one element of the list: same concept, single multiplicity.
     itemStuff = mintStuff(
       ctx,
-      `${nodeId}:${params.input_item_stuff_name}`,
+      `${nodeId}:item:${params.input_item_stuff_name}`,
       params.input_item_stuff_name,
       listStuff.concept,
       null,
@@ -1008,7 +1034,7 @@ function finishBatch(
       ctx,
       blueprint.branch_pipe_code,
       blueprint.domain_code,
-      `${nodeId}/batch_branch`,
+      `${nodeId}/item`,
       nodeId,
       branchScope,
       { resultName: null, outputMultiplicity: null },

@@ -317,7 +317,7 @@ export interface GraphSpecNode {
    * method; `null` or absent for a node that runs no pipe, such as a binding
    * step, and on a graph recorded before runs named it. The default readings
    * are joined to the node through it (`readingsJoin`). A static graph's node
-   * ids follow the same grammar and it carries none.
+   * ids are the standard's site paths and it carries none.
    */
   path?: string | null;
   pipe_code?: string;
@@ -564,8 +564,9 @@ export interface SubPipeSpec {
   /**
    * The entry's 0-based position in the list the method's author wrote, set by
    * the static builder only where it differs from the entry's position here,
-   * because an invalid entry before it was skipped. A site path numbers steps
-   * and branches by the authored position (`contractStepNumbers`).
+   * because an invalid entry before it was skipped. A site path, and so a
+   * static graph's node id, numbers steps and branches by the authored
+   * position (`contractStepNumbers`).
    */
   authored_index?: number;
   output_name?: string | null;
@@ -948,6 +949,13 @@ export interface PipeConditionBlueprint extends PipeBlueprintBase {
   expression_field?: ConditionExpressionField | null;
   /** Expression result → pipe reference (or `fail` / `continue`), whichever form each outcome was written in. */
   outcome_map: Record<string, string>;
+  /**
+   * The keys of `outcome_map` in the order the method writes them, set by the
+   * static builder only where a JavaScript object lists them otherwise, a key
+   * that reads as an array index (`"9"`) always coming first. The standard
+   * names an outcome group's site by its first key in this order.
+   */
+  outcome_order?: string[];
   default_outcome: string;
   /**
    * The words an outcome table gives people, keyed like `outcome_map` (MTHDS,

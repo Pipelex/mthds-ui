@@ -1625,10 +1625,10 @@ prompt      = "Combine @summaries"
   it("names each node's parent and each controller's first child, as the edges list them", () => {
     const index = containsIndexOf(spec);
     expect(index.parentOf.get("notes.review/step_1")).toBe("notes.review");
-    expect(index.parentOf.get("notes.review/step_1/batch_branch")).toBe("notes.review/step_1");
+    expect(index.parentOf.get("notes.review/step_1/item")).toBe("notes.review/step_1");
     expect(index.parentOf.has("notes.review")).toBe(false);
     expect(index.firstChildOf.get("notes.review")).toBe("notes.review/step_1");
-    expect(index.firstChildOf.get("notes.review/step_1")).toBe("notes.review/step_1/batch_branch");
+    expect(index.firstChildOf.get("notes.review/step_1")).toBe("notes.review/step_1/item");
     expect(index.firstChildOf.has("notes.review/step_2")).toBe(false);
   });
 
@@ -1636,7 +1636,7 @@ prompt      = "Combine @summaries"
     const meaning = buildMethodMeaning(spec);
     const index = containsIndexOf(spec);
     const batch = speakingStep(meaning, index, "notes.review/step_1");
-    const branch = speakingStep(meaning, index, "notes.review/step_1/batch_branch");
+    const branch = speakingStep(meaning, index, "notes.review/step_1/item");
     expect(batch).not.toBeNull();
     expect(branch?.stage).toEqual(batch?.stage);
     expect(speakingStep(meaning, index, "notes.review/step_2")).toBe(

@@ -14004,7 +14004,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_AVAILAB
     },
     {
       "id": "edge_2",
-      "source": "availability.route_availability/step_3/batch_branch",
+      "source": "availability.route_availability/step_3/item",
       "target": "stuff_d6",
     },
     {
@@ -14030,7 +14030,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_AVAILAB
     {
       "id": "edge_7",
       "source": "stuff_d5",
-      "target": "availability.route_availability/step_3/batch_branch",
+      "target": "availability.route_availability/step_3/item",
     },
     {
       "id": "edge_8",
@@ -14105,7 +14105,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_AVAILAB
       "type": "default",
     },
     {
-      "id": "availability.route_availability/step_3/batch_branch",
+      "id": "availability.route_availability/step_3/item",
       "parentId": "availability.route_availability/step_3",
       "type": "pipeCard",
     },
@@ -14317,7 +14317,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_DEEP_NE
     },
     {
       "id": "edge_1",
-      "source": "deep_processing.deep_nested_pipeline/step_2/branch_1/batch_branch",
+      "source": "deep_processing.deep_nested_pipeline/step_2/branch_1/item",
       "target": "stuff_d6",
     },
     {
@@ -14343,7 +14343,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_DEEP_NE
     {
       "id": "edge_6",
       "source": "stuff_d5",
-      "target": "deep_processing.deep_nested_pipeline/step_2/branch_1/batch_branch",
+      "target": "deep_processing.deep_nested_pipeline/step_2/branch_1/item",
     },
     {
       "id": "edge_7",
@@ -14448,7 +14448,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_DEEP_NE
       "type": "controllerGroup",
     },
     {
-      "id": "deep_processing.deep_nested_pipeline/step_2/branch_1/batch_branch",
+      "id": "deep_processing.deep_nested_pipeline/step_2/branch_1/item",
       "parentId": "deep_processing.deep_nested_pipeline/step_2/branch_1",
       "type": "pipeCard",
     },
@@ -14600,7 +14600,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_SIMPLE_
     },
     {
       "id": "edge_1",
-      "source": "document_batch.batch_ocr_pipeline/step_2/batch_branch",
+      "source": "document_batch.batch_ocr_pipeline/step_2/item",
       "target": "stuff_d5",
     },
     {
@@ -14616,7 +14616,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_SIMPLE_
     {
       "id": "edge_4",
       "source": "stuff_d4",
-      "target": "document_batch.batch_ocr_pipeline/step_2/batch_branch",
+      "target": "document_batch.batch_ocr_pipeline/step_2/item",
     },
     {
       "id": "edge_5",
@@ -14676,7 +14676,7 @@ exports[`snapshot regression — STATIC selected catalog > STATIC STATIC_SIMPLE_
       "type": "default",
     },
     {
-      "id": "document_batch.batch_ocr_pipeline/step_2/batch_branch",
+      "id": "document_batch.batch_ocr_pipeline/step_2/item",
       "parentId": "document_batch.batch_ocr_pipeline/step_2",
       "type": "pipeCard",
     },
