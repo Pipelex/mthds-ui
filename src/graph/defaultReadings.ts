@@ -81,7 +81,12 @@ export function specMainPipe(spec: GraphSpec): string | undefined {
 /**
  * The spec with the method's default readings read onto it as `readings`:
  * `defaultReadings` over the method's `.mthds` texts, from the pipe the spec
- * runs from (`specMainPipe`) unless `mainPipe` names another. A static graph
+ * runs from (`specMainPipe`) unless `mainPipe` names another. The entry is
+ * always passed as the spec states it: the pipe it runs, or `null` for a spec
+ * that names none, so the readings never fall back to an entry the texts or a
+ * manifest name in the spec's place. A walk too large for the standard's
+ * bounds stops early and says so in a `readings-truncated` diagnostic; the
+ * sites it did not reach give no reading and the graph is drawn all the same. A static graph
  * built from the texts carries them already; a host drawing a run's graph, or
  * any spec built without the texts, hands them over here so the simple style
  * and the run timeline can present the method's meaning. The texts must be
@@ -91,13 +96,10 @@ export function specMainPipe(spec: GraphSpec): string | undefined {
 export function withDefaultReadings(
   spec: GraphSpec,
   bundles: readonly MthdsBundleText[],
-  mainPipe?: string,
+  mainPipe?: string | null,
 ): GraphSpec {
-  const main = mainPipe ?? specMainPipe(spec);
-  return {
-    ...spec,
-    readings: defaultReadings(main === undefined ? { bundles } : { bundles, mainPipe: main }),
-  };
+  const main = mainPipe !== undefined ? mainPipe : (specMainPipe(spec) ?? null);
+  return { ...spec, readings: defaultReadings({ bundles, mainPipe: main }) };
 }
 
 // ─── Sequence step numbers ───────────────────────────────────────────────────

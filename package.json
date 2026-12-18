@@ -108,7 +108,7 @@
     "@xyflow/react": "^12.5.0",
     "elkjs": "^0.11.1",
     "modern-screenshot": "^4.7.0",
-    "mthds": "^0.45.0",
+    "mthds": "^0.46.0",
     "smol-toml": "^1.7.0"
   },
   "peerDependencies": {

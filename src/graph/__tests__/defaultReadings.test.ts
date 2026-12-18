@@ -17,6 +17,10 @@ import {
 import { parseMthdsBundle } from "@static-graph/parseMthdsBundle";
 import { mergeBundles } from "@static-graph/mergeBundles";
 import { DRY_SIMPLE_BATCH } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_08";
+import { READINGS_MAX_SITES } from "mthds/readings";
+import { validateGraphSpec } from "@graph/validateGraphSpec";
+import { buildMethodMeaning } from "@graph/styles/simple/meaning";
+import { methodReadingsOf } from "@timeline/styles/methodReadings";
 import { DRY_NDA_REDLINE } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_38";
 
 // How a spec carries the method's default readings (MTHDS, "Default Readings")
@@ -112,6 +116,77 @@ describe("withDefaultReadings", () => {
   it("reads from another pipe when told to", () => {
     const spec = withDefaultReadings(staticSpec(METHOD), [METHOD], "notes.summarize");
     expect(spec.readings?.mainPipe).toBe("notes.summarize");
+  });
+});
+
+describe("withDefaultReadings past the standard's bounds", () => {
+  // Fifty steps, each a sequence of fifty model steps: more sites than the
+  // standard's walk adds (READINGS_MAX_SITES).
+  const steps = (pipe: string) =>
+    Array.from({ length: 50 }, (_, index) => `  { pipe = "${pipe}", result = "r${index}" },`).join(
+      "\n",
+    );
+  const BIG = `
+domain = "big"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { text = "Text" }
+output = "Text"
+steps = [
+${steps("mid")}
+]
+[pipe.mid]
+type = "PipeSequence"
+description = "Mid"
+inputs = { text = "Text" }
+output = "Text"
+steps = [
+${steps("leaf")}
+]
+[pipe.leaf]
+type = "PipeLLM"
+description = "Leaf"
+inputs = { text = "Text" }
+output = "Text"
+prompt = "@text"
+`;
+
+  it("reads a walk the standard truncates quickly, says so, and draws it all the same", () => {
+    const { spec } = buildStaticGraphSpecFromToml(BIG);
+    expect(spec.nodes.length).toBeGreaterThan(READINGS_MAX_SITES);
+    const started = performance.now();
+    const read = withDefaultReadings(spec, [BIG]);
+    expect(performance.now() - started).toBeLessThan(1000);
+    const readings = read.readings;
+    if (!readings) throw new Error("no readings");
+    expect(readings.diagnostics.map((diagnostic) => diagnostic.code)).toContain(
+      "readings-truncated",
+    );
+    expect(Object.keys(readings.sites).length).toBeLessThanOrEqual(READINGS_MAX_SITES);
+    // The spec still validates, and the meaning model and the timeline read it:
+    // the sites the walk did not reach give no reading.
+    expect(() => validateGraphSpec(structuredClone(read))).not.toThrow();
+    const meaning = buildMethodMeaning(read);
+    const steps = Object.values(meaning.steps);
+    expect(steps.some((step) => step.read)).toBe(true);
+    expect(steps.some((step) => !step.read)).toBe(true);
+    expect(() => methodReadingsOf(read)).not.toThrow();
+  });
+});
+
+describe("withDefaultReadings's entry", () => {
+  it("passes no entry for a spec that names none, rather than the texts' main pipe", () => {
+    const empty: GraphSpec = {
+      ...staticSpec(METHOD),
+      nodes: [],
+      edges: [],
+      pipeline_ref: undefined,
+    };
+    const readings = withDefaultReadings(empty, [METHOD]).readings;
+    expect(readings?.mainPipe).toBeNull();
+    expect(readings?.sites).toEqual({});
   });
 });
 
