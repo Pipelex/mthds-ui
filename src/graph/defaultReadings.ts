@@ -11,8 +11,8 @@
 //
 // A reading is addressed by the standard's site path (`domain.code/step_2/item`)
 // and a value by its address (`input:<name>`, `<site path>:<name>`). A static
-// graph's node ids and digests follow the same grammar but for three segments,
-// which the join maps. A run's graph names its nodes opaquely, but records the
+// graph's node ids and digests are those site paths and addresses, written by
+// its builder. A run's graph names its nodes opaquely, but records the
 // invocation path of each node that runs a pipe, which maps onto its site
 // (`siteOfRunPath`); a node recorded without one is joined through every site
 // its pipe runs at, and reads a key only where those sites agree, as the
@@ -31,7 +31,6 @@ import {
 
 import type { GraphSpec, GraphSpecNode, PipeSequenceBlueprint, SequenceStepSpec } from "./types";
 import { BINDING_STEP_TYPE, PIPE_BATCH_TYPE, isBindingStepSpec, isStaticGraphSpec } from "./types";
-import { resolveNodeBlueprint } from "./graphAnalysis";
 import { makePipeRef } from "./pipeRefs";
 import { pipeRefOf } from "./stuffLookup";
 
@@ -121,8 +120,8 @@ export function takesStepNumber(spec: SequenceStepSpec): boolean {
  * included, and `null` for the binding the runtime writes for a dotted
  * `batch_over`. An entry the static builder kept after skipping an invalid one
  * records its authored position (`authored_index`) and is numbered by it. A
- * site path and a run's invocation path number steps this way; a static
- * graph's node ids number every entry kept, and map onto them through it.
+ * site path, and so a static graph's node id, and a run's invocation path all
+ * number steps this way.
  */
 export function contractStepNumbers(sequence: PipeSequenceBlueprint): (number | null)[] {
   let number = 0;
@@ -133,15 +132,28 @@ export function contractStepNumbers(sequence: PipeSequenceBlueprint): (number | 
   });
 }
 
+/**
+ * What a static graph adds to a batching step's site to name the binding a
+ * dotted `batch_over` makes: that binding is no step of the author's, so no
+ * site path names it, and the graph draws it beside the batch.
+ */
+export const DOTTED_BATCH_OVER_SUFFIX = "_batch_over";
+
+/** The site a static graph's node id names: the id itself, or the batching step's for the binding of its dotted `batch_over`. */
+export function siteOfStaticNode(nodeId: string): string {
+  // An outcome key can end the same way (`outcome_x_batch_over`), so the
+  // suffix is read after a step's number alone.
+  const segment = nodeId.slice(nodeId.lastIndexOf("/") + 1);
+  return segment.startsWith("step_") && segment.endsWith(DOTTED_BATCH_OVER_SUFFIX)
+    ? nodeId.slice(0, -DOTTED_BATCH_OVER_SUFFIX.length)
+    : nodeId;
+}
+
 // ─── The join ────────────────────────────────────────────────────────────────
 
-/** The segment a static graph gives a batch's one representative branch. */
-const STATIC_BATCH_BRANCH_SEGMENT = "batch_branch";
 /** The segment a site path gives the site at which a batch runs the pipe it batches. */
 const SITE_ITEM_SEGMENT = "item";
 const OUTCOME_PREFIX = "outcome_";
-const STATIC_STEP_SEGMENT = /^step_([1-9][0-9]*)$/;
-const STATIC_BRANCH_SEGMENT = /^branch_([1-9][0-9]*)$/;
 
 /**
  * The name a run's binding node stores its value under: the `result` its
@@ -152,122 +164,6 @@ function bindingResultOf(node: GraphSpecNode): string | null {
   const result = node.execution_data?.result;
   if (typeof result === "string" && result !== "") return result;
   return node.io.outputs.length === 1 ? node.io.outputs[0].name : null;
-}
-
-/** Where one child of a static graph stands under its parent, as site-path segments. */
-interface ChildSegments {
-  /** The segments it may stand at; none for a node no site stands for. */
-  at: string[];
-  /** The segments the values it makes are addressed under, when not those it stands at. */
-  valuesAt?: string[];
-}
-
-/**
- * The site-path segments one child of a static graph may stand at under its
- * parent: the static builder writes a child's id as its parent's followed by a
- * segment of its own, after the site path grammar but for three:
- *
- * - a batch's one representative branch is `batch_branch`, the site `item`;
- * - a sequence's children are numbered over every entry of its steps, the
- *   binding a dotted `batch_over` makes included, which takes no number
- *   (`contractStepNumbers`), so it stands at no site, and the list it binds is
- *   a value of the batching step that follows it, as the standard addresses it;
- * - an outcome group several keys route to is named after its first key in
- *   the order a JavaScript object lists keys, integer-like ones first, and
- *   unencoded, where a site path names it by its first key in the method's
- *   own order, percent-encoded: the group may stand at the segment of every
- *   key routing to its pipe, and the caller keeps the one the readings name.
- */
-function childSegments(
-  spec: GraphSpec,
-  parent: GraphSpecNode | undefined,
-  raw: string,
-): ChildSegments {
-  if (raw === STATIC_BATCH_BRANCH_SEGMENT) return { at: [SITE_ITEM_SEGMENT] };
-  const pipe = parent ? resolveNodeBlueprint(spec, parent) : undefined;
-  const step = STATIC_STEP_SEGMENT.exec(raw);
-  if (step && pipe?.type === "PipeSequence" && Array.isArray(pipe.sequential_sub_pipes)) {
-    const numbers = contractStepNumbers(pipe);
-    const index = Number.parseInt(step[1], 10) - 1;
-    const number = numbers[index];
-    if (number === undefined) return { at: [raw] };
-    if (number !== null) return { at: [`step_${number}`] };
-    const batching = numbers[index + 1];
-    return { at: [], valuesAt: typeof batching === "number" ? [`step_${batching}`] : [] };
-  }
-  const branch = STATIC_BRANCH_SEGMENT.exec(raw);
-  if (branch && pipe?.type === "PipeParallel" && Array.isArray(pipe.parallel_sub_pipes)) {
-    const authored = pipe.parallel_sub_pipes[Number.parseInt(branch[1], 10) - 1]?.authored_index;
-    return { at: [typeof authored === "number" ? `branch_${authored + 1}` : raw] };
-  }
-  if (raw.startsWith(OUTCOME_PREFIX)) {
-    const key = raw.slice(OUTCOME_PREFIX.length);
-    if (pipe?.type !== "PipeCondition" || !Object.hasOwn(pipe.outcome_map, key)) {
-      return { at: [`${OUTCOME_PREFIX}${encodeOutcomeKey(key)}`] };
-    }
-    const qualified = (ref: string) =>
-      ref.includes(".") || pipe.domain_code === "" ? ref : `${pipe.domain_code}.${ref}`;
-    const target = qualified(pipe.outcome_map[key]);
-    return {
-      at: Object.entries(pipe.outcome_map)
-        .filter(([, each]) => qualified(each) === target)
-        .map(([each]) => `${OUTCOME_PREFIX}${encodeOutcomeKey(each)}`),
-    };
-  }
-  return { at: [raw] };
-}
-
-/** Where each node of a static graph stands, and where the values it makes are addressed. */
-interface StaticSites {
-  sites: Map<string, string[]>;
-  valueSites: Map<string, string[]>;
-}
-
-/**
- * The site each node of a static graph stands at, read off the tree of its
- * `contains` edges from the root, whose id is the main pipe's `domain.code`.
- * A child's own segment is the part of its id past its parent's, so a raw
- * outcome key holding a `/` stays one segment. A node whose id does not
- * extend its parent's, such as the sequence a still picture adds around steps
- * drawn as one (`flowLength.ts`), stands at no site and is passed through: its
- * children are read under the node above it.
- */
-function staticNodeSites(spec: GraphSpec, readings: DefaultReadings): StaticSites {
-  const sites = new Map<string, string[]>();
-  const valueSites = new Map<string, string[]>();
-  const root = rootNode(spec);
-  if (!root || readings.mainPipe === null || root.id !== readings.mainPipe) {
-    return { sites, valueSites };
-  }
-  const children = new Map<string, string[]>();
-  for (const edge of spec.edges) {
-    if (edge.kind !== "contains") continue;
-    const list = children.get(edge.source);
-    if (list) list.push(edge.target);
-    else children.set(edge.source, [edge.target]);
-  }
-  const nodes = new Map(spec.nodes.map((node) => [node.id, node]));
-  const known = (site: string) => Object.hasOwn(readings.sites, site);
-  sites.set(root.id, known(root.id) ? [root.id] : []);
-  const visit = (id: string, above: string, aboveSites: readonly string[]) => {
-    for (const child of children.get(id) ?? []) {
-      if (sites.has(child)) continue;
-      if (!child.startsWith(`${above}/`)) {
-        sites.set(child, []);
-        visit(child, above, aboveSites);
-        continue;
-      }
-      const segments = childSegments(spec, nodes.get(above), child.slice(above.length + 1));
-      const under = (list: readonly string[]) =>
-        aboveSites.flatMap((site) => list.map((segment) => `${site}/${segment}`)).filter(known);
-      const childSites = under(segments.at);
-      sites.set(child, childSites);
-      if (segments.valuesAt) valueSites.set(child, under(segments.valuesAt));
-      visit(child, child, childSites);
-    }
-  };
-  visit(root.id, root.id, sites.get(root.id) ?? []);
-  return { sites, valueSites };
 }
 
 /**
@@ -351,8 +247,6 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
   const readings = spec.readings;
   if (!readings) return null;
   const isStatic = isStaticGraphSpec(spec);
-  const staticJoin = isStatic ? staticNodeSites(spec, readings) : null;
-  const staticSites = staticJoin?.sites ?? null;
   const nodes = new Map(spec.nodes.map((node) => [node.id, node]));
   const childrenOf = new Map<string, string[]>();
   const parentOf = new Map<string, string>();
@@ -427,16 +321,19 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
   const sitesOf = (nodeId: string): readonly string[] => {
     const known = sitesById.get(nodeId);
     if (known) return known;
-    const candidates = staticSites ? (staticSites.get(nodeId) ?? []) : runSites(nodeId);
+    // A static graph's node id is its site path.
+    const candidates = isStatic
+      ? [nodeId].filter((site) => Object.hasOwn(readings.sites, site))
+      : runSites(nodeId);
     const found = candidates.filter((site) => runsNode(nodeId, site));
     sitesById.set(nodeId, found);
     return found;
   };
   const siteReadings = (nodeId: string) => sitesOf(nodeId).map((site) => readings.sites[site]);
 
-  // Each digest's address. A static graph's digest is its maker's node id
-  // followed by `:` and the value's name, or `:item:` and an item's, so the
-  // node id is mapped to its site. A run's digests are opaque: a value is
+  // Each digest's address. A static graph's digest is the address itself, its
+  // maker's site followed by `:` and the value's name, or by `:item:` and a
+  // batch item's. A run's digests are opaque: a value is
   // found by the name its makers store it under, at their sites, and through
   // `input:<name>` for a method input.
   const addressOfDigest = new Map<string, string[]>();
@@ -451,7 +348,7 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
   for (const item of root?.io.inputs ?? []) {
     addAddress(item.digest ?? `input:${item.name}`, `input:${item.name}`);
   }
-  if (staticJoin) {
+  if (isStatic) {
     const digests = new Set<string>();
     for (const node of spec.nodes) {
       for (const item of [...node.io.inputs, ...node.io.outputs]) {
@@ -460,31 +357,18 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
     }
     for (const digest of digests) {
       if (addressOfDigest.has(digest)) continue;
-      // The longest node id the digest starts with, followed by `:`. A batch
-      // names its item `<batch>:<item name>`, where the standard writes
-      // `<batch site>:item:<item name>`, so that form is tried after the first.
-      for (let at = digest.lastIndexOf(":"); at > 0; at = digest.lastIndexOf(":", at - 1)) {
-        const maker = digest.slice(0, at);
-        const sites = staticJoin.valueSites.get(maker) ?? staticJoin.sites.get(maker);
-        if (sites === undefined) continue;
-        const name = digest.slice(at + 1);
-        for (const site of sites) {
-          addAddress(digest, `${site}:${name}`);
-          if (!addressOfDigest.has(digest)) addAddress(digest, `${site}:item:${name}`);
-          // A condition whose outcome groups run one pipe makes no value of its
-          // own: its output is the value that pipe makes, below its site.
-          if (!addressOfDigest.has(digest)) {
-            const below = Object.values(readings.values).filter(
-              (value) =>
-                value.name === name &&
-                value.makers.length > 0 &&
-                value.makers.every((maker) => maker.startsWith(`${site}/`)),
-            );
-            if (below.length === 1) addAddress(digest, below[0].address);
-          }
-        }
-        break;
-      }
+      addAddress(digest, digest);
+      if (addressOfDigest.has(digest)) continue;
+      // A condition whose outcome groups run one pipe makes no value of its
+      // own: its output is the value that pipe makes, below its site.
+      const split = digest.lastIndexOf(":");
+      const below = Object.values(readings.values).filter(
+        (value) =>
+          value.name === digest.slice(split + 1) &&
+          value.makers.length > 0 &&
+          value.makers.every((maker) => maker.startsWith(`${digest.slice(0, split)}/`)),
+      );
+      if (below.length === 1) addAddress(digest, below[0].address);
     }
   } else {
     // A value is found where its makers stand, under the name they store it

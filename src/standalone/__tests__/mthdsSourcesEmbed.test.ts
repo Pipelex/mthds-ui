@@ -8,10 +8,12 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { VALIDATION_STATE } from "@graph/types";
+import { VALIDATION_STATE, type GraphSpec } from "@graph/types";
+import { LIVE_CV_SCREENING } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/live/pipeline_09";
+import { buildMethodMeaning } from "@graph/styles/simple/meaning";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 import { serializeMthdsSourcesEmbed } from "@static-graph/mthdsSourcesEmbed";
-import type { MthdsSource } from "@static-graph/sourceOrder";
+import { orderMthdsSources, type MthdsSource } from "@static-graph/sourceOrder";
 import { loadStandaloneEmbeds } from "../loadEmbeds";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -172,17 +174,86 @@ steps = [{ pipe = "missing_step", result = "out" }]
     });
   });
 
-  it("refuses a page that embeds both a GraphSpec and method sources", () => {
-    const spec = buildStaticGraphSpecFromToml(summarizer("Summarize it")).spec;
-    expect(() =>
+  describe("beside an embedded GraphSpec", () => {
+    const RUN_GRAPH: GraphSpec = { ...LIVE_CV_SCREENING, readings: undefined };
+    const METHOD = readFileSync(path.join(REPO_ROOT, "data/pipelines/pipeline_09/bundle.mthds"), {
+      encoding: "utf8",
+    });
+    const load = (graphspec: GraphSpec, sources: readonly MthdsSource[]) =>
       loadStandaloneEmbeds({
         config: null,
-        graphspec: JSON.stringify(spec),
-        mthdsSources: serializeMthdsSourcesEmbed([
-          { name: "bundle.mthds", content: summarizer("Summarize it") },
-        ]),
-      }),
-    ).toThrow(/embeds both/);
+        graphspec: JSON.stringify(graphspec),
+        mthdsSources: serializeMthdsSourcesEmbed(sources),
+      });
+
+    it("draws the embedded graph, a run's, with the readings of the method's files", () => {
+      const alone = loadStandaloneEmbeds({
+        config: null,
+        graphspec: JSON.stringify(RUN_GRAPH),
+        mthdsSources: null,
+      });
+      expect(alone.graphspec?.readings).toBeUndefined();
+
+      const props = load(RUN_GRAPH, [{ name: "bundle.mthds", content: METHOD }]);
+      expect({ ...props.graphspec, readings: undefined }).toEqual({
+        ...alone.graphspec,
+        readings: undefined,
+      });
+      expect(props.graphspec?.readings).toEqual(LIVE_CV_SCREENING.readings);
+      // The simple style now reads what each step is for.
+      const spec = props.graphspec;
+      if (!spec) throw new Error("no graph");
+      const steps = Object.values(buildMethodMeaning(spec).steps);
+      expect(steps.length).toBeGreaterThan(0);
+      expect(steps.every((step) => step.read)).toBe(true);
+      // Nothing was built here, so nothing is noted about the build.
+      expect(props.validationState).toBeUndefined();
+    });
+
+    it("reads every file, whatever order the page lists them in", () => {
+      const names = readdirSync(MULTI_FILE_ENTRY).filter((name) => name.endsWith(".mthds"));
+      const sources = names.map((name) => ({
+        name,
+        content: readFileSync(path.join(MULTI_FILE_ENTRY, name), "utf8"),
+      }));
+      const ordered = orderMthdsSources(sources);
+      const { spec } = buildStaticGraphSpecFromToml(ordered.map((file) => file.content));
+      const props = load({ ...spec, readings: undefined }, [...ordered].reverse());
+      expect(props.graphspec?.readings).toEqual(spec.readings);
+    });
+
+    it("takes the readings of the page's files over the ones the spec carried", () => {
+      const { spec } = buildStaticGraphSpecFromToml(summarizer("Summarize it"));
+      const other = buildStaticGraphSpecFromToml(TRANSLATOR).spec.readings;
+      const props = load({ ...spec, readings: other }, [
+        { name: "bundle.mthds", content: summarizer("Summarize it") },
+      ]);
+      expect(props.graphspec?.readings).toEqual(spec.readings);
+    });
+
+    it("says which file could not be read, and reads the others", () => {
+      const props = load(RUN_GRAPH, [
+        { name: "bundle.mthds", content: METHOD },
+        { name: "broken.mthds", content: "[pipe.x" },
+      ]);
+      expect(props.graphspec?.readings?.sites).toEqual(LIVE_CV_SCREENING.readings?.sites);
+      expect(props.validationState).toBe(VALIDATION_STATE.UNVALIDATED);
+      expect(props.validationIssues?.map((issue) => issue.file)).toEqual(["broken.mthds"]);
+    });
+
+    it("still refuses a malformed sources element or GraphSpec", () => {
+      const graphspec = JSON.stringify(RUN_GRAPH);
+      expect(() => loadStandaloneEmbeds({ config: null, graphspec, mthdsSources: "null" })).toThrow(
+        /mthds-sources/,
+      );
+      expect(() =>
+        loadStandaloneEmbeds({
+          config: null,
+          graphspec: "{}",
+          mthdsSources: serializeMthdsSourcesEmbed([{ name: "bundle.mthds", content: METHOD }]),
+        }),
+      ).toThrow();
+    });
   });
 
   it("treats an empty sources element like an absent one", () => {
@@ -200,9 +271,5 @@ steps = [{ pipe = "missing_step", result = "out" }]
     expect(() =>
       loadStandaloneEmbeds({ config: null, graphspec: null, mthdsSources: "null" }),
     ).toThrow(/JSON array/);
-    const spec = buildStaticGraphSpecFromToml(summarizer("Summarize it")).spec;
-    expect(() =>
-      loadStandaloneEmbeds({ config: null, graphspec: JSON.stringify(spec), mthdsSources: "null" }),
-    ).toThrow(/embeds both/);
   });
 });

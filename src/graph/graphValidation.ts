@@ -84,7 +84,7 @@ export function buildValidationDecorations(
  * The node drawn for a target: its outermost folded ancestor when it is folded
  * away, then whatever the style draws in its place (`StyleProjection.standIns`).
  */
-function visibleNodeId(
+export function visibleNodeId(
   targetId: string,
   childToCtrl: Readonly<Record<string, string>>,
   foldedSet: ReadonlySet<string>,

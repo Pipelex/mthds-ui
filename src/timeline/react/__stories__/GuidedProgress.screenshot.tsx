@@ -15,7 +15,15 @@ import previewAnnotations from "../../../../.storybook/preview";
 import * as stories from "./GuidedProgress.stories";
 
 setProjectAnnotations([previewAnnotations]);
-const { Deciding, Failed, NoReadings } = composeStories(stories);
+const {
+  ByPipeUnderWay,
+  Deciding,
+  Failed,
+  HighStakesFailed,
+  HighStakesUnderWay,
+  MarksDone,
+  NoReadings,
+} = composeStories(stories);
 
 let root: Root | null = null;
 let container: HTMLElement | null = null;
@@ -56,9 +64,31 @@ describe("the guided style, as the stories draw it", () => {
       await expect.element(page.elementLocator(target)).toMatchScreenshot(`failed-${theme}`);
     });
 
+    it(`draws a high-stakes step under way and the decision ahead, ${theme}`, async () => {
+      const target = await renderStory(<HighStakesUnderWay theme={theme} />, 6);
+      await expect.element(page.elementLocator(target)).toMatchScreenshot(`high-stakes-${theme}`);
+    });
+
+    it(`draws a high-stakes step that failed, ${theme}`, async () => {
+      const target = await renderStory(<HighStakesFailed theme={theme} />, 6);
+      await expect
+        .element(page.elementLocator(target))
+        .toMatchScreenshot(`high-stakes-failed-${theme}`);
+    });
+
+    it(`draws a finished run with its file and its result, ${theme}`, async () => {
+      const target = await renderStory(<MarksDone theme={theme} />, 7);
+      await expect.element(page.elementLocator(target)).toMatchScreenshot(`marks-done-${theme}`);
+    });
+
     it(`draws the steps alone without readings, ${theme}`, async () => {
       const target = await renderStory(<NoReadings theme={theme} />, 5);
       await expect.element(page.elementLocator(target)).toMatchScreenshot(`no-readings-${theme}`);
+    });
+
+    it(`draws what readings by pipe say of the steps shown, ${theme}`, async () => {
+      const target = await renderStory(<ByPipeUnderWay theme={theme} />, 4);
+      await expect.element(page.elementLocator(target)).toMatchScreenshot(`by-pipe-${theme}`);
     });
   }
 });

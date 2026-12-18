@@ -26,7 +26,12 @@ import {
   type TimelineStyleId,
 } from "@timeline/styles/timelineStyles";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
-import { methodReadingsOf, type MethodReadings } from "@timeline/styles/methodReadings";
+import {
+  readingSite,
+  timelineReadings,
+  type MethodReadings,
+  type ReadingsByPipe,
+} from "@timeline/styles/methodReadings";
 import {
   KEPT_VISIBLE_REASON,
   TIMELINE_ENTRY_KIND,
@@ -52,6 +57,8 @@ import {
   type TimelineBar,
   type TimelineWindow,
 } from "@timeline/timelineTime";
+import type { StepHover } from "@graph/stepHover";
+import { StepHoverContext, useTimelineStepHover } from "@timeline/react/timelineStepHover";
 import { useHeldSnapshot, useReadingClock } from "@timeline/react/readingClock";
 import { useStreamRecord } from "@timeline/react/streamRecord";
 import { SimpleProgressView } from "@timeline/react/styles/simple/SimpleProgressView";
@@ -106,7 +113,8 @@ export interface RunTimelineProps {
    * as a bar on a shared time axis; `simple`, the run as a checklist of its
    * steps in the method's own words, a batch as one line with its counts; or
    * `guided`, the simple style's steps laid out by the method's stages, with
-   * the method's arc in the head, which reads the method through `graphSpec`.
+   * the method's arc in the head, which reads the method through `graphSpec`
+   * or `readingsByPipe`.
    * Reactive, like `theme`: passing it drives the active style, and clearing it
    * back to `undefined` hands control to the default. The header's style menu,
    * when shown, changes it too. An id this version does not know is treated as
@@ -148,6 +156,18 @@ export interface RunTimelineProps {
    */
   graphSpec?: GraphSpec;
   /**
+   * How the method reads, by pipe, for a host that holds no graph spec, as when
+   * the person it serves may run the method but not read it: for each
+   * `pipe_ref`, the step's `stage`, `task`, `focus` and `stakes`, each a word of
+   * the MTHDS standard or `null`, or `null` for a pipe whose readings could not
+   * be told. The guided style draws its chapters, its steps' icons and its
+   * high-stakes marks from them, and nothing they cannot tell. A word this
+   * version does not know reads as `null`. A `graphSpec` that gives any step a
+   * reading wins over them whole. Reactive by identity, like `graphSpec`. See
+   * docs/run-timeline.md, "Readings by pipe".
+   */
+  readingsByPipe?: ReadingsByPipe;
+  /**
    * The `pipe_ref` of the pipe the run starts from. A snapshot taken before
    * anything started names no pipe, so with it and `pipeRegistry` the simple
    * and guided styles list the run's steps from the start.
@@ -167,6 +187,15 @@ export interface RunTimelineProps {
    * folds its finished branches into one line. Defaults to `DEFAULT_WIDE_PARALLEL_THRESHOLD`.
    */
   wideParallelThreshold?: number;
+  /**
+   * The step the reader points at, shared with another view of the method
+   * (`useStepHover`): hand the same one to `GraphViewer` and a step hovered in
+   * either is highlighted in both, matched by site path, in every style. A step
+   * this timeline draws no line for is highlighted as the closest one it draws:
+   * the closed group or batch that holds it. Without it a hover changes nothing
+   * else. See docs/run-timeline.md, "Hovering a step in the timeline and in the graph".
+   */
+  stepHover?: StepHover;
   /** Appended to the container's class list. */
   className?: string;
 }
@@ -354,6 +383,9 @@ interface TimelineRowViewProps {
    */
   axis: TimelineWindow | null;
   nowMs: number | null;
+  /** The site of the step the row stands for, and whether that step is hovered, here or in another view. */
+  site: string;
+  stepHovered: boolean;
   onToggleBatch: (path: string, expanded: boolean) => void;
 }
 
@@ -362,6 +394,8 @@ const TimelineRowView = React.memo(function TimelineRowView({
   times,
   axis,
   nowMs,
+  site,
+  stepHovered,
   onToggleBatch,
 }: TimelineRowViewProps) {
   const invocation = row.invocation;
@@ -384,6 +418,7 @@ const TimelineRowView = React.memo(function TimelineRowView({
       "mthds-run-timeline-row--recovered",
     invocation.degradation && "mthds-run-timeline-row--degraded",
     row.keptVisible && "mthds-run-timeline-row--kept",
+    stepHovered && "mthds-run-timeline-row--step-hovered",
   ]
     .filter(Boolean)
     .join(" ");
@@ -409,6 +444,7 @@ const TimelineRowView = React.memo(function TimelineRowView({
       className={rowClasses}
       data-path={row.path}
       data-status={status}
+      data-step-site={site}
       title={rowTitle(row, times, bar)}
     >
       <div
@@ -631,16 +667,22 @@ export function RunTimeline({
   styleMenu,
   pipeRegistry: pipeRegistryProp,
   graphSpec,
+  readingsByPipe,
   entryPipeRef,
   wideBatchThreshold,
   batchPageSize,
   wideParallelThreshold,
+  stepHover,
   className,
 }: RunTimelineProps) {
   const held = useHeldSnapshot(snapshot);
   const streamKey = progressStreamKey(held);
   const pipeRegistry = pipeRegistryProp ?? graphSpec?.pipe_registry;
-  const readings = useMethodReadings(graphSpec);
+  // How the method reads, built once per graph spec or readings by pipe.
+  const readings = React.useMemo(
+    () => timelineReadings(graphSpec, readingsByPipe),
+    [graphSpec, readingsByPipe],
+  );
 
   // A fixed theme is handed to the hook as if injected, so it registers no
   // `prefers-color-scheme` listener whose answer would be thrown away.
@@ -785,22 +827,11 @@ export function RunTimeline({
       />
     ),
   };
-  return views[activeStyle]();
-}
-
-/**
- * How the method reads, built once per graph spec. A spec the meaning model
- * cannot read gives none: the timeline draws a run whatever the spec beside it.
- */
-function useMethodReadings(graphSpec: GraphSpec | undefined): MethodReadings | undefined {
-  return React.useMemo(() => {
-    if (!graphSpec) return undefined;
-    try {
-      return methodReadingsOf(graphSpec);
-    } catch {
-      return undefined;
-    }
-  }, [graphSpec]);
+  return (
+    <StepHoverContext.Provider value={stepHover ?? null}>
+      {views[activeStyle]()}
+    </StepHoverContext.Provider>
+  );
 }
 
 /** What `RunTimeline` hands the detailed style: the snapshot it holds, the reading clock, the reader's expansion and pages, which outlive a style switch, and its own props. */
@@ -833,6 +864,8 @@ type DrawnEntry =
   | {
       kind: typeof TIMELINE_ENTRY_KIND.INVOCATION;
       row: TimelineRow;
+      /** The site of the step it stands for, shared by every item's run of it. */
+      site: string;
       times: InvocationTimes;
       followsClock: boolean;
     }
@@ -875,12 +908,23 @@ function DetailedTimeline({
         return {
           kind: entry.kind,
           row: entry,
+          site: readingSite(entry.path),
           times: rowTimes,
           followsClock: barFollowsClock(entry.invocation, rowTimes),
         };
       }),
     [entries, times],
   );
+  const drawnSites = React.useMemo(
+    () =>
+      new Set(
+        drawnEntries.flatMap((drawn) =>
+          drawn.kind === TIMELINE_ENTRY_KIND.PAGER ? [] : [drawn.site],
+        ),
+      ),
+    [drawnEntries],
+  );
+  const stepHover = useTimelineStepHover(drawnSites);
   const axis = timelineWindowAt(times, nowMs);
   const [axisTrackRef, axisWidth] = useMeasuredWidth();
   const ticks = axis ? timelineTicks(axis, tickBudget(axis, axisWidth)) : [];
@@ -904,6 +948,7 @@ function DetailedTimeline({
       aria-label="Run progress"
       data-run-status={held.status}
       data-version={held.version}
+      {...stepHover.handlers}
     >
       <TimelineHead
         held={held}
@@ -982,6 +1027,8 @@ function DetailedTimeline({
                   times={drawn.times}
                   axis={drawn.followsClock ? axis : times.recorded}
                   nowMs={drawn.followsClock ? nowMs : null}
+                  site={drawn.site}
+                  stepHovered={stepHover.hovered.has(drawn.site)}
                   onToggleBatch={toggleBatch}
                 />
               ),

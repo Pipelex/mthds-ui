@@ -23,6 +23,10 @@
  * `SCREEN_CANDIDATE_RUN` screens a candidate with a method whose steps read as
  * the stages intake, analysis, judgment and delivery, and
  * `SCREEN_CANDIDATE_FAILED_RUN` fails at its judgment.
+ * `VET_CONTRACT_RUN` vets a contract with a method that has something for every
+ * mark of the guided style: a group reaching a verdict at a high-stakes step, a
+ * decision routed on that verdict, and a file laid out at the end;
+ * `VET_CONTRACT_FAILED_RUN` fails at the high-stakes step.
  *
  * The methods they ran are written beside them, in `methods/`, and
  * `methodRegistries.ts` builds their pipe registries with the static builder.
@@ -1345,4 +1349,142 @@ export const SCREEN_CANDIDATE_FAILED_RUN: RecordedRun = {
 export const SCREEN_CANDIDATE_FAILED_SNAPSHOT: ProgressSnapshot = snapshotAt(
   SCREEN_CANDIDATE_FAILED_RUN,
   "16:00:30.000",
+);
+
+// ─── A run with something for every mark of the guided style ─────────────────
+
+const buying = (code: string, type: string): RecordedPipe => ({
+  code,
+  ref: `procurement.${code}`,
+  type,
+});
+
+const VET_CONTRACT = buying("vet_contract", "PipeSequence");
+const READ_CONTRACT = buying("read_contract", "PipeExtract");
+const ASSESS_CONTRACT = buying("assess_contract", "PipeSequence");
+const FIND_TERMS = buying("find_terms", "PipeLLM");
+const JUDGE_TERMS = buying("judge_terms", "PipeLLM");
+const ANSWER_SUPPLIER = buying("answer_supplier", "PipeCondition");
+const WRITE_COUNTER_OFFER = buying("write_counter_offer", "PipeLLM");
+const LAY_OUT_ANSWER = buying("lay_out_answer", "PipeDocGen");
+
+const CONTRACT_ROOT = "procurement.vet_contract";
+
+/** The vetting's steps until its high-stakes one ends, whose end and outcome are left to each recording. */
+function vettingInvocations(judgment: {
+  endedAt: string;
+  outcome: "succeeded" | "failed";
+}): RecordedInvocation[] {
+  return [
+    {
+      path: `${CONTRACT_ROOT}/step_1`,
+      pipe: READ_CONTRACT,
+      startedAt: "10:20:00.120",
+      endedAt: "10:20:05.300",
+    },
+    {
+      path: `${CONTRACT_ROOT}/step_2`,
+      pipe: ASSESS_CONTRACT,
+      stepCount: 2,
+      startedAt: "10:20:05.320",
+      endedAt: judgment.endedAt,
+      outcome: judgment.outcome,
+    },
+    {
+      path: `${CONTRACT_ROOT}/step_2/step_1`,
+      pipe: FIND_TERMS,
+      startedAt: "10:20:05.330",
+      endedAt: "10:20:13.900",
+    },
+    {
+      path: `${CONTRACT_ROOT}/step_2/step_2`,
+      pipe: JUDGE_TERMS,
+      startedAt: "10:20:13.920",
+      endedAt: judgment.endedAt,
+      outcome: judgment.outcome,
+    },
+  ];
+}
+
+/**
+ * `procurement.vet_contract`, whose entry pipe states no `activity`: it reads
+ * the contract, assesses it in a group whose second step is high-stakes and
+ * reaches the verdict, takes the `negotiate` outcome, written with no words of
+ * its own, and lays the counter-offer out as a PDF.
+ */
+export const VET_CONTRACT_RUN: RecordedRun = {
+  pipelineRunId: "run_V3tC0n",
+  mode: "live",
+  day: "2026-12-18",
+  invocations: [
+    {
+      path: CONTRACT_ROOT,
+      pipe: VET_CONTRACT,
+      stepCount: 4,
+      startedAt: "10:20:00.100",
+      endedAt: "10:20:43.700",
+    },
+    ...vettingInvocations({ endedAt: "10:20:27.400", outcome: "succeeded" }),
+    {
+      path: `${CONTRACT_ROOT}/step_3`,
+      pipe: ANSWER_SUPPLIER,
+      startedAt: "10:20:27.420",
+      endedAt: "10:20:40.200",
+      resolution: { at: "10:20:27.440", selectedOutcome: "negotiate" },
+    },
+    {
+      path: `${CONTRACT_ROOT}/step_3/outcome_negotiate`,
+      pipe: WRITE_COUNTER_OFFER,
+      startedAt: "10:20:27.450",
+      endedAt: "10:20:40.180",
+    },
+    {
+      path: `${CONTRACT_ROOT}/step_4`,
+      pipe: LAY_OUT_ANSWER,
+      startedAt: "10:20:40.220",
+      endedAt: "10:20:43.680",
+    },
+  ],
+};
+
+/** The vetting's successive snapshots, from before it starts to its end. */
+export const VET_CONTRACT_SNAPSHOTS: ProgressSnapshot[] = recordedSnapshots(VET_CONTRACT_RUN, [
+  "10:19:59.900",
+]);
+
+/** The vetting while it judges the terms: its high-stakes step under way, its decision still to come. */
+export const VET_CONTRACT_JUDGING_SNAPSHOT: ProgressSnapshot = snapshotAt(
+  VET_CONTRACT_RUN,
+  "10:20:20.000",
+);
+
+/** The vetting failing at its high-stakes step. */
+export const VET_CONTRACT_FAILED_RUN: RecordedRun = {
+  pipelineRunId: "run_V3tC0nF",
+  mode: "live",
+  day: "2026-12-18",
+  invocations: [
+    {
+      path: CONTRACT_ROOT,
+      pipe: VET_CONTRACT,
+      stepCount: 4,
+      startedAt: "10:20:00.100",
+      endedAt: "10:20:24.020",
+      outcome: "failed",
+    },
+    ...vettingInvocations({ endedAt: "10:20:24.000", outcome: "failed" }),
+  ],
+  health: [
+    {
+      path: `${CONTRACT_ROOT}/step_2/step_2`,
+      from: "10:20:24.000",
+      lastFailure: { problem: ENGINE_RETRY_PROBLEM, at: "10:20:24.000" },
+    },
+  ],
+};
+
+/** The failed vetting once it has ended. */
+export const VET_CONTRACT_FAILED_SNAPSHOT: ProgressSnapshot = snapshotAt(
+  VET_CONTRACT_FAILED_RUN,
+  "10:20:25.000",
 );

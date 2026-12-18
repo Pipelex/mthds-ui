@@ -30,6 +30,7 @@ src/
     graphConfig.ts                # Default visual configuration + palette
     stuffLookup.ts                # Digest → data item + the pipe that produced it
     defaultReadings.ts            # The method's default readings (mthds/readings) on a spec, joined to its nodes and values
+    stepHover.ts                  # The hovered step the graph and the timeline share: the store, each node's site, the match
     audioSteps.ts                 # What matters about an audio step (voice, speakers, language), for its card and panel
     edgeRoutes.ts                 # Drawing an edge along the route ELK computed for it
     index.ts                      # Barrel export for pure-TS graph logic
@@ -54,6 +55,7 @@ src/
     react/
       rfTypes.ts                  # Domain ↔ ReactFlow type bridge
       graph-core.css              # Shared node/edge/card styles
+      stepHover.ts                # useStepHover, and the hooks a view reads and reports the shared hover through
       index.ts                    # Barrel export for React components
       edges/
         RoutedEdge.tsx            # An edge drawn along its layout route
@@ -73,6 +75,7 @@ src/
         graphImage.ts             # Download as image: the whole graph as a PNG (modern-screenshot, lazy)
         foldViewport.ts           # Where a fold moves the view: the clicked group kept in place, the guardrails, pure
         foldMotion.ts             # A fold's glide: its duration, its curve, the clock the view follows, the node order, pure
+        stepHoverNodes.ts         # Which drawn nodes the hovered step highlights, and their class, pure
         fitPadding.ts             # Every fit's padding, with room for the toolbar on the side it covers, pure
         StillFit.tsx              # The still presentation's viewport and height (interactive={false})
         stillViewport.ts          # Its geometry, pure: fit to width, height follows
@@ -111,12 +114,14 @@ src/
       timelineStyles.ts           #     TIMELINE_STYLES, the typed registry: detailed (the default), simple and guided
       registryJoin.ts             #     The join between a snapshot and the method's pipe registry
       methodReadings.ts           #     How the method reads (the flowchart's meaning model), joined to each invocation by path
+      lineSites.ts                #     The site path each line stands at, for the shared hover
       simpleProgress.ts           #     The simple style's projection: snapshot → checklist lines
-      guidedProgress.ts           #     The guided style's projection: those lines as chapters, one per stage of the method's arc
+      guidedProgress.ts           #     The guided style's projection: those lines as chapters by stage, and what the readings add to them
     react/
       RunTimeline.tsx             #   The component (./timeline/react), its stylesheet imported by the entry
       readingClock.ts             #   The held snapshot and the reading clock every style shares
       streamRecord.ts             #   What the reader chose, per stream (expansion, batch pages), held above the style switch
+      timelineStepHover.ts        #   A style's side of the hover shared with the graph
       TimelineHead.tsx            #   The head every style shares: the spinner, the headline, the dry-run badge, the switch's place
       TimelineStyleMenu.tsx       #   The header's opt-in style switch: one pressed icon button per timeline style
       styles/simple/              #   The simple style's view, its phrase table and its stylesheet (docs/timeline-styles.md)

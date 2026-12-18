@@ -281,20 +281,21 @@
 }
 /* Pipe cards handle their own selection styling — suppress the wrapper outline.
    The outline reset excludes .node-validation-flash: the flash animates the
-   wrapper outline, and an !important reset would override the animation. */
+   wrapper outline, and an !important reset would override the animation. It
+   excludes .node-step-hovered too, whose ring is that outline. */
 .react-flow__node-pipeCard {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
 }
-.react-flow__node-pipeCard:not(.node-validation-flash) {
+.react-flow__node-pipeCard:not(.node-validation-flash, .node-step-hovered) {
   outline: none !important;
 }
 .react-flow__node-pipeCard.selected {
   box-shadow: none !important;
 }
-.react-flow__node-pipeCard.selected:not(.node-validation-flash) {
+.react-flow__node-pipeCard.selected:not(.node-validation-flash, .node-step-hovered) {
   outline: none !important;
 }
 .react-flow__node-pipeCard.selected .pipe-card {
@@ -903,6 +904,15 @@ button.node-validation-badge {
     outline: 3px solid transparent;
     outline-offset: 5px;
   }
+}
+
+/* The step hovered here or in the run's timeline (`stepHover`): a ring on the
+   wrapper, outside the selection, validation and failure rings the node draws,
+   so the layout and those marks are left as they are. */
+.react-flow__node.node-step-hovered {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+  border-radius: 10px;
 }
 
 /* ─── A fold's rearrangement ───────────────────────────────────────────────

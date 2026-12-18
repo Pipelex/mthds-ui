@@ -10,10 +10,19 @@ import { outline } from "@timeline/__tests__/simpleOutline";
 import { REVIEW_FILINGS_SNAPSHOTS } from "@timeline/react/__stories__/recordedRuns";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
 import {
+  REVIEW_NDA_SPEC,
+  VET_CONTRACT_READINGS_BY_PIPE,
+  VET_CONTRACT_SPEC,
+} from "@timeline/react/__stories__/methodRegistries";
+import {
   NO_METHOD_READINGS,
+  methodReadingsByPipe,
   methodReadingsOf,
+  readAlike,
   readingAt,
   readingSite,
+  readsAnyStep,
+  timelineReadings,
   type StepReading,
 } from "../methodReadings";
 import { buildSimpleProgress, type SimpleProgressLine } from "../simpleProgress";
@@ -306,7 +315,7 @@ function rowAt(rows: ReturnType<typeof buildTimelineRows>, path: string): Timeli
 function stageOf(reading: StepReading | null): string | null {
   if (!reading) return null;
   const { value, source } = reading.stage;
-  return `${value} (${source.from === "hint" ? "hint" : source.rule})`;
+  return `${value} (${source.from === "guess" ? source.rule : source.from})`;
 }
 
 describe("readingSite", () => {
@@ -451,6 +460,132 @@ describe("readingAt", () => {
   });
 });
 
+describe("methodReadingsByPipe", () => {
+  const words = { stage: "judgment", task: "decision", focus: "key", stakes: "high" };
+
+  it("reads each pipe's words, from the host, and nothing they cannot tell", () => {
+    const readings = methodReadingsByPipe({ "m.judge": words });
+    const host = { from: "host" };
+    expect(readings).toEqual({
+      ...NO_METHOD_READINGS,
+      pipes: {
+        "m.judge": {
+          stage: { value: "judgment", source: host },
+          task: { value: "decision", source: host },
+          focus: { value: "key", source: host },
+          stakes: { value: "high", source: host },
+          category: null,
+          callsModel: null,
+          onThread: null,
+          fileOut: null,
+          group: null,
+          answers: {},
+        },
+      },
+    });
+  });
+
+  it("reads a null word, a missing one or one it does not know as none, keeping the others", () => {
+    const partial = { stage: "enrichment", task: null, stakes: "high" } as never;
+    const reading = methodReadingsByPipe({ "m.judge": partial }).pipes["m.judge"];
+    expect(reading.stage.value).toBeNull();
+    expect(reading.task.value).toBeNull();
+    expect(reading.focus.value).toBe("standard");
+    expect(reading.focus.source).toEqual({ from: "guess", rule: "no-reading" });
+    expect(reading.stakes.value).toBe("high");
+  });
+
+  it("gives no reading to a pipe with no word it knows, nor to one the host has none for", () => {
+    const readings = methodReadingsByPipe({
+      "m.unread": null,
+      "m.silent": { stage: null, task: null, focus: null, stakes: null },
+      "m.later": { stage: "enrichment", task: "dubbing", focus: "loud", stakes: "low" },
+      // A word is looked up among the vocabulary's own, never on a prototype.
+      "m.odd": { stage: "constructor", task: "toString", focus: "", stakes: "__proto__" },
+    });
+    expect(readings.pipes).toEqual({});
+    expect(readsAnyStep(readings)).toBe(false);
+  });
+
+  it("joins every place of the pipe, with the kind of step the run's own pipe type says", () => {
+    const readings = methodReadingsByPipe({ "m.judge": words });
+    const at = (pipe_type: string, pipe_ref: string | null = "m.judge") =>
+      readingAt(readings, { path: "m.main/step_2/item_4", pipe_ref, pipe_type });
+    expect(at("PipeLLM")).toMatchObject({ stage: { value: "judgment" }, category: "ai" });
+    // The kind of step does not make the reading claim what it was not told.
+    expect(at("PipeLLM")?.callsModel).toBeNull();
+    expect(at("PipeExtract")?.category).toBe("extract");
+    expect(at("PipeOfTomorrow")?.category).toBeNull();
+    expect(at("constructor")?.category).toBeNull();
+    expect(at("PipeLLM", "m.other")).toBeNull();
+    expect(at("PipeBatch", null)).toBeNull();
+  });
+
+  it("compares sources as the host gives them", () => {
+    const [one, other] = [{ "m.judge": words }, { "m.judge": { ...words, stage: null } }].map(
+      (byPipe) => methodReadingsByPipe(byPipe).pipes["m.judge"],
+    );
+    expect(readAlike(one, { ...one })).toBe(true);
+    expect(readAlike(one, other)).toBe(false);
+    expect(readAlike(one, { ...one, stage: { value: "judgment", source: { from: "hint" } } })).toBe(
+      false,
+    );
+  });
+
+  it("leaves the lines and their words as they are without readings", () => {
+    const registry = buildStaticGraphSpecFromToml(reviewFilingsBundle).spec.pipe_registry ?? {};
+    const readings = methodReadingsByPipe({ "filings.read_filing": words });
+    for (const snapshot of REVIEW_FILINGS_SNAPSHOTS) {
+      const bare = buildSimpleProgress(snapshot, { pipeRegistry: registry });
+      const read = buildSimpleProgress(snapshot, { pipeRegistry: registry, readings });
+      expect(outline(read.lines)).toEqual(outline(bare.lines));
+    }
+  });
+});
+
+describe("timelineReadings", () => {
+  const byPipe = { "legal.read_nda": { stage: "review", task: null, focus: null, stakes: null } };
+  const withoutReadings: GraphSpec = { ...REVIEW_NDA_SPEC, readings: undefined };
+
+  it("reads whichever the host gives", () => {
+    expect(timelineReadings(REVIEW_NDA_SPEC, undefined)).toEqual(methodReadingsOf(REVIEW_NDA_SPEC));
+    expect(timelineReadings(undefined, byPipe)).toEqual(methodReadingsByPipe(byPipe));
+    expect(timelineReadings(undefined, undefined)).toBeUndefined();
+    expect(timelineReadings(undefined, { "legal.read_nda": null })).toBeUndefined();
+  });
+
+  it("takes the graph spec's whole when it reads any step, mixing in none by pipe", () => {
+    expect(timelineReadings(REVIEW_NDA_SPEC, byPipe)).toEqual(methodReadingsOf(REVIEW_NDA_SPEC));
+  });
+
+  it("reads by pipe beside a graph spec that reads no step, keeping the result it names", () => {
+    const readings = timelineReadings(withoutReadings, byPipe);
+    expect(readings?.pipes).toEqual(methodReadingsByPipe(byPipe).pipes);
+    expect(readings?.output).toEqual(methodReadingsOf(withoutReadings).output);
+    expect(readings?.output).not.toBeNull();
+  });
+
+  it("draws from the readings by pipe beside a spec nothing can read", () => {
+    const broken = { ...REVIEW_NDA_SPEC, nodes: null } as unknown as GraphSpec;
+    expect(() => methodReadingsOf(broken)).toThrow();
+    expect(timelineReadings(broken, undefined)).toBeUndefined();
+    expect(timelineReadings(broken, byPipe)).toEqual(methodReadingsByPipe(byPipe));
+  });
+
+  it("reads the words the standard's own readings give a method", () => {
+    const readings = methodReadingsByPipe(VET_CONTRACT_READINGS_BY_PIPE);
+    const spec = methodReadingsOf(VET_CONTRACT_SPEC);
+    for (const { pipeRef, reading } of Object.values(spec.sites)) {
+      const given = readings.pipes[pipeRef];
+      expect(
+        [given.stage, given.task, given.focus, given.stakes].map(({ value }) => value),
+      ).toEqual(
+        [reading.stage, reading.task, reading.focus, reading.stakes].map(({ value }) => value),
+      );
+    }
+  });
+});
+
 describe("static sites follow the progress contract", () => {
   it("numbers the steps after a dotted batch_over as a run does, its binding at no site", () => {
     const readings = methodReadingsOf(staticSpec(DOTTED_BATCHES));
@@ -535,6 +670,40 @@ describe("a file written then laid out", () => {
     expect(layout?.reading.fileOut).toBe("pdf");
     expect(writer?.reading.fileOut).toBeNull();
     expect(steps.filter((site) => site.reading.fileOut !== null)).toHaveLength(1);
+  });
+});
+
+describe("what the method is about and what it returns", () => {
+  const contract = methodReadingsOf(VET_CONTRACT_SPEC);
+
+  it("words each input as the author spells it, and says whether it is a file", () => {
+    const nda = methodReadingsOf(REVIEW_NDA_SPEC);
+    expect(nda.subject).toMatchObject({ name: "nda", words: "NDA", isFile: true });
+    expect(nda.inputs[1]).toMatchObject({ name: "playbook", words: "playbook", isFile: false });
+  });
+
+  it("names the result as the flowchart's end shape does, with its formats", () => {
+    expect(contract.output).toEqual({
+      title: "Supplier answer",
+      subtitle: null,
+      isList: false,
+      intent: null,
+      fileFormats: ["pdf"],
+    });
+    // A result of a built-in concept is named by its variable, its kind beneath.
+    expect(methodReadingsOf(REVIEW_NDA_SPEC).output).toMatchObject({
+      title: "Review PDF",
+      subtitle: "Document",
+    });
+  });
+
+  it("carries each step's category, and a verdict's options on the condition routing on it", () => {
+    const at = (site: string) => contract.sites[`procurement.vet_contract/${site}`]?.reading;
+    expect(at("step_1")?.category).toBe("extract");
+    expect(at("step_2/step_2")?.category).toBe("ai");
+    expect(at("step_2/step_2")?.answers).toEqual({});
+    expect(at("step_3")?.category).toBe("decision");
+    expect(at("step_3")?.answers.negotiate).toMatchObject({ label: "Negotiate", tone: "caution" });
   });
 });
 

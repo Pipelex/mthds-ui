@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressInvocation, ProgressSnapshot } from "@timeline/progressSnapshot";
+import { siteOfLine } from "@timeline/styles/lineSites";
 import type { PipeBatchBlueprint, PipeConditionBlueprint } from "@graph/types";
 import {
   CANCELED_RUN_SNAPSHOT,
@@ -304,6 +305,13 @@ describe("a run not started yet", () => {
   });
 });
 
+/** The path of the one invocation that failed with a problem, beneath which nothing failed. */
+function pathFailingWith(snapshot: ProgressSnapshot, problem: unknown): string {
+  const failing = snapshot.invocations.filter((each) => each.last_failure?.problem === problem);
+  expect(failing).toHaveLength(1);
+  return failing[0].path;
+}
+
 describe("a run that ended", () => {
   it("names where a failed run failed, with its problem on the line that shows it", () => {
     const progress = buildSimpleProgress(LAST_WIDE, filings);
@@ -314,6 +322,7 @@ describe("a run that ended", () => {
     ]);
     expect(progress.failure).toEqual({
       lineKey: BATCH,
+      path: pathFailingWith(LAST_WIDE, CONDENSE_FAILED_PROBLEM),
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: true,
     });
@@ -328,6 +337,7 @@ describe("a run that ended", () => {
     expect(lineAt(progress.lines, BATCH).health?.problem ?? null).toBeNull();
     expect(progress.failure).toEqual({
       lineKey: BATCH,
+      path: pathFailingWith(LAST_WIDE, CONDENSE_FAILED_PROBLEM),
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: true,
     });
@@ -349,7 +359,12 @@ describe("a run that ended", () => {
     const empty = { ...REVIEW_FILINGS_SNAPSHOTS[0], status: "failed" as const };
     const progress = buildSimpleProgress(empty, { ...filings, entryPipeRef: ROOT });
     expect(progress.lines).toEqual([]);
-    expect(progress.failure).toEqual({ lineKey: null, problem: null, shownOnLine: false });
+    expect(progress.failure).toEqual({
+      lineKey: null,
+      path: null,
+      problem: null,
+      shownOnLine: false,
+    });
   });
 
   it("names no line when only the entry pipe failed, and says the problem is shown on none", () => {
@@ -365,6 +380,7 @@ describe("a run that ended", () => {
     const progress = buildSimpleProgress(snapshot, filings);
     expect(progress.failure).toEqual({
       lineKey: null,
+      path: ROOT,
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: false,
     });
@@ -537,6 +553,7 @@ describe("a nesting deeper than the indentation cap", () => {
     expect(capped.health).toBeNull();
     expect(progress.failure).toEqual({
       lineKey: `${VET_ROOT}/step_5`,
+      path: pathFailingWith(failing, CONDENSE_FAILED_PROBLEM),
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: true,
     });
@@ -715,6 +732,22 @@ describe("a batch whose branch is a condition", () => {
 });
 
 describe("a batch inside a batch's branch", () => {
+  it("keys a batch run directly by the items at the items' own place", () => {
+    const outer = "x.outer";
+    const snapshot = snapshotOf([
+      invocation(outer, "x.outer_batch", "PipeBatch", "running", {
+        batch: { total: 1, done: 0, running: 1, failed: 0 },
+      }),
+      invocation(`${outer}/item_1`, "x.page_batch", "PipeBatch", "running", {
+        batch: { total: 1, done: 0, running: 1, failed: 0 },
+      }),
+      invocation(`${outer}/item_1/item_1`, "x.read", "PipeLLM", "running"),
+    ]);
+    const progress = buildSimpleProgress(snapshot, { expanded: { [outer]: true } });
+    const inner = lineAt(progress.lines, `${outer}/*`);
+    expect(siteOfLine(inner)).toBe(`${outer}/item`);
+  });
+
   it("sums the inner batches' counts across the outer items", () => {
     const outer = "x.outer";
     const snapshot = snapshotOf([
@@ -1010,6 +1043,13 @@ describe("a finished branch of a wide parallel the reader opened", () => {
     expect(kept.map((line) => line.key)).toContain(opened);
     expect(lineAt(progress.lines, opened)).toMatchObject({ expanded: true, state: "done" });
     expect(lineAt(progress.lines, `${wide}#finished`).foldedCount).toBe(2);
+    // A branch only the style keeps open folds with the others: the reader opened one alone.
+    const styled = buildSimpleProgress(snapshot, {
+      expanded: { [opened]: true },
+      opensByDefault: () => true,
+    });
+    expect(lineAt(styled.lines, `${wide}#finished`).foldedCount).toBe(2);
+    expect(lineAt(styled.lines, opened).expanded).toBe(true);
   });
 });
 

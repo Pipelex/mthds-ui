@@ -42,6 +42,16 @@
   min-width: 0;
 }
 
+/* The step hovered here or in the method's graph (`stepHover`): the line's own
+   row, never the lines it holds, in the ring the graph draws on its card. */
+.mthds-simple-progress-line--step-hovered > .mthds-simple-progress-row {
+  border-radius: 4px;
+  background: var(--surface-sunken);
+  box-shadow: 0 0 0 3px var(--surface-sunken);
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 .mthds-simple-progress-mark {
   flex: none;
   width: var(--mthds-simple-progress-mark-size);

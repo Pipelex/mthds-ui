@@ -709,25 +709,25 @@ describe("buildStaticGraphSpec — PipeBatch", () => {
 
     expect(spec.nodes.map((node) => node.id)).toEqual([
       "batch.summarize_all",
-      "batch.summarize_all/batch_branch",
+      "batch.summarize_all/item",
     ]);
-    const branch = nodeById(spec, "batch.summarize_all/batch_branch");
+    const branch = nodeById(spec, "batch.summarize_all/item");
     expect(branch.io.inputs).toEqual([
-      { name: "page", digest: "batch.summarize_all:page", concept: "Page" },
+      { name: "page", digest: "batch.summarize_all:item:page", concept: "Page" },
     ]);
   });
 
   it("emits batch_item and batch_aggregate edges with the wiring digests", () => {
     const { spec } = build(BATCH_DECLARED);
     const batch = nodeById(spec, "batch.summarize_all");
-    const branch = nodeById(spec, "batch.summarize_all/batch_branch");
+    const branch = nodeById(spec, "batch.summarize_all/item");
 
     const item = spec.edges.find((edge) => edge.kind === "batch_item");
     expect(item).toMatchObject({
       source: batch.id,
       target: branch.id,
       source_stuff_digest: "input:pages",
-      target_stuff_digest: "batch.summarize_all:page",
+      target_stuff_digest: "batch.summarize_all:item:page",
     });
 
     const aggregate = spec.edges.find((edge) => edge.kind === "batch_aggregate");
@@ -746,7 +746,7 @@ describe("buildStaticGraphSpec — PipeBatch", () => {
     expect(nodeById(spec, "batch.summarize_all").tags).toMatchObject({
       batch_multiplicity: "xmany",
     });
-    expect(nodeById(spec, "batch.summarize_all/batch_branch").tags).toMatchObject({
+    expect(nodeById(spec, "batch.summarize_all/item").tags).toMatchObject({
       batch_multiplicity: "xmany",
     });
   });
@@ -829,7 +829,7 @@ describe("buildStaticGraphSpec — inline batch_over step", () => {
     const loader = nodeById(spec, "inline.run_all/step_1");
     expect(batch.io.inputs[0].digest).toBe(loader.io.outputs[0].digest);
 
-    const branch = nodeById(spec, "inline.run_all/step_2/batch_branch");
+    const branch = nodeById(spec, "inline.run_all/step_2/item");
     expect(branch.pipe_code).toBe("enrich_one");
     // The minted item carries the list's element concept.
     expect(branch.io.inputs[0]).toMatchObject({ name: "record", concept: "Record" });
@@ -929,7 +929,7 @@ steps = [{ pipe = "helpers->clean_text", batch_over = "items", batch_as = "item"
     expect(diagnostics).toEqual([]);
     const batch = nodeById(spec, "aliasbatch.run_all/step_1");
     expect(batch.pipe_code).toBe("clean_text_batch");
-    const branch = nodeById(spec, "aliasbatch.run_all/step_1/batch_branch");
+    const branch = nodeById(spec, "aliasbatch.run_all/step_1/item");
     expect(branch.pipe_type).toBe("PipeSignature");
   });
 });
@@ -979,7 +979,7 @@ describe("buildStaticGraphSpec — stuff multiplicity", () => {
     expect(batch.io.inputs[0]).toMatchObject({ name: "cvs", multiplicity: true });
     expect(batch.io.outputs[0]).toMatchObject({ name: "matches", multiplicity: true });
 
-    const branch = nodeById(spec, "screening.screen_cvs/step_1/batch_branch");
+    const branch = nodeById(spec, "screening.screen_cvs/step_1/item");
     const item = branch.io.inputs.find((input) => input.name === "cv");
     expect(item).toBeDefined();
     expect(item).not.toHaveProperty("multiplicity");
@@ -1895,5 +1895,66 @@ describe("buildStaticGraphSpec — authored outcome value named 'default'", () =
     ]);
     const ids = spec.nodes.map((node) => node.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("buildStaticGraphSpec — node ids are the standard's site paths", () => {
+  const LEAVES = ["a", "b", "c"]
+    .map(
+      (code) => `
+[pipe.${code}]
+type = "PipeLLM"
+description = "${code}"
+inputs = { text = "Text" }
+output = "Text"
+prompt = "@text"
+`,
+    )
+    .join("");
+  const routeTo = (outcomes: string, defaultOutcome = '"fail"') => `
+domain = "desk"
+main_pipe = "route"
+[pipe.route]
+type = "PipeCondition"
+description = "Route"
+inputs = { level = "Text", text = "Text" }
+output = "Text"
+expression = "level"
+default_outcome = ${defaultOutcome}
+${outcomes}
+${LEAVES}`;
+  const ids = (toml: string) => build(toml).spec.nodes.map((node) => node.id);
+
+  it("percent-encodes an outcome key, every byte outside the unreserved set", () => {
+    expect(ids(routeTo(`outcomes = { "high risk/é:x" = "a", ok_1 = "b" }`))).toEqual([
+      "desk.route",
+      "desk.route/outcome_high%20risk%2F%C3%A9%3Ax",
+      "desk.route/outcome_ok_1",
+    ]);
+  });
+
+  it("names an outcome group by its first key as declared, an integer-like one included", () => {
+    const expected = ["desk.route", "desk.route/outcome_9", "desk.route/outcome_low"];
+    expect(ids(routeTo(`outcomes = { "9" = "a", low = "b", "1" = "a" }`))).toEqual(expected);
+    expect(
+      ids(
+        routeTo("").replace(
+          "[pipe.a]",
+          `[pipe.route.outcomes]\n9 = "a"\nlow = "b"\n1 = "a"\n[pipe.a]`,
+        ),
+      ),
+    ).toEqual(expected);
+    const route = build(routeTo(`outcomes = { "9" = "a", "1" = "a" }`)).spec.pipe_registry?.[
+      "desk.route"
+    ];
+    expect(route).toMatchObject({ outcome_order: ["9", "1"] });
+  });
+
+  it("is one group for one pipe, whether a route names it bare or by its domain", () => {
+    expect(ids(routeTo(`outcomes = { x = "a", y = "desk.a" }`, '"desk.b"'))).toEqual([
+      "desk.route",
+      "desk.route/outcome_x",
+      "desk.route/default",
+    ]);
   });
 });

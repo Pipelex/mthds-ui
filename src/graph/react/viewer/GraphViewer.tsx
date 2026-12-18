@@ -54,6 +54,7 @@ import {
   applyValidationDecorations,
   buildValidationDecorations,
   resolveIssueTargetNodeId,
+  visibleNodeId,
 } from "@graph/graphValidation";
 import { findStuffByDigest } from "@graph/stuffLookup";
 import type { LoadText, SaveFiles } from "@pipelex/mthds-form";
@@ -74,7 +75,10 @@ import { ConceptDetailPanel } from "../detail/ConceptDetailPanel";
 import { STYLE_DETAIL_PANELS, selectedNodeId } from "./styleDetailPanels";
 import type { DetailSelection, StyleDrawing } from "./styleDetailPanels";
 import type { AppNode, AppEdge, AppRFInstance } from "../rfTypes";
+import { nodeSitesOf, type StepHover } from "@graph/stepHover";
 import { toAppNodes, toAppEdges } from "../rfTypes";
+import { useReportStepHover } from "../stepHover";
+import { markStepHover, stepHoverNodeIds } from "./stepHoverNodes";
 import { FOLD_VIEW_MIN_ZOOM, foldViewport, framedNodes, type Box } from "./foldViewport";
 import {
   FOLD_MOTION_CSS_EASE,
@@ -622,6 +626,16 @@ export interface GraphViewerProps {
   /** Called when the graph background (pane) is clicked. Use to dismiss detail panels. */
   onPaneClick?: () => void;
   /**
+   * The step the reader points at, shared with another view of the method
+   * (`useStepHover`): hand the same one to `RunTimeline` and a step hovered in
+   * either is highlighted in both, matched by site path. A step this graph does
+   * not draw on its own is highlighted as the closest one it does draw: its
+   * folded group, the batch read as one step, or the steps of a group drawn as
+   * its steps. Without it a hover changes nothing beyond the step's own shadow.
+   * See `docs/graph-styles.md`, "Hovering a step in the graph and in the run's timeline".
+   */
+  stepHover?: StepHover;
+  /**
    * Draw no detail panel, for a host that draws its own from `onNodeSelect`. A
    * node click still fires every callback and marks the node, which stays marked
    * until another node or the background is clicked, or Escape is pressed on it;
@@ -1106,6 +1120,7 @@ function GraphViewerCanvas(
     statusMap,
     onNodeSelect,
     onPaneClick,
+    stepHover,
     hideDetailPanel = false,
     renderDetailExtra,
     resolveUrl,
@@ -1616,6 +1631,68 @@ function GraphViewerCanvas(
   const validationWidgetAvailableRef = React.useRef(validationWidgetAvailable);
   validationWidgetAvailableRef.current = validationWidgetAvailable;
 
+  // The step hovered here or in another view of the method (`stepHover`), marked
+  // on the nodes that draw it. Each node stands for its step by site path.
+  // Read through refs, so the pass below stays stable and a hover redraws only
+  // the nodes it marks.
+  const nodeSites = React.useMemo(
+    () => (stepHover && graphspec ? nodeSitesOf(graphspec) : null),
+    [stepHover, graphspec],
+  );
+  const nodeSitesRef = React.useRef(nodeSites);
+  nodeSitesRef.current = nodeSites;
+  const markHoveredStep = React.useCallback(
+    (nodes: AppNode[]): AppNode[] => {
+      const sites = nodeSitesRef.current;
+      if (!stepHover || !sites) return nodes;
+      const raw = rawGraphDataRef.current;
+      const marked = stepHoverNodeIds(
+        stepHover.getSite(),
+        nodes,
+        sites,
+        raw?.graphspec ?? null,
+        (nodeId) =>
+          visibleNodeId(
+            nodeId,
+            raw?.childToCtrl ?? {},
+            foldedRef.current,
+            initialDataRef.current?._standIns,
+          ),
+      );
+      return markStepHover(nodes, marked);
+    },
+    [stepHover],
+  );
+  React.useEffect(() => {
+    if (!stepHover) return;
+    const unsubscribe = stepHover.subscribe(() => setNodes(markHoveredStep));
+    setNodes(markHoveredStep);
+    return () => {
+      unsubscribe();
+      setNodes((nodes) => markStepHover(nodes, new Set()));
+    };
+  }, [stepHover, markHoveredStep, setNodes]);
+  const reportStepHover = useReportStepHover(stepHover);
+  const pointedNodeRef = React.useRef<string | null>(null);
+  const onNodeMouseEnter = React.useCallback(
+    (_event: React.MouseEvent, node: AppNode) => {
+      pointedNodeRef.current = node.id;
+      reportStepHover(nodeSitesRef.current?.get(node.id) ?? null);
+    },
+    [reportStepHover],
+  );
+  const onNodeMouseLeave = React.useCallback(() => {
+    pointedNodeRef.current = null;
+    reportStepHover(null);
+  }, [reportStepHover]);
+  // A node that goes away under the pointer, such as a folded group opened from
+  // its own button, gets no leave event, so its hover ends with it.
+  React.useEffect(() => {
+    const pointed = pointedNodeRef.current;
+    if (pointed === null) return;
+    if (!interactive || !nodes.some((node) => node.id === pointed)) onNodeMouseLeave();
+  }, [nodes, interactive, onNodeMouseLeave]);
+
   // Final per-render node pass, shared by every setNodes site: hydrate labels,
   // apply execution-status overrides, then stamp validation decorations derived
   // from the CURRENT issues + fold state (folded controllers roll up their
@@ -1642,11 +1719,12 @@ function GraphViewerCanvas(
       // a style switch, a re-layout — since a node drawn in every style keeps
       // its spec id. One the new style does not draw stays open, unselected.
       const selectedId = selectedNodeIdRef.current;
-      return selectedId
+      const settled = selectedId
         ? decorated.map((n) => (n.id === selectedId ? { ...n, selected: true } : n))
         : decorated;
+      return markHoveredStep(settled);
     },
-    [openValidationPanel],
+    [openValidationPanel, markHoveredStep],
   );
 
   // The arrow open in the detail panel stays selected through a rebuild — a
@@ -3155,6 +3233,8 @@ function GraphViewerCanvas(
             onNodeClick={interactive ? onNodeClick : undefined}
             onEdgeClick={interactive ? arrowClick : undefined}
             onPaneClick={interactive ? handlePaneClick : undefined}
+            onNodeMouseEnter={interactive && stepHover ? onNodeMouseEnter : undefined}
+            onNodeMouseLeave={interactive && stepHover ? onNodeMouseLeave : undefined}
             onInit={onInit}
             fitView={interactive}
             fitViewOptions={initialFitOptions}

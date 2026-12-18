@@ -1,0 +1,144 @@
+domain      = "procurement"
+description = "Vet a supplier's contract, decide what to do with it and prepare the answer as a file"
+main_pipe   = "vet_contract"
+
+[concept.ContractTerms]
+description = "The terms of the contract that matter to a buyer"
+refines     = "Text"
+
+[concept.ContractVerdict]
+description = "What to do with the contract, and why"
+
+[concept.ContractVerdict.structure]
+decision = { description = "What to do with the contract", required = true, hints = { part = "verdict" }, choices = [
+  { value = "sign", label = "Sign it", tone = "positive" },
+  { value = "negotiate", label = "Negotiate", tone = "caution", description = "Ask the supplier to change the terms that do not pass" },
+  { value = "refuse", label = "Refuse", tone = "negative" },
+] }
+reasoning = { type = "text", description = "Why, in two sentences", required = true, hints = { part = "summary" } }
+
+[concept.AnswerText]
+description = "The words of the answer to the supplier"
+refines     = "Text"
+
+[concept.SupplierAnswer]
+description  = "The answer to the supplier, laid out as a file"
+refines      = "Document"
+file_formats = ["pdf"]
+
+[pipe.vet_contract]
+type        = "PipeSequence"
+description = "Vet the contract and answer the supplier"
+inputs      = { contract = "Document", policy = "Text" }
+output      = "SupplierAnswer"
+steps = [
+  { pipe = "read_contract", result = "pages" },
+  { pipe = "assess_contract", result = "verdict" },
+  { pipe = "answer_supplier", result = "answer_text" },
+  { pipe = "lay_out_answer", result = "supplier_answer" },
+]
+
+[pipe.read_contract]
+type        = "PipeExtract"
+description = "Extract the pages of the contract"
+activity    = "Reading the contract"
+inputs      = { contract = "Document" }
+output      = "Page[]"
+
+[pipe.assess_contract]
+type        = "PipeSequence"
+description = "Assess the contract against the buying policy"
+activity    = "Assessing the contract"
+inputs      = { pages = "Page[]", policy = "Text" }
+output      = "ContractVerdict"
+steps = [
+  { pipe = "find_terms", result = "terms" },
+  { pipe = "judge_terms", result = "verdict" },
+]
+
+[pipe.find_terms]
+type        = "PipeLLM"
+description = "Find the terms that matter to a buyer"
+activity    = "Finding the terms that matter"
+hints       = { task = "extraction" }
+inputs      = { pages = "Page[]" }
+output      = "ContractTerms"
+prompt      = """
+List the terms of this contract that matter to a buyer:
+
+@pages
+"""
+
+[pipe.judge_terms]
+type        = "PipeLLM"
+description = "Judge the terms against the policy and decide what to do with the contract"
+activity    = "Judging the terms against your policy"
+hints       = { task = "decision", stage = "judgment", focus = "key", stakes = "high" }
+inputs      = { terms = "ContractTerms", policy = "Text" }
+output      = "ContractVerdict"
+prompt      = """
+Decide from these terms and this policy whether to sign, negotiate or refuse the contract:
+
+@terms
+
+@policy
+"""
+
+[pipe.answer_supplier]
+type            = "PipeCondition"
+description     = "Answer the supplier the way the decision says"
+activity        = "Answering the supplier"
+hints           = { stage = "drafting" }
+inputs          = { verdict = "ContractVerdict" }
+output          = "AnswerText"
+expression      = "verdict.decision"
+outcomes        = { sign = "write_acceptance", negotiate = "write_counter_offer", refuse = "write_refusal" }
+default_outcome = "fail"
+
+[pipe.write_acceptance]
+type        = "PipeLLM"
+description = "Write the acceptance"
+activity    = "Writing the acceptance"
+hints       = { task = "writing", stage = "drafting" }
+inputs      = { verdict = "ContractVerdict" }
+output      = "AnswerText"
+prompt      = """
+Write to the supplier that we sign the contract:
+
+@verdict
+"""
+
+[pipe.write_counter_offer]
+type        = "PipeLLM"
+description = "Write the counter-offer"
+activity    = "Writing the counter-offer"
+hints       = { task = "writing", stage = "drafting" }
+inputs      = { verdict = "ContractVerdict" }
+output      = "AnswerText"
+prompt      = """
+Write to the supplier which terms must change before we sign:
+
+@verdict
+"""
+
+[pipe.write_refusal]
+type        = "PipeLLM"
+description = "Write the refusal"
+activity    = "Writing the refusal"
+hints       = { task = "writing", stage = "drafting" }
+inputs      = { verdict = "ContractVerdict" }
+output      = "AnswerText"
+prompt      = """
+Write to the supplier, politely, that we refuse the contract:
+
+@verdict
+"""
+
+[pipe.lay_out_answer]
+type        = "PipeDocGen"
+description = "Lay the answer out as a PDF"
+activity    = "Preparing the PDF"
+inputs      = { answer_text = "AnswerText" }
+output      = "SupplierAnswer"
+format      = "pdf"
+filename    = "answer-to-supplier"

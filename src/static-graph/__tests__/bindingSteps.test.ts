@@ -334,7 +334,9 @@ describe("building a dotted batch_over", () => {
   it("draws a binding followed by the batch over the bound list", () => {
     const { spec, diagnostics } = build(DOTTED);
     expect(diagnostics).toEqual([]);
-    const binding = nodeById(spec, "nursery.run_all/step_1");
+    // The two are one step of the author's: the batch takes its number, and the
+    // binding, which stands at no site, is named after it.
+    const binding = nodeById(spec, "nursery.run_all/step_1_batch_over");
     expect(binding).toMatchObject({
       kind: "binding",
       pipe_code: "catalog.pages",
@@ -342,13 +344,14 @@ describe("building a dotted batch_over", () => {
         outputs: [
           {
             name: "_bound_catalog_pages",
+            digest: "nursery.run_all/step_1:_bound_catalog_pages",
             concept: "CatalogPage",
             multiplicity: true,
           },
         ],
       },
     });
-    const batch = nodeById(spec, "nursery.run_all/step_2");
+    const batch = nodeById(spec, "nursery.run_all/step_1");
     expect(batch).toMatchObject({
       kind: "controller",
       pipe_type: "PipeBatch",
@@ -366,7 +369,7 @@ describe("building a dotted batch_over", () => {
 
   it("types the batch's item by the bound list's concept", () => {
     const { spec } = build(DOTTED);
-    const branch = nodeById(spec, "nursery.run_all/step_2/batch_branch");
+    const branch = nodeById(spec, "nursery.run_all/step_1/item");
     expect(branch.io.inputs[0]).toMatchObject({ name: "page", concept: "CatalogPage" });
   });
 });

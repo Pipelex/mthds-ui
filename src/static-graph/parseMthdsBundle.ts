@@ -7,6 +7,7 @@
 // being written. It never throws on content; even unparseable TOML becomes an
 // `error` diagnostic with an empty bundle.
 
+import { outcomeOrderReader } from "mthds/readings";
 import { parse as parseToml } from "smol-toml";
 
 import type { ConceptInfo, PipeBlueprintUnion } from "@graph/types";
@@ -303,7 +304,12 @@ export function parseMthdsBundle(tomlText: string): ParseMthdsBundleResult {
         path: "pipe",
       });
     } else {
-      const ctx = { domain, concepts: bundle.concepts, diagnostics };
+      const ctx = {
+        domain,
+        concepts: bundle.concepts,
+        diagnostics,
+        outcomeOrder: outcomeOrderReader(tomlText),
+      };
       for (const [code, entry] of Object.entries(pipeTable)) {
         if (!isPlainObject(entry)) {
           diagnostics.push({

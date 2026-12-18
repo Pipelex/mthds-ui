@@ -108,6 +108,7 @@ A failed node carries the MTHDS Protocol's problem document in its `error` (the 
 | `toolbarLabels`          | `GraphToolbarLabelOverrides`                      | English                | The toolbar's labels and tooltips, translated                  |
 | `imageFileName`          | `string`                                          | `"graph.png"`          | The name Download as image saves the picture under             |
 | `onImageDownloadError`   | `(error: unknown) => void`                        | —                      | Download as image failed, for the host to say so               |
+| `stepHover`              | `StepHover`                                       | —                      | Links the hovered step with `RunTimeline`'s (`useStepHover()`) |
 | `ref`                    | `Ref<GraphViewerHandle>`                          | —                      | Fit, fold all, show all and zoom from outside the toolbar      |
 
 The `simple` style draws the method as a flowchart in plain words: steps titled by their descriptions, only the method's inputs and final output as data, decisions with their outcomes, and loops as "for each". See [docs/graph-styles.md](docs/graph-styles.md).
@@ -430,6 +431,8 @@ import { RunTimeline } from "@pipelex/mthds-ui/timeline/react";
 ```
 
 `timelineStyle="simple"` draws the same run as a checklist of its steps in the method's own words, titled from the method's pipe registry the host passes as `pipeRegistry`, with each batch as one line of counts, for a reader who did not write the method; `styleMenu` lets the reader switch. See [docs/timeline-styles.md](./docs/timeline-styles.md).
+
+Beside the method's graph, hand both components the same `stepHover`, from `useStepHover()` in `@pipelex/mthds-ui/graph/react`, and a step the reader hovers in either is highlighted in both. See [docs/run-timeline.md](docs/run-timeline.md#hovering-a-step-in-the-timeline-and-in-the-graph).
 
 The entry imports its own stylesheet, and the timeline themes itself with the same tokens as `GraphViewer`. The snapshot's types and the projection the component draws are in the React-free `@pipelex/mthds-ui/timeline`. Props, the freshness rule, what each row and bar shows, and the stories: [docs/run-timeline.md](./docs/run-timeline.md).
 

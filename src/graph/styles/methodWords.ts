@@ -21,7 +21,7 @@ import type {
   StuffSpecInfo,
 } from "@graph/types";
 import type { NodePipeType } from "@graph/types";
-import { BINDING_STEP_TYPE, OUTCOME_TONE, isOutcomeTone } from "@graph/types";
+import { BINDING_STEP_TYPE, OUTCOME_TONE, declaredOutcomeKeys, isOutcomeTone } from "@graph/types";
 import { makePipeRef, parsePipeRef } from "@graph/pipeRefs";
 import {
   humanizeIdentifier,
@@ -272,7 +272,7 @@ export function takenOutcomeKey(
     if (Object.hasOwn(map, evaluated)) return map[evaluated] === selected ? evaluated : undefined;
     return condition.default_outcome === selected ? null : undefined;
   }
-  const key = Object.keys(map).find((each) => map[each] === selected);
+  const key = declaredOutcomeKeys(condition).find((each) => map[each] === selected);
   if (key !== undefined) return key;
   return condition.default_outcome === selected ? null : undefined;
 }
@@ -430,7 +430,7 @@ export function outcomeArrowLabel(
   const taken = new Set(outcomes);
   const off =
     condition?.type === "PipeCondition"
-      ? [...Object.keys(condition.outcome_map), ...(condition.default_outcome ? [null] : [])]
+      ? [...declaredOutcomeKeys(condition), ...(condition.default_outcome ? [null] : [])]
           .filter((key) => !taken.has(key))
           .map((key) => spoken(key, false))
       : [];
@@ -472,7 +472,9 @@ export function conditionBranches(condition: PipeConditionBlueprint): ConditionB
       : pipeRef;
   };
   const byTarget = new Map<string, OutcomeKey[]>();
-  const named: [OutcomeKey, string | null | undefined][] = Object.entries(condition.outcome_map);
+  const named: [OutcomeKey, string | null | undefined][] = declaredOutcomeKeys(condition).map(
+    (key) => [key, condition.outcome_map[key]],
+  );
   named.push([null, condition.default_outcome]);
   for (const [key, pipeRef] of named) {
     if (!pipeRef) continue;

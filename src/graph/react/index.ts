@@ -63,6 +63,10 @@ export { useSystemTheme, detectSystemTheme } from "./viewer/useSystemTheme";
 export type { AppNode, AppEdge, AppRFInstance } from "./rfTypes";
 export { toAppNodes, toAppEdges } from "./rfTypes";
 
+// One hovered step shared by the graph and the run timeline (`stepHover`).
+export { useStepHover } from "./stepHover";
+export type { StepHover } from "../stepHover";
+
 // Node types
 export { ControllerGroupNode, controllerNodeTypes } from "./nodes/controller/ControllerGroupNode";
 export { PipeCardNode } from "./nodes/pipe/PipeCardNode";

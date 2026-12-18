@@ -4,6 +4,7 @@ import { timestampMs, type ProgressSnapshot } from "@timeline/progressSnapshot";
 import { formatClockTime } from "@timeline/timelineTime";
 import type { TimelineStyleId } from "@timeline/styles/timelineStyles";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
+import type { ReadingsByPipe } from "@timeline/styles/methodReadings";
 import { RunTimeline } from "../RunTimeline";
 
 export interface SnapshotReplayProps {
@@ -21,6 +22,7 @@ export interface SnapshotReplayProps {
   timelineStyle?: TimelineStyleId;
   pipeRegistry?: TimelinePipeRegistry;
   graphSpec?: GraphSpec;
+  readingsByPipe?: ReadingsByPipe;
   entryPipeRef?: string;
 }
 
@@ -70,6 +72,7 @@ export function SnapshotReplay({
   timelineStyle,
   pipeRegistry,
   graphSpec,
+  readingsByPipe,
   entryPipeRef,
 }: SnapshotReplayProps) {
   const moments = React.useMemo(() => snapshots.map(momentOf), [snapshots]);
@@ -159,6 +162,7 @@ export function SnapshotReplay({
         timelineStyle={timelineStyle}
         pipeRegistry={pipeRegistry}
         graphSpec={graphSpec}
+        readingsByPipe={readingsByPipe}
         entryPipeRef={entryPipeRef}
       />
     </div>
