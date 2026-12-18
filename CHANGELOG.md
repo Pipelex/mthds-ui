@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`graphSpec` on `RunTimeline`, and the timeline's readings of the method**: given the method's graph spec, the timeline reads each step as the flowchart's simple style does (its stage, task, focus and stakes, each stated or guessed, whether it calls a model, whether it lies on the subject's thread, the file it produces) and joins each invocation to its step by invocation path, so one pipe used at two places reads as each place does and a batch reads with its own hints over its step's. Every line of `buildSimpleProgress` and every row of `buildTimelineRows` carries it as `reading` when given `readings`, built once per method by `methodReadingsOf`; the `simple` and `detailed` styles draw exactly what they drew before. `pipeRegistry` now defaults to the spec's `pipe_registry`. See [docs/run-timeline.md](docs/run-timeline.md#reading-the-method).
+
 ## [v0.77.0] - 2026-12-17
 
 ### Added

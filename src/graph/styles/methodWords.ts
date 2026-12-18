@@ -601,7 +601,7 @@ const RUN_VIEW_ROLE: Record<NodePipeType, "step" | "plumbing" | "plumbing-unless
  * Whether a pipe's own hints ask for the eye: `focus = "key"` or `stakes =
  * "high"`. Such a step is never hidden as plumbing, whatever its type, since
  * its line or its card is the only place the method's emphasis shows; the
- * graph's simple style keeps its card the same way (`isPlumbing`).
+ * graph's simple style keeps its card the same way (`isQuietSupportStep`).
  */
 export function asksForEmphasis(
   pipe: Pick<PipeBlueprintUnion, "hints"> | null | undefined,

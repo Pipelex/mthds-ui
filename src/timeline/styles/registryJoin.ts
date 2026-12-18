@@ -113,6 +113,23 @@ function numberedSpecs(
   return numbered;
 }
 
+/**
+ * The number the progress contract gives each entry of a sequence's
+ * `sequential_sub_pipes`, by index: counted from 1 over every step its author
+ * wrote, a binding step included, and `null` for the binding the runtime writes
+ * for a dotted `batch_over`, which takes none (`takesNumber`). A list that
+ * numbers every entry, as the static builder's node ids do, maps onto the
+ * contract's numbers through it.
+ */
+export function contractStepNumbers(sequence: PipeSequenceBlueprint): (number | null)[] {
+  let number = 0;
+  return sequence.sequential_sub_pipes.map((spec) => {
+    if (!takesNumber(spec)) return null;
+    number += 1;
+    return number;
+  });
+}
+
 function asNumberedStep(
   sequence: PipeSequenceBlueprint,
   entry: { number: number; spec: SequenceStepSpec },
