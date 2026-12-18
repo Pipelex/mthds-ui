@@ -14,6 +14,12 @@
  * the chapter it follows joins that chapter. The chapters are therefore one
  * arc, each stage at most once, which the view draws in the head.
  *
+ * A group's stage is read off the method's sites under its own. Readings given
+ * by pipe name no site, so there the steps inside a group are those the run has
+ * shown beneath it (`placedByRun`), and the arc holds only the stages of steps
+ * the run has shown or the registry lists: nothing tells the order of the
+ * others.
+ *
  * Without readings, or when the lines read as fewer than two stages, there are
  * no chapters and the style draws the simple style's lines as they are: one
  * chapter says nothing, as one band says nothing in the flowchart.
@@ -63,6 +69,7 @@ import {
   SIMPLE_LINE_STATE,
   buildSimpleProgress,
   lineStateOf,
+  type SimpleLineKind,
   type SimpleLineState,
   type SimpleProgress,
   type SimpleProgressLine,
@@ -206,17 +213,29 @@ function groupStage(site: string, readings: MethodReadings): PipeStage | null {
 /**
  * The stage a top-level line labels a chapter with: its step's own, or for a
  * group read as no stage, a sequence, a parallel or a decision routing on no
- * verdict, the stage of the steps inside it. Support labels none.
+ * verdict, the stage of the steps inside it, which a step has none of. Support
+ * labels none.
  */
-function lineStage(
-  line: SimpleProgressLine,
-  reading: StepReading | null,
-  readings: MethodReadings,
-): PipeStage | null {
-  if (!reading) return null;
-  const stage =
-    reading.stage.value ?? (reading.group ? groupStage(readingSite(line.key), readings) : null);
+function lineStage(line: SimpleProgressLine, readings: MethodReadings): PipeStage | null {
+  const stage = line.reading?.stage.value ?? groupStage(readingSite(line.key), readings);
   return stage === SUPPORT_STAGE ? null : stage;
+}
+
+/**
+ * Readings given by pipe, set at the sites of the invocations a run has shown,
+ * so that a group reads as the steps the run has shown inside it. Readings that
+ * name sites of their own, a graph spec's, stay as they are: they know the
+ * steps the run has not reached.
+ */
+function placedByRun(readings: MethodReadings, snapshot: ProgressSnapshot): MethodReadings {
+  if (Object.keys(readings.sites).length > 0) return readings;
+  const sites = snapshot.invocations.flatMap((invocation) => {
+    const reading = readingAt(readings, invocation);
+    const site = readingSite(invocation.path);
+    const { pipe_ref: pipeRef, pipe_type: pipeType } = invocation;
+    return reading ? [[site, { pipeRef, pipeType, step: site, reading }] as const] : [];
+  });
+  return { ...readings, sites: Object.fromEntries(sites) };
 }
 
 const ENDED_WELL: ReadonlySet<SimpleLineState> = new Set([
@@ -282,7 +301,7 @@ export function guidedChapters(
   status?: RunProgressStatus,
 ): GuidedChapter[] {
   if (!readings || lines.length === 0) return [];
-  const stages = lines.map((line) => lineStage(line, line.reading, readings));
+  const stages = lines.map((line) => lineStage(line, readings));
   const first = stages.find((stage) => stage !== null);
   if (!first) return [];
   let carried: PipeStage = first;
@@ -338,23 +357,34 @@ export function chapterTimeMs(chapter: GuidedChapter, nowMs: number | null): num
 
 // ─── What stays open ─────────────────────────────────────────────────────────
 
+/** The lines that stand for a group whose steps the checklist draws beneath it, a batch aside. */
+const GROUP_KINDS: ReadonlySet<SimpleLineKind> = new Set([
+  SIMPLE_LINE_KIND.GROUP,
+  SIMPLE_LINE_KIND.TOGETHER,
+  SIMPLE_LINE_KIND.DECISION,
+]);
+
 /**
  * Whether the method's focus keeps a line open: a finished group the flowchart
  * opens on a fresh graph because its focus states so, or because its interest
  * score reaches the threshold (`OPEN_THRESHOLD`), as one that reached a verdict
- * does. The flowchart also opens a small group of little interest inside an
- * open one, which costs a drawing nothing; a checklist folds it once done, so
- * that what stays open stands out. Any other line takes the simple style's
- * default. A batch does too: it is one line for all its items, closed while
- * they run, and ending says nothing more of them.
+ * does. Readings given by pipe say nothing of what a group holds, so there a
+ * group stays open when its own focus reads as key. The flowchart also opens a
+ * small group of little interest inside an open one, which costs a drawing
+ * nothing; a checklist folds it once done, so that what stays open stands out.
+ * Any other line takes the simple style's default. A batch does too: it is one
+ * line for all its items, closed while they run, and ending says nothing more
+ * of them.
  */
 export function staysOpen(
   line: Pick<SimpleProgressLine, "kind" | "state" | "reading">,
 ): boolean | null {
-  const group = line.reading?.group;
-  const finishedGroup =
-    line.state === SIMPLE_LINE_STATE.DONE && line.kind !== SIMPLE_LINE_KIND.FOR_EACH;
-  if (!group || !finishedGroup || !group.open.value) return null;
+  if (!line.reading || line.state !== SIMPLE_LINE_STATE.DONE || !GROUP_KINDS.has(line.kind)) {
+    return null;
+  }
+  const { group, focus } = line.reading;
+  if (!group) return focus.value === "key" ? true : null;
+  if (!group.open.value) return null;
   return group.open.source.from === "hint" || group.interest >= OPEN_THRESHOLD ? true : null;
 }
 
@@ -595,7 +625,11 @@ export function buildGuidedProgress(
   return {
     ...progress,
     lines,
-    chapters: guidedChapters(lines, options.readings, progress.status),
+    chapters: guidedChapters(
+      lines,
+      options.readings && placedByRun(options.readings, snapshot),
+      progress.status,
+    ),
     highStakes: highStakesOf(snapshot, options, progress.failure),
     about: {
       activity:

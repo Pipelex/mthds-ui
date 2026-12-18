@@ -7,7 +7,9 @@ import {
   REVIEW_NDA_REGISTRY,
   REVIEW_NDA_SPEC,
   SCREEN_CANDIDATE_SPEC,
+  VET_CONTRACT_READINGS_BY_PIPE,
   VET_CONTRACT_SPEC,
+  VET_CONTRACT_WORDS,
 } from "./methodRegistries";
 import {
   REVIEW_NDA_SNAPSHOTS,
@@ -452,5 +454,105 @@ export const InTheStyleMenu: Story = {
       "aria-pressed",
       "true",
     );
+  },
+};
+
+/**
+ * The same contract for someone who may run the method but not read it: the
+ * host has no graph spec, only each step's words and its readings by pipe.
+ */
+const CONTRACT_BY_PIPE = {
+  graphSpec: undefined,
+  pipeRegistry: VET_CONTRACT_WORDS,
+  readingsByPipe: VET_CONTRACT_READINGS_BY_PIPE,
+  entryPipeRef: undefined,
+} as const;
+
+/** Readings by pipe replayed: a stage joins the arc as the run reaches it, and nothing tells those to come. */
+export const ByPipeRecordedRun: Story = {
+  render: (args) => (
+    <SnapshotReplay
+      snapshots={VET_CONTRACT_SNAPSHOTS}
+      autoplay
+      initialSpeed={5}
+      theme={args.theme}
+      timelineStyle="guided"
+      {...CONTRACT_BY_PIPE}
+    />
+  ),
+};
+
+/**
+ * Readings by pipe while the terms are judged: the stages the run has shown,
+ * each step's icon, the flag and the headline of the high-stakes step, and no
+ * mark of what they cannot tell.
+ */
+export const ByPipeUnderWay: Story = {
+  args: { snapshot: VET_CONTRACT_JUDGING_SNAPSHOT, live: false, ...CONTRACT_BY_PIPE },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(headlineOf(canvasElement)).toMatch(
+        /^Working on it · High stakes: Judging the terms against your policy · /,
+      ),
+    );
+    expect(arcOf(canvasElement)).toEqual(["intake:done", "analysis:running"]);
+    const judging = within(lineAt(canvasElement, "step_2/step_2"));
+    await expect(judging.getByRole("img", { name: "high stakes" })).toBeInTheDocument();
+    await expect(judging.getByRole("img", { name: "decides" })).toBeInTheDocument();
+    // The run's own pipe type gives a step with no task its icon.
+    expect(
+      lineAt(canvasElement, "step_1").querySelector(".mthds-guided-progress-icon svg"),
+    ).not.toBeNull();
+    // Nothing of the steps to come, of the models, of the files or of the result.
+    expect(canvasElement.querySelector('li[data-key$="/step_3"]')).toBeNull();
+    expect(canvas.queryByRole("img", { name: "Calls an AI model" })).toBeNull();
+    expect(canvasElement.querySelector(".mthds-guided-progress-file")).toBeNull();
+    expect(canvasElement.querySelector(".mthds-guided-progress-result")).toBeNull();
+  },
+};
+
+/** Readings by pipe once the run is done: every stage it went through, in the light theme. */
+export const ByPipeDone: Story = {
+  args: {
+    snapshot: VET_CONTRACT_SNAPSHOTS[VET_CONTRACT_SNAPSHOTS.length - 1],
+    theme: "light",
+    ...CONTRACT_BY_PIPE,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in/));
+    expect(arcOf(canvasElement)).toEqual([
+      "intake:done",
+      "analysis:done",
+      "drafting:done",
+      "delivery:done",
+    ]);
+    expect(canvasElement.querySelectorAll(".mthds-guided-progress-times-part")).toHaveLength(4);
+    expect(canvas.queryByText("PDF ready")).toBeNull();
+  },
+};
+
+/** Readings by pipe in words this version does not know: the run is drawn as one with no readings. */
+export const ByPipeUnknownWords: Story = {
+  args: {
+    snapshot: VET_CONTRACT_SNAPSHOTS[VET_CONTRACT_SNAPSHOTS.length - 1],
+    ...CONTRACT_BY_PIPE,
+    readingsByPipe: {
+      "procurement.read_contract": {
+        stage: "enrichment",
+        task: "dubbing",
+        focus: "loud",
+        stakes: "low",
+      },
+      "procurement.assess_contract": null,
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in/));
+    expect(canvas.queryByRole("list", { name: ARC })).toBeNull();
+    expect(canvasElement.querySelector(".mthds-guided-progress-icon")).toBeNull();
+    await expect(canvas.getByText("Reading the contract")).toBeInTheDocument();
   },
 };

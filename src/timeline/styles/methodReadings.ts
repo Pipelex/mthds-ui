@@ -22,10 +22,14 @@
  * the readings name no site for the path does the join fall back to the pipe,
  * and then only to a pipe that reads alike at every site the method uses it.
  *
+ * A host that holds no graph spec, because the person it serves may run the
+ * method but not read it, hands the readings by pipe instead
+ * (`methodReadingsByPipe`): each pipe's four words, and nothing told by place.
+ *
  * The projections (`buildSimpleProgress`, `buildTimelineRows`) carry the
  * reading on each line and row and draw nothing from it: a style that draws
  * the meaning reads it there. `MethodReadings` is data, so another source of
- * readings can be handed to the projections in place of this one.
+ * readings can be handed to the projections in place of these two.
  */
 import type { ChoiceOptionWords, GraphSpec, StepCategory } from "@graph/types";
 import { isPluralMultiplicity, isStaticGraphSpec, PIPE_BATCH_TYPE } from "@graph/types";
@@ -39,21 +43,26 @@ import {
   batchReadsAsOneStep,
   buildMethodMeaning,
   containsIndexOf,
+  ownEntry,
   stepKeysOfSite,
   speakingStep,
   spellAsAuthor,
   type ContainsIndex,
   type MeaningSource,
   type MethodMeaning,
-  type Sourced,
 } from "@graph/styles/simple/meaning";
-import type {
-  FileFormat,
-  PipeFocus,
-  PipeStage,
-  PipeStakes,
-  PipeTask,
-  RoleWord,
+import {
+  PIPE_FOCUSES,
+  PIPE_STAGES,
+  PIPE_STAKES,
+  PIPE_TASKS,
+  inVocabulary,
+  type FileFormat,
+  type PipeFocus,
+  type PipeStage,
+  type PipeStakes,
+  type PipeTask,
+  type RoleWord,
 } from "@graph/styles/simple/vocabularies";
 
 export type {
@@ -65,11 +74,19 @@ export type {
   RoleWord,
 } from "@graph/styles/simple/vocabularies";
 
-/** Where a reading comes from: `hint` where the method states it, `guess` and the standard's rule id where a rule derives it (`stage.intake`). */
-export type ReadingSource = MeaningSource;
+/**
+ * Where a reading comes from: `hint` where the method states it, `guess` and
+ * the standard's rule id where a rule derives it (`stage.intake`), and `host`
+ * where the host gave the word by pipe (`ReadingsByPipe`), which does not say
+ * which of the two it was.
+ */
+export type ReadingSource = MeaningSource | { from: "host" };
 
 /** One answer of a reading, with where it comes from. */
-export type SourcedReading<T> = Sourced<T>;
+export interface SourcedReading<T> {
+  value: T;
+  source: ReadingSource;
+}
 
 /** What the flowchart makes of a group: how interesting it is, and whether it opens on a fresh graph. */
 export interface GroupReading {
@@ -93,15 +110,23 @@ export interface StepReading {
   focus: SourcedReading<PipeFocus>;
   /** `high` when the method says a mistake there costs much; never guessed. */
   stakes: SourcedReading<PipeStakes | null>;
-  /** What the flowchart calls its kind of step, from its pipe type: the icon it shows when no task is known. */
-  category: StepCategory;
-  /** Whether it calls an AI model, from its pipe type. */
-  callsModel: boolean;
-  /** Whether it lies on the subject's thread: it reads the subject input or a value derived from it. */
-  onThread: boolean;
-  /** The file it produces, by format, when it produces one. */
+  /**
+   * What the flowchart calls its kind of step, from its pipe type: the icon it
+   * shows when no task is known. `readingAt` reads it off the run's own pipe
+   * type where the readings were given by pipe; `null` for a type this version
+   * does not know.
+   */
+  category: StepCategory | null;
+  /** Whether it calls an AI model, from its pipe type; `null` where the readings were given by pipe, which do not say. */
+  callsModel: boolean | null;
+  /**
+   * Whether it lies on the subject's thread: it reads the subject input or a
+   * value derived from it. `null` where the readings were given by pipe.
+   */
+  onThread: boolean | null;
+  /** The file it produces, by format, when it produces one and the readings say so: those given by pipe do not. */
   fileOut: FileFormat | null;
-  /** On a group, what the flowchart makes of it; `null` on a step. */
+  /** On a group, what the flowchart makes of it; `null` on a step, and on a group whose readings were given by pipe. */
   group: GroupReading | null;
   /**
    * On a condition routing on a verdict, the verdict option each outcome is
@@ -241,7 +266,8 @@ function partlyUnread(reading: StepReading): boolean {
 }
 
 function sameSource(a: ReadingSource, b: ReadingSource): boolean {
-  return a.from === b.from && (a.from === "hint" || (b.from === "guess" && a.rule === b.rule));
+  if (a.from === "guess" && b.from === "guess") return a.rule === b.rule;
+  return a.from === b.from;
 }
 
 function sameAnswer<T>(a: SourcedReading<T>, b: SourcedReading<T>): boolean {
@@ -416,6 +442,102 @@ function outputOf(
   };
 }
 
+// ─── Readings by pipe ────────────────────────────────────────────────────────
+
+/**
+ * What one pipe reads as, as a host that holds no graph spec gives it: the four
+ * readings of a step, each the word the MTHDS standard gives it, or `null`
+ * where it gives none, or where the pipe runs at several places that read
+ * differently. The words are open strings: the host's source and this package
+ * ship apart, so a word this version does not know reads as none.
+ */
+export interface PipeReadingWords {
+  stage: string | null;
+  task: string | null;
+  focus: string | null;
+  stakes: string | null;
+}
+
+/** A method's readings by pipe, keyed by `pipe_ref`; `null` for a pipe whose readings could not be told. */
+export type ReadingsByPipe = Readonly<Record<string, PipeReadingWords | null>>;
+
+const UNREAD: ReadingSource = { from: "guess", rule: NO_READING };
+
+/** A word the host gave, or `otherwise` where it gave none this version knows. */
+function wordOf<T extends string, U>(
+  words: readonly T[],
+  word: unknown,
+  otherwise: U,
+): SourcedReading<T | U> {
+  return inVocabulary(words, word)
+    ? { value: word, source: { from: "host" } }
+    : { value: otherwise, source: UNREAD };
+}
+
+/**
+ * How a method reads, from its readings by pipe alone: each pipe's words, at no
+ * site, and none of what they cannot tell, left unknown rather than guessed:
+ * whether a step calls a model, the subject's thread, the file it produces, what
+ * a group holds, and the method's inputs and result. An unknown focus is the
+ * plain one, as for a step the spec's readings leave unread. A pipe none of
+ * whose words is known has no reading at all.
+ */
+export function methodReadingsByPipe(readingsByPipe: ReadingsByPipe): MethodReadings {
+  const pipes = Object.entries(readingsByPipe).flatMap(([pipeRef, words]) => {
+    const reading: StepReading = {
+      stage: wordOf(PIPE_STAGES, words?.stage, null),
+      task: wordOf(PIPE_TASKS, words?.task, null),
+      focus: wordOf(PIPE_FOCUSES, words?.focus, "standard"),
+      stakes: wordOf(PIPE_STAKES, words?.stakes, null),
+      category: null,
+      callsModel: null,
+      onThread: null,
+      fileOut: null,
+      group: null,
+      answers: {},
+    };
+    const known = [reading.stage, reading.task, reading.focus, reading.stakes].some(
+      ({ source }) => source.from === "host",
+    );
+    return known ? [[pipeRef, reading] as const] : [];
+  });
+  return { ...NO_METHOD_READINGS, pipes: Object.fromEntries(pipes) };
+}
+
+/** Whether readings say how any step of the method reads. */
+export function readsAnyStep(readings: MethodReadings | undefined): boolean {
+  if (!readings) return false;
+  return Object.keys(readings.sites).length > 0 || Object.keys(readings.pipes).length > 0;
+}
+
+/**
+ * The readings a timeline draws from, of the two ways a host can give them. The
+ * graph spec's win whole, since they say more and by place, and are never mixed
+ * with the others: the readings by pipe are read only where the spec gives no
+ * step a reading, because there is none, it carries no default readings or the
+ * meaning model cannot read it. What such a spec says of the method's result is
+ * kept beside them. `undefined` when neither says anything.
+ */
+export function timelineReadings(
+  graphSpec: GraphSpec | undefined,
+  readingsByPipe: ReadingsByPipe | undefined,
+): MethodReadings | undefined {
+  let bySpec: MethodReadings | undefined;
+  if (graphSpec) {
+    try {
+      bySpec = methodReadingsOf(graphSpec);
+    } catch {
+      // The timeline draws a run whatever the spec beside it.
+    }
+  }
+  if (readsAnyStep(bySpec) || !readingsByPipe) return bySpec;
+  const byPipe = methodReadingsByPipe(readingsByPipe);
+  if (!readsAnyStep(byPipe)) return bySpec;
+  return bySpec ? { ...bySpec, pipes: byPipe.pipes } : byPipe;
+}
+
+// ─── The join to an invocation ───────────────────────────────────────────────
+
 /** What `readingAt` joins: an invocation, or a step the run has not reached, by the path it will have. */
 export interface ReadingTarget {
   /** Its invocation path, or a line's key that writes a batch's items as `*`. */
@@ -440,7 +562,8 @@ function isBatchType(pipeType: string): boolean {
  * after its own synthetic batch pipe; else the reading of its pipe, when the
  * pipe reads alike wherever the method uses it; else `null`, never a guess
  * between two sites. A target whose pipe cannot be told reads at its site
- * alone.
+ * alone. A reading given by pipe does not say the kind of step, which the
+ * target's own pipe type does.
  */
 export function readingAt(
   readings: MethodReadings | undefined,
@@ -457,7 +580,8 @@ export function readingAt(
     return atSite.reading;
   }
   const pipeRef = target.pipe_ref;
-  return pipeRef !== null && Object.hasOwn(readings.pipes, pipeRef)
-    ? readings.pipes[pipeRef]
-    : null;
+  if (pipeRef === null || !Object.hasOwn(readings.pipes, pipeRef)) return null;
+  const ofPipe = readings.pipes[pipeRef];
+  if (ofPipe.category !== null) return ofPipe;
+  return { ...ofPipe, category: ownEntry(STEP_CATEGORY_BY_PIPE_TYPE, target.pipe_type) ?? null };
 }

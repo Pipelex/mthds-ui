@@ -27,9 +27,10 @@ import {
 } from "@timeline/styles/timelineStyles";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
 import {
-  methodReadingsOf,
   readingSite,
+  timelineReadings,
   type MethodReadings,
+  type ReadingsByPipe,
 } from "@timeline/styles/methodReadings";
 import {
   KEPT_VISIBLE_REASON,
@@ -112,7 +113,8 @@ export interface RunTimelineProps {
    * as a bar on a shared time axis; `simple`, the run as a checklist of its
    * steps in the method's own words, a batch as one line with its counts; or
    * `guided`, the simple style's steps laid out by the method's stages, with
-   * the method's arc in the head, which reads the method through `graphSpec`.
+   * the method's arc in the head, which reads the method through `graphSpec`
+   * or `readingsByPipe`.
    * Reactive, like `theme`: passing it drives the active style, and clearing it
    * back to `undefined` hands control to the default. The header's style menu,
    * when shown, changes it too. An id this version does not know is treated as
@@ -153,6 +155,18 @@ export interface RunTimelineProps {
    * read gives no readings, never an error.
    */
   graphSpec?: GraphSpec;
+  /**
+   * How the method reads, by pipe, for a host that holds no graph spec, as when
+   * the person it serves may run the method but not read it: for each
+   * `pipe_ref`, the step's `stage`, `task`, `focus` and `stakes`, each a word of
+   * the MTHDS standard or `null`, or `null` for a pipe whose readings could not
+   * be told. The guided style draws its chapters, its steps' icons and its
+   * high-stakes marks from them, and nothing they cannot tell. A word this
+   * version does not know reads as `null`. A `graphSpec` that gives any step a
+   * reading wins over them whole. Reactive by identity, like `graphSpec`. See
+   * docs/run-timeline.md, "Readings by pipe".
+   */
+  readingsByPipe?: ReadingsByPipe;
   /**
    * The `pipe_ref` of the pipe the run starts from. A snapshot taken before
    * anything started names no pipe, so with it and `pipeRegistry` the simple
@@ -653,6 +667,7 @@ export function RunTimeline({
   styleMenu,
   pipeRegistry: pipeRegistryProp,
   graphSpec,
+  readingsByPipe,
   entryPipeRef,
   wideBatchThreshold,
   batchPageSize,
@@ -663,7 +678,11 @@ export function RunTimeline({
   const held = useHeldSnapshot(snapshot);
   const streamKey = progressStreamKey(held);
   const pipeRegistry = pipeRegistryProp ?? graphSpec?.pipe_registry;
-  const readings = useMethodReadings(graphSpec);
+  // How the method reads, built once per graph spec or readings by pipe.
+  const readings = React.useMemo(
+    () => timelineReadings(graphSpec, readingsByPipe),
+    [graphSpec, readingsByPipe],
+  );
 
   // A fixed theme is handed to the hook as if injected, so it registers no
   // `prefers-color-scheme` listener whose answer would be thrown away.
@@ -813,21 +832,6 @@ export function RunTimeline({
       {views[activeStyle]()}
     </StepHoverContext.Provider>
   );
-}
-
-/**
- * How the method reads, built once per graph spec. A spec the meaning model
- * cannot read gives none: the timeline draws a run whatever the spec beside it.
- */
-function useMethodReadings(graphSpec: GraphSpec | undefined): MethodReadings | undefined {
-  return React.useMemo(() => {
-    if (!graphSpec) return undefined;
-    try {
-      return methodReadingsOf(graphSpec);
-    } catch {
-      return undefined;
-    }
-  }, [graphSpec]);
 }
 
 /** What `RunTimeline` hands the detailed style: the snapshot it holds, the reading clock, the reader's expansion and pages, which outlive a style switch, and its own props. */

@@ -25,7 +25,7 @@ import {
   type GuidedResult,
 } from "@timeline/styles/guidedProgress";
 import { PROGRESS_MODE } from "@timeline/progressSnapshot";
-import type { MethodReadings, StepReading } from "@timeline/styles/methodReadings";
+import { readsAnyStep, type StepReading } from "@timeline/styles/methodReadings";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
 import {
   ProgressFrame,
@@ -178,23 +178,19 @@ function StageTimes({
 
 // ─── A line's marks ──────────────────────────────────────────────────────────
 
-/** Whether the readings hold any step, so the lines keep a column for its icon. */
-function readsSteps(readings: MethodReadings | undefined): boolean {
-  if (!readings) return false;
-  return Object.keys(readings.sites).length > 0 || Object.keys(readings.pipes).length > 0;
-}
-
 /**
  * The icon a step's card opens with in the flowchart: its task's, else its
  * category's, which for a step that calls a model with no task known is the AI
- * sparkle itself.
+ * sparkle itself, left out where the readings do not say that it calls one.
  */
 function StepIcon({ reading }: { reading: StepReading | null }) {
   let icon: React.ReactNode = null;
   if (reading?.task.value) icon = <TaskIcon task={reading.task.value} size={ICON_PX.task} />;
   else if (reading?.category === "ai") {
-    icon = <AiSparkle size={ICON_PX.task} label="Calls an AI model" />;
-  } else if (reading) icon = <CategoryIcon category={reading.category} size={ICON_PX.task} />;
+    icon = reading.callsModel ? <AiSparkle size={ICON_PX.task} label="Calls an AI model" /> : null;
+  } else if (reading?.category) {
+    icon = <CategoryIcon category={reading.category} size={ICON_PX.task} />;
+  }
   return <span className="mthds-guided-progress-icon">{icon}</span>;
 }
 
@@ -220,7 +216,7 @@ function TitleMarks({
 }) {
   const reading = line.reading;
   if (!reading) return null;
-  const sparkle = reading.callsModel && reading.task.value !== null;
+  const sparkle = reading.callsModel === true && reading.task.value !== null;
   const stakes = reading.stakes.value === "high";
   const file = showsFile(line) ? reading.fileOut : null;
   if (!sparkle && !stakes && file === null) return null;
@@ -455,7 +451,8 @@ export function GuidedProgressView({
   );
   const idPrefix = React.useId();
   const chapters = progress.chapters;
-  const withIcons = readsSteps(readings);
+  // The lines keep a column for their steps' icons once any step has a reading.
+  const withIcons = readsAnyStep(readings);
   // A dry run mocks what its steps produce, so nothing it ends with is there to be had.
   const simulated = progress.mode === PROGRESS_MODE.DRY;
   // The same object while the method and the phrases are the same, so a line
