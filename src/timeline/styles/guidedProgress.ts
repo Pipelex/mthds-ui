@@ -52,9 +52,11 @@ import {
   SITE_ITEM_SEGMENT,
   readingAt,
   readingSite,
+  standsAt,
   type InputReading,
   type MethodReadings,
   type OutputReading,
+  type SiteReading,
   type StepReading,
 } from "./methodReadings";
 import {
@@ -76,6 +78,7 @@ import {
   type SimpleProgressOptions,
 } from "./simpleProgress";
 import {
+  INVOCATION_STATUS,
   RUN_PROGRESS_STATUS,
   isRunEnded,
   type ProgressSnapshot,
@@ -217,25 +220,42 @@ function groupStage(site: string, readings: MethodReadings): PipeStage | null {
  * labels none.
  */
 function lineStage(line: SimpleProgressLine, readings: MethodReadings): PipeStage | null {
-  const stage = line.reading?.stage.value ?? groupStage(readingSite(line.key), readings);
+  const site = readingSite(line.key);
+  // Where the run runs another pipe than the one the readings place there, as
+  // when they are of another version, the steps under that pipe's site say
+  // nothing of it.
+  const placed = ownEntry(readings.sites, site);
+  const isAnotherPipe = placed && line.invocation && !standsAt(placed, line.invocation);
+  const stage = line.reading?.stage.value ?? (isAnotherPipe ? null : groupStage(site, readings));
   return stage === SUPPORT_STAGE ? null : stage;
 }
 
 /**
- * Readings given by pipe, set at the sites of the invocations a run has shown,
- * so that a group reads as the steps the run has shown inside it. Readings that
- * name sites of their own, a graph spec's, stay as they are: they know the
- * steps the run has not reached.
+ * Readings given by pipe, set at the sites of the invocations a run has
+ * started, so that a group reads as the steps the run has shown inside it: an
+ * item of a batch still waiting for its turn says nothing yet. A batch read as
+ * a stage of its own counts once, as that stage, and not again for what its
+ * branch reads as. Readings that name sites of their own, a graph spec's, stay
+ * as they are: they know the steps the run has not reached.
  */
 function placedByRun(readings: MethodReadings, snapshot: ProgressSnapshot): MethodReadings {
   if (Object.keys(readings.sites).length > 0) return readings;
-  const sites = snapshot.invocations.flatMap((invocation) => {
+  const sites: Record<string, SiteReading> = {};
+  // The snapshot lists a batch before its items.
+  for (const invocation of snapshot.invocations) {
     const reading = readingAt(readings, invocation);
+    if (!reading || invocation.status === INVOCATION_STATUS.SCHEDULED) continue;
     const site = readingSite(invocation.path);
-    const { pipe_ref: pipeRef, pipe_type: pipeType } = invocation;
-    return reading ? [[site, { pipeRef, pipeType, step: site, reading }] as const] : [];
-  });
-  return { ...readings, sites: Object.fromEntries(sites) };
+    const batch = site.endsWith("/item") ? site.slice(0, -"/item".length) : null;
+    const batchReading = batch === null ? undefined : ownEntry(sites, batch);
+    sites[site] = {
+      pipeRef: invocation.pipe_ref,
+      pipeType: invocation.pipe_type,
+      step: batchReading && batchReading.reading.stage.value !== null ? batchReading.step : site,
+      reading,
+    };
+  }
+  return { ...readings, sites };
 }
 
 const ENDED_WELL: ReadonlySet<SimpleLineState> = new Set([
@@ -383,7 +403,7 @@ export function staysOpen(
     return null;
   }
   const { group, focus } = line.reading;
-  if (!group) return focus.value === "key" ? true : null;
+  if (!group) return focus.value === "key" && focus.source.from === "host" ? true : null;
   if (!group.open.value) return null;
   return group.open.source.from === "hint" || group.interest >= OPEN_THRESHOLD ? true : null;
 }

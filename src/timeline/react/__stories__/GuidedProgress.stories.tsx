@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import { RunTimeline } from "../RunTimeline";
+import { RunTimeline, type RunTimelineProps } from "../RunTimeline";
 import { SnapshotReplay } from "./SnapshotReplay";
 import {
   REVIEW_NDA_REGISTRY,
@@ -509,6 +509,46 @@ export const ByPipeUnderWay: Story = {
     expect(canvas.queryByRole("img", { name: "Calls an AI model" })).toBeNull();
     expect(canvasElement.querySelector(".mthds-guided-progress-file")).toBeNull();
     expect(canvasElement.querySelector(".mthds-guided-progress-result")).toBeNull();
+  },
+};
+
+/** A run whose steps read as one stage, so as no chapter, until the rest of the readings are shown. */
+function ChaptersAppearing({ theme }: Pick<RunTimelineProps, "theme">) {
+  const [shown, setShown] = React.useState(false);
+  const readings = VET_CONTRACT_READINGS_BY_PIPE;
+  return (
+    <>
+      <RunTimeline
+        snapshot={VET_CONTRACT_JUDGING_SNAPSHOT}
+        live={false}
+        theme={theme}
+        timelineStyle="guided"
+        {...CONTRACT_BY_PIPE}
+        readingsByPipe={
+          shown ? readings : { "procurement.read_contract": readings["procurement.read_contract"] }
+        }
+      />
+      <span data-testid="show" onMouseEnter={() => setShown(true)}>
+        Show the other stages
+      </span>
+    </>
+  );
+}
+
+/** A reader's focus stays on a line's toggle when the first chapters move the line. */
+export const ByPipeKeepsFocus: Story = {
+  render: (args) => <ChaptersAppearing theme={args.theme} />,
+  play: async ({ canvasElement }) => {
+    const toggleOf = () =>
+      lineAt(canvasElement, "step_2").querySelector<HTMLElement>("button[aria-expanded]");
+    await waitFor(() => expect(toggleOf()).not.toBeNull());
+    expect(within(canvasElement).queryByRole("list", { name: ARC })).toBeNull();
+    const before = toggleOf();
+    before?.focus();
+    await userEvent.hover(within(canvasElement).getByTestId("show"));
+    await waitFor(() => expect(arcOf(canvasElement)).toHaveLength(2));
+    expect(before?.isConnected).toBe(false);
+    expect(document.activeElement).toBe(toggleOf());
   },
 };
 

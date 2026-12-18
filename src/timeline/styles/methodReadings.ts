@@ -557,10 +557,23 @@ function isBatchType(pipeType: string): boolean {
 }
 
 /**
+ * Whether a target runs the pipe the readings place at a site: the same pipe,
+ * or two batches, which a run names after its own synthetic batch pipe.
+ */
+export function standsAt(
+  site: SiteReading,
+  target: Pick<ReadingTarget, "pipe_ref" | "pipe_type">,
+): boolean {
+  return (
+    site.pipeRef === target.pipe_ref ||
+    (isBatchType(site.pipeType) && isBatchType(target.pipe_type))
+  );
+}
+
+/**
  * The reading of an invocation, joined by its path: the reading at its site,
- * when the method runs the same pipe there, or two batches, which a run names
- * after its own synthetic batch pipe; else the reading of its pipe, when the
- * pipe reads alike wherever the method uses it; else `null`, never a guess
+ * when the method runs the same pipe there (`standsAt`); else the reading of its
+ * pipe, when the pipe reads alike wherever the method uses it; else `null`, never a guess
  * between two sites. A target whose pipe cannot be told reads at its site
  * alone. A reading given by pipe does not say the kind of step, which the
  * target's own pipe type does.
@@ -572,13 +585,7 @@ export function readingAt(
   if (!readings) return null;
   const site = readingSite(target.path);
   const atSite = Object.hasOwn(readings.sites, site) ? readings.sites[site] : undefined;
-  if (
-    atSite &&
-    (atSite.pipeRef === target.pipe_ref ||
-      (isBatchType(atSite.pipeType) && isBatchType(target.pipe_type)))
-  ) {
-    return atSite.reading;
-  }
+  if (atSite && standsAt(atSite, target)) return atSite.reading;
   const pipeRef = target.pipe_ref;
   if (pipeRef === null || !Object.hasOwn(readings.pipes, pipeRef)) return null;
   const ofPipe = readings.pipes[pipeRef];

@@ -13,6 +13,7 @@ import {
   VET_CONTRACT_RUN,
   VET_CONTRACT_SNAPSHOTS,
 } from "@timeline/react/__stories__/recordedRuns";
+import type { InvocationStatus } from "@timeline/progressSnapshot";
 import { snapshotAt, type RecordedRun } from "@timeline/react/__stories__/runRecorder";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
 import reviewNdaBundle from "@timeline/react/__stories__/methods/review_nda.mthds?raw";
@@ -201,6 +202,31 @@ describe("buildGuidedProgress", () => {
   });
 });
 
+describe("buildGuidedProgress on a graph spec of another version", () => {
+  it("gives a step no stage of the steps the spec puts inside the pipe it replaced", () => {
+    const snapshot = last(VET_CONTRACT_SNAPSHOTS);
+    const step2 = `${CONTRACT_ROOT}/step_2`;
+    // The run's second step is one step, where the spec has a group of them.
+    const invocations = snapshot.invocations
+      .filter(({ path }) => !path.startsWith(`${step2}/`))
+      .map((invocation) =>
+        invocation.path === step2
+          ? {
+              ...invocation,
+              pipe_code: "weigh",
+              pipe_ref: "procurement.weigh",
+              pipe_type: "PipeLLM",
+            }
+          : invocation,
+      );
+    const { chapters } = buildGuidedProgress(
+      { ...snapshot, invocations },
+      { ...methodOf(vetContractBundle), entryPipeRef: CONTRACT_ROOT },
+    );
+    expect(outlineOf(chapters)[0]).toBe("intake: done [step_1, step_2]");
+  });
+});
+
 describe("buildGuidedProgress on readings by pipe", () => {
   const CONTRACT = {
     pipeRegistry: VET_CONTRACT_WORDS,
@@ -258,6 +284,70 @@ describe("buildGuidedProgress on readings by pipe", () => {
     expect(buildGuidedProgress(VET_CONTRACT_FAILED_SNAPSHOT, CONTRACT).highStakes.failedAt).toEqual(
       judging,
     );
+  });
+
+  it("reads a group as the steps the run has started inside it, a batch read as a stage once", () => {
+    const ran = (
+      path: string,
+      code: string,
+      type: string,
+      status: InvocationStatus = "succeeded",
+    ) => ({
+      path: path ? `desk.main/${path}` : "desk.main",
+      pipe_code: code,
+      pipe_ref: `desk.${code}`,
+      pipe_type: type,
+      status,
+      started_at: status === "scheduled" ? null : "2026-12-18T09:00:00.000Z",
+      ended_at: status === "succeeded" ? "2026-12-18T09:00:01.000Z" : null,
+    });
+    const words = (stage: string | null) => ({ stage, task: null, focus: null, stakes: "high" });
+    const chaptersOf = (invocations: ReturnType<typeof ran>[], batchStage: string | null) =>
+      outlineOf(
+        buildGuidedProgress(
+          { ...last(VET_CONTRACT_SNAPSHOTS), status: "running", invocations },
+          {
+            readings: methodReadingsByPipe({
+              "desk.read": words("intake"),
+              "desk.compare": words("analysis"),
+              "desk.write_each": words(batchStage),
+              "desk.write": words("drafting"),
+            }),
+          },
+        ).chapters,
+      );
+    const start = [
+      ran("", "main", "PipeSequence", "running"),
+      ran("step_1", "read", "PipeExtract"),
+    ];
+    // One step of analysis and one of drafting tie, so the earlier stage wins.
+    const group = [
+      ...start,
+      ran("step_2", "work", "PipeSequence", "running"),
+      ran("step_2/step_1", "compare", "PipeLLM"),
+      ran("step_2/step_2", "write_each", "PipeBatch", "running"),
+      ran("step_2/step_2/item_1", "write", "PipeLLM", "running"),
+    ];
+    const asAnalysis = ["intake: done [step_1]", "analysis: running [step_2]"];
+    expect(chaptersOf(group, "drafting")).toEqual(asAnalysis);
+    expect(chaptersOf(group, null)).toEqual(asAnalysis);
+    // A batch takes its items' stage once one of them has started, and not before.
+    const batch = (status: InvocationStatus) => [
+      ...start,
+      ran("step_2", "compare", "PipeLLM"),
+      ran("step_3", "write_each", "PipeBatch", "running"),
+      ran("step_3/item_1", "write", "PipeLLM", status),
+      ran("step_3/item_2", "write", "PipeLLM", "scheduled"),
+    ];
+    expect(chaptersOf(batch("scheduled"), null)).toEqual([
+      "intake: done [step_1]",
+      "analysis: running [step_2, step_3]",
+    ]);
+    expect(chaptersOf(batch("running"), null)).toEqual([
+      "intake: done [step_1]",
+      "analysis: done [step_2]",
+      "drafting: running [step_3]",
+    ]);
   });
 
   it("says nothing a reading by pipe cannot know", () => {
@@ -730,6 +820,16 @@ describe("what stays open", () => {
     expect(ask(SIMPLE_LINE_KIND.GROUP, plain)).toBeNull();
     expect(ask(SIMPLE_LINE_KIND.STEP, key)).toBeNull();
     expect(ask(SIMPLE_LINE_KIND.FOR_EACH, key)).toBeNull();
+  });
+
+  it("folds a finished entry group of a graph spec, whose interest the flowchart does not score", () => {
+    // The flowchart scores no interest for the method's own entry.
+    const reading = {
+      ...readingOf(null),
+      focus: { value: "key", source: { from: "hint" } },
+    } as StepReading;
+    const state = SIMPLE_LINE_STATE.DONE;
+    expect(staysOpen({ kind: SIMPLE_LINE_KIND.TOGETHER, state, reading })).toBeNull();
   });
 
   it("keeps the line of a support step a person waits on", () => {
