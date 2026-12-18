@@ -140,7 +140,9 @@ src/
     parseMthdsBundle.ts           #   .mthds TOML text → ParsedBundle (lenient, never throws)
     mergeBundles.ts               #   ParsedBundle[] → MergedMethodSet (per-domain namespaces)
     sourceOrder.ts                #   Which file of a multi-file method leads the merge (shared with hosts)
+    embedElement.ts               #   What every embed of the standalone page shares: naming its element, its HTML-safe JSON
     mthdsSourcesEmbed.ts          #   The mthds-sources embed: its contract check and the serializer hosts write it with
+    pipeIoArtifactsEmbed.ts       #   The mthds-pipe-io-artifacts embed, from which a standalone page shows a run's values
     meaningFacts.ts               #   The meaning facts a concept carries (hints, unit, fields), resolved through refines
     buildStaticGraphSpec.ts       #   The static walk: MergedMethodSet → GraphSpec (meta.mode "static")
 docs/

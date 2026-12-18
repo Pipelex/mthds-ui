@@ -1,4 +1,4 @@
-import { embedSelector } from "@static-graph/mthdsSourcesEmbed";
+import { embedSelector } from "@static-graph/embedElement";
 
 /**
  * Parse the text content of an embedded `<script type="application/json">`

@@ -55,3 +55,27 @@ export function buildPipeCardPayload(
   if (isFailingPipeNode(node)) payload.failingPipe = true;
   return payload;
 }
+
+/** One chip of a static card's row of annotations: what it says, and which kind its style goes by. */
+export interface StaticCardChip {
+  key: "outcome" | "batch";
+  text: string;
+}
+
+/**
+ * The chips a static graph's card shows above its description: the condition's
+ * outcome the step stands for, and how many items a batch step runs on. Empty
+ * on any other graph, so the card adds no row. The layout sizes the card by the
+ * same list (`elkGraphBuilder`), so the two agree.
+ */
+export function staticCardChips(
+  card: Pick<PipeCardPayload, "graphMode" | "tags">,
+): StaticCardChip[] {
+  if (card.graphMode !== "static") return [];
+  const chips: StaticCardChip[] = [];
+  if (card.tags?.outcome) chips.push({ key: "outcome", text: `outcome: ${card.tags.outcome}` });
+  if (card.tags?.batch_multiplicity) {
+    chips.push({ key: "batch", text: card.tags.batch_multiplicity });
+  }
+  return chips;
+}

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import type { NodePipeType, PipeCardData, PipeControllerType, PipeStatus } from "./pipeCardTypes";
 import { BINDING_STEP_TYPE, showsRunStatus } from "@graph/types";
+import { staticCardChips } from "@graph/pipeCardPayload";
 import { NodeValidationBadge, validationRingClass } from "../NodeValidationBadge";
 import { PIPE_STATUS_COLOR } from "@graph/react/statusColors";
 
@@ -78,8 +79,7 @@ export function PipeCardBase({ data, children, badgeIcon, variant }: PipeCardBas
   // A dry run's statuses are made up as much as a static graph's are absent, so
   // neither shows one, unless a host's `statusMap` gave the card a run's.
   const showsStatus = showsRunStatus(data);
-  const outcome = isStatic ? data.tags?.outcome : undefined;
-  const batchMultiplicity = isStatic ? data.tags?.batch_multiplicity : undefined;
+  const staticChips = staticCardChips(data);
   const [inputsExpanded, setInputsExpanded] = useState(false);
 
   const hasMany = data.inputs.length > MAX_VISIBLE_INPUTS;
@@ -159,18 +159,16 @@ export function PipeCardBase({ data, children, badgeIcon, variant }: PipeCardBas
         )}
       </div>
 
-      {(outcome || batchMultiplicity) && (
+      {staticChips.length > 0 && (
         <div className="pipe-card-annotations">
-          {outcome && (
-            <span className="pipe-card-annotation pipe-card-annotation--outcome">
-              outcome: {outcome}
+          {staticChips.map((chip) => (
+            <span
+              key={chip.key}
+              className={`pipe-card-annotation pipe-card-annotation--${chip.key}`}
+            >
+              {chip.text}
             </span>
-          )}
-          {batchMultiplicity && (
-            <span className="pipe-card-annotation pipe-card-annotation--batch">
-              {batchMultiplicity}
-            </span>
-          )}
+          ))}
         </div>
       )}
 

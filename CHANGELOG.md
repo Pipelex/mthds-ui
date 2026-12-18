@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.81.0] - 2026-12-18
+
+### Added
+
+- **`mthds-pipe-io-artifacts` on a standalone page**: a page that embeds a run's `pipe_io_contracts`, `output_form` and `input_form` beside its `pipelex-graphspec` shows the recorded value when a reader opens a data node, in both styles, where it showed the concept and its structure alone. A host writes the element with `serializePipeIoArtifactsEmbed` and `PIPE_IO_ARTIFACTS_EMBED_ID` (`./static-graph`); a page without it is drawn as before. See [docs/static-graph.md](docs/static-graph.md#showing-a-runs-values).
+
+### Fixed
+
+- **The standalone page draws values in its own theme**: `dist/standalone/graph-viewer.css` carries the form kernel's tokens and the page sets its `dark` class, so a value is readable in the dark theme, and the controls around it keep their padding.
+- **The detailed style's cards have room for all they say**: laid out left to right, a card whose description wraps to one more line than expected, a static graph's card with an outcome or a batch chip, and a card with more inputs than it lists were too low, and cut the description. A card is now as tall as what it lists, where it stopped at 320px.
+- **The run timeline's style buttons are 44px on every touch screen**: on a tablet, or a phone held sideways, they had the mouse's 30 by 28px.
+- **No Data tab for a value the graph does not hold**: the detailed style's panel shows the structure alone for a graph recorded without its values, or a static one, where it opened a tab saying "Not provided" of every field.
+
 ## [v0.80.0] - 2026-12-18
 
 ### Added

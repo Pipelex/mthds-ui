@@ -201,20 +201,24 @@ function StuffNodeDetail({
   // Both artifacts or neither. The contract names the payload's shape and the
   // descriptor says what the result IS, so a panel given one of the two would be
   // guessing the other — which is the whole failure `output_form` exists to end.
-  const descriptors = resultDescriptors(artifacts);
-  const renderData = descriptors
-    ? () => (
-        <ResultView
-          artifacts={artifacts}
-          graphspec={graphspec}
-          stuff={stuffData}
-          producerPipeRef={producerPipeRef}
-          consumer={consumer}
-          theme={theme}
-          valueOptions={valueOptions}
-        />
-      )
-    : undefined;
+  //
+  // And a value: a graph recorded without its values has none to lay out, and a
+  // data tab would say "Not provided" of a value the run did produce.
+  const hasValue = stuffData.data !== undefined && stuffData.data !== null;
+  const renderData =
+    hasValue && resultDescriptors(artifacts)
+      ? () => (
+          <ResultView
+            artifacts={artifacts}
+            graphspec={graphspec}
+            stuff={stuffData}
+            producerPipeRef={producerPipeRef}
+            consumer={consumer}
+            theme={theme}
+            valueOptions={valueOptions}
+          />
+        )
+      : undefined;
 
   if (conceptInfo) {
     return (

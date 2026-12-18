@@ -88,11 +88,37 @@ The embed contract:
 - **The files may come in any order.** The bundle applies `orderMthdsSources` itself (see [Which file leads](#which-file-leads)), so an embedder never implements the rule; listing the rest in name order keeps the merge deterministic.
 - **`pipelex-config` is optional** and takes the same keys as on a GraphSpec page: `direction`, `foldMode`, `showControllers`, `theme`, `toolbarPosition` and the rest of `GraphConfig`, plus `styleMenu`, which offers the toolbar's style menu as `GraphViewer`'s `styleMenu` prop does (see [graph-styles.md](graph-styles.md#choosing-a-style)): `true` offers every style, a list such as `["simple", "detailed"]` offers those, in that order, and `false`, or leaving it out, offers none. A page that sets `graphStyle` to `"simple"` sets `styleMenu` too when its reader may want the detailed style. A `direction`, `foldMode`, `theme`, `toolbarPosition` or `styleMenu` the viewer does not recognise, a list naming a style it does not know included, shows the error screen rather than a graph drawn some other way.
 - **Beside a GraphSpec, the files give it its readings.** A page that embeds a `pipelex-graphspec`, such as a run's graph, draws that graph; when it embeds the method's files too, the bundle reads the method's default readings off them onto the spec (`withDefaultReadings`), so the simple style says what each step is for. The files must be the version of the method the graph was built from. They change nothing else: no graph is built from them, their readings take the place of any the spec carried, and the only notes shown are the errors that kept a file from being read, such as invalid TOML. An element that is empty or holds only whitespace counts as absent.
+- **The graph's recorded values need their own embed**, `mthds-pipe-io-artifacts`: see [Showing a run's values](#showing-a-runs-values).
 - **The page needs `#root` inside `#app-container`**: the viewer mounts on `#root`, and `graph-viewer.css` sizes `#app-container` to the window. The bundle mounts once, when the document has loaded, and reads every embed before it draws anything, so the first drawing already has the configured direction, controllers and folds; the viewer takes those three only once, when it first draws.
 
 A TypeScript host writes the element's text with `serializeMthdsSourcesEmbed(files)` from `@pipelex/mthds-ui/static-graph`, which checks the list against this contract, keeps only `name` and `content`, and applies the escape; `MTHDS_SOURCES_EMBED_ID` is the element's id. `JSON.stringify` has no HTML-safe mode, so a host in another language writes the escape itself, as `json.dumps(sources).replace("<", "\\u003c")` in Python, or lets Jinja's `tojson` filter do it, which escapes `<` among a few other characters.
 
 The builder's diagnostics reach the viewer through `staticDiagnosticsToValidationIssues`, under the toolbar widget's `unvalidated` state (see `docs/validation-widget.md`): the toolbar shows an information mark with the count, its dropdown lists every note, and a note the builder pinned to a pipe rings that pipe's nodes. The state exists because nothing validated the method. The notes are what reading the source turned up, and a note the builder could not pin to any node, such as a file that is not valid TOML, would otherwise leave an empty canvas and no explanation. A method the builder read without a note shows no widget at all. A malformed embed (JSON that does not parse, anything other than a non-empty array, an entry without a `name` or `content` string, a repeated name) shows the error screen, naming the entry at fault.
+
+### Showing a run's values
+
+A run's GraphSpec records each value the run produced, and a page showing it only says what a value is and how it is laid out when it also embeds the artifacts that describe the data of the graph's pipes. With them, a click on a data node of the detailed style, and on a value in the simple style's panel, shows the recorded value; without them it shows the concept and its structure alone (see [stuff-result-panel.md](stuff-result-panel.md#in-a-standalone-page)). The page embeds them beside its `pipelex-graphspec`:
+
+```html
+<script type="application/json" id="mthds-pipe-io-artifacts">
+  {
+    "pipe_io_contracts": { "invoice_review.read_invoice": { "inputs": {}, "output": {} } },
+    "output_form": { "invoice_review.read_invoice": { "field": {} } },
+    "input_form": { "invoice_review.read_invoice": { "fields": [] } }
+  }
+</script>
+```
+
+- **The element** is `<script type="application/json" id="mthds-pipe-io-artifacts">`, with no `pipelex-` prefix because the artifacts are the standard's own.
+- **Its content** is one JSON object holding the three artifacts under the names a run's results and a validate report give them, each keyed by `pipe_ref` (`domain.pipe_code`) and each entry exactly as the MTHDS protocol serializes it; the entries above are shortened. `pipe_io_contracts` and `output_form` are required. `input_form` may be left out or `null`, and the method's own inputs then show their raw value rather than a laid out one. Any other key is ignored. It is what pipelex's `PipeIOArtifacts` serializes to, `pipe_output.pipe_io_artifacts.model_dump(mode="json")`.
+- **They come from the run whose graph the page embeds**, since the viewer looks each pipe up by the graph's own `pipe_ref`s. A value whose pipe they do not describe is shown as raw JSON, with a line saying so.
+- **Every `<` is written as `\u003c`**, for the reason given above, which holds all the more for text a run was given.
+- **An absent element changes nothing**, and so does one that is empty, holds only whitespace or holds JSON `null`, how a run without artifacts is spelled on the wire.
+- **A malformed element never costs the page its graph**, unlike a malformed `mthds-sources`: the artifacts describe the values and not the graph, so the graph is drawn as if the element were absent, and the toolbar's validation widget holds a warning naming the element and the place at fault.
+
+A TypeScript host writes the element's text with `serializePipeIoArtifactsEmbed(results)` from `@pipelex/mthds-ui/static-graph`, which takes the three artifacts (`PipeIoArtifacts`) out of a run's results or a validate report, checks them against this contract and applies the escape; `PIPE_IO_ARTIFACTS_EMBED_ID` is the element's id.
+
+### Loading the bundle
 
 Pin an exact version in both URLs, and add `integrity` and `crossorigin="anonymous"` attributes as pipelex's generated graph pages do, so the page keeps drawing the same way and the browser refuses a file that changed. Carrying the builder adds about 40 KB to a viewer bundle of about 800 KB.
 

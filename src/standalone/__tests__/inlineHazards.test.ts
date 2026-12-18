@@ -7,6 +7,7 @@
 import { describe, it, expect } from "vitest";
 import { findInlineScriptHazard, findInlineStyleHazard } from "../../../scripts/inlineHazards.mjs";
 import { parseMthdsSourcesEmbed } from "@static-graph/mthdsSourcesEmbed";
+import { parsePipeIoArtifactsEmbed } from "@static-graph/pipeIoArtifactsEmbed";
 import { loadStandaloneEmbeds } from "../loadEmbeds";
 import { parseJsonScriptText } from "../readJsonScript";
 
@@ -124,8 +125,15 @@ describe("the standalone loader's own errors", () => {
     ["malformed JSON in an embed", () => parseJsonScriptText("{not json", "pipelex-config")],
     [
       "both graph embeds on one page",
-      () => loadStandaloneEmbeds({ config: null, graphspec: "{}", mthdsSources: "[]" }),
+      () =>
+        loadStandaloneEmbeds({
+          config: null,
+          graphspec: "{}",
+          mthdsSources: "[]",
+          pipeIoArtifacts: null,
+        }),
     ],
+    ["artifacts that are not an object", () => parsePipeIoArtifactsEmbed([])],
   ])("leave the bundle inlinable on %s", (_label, fn) => {
     const message = thrownMessage(fn);
     expect(message).toMatch(/script#/);

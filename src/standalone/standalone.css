@@ -1,10 +1,8 @@
 /* ─── Standalone GraphViewer chrome (toolbar, theme, layout) ─────────── */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* No `*` reset here: the form kernel's sheet, which the bundle carries, resets
+   margins and padding in its base layer. An unlayered one would beat the
+   kernel's utilities, which are layered, and strip its controls' padding. */
 
 html,
 body {

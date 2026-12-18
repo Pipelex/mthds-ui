@@ -607,7 +607,7 @@
 }
 
 /* ─── The header's style switch ─────────────────────────────────────────── */
-/* Two icon buttons side by side in a sunken pill, the pressed one raised    */
+/* Icon buttons side by side in a sunken pill, the pressed one raised        */
 /* onto the panel, as a segmented control.                                   */
 
 .mthds-run-timeline-header-end {
@@ -658,8 +658,10 @@
   outline-offset: 1px;
 }
 
-/* On a phone each button is a 44×44 target, as the graph toolbar's are. */
-@media (max-width: 639.98px) {
+/* On a phone, and on a touch screen of any width, such as a tablet or a phone held
+   sideways, each button is a 44×44 target. They grow for real rather than through an
+   invisible area, since they stand side by side. */
+@media (max-width: 639.98px), (pointer: coarse) {
   .mthds-run-timeline-style-btn {
     width: 44px;
     height: 44px;

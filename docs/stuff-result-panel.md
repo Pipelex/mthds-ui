@@ -37,6 +37,12 @@ The division of labour is unchanged: **the graph owns the selection and the look
 
 A consumer that passes no artifacts gets the concept's structure table and **no data tab**. That is the deliberate floor, not a degraded mode — a static graph, or a spec restored without its validate report, genuinely has nothing to render a value from. A tab that opens onto an empty pane reads as data that failed to load.
 
+The same holds for a graph recorded without its values, whatever artifacts come with it: a value the graph does not hold opens no data tab, since laying it out would say "Not provided" of a value the run did produce.
+
+## In a standalone page
+
+The standalone page passes the viewer what it embeds: the GraphSpec, and the artifacts of its `mthds-pipe-io-artifacts` element (see [static-graph.md](static-graph.md#showing-a-runs-values)). A page that embeds no artifacts gets the floor above. The page is also a host, so it supplies what a host does: the bundle's stylesheet carries the kernel's sheet and its tokens (`theme.css`), and the mount puts the kernel's `dark` class on `<body>` whenever the resolved theme is dark.
+
 ## The heading, in either presentation
 
 The panel is headed by the stuff's name, the one the reader clicked in the graph, never by the descriptor's: `build_output_form` names every pipe's root node `output`, which is right in the artifact and tells a reader nothing on screen. `StuffResultPanel` passes that name to the kernel's `StuffViewer`, which draws it as the method wrote it in the default `studio` presentation and in words (`candidate_assets` reads "Candidate assets") in `app`, except over a result that heads itself there, as the next paragraph explains.

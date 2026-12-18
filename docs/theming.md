@@ -104,7 +104,7 @@ Or through `paletteColors` (`{ "--caution": "#b45309" }`), which is inline and w
 
 ## Standalone wrapper
 
-The standalone HTML wrapper has no theme button of its own — the in-graph toolbar is the single toggle. The adapter mirrors each `(mode, resolvedTheme)` onto page chrome: `body[data-theme]` carries the _mode_ (so the CSS chrome/logo rules, including the `system` `prefers-color-scheme` media queries, react) and the body palette is set from the _resolved_ theme.
+The standalone HTML wrapper has no theme button of its own — the in-graph toolbar is the single toggle. The adapter mirrors each `(mode, resolvedTheme)` onto page chrome: `body[data-theme]` carries the _mode_ (so the CSS chrome/logo rules, including the `system` `prefers-color-scheme` media queries, react) and the body palette is set from the _resolved_ theme. So is the `dark` class on `<body>`, which the form kernel's tokens follow: the bundle's stylesheet carries the kernel's `theme.css`, and without the class a run's values would be drawn in dark ink on the dark panel.
 
 Because pipelex emits `<body data-theme="system">` (its `ReactFlowTheme.SYSTEM`) and the standalone CSS styles `body[data-theme="system"]` statically, page chrome is themed correctly on first paint — before the JS bundle loads, and even if it never does (the HTML is CDN-loaded with SRI and designed to degrade). This is why the mode value is `system` end-to-end, never `auto`.
 
