@@ -13,6 +13,7 @@ import {
 import { WORKED_EXAMPLE_SNAPSHOT } from "@timeline/react/__stories__/recordedRuns";
 import { buildInvocationTree, type InvocationTreeNode } from "@timeline/invocationTree";
 import {
+  contractStepNumbers,
   isPlumbingBatch,
   isPlumbingBranch,
   isPlumbingRef,
@@ -103,6 +104,19 @@ describe("step numbering", () => {
       "diligence.write_memo",
     ]);
     expect(stepsAfter(sequence, 6)).toEqual([]);
+  });
+
+  it("maps each entry of the steps to its number, the dotted batch_over's binding to none", () => {
+    const sequence = vetCompany();
+    const numbers = contractStepNumbers(sequence);
+    expect(numbers).toHaveLength(sequence.sequential_sub_pipes.length);
+    const dotted = sequence.sequential_sub_pipes.findIndex(
+      (spec) => "is_dotted_batch_over" in spec && spec.is_dotted_batch_over === true,
+    );
+    expect(dotted).toBeGreaterThanOrEqual(0);
+    expect(numbers[dotted]).toBeNull();
+    expect(numbers.filter((number) => number !== null)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(numbers.indexOf(4)).toBe(dotted + 1);
   });
 
   it("reads a run graph's full refs as they are", () => {

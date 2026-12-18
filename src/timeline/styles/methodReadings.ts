@@ -24,12 +24,15 @@
  * the meaning reads it there. `MethodReadings` is data, so another source of
  * readings can be handed to the projections in place of this one.
  */
-import type { GraphSpec } from "@graph/types";
+import type { GraphSpec, GraphSpecNode } from "@graph/types";
 import { isStaticGraphSpec, PIPE_BATCH_TYPE } from "@graph/types";
 import { pipeRefOf } from "@graph/stuffLookup";
+import { resolveNodeBlueprint } from "@graph/graphAnalysis";
 import {
   buildMethodMeaning,
+  containsIndexOf,
   speakingStep,
+  type ContainsIndex,
   type MeaningSource,
   type MethodMeaning,
   type Sourced,
@@ -43,6 +46,7 @@ import type {
   RoleWord,
 } from "@graph/styles/simple/vocabularies";
 import { PATH_SEGMENT_KIND, parsePathSegment, splitInvocationPath } from "../invocationPath";
+import { contractStepNumbers, qualifyPipeCode } from "./registryJoin";
 
 export type {
   FileFormat,
@@ -141,18 +145,24 @@ export const SITE_ITEM_SEGMENT = "*";
 /** The segment the static builder gives a batch's one representative branch. */
 const STATIC_BATCH_BRANCH_SEGMENT = "batch_branch";
 
+const OUTCOME_PREFIX = "outcome_";
+const STATIC_STEP_SEGMENT = /^step_([1-9][0-9]*)$/;
+
+/** An outcome group's segment as a site writes it: its key, raw, percent-encoded once. */
+function outcomeSiteSegment(key: string): string {
+  return `${OUTCOME_PREFIX}${encodeURIComponent(key)}`;
+}
+
 /**
- * One segment as a site writes it: an item, or the static builder's batch
- * branch, as `*`; an outcome group by its key, decoded then encoded again, so
- * a runtime's percent-encoding and the static builder's raw key meet.
+ * One segment of an invocation path as a site writes it: an item as `*`, and
+ * an outcome group by its key, decoded from the path and encoded again, so a
+ * runtime's encoding and a site's always meet. A `*` already there stays.
  */
 function siteSegment(raw: string): string {
-  if (raw === STATIC_BATCH_BRANCH_SEGMENT || raw === SITE_ITEM_SEGMENT) return SITE_ITEM_SEGMENT;
+  if (raw === SITE_ITEM_SEGMENT) return SITE_ITEM_SEGMENT;
   const segment = parsePathSegment(raw);
   if (segment.kind === PATH_SEGMENT_KIND.ITEM) return SITE_ITEM_SEGMENT;
-  if (segment.kind === PATH_SEGMENT_KIND.OUTCOME) {
-    return `outcome_${encodeURIComponent(segment.key)}`;
-  }
+  if (segment.kind === PATH_SEGMENT_KIND.OUTCOME) return outcomeSiteSegment(segment.key);
   return raw;
 }
 
@@ -167,8 +177,12 @@ export function readingSite(path: string): string {
   return [root, ...segments.map(siteSegment)].join("/");
 }
 
-function toReading(meaning: MethodMeaning, spec: GraphSpec, id: string): StepReading | null {
-  const step = speakingStep(meaning, spec, id);
+function toReading(
+  meaning: MethodMeaning,
+  contains: ContainsIndex,
+  id: string,
+): StepReading | null {
+  const step = speakingStep(meaning, contains, id);
   if (!step) return null;
   const group = meaning.groups[id];
   return {
@@ -178,7 +192,10 @@ function toReading(meaning: MethodMeaning, spec: GraphSpec, id: string): StepRea
     stakes: step.stakes,
     callsModel: step.callsModel,
     onThread: step.onThread,
-    fileOut: step.fileOut,
+    // A writer the flowchart draws with the layout step that prints what it
+    // wrote carries that file only to be drawn as the pair: the layout step
+    // produces it, and only the layout step claims it here.
+    fileOut: step.laidOutBy !== null ? null : step.fileOut,
     group: group ? { interest: group.interest, open: group.open } : null,
   };
 }
@@ -210,28 +227,77 @@ export function readAlike(a: StepReading, b: StepReading): boolean {
 }
 
 /**
- * The site of each node of a static graph, read off the tree of its `contains`
- * edges: the root's id is the entry pipe's `pipe_ref`, and each child's id is
- * its parent's followed by its own segment, as the static builder writes them
- * after the invocation path grammar. Read as the part of a child's id past its
- * parent's, so a raw outcome key holding a `/` stays one segment.
+ * The segments one child of a static graph stands at under its parent, as a
+ * run's invocation path would write them; none for a child no invocation
+ * stands for. The static builder writes a child's id as its parent's followed
+ * by its own segment, after the invocation path grammar, but in three places
+ * it is not the run's path, and each is mapped here:
+ *
+ * - a batch's one representative branch is `batch_branch`, every item `*`;
+ * - a sequence's children are numbered over every entry of its steps, the
+ *   binding a dotted `batch_over` makes included, where the progress contract
+ *   gives that binding no number (`contractStepNumbers`), so each number is
+ *   mapped to the contract's and the binding stands at none;
+ * - an outcome group several keys route to is named after the first of them
+ *   in the order a JavaScript object lists its keys, integer-like ones first,
+ *   where a run names it after the first in the method's own order, so the
+ *   group stands at the segment of every key routing to its pipe.
  */
-function staticSites(spec: GraphSpec, rootId: string): Map<string, string> {
+function childSiteSegments(
+  spec: GraphSpec,
+  parent: GraphSpecNode | undefined,
+  raw: string,
+): string[] {
+  if (raw === STATIC_BATCH_BRANCH_SEGMENT) return [SITE_ITEM_SEGMENT];
+  const pipe = parent ? resolveNodeBlueprint(spec, parent) : undefined;
+  const step = STATIC_STEP_SEGMENT.exec(raw);
+  if (step && pipe?.type === "PipeSequence" && Array.isArray(pipe.sequential_sub_pipes)) {
+    const number = contractStepNumbers(pipe)[Number.parseInt(step[1], 10) - 1];
+    return number === undefined ? [raw] : number === null ? [] : [`step_${number}`];
+  }
+  if (raw.startsWith(OUTCOME_PREFIX)) {
+    const key = raw.slice(OUTCOME_PREFIX.length);
+    if (pipe?.type !== "PipeCondition" || !Object.hasOwn(pipe.outcome_map, key)) {
+      return [outcomeSiteSegment(key)];
+    }
+    const target = qualifyPipeCode(pipe.outcome_map[key], pipe.domain_code);
+    return Object.entries(pipe.outcome_map)
+      .filter(([, each]) => qualifyPipeCode(each, pipe.domain_code) === target)
+      .map(([each]) => outcomeSiteSegment(each));
+  }
+  return [raw];
+}
+
+/**
+ * The sites of each node of a static graph, read off the tree of its
+ * `contains` edges from the root, whose id is the entry pipe's `pipe_ref`.
+ * A child's own segment is the part of its id past its parent's, so a raw
+ * outcome key holding a `/` stays one segment, and is mapped to the run's
+ * (`childSiteSegments`). A node may stand at several sites, an outcome group
+ * at one per key routing to it, and at none, a dotted `batch_over`'s binding.
+ */
+function staticSites(spec: GraphSpec, rootId: string): Map<string, string[]> {
   const children = new Map<string, string[]>();
   for (const edge of spec.edges) {
     if (edge.kind !== "contains") continue;
-    children.set(edge.source, [...(children.get(edge.source) ?? []), edge.target]);
+    const list = children.get(edge.source);
+    if (list) list.push(edge.target);
+    else children.set(edge.source, [edge.target]);
   }
-  const sites = new Map<string, string>([[rootId, rootId]]);
-  const visit = (id: string, site: string) => {
+  const nodes = new Map(spec.nodes.map((node) => [node.id, node]));
+  const sites = new Map<string, string[]>([[rootId, [rootId]]]);
+  const visit = (id: string, parentSites: string[]) => {
     for (const child of children.get(id) ?? []) {
       if (sites.has(child) || !child.startsWith(`${id}/`)) continue;
-      const childSite = `${site}/${siteSegment(child.slice(id.length + 1))}`;
-      sites.set(child, childSite);
-      visit(child, childSite);
+      const segments = childSiteSegments(spec, nodes.get(id), child.slice(id.length + 1));
+      const childSites = parentSites.flatMap((site) =>
+        segments.map((segment) => `${site}/${segment}`),
+      );
+      sites.set(child, childSites);
+      visit(child, childSites);
     }
   };
-  visit(rootId, rootId);
+  visit(rootId, [rootId]);
   return sites;
 }
 
@@ -253,15 +319,17 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
   const sites: Record<string, SiteReading> = {};
   const pipes: Record<string, StepReading> = {};
   const ambiguous = new Set<string>();
+  const contains = containsIndexOf(spec);
   const siteOf =
     isStaticGraphSpec(spec) && meaning.rootId ? staticSites(spec, meaning.rootId) : null;
   for (const node of spec.nodes) {
     const pipeRef = pipeRefOf(node);
     if (!pipeRef) continue;
-    const reading = toReading(meaning, spec, node.id);
+    const reading = toReading(meaning, contains, node.id);
     if (!reading) continue;
-    const site = siteOf?.get(node.id);
-    if (site !== undefined) sites[site] = { pipeRef, pipeType: node.pipe_type, reading };
+    for (const site of siteOf?.get(node.id) ?? []) {
+      sites[site] = { pipeRef, pipeType: node.pipe_type, reading };
+    }
     if (ambiguous.has(pipeRef)) continue;
     const known = Object.hasOwn(pipes, pipeRef) ? pipes[pipeRef] : undefined;
     if (known === undefined) pipes[pipeRef] = reading;
@@ -288,8 +356,12 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
 export interface ReadingTarget {
   /** Its invocation path, or a line's key that writes a batch's items as `*`. */
   path: string;
-  /** The pipe that runs there. */
-  pipe_ref: string;
+  /**
+   * The pipe that runs there, or `null` when it cannot be told: a batching
+   * step the run has not reached, whose batch the method's registry does not
+   * name. Then only the reading at its site is taken, never one by pipe.
+   */
+  pipe_ref: string | null;
   /** Its pipe type, an open string. */
   pipe_type: string;
 }
@@ -303,7 +375,8 @@ function isBatchType(pipeType: string): boolean {
  * when the method runs the same pipe there, or two batches, which a run names
  * after its own synthetic batch pipe; else the reading of its pipe, when the
  * pipe reads alike wherever the method uses it; else `null`, never a guess
- * between two sites.
+ * between two sites. A target whose pipe cannot be told reads at its site
+ * alone.
  */
 export function readingAt(
   readings: MethodReadings | undefined,
@@ -319,5 +392,8 @@ export function readingAt(
   ) {
     return atSite.reading;
   }
-  return Object.hasOwn(readings.pipes, target.pipe_ref) ? readings.pipes[target.pipe_ref] : null;
+  const pipeRef = target.pipe_ref;
+  return pipeRef !== null && Object.hasOwn(readings.pipes, pipeRef)
+    ? readings.pipes[pipeRef]
+    : null;
 }

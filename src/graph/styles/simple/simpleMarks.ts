@@ -30,6 +30,7 @@ import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./v
 import { hasIntentIcon } from "./vocabularies";
 import {
   authorSpellings,
+  containsIndexOf,
   isQuietSupportStep,
   ownEntry,
   speakingStep,
@@ -242,6 +243,7 @@ export function applySimpleMarks(args: {
   // so does one kept as a card wherever it is drawn: the one step of a batch's
   // branch, which repeats, and one that failed. Neither depends on the folds.
   const specById = new Map(graphspec.nodes.map((node) => [node.id, node]));
+  const contains = containsIndexOf(graphspec);
   const batchBranches = new Set(
     graphspec.edges
       .filter(
@@ -272,7 +274,7 @@ export function applySimpleMarks(args: {
   const siblingTitles = distinguishSiblings(args, meaning, (node) => {
     const simple = node.data.simple;
     if (node.type !== NODE_TYPE_SIMPLE_STEP || simple?.kind !== "step") return null;
-    const step = speakingStep(meaning, graphspec, node.id);
+    const step = speakingStep(meaning, contains, node.id);
     return step ? stepTitleOf(step, simple.title) : null;
   });
 
@@ -304,7 +306,7 @@ export function applySimpleMarks(args: {
     const data = { ...node.data };
     const simple = data.simple;
     if (node.type === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
-      const speaking = speakingStep(meaning, graphspec, node.id);
+      const speaking = speakingStep(meaning, contains, node.id);
       if (!speaking) return node;
       const merged = absorbedInto.get(node.id);
       const step = merged ? { ...speaking, ...statedEmphasis(speaking, merged) } : speaking;

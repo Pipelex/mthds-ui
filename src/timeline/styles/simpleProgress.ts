@@ -614,10 +614,13 @@ function upcomingLine(ctx: Context, sequencePath: string, step: NumberedStep): S
   );
   const itemName = step.spec.batch_params?.input_item_stuff_name;
   if (batching && itemName) line.forEachItem = humanizeInSentence(itemName);
-  // A batching step runs the batch the runtime makes for it, which reads as the batch.
+  // A batching step runs the batch the runtime makes for it, which reads as the
+  // batch, its own hints winning over its branch's. The step names only the
+  // pipe it batches, and a batch's reading is not its branch's, so it reads at
+  // its site alone: never the branch pipe's reading, which lacks the batch's.
   line.reading = readingAt(ctx.readings, {
     path: line.key,
-    pipe_ref: step.pipeRef,
+    pipe_ref: batching ? null : step.pipeRef,
     pipe_type: batching ? "PipeBatch" : (pipe?.type ?? ""),
   });
   return line;

@@ -679,7 +679,7 @@ export function statedEmphasis(
  * The step a batch is drawn as, one card standing for the whole batch: the
  * branch's meaning, with each step key the batch's own hint states put in its
  * place, so the batch's stated words lead and the branch's fill in where it
- * states none (`speakingStep` in `simpleMarks.ts`). When the batch states the
+ * states none (`speakingStep`). When the batch states the
  * stage and neither the batch nor the branch states a focus, the focus is
  * guessed again from that stage, as it is for any step, so a batch stated
  * `support` over a step guessed `key` is minor.
@@ -727,6 +727,28 @@ export function isQuietSupportStep(step: StepMeaning): boolean {
 
 // ─── The step a node speaks as ───────────────────────────────────────────────
 
+/** A spec's `contains` tree, indexed once: each node's parent, and each controller's first child. */
+export interface ContainsIndex {
+  parentOf: ReadonlyMap<string, string>;
+  firstChildOf: ReadonlyMap<string, string>;
+}
+
+/**
+ * Index a spec's `contains` edges, keeping the first edge into each node and
+ * out of each controller, as a scan of the edges in order finds them. Built
+ * once per spec, so asking each node's parent is not a scan of every edge.
+ */
+export function containsIndexOf(spec: GraphSpec): ContainsIndex {
+  const parentOf = new Map<string, string>();
+  const firstChildOf = new Map<string, string>();
+  for (const edge of spec.edges) {
+    if (edge.kind !== "contains") continue;
+    if (!parentOf.has(edge.target)) parentOf.set(edge.target, edge.source);
+    if (!firstChildOf.has(edge.source)) firstChildOf.set(edge.source, edge.target);
+  }
+  return { parentOf, firstChildOf };
+}
+
 /**
  * The step a batch's branch is read as, with the batch's hints laid over it:
  * the branch's step, or for a batch of a batch the innermost step, each
@@ -734,14 +756,18 @@ export function isQuietSupportStep(step: StepMeaning): boolean {
  * state. Null when the branch is a group other than a batch, which is read as
  * its own steps.
  */
-function batchBranchStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
+function batchBranchStep(
+  meaning: MethodMeaning,
+  index: ContainsIndex,
+  id: string,
+): StepMeaning | null {
   const batch = meaning.steps[id];
-  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
+  const branch = index.firstChildOf.get(id);
   const inner = branch ? meaning.steps[branch] : undefined;
   if (!batch || !branch || !inner) return null;
   const leaf =
     inner.pipeType === PIPE_BATCH_TYPE
-      ? batchBranchStep(meaning, spec, branch)
+      ? batchBranchStep(meaning, index, branch)
       : inner.isGroup
         ? null
         : inner;
@@ -760,7 +786,7 @@ function batchBranchStep(meaning: MethodMeaning, spec: GraphSpec, id: string): S
  */
 export function speakingStep(
   meaning: MethodMeaning,
-  spec: GraphSpec,
+  index: ContainsIndex,
   id: string,
 ): StepMeaning | null {
   const step = meaning.steps[id];
@@ -770,12 +796,12 @@ export function speakingStep(
     // A folded batch is drawn as its branch's one step: that step's meaning,
     // with the batch's own words and hints. A batch with no words of its own
     // already carries its branch's title (`buildMethodMeaning`).
-    const inner = batchBranchStep(meaning, spec, id);
+    const inner = batchBranchStep(meaning, index, id);
     if (inner) speaking = { ...inner, nodeId: id, title: step.title };
   }
   // The one step of a batch's branch, a folded inner batch included, stands
   // for that batch: the batch's words and hints lead.
-  const parent = spec.edges.find((edge) => edge.kind === "contains" && edge.target === id)?.source;
+  const parent = index.parentOf.get(id);
   const batch = parent ? meaning.steps[parent] : undefined;
   if (batch?.pipeType !== PIPE_BATCH_TYPE) return speaking;
   const hinted = withBatchHints(speaking, batch);

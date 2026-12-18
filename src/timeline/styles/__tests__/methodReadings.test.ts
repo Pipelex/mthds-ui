@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { GraphSpec } from "@graph/types";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
@@ -88,6 +90,160 @@ Check this item:
 @item
 """
 `;
+
+/**
+ * Two consecutive batches over a dotted path: the static builder numbers the
+ * binding each one makes as a step, the progress contract gives it none, so
+ * the run's `step_2` is the second batch and its `step_3` the final step.
+ */
+const DOTTED_BATCHES = `
+domain    = "shelf"
+main_pipe = "main"
+
+[concept.Catalog]
+description = "A catalog"
+
+[concept.Catalog.structure]
+pages = { type = "list", item_type = "text", description = "Its pages", required = true }
+tags  = { type = "list", item_type = "text", description = "Its tags", required = true }
+
+[concept.Line]
+description = "A line"
+refines     = "Text"
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Write a line per page and per tag, then a final list"
+inputs      = { catalog = "Catalog" }
+output      = "Line[]"
+steps = [
+  { pipe = "write_page", batch_over = "catalog.pages", batch_as = "page", result = "a" },
+  { pipe = "write_tag", batch_over = "catalog.tags", batch_as = "tag", result = "b" },
+  { pipe = "final", result = "c" },
+]
+
+[pipe.write_page]
+type        = "PipeLLM"
+description = "Write a line for a page"
+inputs      = { page = "Text" }
+output      = "Line"
+prompt      = "Write about $page"
+
+[pipe.write_tag]
+type        = "PipeLLM"
+description = "Write a line for a tag"
+inputs      = { tag = "Text" }
+output      = "Line"
+prompt      = "Write about $tag"
+hints       = { stakes = "high" }
+
+[pipe.final]
+type        = "PipeLLM"
+description = "List the lines"
+inputs      = { b = "Line[]" }
+output      = "Line[]"
+prompt      = "List @b"
+`;
+
+/** A dotted batch, then one pipe at two sites that read differently. */
+const DOTTED_THEN_TWO_SITES = `
+domain    = "shelf"
+main_pipe = "main"
+
+[concept.Catalog]
+description = "A catalog"
+
+[concept.Catalog.structure]
+pages = { type = "list", item_type = "text", description = "Its pages", required = true }
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Write each page, then summarize a text twice"
+inputs      = { catalog = "Catalog", text = "Text" }
+output      = "Text"
+steps = [
+  { pipe = "write_page", batch_over = "catalog.pages", batch_as = "page", result = "a" },
+  { pipe = "summarize", result = "text" },
+  { pipe = "summarize", result = "summary" },
+]
+
+[pipe.write_page]
+type        = "PipeLLM"
+description = "Write a page"
+inputs      = { page = "Text" }
+output      = "Text"
+prompt      = "Write $page"
+
+[pipe.summarize]
+type        = "PipeLLM"
+description = "Summarize the text"
+inputs      = { text = "Text" }
+output      = "Text"
+prompt      = "Summarize @text"
+`;
+
+/** A condition routing on outcome keys of its own spelling. */
+function routing(outcomes: string): string {
+  return `
+domain    = "desk"
+main_pipe = "route"
+
+[pipe.route]
+type            = "PipeCondition"
+description     = "Route on the level"
+inputs          = { level = "Text" }
+output          = "Text"
+expression      = "level"
+outcomes        = ${outcomes}
+default_outcome = "fail"
+
+[pipe.a]
+type        = "PipeLLM"
+description = "Handle one way"
+inputs      = { level = "Text" }
+output      = "Text"
+prompt      = "One $level"
+
+[pipe.b]
+type        = "PipeLLM"
+description = "Handle the other way"
+inputs      = { level = "Text" }
+output      = "Text"
+prompt      = "Other $level"
+`;
+}
+
+/** A sequence whose second step batches, for a step the run has not reached. */
+const UPCOMING_BATCH = `
+domain    = "notes"
+main_pipe = "main"
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Introduce, then write each page"
+inputs      = { pages = "Text[]" }
+output      = "Text[]"
+steps = [
+  { pipe = "intro", result = "intro" },
+  { pipe = "write_page", batch_over = "pages", batch_as = "page", result = "written" },
+]
+
+[pipe.intro]
+type        = "PipeLLM"
+description = "Introduce the pages"
+inputs      = { pages = "Text[]" }
+output      = "Text"
+prompt      = "Introduce @pages"
+
+[pipe.write_page]
+type        = "PipeLLM"
+description = "Write a page"
+inputs      = { page = "Text" }
+output      = "Text"
+prompt      = "Write $page"
+`;
+
+const PIPELINES = join(__dirname, "../../../../data/pipelines");
 
 function staticSpec(toml: string): GraphSpec {
   return buildStaticGraphSpecFromToml(toml).spec;
@@ -255,6 +411,77 @@ describe("readingAt", () => {
   });
 });
 
+describe("static sites follow the progress contract", () => {
+  it("numbers the steps after a dotted batch_over as a run does, its binding at no site", () => {
+    const readings = methodReadingsOf(staticSpec(DOTTED_BATCHES));
+    expect(Object.keys(readings.sites).sort()).toEqual([
+      "shelf.main",
+      "shelf.main/step_1",
+      "shelf.main/step_1/*",
+      "shelf.main/step_2",
+      "shelf.main/step_2/*",
+      "shelf.main/step_3",
+    ]);
+    const sites = { ...readings, pipes: {} };
+    const batch = (step: number, pipe: string) =>
+      readingAt(sites, { path: `shelf.main/step_${step}`, pipe_ref: pipe, pipe_type: "PipeBatch" });
+    expect(batch(1, "shelf.write_page_batch")?.stakes.value).toBeNull();
+    expect(batch(2, "shelf.write_tag_batch")?.stakes.value).toBe("high");
+    const item = {
+      path: "shelf.main/step_2/item_1",
+      pipe_ref: "shelf.write_tag",
+      pipe_type: "PipeLLM",
+    };
+    expect(readingAt(sites, item)?.stakes.value).toBe("high");
+    expect(readings.sites["shelf.main/step_3"]?.pipeRef).toBe("shelf.final");
+  });
+
+  it("reads a pipe used twice after a dotted batch at each of its own sites", () => {
+    const readings = methodReadingsOf(staticSpec(DOTTED_THEN_TWO_SITES));
+    const at = (step: number) =>
+      readingAt(readings, {
+        path: `shelf.main/step_${step}`,
+        pipe_ref: "shelf.summarize",
+        pipe_type: "PipeLLM",
+      });
+    expect(stageOf(at(2))).toMatch(/^analysis/);
+    expect(stageOf(at(3))).toMatch(/^drafting/);
+    expect(readings.pipes["shelf.summarize"]).toBeUndefined();
+  });
+
+  it("meets a runtime's encoded outcome key with a key spelled with a percent sign", () => {
+    const readings = methodReadingsOf(staticSpec(routing(`{ "high%20risk" = "a", "low" = "b" }`)));
+    const path = `desk.route/outcome_${encodeURIComponent("high%20risk")}`;
+    expect(readings.sites[path]?.pipeRef).toBe("desk.a");
+    expect(readingSite(path)).toBe(path);
+    const target = { path, pipe_ref: "desk.a", pipe_type: "PipeLLM" };
+    expect(readingAt({ ...readings, pipes: {} }, target)).toBe(readings.sites[path]?.reading);
+  });
+
+  it("puts an outcome group several keys route to at the site of every key", () => {
+    const readings = methodReadingsOf(staticSpec(routing(`{ "9" = "a", "1" = "a", "x" = "b" }`)));
+    for (const key of ["9", "1"]) {
+      expect(readings.sites[`desk.route/outcome_${key}`]?.pipeRef).toBe("desk.a");
+    }
+    expect(readings.sites["desk.route/outcome_x"]?.pipeRef).toBe("desk.b");
+    const target = { path: "desk.route/outcome_9", pipe_ref: "desk.a", pipe_type: "PipeLLM" };
+    expect(readingAt({ ...readings, pipes: {} }, target)).not.toBeNull();
+  });
+});
+
+describe("a file written then laid out", () => {
+  it("is claimed by the layout step that produces it, not by the step that wrote it", () => {
+    const bundle = readFileSync(join(PIPELINES, "pipeline_35", "bundle.mthds"), "utf8");
+    const readings = methodReadingsOf(staticSpec(bundle));
+    const steps = Object.values(readings.sites).filter((site) => site.pipeType !== "PipeSequence");
+    const layout = steps.find((site) => site.pipeType === "PipeDocGen");
+    const writer = steps.find((site) => site.pipeType === "PipeLLM");
+    expect(layout?.reading.fileOut).toBe("pdf");
+    expect(writer?.reading.fileOut).toBeNull();
+    expect(steps.filter((site) => site.reading.fileOut !== null)).toHaveLength(1);
+  });
+});
+
 describe("the simple style's lines carry the reading", () => {
   const spec = staticSpec(TWO_SITES);
   const readings = methodReadingsOf(spec);
@@ -319,6 +546,28 @@ describe("the simple style's lines carry the reading", () => {
     const after = lineAt(progress.lines, "notes.vet/step_2");
     expect(stageOf(after.reading)).toBe("drafting (it writes the main output)");
     expect(after.reading?.stakes.value).toBeNull();
+  });
+
+  it("reads an upcoming for-each line at its batch's site, or not at all", () => {
+    const spec = staticSpec(UPCOMING_BATCH);
+    const started = snapshotOf([
+      invocation("notes.main", "notes.main", "PipeSequence", "running", { step_count: 2 }),
+      invocation("notes.main/step_1", "notes.intro", "PipeLLM", "running"),
+    ]);
+    const upcomingWith = (graph: GraphSpec) =>
+      lineAt(
+        buildSimpleProgress(started, {
+          pipeRegistry: spec.pipe_registry,
+          readings: methodReadingsOf(graph),
+        }).lines,
+        "notes.main/step_2",
+      );
+    const atSite = upcomingWith(spec);
+    expect(atSite.kind).toBe("forEach");
+    expect(atSite.reading?.group).not.toBeNull();
+    // A run's graph spec names no site, and the branch pipe's reading is not the batch's.
+    const run = { ...spec, meta: { ...spec.meta, mode: "dry" } } as GraphSpec;
+    expect(upcomingWith(run).reading).toBeNull();
   });
 
   it("reads a recorded run's batch branch step by its site inside the branch", () => {

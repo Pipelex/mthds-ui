@@ -7,11 +7,13 @@ import type { GraphSpec } from "@graph/types";
 import {
   authorSpellings,
   buildMethodMeaning,
+  containsIndexOf,
   descriptionTitle,
   firstSentence,
   spellAsAuthor,
   questionOf,
   routedPath,
+  speakingStep,
   type MethodMeaning,
   type StepMeaning,
 } from "@graph/styles/simple/meaning";
@@ -1588,5 +1590,58 @@ prompt = "@notes"
       value: "consolidation",
       source: { from: "hint" },
     });
+  });
+});
+
+describe("the contains index", () => {
+  const spec = specOf(`
+domain    = "notes"
+main_pipe = "review"
+
+[pipe.review]
+type        = "PipeSequence"
+description = "Summarize each page, then the whole"
+inputs      = { pages = "Text[]" }
+output      = "Text"
+steps = [
+  { pipe = "summarize", batch_over = "pages", batch_as = "page", result = "summaries" },
+  { pipe = "combine", result = "summary" },
+]
+
+[pipe.summarize]
+type        = "PipeLLM"
+description = "Summarize a page"
+inputs      = { page = "Text" }
+output      = "Text"
+prompt      = "Summarize @page"
+
+[pipe.combine]
+type        = "PipeLLM"
+description = "Combine the summaries"
+inputs      = { summaries = "Text[]" }
+output      = "Text"
+prompt      = "Combine @summaries"
+`);
+
+  it("names each node's parent and each controller's first child, as the edges list them", () => {
+    const index = containsIndexOf(spec);
+    expect(index.parentOf.get("notes.review/step_1")).toBe("notes.review");
+    expect(index.parentOf.get("notes.review/step_1/batch_branch")).toBe("notes.review/step_1");
+    expect(index.parentOf.has("notes.review")).toBe(false);
+    expect(index.firstChildOf.get("notes.review")).toBe("notes.review/step_1");
+    expect(index.firstChildOf.get("notes.review/step_1")).toBe("notes.review/step_1/batch_branch");
+    expect(index.firstChildOf.has("notes.review/step_2")).toBe(false);
+  });
+
+  it("is what a batch and its branch are read through, the batch's words over its branch's", () => {
+    const meaning = buildMethodMeaning(spec);
+    const index = containsIndexOf(spec);
+    const batch = speakingStep(meaning, index, "notes.review/step_1");
+    const branch = speakingStep(meaning, index, "notes.review/step_1/batch_branch");
+    expect(batch).not.toBeNull();
+    expect(branch?.stage).toEqual(batch?.stage);
+    expect(speakingStep(meaning, index, "notes.review/step_2")).toBe(
+      meaning.steps["notes.review/step_2"],
+    );
   });
 });
