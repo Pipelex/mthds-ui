@@ -1,0 +1,138 @@
+/* ─── Run timeline, guided style ───────────────────────────────────────────── */
+/* The guided style draws the simple style's lines, so its container carries  */
+/* `mthds-simple-progress` too and takes every rule of `SimpleProgress.css`;  */
+/* this sheet adds the method's arc in the head and the chapters, one per     */
+/* stage. Token-only, as the other styles are: a host changes a colour        */
+/* through `paletteColors`. Its layout hook is `--mthds-guided-progress-      */
+/* chapter-gap`, the room between two chapters.                               */
+
+.mthds-guided-progress {
+  --mthds-guided-progress-chapter-gap: 12px;
+}
+
+/* ─── The arc, under the headline ────────────────────────────────────────── */
+
+.mthds-guided-progress-arc {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.mthds-guided-progress-arc-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.mthds-guided-progress-arc-stage--running {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.mthds-guided-progress-arc-stage--failed {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* A stage still to come, or one the run never reached, reads quieter. */
+.mthds-guided-progress-arc-stage--upcoming,
+.mthds-guided-progress-arc-stage--notRun,
+.mthds-guided-progress-arc-stage--skipped {
+  color: var(--text-dim);
+}
+
+.mthds-guided-progress-arc-stage--stopped {
+  color: var(--text-muted);
+}
+
+.mthds-guided-progress-arc-arrow {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-right: 2px;
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mthds-guided-progress-arc-mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mthds-guided-progress-arc-mark--done {
+  color: var(--color-success);
+}
+
+.mthds-guided-progress-arc-mark--stopped rect {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ─── The chapters ───────────────────────────────────────────────────────── */
+
+.mthds-guided-progress-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mthds-guided-progress-chapter-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mthds-guided-progress-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mthds-guided-progress-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mthds-guided-progress-chapter-head .mthds-simple-progress-mark {
+  align-self: center;
+  margin-top: 0;
+}
+
+.mthds-guided-progress-chapter--running > .mthds-guided-progress-chapter-head {
+  border-bottom-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  color: var(--color-accent);
+}
+
+.mthds-guided-progress-chapter--failed > .mthds-guided-progress-chapter-head {
+  border-bottom-color: color-mix(in srgb, var(--color-error) 45%, transparent);
+  color: var(--color-error);
+}
+
+.mthds-guided-progress-chapter--upcoming > .mthds-guided-progress-chapter-head,
+.mthds-guided-progress-chapter--notRun > .mthds-guided-progress-chapter-head,
+.mthds-guided-progress-chapter--skipped > .mthds-guided-progress-chapter-head {
+  color: var(--text-dim);
+}

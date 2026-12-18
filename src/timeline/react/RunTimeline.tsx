@@ -55,6 +55,7 @@ import {
 import { useHeldSnapshot, useReadingClock } from "@timeline/react/readingClock";
 import { useStreamRecord } from "@timeline/react/streamRecord";
 import { SimpleProgressView } from "@timeline/react/styles/simple/SimpleProgressView";
+import { GuidedProgressView } from "@timeline/react/styles/guided/GuidedProgressView";
 import {
   DEFAULT_SIMPLE_PROGRESS_STRINGS,
   type SimpleProgressStrings,
@@ -102,8 +103,10 @@ export interface RunTimelineProps {
   live?: boolean;
   /**
    * The style the timeline draws in: `detailed`, the default, every invocation
-   * as a bar on a shared time axis; or `simple`, the run as a checklist of its
-   * steps in the method's own words, a batch as one line with its counts.
+   * as a bar on a shared time axis; `simple`, the run as a checklist of its
+   * steps in the method's own words, a batch as one line with its counts; or
+   * `guided`, the simple style's steps laid out by the method's stages, with
+   * the method's arc in the head, which reads the method through `graphSpec`.
    * Reactive, like `theme`: passing it drives the active style, and clearing it
    * back to `undefined` hands control to the default. The header's style menu,
    * when shown, changes it too. An id this version does not know is treated as
@@ -125,9 +128,9 @@ export interface RunTimelineProps {
   styleMenu?: boolean | readonly TimelineStyleId[];
   /**
    * The registry of the method's pipes, keyed by `pipe_ref`, as a `GraphSpec`'s
-   * `pipe_registry`: the simple style titles its lines from the pipes'
-   * descriptions, names a batch's item, and lists the steps the run has not
-   * reached. Without it each line is titled by its humanized pipe code. The
+   * `pipe_registry`: the simple and guided styles title their lines from the
+   * pipes' descriptions, name a batch's item, and list the steps the run has
+   * not reached. Without it each line is titled by its humanized pipe code. The
    * detailed style does not read it. Defaults to `graphSpec`'s `pipe_registry`.
    */
   pipeRegistry?: TimelinePipeRegistry;
@@ -137,8 +140,9 @@ export interface RunTimelineProps {
    * so each invocation is joined to its step by path. The timeline reads the
    * method through the flowchart's meaning model, once per spec, and each
    * style's projection carries every line's or row's reading as data
-   * (`methodReadingsOf`, docs/run-timeline.md). Neither the simple nor the
-   * detailed style draws anything new from it. Reactive by identity: pass the
+   * (`methodReadingsOf`, docs/run-timeline.md). The guided style draws the
+   * method's stages from it; the simple and the detailed styles draw nothing
+   * new from it. Reactive by identity: pass the
    * same object while the method is the same. A spec the meaning model cannot
    * read gives no readings, never an error.
    */
@@ -146,7 +150,7 @@ export interface RunTimelineProps {
   /**
    * The `pipe_ref` of the pipe the run starts from. A snapshot taken before
    * anything started names no pipe, so with it and `pipeRegistry` the simple
-   * style lists the run's steps from the start.
+   * and guided styles list the run's steps from the start.
    */
   entryPipeRef?: string;
   /** A batch holding more items than this starts collapsed. Defaults to `DEFAULT_WIDE_BATCH_THRESHOLD`. */
@@ -159,15 +163,15 @@ export interface RunTimelineProps {
    */
   batchPageSize?: number;
   /**
-   * In the simple style, a parallel with more branches than this folds its
-   * finished branches into one line. Defaults to `DEFAULT_WIDE_PARALLEL_THRESHOLD`.
+   * In the simple and guided styles, a parallel with more branches than this
+   * folds its finished branches into one line. Defaults to `DEFAULT_WIDE_PARALLEL_THRESHOLD`.
    */
   wideParallelThreshold?: number;
   /** Appended to the container's class list. */
   className?: string;
 }
 
-/** How often the reading clock ticks: both styles time what is going on to the tenth of a second. */
+/** How often the reading clock ticks: every style times what is going on to the tenth of a second. */
 const CLOCK_TICK_MS = 250;
 /** Past this point on the axis a tick's label ends at its tick rather than centring on it. */
 const TICK_RIGHT_ALIGN_PERCENT = 92;
@@ -719,6 +723,7 @@ export function RunTimeline({
   const detailedExpansion = useStreamRecord<boolean>(streamKey);
   const detailedPages = useStreamRecord<number>(streamKey);
   const simpleExpansion = useStreamRecord<boolean>(streamKey);
+  const guidedExpansion = useStreamRecord<boolean>(streamKey);
 
   // Keyed by style, so a new style fails to compile until it has a view.
   const views: Record<TimelineStyleId, () => React.ReactElement> = {
@@ -732,6 +737,25 @@ export function RunTimeline({
         clockFollowed={clockFollowed}
         expanded={simpleExpansion.values}
         onToggle={simpleExpansion.set}
+        pipeRegistry={pipeRegistry}
+        readings={readings}
+        entryPipeRef={entryPipeRef}
+        wideParallelThreshold={wideParallelThreshold}
+        containerClassName={containerClassName}
+        containerStyle={paletteStyle}
+        headerEnd={headerEnd}
+      />
+    ),
+    [TIMELINE_STYLE.GUIDED]: () => (
+      <GuidedProgressView
+        held={held}
+        stream={streamKey}
+        times={times}
+        nowMs={clock.nowMs}
+        ticking={clock.ticking}
+        clockFollowed={clockFollowed}
+        expanded={guidedExpansion.values}
+        onToggle={guidedExpansion.set}
         pipeRegistry={pipeRegistry}
         readings={readings}
         entryPipeRef={entryPipeRef}

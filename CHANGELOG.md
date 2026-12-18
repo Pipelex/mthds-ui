@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **The `guided` timeline style**: `RunTimeline` takes `timelineStyle="guided"`, named "Guided" in the style switch, which draws the simple style's steps laid out by the method's stages, one chapter per stage, with the method's arc in the head ("Intake ✓ → Analysis ✓ → Judgment → Delivery"). It reads the stages through `graphSpec`; without one, or for a method that reads as one stage, it draws the steps in the method's own words as the simple style does. A host passing `styleMenu={true}` now offers it, and a host naming its styles adds `"guided"` to its list. `buildGuidedProgress` and `guidedChapters` in `./timeline` give its projection as data, and its stylesheet is `./timeline/react/styles/guided/GuidedProgress.css`, imported by the `./timeline/react` entry. The `simple` and `detailed` styles draw exactly what they drew before. See [docs/timeline-styles.md](docs/timeline-styles.md#the-guided-style).
+
 ## [v0.78.0] - 2026-12-18
 
 ### Added

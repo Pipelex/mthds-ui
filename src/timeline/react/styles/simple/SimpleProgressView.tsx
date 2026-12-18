@@ -60,7 +60,7 @@ export interface SimpleProgressViewProps {
 }
 
 /** A state's mark: drawn, never a glyph, so it reads the same in every font. */
-function StateMark({ state }: { state: SimpleLineState }) {
+export function StateMark({ state }: { state: SimpleLineState }) {
   let shape: React.ReactNode = null;
   switch (state) {
     case SIMPLE_LINE_STATE.DONE:
@@ -493,6 +493,146 @@ function useAnnouncement(
   return message;
 }
 
+export interface ProgressLinesProps {
+  lines: SimpleProgressLine[];
+  /** The reading clock, handed on to each line that follows it. */
+  nowMs: number | null;
+  onToggle: (key: string, expanded: boolean) => void;
+  strings: SimpleProgressStrings;
+  /** The list's accessible name, when it is not named by an element beside it. */
+  label?: string;
+  /** The id of the element that names the list, in place of `label`. */
+  labelledBy?: string;
+}
+
+/** A list of top-level lines, each drawn with what it holds: the simple style's checklist, and each of the guided style's chapters. */
+export function ProgressLines({
+  lines,
+  nowMs,
+  onToggle,
+  strings,
+  label,
+  labelledBy,
+}: ProgressLinesProps) {
+  return (
+    <ol className="mthds-simple-progress-lines" aria-label={label} aria-labelledby={labelledBy}>
+      {lines.map((line) => (
+        <LineView
+          key={line.key}
+          line={line}
+          item={line.forEachItem}
+          nowMs={followsClock(line) ? nowMs : null}
+          onToggle={onToggle}
+          strings={strings}
+        />
+      ))}
+    </ol>
+  );
+}
+
+/** What every style built on the simple style's projection shares around its lines. */
+export interface ProgressFrameProps {
+  held: ProgressSnapshot;
+  stream: string;
+  times: SnapshotTimes;
+  nowMs: number | null;
+  ticking: boolean;
+  clockFollowed: boolean;
+  /** The projection the lines are drawn from, which the headline, the notes and the live region read. */
+  progress: SimpleProgress;
+  /** The style's own class, beside `mthds-simple-progress`, whose rules every such style takes. */
+  styleClassName?: string;
+  containerClassName: string;
+  containerStyle: React.CSSProperties;
+  headerEnd?: React.ReactNode;
+  /** What the style adds to the head, on a line of its own under the headline. */
+  headExtra?: React.ReactNode;
+  strings: SimpleProgressStrings;
+  /** The lines, as the style lays them out. */
+  children: React.ReactNode;
+}
+
+/**
+ * The frame of the simple style and of every style built on its projection:
+ * the container, the head with the headline, the live region's announcements,
+ * and the run's own notes (the entry sequence being tried again, the run's
+ * degradation, a failure no line shows), around the lines the style lays out.
+ */
+export function ProgressFrame({
+  held,
+  stream,
+  times,
+  nowMs,
+  ticking,
+  clockFollowed,
+  progress,
+  styleClassName,
+  containerClassName,
+  containerStyle,
+  headerEnd,
+  headExtra,
+  strings,
+  children,
+}: ProgressFrameProps) {
+  const headline = runHeadline(
+    {
+      status: held.status,
+      times,
+      nowMs,
+      failedIn: failedLineTitle(progress),
+      saysNothingRecorded: progress.lines.length === 0,
+    },
+    strings,
+  );
+  const failure = progress.failure;
+  const announcement = useAnnouncement(progress, stream, headline, strings);
+
+  const classes = [
+    containerClassName,
+    "mthds-simple-progress",
+    styleClassName,
+    ticking && "mthds-run-timeline--self-clocked",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <section
+      className={classes}
+      style={containerStyle}
+      aria-label="Run progress"
+      data-run-status={held.status}
+      data-version={held.version}
+    >
+      <TimelineHead
+        held={held}
+        headline={headline}
+        clockFollowed={clockFollowed}
+        strings={strings}
+        headerEnd={headerEnd}
+      >
+        {headExtra}
+      </TimelineHead>
+      <p className="mthds-run-timeline-sr" aria-live="polite">
+        {announcement}
+      </p>
+      {progress.retryAttempt !== null && (
+        <Note tone="warning">
+          <p>{strings.runTryingAgain(progress.retryAttempt)}</p>
+        </Note>
+      )}
+      {progress.runNote && <RunNoteView note={progress.runNote} strings={strings} />}
+      {failure?.problem && !failure.shownOnLine && (
+        <Note tone="error">
+          <p>{failure.problem.title}</p>
+          <ProblemDetails problem={failure.problem} strings={strings} />
+        </Note>
+      )}
+      {children}
+    </section>
+  );
+}
+
 /**
  * The simple timeline style: the run as a checklist of its steps in the
  * method's own words, a batch as one line with a bar and its counts, only the
@@ -527,71 +667,29 @@ export function SimpleProgressView({
       }),
     [held, pipeRegistry, readings, entryPipeRef, expanded, wideParallelThreshold],
   );
-  const headline = runHeadline(
-    {
-      status: held.status,
-      times,
-      nowMs,
-      failedIn: failedLineTitle(progress),
-      saysNothingRecorded: progress.lines.length === 0,
-    },
-    strings,
-  );
-  const failure = progress.failure;
-  const announcement = useAnnouncement(progress, stream, headline, strings);
-
-  const classes = [
-    containerClassName,
-    "mthds-simple-progress",
-    ticking && "mthds-run-timeline--self-clocked",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <section
-      className={classes}
-      style={containerStyle}
-      aria-label="Run progress"
-      data-run-status={held.status}
-      data-version={held.version}
+    <ProgressFrame
+      held={held}
+      stream={stream}
+      times={times}
+      nowMs={nowMs}
+      ticking={ticking}
+      clockFollowed={clockFollowed}
+      progress={progress}
+      containerClassName={containerClassName}
+      containerStyle={containerStyle}
+      headerEnd={headerEnd}
+      strings={strings}
     >
-      <TimelineHead
-        held={held}
-        headline={headline}
-        clockFollowed={clockFollowed}
-        strings={strings}
-        headerEnd={headerEnd}
-      />
-      <p className="mthds-run-timeline-sr" aria-live="polite">
-        {announcement}
-      </p>
-      {progress.retryAttempt !== null && (
-        <Note tone="warning">
-          <p>{strings.runTryingAgain(progress.retryAttempt)}</p>
-        </Note>
-      )}
-      {progress.runNote && <RunNoteView note={progress.runNote} strings={strings} />}
-      {failure?.problem && !failure.shownOnLine && (
-        <Note tone="error">
-          <p>{failure.problem.title}</p>
-          <ProblemDetails problem={failure.problem} strings={strings} />
-        </Note>
-      )}
       {progress.lines.length > 0 && (
-        <ol className="mthds-simple-progress-lines" aria-label={strings.checklistLabel}>
-          {progress.lines.map((line) => (
-            <LineView
-              key={line.key}
-              line={line}
-              item={line.forEachItem}
-              nowMs={followsClock(line) ? nowMs : null}
-              onToggle={toggle}
-              strings={strings}
-            />
-          ))}
-        </ol>
+        <ProgressLines
+          lines={progress.lines}
+          nowMs={nowMs}
+          onToggle={toggle}
+          strings={strings}
+          label={strings.checklistLabel}
+        />
       )}
-    </section>
+    </ProgressFrame>
   );
 }

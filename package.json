@@ -75,6 +75,7 @@
     },
     "./timeline/react/RunTimeline.css": "./dist/timeline/react/RunTimeline.css",
     "./timeline/react/styles/simple/SimpleProgress.css": "./dist/timeline/react/styles/simple/SimpleProgress.css",
+    "./timeline/react/styles/guided/GuidedProgress.css": "./dist/timeline/react/styles/guided/GuidedProgress.css",
     "./tailwind.css": "./dist/styles/tailwind.css",
     "./form-kernel.css": "./dist/styles/form-kernel.css",
     "./pdf-layers.css": "./dist/styles/pdf-layers.css"
