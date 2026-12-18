@@ -390,8 +390,10 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
     if (!known.includes(address)) addressOfDigest.set(digest, [...known, address]);
   };
   const root = rootNode(spec);
+  // A method input the graph gives no digest is keyed `input:<name>`, as the
+  // meaning model keys it, so it keeps its standing and its thread.
   for (const item of root?.io.inputs ?? []) {
-    if (item.digest) addAddress(item.digest, `input:${item.name}`);
+    addAddress(item.digest ?? `input:${item.name}`, `input:${item.name}`);
   }
   if (staticJoin) {
     const digests = new Set<string>();
@@ -455,6 +457,20 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
       const item = nodes.get(edge.target)?.io.inputs.find((input) => input.digest === digest);
       if (!item) continue;
       for (const site of sitesOf(edge.source)) addAddress(digest, `${site}:item:${item.name}`);
+    }
+  }
+  // A value still unfound is read off what its maker's sites write, which the
+  // readings name as the standard does, whatever the graph names it: a
+  // parallel's combined value is `combined` whatever `combined_output` the
+  // method gives it, and a condition's output is named after its first
+  // outcome group's result, whichever branch the graph names it after.
+  for (const node of spec.nodes) {
+    for (const item of node.io.outputs) {
+      if (!item.digest || addressOfDigest.has(item.digest)) continue;
+      const written = [...new Set(sitesOf(node.id).flatMap((site) => readings.sites[site].writes))];
+      const named = written.filter((address) => readings.values[address]?.name === item.name);
+      const chosen = written.length === 1 ? written : named;
+      if (chosen.length === 1) addAddress(item.digest, chosen[0]);
     }
   }
 

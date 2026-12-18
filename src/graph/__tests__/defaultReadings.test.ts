@@ -219,6 +219,106 @@ describe("readingsJoin on a static graph", () => {
     expect(join.valueOf(item)?.address).toBe("notes.review/step_2:item:note");
     expect(join.valueOf("no such digest")).toBeNull();
   });
+
+  it("finds a method input the graph gives no digest under `input:<name>`", () => {
+    const bare: GraphSpec = {
+      ...spec,
+      nodes: spec.nodes.map((node) =>
+        node.pipe_code === "review"
+          ? {
+              ...node,
+              io: {
+                ...node.io,
+                inputs: node.io.inputs.map((input) => ({ ...input, digest: undefined })),
+              },
+            }
+          : node,
+      ),
+    };
+    const value = readingsJoin(bare)?.valueOf("input:text");
+    expect(value?.address).toBe("input:text");
+    expect(value?.standing.source).toMatchObject({ rule: "standing.method-input" });
+  });
+});
+
+describe("readingsJoin through what a controller's sites write", () => {
+  /** The readings join's address for a node's output, by pipe code and output name. */
+  const addressOf = (spec: GraphSpec, pipeCode: string) => {
+    const join = readingsJoin(spec);
+    const node = spec.nodes.find((each) => each.pipe_code === pipeCode);
+    const digest = node?.io.outputs[0]?.digest ?? "";
+    return join?.valueOf(digest)?.address ?? null;
+  };
+
+  it("finds a parallel's combined value whatever `combined_output` names it", () => {
+    const spec = staticSpec(`
+domain = "par2"
+main_pipe = "fan_out"
+[concept.Combined]
+description = "Combined result"
+[pipe.fan_out]
+type = "PipeParallel"
+description = "Two analyses, combined"
+inputs = { text = "Text" }
+output = "Combined"
+combined_output = "combo"
+branches = [
+  { pipe = "analyze_a", result = "a" },
+  { pipe = "analyze_b", result = "b" },
+]
+[pipe.analyze_a]
+type = "PipeLLM"
+description = "A"
+inputs = { text = "Text" }
+output = "Text"
+prompt = "p"
+[pipe.analyze_b]
+type = "PipeLLM"
+description = "B"
+inputs = { text = "Text" }
+output = "Text"
+prompt = "p"
+`);
+    expect(addressOf(spec, "fan_out")).toBe("par2.fan_out:combined");
+    expect(
+      readingsJoin(spec)?.valueOf(spec.nodes[0].io.outputs[0].digest ?? "")?.standing.value,
+    ).toBe("deliverable");
+  });
+
+  it("finds a condition's output named after its first outcome, not the default branch", () => {
+    const spec = staticSpec(`
+domain = "desk"
+main_pipe = "route"
+[pipe.route]
+type            = "PipeCondition"
+description     = "Route on the level"
+inputs          = { level = "Text", text = "Text" }
+output          = "Text"
+expression      = "level"
+outcomes        = { high = "write_a" }
+default_outcome = "write_b"
+[pipe.write_a]
+type = "PipeSequence"
+description = "A"
+inputs = { text = "Text" }
+output = "Text"
+steps = [ { pipe = "w", result = "alpha" } ]
+[pipe.write_b]
+type = "PipeSequence"
+description = "B"
+inputs = { text = "Text" }
+output = "Text"
+steps = [ { pipe = "w", result = "beta" } ]
+[pipe.w]
+type = "PipeLLM"
+description = "w"
+inputs = { text = "Text" }
+output = "Text"
+prompt = "p @text"
+`);
+    expect(addressOf(spec, "route")).toBe("desk.route:alpha");
+    expect(addressOf(spec, "write_b")).toBe("desk.route:alpha");
+  });
 });
 
 describe("readingsJoin on a run's graph", () => {
