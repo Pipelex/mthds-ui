@@ -45,6 +45,8 @@ describe("DEFAULT_GUIDED_PROGRESS_STRINGS", () => {
   it("names the high-stakes steps under way after what the run is about", () => {
     const { workingAbout } = DEFAULT_GUIDED_PROGRESS_STRINGS;
     expect(workingAbout(null, [], "12s")).toBe("Working on it · 12s");
+    // A step that is the whole method is what the run is about, and is said once.
+    expect(workingAbout("Deciding", ["Deciding"], "12s")).toBe("High stakes: Deciding · 12s");
     expect(workingAbout("Reviewing your NDA", [], null)).toBe("Reviewing your NDA");
     expect(workingAbout("Reviewing your NDA", ["Deciding"], "12s")).toBe(
       "Reviewing your NDA · High stakes: Deciding · 12s",

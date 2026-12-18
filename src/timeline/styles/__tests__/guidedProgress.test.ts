@@ -38,7 +38,6 @@ import {
   buildGuidedProgress,
   chapterState,
   chapterTimeMs,
-  failedHighStakes,
   foreseenOutcomes,
   guidedChapters,
   staysOpen,
@@ -646,8 +645,12 @@ describe("high stakes", () => {
 
   it("names the high-stakes step under way, the group around it saying nothing", () => {
     const progress = buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, VETTING);
-    expect(progress.highStakes).toEqual({ running: [JUDGING], failed: [] });
-    expect(failedHighStakes(progress)).toBeNull();
+    expect(progress.highStakes).toEqual({
+      running: [JUDGING],
+      failed: [],
+      reached: [JUDGING.key],
+      failedAt: null,
+    });
   });
 
   it("names it still when the reader closed the group holding it", () => {
@@ -661,13 +664,20 @@ describe("high stakes", () => {
 
   it("names the high-stakes step a run failed at", () => {
     const progress = buildGuidedProgress(VET_CONTRACT_FAILED_SNAPSHOT, VETTING);
-    expect(progress.highStakes).toEqual({ running: [], failed: [JUDGING] });
-    expect(failedHighStakes(progress)).toEqual(JUDGING);
+    expect(progress.highStakes).toEqual({
+      running: [],
+      failed: [JUDGING],
+      reached: [JUDGING.key],
+      failedAt: JUDGING,
+    });
   });
 
   it("names none once it ended well, in a method with none, or without readings", () => {
-    const none = { running: [], failed: [] };
-    expect(buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), VETTING).highStakes).toEqual(none);
+    const none = { running: [], failed: [], reached: [], failedAt: null };
+    expect(buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), VETTING).highStakes).toEqual({
+      ...none,
+      reached: [JUDGING.key],
+    });
     expect(buildGuidedProgress(SCREEN_CANDIDATE_DECIDING_SNAPSHOT, SCREENING).highStakes).toEqual(
       none,
     );
@@ -688,6 +698,226 @@ describe("high stakes", () => {
     ).find((progress) => progress.highStakes.running.length > 0);
     expect(running?.highStakes.running.map((step) => step.title)).toEqual(["Condense the filing"]);
     expect(running?.lines[2].expanded).toBe(false);
+  });
+});
+
+/** A group of groups of parallel steps, and a batch over a sequence: high-stakes steps no line shows by itself. */
+const DEEP = `
+domain      = "deep"
+description = "Nest steps past what a checklist draws"
+main_pipe   = "main"
+
+[concept.Note]
+description = "A note"
+refines     = "Text"
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Run the groups, then the batch"
+inputs      = { doc = "Text", pages = "Text[]" }
+output      = "Note[]"
+steps = [
+  { pipe = "outer", result = "first" },
+  { pipe = "each_page", batch_over = "pages", batch_as = "page", result = "notes" },
+]
+
+[pipe.outer]
+type        = "PipeSequence"
+description = "Outer group"
+inputs      = { doc = "Text" }
+output      = "Note"
+steps       = [{ pipe = "middle", result = "first" }]
+
+[pipe.middle]
+type        = "PipeSequence"
+description = "Middle group"
+inputs      = { doc = "Text" }
+output      = "Note"
+steps       = [{ pipe = "inner", result = "first" }]
+
+[pipe.inner]
+type        = "PipeSequence"
+description = "Inner group"
+inputs      = { doc = "Text" }
+output      = "Note"
+steps = [
+  { pipe = "weigh", result = "weighed" },
+  { pipe = "approve", result = "first" },
+]
+
+[pipe.weigh]
+type        = "PipeLLM"
+description = "Weigh it"
+inputs      = { doc = "Text" }
+output      = "Note"
+hints       = { stakes = "high" }
+prompt      = "Weigh @doc"
+
+[pipe.approve]
+type        = "PipeLLM"
+description = "Approve it"
+inputs      = { doc = "Text" }
+output      = "Note"
+hints       = { stakes = "high" }
+prompt      = "Approve @doc"
+
+[pipe.each_page]
+type        = "PipeSequence"
+description = "Handle a page"
+inputs      = { page = "Text" }
+output      = "Note"
+steps = [
+  { pipe = "read_page", result = "read" },
+  { pipe = "sign_page", result = "note" },
+]
+
+[pipe.read_page]
+type        = "PipeLLM"
+description = "Read the page"
+inputs      = { page = "Text" }
+output      = "Note"
+prompt      = "Read @page"
+
+[pipe.sign_page]
+type        = "PipeLLM"
+description = "Sign the page"
+inputs      = { read = "Note" }
+output      = "Note"
+hints       = { stakes = "high" }
+prompt      = "Sign @read"
+`;
+
+describe("high stakes beneath what the checklist draws", () => {
+  const options = { ...methodOf(DEEP), entryPipeRef: "deep.main" };
+  const pipe = (code: string, type: string) => ({ code, ref: `deep.${code}`, type });
+  const recorded = (invocations: RecordedRun["invocations"]): RecordedRun => ({
+    pipelineRunId: "run_deep",
+    mode: "live",
+    day: "2026-12-18",
+    invocations: [
+      { path: "deep.main", pipe: pipe("main", "PipeSequence"), startedAt: "10:00:00.000" },
+      ...invocations,
+    ],
+  });
+  const INNER = "deep.main/step_1/step_1/step_1";
+  const nested = recorded([
+    { path: "deep.main/step_1", pipe: pipe("outer", "PipeSequence"), startedAt: "10:00:00.000" },
+    {
+      path: "deep.main/step_1/step_1",
+      pipe: pipe("middle", "PipeSequence"),
+      startedAt: "10:00:00.000",
+    },
+    { path: INNER, pipe: pipe("inner", "PipeSequence"), startedAt: "10:00:00.000" },
+    {
+      path: `${INNER}/step_1`,
+      pipe: pipe("weigh", "PipeLLM"),
+      startedAt: "10:00:00.000",
+      endedAt: "10:00:05.000",
+    },
+    { path: `${INNER}/step_2`, pipe: pipe("approve", "PipeLLM"), startedAt: "10:00:05.000" },
+  ]);
+
+  it("tells one step from the next past the cap on the depth", () => {
+    const at = (clock: string) =>
+      buildGuidedProgress(snapshotAt(nested, clock), options).highStakes;
+    expect(at("10:00:02.000").running).toEqual([{ key: `${INNER}/step_1`, title: "Weigh it" }]);
+    expect(at("10:00:06.000").running).toEqual([{ key: `${INNER}/step_2`, title: "Approve it" }]);
+    expect(at("10:00:06.000").reached).toEqual([`${INNER}/step_1`, `${INNER}/step_2`]);
+  });
+
+  it("follows a batch's items, naming a step of theirs only while one of them is in it", () => {
+    const BATCH = "deep.main/step_2";
+    const item = (
+      ordinal: number,
+      [start, sign, end]: [string, string, string],
+    ): RecordedRun["invocations"] => [
+      {
+        path: `${BATCH}/item_${ordinal}`,
+        pipe: pipe("each_page", "PipeSequence"),
+        startedAt: start,
+        endedAt: end,
+      },
+      {
+        path: `${BATCH}/item_${ordinal}/step_1`,
+        pipe: pipe("read_page", "PipeLLM"),
+        startedAt: start,
+        endedAt: sign,
+      },
+      {
+        path: `${BATCH}/item_${ordinal}/step_2`,
+        pipe: pipe("sign_page", "PipeLLM"),
+        startedAt: sign,
+        endedAt: end,
+      },
+    ];
+    const run = recorded([
+      {
+        path: BATCH,
+        pipe: pipe("each_page_batch", "PipeBatch"),
+        startedAt: "10:00:00.000",
+        fanOut: { at: "10:00:00.000", itemCount: 2 },
+      },
+      ...item(1, ["10:00:00.000", "10:00:02.000", "10:00:04.000"]),
+      ...item(2, ["10:00:04.000", "10:00:06.000", "10:00:08.000"]),
+    ]);
+    const SIGNING = { key: `${BATCH}/*/step_2`, title: "Sign the page" };
+    const at = (clock: string) => buildGuidedProgress(snapshotAt(run, clock), options).highStakes;
+    expect(at("10:00:01.000")).toMatchObject({ running: [], reached: [] });
+    expect(at("10:00:03.000")).toMatchObject({ running: [SIGNING], reached: [SIGNING.key] });
+    // The first item signed, the second still reads: the step is under way nowhere, and reached.
+    expect(at("10:00:05.000")).toMatchObject({ running: [], reached: [SIGNING.key] });
+    expect(at("10:00:07.000")).toMatchObject({ running: [SIGNING], reached: [SIGNING.key] });
+  });
+
+  it("blames a high-stakes step for the failure only when the failure is in it", () => {
+    const failing = (deepest: "weigh" | "other"): RecordedRun => {
+      const end = { endedAt: "10:00:03.000", outcome: "failed" as const };
+      return recorded([
+        // A shallow high-stakes step failing beside a deeper failure of an ordinary one.
+        {
+          path: "deep.main/step_1",
+          pipe: pipe("weigh", "PipeLLM"),
+          startedAt: "10:00:00.000",
+          ...end,
+        },
+        ...(deepest === "other"
+          ? [
+              {
+                path: "deep.main/step_1/step_1",
+                pipe: pipe("read_page", "PipeLLM"),
+                startedAt: "10:00:00.000",
+                ...end,
+              },
+            ]
+          : []),
+        {
+          path: "deep.main/step_2",
+          pipe: pipe("middle", "PipeSequence"),
+          startedAt: "10:00:00.000",
+          ...end,
+        },
+        {
+          path: "deep.main/step_2/step_1",
+          pipe: pipe("read_page", "PipeLLM"),
+          startedAt: "10:00:00.000",
+          ...end,
+        },
+      ]);
+    };
+    const at = (run: RecordedRun) => {
+      const first = { ...run.invocations[0], endedAt: "10:00:03.000", outcome: "failed" as const };
+      const snapshot = snapshotAt(
+        { ...run, invocations: [first, ...run.invocations.slice(1)] },
+        "10:00:04.000",
+      );
+      return buildGuidedProgress(snapshot, options);
+    };
+    const progress = at(failing("weigh"));
+    expect(progress.failure?.path).toBe("deep.main/step_2/step_1");
+    expect(progress.highStakes.failed).toHaveLength(1);
+    expect(progress.highStakes.failedAt).toBeNull();
+    // The deepest failure beneath the high-stakes step is that step's.
+    expect(at(failing("other")).highStakes.failedAt?.key).toBe("deep.main/step_1");
   });
 });
 
@@ -727,6 +957,20 @@ describe("foreseenOutcomes", () => {
     expect(outlineOfOutcomes(line, { ...VETTING, ...options })).toEqual([
       "Short: null",
       "Long or otherwise: null",
+    ]);
+  });
+
+  it("says every option a shared branch is taken on, and leaves out a guard sharing its target", () => {
+    const shared = vetContractBundle.replace(
+      'negotiate = "write_counter_offer", refuse = "write_refusal" }',
+      'negotiate = "write_acceptance", refuse = "fail" }',
+    );
+    expect(shared).not.toBe(vetContractBundle);
+    const options = { ...methodOf(shared), entryPipeRef: CONTRACT_ROOT };
+    const line = decisionOf(VET_CONTRACT_JUDGING_SNAPSHOT, options);
+    expect(outlineOfOutcomes(line, options)).toEqual([
+      "Sign it or Negotiate: null",
+      "Refuse: negative",
     ]);
   });
 
@@ -780,6 +1024,16 @@ describe("chapterTimeMs", () => {
       ),
       VETTING,
     );
+    // Canceled between two steps of one stage: the first ended, the stage did not.
+    const between = buildGuidedProgress(
+      snapshotAt(
+        { ...SCREEN_CANDIDATE_RUN, stopped: { at: "16:00:14.910", status: "canceled" } },
+        "16:00:14.910",
+      ),
+      SCREENING,
+    );
+    expect(between.chapters[1].state).toBe(SIMPLE_LINE_STATE.STOPPED);
+    expect(chapterTimeMs(between.chapters[1], null)).toBeNull();
     expect(canceled.chapters.map((chapter) => chapterTimeMs(chapter, null))).toEqual([
       5_180,
       null,
@@ -810,6 +1064,46 @@ describe("the subject and the result", () => {
     });
     expect(resultAt(last(VET_CONTRACT_SNAPSHOTS))?.state).toBe("done");
     expect(resultAt(VET_CONTRACT_FAILED_SNAPSHOT)?.state).toBe("notRun");
+  });
+
+  it("names the result of a method whose steps all have no line", () => {
+    const bundle = `
+domain      = "plain"
+description = "Assemble a note"
+main_pipe   = "main"
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Assemble"
+inputs      = { name = "Text" }
+output      = "Text"
+steps       = [{ pipe = "assemble", result = "note" }]
+
+[pipe.assemble]
+type        = "PipeCompose"
+description = "Assemble the note"
+inputs      = { name = "Text" }
+output      = "Text"
+template    = "Hello $name"
+`;
+    const step = (path: string, code: string, type: string) => ({
+      path,
+      pipe: { code, ref: `plain.${code}`, type },
+      startedAt: "10:00:00.000",
+      endedAt: "10:00:01.000",
+    });
+    const run: RecordedRun = {
+      pipelineRunId: "run_plain",
+      mode: "live",
+      day: "2026-12-18",
+      invocations: [
+        step("plain.main", "main", "PipeSequence"),
+        step("plain.main/step_1", "assemble", "PipeCompose"),
+      ],
+    };
+    const progress = buildGuidedProgress(snapshotAt(run, "10:00:02.000"), methodOf(bundle));
+    expect(progress.lines).toEqual([]);
+    expect(progress.result).toMatchObject({ title: "Note", state: "done" });
   });
 
   it("names neither without readings", () => {

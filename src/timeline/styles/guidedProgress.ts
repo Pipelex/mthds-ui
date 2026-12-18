@@ -29,31 +29,40 @@
  */
 import {
   isOutcomeTone,
-  type ChoiceOptionWords,
   type OutcomeTone,
-  type PipeBlueprintUnion,
+  type PipeConditionBlueprint,
+  type PipeSequenceBlueprint,
 } from "@graph/types";
 import {
   activityTitle,
   branchOutcomeWords,
   conditionBranches,
+  outcomeTone,
   outcomeWordsOf,
-  type OutcomeKey,
 } from "@graph/styles/methodWords";
 import { OPEN_THRESHOLD, ownEntry } from "@graph/styles/simple/meaning";
 import { PIPE_STAGES, type PipeStage } from "@graph/styles/simple/vocabularies";
 import {
+  SITE_ITEM_SEGMENT,
+  readingAt,
   readingSite,
   type InputReading,
   type MethodReadings,
   type OutputReading,
   type StepReading,
 } from "./methodReadings";
-import { pipeOf, type TimelinePipeRegistry } from "./registryJoin";
+import {
+  joinBatch,
+  joinedSequence,
+  pipeOf,
+  titleOf,
+  type TimelinePipeRegistry,
+} from "./registryJoin";
 import {
   SIMPLE_LINE_KIND,
   SIMPLE_LINE_STATE,
   buildSimpleProgress,
+  lineStateOf,
   type SimpleLineState,
   type SimpleProgress,
   type SimpleProgressLine,
@@ -65,6 +74,8 @@ import {
   type ProgressSnapshot,
   type RunProgressStatus,
 } from "../progressSnapshot";
+import { PATH_SEGMENT_KIND, parsePathSegment } from "../invocationPath";
+import { buildInvocationTree, isBatchNode, type InvocationTreeNode } from "../invocationTree";
 import { invocationTimes } from "../timelineTime";
 
 /** The stage that labels no chapter, as it labels no band: a chapter of it would relabel every chapter after it. */
@@ -103,6 +114,13 @@ export interface GuidedHighStakes {
   running: GuidedStep[];
   /** Those that failed, in the same order. */
   failed: GuidedStep[];
+  /**
+   * The key of each one the run reached, however it stands: a step inside a
+   * batch is under way again at each item, and is news the first time only.
+   */
+  reached: string[];
+  /** The one a failed run failed at: the deepest holding the run's failure, or `null` when that is in none. */
+  failedAt: GuidedStep | null;
 }
 
 /** What the run is about, for the headline while it goes on. */
@@ -142,11 +160,11 @@ export interface GuidedProgress extends SimpleProgress {
   /**
    * The high-stakes steps under way and failed, wherever they are: a step
    * inside a group the reader closed, or inside a batch, counts as well as one
-   * a line shows, so closing a line silences nothing.
+   * a line shows, so neither a closed line nor the cap on the depth silences one.
    */
   highStakes: GuidedHighStakes;
   about: GuidedAbout;
-  /** `null` when there is no line, or the readings name no result. */
+  /** `null` when the readings name no result. */
   result: GuidedResult | null;
 }
 
@@ -292,10 +310,11 @@ export function guidedChapters(
  * How long a chapter took, or has been going: from the first start among its
  * lines to their last end, or to the reading clock while the run is in it, the
  * moments between two of its steps counted. `null` when none of its lines
- * started, and when one was stopped, since a canceled step records no end, so
- * how long its stage took is not known.
+ * started, and for a stopped chapter: a canceled step records no end, and a
+ * run canceled between two steps did not finish the stage.
  */
 export function chapterTimeMs(chapter: GuidedChapter, nowMs: number | null): number | null {
+  if (chapter.state === SIMPLE_LINE_STATE.STOPPED) return null;
   let startMs: number | null = null;
   let endMs: number | null = null;
   let goingOn = chapter.state === SIMPLE_LINE_STATE.RUNNING;
@@ -345,7 +364,7 @@ function isHighStakes(reading: StepReading | null): boolean {
   return reading?.stakes.value === "high";
 }
 
-/** Whether the method has any high-stakes step, so that a method with none is projected once. */
+/** Whether the method has any high-stakes step, so that the runs of a method with none are not searched. */
 function hasHighStakes(readings: MethodReadings): boolean {
   return (
     Object.values(readings.sites).some((site) => isHighStakes(site.reading)) ||
@@ -353,69 +372,147 @@ function hasHighStakes(readings: MethodReadings): boolean {
   );
 }
 
+/** A high-stakes invocation of a run. */
+interface HighStakesNode extends GuidedStep {
+  state: SimpleLineState;
+}
+
+/** The key of the line standing for an invocation: its path, a batch's items written as the one segment their line has. */
+function lineKeyOf(path: string): string {
+  return path
+    .split("/")
+    .map((segment) =>
+      parsePathSegment(segment).kind === PATH_SEGMENT_KIND.ITEM ? SITE_ITEM_SEGMENT : segment,
+    )
+    .join("/");
+}
+
 /**
- * The high-stakes lines in a state, in drawing order: the deepest of a nest of
- * them, since it says where the stakes are, except that a batch stands for its
- * items.
+ * Every high-stakes invocation the run reached, in tree order. Read off the
+ * invocations rather than off the lines, which say less than the run: a group
+ * the reader closed, the cap on the depth and a batch's one line for all its
+ * items each leave steps out. The one step of a batch's branch, where the batch
+ * reads as that step, is the batch's own step and counts once, as the batch.
  */
-function highStakesIn(lines: readonly SimpleProgressLine[], state: SimpleLineState): GuidedStep[] {
-  return lines.flatMap((line) => {
-    const own = line.state === state && isHighStakes(line.reading);
-    if (own && line.kind === SIMPLE_LINE_KIND.FOR_EACH)
-      return [{ key: line.key, title: line.title }];
-    const inside = highStakesIn(line.children, state);
-    return inside.length === 0 && own ? [{ key: line.key, title: line.title }] : inside;
-  });
+function highStakesNodes(
+  snapshot: ProgressSnapshot,
+  readings: MethodReadings,
+  registry: TimelinePipeRegistry | undefined,
+): HighStakesNode[] {
+  const found: HighStakesNode[] = [];
+  const visit = (
+    node: InvocationTreeNode,
+    parentSequence: PipeSequenceBlueprint | null,
+    stepsAround: readonly string[],
+  ) => {
+    const invocation = node.invocation;
+    const step = ownEntry(readings.sites, readingSite(invocation.path))?.step ?? invocation.path;
+    if (isHighStakes(readingAt(readings, invocation)) && !stepsAround.includes(step)) {
+      const title = isBatchNode(node)
+        ? joinBatch(registry, node, parentSequence).title
+        : titleOf(registry, invocation.pipe_ref, invocation.pipe_code);
+      found.push({
+        key: lineKeyOf(invocation.path),
+        title: title.title,
+        state: lineStateOf(invocation),
+      });
+    }
+    const sequence = joinedSequence(registry, node);
+    for (const child of node.children) visit(child, sequence, [...stepsAround, step]);
+  };
+  for (const root of buildInvocationTree(snapshot)) visit(root, null, []);
+  return found;
+}
+
+/**
+ * The high-stakes steps in a state, each once however many items of a batch
+ * are in it, and the deepest of a nest of them, since it says where the stakes
+ * are.
+ */
+function stepsIn(nodes: readonly HighStakesNode[], state: SimpleLineState): GuidedStep[] {
+  const steps = new Map<string, GuidedStep>();
+  for (const node of nodes) {
+    if (node.state === state) steps.set(node.key, { key: node.key, title: node.title });
+  }
+  const all = [...steps.values()];
+  return all.filter((step) => !all.some((other) => other.key.startsWith(`${step.key}/`)));
 }
 
 function highStakesOf(
   snapshot: ProgressSnapshot,
   options: GuidedProgressOptions,
+  failure: SimpleProgress["failure"],
 ): GuidedHighStakes {
-  if (!options.readings || !hasHighStakes(options.readings)) return { running: [], failed: [] };
-  // Read off the checklist with every line open, so what the reader closed,
-  // or a batch holds, is seen too.
-  const { lines } = buildSimpleProgress(snapshot, {
-    ...options,
-    expanded: undefined,
-    opensByDefault: () => true,
-  });
+  if (!options.readings || !hasHighStakes(options.readings)) {
+    return { running: [], failed: [], reached: [], failedAt: null };
+  }
+  const nodes = highStakesNodes(snapshot, options.readings, options.pipeRegistry);
+  const failureKey = failure?.path == null ? null : lineKeyOf(failure.path);
+  // In tree order a step comes before the steps inside it, so the last is the deepest.
+  const failedAt =
+    nodes
+      .filter(
+        ({ key, state }) =>
+          state === SIMPLE_LINE_STATE.FAILED &&
+          failureKey !== null &&
+          (failureKey === key || failureKey.startsWith(`${key}/`)),
+      )
+      .at(-1) ?? null;
   return {
-    running: highStakesIn(lines, SIMPLE_LINE_STATE.RUNNING),
-    failed: highStakesIn(lines, SIMPLE_LINE_STATE.FAILED),
+    running: isRunEnded(snapshot.status) ? [] : stepsIn(nodes, SIMPLE_LINE_STATE.RUNNING),
+    failed: stepsIn(nodes, SIMPLE_LINE_STATE.FAILED),
+    reached: [
+      ...new Set(
+        nodes.filter(({ state }) => state !== SIMPLE_LINE_STATE.UPCOMING).map(({ key }) => key),
+      ),
+    ],
+    failedAt: failedAt && { key: failedAt.key, title: failedAt.title },
   };
-}
-
-/** The high-stakes step a failed run failed in: the first that failed at or beneath the line holding its failure. */
-export function failedHighStakes(progress: GuidedProgress): GuidedStep | null {
-  const key = progress.failure?.lineKey ?? null;
-  if (key === null) return null;
-  return (
-    progress.highStakes.failed.find((step) => step.key === key || step.key.startsWith(`${key}/`)) ??
-    null
-  );
 }
 
 // ─── Decisions ───────────────────────────────────────────────────────────────
 
-/** The tone the method states for one outcome: its own, else that of the verdict option it is taken on. */
-function statedTone(
-  condition: PipeBlueprintUnion | null,
-  key: OutcomeKey,
-  option: ChoiceOptionWords | undefined,
-): OutcomeTone | null {
-  const own = outcomeWordsOf(condition, key)?.tone;
-  if (own) return own;
-  return isOutcomeTone(option?.tone) ? option.tone : null;
+/**
+ * A condition whose outcomes carry the words they read in: its own, and where
+ * it gives none, for a condition routing on a verdict, those of the verdict
+ * option the outcome is taken on, as the flowchart's arrows read. Worded
+ * before the outcomes are grouped by what they lead to, so a branch several
+ * outcomes share says each of them.
+ */
+function wordedCondition(
+  condition: PipeConditionBlueprint,
+  answers: StepReading["answers"],
+): PipeConditionBlueprint {
+  const words = { ...condition.outcome_words };
+  for (const key of Object.keys(condition.outcome_map)) {
+    const option = ownEntry(answers, key);
+    if (!option) continue;
+    const own = outcomeWordsOf(condition, key);
+    words[key] = {
+      label: own?.label ?? option.label,
+      description: own?.description ?? option.description,
+      tone: own?.tone ?? (isOutcomeTone(option.tone) ? option.tone : null),
+    };
+  }
+  return { ...condition, outcome_words: words };
+}
+
+/** The condition a decision's line runs, worded, when the registry holds it. */
+function conditionOf(
+  line: SimpleProgressLine,
+  pipeRegistry: TimelinePipeRegistry | undefined,
+): PipeConditionBlueprint | null {
+  if (line.kind !== SIMPLE_LINE_KIND.DECISION || line.pipeRef === null) return null;
+  const condition = pipeOf(pipeRegistry, line.pipeRef);
+  if (condition?.type !== "PipeCondition") return null;
+  return wordedCondition(condition, line.reading?.answers ?? {});
 }
 
 /**
  * The ways a decision not taken yet can go, one per pipe its outcomes lead to
- * (`conditionBranches`): the words and the tone its outcome table gives each,
- * else, for a condition routing on a verdict, those of the verdict option it
- * is taken on, as the flowchart's arrows read. A branch several outcomes share
- * takes a tone only when all of them agree on it. A default outcome that only
- * fails the run is left out: it guards the decision, and is no way it can go.
+ * (`conditionBranches`), in the words of its condition (`wordedCondition`). A
+ * default outcome that only fails the run is left out, beside another outcome
+ * leading to `fail` too: it guards the decision, and is no way it can go.
  *
  * Empty on any other line, on a decision that took its outcome or whose
  * branches are drawn beneath it, and without the registry's condition.
@@ -426,33 +523,20 @@ export function foreseenOutcomes(
 ): GuidedOutcome[] {
   const ahead =
     line.state === SIMPLE_LINE_STATE.UPCOMING || line.state === SIMPLE_LINE_STATE.RUNNING;
-  if (line.kind !== SIMPLE_LINE_KIND.DECISION || !ahead) return [];
-  if (line.outcome?.resolved || line.children.length > 0 || line.pipeRef === null) return [];
-  const condition = pipeOf(pipeRegistry, line.pipeRef);
-  if (condition?.type !== "PipeCondition") return [];
-  const optionOf = (key: OutcomeKey) =>
-    key === null ? undefined : ownEntry(line.reading?.answers, key);
-  return conditionBranches(condition)
-    .filter(({ target, outcomes }) => target !== "fail" || outcomes.some((key) => key !== null))
-    .map(({ target, outcomes, label }) => {
-      const words = branchOutcomeWords(condition, outcomes);
-      const sole = outcomes.length === 1 ? optionOf(outcomes[0]) : undefined;
-      const ownLabel = outcomes.some((key) => outcomeWordsOf(condition, key)?.label);
-      const tones = outcomes.map((key) => statedTone(condition, key, optionOf(key)));
-      const agreed = tones.every((tone) => tone === tones[0]) ? (tones[0] ?? null) : null;
-      return {
-        target,
-        label: ownLabel ? label : (sole?.label ?? label),
-        description: words.description ?? sole?.description ?? null,
-        tone: agreed ?? words.tone,
-      };
-    });
+  if (!ahead || line.outcome?.resolved || line.children.length > 0) return [];
+  const worded = conditionOf(line, pipeRegistry);
+  if (!worded) return [];
+  const condition = worded.default_outcome === "fail" ? { ...worded, default_outcome: "" } : worded;
+  return conditionBranches(condition).map(({ target, outcomes, label }) => ({
+    target,
+    label,
+    ...branchOutcomeWords(condition, outcomes),
+  }));
 }
 
 /**
- * The lines with each outcome a decision took in the words and tone it was
- * foreseen in: an outcome the condition gives no label or tone takes those of
- * the verdict option it was taken on, when the condition routes on a verdict.
+ * The lines with each outcome a decision took in the words it was foreseen in,
+ * those of the verdict option it was taken on where its condition gives none.
  */
 function withVerdictWords(
   lines: SimpleProgressLine[],
@@ -462,21 +546,15 @@ function withVerdictWords(
     const children =
       line.children.length > 0 ? withVerdictWords(line.children, pipeRegistry) : line.children;
     const outcome = line.outcome;
-    const option =
-      line.kind === SIMPLE_LINE_KIND.DECISION && outcome?.resolved && outcome.key !== null
-        ? ownEntry(line.reading?.answers, outcome.key)
-        : undefined;
-    if (!outcome || !option) return { ...line, children };
-    const condition = line.pipeRef === null ? null : pipeOf(pipeRegistry, line.pipeRef);
+    const words = outcome?.resolved
+      ? outcomeWordsOf(conditionOf(line, pipeRegistry), outcome.key)
+      : null;
+    if (!outcome || !words) return { ...line, children };
+    const { label, description } = words;
     return {
       ...line,
       children,
-      outcome: {
-        ...outcome,
-        label: outcome.label ?? option.label ?? null,
-        description: outcome.description ?? option.description ?? null,
-        tone: statedTone(condition, outcome.key, option) ?? outcome.tone,
-      },
+      outcome: { ...outcome, label, description, tone: outcomeTone(words) },
     };
   });
 }
@@ -493,7 +571,7 @@ function resultOf(
   progress: SimpleProgress,
   readings: MethodReadings | undefined,
 ): GuidedResult | null {
-  if (!readings?.output || progress.lines.length === 0) return null;
+  if (!readings?.output) return null;
   let state: SimpleLineState = SIMPLE_LINE_STATE.UPCOMING;
   if (progress.status === RUN_PROGRESS_STATUS.SUCCEEDED) state = SIMPLE_LINE_STATE.DONE;
   else if (isRunEnded(progress.status)) state = SIMPLE_LINE_STATE.NOT_RUN;
@@ -518,7 +596,7 @@ export function buildGuidedProgress(
     ...progress,
     lines,
     chapters: guidedChapters(lines, options.readings, progress.status),
-    highStakes: highStakesOf(snapshot, options),
+    highStakes: highStakesOf(snapshot, options, progress.failure),
     about: {
       activity:
         entryPipeRef === null ? null : activityTitle(pipeOf(options.pipeRegistry, entryPipeRef)),

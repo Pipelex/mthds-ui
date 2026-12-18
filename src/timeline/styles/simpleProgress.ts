@@ -37,6 +37,7 @@ import { PATH_SEGMENT_KIND, invocationPathDepth } from "../invocationPath";
 import {
   buildInvocationTree,
   compareSiblings,
+  isBatchNode,
   isItemNode,
   isOutcomeNode,
   type InvocationTreeNode,
@@ -261,6 +262,8 @@ export interface SimpleRunNote {
 export interface SimpleRunFailure {
   /** The top-level line holding the deepest failure, `null` when the entry pipe itself failed with nothing beneath it failing. */
   lineKey: string | null;
+  /** The invocation path of the deepest failure, `null` when the snapshot names no failed invocation. */
+  path: string | null;
   /** The problem that ended the deepest failed invocation carrying one. */
   problem: Problem | null;
   /** True when a drawn line shows that problem, so the headline need not. */
@@ -337,7 +340,7 @@ const STATE_OF_STATUS: Record<InvocationStatus, SimpleLineState> = {
  * know is read from the invocation's moments rather than refused: ended, going
  * on, or not started.
  */
-function stateOf(invocation: ProgressInvocation): SimpleLineState {
+export function lineStateOf(invocation: ProgressInvocation): SimpleLineState {
   if (Object.hasOwn(STATE_OF_STATUS, invocation.status)) {
     return STATE_OF_STATUS[invocation.status];
   }
@@ -348,14 +351,6 @@ function stateOf(invocation: ProgressInvocation): SimpleLineState {
 /** Whether a line's work is going on or in trouble, which keeps its children drawn. */
 function isActiveState(state: SimpleLineState): boolean {
   return state === SIMPLE_LINE_STATE.RUNNING || state === SIMPLE_LINE_STATE.FAILED;
-}
-
-function isBatchNode(node: InvocationTreeNode): boolean {
-  return (
-    node.invocation.pipe_type === "PipeBatch" ||
-    node.invocation.batch !== undefined ||
-    node.children.some(isItemNode)
-  );
 }
 
 function kindOfNode(ctx: Context, node: InvocationTreeNode): SimpleLineKind {
@@ -685,7 +680,7 @@ function deepestBeneath(
   let foundDepth = -1;
   const visit = (current: InvocationTreeNode) => {
     for (const child of current.children) {
-      if (stateOf(child.invocation) === state && !hidesAsPlumbing(ctx, child, current)) {
+      if (lineStateOf(child.invocation) === state && !hidesAsPlumbing(ctx, child, current)) {
         const depth = invocationPathDepth(child.invocation.path);
         if (depth > foundDepth) {
           found = child;
@@ -710,13 +705,13 @@ function nowLine(
   // Under a failed group, work still going on beside the failure is about to
   // be canceled, so the failure is what the line names.
   const [first, second] =
-    stateOf(node.invocation) === SIMPLE_LINE_STATE.FAILED
+    lineStateOf(node.invocation) === SIMPLE_LINE_STATE.FAILED
       ? [SIMPLE_LINE_STATE.FAILED, SIMPLE_LINE_STATE.RUNNING]
       : [SIMPLE_LINE_STATE.RUNNING, SIMPLE_LINE_STATE.FAILED];
   const target = deepestBeneath(ctx, node, first) ?? deepestBeneath(ctx, node, second);
   if (!target) return null;
   const invocation = target.invocation;
-  const state = stateOf(invocation);
+  const state = lineStateOf(invocation);
   const line = blankLine(
     `${node.invocation.path}#now`,
     SIMPLE_LINE_KIND.NOW,
@@ -777,7 +772,7 @@ function branchStepLines(
   // earlier step, never will, so a step is done once every other item passed it.
   const unseen = Math.max(0, (batchNode.invocation.batch?.total ?? 0) - items.length);
   const pending = items.filter((item) => {
-    const itemState = stateOf(item.invocation);
+    const itemState = lineStateOf(item.invocation);
     return itemState === SIMPLE_LINE_STATE.RUNNING || itemState === SIMPLE_LINE_STATE.UPCOMING;
   });
   // An item that runs a batch directly holds that batch's own items rather than
@@ -812,7 +807,7 @@ function branchStepLines(
     let stuck = 0;
     let skippedItems = 0;
     for (const node of group) {
-      addToTally(tally, stateOf(node.invocation));
+      addToTally(tally, lineStateOf(node.invocation));
       gather(hidden, node.invocation);
       gatherBeneath(node, null, hidden);
       const trouble = troubleWithin(node);
@@ -907,7 +902,7 @@ function troubleWithin(
 /** How many of a batch node's items were skipped whole. */
 function skippedItemsOf(node: InvocationTreeNode): number {
   return node.children.filter(
-    (child) => isItemNode(child) && stateOf(child.invocation) === SIMPLE_LINE_STATE.SKIPPED,
+    (child) => isItemNode(child) && lineStateOf(child.invocation) === SIMPLE_LINE_STATE.SKIPPED,
   ).length;
 }
 
@@ -919,7 +914,7 @@ function forEachLine(
   parentSequence: PipeSequenceBlueprint | null,
 ): SimpleProgressLine {
   const invocation = node.invocation;
-  const state = stateOf(invocation);
+  const state = lineStateOf(invocation);
   const joined = joinBatch(ctx.registry, node, parentSequence);
   const line = blankLine(invocation.path, SIMPLE_LINE_KIND.FOR_EACH, state, joined.title);
   line.pipeRef = invocation.pipe_ref;
@@ -1004,7 +999,7 @@ function childLines(
     node.invocation.pipe_type === "PipeParallel" &&
     shownBranchCount(ctx, node) > ctx.wideParallelThreshold
   ) {
-    lines = foldFinished(node, lines);
+    lines = foldFinished(ctx, node, lines);
   }
   return lines;
 }
@@ -1040,8 +1035,17 @@ function shownBranchCount(ctx: Context, node: InvocationTreeNode): number {
  * first of them stood. A finished branch the reader opened stays its own line,
  * open, so what they opened does not vanish when it ends.
  */
-function foldFinished(node: InvocationTreeNode, lines: SimpleProgressLine[]): SimpleProgressLine[] {
-  const finished = lines.filter((line) => line.state === SIMPLE_LINE_STATE.DONE && !line.expanded);
+function foldFinished(
+  ctx: Context,
+  node: InvocationTreeNode,
+  lines: SimpleProgressLine[],
+): SimpleProgressLine[] {
+  // A branch only the style keeps open folds: the parallel is wide whatever its branches hold.
+  const openedByReader = (line: SimpleProgressLine) =>
+    line.expanded && ctx.expanded[line.key] === true;
+  const finished = lines.filter(
+    (line) => line.state === SIMPLE_LINE_STATE.DONE && !openedByReader(line),
+  );
   if (finished.length < 2) return lines;
   const folded = blankLine(
     `${node.invocation.path}#finished`,
@@ -1074,7 +1078,7 @@ function lineOf(
     return line;
   }
   const invocation = node.invocation;
-  const state = stateOf(invocation);
+  const state = lineStateOf(invocation);
   const line = blankLine(
     invocation.path,
     kind,
@@ -1200,7 +1204,7 @@ function failureOf(
   walkLines(lines, (line) => {
     if (problem && line.health?.problem === problem) shownOnLine = true;
   });
-  return { lineKey: top?.key ?? null, problem, shownOnLine };
+  return { lineKey: top?.key ?? null, path, problem, shownOnLine };
 }
 
 /** The run's own degradation, when the run reads degraded and no line carries the assessment. */
@@ -1265,7 +1269,7 @@ export function buildSimpleProgress(
         : [];
   } else if (roots.length === 1 && roots[0].invocation.pipe_type === "PipeSequence") {
     const root = roots[0].invocation;
-    lines = childLines(ctx, roots[0], 0, stateOf(root));
+    lines = childLines(ctx, roots[0], 0, lineStateOf(root));
     if (isRetrying(root)) retryAttempt = root.attempts ?? null;
   } else {
     lines = roots.map((root) => lineOf(ctx, root, null, 0, null));

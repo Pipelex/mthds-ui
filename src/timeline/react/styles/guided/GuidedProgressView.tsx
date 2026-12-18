@@ -19,12 +19,12 @@ import {
 import {
   buildGuidedProgress,
   chapterTimeMs,
-  failedHighStakes,
   foreseenOutcomes,
   type GuidedChapter,
   type GuidedProgress,
   type GuidedResult,
 } from "@timeline/styles/guidedProgress";
+import { PROGRESS_MODE } from "@timeline/progressSnapshot";
 import type { MethodReadings, StepReading } from "@timeline/styles/methodReadings";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
 import {
@@ -203,12 +203,19 @@ function showsFile(line: SimpleProgressLine): boolean {
   return line.reading?.fileOut != null && !line.expanded;
 }
 
+/** Whether a line's file is there to be had: its step ended, and no dry run only simulated it. */
+function fileIsReady(line: SimpleProgressLine, simulated: boolean): boolean {
+  return !simulated && showsFile(line) && line.state === SIMPLE_LINE_STATE.DONE;
+}
+
 /** After a line's title: the AI sparkle, the high-stakes flag, then the file it produces. */
 function TitleMarks({
   line,
+  simulated,
   strings,
 }: {
   line: SimpleProgressLine;
+  simulated: boolean;
   strings: GuidedProgressStrings;
 }) {
   const reading = line.reading;
@@ -217,7 +224,7 @@ function TitleMarks({
   const stakes = reading.stakes.value === "high";
   const file = showsFile(line) ? reading.fileOut : null;
   if (!sparkle && !stakes && file === null) return null;
-  const ready = file !== null && line.state === SIMPLE_LINE_STATE.DONE;
+  const ready = file !== null && fileIsReady(line, simulated);
   return (
     <span className="mthds-guided-progress-marks">
       {sparkle && <AiSparkle size={ICON_PX.sparkle} label="Calls an AI model" />}
@@ -265,18 +272,27 @@ function ForeseenOutcomes({
 }
 
 /** A line's own classes: a high-stakes step's, whose failure is stressed, and a file's, a milestone once ready. */
-function lineClass(line: SimpleProgressLine): string | null {
+function lineClass(line: SimpleProgressLine, simulated: boolean): string | null {
   const classes: string[] = [];
   if (line.reading?.stakes.value === "high") classes.push("mthds-guided-progress-line--stakes");
-  if (showsFile(line) && line.state === SIMPLE_LINE_STATE.DONE) {
+  if (fileIsReady(line, simulated)) {
     classes.push("mthds-guided-progress-line--milestone");
   }
   return classes.length > 0 ? classes.join(" ") : null;
 }
 
 /** The checklist's last line: the method's result, named as the flowchart's end shape names it. */
-function ResultLine({ result, strings }: { result: GuidedResult; strings: GuidedProgressStrings }) {
+function ResultLine({
+  result,
+  simulated,
+  strings,
+}: {
+  result: GuidedResult;
+  simulated: boolean;
+  strings: GuidedProgressStrings;
+}) {
   const ended = result.state !== SIMPLE_LINE_STATE.UPCOMING;
+  const onlySimulated = simulated && result.state === SIMPLE_LINE_STATE.DONE;
   return (
     <div
       className={`mthds-guided-progress-result mthds-guided-progress-result--${result.state}`}
@@ -292,7 +308,7 @@ function ResultLine({ result, strings }: { result: GuidedResult; strings: Guided
       </p>
       {result.fileFormats && <FileBadges formats={result.fileFormats} size={ICON_PX.result} />}
       <span className={ended ? "mthds-guided-progress-result-state" : "mthds-run-timeline-sr"}>
-        {strings.resultState[result.state]}
+        {onlySimulated ? strings.resultSimulated : strings.resultState[result.state]}
       </span>
     </div>
   );
@@ -313,7 +329,7 @@ function headlineStrings(
   const { activity, subject } = progress.about;
   const about = activity ?? (subject ? strings.workingOnSubject(subject) : null);
   const running = progress.highStakes.running.map((step) => step.title);
-  const failedAt = failedHighStakes(progress);
+  const { failedAt } = progress.highStakes;
   return {
     ...strings,
     working: (elapsed) => strings.workingAbout(about, running, elapsed),
@@ -339,18 +355,21 @@ function guidedPhrases(
     ...current,
     lines: current.lines.filter((line) => !own.has(line.key)),
   });
-  const added = (now: GuidedProgress["highStakes"]["running"], before: typeof now) => {
-    const known = new Set(before.map((step) => step.key));
-    return now.filter((step) => !known.has(step.key)).map((step) => step.title);
-  };
-  const inHeadline = change.runEnded ? failedHighStakes(current)?.key : undefined;
-  const failedApart = failed.filter((step) => step.key !== inHeadline);
+  // A batch's step is under way again at each item: it is said when the run
+  // first reaches it, and its failure when the first item fails at it.
+  const reachedBefore = new Set(previous.highStakes.reached);
+  const failedBefore = new Set(previous.highStakes.failed.map((step) => step.key));
+  const inHeadline = change.runEnded ? current.highStakes.failedAt?.key : undefined;
+  const newlyFailed = failed.filter(
+    (step) => !failedBefore.has(step.key) && step.key !== inHeadline,
+  );
+  const newlyRunning = change.runEnded
+    ? []
+    : running.filter((step) => !reachedBefore.has(step.key));
   return [
     ...changePhrases(change, strings),
-    ...added(failedApart, previous.highStakes.failed).map(strings.announceFailedHighStakes),
-    ...(change.runEnded
-      ? []
-      : added(running, previous.highStakes.running).map(strings.announceNowHighStakes)),
+    ...newlyFailed.map((step) => strings.announceFailedHighStakes(step.title)),
+    ...newlyRunning.map((step) => strings.announceNowHighStakes(step.title)),
   ];
 }
 
@@ -437,18 +456,20 @@ export function GuidedProgressView({
   const idPrefix = React.useId();
   const chapters = progress.chapters;
   const withIcons = readsSteps(readings);
+  // A dry run mocks what its steps produce, so nothing it ends with is there to be had.
+  const simulated = progress.mode === PROGRESS_MODE.DRY;
   // The same object while the method and the phrases are the same, so a line
   // the clock does not move is not drawn again.
   const marks = React.useMemo<LineMarks>(
     () => ({
-      className: lineClass,
+      className: (line) => lineClass(line, simulated),
       before: withIcons ? (line) => <StepIcon reading={line.reading} /> : undefined,
-      after: (line) => <TitleMarks line={line} strings={strings} />,
+      after: (line) => <TitleMarks line={line} simulated={simulated} strings={strings} />,
       beneath: (line) => (
         <ForeseenOutcomes line={line} pipeRegistry={pipeRegistry} strings={strings} />
       ),
     }),
-    [withIcons, pipeRegistry, strings],
+    [withIcons, simulated, pipeRegistry, strings],
   );
   const timed = chapters.map((chapter): TimedChapter => {
     const ms = chapterTimeMs(chapter, nowMs);
@@ -517,7 +538,9 @@ export function GuidedProgressView({
       strings={headlineStrings(progress, strings)}
     >
       {body}
-      {progress.result && <ResultLine result={progress.result} strings={strings} />}
+      {progress.result && (
+        <ResultLine result={progress.result} simulated={simulated} strings={strings} />
+      )}
     </ProgressFrame>
   );
 }

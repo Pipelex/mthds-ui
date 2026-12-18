@@ -327,6 +327,26 @@ export const MarksDone: Story = {
   },
 };
 
+/** A dry run of the contract: it mocks what its steps produce, so no file and no result is ready. */
+export const DryRunDone: Story = {
+  args: {
+    snapshot: {
+      ...VET_CONTRACT_SNAPSHOTS[VET_CONTRACT_SNAPSHOTS.length - 1],
+      mode: "dry",
+      pipeline_run_id: "run_V3tC0nD",
+    },
+    ...CONTRACT,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(headlineOf(canvasElement)).toMatch(/^Done in/));
+    const layout = within(lineAt(canvasElement, "step_4"));
+    await expect(layout.getByRole("img", { name: "PDF" })).toBeInTheDocument();
+    expect(canvas.queryByText("PDF ready")).toBeNull();
+    await expect(canvas.getByText("Simulated")).toBeInTheDocument();
+  },
+};
+
 /** The contract failing at its high-stakes step: the headline says so and the line stands out. */
 export const HighStakesFailed: Story = {
   args: { snapshot: VET_CONTRACT_FAILED_SNAPSHOT, ...CONTRACT },

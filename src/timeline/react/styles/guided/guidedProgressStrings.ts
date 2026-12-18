@@ -52,6 +52,8 @@ export interface GuidedProgressStrings extends SimpleProgressStrings {
   result: string;
   /** What the result's state reads as. */
   resultState: Record<SimpleLineState, string>;
+  /** What the result of a dry run that ended well reads as. */
+  resultSimulated: string;
 }
 
 /** The verb a run's headline takes, by what its subject is. */
@@ -94,10 +96,11 @@ export const DEFAULT_GUIDED_PROGRESS_STRINGS: GuidedProgressStrings = {
   workingOnSubject: (subject) => `${subjectVerb(subject)} your ${subject.words}`,
   workingAbout: (about, highStakes, elapsed) => {
     const working = about ?? DEFAULT_SIMPLE_PROGRESS_STRINGS.working(null);
-    return withElapsed(
-      highStakes.length > 0 ? `${working} · High stakes: ${firstAndMore(highStakes)}` : working,
-      elapsed,
-    );
+    if (highStakes.length === 0) return withElapsed(working, elapsed);
+    const stakes = `High stakes: ${firstAndMore(highStakes)}`;
+    // A method that is one high-stakes step is about that step: it is said once.
+    const oneStep = highStakes.length === 1 && highStakes[0] === about;
+    return withElapsed(oneStep ? stakes : `${working} · ${stakes}`, elapsed);
   },
   failedHighStakes: (title, elapsed) =>
     withElapsed(`Failed at a high-stakes step: ${title}`, elapsed),
@@ -116,4 +119,5 @@ export const DEFAULT_GUIDED_PROGRESS_STRINGS: GuidedProgressStrings = {
     stopped: "Not produced",
     notRun: "Not produced",
   },
+  resultSimulated: "Simulated",
 };

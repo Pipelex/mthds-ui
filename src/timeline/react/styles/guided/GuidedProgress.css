@@ -129,7 +129,8 @@
 /* ─── A line's marks, the flowchart's own ────────────────────────────────── */
 /* The components are the flowchart's; its stylesheet is not loaded beside a  */
 /* timeline standing alone, so the few rules they need are set here, within   */
-/* this style, through the same palette variables (`--simple-*`).             */
+/* this style. A tone is the timeline's own (`--positive` and its siblings),   */
+/* so an outcome ahead reads as it will once taken.                           */
 
 .mthds-guided-progress .simple-color-icon,
 .mthds-guided-progress .simple-file-badge,
