@@ -8,7 +8,9 @@
  * so the whole load can be unit-tested without a DOM. A page embeds a GraphSpec
  * (`pipelex-graphspec`), the method's `.mthds` files (`mthds-sources`), from
  * which the static graph is built in the browser, or both: the GraphSpec is
- * then the graph, and the files give it the method's default readings.
+ * then the graph, and the files give it the method's default readings. Beside
+ * a graph it may embed what describes its data (`mthds-pipe-io-artifacts`),
+ * from which a data node shows its recorded value.
  */
 import { createRoot } from "react-dom/client";
 import { mountStandalone } from "./mount";

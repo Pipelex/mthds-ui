@@ -17,6 +17,8 @@ import {
 } from "./types";
 import { audioStepChips } from "./audioSteps";
 import { buildChildToControllerMap } from "./graphAnalysis";
+import { staticCardChips } from "./pipeCardPayload";
+import { estimateWrap } from "./styles/textMetrics";
 
 // ─── Direction mapping ──────────────────────────────────────────────────────
 
@@ -99,8 +101,7 @@ interface NodeDimensions {
 // If you change these, update the matching rules in graph-core.css.
 const PIPE_CARD_HEIGHT_CAP = 320;
 
-// Horizontal padding (12 + 12 = 24) + vertical padding (12 + 12 = 24)
-const PIPE_CARD_PADDING_X = 28; // padding-left + padding-right (14 + 14)
+const PIPE_CARD_CHROME_X = 32; // padding-left + padding-right (14 + 14) + the accent border-left (4)
 const PIPE_CARD_PADDING_Y = 24; // padding-top + padding-bottom (12 + 12)
 const PIPE_CARD_GAP = 8; // gap between flex children (header / description / io sections)
 
@@ -110,8 +111,9 @@ const PIPE_CARD_GAP = 8; // gap between flex children (header / description / io
 const PIPE_CARD_HEADER_HEIGHT_TB = 22;
 const PIPE_CARD_HEADER_HEIGHT_LR = 50;
 
-// Description: 11.5px font × 1.4 line-height ≈ 16.1px per line
-const PIPE_CARD_DESC_LINE_HEIGHT = 16;
+// Description: 11.5px font × 1.4 line-height
+const PIPE_CARD_DESC_FONT_SIZE = 11.5;
+const PIPE_CARD_DESC_LINE_HEIGHT = 16.1;
 const PIPE_CARD_DESC_MAX_LINES_LR = 3;
 
 // I/O section heights (label + first row of pills)
@@ -121,6 +123,9 @@ const PIPE_CARD_IO_EXTRA_ROW_HEIGHT = 22; // each additional wrapping row of pil
 
 // A row of annotation chips: 10px × 1.4 line-height + 1px padding and 1px border, each side
 const PIPE_CARD_CHIP_ROW_HEIGHT = 18;
+const PIPE_CARD_CHIP_GAP = 4; // between chips, and between the rows they wrap to
+const PIPE_CARD_CHIP_CHROME_WIDTH = 14; // padding (6 + 6) + border (1 + 1)
+const CHAR_WIDTH_CHIP = 6.1; // 10px mono font
 
 // Pill dimension caps (keep in sync with .pipe-card--tb .pipe-card-io-pill-name/concept max-width)
 const PIPE_CARD_PILL_NAME_MAX_WIDTH = 140;
@@ -129,13 +134,17 @@ const PIPE_CARD_PILL_CHROME_WIDTH = 17; // pill padding (10) + name/concept gap 
 const PIPE_CARD_IO_LABEL_WIDTH_TB = 58; // min-width 52 + gap 6
 
 // Character width estimates for Inter font
-const CHAR_WIDTH_DESC = 5.5; // 11.5px font
 const CHAR_WIDTH_PILL_NAME = 5.0; // 10px font (pill-name)
 const CHAR_WIDTH_PILL_CONCEPT = 4.5; // 9px font (pill-concept)
 
 const MAX_VISIBLE_INPUTS = 4;
 
-/** Estimate how many lines the description will wrap to, given direction + text length. */
+/**
+ * Estimate how many lines the description will wrap to, given direction and
+ * text. An estimate one line short would cut the description's last line, which
+ * is what gives way when the card is too low, so it is word-wrapped with glyph
+ * widths that err wide rather than counted from an average character.
+ */
 function estimateDescriptionLines(
   description: string,
   isHorizontal: boolean,
@@ -143,10 +152,12 @@ function estimateDescriptionLines(
 ): number {
   if (!description) return 0;
   if (!isHorizontal) return 1; // TB always clamps to 1 line (CSS handles ellipsis)
-  const textWidth = cardWidth - PIPE_CARD_PADDING_X;
-  const charsPerLine = Math.max(1, Math.floor(textWidth / CHAR_WIDTH_DESC));
-  const neededLines = Math.ceil(description.length / charsPerLine);
-  return Math.min(PIPE_CARD_DESC_MAX_LINES_LR, Math.max(1, neededLines));
+  return estimateWrap(
+    description,
+    cardWidth - PIPE_CARD_CHROME_X,
+    PIPE_CARD_DESC_FONT_SIZE,
+    PIPE_CARD_DESC_MAX_LINES_LR,
+  ).drawnLines;
 }
 
 /** Estimate the rendered width of a single pill in TB mode. */
@@ -170,7 +181,7 @@ function countTbPillRows(
   cardWidth: number,
 ): number {
   if (pills.length === 0) return 0;
-  const availableWidth = cardWidth - PIPE_CARD_PADDING_X - PIPE_CARD_IO_LABEL_WIDTH_TB;
+  const availableWidth = cardWidth - PIPE_CARD_CHROME_X - PIPE_CARD_IO_LABEL_WIDTH_TB;
   let rows = 1;
   let currentRowWidth = 0;
   for (const pill of pills) {
@@ -187,6 +198,29 @@ function countTbPillRows(
     }
   }
   return rows;
+}
+
+/**
+ * The height of a static card's row of chips, which wraps when its chips do
+ * not fit side by side. A chip wider than the card is cut to its width.
+ */
+function staticChipsHeight(chips: readonly { text: string }[], cardWidth: number): number {
+  const availableWidth = cardWidth - PIPE_CARD_CHROME_X;
+  let rows = 0;
+  let used = availableWidth;
+  for (const chip of chips) {
+    const chipWidth = Math.min(
+      availableWidth,
+      chip.text.length * CHAR_WIDTH_CHIP + PIPE_CARD_CHIP_CHROME_WIDTH,
+    );
+    if (used + PIPE_CARD_CHIP_GAP + chipWidth > availableWidth) {
+      rows += 1;
+      used = chipWidth;
+    } else {
+      used += PIPE_CARD_CHIP_GAP + chipWidth;
+    }
+  }
+  return rows * PIPE_CARD_CHIP_ROW_HEIGHT + (rows - 1) * PIPE_CARD_CHIP_GAP;
 }
 
 export function estimateNodeDimensions(node: GraphNode, isHorizontal: boolean): NodeDimensions {
@@ -227,14 +261,24 @@ export function estimateNodeDimensions(node: GraphNode, isHorizontal: boolean): 
       PIPE_CARD_PADDING_Y +
       (isHorizontal ? PIPE_CARD_HEADER_HEIGHT_LR : PIPE_CARD_HEADER_HEIGHT_TB);
 
+    // A static card's chips (its outcome, its batch), between header and description
+    const staticChips = staticCardChips(pcd);
+    if (staticChips.length > 0) {
+      total += PIPE_CARD_GAP + staticChipsHeight(staticChips, width);
+    }
+
     // Description: actual lines needed
     const descLines = estimateDescriptionLines(description, isHorizontal, width);
     if (descLines > 0) {
       total += PIPE_CARD_GAP + descLines * PIPE_CARD_DESC_LINE_HEIGHT;
     }
 
-    // Inputs — cap visible to MAX_VISIBLE_INPUTS (rest collapses behind "+N more")
+    // Inputs — cap visible to MAX_VISIBLE_INPUTS (the rest collapses behind a
+    // "+N more" button, which takes a pill's place after them)
     const visibleInputs = inputs.slice(0, MAX_VISIBLE_INPUTS);
+    if (inputs.length > MAX_VISIBLE_INPUTS) {
+      visibleInputs.push({ name: `+${inputs.length - MAX_VISIBLE_INPUTS} more`, concept: "" });
+    }
     if (visibleInputs.length > 0) {
       total += PIPE_CARD_GAP;
       if (isHorizontal) {
@@ -267,7 +311,7 @@ export function estimateNodeDimensions(node: GraphNode, isHorizontal: boolean): 
       total += PIPE_CARD_GAP + PIPE_CARD_CHIP_ROW_HEIGHT;
     }
 
-    height = Math.min(PIPE_CARD_HEIGHT_CAP, total);
+    height = Math.min(PIPE_CARD_HEIGHT_CAP, Math.ceil(total));
   } else {
     height = isPipeCard ? 120 : 70;
   }

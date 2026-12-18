@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { getLayoutedElements } from "../graphLayout";
-import type { GraphNode, GraphEdge } from "../types";
+import type { GraphNode, GraphEdge, PipeCardPayload } from "../types";
 
 function makeNode(id: string, overrides?: Partial<GraphNode>): GraphNode {
   return {
@@ -275,6 +275,57 @@ describe("getLayoutedElements — adaptive sizing", () => {
     ];
     const result = await getLayoutedElements(nodes, [], "TB");
     expect(result.nodes[0].data._estimatedHeight).toBeLessThanOrEqual(320);
+  });
+
+  describe("left-to-right pipe card", () => {
+    const cardHeight = async (overrides: Partial<PipeCardPayload>): Promise<number> => {
+      const pipeCardData: PipeCardPayload = {
+        pipeCode: "decide",
+        pipeType: "PipeLLM",
+        description: "Decide",
+        status: "succeeded",
+        inputs: [{ name: "invoice", concept: "Invoice" }],
+        outputs: [{ name: "decision", concept: "Decision" }],
+        ...overrides,
+      };
+      const node = makeNode("decide", {
+        type: "pipeCard",
+        data: { isPipe: true, isStuff: false, labelText: "decide", pipeCardData },
+      });
+      const result = await getLayoutedElements([node], [], "LR");
+      return result.nodes[0].data._estimatedHeight as number;
+    };
+
+    it("has room for every line its description wraps to", async () => {
+      const oneLine = await cardHeight({});
+      // A browser puts "paid" on a second line of the 208px the card leaves its text.
+      const twoLines = await cardHeight({ description: "Decide whether the invoice may be paid" });
+      expect(twoLines - oneLine).toBeGreaterThanOrEqual(16);
+      // Words wrap whole, so a text can need a line more than its length says.
+      const threeLines = await cardHeight({
+        description: "Reconciliation acknowledgement notwithstanding counterproposals",
+      });
+      expect(threeLines - twoLines).toBeGreaterThanOrEqual(16);
+    });
+
+    it("has room for a static graph's row of chips, and for a second one when they wrap", async () => {
+      const none = await cardHeight({ graphMode: "static" });
+      const outcome = await cardHeight({ graphMode: "static", tags: { outcome: "high" } });
+      expect(outcome - none).toBeGreaterThanOrEqual(26);
+      const wrapped = await cardHeight({
+        graphMode: "static",
+        tags: { outcome: "needs_a_second_look", batch_multiplicity: "variable" },
+      });
+      expect(wrapped - outcome).toBeGreaterThanOrEqual(22);
+      // A run's card draws no chip, so it keeps its height.
+      expect(await cardHeight({ graphMode: "live", tags: { outcome: "high" } })).toBe(none);
+    });
+
+    it("has room for the button that stands for the inputs it does not list", async () => {
+      const inputs = Array.from({ length: 5 }, (_, i) => ({ name: `in_${i}`, concept: "Text" }));
+      const listed = await cardHeight({ inputs: inputs.slice(0, 4) });
+      expect((await cardHeight({ inputs })) - listed).toBeGreaterThanOrEqual(20);
+    });
   });
 
   it("LR pipe card width uses smaller range than TB", async () => {

@@ -34,6 +34,8 @@ export {
   selectPrimaryMthdsSource,
 } from "./sourceOrder";
 export { MTHDS_SOURCES_EMBED_ID, serializeMthdsSourcesEmbed } from "./mthdsSourcesEmbed";
+export type { PipeIoArtifacts } from "./pipeIoArtifactsEmbed";
+export { PIPE_IO_ARTIFACTS_EMBED_ID, serializePipeIoArtifactsEmbed } from "./pipeIoArtifactsEmbed";
 // Re-exported here so React-free hosts (e.g. the VS Code extension host) can
 // consume the canonical pipe-ref parsing without importing the graph module.
 export type { ParsedPipeRef } from "@graph/pipeRefs";

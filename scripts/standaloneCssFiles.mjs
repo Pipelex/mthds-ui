@@ -25,6 +25,10 @@ export const STANDALONE_CSS_FILES = [
   // source file imports it, so the regression guard does not ask for it; it is
   // listed by decision, like `@xyflow`'s sheet above.
   "node_modules/@pipelex/mthds-form/dist/styles.css",
+  // The colours those controls read (`--foreground`, `--border`, …), light and,
+  // under a `.dark` class, dark. They belong to the host, and the page is one:
+  // `src/standalone/mount.ts` puts the class on `<body>` with the theme.
+  "node_modules/@pipelex/mthds-form/dist/theme.css",
   "src/graph/react/graph-core.css",
   "src/graph/react/detail/DetailPanel.css",
   "src/graph/react/viewer/GraphToolbar.css",
