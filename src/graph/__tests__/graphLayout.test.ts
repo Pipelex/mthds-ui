@@ -303,7 +303,7 @@ describe("getLayoutedElements — adaptive sizing", () => {
       expect(twoLines - oneLine).toBeGreaterThanOrEqual(16);
       // Words wrap whole, so a text can need a line more than its length says.
       const threeLines = await cardHeight({
-        description: "Reconciliation acknowledgement notwithstanding counterproposals",
+        description: "Internationalization, compartmentalization, industrialization",
       });
       expect(threeLines - twoLines).toBeGreaterThanOrEqual(16);
     });
