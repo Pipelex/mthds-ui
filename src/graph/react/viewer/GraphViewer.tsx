@@ -1673,12 +1673,25 @@ function GraphViewerCanvas(
     };
   }, [stepHover, markHoveredStep, setNodes]);
   const reportStepHover = useReportStepHover(stepHover);
+  const pointedNodeRef = React.useRef<string | null>(null);
   const onNodeMouseEnter = React.useCallback(
-    (_event: React.MouseEvent, node: AppNode) =>
-      reportStepHover(nodeSitesRef.current?.get(node.id) ?? null),
+    (_event: React.MouseEvent, node: AppNode) => {
+      pointedNodeRef.current = node.id;
+      reportStepHover(nodeSitesRef.current?.get(node.id) ?? null);
+    },
     [reportStepHover],
   );
-  const onNodeMouseLeave = React.useCallback(() => reportStepHover(null), [reportStepHover]);
+  const onNodeMouseLeave = React.useCallback(() => {
+    pointedNodeRef.current = null;
+    reportStepHover(null);
+  }, [reportStepHover]);
+  // A node that goes away under the pointer, such as a folded group opened from
+  // its own button, gets no leave event, so its hover ends with it.
+  React.useEffect(() => {
+    const pointed = pointedNodeRef.current;
+    if (pointed === null) return;
+    if (!interactive || !nodes.some((node) => node.id === pointed)) onNodeMouseLeave();
+  }, [nodes, interactive, onNodeMouseLeave]);
 
   // Final per-render node pass, shared by every setNodes site: hydrate labels,
   // apply execution-status overrides, then stamp validation decorations derived

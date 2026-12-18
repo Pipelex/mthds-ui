@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, waitFor } from "storybook/test";
-import { GRAPH_STYLE, type GraphStyleId } from "@graph/types";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { FOLD_MODE, GRAPH_STYLE, type FoldMode, type GraphStyleId } from "@graph/types";
 import { useStepHover } from "@graph/react/stepHover";
 import { GraphViewer } from "@graph/react/viewer/GraphViewer";
 import type { TimelineStyleId } from "@timeline/styles/timelineStyles";
@@ -12,10 +12,11 @@ interface LinkedProps {
   theme: "dark" | "light";
   graphStyle: GraphStyleId;
   timelineStyle: TimelineStyleId;
+  foldMode?: FoldMode;
 }
 
 /** A host that shows a method's flowchart beside its run, one `useStepHover` handed to both. */
-function Linked({ theme, graphStyle, timelineStyle }: LinkedProps) {
+function Linked({ theme, graphStyle, timelineStyle, foldMode }: LinkedProps) {
   const stepHover = useStepHover();
   return (
     <div
@@ -31,6 +32,7 @@ function Linked({ theme, graphStyle, timelineStyle }: LinkedProps) {
           graph={{ graphSpec: REVIEW_FILINGS_SPEC }}
           theme={theme}
           graphStyle={graphStyle}
+          config={foldMode && { foldMode }}
           stepHover={stepHover}
         />
       </div>
@@ -165,5 +167,37 @@ export const GuidedTimeline: Story = {
     await drawn(canvasElement, "step_2");
     await userEvent.hover(lineOf(canvasElement, "step_2"));
     await waitFor(() => expect(hoveredNodes(canvasElement)).toEqual(["step_2"]));
+  },
+};
+
+/** Open a folded group from its own button, that group only: a bare click, with no pointer event around it. */
+function openGroup(group: HTMLElement): void {
+  within(group)
+    .getByRole("button", { name: /steps? inside/ })
+    .dispatchEvent(new MouseEvent("click", { bubbles: true, altKey: true }));
+}
+
+/** A folded group opened from its own button leaves from under the pointer, and the highlight leaves with it. */
+export const GroupOpenedUnderThePointer: Story = {
+  args: { foldMode: FOLD_MODE.FOLDED },
+  play: async ({ canvasElement }) => {
+    const method = await waitFor(
+      () => {
+        const node = canvasElement.querySelector<HTMLElement>(`[data-id="${ROOT}"]`);
+        if (!node) throw new Error("the folded method is not drawn");
+        return node;
+      },
+      { timeout: 10000 },
+    );
+    openGroup(method);
+    openGroup(await drawn(canvasElement, "step_2"));
+    const group = await drawn(canvasElement, "step_2/outcome_detailed");
+    await userEvent.hover(group);
+    await waitFor(() => expect(hoveredLines(canvasElement)).toEqual(["step_2"]));
+
+    openGroup(group);
+    await drawn(canvasElement, "step_2/outcome_detailed/branch_1");
+    await waitFor(() => expect(hoveredLines(canvasElement)).toEqual([]));
+    expect(hoveredNodes(canvasElement)).toEqual([]);
   },
 };

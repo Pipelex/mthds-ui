@@ -26,28 +26,23 @@ export function useHoveredSite(stepHover: StepHover | null | undefined): string 
 }
 
 /**
- * The setter a view reports its own hovered step through. A view that goes away
- * under the pointer hears no leave event, so the step it had set is cleared
- * with it; one another view has set since is left alone.
+ * The setter a view reports its own hovered step through. `null` clears the
+ * step this view had set, and leaves alone one set elsewhere since. A view that
+ * goes away under the pointer hears no leave event, so its step is cleared with
+ * it.
  */
 export function useReportStepHover(
   stepHover: StepHover | null | undefined,
 ): (site: string | null) => void {
   const ownRef = React.useRef<string | null>(null);
-  React.useEffect(
-    () => () => {
-      if (ownRef.current !== null && stepHover?.getSite() === ownRef.current) {
-        stepHover.setSite(null);
-      }
-      ownRef.current = null;
-    },
-    [stepHover],
-  );
-  return React.useCallback(
+  const report = React.useCallback(
     (site: string | null) => {
+      const own = ownRef.current;
       ownRef.current = site;
-      stepHover?.setSite(site);
+      if (site !== null || stepHover?.getSite() === own) stepHover?.setSite(site);
     },
     [stepHover],
   );
+  React.useEffect(() => () => report(null), [report]);
+  return report;
 }

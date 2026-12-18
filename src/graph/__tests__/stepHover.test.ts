@@ -8,6 +8,7 @@ import {
   stepHoverNodeIds,
 } from "@graph/react/viewer/stepHoverNodes";
 import type { AppNode } from "@graph/react/rfTypes";
+import { MERGED_STEPS_PREFIX } from "@graph/styles/flowLength";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 import { DRY_SIMPLE_BATCH } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_08";
 import { DRY_NDA_REDLINE } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_38";
@@ -29,8 +30,8 @@ describe("createStepHover", () => {
 });
 
 describe("matchStepSites", () => {
-  const match = (site: string, drawn: string[], standIn?: (site: string) => string | undefined) =>
-    matchStepSites(site, new Set(drawn), standIn);
+  const match = (site: string, drawn: string[], standIns?: (site: string) => string[]) =>
+    matchStepSites(site, new Set(drawn), standIns);
 
   it("takes the site itself when it is drawn", () => {
     expect(match("a.b/step_1", ["a.b", "a.b/step_1", "a.b/step_1/step_1"])).toEqual(["a.b/step_1"]);
@@ -57,10 +58,11 @@ describe("matchStepSites", () => {
   });
 
   it("takes what the view draws in its place before the step above it", () => {
-    expect(match("a.b/step_2/step_2", ["a.b/step_2", "a.b/step_1"], () => "a.b/step_1")).toEqual([
+    const inStep1 = () => ["a.b/step_1", "a.b/step_1", "a.b/step_9"];
+    expect(match("a.b/step_2/step_2", ["a.b/step_2", "a.b/step_1"], inStep1)).toEqual([
       "a.b/step_1",
     ]);
-    expect(match("a.b/step_2/step_2", ["a.b/step_2"], () => "a.b/step_9")).toEqual(["a.b/step_2"]);
+    expect(match("a.b/step_2/step_2", ["a.b/step_2"], inStep1)).toEqual(["a.b/step_2"]);
   });
 
   it("takes the closest step above one folded away", () => {
@@ -144,6 +146,26 @@ describe("the hovered step on the drawn nodes", () => {
     expect(marked(null, all)).toEqual([]);
     // A value's node stands for no step.
     expect(marked("shelf.main/step_1", ["stuff_x"])).toEqual([]);
+  });
+
+  it("marks the batched steps with the binding when the batch has no node of its own", () => {
+    const drawn = ["shelf.main/step_1_batch_over", "shelf.main/step_1/item"];
+    expect(marked("shelf.main/step_1", drawn).sort()).toEqual([...drawn].sort());
+    expect(marked("shelf.main/step_1/item", drawn)).toEqual(["shelf.main/step_1/item"]);
+  });
+
+  it("marks the card a step or a whole group was merged into", () => {
+    const card = `${MERGED_STEPS_PREFIX}x`;
+    const run: GraphSpec = {
+      ...DRY_SIMPLE_BATCH,
+      nodes: DRY_SIMPLE_BATCH.nodes.filter((node) => typeof node.path === "string"),
+    };
+    const runSites = nodeSitesOf(run);
+    for (const site of new Set(runSites.values())) {
+      if (!site.includes("/")) continue;
+      const ids = stepHoverNodeIds(site, nodes([card]), runSites, run, () => card);
+      expect([...ids]).toEqual([card]);
+    }
   });
 
   it("marks what the style draws in a step's place", () => {

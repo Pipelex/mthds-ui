@@ -22,6 +22,7 @@ import { mergeBundles } from "@static-graph/mergeBundles";
 import { MTHDS_SOURCES_EMBED_ID, parseMthdsSourcesEmbed } from "@static-graph/mthdsSourcesEmbed";
 import { parseMthdsBundle } from "@static-graph/parseMthdsBundle";
 import { orderMthdsSources, type MthdsSource } from "@static-graph/sourceOrder";
+import type { Diagnostic } from "@static-graph/types";
 import { staticDiagnosticsToValidationIssues } from "@static-graph/validationIssues";
 import { isBlankScriptText, parseJsonScriptText } from "./readJsonScript";
 import { buildViewerProps, type StandaloneViewerProps } from "./viewerProps";
@@ -67,15 +68,24 @@ function loadFromSources(
   // during render, where a failure would blank the page instead of reaching the
   // error screen.
   const props = buildViewerProps(rawConfig, validateGraphSpec(spec));
-  const issues: ValidationIssue[] = [
-    ...sources.flatMap((file, index) =>
-      staticDiagnosticsToValidationIssues(parsed[index].diagnostics).map((issue) => ({
-        ...issue,
-        file: file.name,
-      })),
-    ),
+  return withIssues(props, [
+    ...sources.flatMap((file, index) => sourceIssues(file, parsed[index].diagnostics)),
     ...staticDiagnosticsToValidationIssues([...merged.diagnostics, ...diagnostics]),
-  ];
+  ]);
+}
+
+/** One file's notes, each naming the file. */
+function sourceIssues(file: MthdsSource, diagnostics: Diagnostic[]): ValidationIssue[] {
+  return staticDiagnosticsToValidationIssues(diagnostics).map((issue) => ({
+    ...issue,
+    file: file.name,
+  }));
+}
+
+function withIssues(
+  props: StandaloneViewerProps,
+  issues: ValidationIssue[],
+): StandaloneViewerProps {
   if (issues.length === 0) return props;
   return { ...props, validationState: VALIDATION_STATE.UNVALIDATED, validationIssues: issues };
 }
@@ -89,8 +99,8 @@ function loadFromSources(
  * Sources beside a GraphSpec never change the graph, which may be a run's: they
  * are read for the method's default readings alone, in place of any the spec
  * carried, since the readings of the files on the page are the ones a reader
- * can check. They leave no validation note either: whoever produced the graph
- * read the method already.
+ * can check. The only notes they leave are the errors that kept a file from
+ * being read: whoever produced the graph checked the method already.
  */
 export function loadStandaloneEmbeds(texts: EmbedTexts): StandaloneViewerProps {
   const rawConfig = parseJsonScriptText(texts.config, EMBED_ID.CONFIG);
@@ -108,5 +118,13 @@ export function loadStandaloneEmbeds(texts: EmbedTexts): StandaloneViewerProps {
   // Validate an embedded spec at the boundary — fail loudly on malformed input
   // rather than rendering fabricated content downstream.
   const graphspec = validateGraphSpec(rawGraphspec);
-  return buildViewerProps(rawConfig, sources ? withDefaultReadings(graphspec, sources) : graphspec);
+  if (!sources) return buildViewerProps(rawConfig, graphspec);
+  const props = buildViewerProps(rawConfig, withDefaultReadings(graphspec, sources));
+  const issues = sources.flatMap((file) =>
+    sourceIssues(
+      file,
+      parseMthdsBundle(file.content).diagnostics.filter(({ severity }) => severity === "error"),
+    ),
+  );
+  return withIssues(props, issues);
 }

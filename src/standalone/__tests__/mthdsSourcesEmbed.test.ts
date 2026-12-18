@@ -231,6 +231,16 @@ steps = [{ pipe = "missing_step", result = "out" }]
       expect(props.graphspec?.readings).toEqual(spec.readings);
     });
 
+    it("says which file could not be read, and reads the others", () => {
+      const props = load(RUN_GRAPH, [
+        { name: "bundle.mthds", content: METHOD },
+        { name: "broken.mthds", content: "[pipe.x" },
+      ]);
+      expect(props.graphspec?.readings?.sites).toEqual(LIVE_CV_SCREENING.readings?.sites);
+      expect(props.validationState).toBe(VALIDATION_STATE.UNVALIDATED);
+      expect(props.validationIssues?.map((issue) => issue.file)).toEqual(["broken.mthds"]);
+    });
+
     it("still refuses a malformed sources element or GraphSpec", () => {
       const graphspec = JSON.stringify(RUN_GRAPH);
       expect(() => loadStandaloneEmbeds({ config: null, graphspec, mthdsSources: "null" })).toThrow(

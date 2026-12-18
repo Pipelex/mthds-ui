@@ -78,7 +78,7 @@ export function nodeSitesOf(spec: GraphSpec): Map<string, string> {
  * - the site itself, when it is drawn;
  * - the drawn sites beneath it, for a group drawn as its steps, each group
  *   among them standing for the steps it holds;
- * - what the view draws in its place (`standIn`), when the view says;
+ * - what the view draws in its place (`standIns`), when the view says;
  * - the closest drawn site above it, for a step folded away.
  *
  * The root site stands for the whole method, so it is highlighted only when it
@@ -87,7 +87,7 @@ export function nodeSitesOf(spec: GraphSpec): Map<string, string> {
 export function matchStepSites(
   site: string,
   drawn: ReadonlySet<string>,
-  standIn?: (site: string) => string | undefined,
+  standIns?: (site: string) => readonly string[],
 ): string[] {
   if (drawn.has(site)) return [site];
   if (!site.includes("/")) return [];
@@ -95,8 +95,8 @@ export function matchStepSites(
   if (beneath.length > 0) {
     return beneath.filter((each) => !beneath.some((other) => each.startsWith(`${other}/`)));
   }
-  const inPlace = standIn?.(site);
-  if (inPlace !== undefined && drawn.has(inPlace)) return [inPlace];
+  const inPlace = (standIns?.(site) ?? []).filter((each) => drawn.has(each));
+  if (inPlace.length > 0) return [...new Set(inPlace)];
   for (
     let above = site.slice(0, site.lastIndexOf("/"));
     above.includes("/");
