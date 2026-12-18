@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`stepHover` on `GraphViewer` and `RunTimeline`**: hand both the same hover, from `useStepHover()` (`./graph/react`), and a step the reader hovers in the flowchart or in the run's timeline is highlighted in both, matched by site path, in every style of each. `createStepHover()` (`./graph`) makes one outside React, and a host reads or sets the hovered step through its `getSite`, `setSite` and `subscribe`. See [docs/run-timeline.md](docs/run-timeline.md#hovering-a-step-in-the-timeline-and-in-the-graph).
+- **`mthds-sources` beside `pipelex-graphspec` on a standalone page**: the page draws the embedded graph, such as a run's, with the method's default readings read off the embedded files, so the simple style says what each step is for. Embedding both used to be refused. See [docs/static-graph.md](docs/static-graph.md#drawing-a-method-in-a-standalone-page).
+- **`PipeConditionBlueprint.outcome_order`**: a static graph's registry lists a condition's outcome keys in the order the method declares them when a key that reads as an integer makes `outcome_map` list them otherwise. The flowchart and the outcome naming follow it.
+
+### Changed
+
+- **A static graph's node ids are the standard's site paths (Breaking)**: a batch's one branch is `item` (it was `batch_branch`), an outcome's key is percent-encoded and a pipe several keys route to is named by the first key the method declares, whether the keys spell the pipe bare or with its domain, and a dotted `batch_over` takes one step number, its binding being `step_<n>_batch_over`. Digests follow, and a batch's item is `<batch id>:item:<name>`. A host that stored or matched static node ids, such as a persisted selection or list of folds, matches the new ones. See [docs/static-graph.md](docs/static-graph.md#node-ids).
+
 ## [v0.79.0] - 2026-12-18
 
 ### Added

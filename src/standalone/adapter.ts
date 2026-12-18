@@ -5,9 +5,10 @@
  * It waits for the document to load, then mounts once on `#root` through
  * `./mount`, which reads the page's embeds before its first render. The embeds
  * are turned into props by `./loadEmbeds` (config parsing in `./viewerProps`),
- * so the whole load can be unit-tested without a DOM. A page embeds either a
- * GraphSpec (`pipelex-graphspec`) or the method's `.mthds` files
- * (`mthds-sources`), from which the static graph is built in the browser.
+ * so the whole load can be unit-tested without a DOM. A page embeds a GraphSpec
+ * (`pipelex-graphspec`), the method's `.mthds` files (`mthds-sources`), from
+ * which the static graph is built in the browser, or both: the GraphSpec is
+ * then the graph, and the files give it the method's default readings.
  */
 import { createRoot } from "react-dom/client";
 import { mountStandalone } from "./mount";

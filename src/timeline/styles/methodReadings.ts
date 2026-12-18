@@ -254,8 +254,8 @@ function stepOf(meaning: MethodMeaning, contains: ContainsIndex, id: string): st
  * Every step of the spec is read through the meaning model; a batch, and the
  * one step of a batch's branch, read as the flowchart draws them, the batch
  * read as one step (`speakingStep`). A static spec (`meta.mode` `"static"`)
- * names each step's site, which the readings join maps onto the standard's
- * site paths (`readingsJoin`); a run's graph spec names the site of each node
+ * names each step's site, its node ids being the standard's site paths; a
+ * run's graph spec names the site of each node
  * whose invocation path it records (`GraphSpecNode.path`) or, for a binding
  * step, its sequence's site and result. Every site the run's graph has no node
  * at, such as a step the run did not reach, reads as the method's readings
