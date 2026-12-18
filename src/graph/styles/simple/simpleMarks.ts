@@ -2,7 +2,7 @@
 // The projection (`simpleStyle.ts`) decides what is drawn; this pass reads the
 // meaning model (`meaning.ts`) and says how: each node's marks under
 // `data.marks`, its title and the size that follows, the subject's thread on
-// the arrows, tones on a decision's arrows, plumbing shrunk to a dot. Pure and
+// the arrows, tones on a decision's arrows, quiet support steps shrunk to a dot. Pure and
 // React-free, like every style pass.
 
 import type { ChoiceOptionWords, GraphEdge, GraphNode, GraphSpec, OutcomeTone } from "@graph/types";
@@ -30,11 +30,12 @@ import type { FileFormat, PipeFocus, PipeStage, PipeStakes, PipeTask } from "./v
 import { hasIntentIcon } from "./vocabularies";
 import {
   authorSpellings,
-  isPlumbing,
+  containsIndexOf,
+  isQuietSupportStep,
   ownEntry,
+  speakingStep,
   spellAsAuthor,
   statedEmphasis,
-  withBatchHints,
 } from "./meaning";
 import type { MetricFact } from "./meaning";
 import { humanizeName, sentenceCase } from "@graph/styles/humanize";
@@ -113,7 +114,7 @@ export function marksOf(data: Record<string, unknown>): SimpleMarks | undefined 
   return data.marks as SimpleMarks | undefined;
 }
 
-/** The size of a plumbing dot with a label of one line. */
+/** The size of a support step's dot with a label of one line. */
 export const DOT_SIZE = { width: 196, height: 30 };
 
 /** A dot's label: its font size and line height (`.simple-dot` in the stylesheet), and its lines. */
@@ -150,7 +151,7 @@ function dotTitleWithSuffix(title: string, suffix: string): string {
 }
 
 /**
- * The size of a plumbing dot for its label: one line, or two when the label
+ * The size of a support step's dot for its label: one line, or two when the label
  * needs them, where it is cut with an ellipsis past the second.
  */
 export function simpleDotSize(title: string): { width: number; height: number } {
@@ -189,8 +190,8 @@ function stepMarks(step: StepMeaning, everyStepCallsModel: boolean): SimpleStepM
     footSplit: false,
     thinksInside: step.isGroup && step.thinksInside,
     fileOut: step.fileOut,
-    // Plumbing shrinks to a dot, unless the method asks for emphasis on it.
-    dot: isPlumbing(step),
+    // A quiet support step shrinks to a dot, unless the method asks for emphasis on it.
+    dot: isQuietSupportStep(step),
   };
 }
 
@@ -221,57 +222,6 @@ export function fieldWords(field: string): string {
 }
 
 /**
- * The step a batch's branch is drawn as, with the batch's hints laid over it:
- * the branch's step, or for a batch of a batch the innermost step, each
- * enclosing batch overriding, from the inside out, only the keys its own hints
- * state. Null when the branch is a group other than a batch, which is drawn
- * as its own steps.
- */
-function batchBranchStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
-  const batch = meaning.steps[id];
-  const branch = spec.edges.find((edge) => edge.kind === "contains" && edge.source === id)?.target;
-  const inner = branch ? meaning.steps[branch] : undefined;
-  if (!batch || !branch || !inner) return null;
-  const leaf =
-    inner.pipeType === PIPE_BATCH_TYPE
-      ? batchBranchStep(meaning, spec, branch)
-      : inner.isGroup
-        ? null
-        : inner;
-  return leaf ? withBatchHints(leaf, batch) : null;
-}
-
-/**
- * The meaning a drawn step box speaks with. A batch drawn as one step, folded
- * or as the single step of its branch marked "for each", is worded by the
- * batch's own `action` or `activity` when the author wrote one, which words
- * the whole batch, and otherwise by the inner step's words; its stage, task,
- * focus and stakes are the batch's where the batch's hints state them and the
- * inner step's elsewhere (`withBatchHints`), and its other marks the inner step's.
- */
-function speakingStep(meaning: MethodMeaning, spec: GraphSpec, id: string): StepMeaning | null {
-  const step = meaning.steps[id];
-  if (!step) return null;
-  let speaking = step;
-  if (step.pipeType === PIPE_BATCH_TYPE) {
-    // A folded batch is drawn as its branch's one step: that step's meaning,
-    // with the batch's own words and hints. A batch with no words of its own
-    // already carries its branch's title (`buildMethodMeaning`).
-    const inner = batchBranchStep(meaning, spec, id);
-    if (inner) speaking = { ...inner, nodeId: id, title: step.title };
-  }
-  // The one step of a batch's branch, a folded inner batch included, stands
-  // for that batch: the batch's words and hints lead.
-  const parent = spec.edges.find((edge) => edge.kind === "contains" && edge.target === id)?.source;
-  const batch = parent ? meaning.steps[parent] : undefined;
-  if (batch?.pipeType !== PIPE_BATCH_TYPE) return speaking;
-  const hinted = withBatchHints(speaking, batch);
-  return batch.title.source === "action" || batch.title.source === "activity"
-    ? { ...hinted, title: batch.title }
-    : hinted;
-}
-
-/**
  * Lay the meaning onto a projection. Mutates nothing it receives: returns new
  * nodes and edges.
  */
@@ -288,11 +238,12 @@ export function applySimpleMarks(args: {
   const onThreadById = new Map<string, boolean>();
   // Read off every working step of the method, not the drawn ones, so folding
   // a group never makes the sparkles come and go.
-  // A plumbing step is left out by the rule that draws it as a dot (`isPlumbing`),
+  // A support step is left out by the rule that draws it as a dot (`isQuietSupportStep`),
   // so a support step kept as a card for its emphasis or its file counts, and
   // so does one kept as a card wherever it is drawn: the one step of a batch's
   // branch, which repeats, and one that failed. Neither depends on the folds.
   const specById = new Map(graphspec.nodes.map((node) => [node.id, node]));
+  const contains = containsIndexOf(graphspec);
   const batchBranches = new Set(
     graphspec.edges
       .filter(
@@ -307,7 +258,7 @@ export function applySimpleMarks(args: {
     (step) =>
       !step.isGroup &&
       step.pipeType !== PIPE_CONDITION_TYPE &&
-      (!isPlumbing(step) || alwaysACard(step)),
+      (!isQuietSupportStep(step) || alwaysACard(step)),
   );
   const everyStepCallsModel =
     workingSteps.length > 1 && workingSteps.every((step) => step.callsModel);
@@ -323,7 +274,7 @@ export function applySimpleMarks(args: {
   const siblingTitles = distinguishSiblings(args, meaning, (node) => {
     const simple = node.data.simple;
     if (node.type !== NODE_TYPE_SIMPLE_STEP || simple?.kind !== "step") return null;
-    const step = speakingStep(meaning, graphspec, node.id);
+    const step = speakingStep(meaning, contains, node.id);
     return step ? stepTitleOf(step, simple.title) : null;
   });
 
@@ -355,18 +306,18 @@ export function applySimpleMarks(args: {
     const data = { ...node.data };
     const simple = data.simple;
     if (node.type === NODE_TYPE_SIMPLE_STEP && simple?.kind === "step") {
-      const speaking = speakingStep(meaning, graphspec, node.id);
+      const speaking = speakingStep(meaning, contains, node.id);
       if (!speaking) return node;
       const merged = absorbedInto.get(node.id);
       const step = merged ? { ...speaking, ...statedEmphasis(speaking, merged) } : speaking;
-      // A dot is plumbing only: a step that failed, repeats or holds steps keeps its card,
-      // since the card is what carries the status, the "for each" and the open button.
-      const plumbing =
+      // A dot is a quiet support step only: a step that failed, repeats or holds steps keeps
+      // its card, since the card is what carries the status, the "for each" and the open button.
+      const mayBeDot =
         simple.status !== "failed" &&
         simple.forEach === undefined &&
         simple.innerStepCount === undefined;
       const stepped = stepMarks(step, everyStepCallsModel);
-      const marks = { ...stepped, dot: stepped.dot && plumbing };
+      const marks = { ...stepped, dot: stepped.dot && mayBeDot };
       const sibling = siblingTitles.get(node.id);
       const title = !sibling
         ? stepTitleOf(step, simple.title)

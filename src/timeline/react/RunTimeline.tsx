@@ -2,7 +2,12 @@
 
 import * as React from "react";
 import { getPaletteForTheme } from "@graph/graphConfig";
-import { GRAPH_THEME_MODE, type GraphTheme, type GraphThemeMode } from "@graph/types";
+import {
+  GRAPH_THEME_MODE,
+  type GraphSpec,
+  type GraphTheme,
+  type GraphThemeMode,
+} from "@graph/types";
 import { useSystemTheme } from "@graph/react/viewer/useSystemTheme";
 import {
   INVOCATION_STATUS,
@@ -21,6 +26,7 @@ import {
   type TimelineStyleId,
 } from "@timeline/styles/timelineStyles";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
+import { methodReadingsOf, type MethodReadings } from "@timeline/styles/methodReadings";
 import {
   KEPT_VISIBLE_REASON,
   TIMELINE_ENTRY_KIND,
@@ -122,9 +128,21 @@ export interface RunTimelineProps {
    * `pipe_registry`: the simple style titles its lines from the pipes'
    * descriptions, names a batch's item, and lists the steps the run has not
    * reached. Without it each line is titled by its humanized pipe code. The
-   * detailed style does not read it.
+   * detailed style does not read it. Defaults to `graphSpec`'s `pipe_registry`.
    */
   pipeRegistry?: TimelinePipeRegistry;
+  /**
+   * The method's graph spec, of the version that ran: the static spec the
+   * flowchart draws the method from is the one that names each step's place,
+   * so each invocation is joined to its step by path. The timeline reads the
+   * method through the flowchart's meaning model, once per spec, and each
+   * style's projection carries every line's or row's reading as data
+   * (`methodReadingsOf`, docs/run-timeline.md). Neither the simple nor the
+   * detailed style draws anything new from it. Reactive by identity: pass the
+   * same object while the method is the same. A spec the meaning model cannot
+   * read gives no readings, never an error.
+   */
+  graphSpec?: GraphSpec;
   /**
    * The `pipe_ref` of the pipe the run starts from. A snapshot taken before
    * anything started names no pipe, so with it and `pipeRegistry` the simple
@@ -607,7 +625,8 @@ export function RunTimeline({
   timelineStyle,
   onTimelineStyleChange,
   styleMenu,
-  pipeRegistry,
+  pipeRegistry: pipeRegistryProp,
+  graphSpec,
   entryPipeRef,
   wideBatchThreshold,
   batchPageSize,
@@ -616,6 +635,8 @@ export function RunTimeline({
 }: RunTimelineProps) {
   const held = useHeldSnapshot(snapshot);
   const streamKey = progressStreamKey(held);
+  const pipeRegistry = pipeRegistryProp ?? graphSpec?.pipe_registry;
+  const readings = useMethodReadings(graphSpec);
 
   // A fixed theme is handed to the hook as if injected, so it registers no
   // `prefers-color-scheme` listener whose answer would be thrown away.
@@ -712,6 +733,7 @@ export function RunTimeline({
         expanded={simpleExpansion.values}
         onToggle={simpleExpansion.set}
         pipeRegistry={pipeRegistry}
+        readings={readings}
         entryPipeRef={entryPipeRef}
         wideParallelThreshold={wideParallelThreshold}
         containerClassName={containerClassName}
@@ -732,6 +754,7 @@ export function RunTimeline({
         onTurnPage={detailedPages.set}
         wideBatchThreshold={wideBatchThreshold}
         batchPageSize={batchPageSize}
+        readings={readings}
         containerClassName={containerClassName}
         containerStyle={paletteStyle}
         headerEnd={headerEnd}
@@ -739,6 +762,21 @@ export function RunTimeline({
     ),
   };
   return views[activeStyle]();
+}
+
+/**
+ * How the method reads, built once per graph spec. A spec the meaning model
+ * cannot read gives none: the timeline draws a run whatever the spec beside it.
+ */
+function useMethodReadings(graphSpec: GraphSpec | undefined): MethodReadings | undefined {
+  return React.useMemo(() => {
+    if (!graphSpec) return undefined;
+    try {
+      return methodReadingsOf(graphSpec);
+    } catch {
+      return undefined;
+    }
+  }, [graphSpec]);
 }
 
 /** What `RunTimeline` hands the detailed style: the snapshot it holds, the reading clock, the reader's expansion and pages, which outlive a style switch, and its own props. */
@@ -758,6 +796,8 @@ interface DetailedTimelineProps {
   onTurnPage: (path: string, page: number) => void;
   wideBatchThreshold: number | undefined;
   batchPageSize: number | undefined;
+  /** How the method reads, carried on each row as data; this style draws nothing from it. */
+  readings: MethodReadings | undefined;
   containerClassName: string;
   containerStyle: React.CSSProperties;
   /** What `RunTimeline` puts at the end of the header: the style menu, when shown. */
@@ -787,14 +827,21 @@ function DetailedTimeline({
   onTurnPage: turnPage,
   wideBatchThreshold,
   batchPageSize,
+  readings,
   containerClassName,
   containerStyle,
   headerEnd,
 }: DetailedTimelineProps) {
   const entries = React.useMemo(
     () =>
-      buildTimelineRows(held, { expandedBatches, wideBatchThreshold, batchPages, batchPageSize }),
-    [held, expandedBatches, wideBatchThreshold, batchPages, batchPageSize],
+      buildTimelineRows(held, {
+        expandedBatches,
+        wideBatchThreshold,
+        batchPages,
+        batchPageSize,
+        readings,
+      }),
+    [held, expandedBatches, wideBatchThreshold, batchPages, batchPageSize, readings],
   );
   const drawnEntries = React.useMemo(
     () =>

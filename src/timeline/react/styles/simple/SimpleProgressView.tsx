@@ -20,6 +20,7 @@ import {
   type SimpleRunNote,
 } from "@timeline/styles/simpleProgress";
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
+import type { MethodReadings } from "@timeline/styles/methodReadings";
 import { invocationTimes, type SnapshotTimes } from "@timeline/timelineTime";
 import { TimelineHead, runHeadline } from "@timeline/react/TimelineHead";
 import {
@@ -46,6 +47,8 @@ export interface SimpleProgressViewProps {
   expanded: Readonly<Record<string, boolean>>;
   onToggle: (key: string, expanded: boolean) => void;
   pipeRegistry?: TimelinePipeRegistry;
+  /** How the method reads, carried on each line as data; this style draws nothing from it. */
+  readings?: MethodReadings;
   entryPipeRef?: string;
   wideParallelThreshold?: number;
   /** The container's classes and palette, which `RunTimeline` resolves for every style. */
@@ -505,6 +508,7 @@ export function SimpleProgressView({
   expanded,
   onToggle: toggle,
   pipeRegistry,
+  readings,
   entryPipeRef,
   wideParallelThreshold,
   containerClassName,
@@ -516,11 +520,12 @@ export function SimpleProgressView({
     () =>
       buildSimpleProgress(held, {
         pipeRegistry,
+        readings,
         entryPipeRef,
         expanded,
         wideParallelThreshold,
       }),
-    [held, pipeRegistry, entryPipeRef, expanded, wideParallelThreshold],
+    [held, pipeRegistry, readings, entryPipeRef, expanded, wideParallelThreshold],
   );
   const headline = runHeadline(
     {
