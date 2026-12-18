@@ -9,7 +9,8 @@
 ### Fixed
 
 - **The standalone page draws values in its own theme**: `dist/standalone/graph-viewer.css` carries the form kernel's tokens and the page sets its `dark` class, so a value is readable in the dark theme, and the controls around it keep their padding.
-- **The detailed style's cards have room for all they say**: laid out left to right, a card whose description wraps to one more line than expected, a static graph's card with an outcome or a batch chip, and a card with more inputs than it lists were too low, and cut the description.
+- **The detailed style's cards have room for all they say**: laid out left to right, a card whose description wraps to one more line than expected, a static graph's card with an outcome or a batch chip, and a card with more inputs than it lists were too low, and cut the description. A card is now as tall as what it lists, where it stopped at 320px.
+- **The run timeline's style buttons are 44px on every touch screen**: on a tablet, or a phone held sideways, they had the mouse's 30 by 28px.
 - **No Data tab for a value the graph does not hold**: the detailed style's panel shows the structure alone for a graph recorded without its values, or a static one, where it opened a tab saying "Not provided" of every field.
 
 ## [v0.80.0] - 2026-12-18
