@@ -5,6 +5,11 @@
 /* stage. Token-only, as the other styles are: a host changes a colour        */
 /* through `paletteColors`. Its layout hook is `--mthds-guided-progress-      */
 /* chapter-gap`, the room between two chapters.                               */
+/* Every stage name is set in a text token, never the accent: on the default  */
+/* palette each reads at 4.5:1 or more on the panel in both themes, where     */
+/* `--color-accent` is 4.1:1 in light and `--text-dim` 3.95:1 in dark. The    */
+/* stage the run is in keeps the accent as its mark: an underline in the arc, */
+/* the spinner and the rule under its chapter's head.                         */
 
 .mthds-guided-progress {
   --mthds-guided-progress-chapter-gap: 12px;
@@ -34,8 +39,13 @@
 }
 
 .mthds-guided-progress-arc-stage--running {
-  color: var(--color-accent);
+  color: var(--text-primary);
   font-weight: 600;
+}
+
+.mthds-guided-progress-arc-stage--running > .mthds-guided-progress-arc-name {
+  text-decoration: underline 2px var(--color-accent);
+  text-underline-offset: 4px;
 }
 
 .mthds-guided-progress-arc-stage--failed {
@@ -43,13 +53,11 @@
   font-weight: 600;
 }
 
-/* A stage still to come, or one the run never reached, reads quieter. */
+/* A stage still to come, one the run never reached or stopped in, or one it
+   skipped, reads quieter, as the simple style's line still to come does. */
 .mthds-guided-progress-arc-stage--upcoming,
 .mthds-guided-progress-arc-stage--notRun,
-.mthds-guided-progress-arc-stage--skipped {
-  color: var(--text-dim);
-}
-
+.mthds-guided-progress-arc-stage--skipped,
 .mthds-guided-progress-arc-stage--stopped {
   color: var(--text-muted);
 }
@@ -123,7 +131,7 @@
 
 .mthds-guided-progress-chapter--running > .mthds-guided-progress-chapter-head {
   border-bottom-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
-  color: var(--color-accent);
+  color: var(--text-primary);
 }
 
 .mthds-guided-progress-chapter--failed > .mthds-guided-progress-chapter-head {
@@ -133,6 +141,7 @@
 
 .mthds-guided-progress-chapter--upcoming > .mthds-guided-progress-chapter-head,
 .mthds-guided-progress-chapter--notRun > .mthds-guided-progress-chapter-head,
-.mthds-guided-progress-chapter--skipped > .mthds-guided-progress-chapter-head {
-  color: var(--text-dim);
+.mthds-guided-progress-chapter--skipped > .mthds-guided-progress-chapter-head,
+.mthds-guided-progress-chapter--stopped > .mthds-guided-progress-chapter-head {
+  color: var(--text-muted);
 }

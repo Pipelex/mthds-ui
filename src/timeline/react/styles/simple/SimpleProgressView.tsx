@@ -399,8 +399,9 @@ const LineView = React.memo(function LineView({
       )}
       <BatchCounts line={line} strings={strings} />
       <HealthNotes line={line} item={item} strings={strings} />
+      {/* Explicit role="list": list-style:none strips implicit list semantics in Safari. */}
       {line.expanded && line.children.length > 0 && (
-        <ol className="mthds-simple-progress-lines mthds-simple-progress-lines--nested">
+        <ol className="mthds-simple-progress-lines mthds-simple-progress-lines--nested" role="list">
           {line.children.map((child) => (
             <LineView
               key={child.key}
@@ -515,7 +516,13 @@ export function ProgressLines({
   labelledBy,
 }: ProgressLinesProps) {
   return (
-    <ol className="mthds-simple-progress-lines" aria-label={label} aria-labelledby={labelledBy}>
+    // Explicit role="list": list-style:none strips implicit list semantics in Safari.
+    <ol
+      className="mthds-simple-progress-lines"
+      role="list"
+      aria-label={label}
+      aria-labelledby={labelledBy}
+    >
       {lines.map((line) => (
         <LineView
           key={line.key}

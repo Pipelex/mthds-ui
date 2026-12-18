@@ -77,7 +77,8 @@ function StageArc({
   strings: GuidedProgressStrings;
 }) {
   return (
-    <ol className="mthds-guided-progress-arc" aria-label={strings.arcLabel}>
+    // Explicit role="list": list-style:none strips implicit list semantics in Safari.
+    <ol className="mthds-guided-progress-arc" role="list" aria-label={strings.arcLabel}>
       {chapters.map((chapter, index) => (
         <li
           key={chapter.key}
@@ -180,7 +181,12 @@ export function GuidedProgressView({
   let body: React.ReactNode = null;
   if (chapters.length > 0) {
     body = (
-      <ol className="mthds-guided-progress-chapters" aria-label={strings.checklistLabel}>
+      // Explicit role="list": list-style:none strips implicit list semantics in Safari.
+      <ol
+        className="mthds-guided-progress-chapters"
+        role="list"
+        aria-label={strings.checklistLabel}
+      >
         {chapters.map((chapter) => (
           <ChapterView
             key={chapter.key}
