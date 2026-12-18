@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_20/bundle.mthds?raw";
 
-export const LIVE_WIDE_PARALLEL = {
+const RUN_GRAPH_SPEC = {
   graph_id: "a59a5bb1-1b7c-4688-9ebb-a70dce11aaa1",
   created_at: "2026-09-29T15:14:41.915694Z",
   pipeline_ref: { domain: "wide_processing", main_pipe: "wide_pipeline", entrypoint: null },
@@ -2745,3 +2747,5 @@ export const LIVE_WIDE_PARALLEL = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_WIDE_PARALLEL = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

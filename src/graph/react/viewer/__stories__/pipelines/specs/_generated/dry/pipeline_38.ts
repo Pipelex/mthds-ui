@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_38/bundle.mthds?raw";
 
-export const DRY_NDA_REDLINE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "6606f73e-0ec5-49a4-babd-58b042ced6b6",
   created_at: "2026-12-10T04:57:03.430385Z",
   pipeline_ref: { domain: "nda_redline", main_pipe: "redline_nda", entrypoint: null },
@@ -3265,3 +3267,5 @@ export const DRY_NDA_REDLINE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_NDA_REDLINE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

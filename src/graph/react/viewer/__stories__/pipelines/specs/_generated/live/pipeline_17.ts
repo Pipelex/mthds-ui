@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_17/bundle.mthds?raw";
 
-export const LIVE_EMAIL_TRIAGE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "d4e53064-9ad8-497a-8c9b-1be8f30fb2e5",
   created_at: "2026-08-14T10:35:27.289855Z",
   pipeline_ref: { domain: "email_management", main_pipe: "email_triage", entrypoint: null },
@@ -1371,3 +1373,5 @@ export const LIVE_EMAIL_TRIAGE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_EMAIL_TRIAGE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

@@ -11,6 +11,7 @@ import {
 } from "@graph/validateGraphSpec";
 import type { GraphSpec, GraphSpecNode } from "@graph/types";
 import { buildProblem, isProblem } from "mthds/errors";
+import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 
 /** A minimal, fully valid raw spec — every guaranteed field present. */
 function makeValidSpec(): Record<string, unknown> {
@@ -1285,5 +1286,80 @@ describe("validateGraphSpec — meaning facts", () => {
     ];
     pipe.output.concept = concept({ unit: 7 });
     expectInvalid(spec, "pipe_registry.demo.summarize.output.concept.unit");
+  });
+});
+
+describe("validateGraphSpec — default readings", () => {
+  const readings = { mainPipe: "a.b", sites: {}, pipes: {}, inputs: [], values: {} };
+
+  it("keeps the readings a spec carries", () => {
+    const spec = validateGraphSpec({ ...makeValidSpec(), readings });
+    expect(spec.readings).toEqual(readings);
+  });
+
+  it("drops null readings, the way a writer omits them", () => {
+    const spec = validateGraphSpec({ ...makeValidSpec(), readings: null });
+    expect("readings" in spec).toBe(false);
+  });
+
+  it("refuses a malformed entry the readings join would dereference", () => {
+    // A real method's readings, each mutated where the join reads it.
+    const real = buildStaticGraphSpecFromToml(`
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeLLM"
+description = "Main"
+inputs = { text = "Text" }
+output = "Text"
+prompt = "@text"
+`).spec.readings;
+    /** The readings loosely typed, so a test can break them where the join reads. */
+    interface Loose {
+      inputs: unknown[];
+      values: Record<string, Record<string, unknown>>;
+      pipes: Record<string, unknown>;
+      sites: Record<string, Record<string, Record<string, unknown>>>;
+    }
+    const mutated = (mutate: (readings: Loose) => void) => {
+      const copy = JSON.parse(JSON.stringify(real)) as Loose;
+      mutate(copy);
+      return { ...makeValidSpec(), readings: copy };
+    };
+    const first = (map: Record<string, unknown>) => Object.keys(map)[0];
+    expectInvalid(
+      mutated((r) => (r.inputs = [null])),
+      "readings.inputs[0]",
+    );
+    expectInvalid(
+      mutated((r) => (r.inputs = [{ name: "x" }])),
+      "readings.inputs[0].role",
+    );
+    expectInvalid(
+      mutated((r) => (r.values[first(r.values)] = {})),
+      `readings.values[${JSON.stringify(first(real?.values ?? {}))}].name`,
+    );
+    expectInvalid(
+      mutated((r) => (r.pipes[first(r.pipes)] = {})),
+      `readings.pipes[${JSON.stringify(first(real?.pipes ?? {}))}].sites`,
+    );
+    expectInvalid(
+      mutated((r) => (r.sites[first(r.sites)] = {})),
+      `readings.sites[${JSON.stringify(first(real?.sites ?? {}))}].stage`,
+    );
+    expectInvalid(
+      mutated((r) => (r.sites[first(r.sites)].stage.source = { from: "derived" })),
+      `readings.sites[${JSON.stringify(first(real?.sites ?? {}))}].stage.source.rule`,
+    );
+    expectInvalid(
+      mutated((r) => delete r.values[first(r.values)].makers),
+      `readings.values[${JSON.stringify(first(real?.values ?? {}))}].makers`,
+    );
+  });
+
+  it("refuses readings that are not the package's shape", () => {
+    expectInvalid({ ...makeValidSpec(), readings: [] }, "readings");
+    expectInvalid({ ...makeValidSpec(), readings: { ...readings, sites: null } }, "readings.sites");
+    expectInvalid({ ...makeValidSpec(), readings: { ...readings, inputs: {} } }, "readings.inputs");
   });
 });

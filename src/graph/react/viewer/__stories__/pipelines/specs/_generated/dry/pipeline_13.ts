@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_13/bundle.mthds?raw";
 
-export const DRY_DIAMOND_PATTERN = {
+const RUN_GRAPH_SPEC = {
   graph_id: "f39bd63c-f64c-4a5a-a634-d7a1404997bf",
   created_at: "2026-12-09T21:13:37.775051Z",
   pipeline_ref: { domain: "data_processing", main_pipe: "diamond_pipeline", entrypoint: null },
@@ -1681,3 +1683,5 @@ export const DRY_DIAMOND_PATTERN = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_DIAMOND_PATTERN = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

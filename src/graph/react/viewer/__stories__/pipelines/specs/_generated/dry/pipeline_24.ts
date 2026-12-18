@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_24/bundle.mthds?raw";
 
-export const DRY_DEEP_NESTING = {
+const RUN_GRAPH_SPEC = {
   graph_id: "d2dc4243-e616-4567-9a0f-bfb6c2d0156c",
   created_at: "2026-12-09T21:14:35.524931Z",
   pipeline_ref: { domain: "deep_processing", main_pipe: "deep_nested_pipeline", entrypoint: null },
@@ -2452,3 +2454,5 @@ export const DRY_DEEP_NESTING = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_DEEP_NESTING = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

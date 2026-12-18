@@ -254,10 +254,14 @@ export function applySimpleMarks(args: {
   );
   const alwaysACard = (step: StepMeaning) =>
     batchBranches.has(step.nodeId) || specById.get(step.nodeId)?.status === "failed";
+  // A binding step is never a working step: it moves a value and calls
+  // nothing, whatever the readings make of it, and the binding a dotted
+  // `batch_over` makes has no reading at all.
   const workingSteps = Object.values(meaning.steps).filter(
     (step) =>
       !step.isGroup &&
       step.pipeType !== PIPE_CONDITION_TYPE &&
+      step.pipeType !== BINDING_STEP_TYPE &&
       (!isQuietSupportStep(step) || alwaysACard(step)),
   );
   const everyStepCallsModel =
@@ -368,13 +372,13 @@ export function applySimpleMarks(args: {
       const input = inputByDigest.get(digest);
       const marks: SimpleTerminalMarks = {
         kind: "terminal",
-        role: input?.role.value ?? null,
+        role: input?.role?.value ?? null,
         weight: input?.weight ?? null,
         intent: value?.intent ?? input?.intent ?? null,
         fileFormats: value?.fileFormats ?? input?.fileFormats ?? null,
         isFile: value?.isFile ?? false,
         onThread: meaning.thread.has(digest),
-        standing: value?.standing.value ?? null,
+        standing: value?.standing?.value ?? null,
       };
       data.marks = marks;
       if (simple && (simple.kind === "input" || simple.kind === "output")) {

@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_33/bundle.mthds?raw";
 
-export const LIVE_AVAILABILITY_ROUTING = {
+const RUN_GRAPH_SPEC = {
   graph_id: "78606ca8-34a0-4586-997e-ff711b604b3b",
   created_at: "2026-08-14T10:47:07.005179Z",
   pipeline_ref: { domain: "availability", main_pipe: "route_availability", entrypoint: null },
@@ -1695,3 +1697,5 @@ export const LIVE_AVAILABILITY_ROUTING = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_AVAILABILITY_ROUTING = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

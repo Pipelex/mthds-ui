@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_04/bundle.mthds?raw";
 
-export const DRY_LONG_SEQUENCE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "0a1f05b2-2413-4f3a-bba0-9df23179394d",
   created_at: "2026-12-09T21:12:50.588327Z",
   pipeline_ref: { domain: "data_pipeline", main_pipe: "ingest_pipeline", entrypoint: null },
@@ -1701,3 +1703,5 @@ export const DRY_LONG_SEQUENCE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_LONG_SEQUENCE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

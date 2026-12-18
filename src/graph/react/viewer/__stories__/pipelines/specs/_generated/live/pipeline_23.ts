@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_23/bundle.mthds?raw";
 
-export const LIVE_SIBLING_PARALLELS = {
+const RUN_GRAPH_SPEC = {
   graph_id: "f128c661-76b4-45dc-9d40-3cdf572f894e",
   created_at: "2026-09-29T15:15:11.664439Z",
   pipeline_ref: { domain: "dual_phase", main_pipe: "double_parallel_pipeline", entrypoint: null },
@@ -3994,3 +3996,5 @@ export const LIVE_SIBLING_PARALLELS = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_SIBLING_PARALLELS = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

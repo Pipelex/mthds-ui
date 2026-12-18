@@ -528,11 +528,21 @@ function normalizeSequenceSteps(
   }
   const takenNames = namesInSequence(inputNames, raw);
   const steps: SequenceStepSpec[] = [];
+  // How many authored entries were kept: an entry kept after a skipped one
+  // records its authored position, which its site path is numbered by.
+  let kept = 0;
+  const keep = <T extends SequenceStepSpec>(step: T, index: number): T => {
+    if (index !== kept) step.authored_index = index;
+    return step;
+  };
   raw.forEach((entry, index) => {
     const path = `pipe.${pipeCode}.steps[${index}]`;
     if (isPlainObject(entry) && entry.from !== undefined) {
       const binding = normalizeBindingStep(entry, pipeCode, path, ctx);
-      if (binding !== null) steps.push(binding);
+      if (binding !== null) {
+        steps.push(keep(binding, index));
+        kept += 1;
+      }
       return;
     }
     if (!isPlainObject(entry)) {
@@ -562,11 +572,17 @@ function normalizeSequenceSteps(
       } else {
         const privateName = makePrivateBindingName(listName, takenNames);
         takenNames.add(privateName);
-        steps.push({ from_path: listName, output_name: privateName, is_dotted_batch_over: true });
+        steps.push(
+          keep(
+            { from_path: listName, output_name: privateName, is_dotted_batch_over: true },
+            index,
+          ),
+        );
         step.batch_params = { ...step.batch_params, input_list_stuff_name: privateName };
       }
     }
-    steps.push(step);
+    steps.push(keep(step, index));
+    kept += 1;
   });
   return steps;
 }
@@ -597,6 +613,9 @@ function normalizeBranchList(
   const branches: SubPipeSpec[] = [];
   raw.forEach((entry, index) => {
     const path = `pipe.${pipeCode}.branches[${index}]`;
+    // A branch kept after a skipped one records its authored position, which
+    // its site path is numbered by.
+    const authored = index !== branches.length ? index : undefined;
     if (!isPlainObject(entry)) {
       ctx.diagnostics.push({
         severity: "warning",
@@ -633,6 +652,7 @@ function normalizeBranchList(
     }
     // Only a branch that is kept reports its names: a skipped one says why it was skipped.
     reportSubPipeNames(entry, pipeCode, path, ctx);
+    if (authored !== undefined) branch.authored_index = authored;
     branches.push(branch);
   });
   return branches;

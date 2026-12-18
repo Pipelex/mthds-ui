@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_23/bundle.mthds?raw";
 
-export const DRY_SIBLING_PARALLELS = {
+const RUN_GRAPH_SPEC = {
   graph_id: "1004bb50-3fc1-402d-98f5-b292ce8fba18",
   created_at: "2026-12-09T21:14:30.427321Z",
   pipeline_ref: { domain: "dual_phase", main_pipe: "double_parallel_pipeline", entrypoint: null },
@@ -1878,3 +1880,5 @@ export const DRY_SIBLING_PARALLELS = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_SIBLING_PARALLELS = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

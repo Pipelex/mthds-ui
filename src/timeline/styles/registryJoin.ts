@@ -16,6 +16,7 @@ import type {
   SubPipeSpec,
 } from "@graph/types";
 import { isBindingStepSpec } from "@graph/types";
+import { contractStepNumbers, takesStepNumber } from "@graph/defaultReadings";
 import { humanizeInSentence } from "@graph/styles/humanize";
 import {
   asksForEmphasis,
@@ -87,16 +88,6 @@ function batchOf(
 }
 
 /**
- * Whether a step spec takes a number. Every step its author wrote does, a
- * binding step included; the binding the runtime writes for a dotted
- * `batch_over` (`is_dotted_batch_over`) is no step of the author's and takes
- * none, so the batching step it was written for keeps its own.
- */
-function takesNumber(spec: SequenceStepSpec): boolean {
-  return !(isBindingStepSpec(spec) && spec.is_dotted_batch_over === true);
-}
-
-/**
  * Every step of a sequence with the number the contract gives it, the binding
  * steps included, as `{ number, spec }`.
  */
@@ -106,7 +97,7 @@ function numberedSpecs(
   const numbered: { number: number; spec: SequenceStepSpec }[] = [];
   let number = 0;
   for (const spec of sequence.sequential_sub_pipes) {
-    if (!takesNumber(spec)) continue;
+    if (!takesStepNumber(spec)) continue;
     number += 1;
     numbered.push({ number, spec });
   }
@@ -115,20 +106,10 @@ function numberedSpecs(
 
 /**
  * The number the progress contract gives each entry of a sequence's
- * `sequential_sub_pipes`, by index: counted from 1 over every step its author
- * wrote, a binding step included, and `null` for the binding the runtime writes
- * for a dotted `batch_over`, which takes none (`takesNumber`). A list that
- * numbers every entry, as the static builder's node ids do, maps onto the
- * contract's numbers through it.
+ * `sequential_sub_pipes`, the standard's step numbering; defined with the
+ * default readings' join, which numbers a site path's steps the same way.
  */
-export function contractStepNumbers(sequence: PipeSequenceBlueprint): (number | null)[] {
-  let number = 0;
-  return sequence.sequential_sub_pipes.map((spec) => {
-    if (!takesNumber(spec)) return null;
-    number += 1;
-    return number;
-  });
-}
+export { contractStepNumbers };
 
 function asNumberedStep(
   sequence: PipeSequenceBlueprint,

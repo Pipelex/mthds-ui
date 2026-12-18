@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_30/bundle.mthds?raw";
 
-export const DRY_CV_ANALYZER = {
+const RUN_GRAPH_SPEC = {
   graph_id: "97c56235-bbea-49ae-ae91-1ba9a176afe0",
   created_at: "2026-12-09T21:14:58.276713Z",
   pipeline_ref: { domain: "candidate_screening", main_pipe: "screen_candidate", entrypoint: null },
@@ -1848,3 +1850,5 @@ export const DRY_CV_ANALYZER = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_CV_ANALYZER = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

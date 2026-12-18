@@ -20,7 +20,13 @@ import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec
 import * as STATIC from "./staticGraphSpec";
 import * as DRY from "./mockGraphSpec";
 import * as LIVE from "./liveGraphSpec";
+import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
 import catalogReviewBundle from "../../../../../data/mthds-corpus/entries/feature_binding_step_catalog_review/bundle.mthds?raw";
+import claimTriageBundle from "../../../../../data/pipelines/pipeline_36/bundle.mthds?raw";
+import candidateShortlistBundle from "../../../../../data/pipelines/pipeline_37/bundle.mthds?raw";
+import ndaRedlineBundle from "../../../../../data/pipelines/pipeline_38/bundle.mthds?raw";
+import quarterlyReviewDeckBundle from "../../../../../data/pipelines/pipeline_39/bundle.mthds?raw";
+import bugReportTriageBundle from "../../../../../data/pipelines/pipeline_40/bundle.mthds?raw";
 
 /** A concept without the meaning facts the method states for it. */
 function conceptWithoutFacts({
@@ -45,9 +51,9 @@ function siteWithoutFacts({
 /**
  * A spec with every meaning fact removed (its concepts' hints, units, file
  * formats and fields, its pipes' actions and hints, and its sites' hints and
- * file formats), so a drawing of it shows what the simple style's guesses give
- * on their own, each step titled by its `activity` as before the method
- * stated an `action`.
+ * file formats). The spec's default readings stay those of the text it was
+ * built from, so a method drawn on the rules alone is stripped at its source
+ * first (`guessedStaticSpec`).
  */
 export function withoutMeaningFacts(spec: GraphSpec): GraphSpec {
   const concepts = Object.fromEntries(
@@ -73,6 +79,64 @@ export function withoutMeaningFacts(spec: GraphSpec): GraphSpec {
   const nodes = spec.nodes.map(({ action: _action, ...node }) => node);
   return { ...spec, nodes, concept_registry: concepts, pipe_registry: pipes } as GraphSpec;
 }
+
+type TomlTable = Record<string, unknown>;
+
+function isTable(value: unknown): value is TomlTable {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Remove the named keys from a table, when it is one. */
+function dropKeys(value: unknown, keys: readonly string[]): void {
+  if (!isTable(value)) return;
+  for (const key of keys) delete value[key];
+}
+
+/**
+ * A bundle's text with every meaning fact the method states removed: its
+ * concepts' hints, units and file formats and their fields' hints and units,
+ * its pipes' actions and hints, and its inputs' and outputs' hints and file
+ * formats. The default readings are read off the text, so a method drawn on
+ * the rules alone is stripped at its source, not in its graph.
+ */
+export function withoutMeaningFactsInText(toml: string): string {
+  const doc = parseToml(toml) as TomlTable;
+  for (const concept of Object.values(isTable(doc.concept) ? doc.concept : {})) {
+    dropKeys(concept, ["hints", "unit", "file_formats"]);
+    const structure = isTable(concept) ? concept.structure : undefined;
+    for (const field of Object.values(isTable(structure) ? structure : {})) {
+      dropKeys(field, ["hints", "unit"]);
+    }
+  }
+  for (const pipe of Object.values(isTable(doc.pipe) ? doc.pipe : {})) {
+    dropKeys(pipe, ["action", "hints"]);
+    if (!isTable(pipe)) continue;
+    for (const slot of Object.values(isTable(pipe.inputs) ? pipe.inputs : {})) {
+      dropKeys(slot, ["hints", "file_formats"]);
+    }
+    dropKeys(pipe.output, ["hints", "file_formats"]);
+  }
+  return stringifyToml(doc);
+}
+
+/**
+ * A method's static spec with every meaning fact removed, at its source and in
+ * its graph, so a drawing of it shows what the standard's rules give on their
+ * own, each step titled by its `activity` as before the method stated an
+ * `action`.
+ */
+export function guessedStaticSpec(toml: string): GraphSpec {
+  return withoutMeaningFacts(buildStaticGraphSpecFromToml(withoutMeaningFactsInText(toml)).spec);
+}
+
+/** The meaning methods' bundles, for drawing them on the rules alone. */
+export const MEANING_METHOD_BUNDLES = {
+  CLAIM_TRIAGE: claimTriageBundle,
+  CANDIDATE_SHORTLIST: candidateShortlistBundle,
+  NDA_REDLINE: ndaRedlineBundle,
+  QUARTERLY_REVIEW_DECK: quarterlyReviewDeckBundle,
+  BUG_REPORT_TRIAGE: bugReportTriageBundle,
+} as const;
 
 /** One fixture of the review set, in each mode it has. */
 export interface ReviewFixture {
@@ -267,27 +331,27 @@ export const REVIEW_FIXTURES = {
   CLAIM_TRIAGE_GUESSED: {
     label: "36 Claim triage, guessed",
     group: "guessed",
-    static: withoutMeaningFacts(STATIC.STATIC_CLAIM_TRIAGE),
+    static: guessedStaticSpec(MEANING_METHOD_BUNDLES.CLAIM_TRIAGE),
   },
   CANDIDATE_SHORTLIST_GUESSED: {
     label: "37 Candidate shortlist, guessed",
     group: "guessed",
-    static: withoutMeaningFacts(STATIC.STATIC_CANDIDATE_SHORTLIST),
+    static: guessedStaticSpec(MEANING_METHOD_BUNDLES.CANDIDATE_SHORTLIST),
   },
   NDA_REDLINE_GUESSED: {
     label: "38 NDA redline, guessed",
     group: "guessed",
-    static: withoutMeaningFacts(STATIC.STATIC_NDA_REDLINE),
+    static: guessedStaticSpec(MEANING_METHOD_BUNDLES.NDA_REDLINE),
   },
   QUARTERLY_REVIEW_DECK_GUESSED: {
     label: "39 Quarterly review deck, guessed",
     group: "guessed",
-    static: withoutMeaningFacts(STATIC.STATIC_QUARTERLY_REVIEW_DECK),
+    static: guessedStaticSpec(MEANING_METHOD_BUNDLES.QUARTERLY_REVIEW_DECK),
   },
   BUG_REPORT_TRIAGE_GUESSED: {
     label: "40 Bug report triage, guessed",
     group: "guessed",
-    static: withoutMeaningFacts(STATIC.STATIC_BUG_REPORT_TRIAGE),
+    static: guessedStaticSpec(MEANING_METHOD_BUNDLES.BUG_REPORT_TRIAGE),
   },
 } satisfies Record<string, ReviewFixture>;
 

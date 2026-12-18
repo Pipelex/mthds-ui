@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_18/bundle.mthds?raw";
 
-export const DRY_CODE_REVIEW = {
+const RUN_GRAPH_SPEC = {
   graph_id: "86555747-f0a9-4db7-adbf-f290b9f2b8b1",
   created_at: "2026-12-09T21:14:03.446222Z",
   pipeline_ref: { domain: "code_review", main_pipe: "review_pipeline", entrypoint: null },
@@ -1954,3 +1956,5 @@ export const DRY_CODE_REVIEW = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_CODE_REVIEW = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

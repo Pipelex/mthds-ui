@@ -13,6 +13,7 @@
  */
 import type { ValidationIssue } from "@graph/types";
 import { VALIDATION_STATE } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
 import { validateGraphSpec } from "@graph/validateGraphSpec";
 import { buildStaticGraphSpec } from "@static-graph/buildStaticGraphSpec";
 import { mergeBundles } from "@static-graph/mergeBundles";
@@ -57,7 +58,11 @@ function loadFromSources(rawConfig: unknown, rawSources: unknown): StandaloneVie
   const sources = orderMthdsSources(parseMthdsSourcesEmbed(rawSources));
   const parsed = sources.map((file) => parseMthdsBundle(file.content));
   const merged = mergeBundles(parsed.map((result) => result.bundle));
-  const { spec, diagnostics } = buildStaticGraphSpec(merged);
+  const built = buildStaticGraphSpec(merged);
+  const diagnostics = built.diagnostics;
+  // The method's default readings, read off the same files, so the simple
+  // style presents them (docs/static-graph.md, "Default readings").
+  const spec = withDefaultReadings(built.spec, sources);
   // Validated at the same boundary as an embedded spec: `GraphViewer` validates
   // during render, where a failure would blank the page instead of reaching the
   // error screen.

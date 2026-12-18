@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_11/bundle.mthds?raw";
 
-export const DRY_NESTED_SEQ_COND_SEQ = {
+const RUN_GRAPH_SPEC = {
   graph_id: "08b8e632-a0ee-4f37-9c61-679ae301343c",
   created_at: "2026-12-09T21:13:27.585254Z",
   pipeline_ref: { domain: "customer_support", main_pipe: "smart_responder", entrypoint: null },
@@ -1761,3 +1763,5 @@ export const DRY_NESTED_SEQ_COND_SEQ = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_NESTED_SEQ_COND_SEQ = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

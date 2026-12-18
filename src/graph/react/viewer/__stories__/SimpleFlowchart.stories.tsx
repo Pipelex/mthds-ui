@@ -14,7 +14,7 @@ import {
   STATIC_QUARTERLY_REVIEW_DECK,
   STATIC_WIDE_PARALLEL,
 } from "./staticGraphSpec";
-import { withoutMeaningFacts } from "./styleReviewFixtures";
+import { guessedStaticSpec, MEANING_METHOD_BUNDLES } from "./styleReviewFixtures";
 
 // The methods the simple style's meaning marks were designed on
 // (pipeline_36 to pipeline_40): each written to carry the meaning a flowchart
@@ -44,9 +44,9 @@ function graphOf(spec: GraphSpec) {
   return { graphSpec: spec };
 }
 
-/** The same method with every meaning fact removed: what the guesses give on their own. */
-function guessedGraphOf(spec: GraphSpec) {
-  return { graphSpec: withoutMeaningFacts(spec) };
+/** The same method with every meaning fact removed: what the standard's rules give on their own. */
+function guessedGraphOf(name: keyof typeof MEANING_METHOD_BUNDLES) {
+  return { graphSpec: guessedStaticSpec(MEANING_METHOD_BUNDLES[name]) };
 }
 
 /** The graph has drawn at least one node. */
@@ -119,27 +119,27 @@ export const BugReportTriage: Story = {
 // ─── The same methods, guessed: every meaning fact removed ──────────────────
 
 export const ClaimTriageGuessed: Story = {
-  args: { ...BASE_ARGS, graph: guessedGraphOf(STATIC_CLAIM_TRIAGE) },
+  args: { ...BASE_ARGS, graph: guessedGraphOf("CLAIM_TRIAGE") },
   play: playDrawn,
 };
 
 export const CandidateShortlistGuessed: Story = {
-  args: { ...BASE_ARGS, graph: guessedGraphOf(STATIC_CANDIDATE_SHORTLIST) },
+  args: { ...BASE_ARGS, graph: guessedGraphOf("CANDIDATE_SHORTLIST") },
   play: playDrawn,
 };
 
 export const NdaRedlineGuessed: Story = {
-  args: { ...BASE_ARGS, graph: guessedGraphOf(STATIC_NDA_REDLINE) },
+  args: { ...BASE_ARGS, graph: guessedGraphOf("NDA_REDLINE") },
   play: playDrawn,
 };
 
 export const QuarterlyReviewDeckGuessed: Story = {
-  args: { ...BASE_ARGS, graph: guessedGraphOf(STATIC_QUARTERLY_REVIEW_DECK) },
+  args: { ...BASE_ARGS, graph: guessedGraphOf("QUARTERLY_REVIEW_DECK") },
   play: playDrawn,
 };
 
 export const BugReportTriageGuessed: Story = {
-  args: { ...BASE_ARGS, graph: guessedGraphOf(STATIC_BUG_REPORT_TRIAGE) },
+  args: { ...BASE_ARGS, graph: guessedGraphOf("BUG_REPORT_TRIAGE") },
   play: playDrawn,
 };
 

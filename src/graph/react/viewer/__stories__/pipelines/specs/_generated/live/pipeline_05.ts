@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_05/bundle.mthds?raw";
 
-export const LIVE_SIMPLE_PARALLEL = {
+const RUN_GRAPH_SPEC = {
   graph_id: "8be65d5e-d806-42f8-bbfc-8fceda6a7ebf",
   created_at: "2026-08-14T10:26:38.942034Z",
   pipeline_ref: { domain: "text_analysis", main_pipe: "dual_analysis_pipeline", entrypoint: null },
@@ -1114,3 +1116,5 @@ export const LIVE_SIMPLE_PARALLEL = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_SIMPLE_PARALLEL = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

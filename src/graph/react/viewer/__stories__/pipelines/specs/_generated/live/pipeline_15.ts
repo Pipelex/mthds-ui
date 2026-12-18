@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_15/bundle.mthds?raw";
 
-export const LIVE_RAG_PIPELINE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "b17b5dd5-6818-40dd-bc23-e9be0f2c2950",
   created_at: "2026-08-14T10:33:17.105315Z",
   pipeline_ref: { domain: "rag", main_pipe: "rag_pipeline", entrypoint: null },
@@ -3221,3 +3223,5 @@ export const LIVE_RAG_PIPELINE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_RAG_PIPELINE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

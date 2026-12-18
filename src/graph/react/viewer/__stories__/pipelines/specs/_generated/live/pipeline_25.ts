@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_25/bundle.mthds?raw";
 
-export const LIVE_ALL_CONTROLLER_TYPES = {
+const RUN_GRAPH_SPEC = {
   graph_id: "efad1616-23fb-4e1d-9667-e32a96200b78",
   created_at: "2026-08-14T10:42:23.449853Z",
   pipeline_ref: { domain: "controller_showcase", main_pipe: "all_controllers", entrypoint: null },
@@ -3020,3 +3022,5 @@ export const LIVE_ALL_CONTROLLER_TYPES = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_ALL_CONTROLLER_TYPES = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

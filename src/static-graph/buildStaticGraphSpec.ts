@@ -40,6 +40,7 @@ import type {
 } from "@graph/types";
 import { BINDING_STEP_TYPE, isBindingStepSpec, isPluralMultiplicity } from "@graph/types";
 
+import { withDefaultReadings } from "@graph/defaultReadings";
 import { deriveBinding } from "./bindingWalk";
 import { nativeConceptInfo } from "./conceptRefs";
 import { mergeBundles } from "./mergeBundles";
@@ -116,8 +117,10 @@ export function buildStaticGraphSpec(
 
 /**
  * Convenience wrapper: parse one or more `.mthds` TOML strings, merge them,
- * and build the static GraphSpec. Diagnostics from all three stages are
- * concatenated in order (parse, merge, build).
+ * and build the static GraphSpec, carrying the method's default readings read
+ * off the same texts from the pipe it walks from (`withDefaultReadings`).
+ * Diagnostics from all three stages are concatenated in order (parse, merge,
+ * build); the readings keep their own in `spec.readings.diagnostics`.
  */
 export function buildStaticGraphSpecFromToml(
   tomlTexts: string | string[],
@@ -128,7 +131,7 @@ export function buildStaticGraphSpecFromToml(
   const merged = mergeBundles(parsed.map((result) => result.bundle));
   const built = buildStaticGraphSpec(merged, options);
   return {
-    spec: built.spec,
+    spec: withDefaultReadings(built.spec, texts),
     diagnostics: [
       ...parsed.flatMap((result) => result.diagnostics),
       ...merged.diagnostics,
