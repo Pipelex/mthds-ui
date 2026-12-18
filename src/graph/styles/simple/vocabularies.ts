@@ -13,9 +13,9 @@
 // protocol package's own tuples. A word the standard adds and this list
 // forgets fails that test.
 //
-// The model guesses a step's stage, task, focus and stakes from the semantics
-// when the method states none, in these same words (docs/graph-styles.md, the
-// guess tables).
+// The method's default readings answer a step's stage, task, focus and stakes
+// in these same words where the method states none (docs/graph-styles.md,
+// "Where the readings come from").
 
 /** The `role` words: what part an input plays in the job, from what changes every run to what rarely does. */
 export const ROLE_WORDS = ["subject", "context", "guidance", "reference", "setting"] as const;

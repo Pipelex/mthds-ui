@@ -214,6 +214,22 @@ A field's bounds stay in the concept's `json_schema`, beside these facts, so a c
 
 The builder carries a word of the pipe's hints, and a `file_formats` token, whether or not the standard's vocabulary has it, as pipelex does; the renderer decides what a word it does not know draws.
 
+### Default readings
+
+Where a method's intent hints are silent, the MTHDS standard reads it by fixed rules ("Default Readings"): each step's stage, task, focus and stakes, each method input's role, each value's standing and the subject's thread. The `mthds` package implements them once, reading the method's `.mthds` texts (`defaultReadings` of `mthds/readings`), and a GraphSpec carries what it returns as `readings` (`GraphSpec.readings`, the package's `MethodReadings`), which the simple style and the run timeline present ([graph-styles.md](graph-styles.md#where-the-readings-come-from)).
+
+`buildStaticGraphSpecFromToml` attaches them, from the texts it builds from and the main pipe its root runs, and so does the standalone page's loader. `buildStaticGraphSpec`, which takes an already merged method, has no texts and attaches none. A run's graph spec, as pipelex writes it, carries none either: a host that draws one with the simple style, or hands it to the run timeline, attaches them itself, from the texts of the version that ran:
+
+```ts
+import { withDefaultReadings } from "@pipelex/mthds-ui/graph";
+
+const drawn = withDefaultReadings(runGraphSpec, methodTexts);
+```
+
+`withDefaultReadings(spec, texts, mainPipe?)` reads from the pipe the spec's root runs, else the main pipe its `pipeline_ref` names, unless `mainPipe` names another; a spec that names neither reads from no entry (`mainPipe: null`), never from the `main_pipe` the texts declare. A method too large for the standard's bounds (`READINGS_MAX_SITES`, `READINGS_MAX_DEPTH`) is read up to them, with a `readings-truncated` diagnostic in `readings.diagnostics`, and the sites past them give no reading. The readings are joined to the spec's nodes by site (`readingsJoin`): a static node by the site its id names, a run's node by the invocation path it records (`path`), and a run's binding step, which records none, by the binding site of its sequence that writes its result, so the texts must be the method the spec was built from. A site stands for a node only where it runs the node's pipe type and pipe, so readings of other texts give a node no reading rather than another step's. A step or a branch the builder kept after skipping an invalid one records the position its author wrote it at (`authored_index`), which its site path is numbered by, as the standard numbers it. A value is found at the address its maker's sites write when the graph names it otherwise, a parallel's `combined_output` or a condition's output named after its default branch. A spec without readings is drawn all the same, with no reading presented. `validateGraphSpec` drops a `null` `readings` and refuses one missing a field the join reads: each site's four readings with their `source`, its `pipe`, `writes` and `onThread`; each pipe's `sites`; each value's `name`, `makers`, `standing` and `onThread`; each input's `name` and `role`. A spec it refuses is drawn as the viewer's error state.
+
+The `mthds/readings` entry runs in a browser: it imports no Node built-in, only `smol-toml`, which this package already depends on, and the rest of `mthds`'s protocol vocabulary; it weighs about 50 KB minified, 18 KB compressed.
+
 ### Unknown slot keys
 
 The slot table is closed: the spec says an unknown key MUST be rejected, and pipelex implements that as `extra="forbid"` on `InputSlotBlueprint`. This module renders rather than adjudicates, so it does neither of the two extremes. It reports the key with an `unknown-input-slot-key` warning naming it, and still resolves the slot from its `concept` — dropping the edge would lose more than the unknown key was worth, and staying silent would draw a clean graph for a bundle the runtime refuses.

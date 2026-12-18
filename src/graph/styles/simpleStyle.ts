@@ -21,8 +21,8 @@
 //
 // The second layer says how each piece is drawn, from what the method means:
 // the meaning model (`simple/meaning.ts`) answers, for every step, value and
-// group, what it is, from the method's own facts or a guess (docs/graph-styles.md,
-// "What the simple style draws" and its guess tables), and the marks pass
+// group, what it is, from the method's own facts and its default readings
+// (docs/graph-styles.md, "The meaning the simple style draws"), and the marks pass
 // (`simple/simpleMarks.ts`) lays those answers onto the projected nodes and
 // arrows. Then the junctions (`simple/junctions.ts`) join the arrows of one
 // value; after the layout, the stage bands (`simple/stageBands.ts`) are read

@@ -14,3 +14,4 @@ export * from "./edgeRoutes";
 export * from "./graphControllers";
 export * from "./graphConfig";
 export * from "./styles";
+export * from "./defaultReadings";

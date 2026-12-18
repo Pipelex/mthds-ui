@@ -39,6 +39,8 @@ const SWITCH = "How to show the progress";
 
 /** Which style the timeline draws, read from what only that style draws. */
 function drawnStyle(canvasElement: HTMLElement): TimelineStyleId | null {
+  // The guided style draws the simple style's lines, so it is told apart first.
+  if (canvasElement.querySelector(".mthds-guided-progress")) return "guided";
   if (canvasElement.querySelector(".mthds-simple-progress")) return "simple";
   if (canvasElement.querySelector(".mthds-run-timeline-rows")) return "detailed";
   return null;
@@ -58,11 +60,13 @@ export const ChooseAStyle: Story = {
 
     const group = canvas.getByRole("group", { name: SWITCH });
 
-    // Two buttons named by their styles, the simple one first, the current one pressed.
-    const [simple, detailed, ...others] = within(group).getAllByRole("button");
+    // A button per style, named by it, in registry order, the current one pressed.
+    const [simple, guided, detailed, ...others] = within(group).getAllByRole("button");
     expect(others).toHaveLength(0);
     expect(simple).toHaveAccessibleName("Simple");
     expect(simple).toHaveAttribute("aria-pressed", "false");
+    expect(guided).toHaveAccessibleName("Guided");
+    expect(guided).toHaveAttribute("aria-pressed", "false");
     expect(detailed).toHaveAccessibleName("Detailed");
     expect(detailed).toHaveAttribute("aria-pressed", "true");
 
@@ -79,7 +83,10 @@ export const ChooseAStyle: Story = {
     await waitFor(() => expect(canvas.getByRole("button", { name: "Simple" })).toHaveFocus());
     expect(canvas.getByRole("button", { name: "Simple" })).toHaveAttribute("aria-pressed", "true");
 
-    // And back.
+    // The guided style, then back.
+    await chooseStyle(canvasElement, "Guided");
+    await waitFor(() => expect(drawnStyle(canvasElement)).toBe("guided"));
+    expect(args.onTimelineStyleChange).toHaveBeenLastCalledWith("guided");
     await chooseStyle(canvasElement, "Detailed");
     await waitFor(() => expect(drawnStyle(canvasElement)).toBe("detailed"));
     expect(args.onTimelineStyleChange).toHaveBeenLastCalledWith("detailed");

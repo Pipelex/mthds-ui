@@ -489,6 +489,16 @@ export function validateGraphSpec(raw: unknown): GraphSpec {
     validateUsage(raw.usage.unattributed, "usage.unattributed");
   }
 
+  // The method's default readings, as the `mthds` package returns them. The
+  // join and the meaning model dereference every field below without guarding
+  // it, so a malformed value is refused here, at the boundary, and lands in
+  // the viewer's error state rather than throwing while the graph is drawn.
+  if (raw.readings === null) {
+    delete raw.readings;
+  } else if (raw.readings !== undefined) {
+    validateReadings(raw.readings);
+  }
+
   validateMeaningFacts(raw);
 
   raw.nodes.forEach((node, i) => validateNode(node, `nodes[${i}]`));
@@ -607,6 +617,108 @@ function validateConceptFacts(concept: unknown, path: string): void {
     validateFileFormats(facts, at);
     validateChoices(facts, at);
   }
+}
+
+// ─── Default readings ────────────────────────────────────────────────────────
+
+const READING_KEYS = ["stage", "task", "focus", "stakes"] as const;
+
+function requireStringArray(value: unknown, path: string): void {
+  if (!Array.isArray(value)) fail(path, `expected an array, got ${describe(value)}`);
+  value.forEach((each, index) => {
+    if (typeof each !== "string")
+      fail(`${path}[${index}]`, `expected a string, got ${describe(each)}`);
+  });
+}
+
+function requireBoolean(value: unknown, path: string): void {
+  if (typeof value !== "boolean") fail(path, `expected a boolean, got ${describe(value)}`);
+}
+
+/** One reading: a `value`, and a `source` stated or derived by a named rule. */
+function validateReading(value: unknown, path: string): void {
+  if (!isPlainObject(value)) fail(path, `expected a reading, got ${describe(value)}`);
+  if (!("value" in value)) fail(`${path}.value`, "expected a value, got undefined");
+  const source = value.source;
+  if (!isPlainObject(source)) fail(`${path}.source`, `expected an object, got ${describe(source)}`);
+  if (source.from === "derived") {
+    if (typeof source.rule !== "string" || source.rule === "") {
+      fail(`${path}.source.rule`, `expected a rule id, got ${describe(source.rule)}`);
+    }
+  } else if (source.from !== "stated") {
+    fail(
+      `${path}.source.from`,
+      `expected "stated" or "derived", got ${JSON.stringify(source.from)}`,
+    );
+  }
+}
+
+function validateStepReadings(value: unknown, path: string): void {
+  if (!isPlainObject(value)) fail(path, `expected an object, got ${describe(value)}`);
+  for (const key of READING_KEYS) validateReading(value[key], `${path}.${key}`);
+}
+
+/** The path of an entry of a readings map, whose keys hold dots and slashes. */
+const entryPath = (map: string, key: string) => `readings.${map}[${JSON.stringify(key)}]`;
+
+/**
+ * The fields of a method's default readings (`mthds/readings`) that the
+ * readings join and the meaning model read: each site's four readings, its
+ * `pipe`, `writes` and `onThread`, and its `asOneStep` when present; each
+ * pipe's `sites` and its four readings or `null`; each value's `name`,
+ * `makers`, `standing` and `onThread`; each input's `name` and `role`.
+ */
+function validateReadings(readings: unknown): void {
+  if (!isPlainObject(readings)) {
+    fail("readings", `expected an object when present, got ${describe(readings)}`);
+  }
+  if (readings.mainPipe !== null && typeof readings.mainPipe !== "string") {
+    fail("readings.mainPipe", `expected a string or null, got ${describe(readings.mainPipe)}`);
+  }
+  for (const key of ["sites", "pipes", "values"] as const) {
+    if (!isPlainObject(readings[key])) {
+      fail(`readings.${key}`, `expected an object, got ${describe(readings[key])}`);
+    }
+  }
+  const sites = readings.sites as Record<string, unknown>;
+  for (const [key, site] of Object.entries(sites)) {
+    const path = entryPath("sites", key);
+    validateStepReadings(site, path);
+    const entry = site as Record<string, unknown>;
+    if (entry.pipe !== null && typeof entry.pipe !== "string") {
+      fail(`${path}.pipe`, `expected a string or null, got ${describe(entry.pipe)}`);
+    }
+    requireStringArray(entry.writes, `${path}.writes`);
+    requireBoolean(entry.onThread, `${path}.onThread`);
+    if (entry.asOneStep !== undefined) validateStepReadings(entry.asOneStep, `${path}.asOneStep`);
+  }
+  const pipes = readings.pipes as Record<string, unknown>;
+  for (const [key, pipe] of Object.entries(pipes)) {
+    const path = entryPath("pipes", key);
+    if (!isPlainObject(pipe)) fail(path, `expected an object, got ${describe(pipe)}`);
+    requireStringArray(pipe.sites, `${path}.sites`);
+    for (const reading of READING_KEYS) {
+      if (pipe[reading] !== null) validateReading(pipe[reading], `${path}.${reading}`);
+    }
+  }
+  const values = readings.values as Record<string, unknown>;
+  for (const [key, value] of Object.entries(values)) {
+    const path = entryPath("values", key);
+    if (!isPlainObject(value)) fail(path, `expected an object, got ${describe(value)}`);
+    requireNonEmptyString(value.name, `${path}.name`);
+    requireStringArray(value.makers, `${path}.makers`);
+    validateReading(value.standing, `${path}.standing`);
+    requireBoolean(value.onThread, `${path}.onThread`);
+  }
+  if (!Array.isArray(readings.inputs)) {
+    fail("readings.inputs", `expected an array, got ${describe(readings.inputs)}`);
+  }
+  readings.inputs.forEach((input: unknown, index: number) => {
+    const path = `readings.inputs[${index}]`;
+    if (!isPlainObject(input)) fail(path, `expected an object, got ${describe(input)}`);
+    requireNonEmptyString(input.name, `${path}.name`);
+    validateReading(input.role, `${path}.role`);
+  });
 }
 
 /** The meaning facts in both registries: each concept, and each pipe's slots and output. */

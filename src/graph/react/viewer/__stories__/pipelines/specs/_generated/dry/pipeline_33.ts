@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_33/bundle.mthds?raw";
 
-export const DRY_AVAILABILITY_ROUTING = {
+const RUN_GRAPH_SPEC = {
   graph_id: "d7e0dc48-28bb-4527-b110-a4b577c49fab",
   created_at: "2026-12-09T21:15:14.845681Z",
   pipeline_ref: { domain: "availability", main_pipe: "route_availability", entrypoint: null },
@@ -1846,3 +1848,5 @@ export const DRY_AVAILABILITY_ROUTING = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_AVAILABILITY_ROUTING = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

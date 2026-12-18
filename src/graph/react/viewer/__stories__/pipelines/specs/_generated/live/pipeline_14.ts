@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_14/bundle.mthds?raw";
 
-export const LIVE_ALL_PIPE_TYPES = {
+const RUN_GRAPH_SPEC = {
   graph_id: "cefad210-d14e-4b55-b09c-7c3eaec4a6cd",
   created_at: "2026-08-14T10:32:23.566932Z",
   pipeline_ref: { domain: "pipe_showcase", main_pipe: "all_types_chain", entrypoint: null },
@@ -1945,3 +1947,5 @@ export const LIVE_ALL_PIPE_TYPES = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_ALL_PIPE_TYPES = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

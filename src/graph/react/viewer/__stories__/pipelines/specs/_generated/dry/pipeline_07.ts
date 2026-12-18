@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_07/bundle.mthds?raw";
 
-export const DRY_SIMPLE_CONDITION = {
+const RUN_GRAPH_SPEC = {
   graph_id: "8e257600-fd9a-47a9-a54f-6becef74c6f0",
   created_at: "2026-12-09T21:13:06.009129Z",
   pipeline_ref: { domain: "translation", main_pipe: "translate_pipeline", entrypoint: null },
@@ -1113,3 +1115,5 @@ export const DRY_SIMPLE_CONDITION = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_SIMPLE_CONDITION = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

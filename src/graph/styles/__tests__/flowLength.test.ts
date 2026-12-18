@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { GraphSpec, GraphSpecNode, PipeStatus } from "@graph/types";
 import { NODE_TYPE_SIMPLE_DECISION } from "@graph/types";
 import { validateGraphSpec } from "@graph/validateGraphSpec";
+import { withDefaultReadings } from "@graph/defaultReadings";
 import { makeMinimalSpec } from "@graph/__tests__/testUtils";
 import { DRY_RUN_CATALOG } from "@graph/react/viewer/__stories__/mockGraphSpec";
 import { LIVE_RUN_CATALOG } from "@graph/react/viewer/__stories__/liveGraphSpec";
@@ -47,11 +48,37 @@ interface ChainStep {
   hints?: Record<string, string>;
 }
 
+/** The same method as `chain` draws, as its `.mthds` text, for its default readings. */
+function chainText(steps: readonly ChainStep[]): string {
+  const hintsOf = (hints: Record<string, string> | undefined) =>
+    hints
+      ? `hints = { ${Object.entries(hints)
+          .map(([key, word]) => `${key} = "${word}"`)
+          .join(", ")} }\n`
+      : "";
+  return [
+    `domain = "test"\nmain_pipe = "root"\n`,
+    `[pipe.root]\ntype = "PipeSequence"\ndescription = "The whole method"\n` +
+      `inputs = { value_0 = "Text" }\noutput = "Text"\nsteps = [${steps
+        .map(({ code }, index) => `{ pipe = "${code}", result = "value_${index + 1}" }`)
+        .join(", ")}]\n`,
+    ...steps.map(
+      ({ code, hints }, index) =>
+        `[pipe.${code}]\ntype = "PipeLLM"\ndescription = "${code}"\n${hintsOf(hints)}` +
+        `inputs = { value_${index} = "Text" }\noutput = "Text"\nprompt = "@value_${index}"\n`,
+    ),
+  ].join("\n");
+}
+
 /**
  * A method of one flat sequence, each step reading what the one before wrote:
- * an input, `steps` in order, and the result.
+ * an input, `steps` in order, and the result, with its default readings.
  */
 function chain(steps: readonly ChainStep[]): GraphSpec {
+  return withDefaultReadings(chainSpec(steps), [chainText(steps)]);
+}
+
+function chainSpec(steps: readonly ChainStep[]): GraphSpec {
   const value = (index: number) => ({ name: `value_${index}`, digest: `value_${index}` });
   const nodeAt = (index: number): GraphSpecNode => ({
     id: steps[index].code,

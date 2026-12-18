@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_17/bundle.mthds?raw";
 
-export const DRY_EMAIL_TRIAGE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "b3223864-fecd-4490-b7a8-6585b959a743",
   created_at: "2026-12-09T21:13:58.084038Z",
   pipeline_ref: { domain: "email_management", main_pipe: "email_triage", entrypoint: null },
@@ -1196,3 +1198,5 @@ export const DRY_EMAIL_TRIAGE = {
     YX2gp: { text: "FLAGGED FOR REVIEW: wYWCUyjauzarUHglYkCx - zPYFnvLOfTGTxJanzXWo" },
   },
 } as unknown as GraphSpec;
+
+export const DRY_EMAIL_TRIAGE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

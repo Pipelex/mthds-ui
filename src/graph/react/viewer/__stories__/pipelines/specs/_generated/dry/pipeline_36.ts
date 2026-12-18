@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_36/bundle.mthds?raw";
 
-export const DRY_CLAIM_TRIAGE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "2ad6ee2a-ad2c-4311-95fe-9a100bd2aeb8",
   created_at: "2026-12-10T04:56:52.496041Z",
   pipeline_ref: { domain: "claim_triage", main_pipe: "triage_claim", entrypoint: null },
@@ -4503,3 +4505,5 @@ export const DRY_CLAIM_TRIAGE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_CLAIM_TRIAGE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

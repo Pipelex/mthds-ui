@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { GraphThemeMode } from "@graph/types";
+import type { GraphSpec, GraphThemeMode } from "@graph/types";
 import { timestampMs, type ProgressSnapshot } from "@timeline/progressSnapshot";
 import { formatClockTime } from "@timeline/timelineTime";
 import type { TimelineStyleId } from "@timeline/styles/timelineStyles";
@@ -20,6 +20,7 @@ export interface SnapshotReplayProps {
   /** Handed to the timeline as they are: see `RunTimelineProps`. */
   timelineStyle?: TimelineStyleId;
   pipeRegistry?: TimelinePipeRegistry;
+  graphSpec?: GraphSpec;
   entryPipeRef?: string;
 }
 
@@ -68,6 +69,7 @@ export function SnapshotReplay({
   wideBatchThreshold,
   timelineStyle,
   pipeRegistry,
+  graphSpec,
   entryPipeRef,
 }: SnapshotReplayProps) {
   const moments = React.useMemo(() => snapshots.map(momentOf), [snapshots]);
@@ -156,6 +158,7 @@ export function SnapshotReplay({
         wideBatchThreshold={wideBatchThreshold}
         timelineStyle={timelineStyle}
         pipeRegistry={pipeRegistry}
+        graphSpec={graphSpec}
         entryPipeRef={entryPipeRef}
       />
     </div>

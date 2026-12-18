@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_31/bundle.mthds?raw";
 
-export const LIVE_RFP_QUALIFIER = {
+const RUN_GRAPH_SPEC = {
   graph_id: "ca4f2b9f-9b76-40d1-85f6-f2434f27b149",
   created_at: "2026-08-14T10:45:11.001394Z",
   pipeline_ref: { domain: "rfp_qualification", main_pipe: "qualify_rfp", entrypoint: null },
@@ -9288,3 +9290,5 @@ export const LIVE_RFP_QUALIFIER = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_RFP_QUALIFIER = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

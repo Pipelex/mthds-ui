@@ -7,7 +7,8 @@ import { waitForGraphRender } from "./storyTestUtils";
 
 /**
  * Inputs of one concept read by the same steps, none stating a role, are drawn
- * alike in the simple style (docs/graph-styles.md, "The guess tables"): a
+ * alike in the simple style (the standard's `role.read-alike`, which reads
+ * file inputs alike, and docs/graph-styles.md, "What stays presentation"): a
  * panel review's pictures and pages, both `Image[]` and read by both
  * reviewers, take the same weight rather than one large and one dashed.
  */

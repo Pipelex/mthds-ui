@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_06/bundle.mthds?raw";
 
-export const LIVE_THREE_WAY_PARALLEL = {
+const RUN_GRAPH_SPEC = {
   graph_id: "8d8821aa-19bc-4335-a63c-b6670210ab49",
   created_at: "2026-08-14T10:26:56.515263Z",
   pipeline_ref: { domain: "report_generation", main_pipe: "multi_format_report", entrypoint: null },
@@ -1911,3 +1913,5 @@ export const LIVE_THREE_WAY_PARALLEL = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_THREE_WAY_PARALLEL = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

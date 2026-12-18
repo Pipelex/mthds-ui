@@ -8,6 +8,11 @@
 export const TIMELINE_STYLE = {
   /** The steps in the method's own words, as a checklist, with each batch as one line of counts. */
   SIMPLE: "simple",
+  /**
+   * The simple style's steps, laid out by the method's stages, with the
+   * method's arc in the head, read through the method's meaning.
+   */
+  GUIDED: "guided",
   /** Every invocation, labelled by its pipe code, with a bar on a shared time axis. */
   DETAILED: "detailed",
 } as const;
@@ -28,6 +33,11 @@ export const TIMELINE_STYLES: Record<TimelineStyleId, TimelineStyleDescriptor> =
     id: TIMELINE_STYLE.SIMPLE,
     name: "Simple",
     description: "The steps in plain words, with batches as counts",
+  },
+  [TIMELINE_STYLE.GUIDED]: {
+    id: TIMELINE_STYLE.GUIDED,
+    name: "Guided",
+    description: "The steps by the method's stages, from intake to delivery",
   },
   [TIMELINE_STYLE.DETAILED]: {
     id: TIMELINE_STYLE.DETAILED,
