@@ -968,6 +968,11 @@ export interface PipeConditionBlueprint extends PipeBlueprintBase {
   add_alias_from_expression_to?: string | null;
 }
 
+/** The keys of a condition's outcomes in the order the method declares them, its default outcome left out. */
+export function declaredOutcomeKeys(condition: PipeConditionBlueprint): string[] {
+  return condition.outcome_order ?? Object.keys(condition.outcome_map);
+}
+
 export interface PipeBatchBlueprint extends PipeBlueprintBase {
   type: "PipeBatch";
   branch_pipe_code: string;

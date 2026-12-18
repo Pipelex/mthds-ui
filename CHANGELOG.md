@@ -6,7 +6,7 @@
 
 - **`stepHover` on `GraphViewer` and `RunTimeline`**: hand both the same hover, from `useStepHover()` (`./graph/react`), and a step the reader hovers in the flowchart or in the run's timeline is highlighted in both, matched by site path, in every style of each. `createStepHover()` (`./graph`) makes one outside React, and a host reads or sets the hovered step through its `getSite`, `setSite` and `subscribe`. See [docs/run-timeline.md](docs/run-timeline.md#hovering-a-step-in-the-timeline-and-in-the-graph).
 - **`mthds-sources` beside `pipelex-graphspec` on a standalone page**: the page draws the embedded graph, such as a run's, with the method's default readings read off the embedded files, so the simple style says what each step is for. Embedding both used to be refused. See [docs/static-graph.md](docs/static-graph.md#drawing-a-method-in-a-standalone-page).
-- **`PipeConditionBlueprint.outcome_order`**: a static graph's registry lists a condition's outcome keys in the order the method declares them when a key that reads as an integer makes `outcome_map` list them otherwise. The flowchart and the outcome naming follow it.
+- **`PipeConditionBlueprint.outcome_order`**: a static graph's registry lists a condition's outcome keys in the order the method declares them when a key that reads as an integer makes `outcome_map` list them otherwise. The flowchart and the detail panel follow it.
 
 ### Changed
 

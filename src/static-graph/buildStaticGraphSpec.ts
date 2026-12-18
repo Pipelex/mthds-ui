@@ -44,7 +44,12 @@ import type {
   StuffSpecInfo,
   SubPipeSpec,
 } from "@graph/types";
-import { BINDING_STEP_TYPE, isBindingStepSpec, isPluralMultiplicity } from "@graph/types";
+import {
+  BINDING_STEP_TYPE,
+  declaredOutcomeKeys,
+  isBindingStepSpec,
+  isPluralMultiplicity,
+} from "@graph/types";
 
 import {
   DOTTED_BATCH_OVER_SUFFIX,
@@ -888,7 +893,7 @@ function finishCondition(
     targets.push(entry);
   };
   // In the order the method declares them: a group is named by its first key.
-  for (const value of blueprint.outcome_order ?? Object.keys(blueprint.outcome_map)) {
+  for (const value of declaredOutcomeKeys(blueprint)) {
     addRoute(value, blueprint.outcome_map[value], false);
   }
   addRoute("default", blueprint.default_outcome, true);

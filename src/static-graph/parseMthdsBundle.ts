@@ -19,7 +19,7 @@ import {
 } from "./conceptRefs";
 import { readConceptFacts } from "./meaningFacts";
 import { normalizePipe } from "./normalizePipe";
-import { declaredOutcomeOrder } from "./outcomeOrder";
+import { outcomeOrderReader } from "./outcomeOrder";
 import type {
   ConceptStructure,
   Diagnostic,
@@ -308,8 +308,7 @@ export function parseMthdsBundle(tomlText: string): ParseMthdsBundleResult {
         domain,
         concepts: bundle.concepts,
         diagnostics,
-        outcomeOrder: (code: string, keys: readonly string[]) =>
-          declaredOutcomeOrder(tomlText, code, keys),
+        outcomeOrder: outcomeOrderReader(tomlText),
       };
       for (const [code, entry] of Object.entries(pipeTable)) {
         if (!isPlainObject(entry)) {
