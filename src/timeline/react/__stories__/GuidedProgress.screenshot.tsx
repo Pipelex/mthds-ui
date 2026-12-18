@@ -15,7 +15,8 @@ import previewAnnotations from "../../../../.storybook/preview";
 import * as stories from "./GuidedProgress.stories";
 
 setProjectAnnotations([previewAnnotations]);
-const { Deciding, Failed, NoReadings } = composeStories(stories);
+const { Deciding, Failed, HighStakesFailed, HighStakesUnderWay, MarksDone, NoReadings } =
+  composeStories(stories);
 
 let root: Root | null = null;
 let container: HTMLElement | null = null;
@@ -54,6 +55,23 @@ describe("the guided style, as the stories draw it", () => {
     it(`draws a run that failed in one stage, ${theme}`, async () => {
       const target = await renderStory(<Failed theme={theme} />, 6);
       await expect.element(page.elementLocator(target)).toMatchScreenshot(`failed-${theme}`);
+    });
+
+    it(`draws a high-stakes step under way and the decision ahead, ${theme}`, async () => {
+      const target = await renderStory(<HighStakesUnderWay theme={theme} />, 6);
+      await expect.element(page.elementLocator(target)).toMatchScreenshot(`high-stakes-${theme}`);
+    });
+
+    it(`draws a high-stakes step that failed, ${theme}`, async () => {
+      const target = await renderStory(<HighStakesFailed theme={theme} />, 6);
+      await expect
+        .element(page.elementLocator(target))
+        .toMatchScreenshot(`high-stakes-failed-${theme}`);
+    });
+
+    it(`draws a finished run with its file and its result, ${theme}`, async () => {
+      const target = await renderStory(<MarksDone theme={theme} />, 7);
+      await expect.element(page.elementLocator(target)).toMatchScreenshot(`marks-done-${theme}`);
     });
 
     it(`draws the steps alone without readings, ${theme}`, async () => {

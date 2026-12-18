@@ -11,6 +11,7 @@ import reviewNdaBundle from "./methods/review_nda.mthds?raw";
 import vetCompanyBundle from "./methods/vet_company.mthds?raw";
 import postLinesBundle from "./methods/post_lines.mthds?raw";
 import screenCandidateBundle from "./methods/screen_candidate.mthds?raw";
+import vetContractBundle from "./methods/vet_contract.mthds?raw";
 
 export type PipeRegistry = Readonly<Record<string, PipeBlueprintUnion>>;
 
@@ -45,3 +46,10 @@ export const REVIEW_NDA_SPEC: GraphSpec = buildStaticGraphSpecFromToml(reviewNda
 /** The static graph spec of `filings.review_filings`: a decision between two ways to check, and a batch over the filings. */
 export const REVIEW_FILINGS_SPEC: GraphSpec =
   buildStaticGraphSpecFromToml(reviewFilingsBundle).spec;
+
+/**
+ * The static graph spec of `procurement.vet_contract`, the method of
+ * `VET_CONTRACT_RUN`: a group that reaches a verdict at a high-stakes step, a
+ * decision routed on it and a file, which the guided style marks.
+ */
+export const VET_CONTRACT_SPEC: GraphSpec = buildStaticGraphSpecFromToml(vetContractBundle).spec;

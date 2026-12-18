@@ -120,12 +120,12 @@ export const BindingsOfOnePath: Story = {
     const card = (id: string) =>
       canvasElement.querySelector<HTMLElement>(`[data-id="order_pricing.price_order/${id}"]`);
 
-    await userEvent.click(card("step_3") as HTMLElement);
+    await userEvent.click(card("step_2") as HTMLElement);
     await waitFor(async () =>
       expect(await detailRows(canvasElement)).toContainEqual(["Result", "lines"]),
     );
 
-    await userEvent.click(card("step_1") as HTMLElement);
+    await userEvent.click(card("step_1_batch_over") as HTMLElement);
     await waitFor(async () =>
       expect(await detailRows(canvasElement)).toContainEqual(["Result", "_bound_order_lines"]),
     );

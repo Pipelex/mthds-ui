@@ -16,6 +16,7 @@ import {
   type SimpleLineState,
   type SimpleOutcome,
   type SimpleProgress,
+  type SimpleProgressChange,
   type SimpleProgressLine,
   type SimpleRunNote,
 } from "@timeline/styles/simpleProgress";
@@ -297,6 +298,22 @@ function timeText(
   return null;
 }
 
+/**
+ * What a style built on the simple one's lines adds to each of them, at any
+ * depth. The simple style adds nothing. The object is handed to memoized
+ * lines, so a style keeps the same one while what it draws stays the same.
+ */
+export interface LineMarks {
+  /** A class of its own on the line. */
+  className?: (line: SimpleProgressLine) => string | null;
+  /** Between the state's mark and the title. */
+  before?: (line: SimpleProgressLine) => React.ReactNode;
+  /** After the title, its tags and its outcome. */
+  after?: (line: SimpleProgressLine) => React.ReactNode;
+  /** Under the row, above the line's counts and notes. */
+  beneath?: (line: SimpleProgressLine) => React.ReactNode;
+}
+
 interface LineViewProps {
   line: SimpleProgressLine;
   /** What one of the items is called, on a line that counts them: its own on a for-each line, its batch's on a branch step. */
@@ -308,6 +325,7 @@ interface LineViewProps {
   nowMs: number | null;
   onToggle: (key: string, expanded: boolean) => void;
   strings: SimpleProgressStrings;
+  marks?: LineMarks;
 }
 
 /** Whether a line runs, or holds a drawn line that runs: what decides that it is handed the clock. */
@@ -337,6 +355,7 @@ const LineView = React.memo(function LineView({
   nowMs,
   onToggle,
   strings,
+  marks,
 }: LineViewProps) {
   const time = timeText(line, line.state === SIMPLE_LINE_STATE.RUNNING ? nowMs : null, strings);
   const site = siteOfLine(line);
@@ -346,6 +365,7 @@ const LineView = React.memo(function LineView({
     `mthds-simple-progress-line--${line.state}`,
     `mthds-simple-progress-line--${line.kind}`,
     isHovered && "mthds-simple-progress-line--step-hovered",
+    marks?.className?.(line),
   ]
     .filter(Boolean)
     .join(" ");
@@ -362,6 +382,7 @@ const LineView = React.memo(function LineView({
     >
       <div className="mthds-simple-progress-row">
         <StateMark state={line.state} />
+        {marks?.before?.(line)}
         <span className="mthds-simple-progress-title">
           {line.kind === SIMPLE_LINE_KIND.NOW && (
             <span className="mthds-simple-progress-now">{strings.now} </span>
@@ -380,6 +401,7 @@ const LineView = React.memo(function LineView({
                 : strings.branchFor(line.outcome.key, line.outcome.label)}
             </span>
           )}
+          {marks?.after?.(line)}
           <span className="mthds-run-timeline-sr">{`, ${strings.state[line.state]}`}</span>
         </span>
         <Tally line={line} strings={strings} />
@@ -409,6 +431,7 @@ const LineView = React.memo(function LineView({
       {line.outcome?.resolved && line.outcome.description && (
         <p className="mthds-simple-progress-outcome-description">{line.outcome.description}</p>
       )}
+      {marks?.beneath?.(line)}
       <BatchCounts line={line} strings={strings} />
       <HealthNotes line={line} item={item} strings={strings} />
       {/* Explicit role="list": list-style:none strips implicit list semantics in Safari. */}
@@ -422,6 +445,7 @@ const LineView = React.memo(function LineView({
               nowMs={followsClock(child) ? nowMs : null}
               onToggle={onToggle}
               strings={strings}
+              marks={marks}
             />
           ))}
         </ol>
@@ -470,35 +494,46 @@ function RunNoteView({ note, strings }: { note: SimpleRunNote; strings: SimplePr
 }
 
 /** What the live region last said, and the reading it said it of. */
-interface Announcement {
+interface Announcement<P extends SimpleProgress> {
   stream: string;
-  progress: SimpleProgress;
+  progress: P;
   message: string;
+}
+
+/** What the live region says of the lines that ended or started, the run's end left out. */
+export function changePhrases(
+  change: SimpleProgressChange,
+  strings: SimpleProgressStrings,
+): string[] {
+  return [
+    ...change.done.map(strings.announceDone),
+    ...change.failed.map(strings.announceFailed),
+    ...(change.runEnded ? [] : change.started.map(strings.announceNow)),
+  ];
 }
 
 /**
  * What the live region says: the top-level lines that ended or started since
  * the previous reading, then the run's end in the headline's words, rather
  * than every snapshot. A reading that changed none of those keeps the last
- * message, so nothing is said again; another stream starts silent.
+ * message, so nothing is said again; another stream starts silent. A style
+ * words the change its own way with `phrasesOf`.
  */
-function useAnnouncement(
-  progress: SimpleProgress,
+function useAnnouncement<P extends SimpleProgress>(
+  progress: P,
   stream: string,
   headline: string,
   strings: SimpleProgressStrings,
+  phrasesOf?: (previous: P, current: P) => string[],
 ): string {
-  const [state, setState] = React.useState<Announcement>({ stream, progress, message: "" });
+  const [state, setState] = React.useState<Announcement<P>>({ stream, progress, message: "" });
   if (state.progress === progress) return state.message;
   let message = "";
   if (state.stream === stream) {
     const change = simpleProgressChanges(state.progress, progress);
     const parts = [
-      ...change.done.map(strings.announceDone),
-      ...change.failed.map(strings.announceFailed),
-      ...(change.runEnded
-        ? [strings.announceEnd(headline)]
-        : change.started.map(strings.announceNow)),
+      ...(phrasesOf ? phrasesOf(state.progress, progress) : changePhrases(change, strings)),
+      ...(change.runEnded ? [strings.announceEnd(headline)] : []),
     ];
     message = parts.length > 0 ? parts.join(" ") : state.message;
   }
@@ -516,6 +551,8 @@ export interface ProgressLinesProps {
   label?: string;
   /** The id of the element that names the list, in place of `label`. */
   labelledBy?: string;
+  /** What a style built on these lines adds to each. */
+  marks?: LineMarks;
 }
 
 /** A list of top-level lines, each drawn with what it holds: the simple style's checklist, and each of the guided style's chapters. */
@@ -526,6 +563,7 @@ export function ProgressLines({
   strings,
   label,
   labelledBy,
+  marks,
 }: ProgressLinesProps) {
   return (
     // Explicit role="list": list-style:none strips implicit list semantics in Safari.
@@ -543,6 +581,7 @@ export function ProgressLines({
           nowMs={followsClock(line) ? nowMs : null}
           onToggle={onToggle}
           strings={strings}
+          marks={marks}
         />
       ))}
     </ol>
@@ -550,7 +589,7 @@ export function ProgressLines({
 }
 
 /** What every style built on the simple style's projection shares around its lines. */
-export interface ProgressFrameProps {
+export interface ProgressFrameProps<P extends SimpleProgress = SimpleProgress> {
   held: ProgressSnapshot;
   stream: string;
   times: SnapshotTimes;
@@ -558,7 +597,9 @@ export interface ProgressFrameProps {
   ticking: boolean;
   clockFollowed: boolean;
   /** The projection the lines are drawn from, which the headline, the notes and the live region read. */
-  progress: SimpleProgress;
+  progress: P;
+  /** What the live region says of a change from one projection to the next, when the style words it its own way. */
+  phrasesOfChange?: (previous: P, current: P) => string[];
   /** The style's own class, beside `mthds-simple-progress`, whose rules every such style takes. */
   styleClassName?: string;
   containerClassName: string;
@@ -577,7 +618,7 @@ export interface ProgressFrameProps {
  * and the run's own notes (the entry sequence being tried again, the run's
  * degradation, a failure no line shows), around the lines the style lays out.
  */
-export function ProgressFrame({
+export function ProgressFrame<P extends SimpleProgress>({
   held,
   stream,
   times,
@@ -585,6 +626,7 @@ export function ProgressFrame({
   ticking,
   clockFollowed,
   progress,
+  phrasesOfChange,
   styleClassName,
   containerClassName,
   containerStyle,
@@ -592,7 +634,7 @@ export function ProgressFrame({
   headExtra,
   strings,
   children,
-}: ProgressFrameProps) {
+}: ProgressFrameProps<P>) {
   const headline = runHeadline(
     {
       status: held.status,
@@ -604,7 +646,7 @@ export function ProgressFrame({
     strings,
   );
   const failure = progress.failure;
-  const announcement = useAnnouncement(progress, stream, headline, strings);
+  const announcement = useAnnouncement(progress, stream, headline, strings, phrasesOfChange);
   const drawnSites = React.useMemo(() => drawnLineSites(progress.lines), [progress.lines]);
   const stepHover = useTimelineStepHover(drawnSites);
 

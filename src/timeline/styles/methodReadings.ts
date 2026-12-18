@@ -27,17 +27,21 @@
  * the meaning reads it there. `MethodReadings` is data, so another source of
  * readings can be handed to the projections in place of this one.
  */
-import type { GraphSpec } from "@graph/types";
-import { isStaticGraphSpec, PIPE_BATCH_TYPE } from "@graph/types";
+import type { ChoiceOptionWords, GraphSpec, StepCategory } from "@graph/types";
+import { isPluralMultiplicity, isStaticGraphSpec, PIPE_BATCH_TYPE } from "@graph/types";
 import { pipeRefOf } from "@graph/stuffLookup";
 import { siteOfRunPath } from "@graph/defaultReadings";
+import { humanizeIdentifier, wordsInSentence } from "@graph/styles/humanize";
+import { STEP_CATEGORY_BY_PIPE_TYPE, simpleValueTitle } from "@graph/styles/simpleStyle";
 import {
   NO_READING,
+  authorSpellings,
   batchReadsAsOneStep,
   buildMethodMeaning,
   containsIndexOf,
   stepKeysOfSite,
   speakingStep,
+  spellAsAuthor,
   type ContainsIndex,
   type MeaningSource,
   type MethodMeaning,
@@ -89,6 +93,8 @@ export interface StepReading {
   focus: SourcedReading<PipeFocus>;
   /** `high` when the method says a mistake there costs much; never guessed. */
   stakes: SourcedReading<PipeStakes | null>;
+  /** What the flowchart calls its kind of step, from its pipe type: the icon it shows when no task is known. */
+  category: StepCategory;
   /** Whether it calls an AI model, from its pipe type. */
   callsModel: boolean;
   /** Whether it lies on the subject's thread: it reads the subject input or a value derived from it. */
@@ -97,16 +103,39 @@ export interface StepReading {
   fileOut: FileFormat | null;
   /** On a group, what the flowchart makes of it; `null` on a step. */
   group: GroupReading | null;
+  /**
+   * On a condition routing on a verdict, the verdict option each outcome is
+   * taken on, by outcome key, in its words and tone; empty on any other step.
+   */
+  answers: Readonly<Record<string, ChoiceOptionWords>>;
 }
 
 /** How one input of the method reads; listed only when the method's readings give its role. */
 export interface InputReading {
   name: string;
+  /** Its name inside a sentence, spelled as the method's author spells it (`nda` → "NDA", `job_offer` → "job offer"). */
+  words: string;
   /** What part it plays in the job. */
   role: SourcedReading<RoleWord>;
   /** What the value is (`scan`, `prose`…), from the input's hints or its concept's. */
   intent: string | null;
-  /** The file formats it takes, when it is a file. */
+  /** Whether it is a file. */
+  isFile: boolean;
+  /** The file formats it takes, when it is a file that states them. */
+  fileFormats: FileFormat[] | null;
+}
+
+/** The method's result, as the flowchart's end shape names it. */
+export interface OutputReading {
+  /** The result's concept when the author defined it ("Bid summary"), else its name. */
+  title: string;
+  /** Its concept's plain name, when the title is the result's name and the concept says more. */
+  subtitle: string | null;
+  /** Whether the method returns a list of them. */
+  isList: boolean;
+  /** What the value is (`prose`, `photo`…), from its concept's hints. */
+  intent: string | null;
+  /** The file formats it comes in, when it is a file. */
   fileFormats: FileFormat[] | null;
 }
 
@@ -142,6 +171,8 @@ export interface MethodReadings {
   inputs: InputReading[];
   /** The input the method is about: the first one whose role is `subject`, or `null`. */
   subject: InputReading | null;
+  /** What the method returns, or `null` when its graph names no result. */
+  output: OutputReading | null;
 }
 
 /** Readings with nothing in them: every line and row reads `null`. */
@@ -150,6 +181,7 @@ export const NO_METHOD_READINGS: MethodReadings = Object.freeze({
   pipes: Object.freeze({}),
   inputs: [],
   subject: null,
+  output: null,
 });
 
 /**
@@ -189,6 +221,7 @@ function toReading(
     task: step.task,
     focus: step.focus,
     stakes: step.stakes,
+    category: STEP_CATEGORY_BY_PIPE_TYPE[step.pipeType],
     callsModel: step.callsModel,
     onThread: step.onThread,
     // A writer the flowchart draws with the layout step that prints what it
@@ -196,6 +229,7 @@ function toReading(
     // produces it, and only the layout step claims it here.
     fileOut: step.laidOutBy !== null ? null : step.fileOut,
     group: group ? { interest: group.interest, open: group.open } : null,
+    answers: step.answers,
   };
 }
 
@@ -214,13 +248,17 @@ function sameAnswer<T>(a: SourcedReading<T>, b: SourcedReading<T>): boolean {
   return a.value === b.value && sameSource(a.source, b.source);
 }
 
-/** Whether two readings say the same, each answer from the same source. */
+/**
+ * Whether two readings of one pipe say the same, each answer from the same
+ * source. Its `answers` are its pipe's own, so they are not compared.
+ */
 export function readAlike(a: StepReading, b: StepReading): boolean {
   return (
     sameAnswer(a.stage, b.stage) &&
     sameAnswer(a.task, b.task) &&
     sameAnswer(a.focus, b.focus) &&
     sameAnswer(a.stakes, b.stakes) &&
+    a.category === b.category &&
     a.callsModel === b.callsModel &&
     a.onThread === b.onThread &&
     a.fileOut === b.fileOut &&
@@ -232,7 +270,6 @@ export function readAlike(a: StepReading, b: StepReading): boolean {
   );
 }
 
-/**
 /**
  * The node whose step a node's reading stands for: the outermost batch it is
  * folded into, as the one step of that batch's branch, or else itself.
@@ -335,13 +372,16 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
       };
     }
   }
+  const spellings = authorSpellings(spec);
   const inputs: InputReading[] = meaning.inputs.flatMap((input) =>
     input.role
       ? [
           {
             name: input.name,
+            words: wordsInSentence(spellAsAuthor(humanizeIdentifier(input.name), spellings)),
             role: input.role,
             intent: input.intent,
+            isFile: meaning.values[input.digest]?.isFile ?? false,
             fileFormats: input.fileFormats,
           },
         ]
@@ -352,6 +392,27 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
     pipes,
     inputs,
     subject: inputs.find((input) => input.role.value === "subject") ?? null,
+    output: outputOf(spec, meaning, spellings),
+  };
+}
+
+/** The method's result in the words and the formats the flowchart's end shape gives it. */
+function outputOf(
+  spec: GraphSpec,
+  meaning: MethodMeaning,
+  spellings: ReadonlyMap<string, string>,
+): OutputReading | null {
+  const root = spec.nodes.find((node) => node.id === meaning.rootId);
+  const item = root?.io.outputs[0];
+  if (!item) return null;
+  const { title, subtitle } = simpleValueTitle(spec, item, "output");
+  const value = item.digest ? meaning.values[item.digest] : undefined;
+  return {
+    title: spellAsAuthor(title, spellings),
+    subtitle: subtitle ?? null,
+    isList: isPluralMultiplicity(item.multiplicity),
+    intent: value?.intent ?? null,
+    fileFormats: value?.fileFormats ?? null,
   };
 }
 

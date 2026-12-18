@@ -164,9 +164,24 @@ export const DetailedStyles: Story = {
 export const GuidedTimeline: Story = {
   args: { timelineStyle: "guided" },
   play: async ({ canvasElement }) => {
-    await drawn(canvasElement, "step_2");
+    const decision = await drawn(canvasElement, "step_2");
     await userEvent.hover(lineOf(canvasElement, "step_2"));
     await waitFor(() => expect(hoveredNodes(canvasElement)).toEqual(["step_2"]));
+    await userEvent.unhover(lineOf(canvasElement, "step_2"));
+    await waitFor(() => expect(hoveredNodes(canvasElement)).toEqual([]));
+
+    await userEvent.hover(decision);
+    await waitFor(() => expect(hoveredLines(canvasElement)).toEqual(["step_2"]));
+    await userEvent.unhover(decision);
+    await waitFor(() => expect(hoveredLines(canvasElement)).toEqual([]));
+
+    // A line inside a group of a stage, opened by the reader.
+    const toggle = lineOf(canvasElement, "step_3").querySelector("button");
+    if (!toggle) throw new Error("the batch has no toggle");
+    await userEvent.click(toggle);
+    await waitFor(() => lineOf(canvasElement, "step_3/item/step_1"));
+    await userEvent.hover(await drawn(canvasElement, "step_3/item/step_1"));
+    await waitFor(() => expect(hoveredLines(canvasElement)).toEqual(["step_3/item/step_1"]));
   },
 };
 

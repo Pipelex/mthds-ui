@@ -9,6 +9,7 @@ import { buildTimelineRows, isTimelineRow, type TimelineRow } from "@timeline/ti
 import { outline } from "@timeline/__tests__/simpleOutline";
 import { REVIEW_FILINGS_SNAPSHOTS } from "@timeline/react/__stories__/recordedRuns";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
+import { REVIEW_NDA_SPEC, VET_CONTRACT_SPEC } from "@timeline/react/__stories__/methodRegistries";
 import {
   NO_METHOD_READINGS,
   methodReadingsOf,
@@ -535,6 +536,40 @@ describe("a file written then laid out", () => {
     expect(layout?.reading.fileOut).toBe("pdf");
     expect(writer?.reading.fileOut).toBeNull();
     expect(steps.filter((site) => site.reading.fileOut !== null)).toHaveLength(1);
+  });
+});
+
+describe("what the method is about and what it returns", () => {
+  const contract = methodReadingsOf(VET_CONTRACT_SPEC);
+
+  it("words each input as the author spells it, and says whether it is a file", () => {
+    const nda = methodReadingsOf(REVIEW_NDA_SPEC);
+    expect(nda.subject).toMatchObject({ name: "nda", words: "NDA", isFile: true });
+    expect(nda.inputs[1]).toMatchObject({ name: "playbook", words: "playbook", isFile: false });
+  });
+
+  it("names the result as the flowchart's end shape does, with its formats", () => {
+    expect(contract.output).toEqual({
+      title: "Supplier answer",
+      subtitle: null,
+      isList: false,
+      intent: null,
+      fileFormats: ["pdf"],
+    });
+    // A result of a built-in concept is named by its variable, its kind beneath.
+    expect(methodReadingsOf(REVIEW_NDA_SPEC).output).toMatchObject({
+      title: "Review PDF",
+      subtitle: "Document",
+    });
+  });
+
+  it("carries each step's category, and a verdict's options on the condition routing on it", () => {
+    const at = (site: string) => contract.sites[`procurement.vet_contract/${site}`]?.reading;
+    expect(at("step_1")?.category).toBe("extract");
+    expect(at("step_2/step_2")?.category).toBe("ai");
+    expect(at("step_2/step_2")?.answers).toEqual({});
+    expect(at("step_3")?.category).toBe("decision");
+    expect(at("step_3")?.answers.negotiate).toMatchObject({ label: "Negotiate", tone: "caution" });
   });
 });
 
