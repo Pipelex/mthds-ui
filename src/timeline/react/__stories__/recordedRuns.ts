@@ -20,6 +20,9 @@
  * levels deep. `REVIEW_NDA_RUN` reviews an NDA with a method that words each
  * step by its `activity` and labels its condition's outcomes. `POST_LINES_RUN`
  * posts an invoice's lines to a ledger through a batch over a PipeCompose.
+ * `SCREEN_CANDIDATE_RUN` screens a candidate with a method whose steps read as
+ * the stages intake, analysis, judgment and delivery, and
+ * `SCREEN_CANDIDATE_FAILED_RUN` fails at its judgment.
  *
  * The methods they ran are written beside them, in `methods/`, and
  * `methodRegistries.ts` builds their pipe registries with the static builder.
@@ -1213,3 +1216,133 @@ export const POST_LINES_RUN: RecordedRun = {
 export const POST_LINES_SNAPSHOTS: ProgressSnapshot[] = recordedSnapshots(POST_LINES_RUN, [
   "09:59:59.900",
 ]);
+
+// ─── A run through the method's stages ────────────────────────────────────────
+
+const hiring = (code: string, type: string): RecordedPipe => ({
+  code,
+  ref: `hiring.${code}`,
+  type,
+});
+
+const SCREEN_CANDIDATE = hiring("screen_candidate", "PipeSequence");
+const READ_CV = hiring("read_cv", "PipeExtract");
+const MATCH_SKILLS = hiring("match_skills", "PipeLLM");
+const CHECK_HISTORY = hiring("check_history", "PipeLLM");
+const DECIDE_INTERVIEW = hiring("decide_interview", "PipeLLM");
+const WRITE_ANSWER = hiring("write_answer", "PipeLLM");
+const RENDER_ANSWER_PDF = hiring("render_answer_pdf", "PipeFunc");
+
+const SCREEN_ROOT = "hiring.screen_candidate";
+
+/** The screening's steps as they ran, the decision's end and outcome left to each recording. */
+function screeningInvocations(decision: {
+  endedAt: string;
+  outcome: "succeeded" | "failed";
+}): RecordedInvocation[] {
+  return [
+    {
+      path: `${SCREEN_ROOT}/step_1`,
+      pipe: READ_CV,
+      startedAt: "16:00:00.120",
+      endedAt: "16:00:06.400",
+    },
+    {
+      path: `${SCREEN_ROOT}/step_2`,
+      pipe: MATCH_SKILLS,
+      startedAt: "16:00:06.420",
+      endedAt: "16:00:14.900",
+    },
+    {
+      path: `${SCREEN_ROOT}/step_3`,
+      pipe: CHECK_HISTORY,
+      startedAt: "16:00:14.920",
+      endedAt: "16:00:22.300",
+    },
+    {
+      path: `${SCREEN_ROOT}/step_4`,
+      pipe: DECIDE_INTERVIEW,
+      startedAt: "16:00:22.320",
+      endedAt: decision.endedAt,
+      outcome: decision.outcome,
+    },
+  ];
+}
+
+/**
+ * `hiring.screen_candidate`, a method whose steps read as the four stages of
+ * an arc: it reads the CV (intake), matches the skills and checks the work
+ * history (analysis), decides whether to interview (judgment, by its hint),
+ * then writes the answer (delivery, by its hint) and renders it as a PDF,
+ * which reads as analysis alone and joins the delivery the stages have reached.
+ */
+export const SCREEN_CANDIDATE_RUN: RecordedRun = {
+  pipelineRunId: "run_Scr33n",
+  mode: "live",
+  day: "2026-12-01",
+  invocations: [
+    {
+      path: SCREEN_ROOT,
+      pipe: SCREEN_CANDIDATE,
+      stepCount: 6,
+      startedAt: "16:00:00.100",
+      endedAt: "16:00:44.600",
+    },
+    ...screeningInvocations({ endedAt: "16:00:31.800", outcome: "succeeded" }),
+    {
+      path: `${SCREEN_ROOT}/step_5`,
+      pipe: WRITE_ANSWER,
+      startedAt: "16:00:31.820",
+      endedAt: "16:00:42.100",
+    },
+    {
+      path: `${SCREEN_ROOT}/step_6`,
+      pipe: RENDER_ANSWER_PDF,
+      startedAt: "16:00:42.120",
+      endedAt: "16:00:44.580",
+    },
+  ],
+};
+
+/** The screening's successive snapshots, from before it starts to its end. */
+export const SCREEN_CANDIDATE_SNAPSHOTS: ProgressSnapshot[] = recordedSnapshots(
+  SCREEN_CANDIDATE_RUN,
+  ["15:59:59.900"],
+);
+
+/** The screening while it decides whether to interview: two stages done, one under way, one to come. */
+export const SCREEN_CANDIDATE_DECIDING_SNAPSHOT: ProgressSnapshot = snapshotAt(
+  SCREEN_CANDIDATE_RUN,
+  "16:00:27.000",
+);
+
+/** The screening failing at its decision, so the stage after it is never reached. */
+export const SCREEN_CANDIDATE_FAILED_RUN: RecordedRun = {
+  pipelineRunId: "run_Scr33nF",
+  mode: "live",
+  day: "2026-12-01",
+  invocations: [
+    {
+      path: SCREEN_ROOT,
+      pipe: SCREEN_CANDIDATE,
+      stepCount: 6,
+      startedAt: "16:00:00.100",
+      endedAt: "16:00:29.420",
+      outcome: "failed",
+    },
+    ...screeningInvocations({ endedAt: "16:00:29.400", outcome: "failed" }),
+  ],
+  health: [
+    {
+      path: `${SCREEN_ROOT}/step_4`,
+      from: "16:00:29.400",
+      lastFailure: { problem: ENGINE_RETRY_PROBLEM, at: "16:00:29.400" },
+    },
+  ],
+};
+
+/** The failed screening once it has ended. */
+export const SCREEN_CANDIDATE_FAILED_SNAPSHOT: ProgressSnapshot = snapshotAt(
+  SCREEN_CANDIDATE_FAILED_RUN,
+  "16:00:30.000",
+);

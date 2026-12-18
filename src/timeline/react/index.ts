@@ -5,6 +5,7 @@
 // resolves from `dist/timeline/react/index.js` (see CLAUDE.md, "CSS Packaging").
 import "./RunTimeline.css";
 import "./styles/simple/SimpleProgress.css";
+import "./styles/guided/GuidedProgress.css";
 
 export { RunTimeline } from "./RunTimeline";
 export type { RunTimelineProps } from "./RunTimeline";

@@ -1,0 +1,109 @@
+domain      = "hiring"
+description = "Screen a candidate's CV for a job, through the four stages of the method's arc"
+main_pipe   = "screen_candidate"
+
+[concept.CvText]
+description = "The CV's text, as read from the document"
+refines     = "Text"
+
+[concept.SkillsMatch]
+description = "How the candidate's skills match what the job asks for"
+refines     = "Text"
+
+[concept.HistoryNotes]
+description = "What the candidate's work history says about the job"
+refines     = "Text"
+
+[concept.ScreeningDecision]
+description = "Whether to invite the candidate to an interview, and why"
+refines     = "Text"
+
+[concept.CandidateAnswer]
+description = "The answer sent to the candidate"
+refines     = "Text"
+
+[pipe.screen_candidate]
+type        = "PipeSequence"
+description = "Screen the candidate's CV for the job"
+activity    = "Screening the candidate"
+inputs      = { cv = "Document", job = "Text" }
+output      = "Document"
+steps = [
+  { pipe = "read_cv", result = "cv_text" },
+  { pipe = "match_skills", result = "skills" },
+  { pipe = "check_history", result = "history" },
+  { pipe = "decide_interview", result = "decision" },
+  { pipe = "write_answer", result = "answer" },
+  { pipe = "render_answer_pdf", result = "answer_pdf" },
+]
+
+[pipe.read_cv]
+type        = "PipeExtract"
+description = "Extract the text of the CV"
+activity    = "Reading the CV"
+inputs      = { cv = "Document" }
+output      = "CvText"
+
+[pipe.match_skills]
+type        = "PipeLLM"
+description = "Match the candidate's skills to the job"
+activity    = "Matching the skills to the job"
+inputs      = { cv_text = "CvText", job = "Text" }
+output      = "SkillsMatch"
+prompt      = """
+How do the skills in this CV match the job?
+
+@cv_text
+
+@job
+"""
+
+[pipe.check_history]
+type        = "PipeLLM"
+description = "Check the candidate's work history against the job"
+activity    = "Checking the work history"
+inputs      = { cv_text = "CvText", job = "Text" }
+output      = "HistoryNotes"
+prompt      = """
+What does the work history in this CV say about the job?
+
+@cv_text
+
+@job
+"""
+
+[pipe.decide_interview]
+type        = "PipeLLM"
+description = "Decide whether to invite the candidate to an interview"
+activity    = "Deciding whether to interview"
+inputs      = { skills = "SkillsMatch", history = "HistoryNotes" }
+output      = "ScreeningDecision"
+hints       = { stage = "judgment" }
+prompt      = """
+From these notes, decide whether to invite the candidate to an interview, and say why:
+
+@skills
+
+@history
+"""
+
+[pipe.write_answer]
+type        = "PipeLLM"
+description = "Write the answer to the candidate"
+activity    = "Writing the answer"
+inputs      = { decision = "ScreeningDecision" }
+output      = "CandidateAnswer"
+hints       = { stage = "delivery" }
+prompt      = """
+Write the answer to the candidate from this decision:
+
+@decision
+"""
+
+[pipe.render_answer_pdf]
+type          = "PipeFunc"
+description   = "Render the answer as a PDF"
+activity      = "Preparing the PDF"
+inputs        = { answer = "CandidateAnswer" }
+output        = "Document"
+function_name = "hiring.render_answer_pdf"

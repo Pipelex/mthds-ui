@@ -26,7 +26,8 @@ export interface StageBandMarks {
   index: number;
 }
 
-const STAGE_WORDS: Record<PipeStage, string> = {
+/** Each stage in words, as a band and a timeline chapter name it. */
+export const STAGE_WORDS: Record<PipeStage, string> = {
   intake: "Intake",
   research: "Research",
   analysis: "Analysis",

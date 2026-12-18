@@ -693,6 +693,21 @@ function readAsBatch(step: StepMeaning, batch: StepMeaning): StepMeaning {
 }
 
 /**
+ * Whether a batch is read as one step, as the flowchart draws it folded: its
+ * branch is a step, or a batch read so in turn. A batch whose branch is any
+ * other group is read as that group's own steps.
+ */
+export function batchReadsAsOneStep(
+  meaning: MethodMeaning,
+  index: ContainsIndex,
+  id: string,
+): boolean {
+  return (
+    meaning.steps[id]?.pipeType === PIPE_BATCH_TYPE && batchLeafStep(meaning, index, id) !== null
+  );
+}
+
+/**
  * The meaning a node speaks with, where a batch is concerned. A batch read as
  * one step, as the flowchart draws it folded and the run timeline draws it as
  * one line, is worded by the batch's own `action` or `activity` when the author

@@ -34,6 +34,7 @@ import { pipeRefOf } from "@graph/stuffLookup";
 import { readingsJoin } from "@graph/defaultReadings";
 import {
   NO_READING,
+  batchReadsAsOneStep,
   buildMethodMeaning,
   containsIndexOf,
   speakingStep,
@@ -116,6 +117,13 @@ export interface SiteReading {
   pipeRef: string;
   /** Its pipe type. */
   pipeType: string;
+  /**
+   * The step of the method the reading stands for, by its graph node id. One
+   * step can stand at several sites, and they all name it: a batch read as
+   * one step stands at its own site and at its branch's `…/item`. A count of the
+   * method's steps counts each `step` once.
+   */
+  step: string;
   reading: StepReading;
 }
 
@@ -236,6 +244,21 @@ export function readAlike(a: StepReading, b: StepReading): boolean {
 }
 
 /**
+/**
+ * The node whose step a node's reading stands for: the outermost batch it is
+ * folded into, as the one step of that batch's branch, or else itself.
+ */
+function stepOf(meaning: MethodMeaning, contains: ContainsIndex, id: string): string {
+  let step = id;
+  let parent = contains.parentOf.get(step);
+  while (parent !== undefined && batchReadsAsOneStep(meaning, contains, parent)) {
+    step = parent;
+    parent = contains.parentOf.get(step);
+  }
+  return step;
+}
+
+/**
  * How a method reads, from its graph spec, built once per method and handed to
  * every projection of its runs.
  *
@@ -266,8 +289,9 @@ export function methodReadingsOf(spec: GraphSpec): MethodReadings {
     // A static node stands at its own sites; a run's node at the one its
     // invocation path names, when the run names it.
     const named = isStatic || (typeof node.path === "string" && node.path !== "");
+    const step = stepOf(meaning, contains, node.id);
     for (const site of named ? (join?.sitesOf(node.id) ?? []) : []) {
-      sites[site] = { pipeRef, pipeType: node.pipe_type, reading };
+      sites[site] = { pipeRef, pipeType: node.pipe_type, step, reading };
     }
     // A reading some of whose keys the pipe's sites read differently is no
     // reading of the pipe.

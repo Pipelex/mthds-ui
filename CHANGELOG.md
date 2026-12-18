@@ -5,6 +5,7 @@
 ### Added
 
 - **`GraphSpec.readings`, `withDefaultReadings` and `readingsJoin`**: a spec carries the method's default readings, the MTHDS standard's, as the `mthds` package reads them off the method's `.mthds` texts (`mthds/readings`), and `readingsJoin` meets them with its nodes and values. `buildStaticGraphSpecFromToml` and the standalone page's loader attach them; a host drawing a run's graph spec attaches them with `withDefaultReadings(spec, texts)`. `GraphSpecNode.path` types the invocation path a run's graph records, through which a run's node is joined to its site. See [docs/static-graph.md](docs/static-graph.md#default-readings).
+- **The `guided` timeline style**: `RunTimeline` draws the simple style's steps laid out by the method's stages, one chapter per stage, with the method's arc in the head ("Intake ✓ → Analysis ✓ → Judgment → Delivery"), read through `graphSpec`. A host turns it on with `timelineStyle="guided"`, or offers it in the style switch with `styleMenu={true}` or by adding `"guided"` to its list. See [docs/timeline-styles.md](docs/timeline-styles.md#the-guided-style).
 
 ### Changed
 

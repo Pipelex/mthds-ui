@@ -25,6 +25,15 @@ export const TIMELINE_STYLE_ICONS: Record<TimelineStyleId, React.ReactElement> =
       <path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8" />
     </svg>
   ),
+  // The method's arc: three stages along a path, the first two passed.
+  [TIMELINE_STYLE.GUIDED]: (
+    <svg {...ICON_PROPS}>
+      <path d="M7 12h3.5M15 12h2" />
+      <circle cx="4.5" cy="12" r="2.5" fill="currentColor" />
+      <circle cx="12.5" cy="12" r="2.5" fill="currentColor" />
+      <circle cx="19.5" cy="12" r="2.5" />
+    </svg>
+  ),
   // Bars of different lengths, starting at different times.
   [TIMELINE_STYLE.DETAILED]: (
     <svg {...ICON_PROPS}>

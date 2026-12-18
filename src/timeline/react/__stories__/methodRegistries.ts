@@ -1,14 +1,16 @@
 /**
  * The pipe registries of the methods the recorded runs ran, built from their
  * `.mthds` bundles by the static builder, never written by hand: the map a host
- * passes the timeline as `pipeRegistry`, keyed by `pipe_ref`.
+ * passes the timeline as `pipeRegistry`, keyed by `pipe_ref`, and the specs a
+ * host passes it as `graphSpec`.
  */
-import type { PipeBlueprintUnion } from "@graph/types";
+import type { GraphSpec, PipeBlueprintUnion } from "@graph/types";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
 import reviewFilingsBundle from "./methods/review_filings.mthds?raw";
 import reviewNdaBundle from "./methods/review_nda.mthds?raw";
 import vetCompanyBundle from "./methods/vet_company.mthds?raw";
 import postLinesBundle from "./methods/post_lines.mthds?raw";
+import screenCandidateBundle from "./methods/screen_candidate.mthds?raw";
 
 export type PipeRegistry = Readonly<Record<string, PipeBlueprintUnion>>;
 
@@ -27,3 +29,15 @@ export const REVIEW_NDA_REGISTRY: PipeRegistry = registryOf(reviewNdaBundle);
 
 /** `books.post_lines`, the method of `POST_LINES_RUN`: a batch over a PipeCompose that states no `activity`. */
 export const POST_LINES_REGISTRY: PipeRegistry = registryOf(postLinesBundle);
+
+/**
+ * The static graph spec of `hiring.screen_candidate`, the method of
+ * `SCREEN_CANDIDATE_RUN`, which the guided style reads the method's stages
+ * through: a host passes it as `graphSpec`, the same object while the method
+ * is the same.
+ */
+export const SCREEN_CANDIDATE_SPEC: GraphSpec =
+  buildStaticGraphSpecFromToml(screenCandidateBundle).spec;
+
+/** The static graph spec of `legal.review_nda`, which reads as two stages, intake and analysis. */
+export const REVIEW_NDA_SPEC: GraphSpec = buildStaticGraphSpecFromToml(reviewNdaBundle).spec;
