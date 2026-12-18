@@ -137,7 +137,6 @@ src/
     conceptRefs.ts                #   Concept-ref + input-slot parsing/resolution + native concept catalog
     normalizePipe.ts              #   Authored TOML pipe shape → PipeBlueprintUnion registry shape (binding steps included)
     bindingWalk.ts                #   The concept a binding step's `from` path reaches, off declared structures
-    outcomeOrder.ts               #   The order a condition's outcomes are written in, which names an outcome group's site
     parseMthdsBundle.ts           #   .mthds TOML text → ParsedBundle (lenient, never throws)
     mergeBundles.ts               #   ParsedBundle[] → MergedMethodSet (per-domain namespaces)
     sourceOrder.ts                #   Which file of a multi-file method leads the merge (shared with hosts)

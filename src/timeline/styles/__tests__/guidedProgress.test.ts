@@ -13,13 +13,23 @@ import {
   VET_CONTRACT_RUN,
   VET_CONTRACT_SNAPSHOTS,
 } from "@timeline/react/__stories__/recordedRuns";
+import type { InvocationStatus } from "@timeline/progressSnapshot";
 import { snapshotAt, type RecordedRun } from "@timeline/react/__stories__/runRecorder";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
 import reviewNdaBundle from "@timeline/react/__stories__/methods/review_nda.mthds?raw";
 import screenCandidateBundle from "@timeline/react/__stories__/methods/screen_candidate.mthds?raw";
 import vetContractBundle from "@timeline/react/__stories__/methods/vet_contract.mthds?raw";
 import {
+  REVIEW_FILINGS_SPEC,
+  SCREEN_CANDIDATE_SPEC,
+  VET_CONTRACT_READINGS_BY_PIPE,
+  VET_CONTRACT_WORDS,
+  readingsByPipeOf,
+  wordsAloneOf,
+} from "@timeline/react/__stories__/methodRegistries";
+import {
   NO_METHOD_READINGS,
+  methodReadingsByPipe,
   methodReadingsOf,
   type MethodReadings,
   type SiteReading,
@@ -189,6 +199,184 @@ describe("buildGuidedProgress", () => {
     expect(
       buildGuidedProgress(snapshot, { ...options, readings: NO_METHOD_READINGS }).chapters,
     ).toEqual([]);
+  });
+});
+
+describe("buildGuidedProgress on a graph spec of another version", () => {
+  it("gives a step no stage of the steps the spec puts inside the pipe it replaced", () => {
+    const snapshot = last(VET_CONTRACT_SNAPSHOTS);
+    const step2 = `${CONTRACT_ROOT}/step_2`;
+    // The run's second step is one step, where the spec has a group of them.
+    const invocations = snapshot.invocations
+      .filter(({ path }) => !path.startsWith(`${step2}/`))
+      .map((invocation) =>
+        invocation.path === step2
+          ? {
+              ...invocation,
+              pipe_code: "weigh",
+              pipe_ref: "procurement.weigh",
+              pipe_type: "PipeLLM",
+            }
+          : invocation,
+      );
+    const { chapters } = buildGuidedProgress(
+      { ...snapshot, invocations },
+      { ...methodOf(vetContractBundle), entryPipeRef: CONTRACT_ROOT },
+    );
+    expect(outlineOf(chapters)[0]).toBe("intake: done [step_1, step_2]");
+  });
+});
+
+describe("buildGuidedProgress on readings by pipe", () => {
+  const CONTRACT = {
+    pipeRegistry: VET_CONTRACT_WORDS,
+    readings: methodReadingsByPipe(VET_CONTRACT_READINGS_BY_PIPE),
+  };
+
+  it("draws the chapters of the steps the run has shown, and tells none to come", () => {
+    const arcs = VET_CONTRACT_SNAPSHOTS.map((snapshot) =>
+      outlineOf(buildGuidedProgress(snapshot, CONTRACT).chapters),
+    );
+    expect(arcs[0]).toEqual([]);
+    expect(
+      outlineOf(buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, CONTRACT).chapters),
+    ).toEqual(["intake: done [step_1]", "analysis: running [step_2]"]);
+    expect(last(arcs)).toEqual([
+      "intake: done [step_1]",
+      "analysis: done [step_2]",
+      "drafting: done [step_3]",
+      "delivery: done [step_4]",
+    ]);
+    // Never a line, nor a stage, for a step the run has not shown.
+    VET_CONTRACT_SNAPSHOTS.forEach((snapshot) => {
+      const progress = buildGuidedProgress(snapshot, CONTRACT);
+      expect(progress.lines.every((line) => line.invocation !== null)).toBe(true);
+    });
+  });
+
+  it("ends with the chapters a graph spec gives the same run", () => {
+    for (const [spec, snapshots] of [
+      [SCREEN_CANDIDATE_SPEC, SCREEN_CANDIDATE_SNAPSHOTS],
+      // Its decision and its batch read as no stage, and as the steps the run showed inside them.
+      [REVIEW_FILINGS_SPEC, REVIEW_FILINGS_SNAPSHOTS],
+    ] as const) {
+      const pipeRegistry = spec.pipe_registry ?? {};
+      const bySpec = buildGuidedProgress(last(snapshots), {
+        pipeRegistry,
+        readings: methodReadingsOf(spec),
+      });
+      const byPipe = buildGuidedProgress(last(snapshots), {
+        pipeRegistry: wordsAloneOf(pipeRegistry),
+        readings: methodReadingsByPipe(readingsByPipeOf(spec)),
+      });
+      expect(outlineOf(byPipe.chapters)).toEqual(outlineOf(bySpec.chapters));
+    }
+  });
+
+  it("names the high-stakes step under way and the one a run failed at", () => {
+    const judging = {
+      key: "procurement.vet_contract/step_2/step_2",
+      title: "Judging the terms against your policy",
+    };
+    expect(buildGuidedProgress(VET_CONTRACT_JUDGING_SNAPSHOT, CONTRACT).highStakes.running).toEqual(
+      [judging],
+    );
+    expect(buildGuidedProgress(VET_CONTRACT_FAILED_SNAPSHOT, CONTRACT).highStakes.failedAt).toEqual(
+      judging,
+    );
+  });
+
+  it("reads a group as the steps the run has started inside it, a batch read as a stage once", () => {
+    const ran = (
+      path: string,
+      code: string,
+      type: string,
+      status: InvocationStatus = "succeeded",
+    ) => ({
+      path: path ? `desk.main/${path}` : "desk.main",
+      pipe_code: code,
+      pipe_ref: `desk.${code}`,
+      pipe_type: type,
+      status,
+      started_at: status === "scheduled" ? null : "2026-12-18T09:00:00.000Z",
+      ended_at: status === "succeeded" ? "2026-12-18T09:00:01.000Z" : null,
+    });
+    const words = (stage: string | null) => ({ stage, task: null, focus: null, stakes: "high" });
+    const chaptersOf = (invocations: ReturnType<typeof ran>[], batchStage: string | null) =>
+      outlineOf(
+        buildGuidedProgress(
+          { ...last(VET_CONTRACT_SNAPSHOTS), status: "running", invocations },
+          {
+            readings: methodReadingsByPipe({
+              "desk.read": words("intake"),
+              "desk.compare": words("analysis"),
+              "desk.write_each": words(batchStage),
+              "desk.write": words("drafting"),
+            }),
+          },
+        ).chapters,
+      );
+    const start = [
+      ran("", "main", "PipeSequence", "running"),
+      ran("step_1", "read", "PipeExtract"),
+    ];
+    // One step of analysis and one of drafting tie, so the earlier stage wins.
+    const group = [
+      ...start,
+      ran("step_2", "work", "PipeSequence", "running"),
+      ran("step_2/step_1", "compare", "PipeLLM"),
+      ran("step_2/step_2", "write_each", "PipeBatch", "running"),
+      ran("step_2/step_2/item_1", "write", "PipeLLM", "running"),
+    ];
+    const asAnalysis = ["intake: done [step_1]", "analysis: running [step_2]"];
+    expect(chaptersOf(group, "drafting")).toEqual(asAnalysis);
+    expect(chaptersOf(group, null)).toEqual(asAnalysis);
+    // A batch takes its items' stage once one of them has started, and not before.
+    const batch = (status: InvocationStatus) => [
+      ...start,
+      ran("step_2", "compare", "PipeLLM"),
+      ran("step_3", "write_each", "PipeBatch", "running"),
+      ran("step_3/item_1", "write", "PipeLLM", status),
+      ran("step_3/item_2", "write", "PipeLLM", "scheduled"),
+    ];
+    expect(chaptersOf(batch("scheduled"), null)).toEqual([
+      "intake: done [step_1]",
+      "analysis: running [step_2, step_3]",
+    ]);
+    expect(chaptersOf(batch("running"), null)).toEqual([
+      "intake: done [step_1]",
+      "analysis: done [step_2]",
+      "drafting: running [step_3]",
+    ]);
+  });
+
+  it("says nothing a reading by pipe cannot know", () => {
+    const progress = buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), CONTRACT);
+    expect(progress.about.subject).toBeNull();
+    expect(progress.result).toBeNull();
+    const told = progress.lines.map(({ reading }) => [reading?.callsModel, reading?.fileOut]);
+    expect(told).toEqual(progress.lines.map(() => [null, null]));
+  });
+
+  it("keeps its chapters beside words it does not know, and draws none when it knows none", () => {
+    const snapshot = last(VET_CONTRACT_SNAPSHOTS);
+    const later = { stage: "enrichment", task: "dubbing", focus: "loud", stakes: "low" };
+    const some = methodReadingsByPipe({
+      ...VET_CONTRACT_READINGS_BY_PIPE,
+      "procurement.answer_supplier": later,
+      "procurement.write_counter_offer": later,
+    });
+    expect(
+      outlineOf(buildGuidedProgress(snapshot, { ...CONTRACT, readings: some }).chapters),
+    ).toEqual([
+      "intake: done [step_1]",
+      "analysis: done [step_2, step_3]",
+      "delivery: done [step_4]",
+    ]);
+    const none = methodReadingsByPipe({ "procurement.read_contract": later });
+    expect(buildGuidedProgress(snapshot, { ...CONTRACT, readings: none })).toEqual(
+      buildGuidedProgress(snapshot, { pipeRegistry: VET_CONTRACT_WORDS }),
+    );
   });
 });
 
@@ -618,6 +806,30 @@ describe("what stays open", () => {
     // A group the flowchart draws folded, as a writer and its layout step are, folds here too.
     const pair = grouped(5, { value: false, source: GUESS });
     expect(ask(SIMPLE_LINE_KIND.GROUP, SIMPLE_LINE_STATE.DONE, pair)).toBeNull();
+  });
+
+  it("keeps a finished group open on its own focus where the readings are by pipe", () => {
+    const words = { stage: null, task: null, stakes: null };
+    const { key, plain } = methodReadingsByPipe({
+      key: { ...words, focus: "key" },
+      plain: { ...words, focus: "standard" },
+    }).pipes;
+    const ask = (kind: SimpleProgressLine["kind"], reading: StepReading) =>
+      staysOpen({ kind, state: SIMPLE_LINE_STATE.DONE, reading });
+    expect(ask(SIMPLE_LINE_KIND.GROUP, key)).toBe(true);
+    expect(ask(SIMPLE_LINE_KIND.GROUP, plain)).toBeNull();
+    expect(ask(SIMPLE_LINE_KIND.STEP, key)).toBeNull();
+    expect(ask(SIMPLE_LINE_KIND.FOR_EACH, key)).toBeNull();
+  });
+
+  it("folds a finished entry group of a graph spec, whose interest the flowchart does not score", () => {
+    // The flowchart scores no interest for the method's own entry.
+    const reading = {
+      ...readingOf(null),
+      focus: { value: "key", source: { from: "hint" } },
+    } as StepReading;
+    const state = SIMPLE_LINE_STATE.DONE;
+    expect(staysOpen({ kind: SIMPLE_LINE_KIND.TOGETHER, state, reading })).toBeNull();
   });
 
   it("keeps the line of a support step a person waits on", () => {

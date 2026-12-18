@@ -409,7 +409,7 @@ const LineView = React.memo(function LineView({
         {line.expandable ? (
           <button
             type="button"
-            className="mthds-run-timeline-toggle mthds-simple-progress-toggle"
+            className={`mthds-run-timeline-toggle ${TOGGLE_CLASS}`}
             aria-expanded={line.expanded}
             aria-label={line.expanded ? strings.collapse(title) : strings.expand(title)}
             onClick={() => onToggle(line.key, !line.expanded)}
@@ -588,6 +588,46 @@ export function ProgressLines({
   );
 }
 
+const TOGGLE_CLASS = "mthds-simple-progress-toggle";
+
+/** The key of the line a toggle opens, its innermost line's. */
+function lineKeyOfToggle(toggle: Element): string | null {
+  return toggle.closest("li[data-key]")?.getAttribute("data-key") ?? null;
+}
+
+/**
+ * Keeps the reader's focus on a line's toggle when the line is drawn anew
+ * elsewhere, as when the guided style's first chapters appear or a group moves
+ * to another chapter: the focus goes to the same line's new toggle instead of
+ * being lost with the old one. Returns the container's handlers.
+ */
+function useKeptToggleFocus(): Pick<React.HTMLAttributes<HTMLElement>, "onFocus" | "onBlur"> {
+  const focused = React.useRef<{ toggle: Element; key: string; container: Element } | null>(null);
+  // After every draw, since any of them may have moved the line.
+  React.useLayoutEffect(() => {
+    if (!focused.current || focused.current.toggle.isConnected) return;
+    const { key, container } = focused.current;
+    focused.current = null;
+    const toggles = container.querySelectorAll<HTMLElement>(`.${TOGGLE_CLASS}`);
+    Array.from(toggles)
+      .find((toggle) => lineKeyOfToggle(toggle) === key)
+      ?.focus({ preventScroll: true });
+  });
+  return React.useMemo(
+    () => ({
+      onFocus: (event) => {
+        const toggle = (event.target as Element).closest(`.${TOGGLE_CLASS}`);
+        const key = toggle && lineKeyOfToggle(toggle);
+        focused.current = toggle && key ? { toggle, key, container: event.currentTarget } : null;
+      },
+      onBlur: () => {
+        focused.current = null;
+      },
+    }),
+    [],
+  );
+}
+
 /** What every style built on the simple style's projection shares around its lines. */
 export interface ProgressFrameProps<P extends SimpleProgress = SimpleProgress> {
   held: ProgressSnapshot;
@@ -649,6 +689,7 @@ export function ProgressFrame<P extends SimpleProgress>({
   const announcement = useAnnouncement(progress, stream, headline, strings, phrasesOfChange);
   const drawnSites = React.useMemo(() => drawnLineSites(progress.lines), [progress.lines]);
   const stepHover = useTimelineStepHover(drawnSites);
+  const keptFocus = useKeptToggleFocus();
 
   const classes = [
     containerClassName,
@@ -667,6 +708,7 @@ export function ProgressFrame<P extends SimpleProgress>({
       data-run-status={held.status}
       data-version={held.version}
       {...stepHover.handlers}
+      {...keptFocus}
     >
       <TimelineHead
         held={held}

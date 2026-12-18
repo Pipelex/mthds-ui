@@ -7,6 +7,7 @@
 // being written. It never throws on content; even unparseable TOML becomes an
 // `error` diagnostic with an empty bundle.
 
+import { outcomeOrderReader } from "mthds/readings";
 import { parse as parseToml } from "smol-toml";
 
 import type { ConceptInfo, PipeBlueprintUnion } from "@graph/types";
@@ -19,7 +20,6 @@ import {
 } from "./conceptRefs";
 import { readConceptFacts } from "./meaningFacts";
 import { normalizePipe } from "./normalizePipe";
-import { outcomeOrderReader } from "./outcomeOrder";
 import type {
   ConceptStructure,
   Diagnostic,
