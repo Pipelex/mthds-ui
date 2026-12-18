@@ -31,7 +31,11 @@ import {
   type SimpleProgressLine,
   type SimpleProgressOptions,
 } from "./simpleProgress";
-import type { ProgressSnapshot } from "../progressSnapshot";
+import {
+  RUN_PROGRESS_STATUS,
+  type ProgressSnapshot,
+  type RunProgressStatus,
+} from "../progressSnapshot";
 
 /** The stage that labels no chapter, as it labels no band: a chapter of it would relabel every chapter after it. */
 const SUPPORT_STAGE: PipeStage = "support";
@@ -48,7 +52,10 @@ export interface GuidedChapter {
    * Where the chapter's work stands, read off its lines: failed when one
    * failed, running when one runs or when some are done and others still to
    * come, done when every one is done or skipped, upcoming when none started,
-   * and otherwise stopped or never run, as the run's end left them.
+   * stopped when the run ended inside it, with one stopped or some ended and
+   * the others never run, and never run when none ran. While the run runs and
+   * is between two stages, the first stage still to come after a finished one
+   * is running: it is the one the run is about to start.
    */
   state: SimpleLineState;
   lines: SimpleProgressLine[];
@@ -68,13 +75,17 @@ export interface GuidedProgress extends SimpleProgress {
  * The stage a group stands for: the stage most of the steps inside it are in,
  * by their sites under the group's, a step on the subject's thread counting
  * double and support counting for none, ties going to the earlier stage of the
- * arc. `null` when no step inside it has a stage, or the readings name no site.
+ * arc. Each step counts once however many sites it stands at: an outcome
+ * several keys route to, or a batch read as one step and its branch's step.
+ * `null` when no step inside it has a stage, or the readings name no site.
  */
 function groupStage(site: string, readings: MethodReadings): PipeStage | null {
   const prefix = `${site}/`;
   const weights = new Map<PipeStage, number>();
-  for (const [each, { reading }] of Object.entries(readings.sites)) {
-    if (!each.startsWith(prefix)) continue;
+  const counted = new Set<string>();
+  for (const [each, { step, reading }] of Object.entries(readings.sites)) {
+    if (!each.startsWith(prefix) || counted.has(step)) continue;
+    counted.add(step);
     const stage = reading.stage.value;
     if (stage === null || stage === SUPPORT_STAGE) continue;
     const weight = reading.onThread ? ON_THREAD_WEIGHT : 1;
@@ -121,19 +132,51 @@ export function chapterState(lines: readonly SimpleProgressLine[]): SimpleLineSt
   if (states.every((state) => ENDED_WELL.has(state))) return SIMPLE_LINE_STATE.DONE;
   if (every(SIMPLE_LINE_STATE.UPCOMING)) return SIMPLE_LINE_STATE.UPCOMING;
   if (some(SIMPLE_LINE_STATE.STOPPED)) return SIMPLE_LINE_STATE.STOPPED;
-  if (some(SIMPLE_LINE_STATE.NOT_RUN)) return SIMPLE_LINE_STATE.NOT_RUN;
+  if (some(SIMPLE_LINE_STATE.NOT_RUN)) {
+    // Some ended and the others never ran: the run entered the stage and
+    // ended inside it, which is a stop, not a stage it never reached.
+    return states.some((state) => ENDED_WELL.has(state))
+      ? SIMPLE_LINE_STATE.STOPPED
+      : SIMPLE_LINE_STATE.NOT_RUN;
+  }
   // Some done and the others still to come: the run is between two of its steps.
   return SIMPLE_LINE_STATE.RUNNING;
 }
 
 /**
+ * The chapters with the stage the run is in marked, while it runs and is
+ * between two stages: no chapter runs, so the first one still to come after a
+ * finished one is where the run is, the stage it is about to start. Every
+ * other chapter, and every chapter of a run not running, stays as it is.
+ */
+function withCurrentChapter(
+  chapters: GuidedChapter[],
+  status: RunProgressStatus | undefined,
+): GuidedChapter[] {
+  if (status !== RUN_PROGRESS_STATUS.RUNNING) return chapters;
+  if (chapters.some((chapter) => chapter.state === SIMPLE_LINE_STATE.RUNNING)) return chapters;
+  const next = chapters.findIndex(
+    (chapter, index) =>
+      index > 0 &&
+      chapter.state === SIMPLE_LINE_STATE.UPCOMING &&
+      ENDED_WELL.has(chapters[index - 1].state),
+  );
+  if (next < 0) return chapters;
+  return chapters.map((chapter, index) =>
+    index === next ? { ...chapter, state: SIMPLE_LINE_STATE.RUNNING } : chapter,
+  );
+}
+
+/**
  * The top-level lines as chapters of the method's arc, by the flowchart's
  * stage band rule (see the module comment). None when they read as fewer
- * than two stages.
+ * than two stages. Given the run's `status`, a running run between two stages
+ * has the stage it is about to start marked as running.
  */
 export function guidedChapters(
   lines: readonly SimpleProgressLine[],
   readings: MethodReadings | undefined,
+  status?: RunProgressStatus,
 ): GuidedChapter[] {
   if (!readings || lines.length === 0) return [];
   const stages = lines.map((line) => lineStage(line, line.reading, readings));
@@ -149,12 +192,15 @@ export function guidedChapters(
     else chapters.push({ stage: carried, lines: [line] });
   });
   if (chapters.length < 2) return [];
-  return chapters.map(({ stage, lines: held }) => ({
-    key: `stage:${stage}`,
-    stage,
-    state: chapterState(held),
-    lines: held,
-  }));
+  return withCurrentChapter(
+    chapters.map(({ stage, lines: held }) => ({
+      key: `stage:${stage}`,
+      stage,
+      state: chapterState(held),
+      lines: held,
+    })),
+    status,
+  );
 }
 
 /**
@@ -167,5 +213,8 @@ export function buildGuidedProgress(
   options: SimpleProgressOptions = {},
 ): GuidedProgress {
   const progress = buildSimpleProgress(snapshot, options);
-  return { ...progress, chapters: guidedChapters(progress.lines, options.readings) };
+  return {
+    ...progress,
+    chapters: guidedChapters(progress.lines, options.readings, progress.status),
+  };
 }

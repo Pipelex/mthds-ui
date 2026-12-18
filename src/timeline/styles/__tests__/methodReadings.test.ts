@@ -467,6 +467,20 @@ describe("static sites follow the progress contract", () => {
     const target = { path: "desk.route/outcome_9", pipe_ref: "desk.a", pipe_type: "PipeLLM" };
     expect(readingAt({ ...readings, pipes: {} }, target)).not.toBeNull();
   });
+
+  it("names one step at every site of an outcome group several keys route to", () => {
+    const readings = methodReadingsOf(staticSpec(routing(`{ "9" = "a", "1" = "a", "x" = "b" }`)));
+    const stepAt = (key: string) => readings.sites[`desk.route/outcome_${key}`]?.step;
+    expect(stepAt("9")).toBe(stepAt("1"));
+    expect(stepAt("x")).not.toBe(stepAt("9"));
+  });
+
+  it("names a batch read as one step, and its branch's step, as the one step", () => {
+    const readings = methodReadingsOf(staticSpec(BATCH_HINTS));
+    const batch = readings.sites["notes.vet/step_1"];
+    expect(readings.sites["notes.vet/step_1/*"].step).toBe(batch.step);
+    expect(readings.sites["notes.vet/step_2"].step).not.toBe(batch.step);
+  });
 });
 
 describe("a file written then laid out", () => {

@@ -6,8 +6,10 @@ import {
   REVIEW_NDA_SNAPSHOTS,
   SCREEN_CANDIDATE_DECIDING_SNAPSHOT,
   SCREEN_CANDIDATE_FAILED_SNAPSHOT,
+  SCREEN_CANDIDATE_RUN,
   SCREEN_CANDIDATE_SNAPSHOTS,
 } from "@timeline/react/__stories__/recordedRuns";
+import { snapshotAt, type RecordedRun } from "@timeline/react/__stories__/runRecorder";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
 import reviewNdaBundle from "@timeline/react/__stories__/methods/review_nda.mthds?raw";
 import screenCandidateBundle from "@timeline/react/__stories__/methods/screen_candidate.mthds?raw";
@@ -102,6 +104,43 @@ describe("buildGuidedProgress", () => {
       "delivery: notRun [step_5, step_6]",
     ]);
     expect(progress.failure?.lineKey).toBe(`${SCREEN_ROOT}/step_4`);
+  });
+
+  it("marks the stage a canceled run ended inside as stopped, not as never run", () => {
+    // Canceled after the first analysis step and before the second.
+    const canceled: RecordedRun = {
+      ...SCREEN_CANDIDATE_RUN,
+      stopped: { at: "16:00:14.910", status: "canceled" },
+    };
+    const progress = buildGuidedProgress(snapshotAt(canceled, "16:00:14.910"), SCREENING);
+    expect(outlineOf(progress.chapters)).toEqual([
+      "intake: done [step_1]",
+      "analysis: stopped [step_2, step_3]",
+      "judgment: notRun [step_4]",
+      "delivery: notRun [step_5, step_6]",
+    ]);
+  });
+
+  it("marks the stage a running run is about to start, between two stages, as running", () => {
+    // Analysis has ended and the judgment step has not started yet.
+    const progress = buildGuidedProgress(
+      snapshotAt(SCREEN_CANDIDATE_RUN, "16:00:22.310"),
+      SCREENING,
+    );
+    expect(progress.lines.map((line) => line.state)).toEqual([
+      "done",
+      "done",
+      "done",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+    ]);
+    expect(outlineOf(progress.chapters)).toEqual([
+      "intake: done [step_1]",
+      "analysis: done [step_2, step_3]",
+      "judgment: running [step_4]",
+      "delivery: upcoming [step_5, step_6]",
+    ]);
   });
 
   it("reads a group and a decision as the stage of the steps inside them", () => {
@@ -236,9 +275,11 @@ describe("guidedChapters", () => {
   });
 
   it("reads a group by the weighted majority of the steps under its site", () => {
-    const site = (stage: PipeStage | null, onThread: boolean) => ({
+    let steps = 0;
+    const site = (stage: PipeStage | null, onThread: boolean): SiteReading => ({
       pipeRef: "m.step",
       pipeType: "PipeLLM",
+      step: `m.node_${(steps += 1)}`,
       reading: { ...readingOf(stage), onThread },
     });
     const sites: Record<string, SiteReading> = {
@@ -269,6 +310,198 @@ describe("guidedChapters", () => {
   });
 });
 
+/** An intake step, then a condition whose outcomes read as two stages. */
+function routedBundle(outcomes: string): string {
+  return `
+domain      = "desk"
+description = "Read a document, then route it"
+main_pipe   = "main"
+
+[concept.Note]
+description = "A note"
+refines     = "Text"
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Read, then route"
+inputs      = { doc = "Text", mode = "Text" }
+output      = "Note"
+steps = [
+  { pipe = "read_doc", result = "notes" },
+  { pipe = "route", result = "out" },
+]
+
+[pipe.read_doc]
+type        = "PipeLLM"
+description = "Read the document"
+inputs      = { doc = "Text" }
+output      = "Note"
+hints       = { stage = "intake" }
+prompt      = "Read @doc"
+
+[pipe.route]
+type            = "PipeCondition"
+description     = "Route on the mode"
+inputs          = { mode = "Text", notes = "Note" }
+output          = "Note"
+expression      = "mode.text"
+outcomes        = ${outcomes}
+default_outcome = "analyze"
+
+[pipe.draft]
+type        = "PipeLLM"
+description = "Draft from the notes"
+inputs      = { notes = "Note" }
+output      = "Note"
+hints       = { stage = "drafting" }
+prompt      = "Draft from @notes"
+
+[pipe.analyze]
+type        = "PipeLLM"
+description = "Analyze the notes"
+inputs      = { notes = "Note" }
+output      = "Note"
+hints       = { stage = "analysis" }
+prompt      = "Analyze @notes"
+`;
+}
+
+/** An intake step, then a sequence of one analysis step and a batch of drafting steps. */
+const BATCHED_DRAFTING = `
+domain      = "desk"
+description = "Read a document, then work on its items"
+main_pipe   = "main"
+
+[concept.Note]
+description = "A note"
+refines     = "Text"
+
+[pipe.main]
+type        = "PipeSequence"
+description = "Read, then work"
+inputs      = { doc = "Text" }
+output      = "Note[]"
+steps = [
+  { pipe = "read_doc", result = "items" },
+  { pipe = "work", result = "drafts" },
+]
+
+[pipe.read_doc]
+type        = "PipeLLM"
+description = "Read the document"
+inputs      = { doc = "Text" }
+output      = "Note[]"
+hints       = { stage = "intake" }
+prompt      = "Read @doc"
+
+[pipe.work]
+type        = "PipeSequence"
+description = "Analyze the items, then draft each"
+inputs      = { items = "Note[]" }
+output      = "Note[]"
+steps = [
+  { pipe = "analyze", result = "summary" },
+  { pipe = "draft_item", batch_over = "items", batch_as = "item", result = "drafts" },
+]
+
+[pipe.analyze]
+type        = "PipeLLM"
+description = "Analyze the items"
+inputs      = { items = "Note[]" }
+output      = "Note"
+hints       = { stage = "analysis" }
+prompt      = "Analyze @items"
+
+[pipe.draft_item]
+type        = "PipeLLM"
+description = "Draft from one item"
+inputs      = { item = "Note" }
+output      = "Note"
+hints       = { stage = "drafting" }
+prompt      = "Draft from @item"
+`;
+
+/** The chapters of a static method's two top-level steps, each line read at its site. */
+function chaptersOf(bundle: string): [string, number[]][] {
+  const readings = methodReadingsOf(buildStaticGraphSpecFromToml(bundle).spec);
+  const lines = [1, 2].map((step) => {
+    const reading = readings.sites[`desk.main/step_${step}`]?.reading ?? null;
+    return {
+      ...lineOf(step, null, SIMPLE_LINE_STATE.DONE, reading),
+      key: `desk.main/step_${step}`,
+    };
+  });
+  return stagesOf(guidedChapters(lines, readings));
+}
+
+describe("guidedChapters on a method's own readings", () => {
+  it("counts an outcome several keys route to as one step", () => {
+    // One drafting step against one analysis step: a tie, which goes to analysis.
+    expect(chaptersOf(routedBundle(`{ yes = "draft", maybe = "draft", no = "analyze" }`))).toEqual([
+      ["intake", [1]],
+      ["analysis", [2]],
+    ]);
+    expect(chaptersOf(routedBundle(`{ yes = "draft", no = "analyze" }`))).toEqual([
+      ["intake", [1]],
+      ["analysis", [2]],
+    ]);
+  });
+
+  it("counts a batch as the one step it is drawn as", () => {
+    // One analysis step against one batched drafting step: a tie, which goes to analysis.
+    expect(chaptersOf(BATCHED_DRAFTING)).toEqual([
+      ["intake", [1]],
+      ["analysis", [2]],
+    ]);
+  });
+});
+
+describe("guidedChapters and the run's status", () => {
+  const between = [
+    lineOf(1, "intake"),
+    lineOf(2, "analysis", SIMPLE_LINE_STATE.UPCOMING),
+    lineOf(3, "judgment", SIMPLE_LINE_STATE.UPCOMING),
+  ];
+  const statesOf = (chapters: GuidedChapter[]) => chapters.map((chapter) => chapter.state);
+
+  it("marks the first stage to come after a finished one as running while the run runs", () => {
+    expect(statesOf(guidedChapters(between, READINGS, "running"))).toEqual([
+      "done",
+      "running",
+      "upcoming",
+    ]);
+  });
+
+  it("leaves the stages as their lines read them otherwise", () => {
+    expect(statesOf(guidedChapters(between, READINGS))).toEqual(["done", "upcoming", "upcoming"]);
+    expect(statesOf(guidedChapters(between, READINGS, "pending"))).toEqual([
+      "done",
+      "upcoming",
+      "upcoming",
+    ]);
+    // Nothing has finished yet: no stage is the current one.
+    const unstarted = [
+      lineOf(1, "intake", SIMPLE_LINE_STATE.UPCOMING),
+      lineOf(2, "analysis", SIMPLE_LINE_STATE.UPCOMING),
+    ];
+    expect(statesOf(guidedChapters(unstarted, READINGS, "running"))).toEqual([
+      "upcoming",
+      "upcoming",
+    ]);
+    // A stage already runs: it stays the only one.
+    const running = [
+      lineOf(1, "intake"),
+      lineOf(2, "analysis", SIMPLE_LINE_STATE.RUNNING),
+      lineOf(3, "judgment", SIMPLE_LINE_STATE.UPCOMING),
+    ];
+    expect(statesOf(guidedChapters(running, READINGS, "running"))).toEqual([
+      "done",
+      "running",
+      "upcoming",
+    ]);
+  });
+});
+
 describe("chapterState", () => {
   const S = SIMPLE_LINE_STATE;
   const states = (...each: SimpleLineState[]) =>
@@ -289,6 +522,10 @@ describe("chapterState", () => {
     expect(states(S.UPCOMING, S.UPCOMING)).toBe(S.UPCOMING);
     expect(states(S.DONE, S.STOPPED, S.NOT_RUN)).toBe(S.STOPPED);
     expect(states(S.NOT_RUN, S.NOT_RUN)).toBe(S.NOT_RUN);
-    expect(states(S.DONE, S.NOT_RUN)).toBe(S.NOT_RUN);
+  });
+
+  it("is stopped when the run entered it and ended inside it", () => {
+    expect(states(S.DONE, S.NOT_RUN)).toBe(S.STOPPED);
+    expect(states(S.SKIPPED, S.NOT_RUN)).toBe(S.STOPPED);
   });
 });
