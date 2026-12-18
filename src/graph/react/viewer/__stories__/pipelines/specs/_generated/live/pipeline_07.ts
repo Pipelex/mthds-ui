@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_07/bundle.mthds?raw";
 
-export const LIVE_SIMPLE_CONDITION = {
+const RUN_GRAPH_SPEC = {
   graph_id: "913072ed-cea8-4d82-b802-42c119ea9a0d",
   created_at: "2026-08-14T10:28:18.078268Z",
   pipeline_ref: { domain: "translation", main_pipe: "translate_pipeline", entrypoint: null },
@@ -768,3 +770,5 @@ export const LIVE_SIMPLE_CONDITION = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_SIMPLE_CONDITION = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

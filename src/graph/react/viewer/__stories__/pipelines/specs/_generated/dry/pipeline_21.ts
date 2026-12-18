@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_21/bundle.mthds?raw";
 
-export const DRY_MULTI_INPUT_CONVERGE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "fc124b81-9a81-48bb-895f-33d0bf801758",
   created_at: "2026-12-09T21:14:20.245098Z",
   pipeline_ref: {
@@ -1446,3 +1448,5 @@ export const DRY_MULTI_INPUT_CONVERGE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_MULTI_INPUT_CONVERGE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

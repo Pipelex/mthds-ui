@@ -489,6 +489,25 @@ export function validateGraphSpec(raw: unknown): GraphSpec {
     validateUsage(raw.usage.unattributed, "usage.unattributed");
   }
 
+  // The method's default readings, as the `mthds` package returns them: the
+  // spec carries the package's own value, which the join reads defensively,
+  // so only its envelope is checked here.
+  if (raw.readings === null) {
+    delete raw.readings;
+  } else if (raw.readings !== undefined) {
+    if (!isPlainObject(raw.readings)) {
+      fail("readings", `expected an object when present, got ${describe(raw.readings)}`);
+    }
+    for (const key of ["sites", "pipes", "values"] as const) {
+      if (!isPlainObject(raw.readings[key])) {
+        fail(`readings.${key}`, `expected an object, got ${describe(raw.readings[key])}`);
+      }
+    }
+    if (!Array.isArray(raw.readings.inputs)) {
+      fail("readings.inputs", `expected an array, got ${describe(raw.readings.inputs)}`);
+    }
+  }
+
   validateMeaningFacts(raw);
 
   raw.nodes.forEach((node, i) => validateNode(node, `nodes[${i}]`));

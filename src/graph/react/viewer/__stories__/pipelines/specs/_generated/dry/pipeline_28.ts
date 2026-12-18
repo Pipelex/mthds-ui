@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_28/bundle.mthds?raw";
 
-export const DRY_CV_BATCH_SCREENING = {
+const RUN_GRAPH_SPEC = {
   graph_id: "7e1a6065-b221-4e1f-bfda-99834200c03e",
   created_at: "2026-12-09T21:14:52.453684Z",
   pipeline_ref: {
@@ -2518,3 +2520,5 @@ export const DRY_CV_BATCH_SCREENING = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_CV_BATCH_SCREENING = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

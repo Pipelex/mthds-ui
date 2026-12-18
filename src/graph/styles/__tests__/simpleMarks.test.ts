@@ -862,7 +862,8 @@ prompt = "Label $crate."
     expect(folded).toMatchObject({
       stakes: "high",
       task: "decision",
-      stage: "analysis",
+      // The innermost step writes the main output through both batches.
+      stage: "drafting",
       focus: "standard",
       callsModel: true,
     });

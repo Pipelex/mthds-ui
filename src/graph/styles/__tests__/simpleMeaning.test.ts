@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
 import { MEANING_METHOD_DIRS, type MeaningMethodName } from "./styleTestUtils";
 
 import type { GraphSpec } from "@graph/types";
@@ -9,6 +10,7 @@ import {
   buildMethodMeaning,
   containsIndexOf,
   descriptionTitle,
+  NO_READING,
   firstSentence,
   spellAsAuthor,
   questionOf,
@@ -40,15 +42,12 @@ function methodMeaning(name: MeaningMethodName): MethodMeaning {
   return buildMethodMeaning(methodSpec(name));
 }
 
-/** A spec whose pipes state no hints of their own, so every step key is guessed. */
-function withoutPipeHints(spec: GraphSpec): GraphSpec {
-  const pipes = Object.fromEntries(
-    Object.entries(spec.pipe_registry ?? {}).map(([ref, { hints: _hints, ...pipe }]) => [
-      ref,
-      pipe,
-    ]),
-  );
-  return { ...spec, pipe_registry: pipes } as GraphSpec;
+/** A method whose pipes state no hints of their own, so every step key is derived by the rules. */
+function withoutPipeHints(name: MeaningMethodName): GraphSpec {
+  const toml = readFileSync(join(ROOT, MEANING_METHOD_DIRS[name], "bundle.mthds"), "utf8");
+  const doc = parseToml(toml) as { pipe?: Record<string, Record<string, unknown>> };
+  for (const pipe of Object.values(doc.pipe ?? {})) delete pipe.hints;
+  return specOf(stringifyToml(doc));
 }
 
 /** The step of a pipe code (the first one, for a pipe called in several places). */
@@ -319,11 +318,11 @@ format = "docx"
     // through the polish that reads what the draft wrote.
     expect(step(meaning, "polish").stage).toEqual({
       value: "drafting",
-      source: { from: "guess", rule: "it writes prose on the way to a deliverable" },
+      source: { from: "guess", rule: "stage.writes-toward-deliverable" },
     });
     expect(step(meaning, "draft").stage).toEqual({
       value: "drafting",
-      source: { from: "guess", rule: "it writes prose on the way to a deliverable" },
+      source: { from: "guess", rule: "stage.writes-toward-deliverable" },
     });
   });
 
@@ -403,8 +402,8 @@ format = "docx"
   it("reads the hinted role and guesses the rest", () => {
     const roles = Object.fromEntries(meaning.inputs.map((i) => [i.name, i.role]));
     expect(roles.doc).toEqual({ value: "subject", source: { from: "hint" } });
-    expect(roles.manual.value).toBe("reference");
-    expect(roles.shot.source.from).toBe("guess");
+    expect(roles.manual?.value).toBe("reference");
+    expect(roles.shot?.source.from).toBe("guess");
     expect(meaning.inputs.find((i) => i.name === "doc")?.weight).toBe("primary");
     expect(meaning.inputs.find((i) => i.name === "manual")?.weight).toBe("background");
   });
@@ -429,7 +428,7 @@ format = "docx"
     // With nothing stated, the stakes guess says nothing.
     expect(step(meaning, "write").stakes).toEqual({
       value: null,
-      source: { from: "guess", rule: "nothing reliable: the author has to say it" },
+      source: { from: "guess", rule: "stakes.unstated" },
     });
   });
 
@@ -457,7 +456,7 @@ format = "docx"
 
   it("tells the deliverable from findings and working material", () => {
     const standing = (name: string) =>
-      Object.values(meaning.values).find((v) => v.digest.endsWith(`:${name}`))?.standing.value;
+      Object.values(meaning.values).find((v) => v.digest.endsWith(`:${name}`))?.standing?.value;
     expect(standing("file")).toBe("deliverable");
     expect(standing("verdict")).toBe("finding");
     expect(standing("pages")).toBe("working");
@@ -514,7 +513,7 @@ prompt = "@kind"
     expect(step(meaning, "sort").stage).toEqual({ value: "review", source: { from: "hint" } });
     expect(step(meaning, "sort").focus).toEqual({
       value: "standard",
-      source: { from: "guess", rule: "the default" },
+      source: { from: "guess", rule: "focus.standard" },
     });
   });
 
@@ -525,7 +524,7 @@ prompt = "@kind"
     expect(odd.focus.source.from).toBe("guess");
     expect(odd.stakes).toEqual({
       value: null,
-      source: { from: "guess", rule: "nothing reliable: the author has to say it" },
+      source: { from: "guess", rule: "stakes.unstated" },
     });
   });
 });
@@ -900,7 +899,7 @@ describe("the meaning methods", () => {
       source: { from: "hint" },
     });
     // On the guesses alone, the analyses stay folded.
-    const guessed = buildMethodMeaning(withoutPipeHints(methodSpec("quarterly_review_deck")));
+    const guessed = buildMethodMeaning(withoutPipeHints("quarterly_review_deck"));
     expect(groupOf(guessed, "analyse_quarter").open).toEqual({
       value: false,
       source: { from: "guess", rule: "interest 1" },
@@ -1073,7 +1072,7 @@ prompt = "@ticket"
 describe("one subject leads (drawing v02)", () => {
   it("claim_triage: the claim form leads, the photos stay on the thread at a context's weight", () => {
     const meaning = methodMeaning("claim_triage");
-    const subjects = meaning.inputs.filter((input) => input.role.value === "subject");
+    const subjects = meaning.inputs.filter((input) => input.role?.value === "subject");
     expect(subjects.length).toBeGreaterThan(1);
     expect(subjects.map((input) => input.weight)).toEqual([
       "primary",
@@ -1119,8 +1118,8 @@ prompt = "@seen @pictures"
     const meaning = method('"Image[]"', "both");
     const pictures = input(meaning, "pictures");
     const pages = input(meaning, "pages");
-    expect(pictures.role.value).toBe("subject");
-    expect(pages.role.value).toBe("subject");
+    expect(pictures.role?.value).toBe("subject");
+    expect(pages.role?.value).toBe("subject");
     expect(pages.weight).toBe(pictures.weight);
     expect(meaning.thread.has(pages.digest)).toBe(true);
   });
@@ -1128,13 +1127,13 @@ prompt = "@seen @pictures"
   it("keeps the guess when another step reads only one of them", () => {
     const meaning = method('"Image[]"', "one");
     expect(input(meaning, "pictures").weight).toBe("primary");
-    expect(input(meaning, "pages").role.value).toBe("reference");
+    expect(input(meaning, "pages").role?.value).toBe("reference");
     expect(input(meaning, "pages").weight).toBe("background");
   });
 
   it("keeps a role the method states", () => {
     const meaning = method('{ concept = "Image[]", hints = { role = "reference" } }', "both");
-    expect(input(meaning, "pictures").role.value).toBe("subject");
+    expect(input(meaning, "pictures").role?.value).toBe("subject");
     expect(input(meaning, "pages").role).toEqual({ value: "reference", source: { from: "hint" } });
   });
 
@@ -1163,10 +1162,10 @@ output = "Text"
 prompt = "@cvs @job_offers"
 `),
     );
-    expect(input(meaning, "cvs").role.value).toBe("subject");
+    expect(input(meaning, "cvs").role?.value).toBe("subject");
     expect(input(meaning, "job_offers").role).toEqual({
       value: "context",
-      source: { from: "guess", rule: "not the first input" },
+      source: { from: "guess", rule: "role.other-input" },
     });
   });
 
@@ -1200,10 +1199,10 @@ output = "Text"
 prompt = "@message @tier"
 `),
     );
-    expect(input(meaning, "message").role.value).toBe("subject");
+    expect(input(meaning, "message").role?.value).toBe("subject");
     expect(input(meaning, "tier").role).toEqual({
       value: "context",
-      source: { from: "guess", rule: "not the first input" },
+      source: { from: "guess", rule: "role.other-input" },
     });
   });
 });
@@ -1643,5 +1642,60 @@ prompt      = "Combine @summaries"
     expect(speakingStep(meaning, index, "notes.review/step_2")).toBe(
       meaning.steps["notes.review/step_2"],
     );
+  });
+});
+
+describe("the readings the spec carries", () => {
+  const toml = `
+domain = "t"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Main"
+inputs = { doc = "Document" }
+output = "Text"
+steps = [{ pipe = "read", result = "pages" }, { pipe = "sum", result = "summary" }]
+[pipe.read]
+type = "PipeExtract"
+description = "Reads"
+inputs = { doc = "Document" }
+output = "Page[]"
+[pipe.sum]
+type = "PipeLLM"
+description = "Sums up"
+hints = { stakes = "high" }
+inputs = { pages = "Page[]" }
+output = "Text"
+prompt = "@pages"
+`;
+
+  it("reads each answer with its source: a hint where stated, the standard's rule id where derived", () => {
+    const meaning = buildMethodMeaning(specOf(toml));
+    expect(step(meaning, "read").read).toBe(true);
+    expect(step(meaning, "read").stage).toEqual({
+      value: "intake",
+      source: { from: "guess", rule: "stage.intake" },
+    });
+    expect(step(meaning, "sum").stakes).toEqual({ value: "high", source: { from: "hint" } });
+    expect(meaning.inputs[0].role?.source).toEqual({
+      from: "guess",
+      rule: "role.first-file-input",
+    });
+  });
+
+  it("presents no reading of a spec that carries none, and draws it all the same", () => {
+    const meaning = buildMethodMeaning({ ...specOf(toml), readings: undefined });
+    const read = step(meaning, "read");
+    expect(read.read).toBe(false);
+    expect(read.stage).toEqual({ value: null, source: { from: "guess", rule: NO_READING } });
+    expect(read.focus.value).toBe("standard");
+    expect(read.onThread).toBe(false);
+    expect(meaning.inputs[0].role).toBeNull();
+    expect(meaning.inputs[0].weight).toBeNull();
+    expect(Object.values(meaning.values).every((value) => value.standing === null)).toBe(true);
+    expect(meaning.thread.size).toBe(0);
+    // What the model reads off the spec itself stays.
+    expect(read.title.text).toBeTruthy();
+    expect(step(meaning, "sum").callsModel).toBe(true);
   });
 });

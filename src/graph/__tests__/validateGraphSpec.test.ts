@@ -1287,3 +1287,23 @@ describe("validateGraphSpec — meaning facts", () => {
     expectInvalid(spec, "pipe_registry.demo.summarize.output.concept.unit");
   });
 });
+
+describe("validateGraphSpec — default readings", () => {
+  const readings = { mainPipe: "a.b", sites: {}, pipes: {}, inputs: [], values: {} };
+
+  it("keeps the readings a spec carries", () => {
+    const spec = validateGraphSpec({ ...makeValidSpec(), readings });
+    expect(spec.readings).toEqual(readings);
+  });
+
+  it("drops null readings, the way a writer omits them", () => {
+    const spec = validateGraphSpec({ ...makeValidSpec(), readings: null });
+    expect("readings" in spec).toBe(false);
+  });
+
+  it("refuses readings that are not the package's shape", () => {
+    expectInvalid({ ...makeValidSpec(), readings: [] }, "readings");
+    expectInvalid({ ...makeValidSpec(), readings: { ...readings, sites: null } }, "readings.sites");
+    expectInvalid({ ...makeValidSpec(), readings: { ...readings, inputs: {} } }, "readings.inputs");
+  });
+});

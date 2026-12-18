@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_13/bundle.mthds?raw";
 
-export const LIVE_DIAMOND_PATTERN = {
+const RUN_GRAPH_SPEC = {
   graph_id: "5ebbc30c-37c6-4779-8155-792733ec78e7",
   created_at: "2026-09-29T15:13:59.733963Z",
   pipeline_ref: { domain: "data_processing", main_pipe: "diamond_pipeline", entrypoint: null },
@@ -2497,3 +2499,5 @@ export const LIVE_DIAMOND_PATTERN = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_DIAMOND_PATTERN = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

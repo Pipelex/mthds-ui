@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_22/bundle.mthds?raw";
 
-export const DRY_MULTI_OUTPUT_FANOUT = {
+const RUN_GRAPH_SPEC = {
   graph_id: "b72bdc19-12ef-4351-a27d-91ab7b44c32e",
   created_at: "2026-12-09T21:14:25.331085Z",
   pipeline_ref: { domain: "content_distribution", main_pipe: "fanout_pipeline", entrypoint: null },
@@ -1646,3 +1648,5 @@ export const DRY_MULTI_OUTPUT_FANOUT = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_MULTI_OUTPUT_FANOUT = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

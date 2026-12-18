@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_26/bundle.mthds?raw";
 
-export const LIVE_CV_MATCHING = {
+const RUN_GRAPH_SPEC = {
   graph_id: "15f696a2-89ce-427e-ba2d-c0201a9d6c45",
   created_at: "2026-08-14T10:43:00.730926Z",
   pipeline_ref: { domain: "cv_matching", main_pipe: "screen_cvs", entrypoint: null },
@@ -2692,3 +2694,5 @@ export const LIVE_CV_MATCHING = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_CV_MATCHING = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

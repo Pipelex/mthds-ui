@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_11/bundle.mthds?raw";
 
-export const LIVE_NESTED_SEQ_COND_SEQ = {
+const RUN_GRAPH_SPEC = {
   graph_id: "3247b4d1-674f-4b4c-9e9a-c4a1b80d3e97",
   created_at: "2026-08-14T10:30:33.781161Z",
   pipeline_ref: { domain: "customer_support", main_pipe: "smart_responder", entrypoint: null },
@@ -1112,3 +1114,5 @@ export const LIVE_NESTED_SEQ_COND_SEQ = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_NESTED_SEQ_COND_SEQ = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

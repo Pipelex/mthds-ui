@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_25/bundle.mthds?raw";
 
-export const DRY_ALL_CONTROLLER_TYPES = {
+const RUN_GRAPH_SPEC = {
   graph_id: "556ad578-ec7f-4bf3-8a72-11b411f035a2",
   created_at: "2026-12-09T21:14:40.648438Z",
   pipeline_ref: { domain: "controller_showcase", main_pipe: "all_controllers", entrypoint: null },
@@ -2796,3 +2798,5 @@ export const DRY_ALL_CONTROLLER_TYPES = {
     DpGbD: { text: "# Text Report\n\nsEONmrdQyPcfuAxQtgds" },
   },
 } as unknown as GraphSpec;
+
+export const DRY_ALL_CONTROLLER_TYPES = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

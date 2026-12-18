@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_39/bundle.mthds?raw";
 
-export const DRY_QUARTERLY_REVIEW_DECK = {
+const RUN_GRAPH_SPEC = {
   graph_id: "0fa3d283-df4f-45dc-821b-c9d8fd5e7711",
   created_at: "2026-12-10T04:57:08.750219Z",
   pipeline_ref: {
@@ -3340,3 +3342,5 @@ export const DRY_QUARTERLY_REVIEW_DECK = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_QUARTERLY_REVIEW_DECK = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

@@ -1,7 +1,9 @@
 // The MTHDS Protocol's problem document, as the standard's own client generates
-// it from the core error registry. A type import only: nothing of `mthds` runs
-// in this module, so the React-free entries stay free of its code.
+// it from the core error registry, and a method's default readings, as the
+// same package reads them. Type imports only: nothing of `mthds` runs in this
+// module.
 import type { Problem } from "mthds/errors";
+import type { MethodReadings as DefaultReadings } from "mthds/readings";
 
 // ─── Pipe type taxonomy ─────────────────────────────────────────────────────
 // Operators perform work; controllers orchestrate other pipes.
@@ -309,6 +311,15 @@ export interface GraphSpecUsage {
 export interface GraphSpecNode {
   id: string;
   kind: NodeKind;
+  /**
+   * The invocation path naming the pipe run this node is, in a run's graph
+   * (`claim_triage.triage_claim/step_3/item_2`), the same in every run of the
+   * method; `null` or absent for a node that runs no pipe, such as a binding
+   * step, and on a graph recorded before runs named it. The default readings
+   * are joined to the node through it (`readingsJoin`). A static graph's node
+   * ids follow the same grammar and it carries none.
+   */
+  path?: string | null;
   pipe_code?: string;
   pipe_type: NodePipeType;
   description?: string;
@@ -988,6 +999,15 @@ export interface GraphSpec {
    * carry their values themselves; `stuffValueOf` reads both.
    */
   stuff_data?: Record<string, unknown>;
+  /**
+   * The method's default readings (MTHDS, "Default Readings"): each step's
+   * stage, task, focus and stakes, each input's role, each value's standing and
+   * the subject's thread, as the `mthds` package reads them off the method's
+   * `.mthds` texts. A static graph built from the texts carries them; any other
+   * spec carries them once a host reads them onto it with `withDefaultReadings`.
+   * Absent, the simple style and the run timeline present no reading.
+   */
+  readings?: DefaultReadings;
 }
 
 export function graphSpecMode(

@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_22/bundle.mthds?raw";
 
-export const LIVE_MULTI_OUTPUT_FANOUT = {
+const RUN_GRAPH_SPEC = {
   graph_id: "3a945a16-aabf-4624-a7c4-f62773d0b699",
   created_at: "2026-08-14T10:38:53.450742Z",
   pipeline_ref: { domain: "content_distribution", main_pipe: "fanout_pipeline", entrypoint: null },
@@ -1988,3 +1990,5 @@ export const LIVE_MULTI_OUTPUT_FANOUT = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_MULTI_OUTPUT_FANOUT = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

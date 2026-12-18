@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`GraphSpec.readings`, `withDefaultReadings` and `readingsJoin`**: a spec carries the method's default readings, the MTHDS standard's, as the `mthds` package reads them off the method's `.mthds` texts (`mthds/readings`), and `readingsJoin` meets them with its nodes and values. `buildStaticGraphSpecFromToml` and the standalone page's loader attach them; a host drawing a run's graph spec attaches them with `withDefaultReadings(spec, texts)`. `GraphSpecNode.path` types the invocation path a run's graph records, through which a run's node is joined to its site. See [docs/static-graph.md](docs/static-graph.md#default-readings).
+
+### Changed
+
+- **The simple style and the run timeline present the standard's readings, not their own guesses (Breaking)**: each step's stage, task, focus and stakes, each input's role, each value's standing and the subject's thread now come from `spec.readings`, a derived one naming the standard's rule id (`{ from: "guess", rule: "stage.intake" }`), and the guess tables are gone. A spec without readings, such as a run's graph a host has not given them, presents none: `StepMeaning.read` is false and its keys name the rule `NO_READING`, and `InputMeaning.role`, `InputMeaning.weight` and `ValueMeaning.standing` are `null`. `StepMeaning.asOneStep` carries a batch read as one step. Where the old guesses differed, the drawing changes with the standard: a step writing a concept that refines `Text` or reaches `Choice` is tasked writing or classification, Markdown output is no longer writing, only file inputs are read alike, a step writing the main output through a batch or a condition is drafting, a parallel's exposed branch outputs are working rather than deliverables, and a run's graph reads as the method's static graph does. See [docs/graph-styles.md](docs/graph-styles.md#where-the-readings-come-from).
+- **Timeline sites are the standard's site paths (Breaking)**: `MethodReadings.sites` is keyed by site path, every batch item written `item` (`readingSite("a.b/step_3/item_2")` is `"a.b/step_3/item"`, and a line's `*` reads the same), an outcome group several keys route to stands at the one site its first declared key names, and a run's graph spec names the site of each node by its recorded invocation path. A pipe whose sites read a key differently has no reading by pipe. See [docs/run-timeline.md](docs/run-timeline.md#reading-the-method).
+
 ## [v0.78.0] - 2026-12-18
 
 ### Added

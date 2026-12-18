@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_35/bundle.mthds?raw";
 
-export const DRY_DOOR_NOTICE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "72cd417a-d9a9-4932-8844-1e208cfda67a",
   created_at: "2026-12-09T21:15:27.218459Z",
   pipeline_ref: { domain: "door_notice", main_pipe: "write_and_print_notice", entrypoint: null },
@@ -716,3 +718,5 @@ export const DRY_DOOR_NOTICE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_DOOR_NOTICE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

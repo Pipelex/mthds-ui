@@ -309,13 +309,13 @@ function stageOf(reading: StepReading | null): string | null {
 }
 
 describe("readingSite", () => {
-  it("writes every item of a batch as `*`", () => {
-    expect(readingSite("notes.vet/step_1/item_3")).toBe("notes.vet/step_1/*");
-    expect(readingSite("a.b/step_3/item_12/step_1")).toBe("a.b/step_3/*/step_1");
+  it("writes every item of a batch as the site path's `item`", () => {
+    expect(readingSite("notes.vet/step_1/item_3")).toBe("notes.vet/step_1/item");
+    expect(readingSite("a.b/step_3/item_12/step_1")).toBe("a.b/step_3/item/step_1");
   });
 
-  it("keeps a key that already writes the items as `*`", () => {
-    expect(readingSite("a.b/step_3/*/step_1")).toBe("a.b/step_3/*/step_1");
+  it("reads a line's key that writes the items as `*` the same way", () => {
+    expect(readingSite("a.b/step_3/*/step_1")).toBe("a.b/step_3/item/step_1");
   });
 
   it("writes an outcome key in one encoding, whichever way it came", () => {
@@ -333,10 +333,10 @@ describe("methodReadingsOf", () => {
   it("reads a pipe used at two sites at each site, and gives it no reading by pipe", () => {
     const readings = methodReadingsOf(staticSpec(TWO_SITES));
     expect(stageOf(readings.sites["notes.review/step_1"].reading)).toBe(
-      "analysis (an AI step with no verdict or deliverable in its output)",
+      "analysis (stage.ai-analysis)",
     );
     expect(stageOf(readings.sites["notes.review/step_2"].reading)).toBe(
-      "drafting (it writes the main output)",
+      "drafting (stage.writes-main-output)",
     );
     expect(readings.sites["notes.review/step_1"].pipeRef).toBe("notes.summarize");
     expect(Object.hasOwn(readings.pipes, "notes.summarize")).toBe(false);
@@ -349,7 +349,7 @@ describe("methodReadingsOf", () => {
     expect(readings.subject?.name).toBe("text");
     expect(readings.subject?.role).toEqual({
       value: "subject",
-      source: { from: "guess", rule: "the method's first input" },
+      source: { from: "guess", rule: "role.first-input" },
     });
     expect(readings.inputs.map((input) => input.name)).toEqual(["text"]);
   });
@@ -357,7 +357,7 @@ describe("methodReadingsOf", () => {
   it("reads a batch, and its branch, with the batch's own hints over the step's", () => {
     const readings = methodReadingsOf(staticSpec(BATCH_HINTS));
     const batch = readings.sites["notes.vet/step_1"].reading;
-    const branch = readings.sites["notes.vet/step_1/*"].reading;
+    const branch = readings.sites["notes.vet/step_1/item"].reading;
     const direct = readings.sites["notes.vet/step_2"].reading;
     for (const reading of [batch, branch]) {
       expect(reading.stage).toEqual({ value: "review", source: { from: "hint" } });
@@ -365,20 +365,20 @@ describe("methodReadingsOf", () => {
       // The batch states no task, so the step's own fills in.
       expect(reading.task).toEqual(direct.task);
     }
-    expect(stageOf(direct)).toBe("drafting (it writes the main output)");
+    expect(stageOf(direct)).toBe("drafting (stage.writes-main-output)");
     expect(direct.stakes.value).toBeNull();
     // The batch is a group the flowchart scores; the step it runs is not.
     expect(batch.group).not.toBeNull();
     expect(direct.group).toBeNull();
   });
 
-  it("names no site for a run's graph spec, whose node ids are opaque", () => {
+  it("names no site for a run's graph spec whose nodes record no invocation path", () => {
     const spec = staticSpec(TWO_SITES);
     const asRun: GraphSpec = { ...spec, meta: { format: "mthds", mode: "live" } };
     const readings = methodReadingsOf(asRun);
     expect(readings.sites).toEqual({});
     expect(Object.hasOwn(readings.pipes, "notes.summarize")).toBe(false);
-    expect(stageOf(readings.pipes["notes.review"])).toBe("null (a group)");
+    expect(stageOf(readings.pipes["notes.review"])).toBe("null (stage.group)");
   });
 });
 
@@ -417,9 +417,9 @@ describe("static sites follow the progress contract", () => {
     expect(Object.keys(readings.sites).sort()).toEqual([
       "shelf.main",
       "shelf.main/step_1",
-      "shelf.main/step_1/*",
+      "shelf.main/step_1/item",
       "shelf.main/step_2",
-      "shelf.main/step_2/*",
+      "shelf.main/step_2/item",
       "shelf.main/step_3",
     ]);
     const sites = { ...readings, pipes: {} };
@@ -458,11 +458,12 @@ describe("static sites follow the progress contract", () => {
     expect(readingAt({ ...readings, pipes: {} }, target)).toBe(readings.sites[path]?.reading);
   });
 
-  it("puts an outcome group several keys route to at the site of every key", () => {
+  it("puts an outcome group several keys route to at one site, named by its first key as declared", () => {
+    // A JavaScript object lists the key "1" before "9"; the standard and a run
+    // name the group by the key the method declares first.
     const readings = methodReadingsOf(staticSpec(routing(`{ "9" = "a", "1" = "a", "x" = "b" }`)));
-    for (const key of ["9", "1"]) {
-      expect(readings.sites[`desk.route/outcome_${key}`]?.pipeRef).toBe("desk.a");
-    }
+    expect(readings.sites["desk.route/outcome_9"]?.pipeRef).toBe("desk.a");
+    expect(readings.sites["desk.route/outcome_1"]).toBeUndefined();
     expect(readings.sites["desk.route/outcome_x"]?.pipeRef).toBe("desk.b");
     const target = { path: "desk.route/outcome_9", pipe_ref: "desk.a", pipe_type: "PipeLLM" };
     expect(readingAt({ ...readings, pipes: {} }, target)).not.toBeNull();
@@ -544,7 +545,7 @@ describe("the simple style's lines carry the reading", () => {
     expect(stageOf(forEach.reading)).toBe("review (hint)");
     expect(forEach.reading?.stakes.value).toBe("high");
     const after = lineAt(progress.lines, "notes.vet/step_2");
-    expect(stageOf(after.reading)).toBe("drafting (it writes the main output)");
+    expect(stageOf(after.reading)).toBe("drafting (stage.writes-main-output)");
     expect(after.reading?.stakes.value).toBeNull();
   });
 
@@ -582,7 +583,7 @@ describe("the simple style's lines carry the reading", () => {
     const batch = lineAt(progress.lines, "filings.review_filings/step_3");
     expect(batch.reading?.group).not.toBeNull();
     const condense = batch.children.find((line) => line.key.endsWith("/*/step_2"));
-    const site = readings.sites["filings.review_filings/step_3/*/step_2"];
+    const site = readings.sites["filings.review_filings/step_3/item/step_2"];
     expect(site?.pipeRef).toBe("filings.condense_filing");
     expect(condense?.reading).toBe(site?.reading);
   });

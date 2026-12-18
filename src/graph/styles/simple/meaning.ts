@@ -1,19 +1,26 @@
 // ─── The simple style's meaning model ────────────────────────────────────────
 // One pure, React-free pass over a GraphSpec that says what each piece of the
-// method is, so the drawing code only maps facts to visuals. Every answer
-// carries its source: the method's own hint, or the guess and the rule that
-// made it (guessing comes first, the hint corrects it). The facts it reads are
-// the GraphSpec's meaning facts (`ConceptInfo.hints`, `.unit`,
-// `.file_formats`, `.fields`, an input slot's `hints` and `file_formats`, a
-// pipe's `action` and `hints`), the outcome words, `activity` and the pipe
-// types; the guesses are written down in docs/graph-styles.md.
+// method is, so the drawing code only maps facts to visuals.
 //
-// For each step: its stage, task, focus and stakes; its title; whether it calls
-// an AI model; whether it lies on the subject's thread; what it produces (a
-// verdict, metrics, evidence, a file). For each input of the method: its role
-// and weight. For each value: its intent, its file formats, and whether it is
-// the deliverable, a finding or working material. For each group: an interest
-// score from what it contains, and whether it opens on a fresh graph.
+// The readings are the standard's (MTHDS, "Default Readings"): each step's
+// stage, task, focus and stakes, each input's role, each value's standing and
+// the subject's thread, as the `mthds` package reads them off the method's
+// `.mthds` texts and the spec carries them (`spec.readings`), joined to its
+// nodes and values by `readingsJoin` (`@graph/defaultReadings`). Every reading
+// carries its source: `hint` where the method states it, `guess` and the
+// standard's rule id where a rule derives it. A spec carrying no readings has
+// none to present, and every step reads as unread (`read: false`).
+//
+// The rest is presentation, this model's own (docs/graph-styles.md): a step's
+// title, whether it calls an AI model, what it produces (a verdict, metrics,
+// evidence, a file), an input's weight, a value's intent and file formats, a
+// write-and-lay-out pair drawn as one step, and each group's interest score
+// and whether it opens on a fresh graph. Its facts are the GraphSpec's meaning
+// facts (`ConceptInfo.hints`, `.unit`, `.file_formats`, `.fields`, an input
+// slot's `hints` and `file_formats`, a pipe's `action` and `hints`), the
+// outcome words, `activity` and the pipe types.
+
+import { routedPath as standardRoutedPath } from "mthds/readings";
 
 import type {
   ChoiceOptionWords,
@@ -21,16 +28,21 @@ import type {
   ConceptInfo,
   GraphSpec,
   GraphSpecNode,
-  GraphSpecNodeIoItem,
   NodePipeType,
   OutcomeWords,
   PipeBlueprintUnion,
   PipeConditionBlueprint,
   StuffSpecInfo,
 } from "@graph/types";
-import { BINDING_STEP_TYPE, PIPE_BATCH_TYPE } from "@graph/types";
+import { PIPE_BATCH_TYPE } from "@graph/types";
 import type { PipeControllerType, PipeOperatorType } from "@graph/types";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
+import {
+  readingsJoin,
+  type DefaultReading,
+  type ReadingsJoin,
+  type SharedStepReadings,
+} from "@graph/defaultReadings";
 import { humanizeIdentifier, sentenceCase } from "@graph/styles/humanize";
 import {
   firstClause,
@@ -43,11 +55,6 @@ import type { ConceptLookup } from "@graph/styles/methodWords";
 
 import {
   FILE_FORMATS,
-  PIPE_FOCUSES,
-  PIPE_STAGES,
-  PIPE_STAKES,
-  PIPE_TASKS,
-  ROLE_WORDS,
   inVocabulary,
   type FileFormat,
   type PipeFocus,
@@ -59,7 +66,13 @@ import {
 
 // ─── Answers and their sources ───────────────────────────────────────────────
 
-/** Where an answer comes from: the method's hint, or a guess and the rule that made it. */
+/**
+ * Where an answer comes from: `hint` where the method states it, the
+ * standard's `stated`; `guess` and the rule that gave it otherwise, the
+ * standard's `derived` with its rule id (`stage.intake`), or a rule of this
+ * model's own presentation (a group's opening), or `NO_READING` where the
+ * spec carries no reading for it.
+ */
 export type MeaningSource = { from: "hint" } | { from: "guess"; rule: string };
 
 export interface Sourced<T> {
@@ -72,6 +85,35 @@ const guessed = <T>(value: T, rule: string): Sourced<T> => ({
   value,
   source: { from: "guess", rule },
 });
+
+/** The rule an answer names when the spec carries no reading for it: the method's readings are absent, or its sites read it differently. */
+export const NO_READING = "no-reading";
+
+/** A default reading in the model's terms: a stated one is a hint, a derived one a guess by the standard's rule. */
+function fromDefault<T>(reading: DefaultReading<T>): Sourced<T> {
+  return reading.source.from === "stated"
+    ? hinted(reading.value)
+    : guessed(reading.value, reading.source.rule);
+}
+
+/** The four step keys of a node with no reading: no stage, task or stakes, and the plain focus. */
+const UNREAD_STEP: StepKeys = {
+  stage: guessed(null, NO_READING),
+  task: guessed(null, NO_READING),
+  focus: guessed("standard", NO_READING),
+  stakes: guessed(null, NO_READING),
+};
+
+/** A step's four keys, each from the readings its sites share, `NO_READING` where they share none. */
+function stepKeysOf(shared: SharedStepReadings | null): StepKeys {
+  if (!shared) return UNREAD_STEP;
+  return {
+    stage: shared.stage ? fromDefault<PipeStage | null>(shared.stage) : UNREAD_STEP.stage,
+    task: shared.task ? fromDefault<PipeTask | null>(shared.task) : UNREAD_STEP.task,
+    focus: shared.focus ? fromDefault<PipeFocus>(shared.focus) : UNREAD_STEP.focus,
+    stakes: shared.stakes ? fromDefault<PipeStakes | null>(shared.stakes) : UNREAD_STEP.stakes,
+  };
+}
 
 /**
  * A record's own entry under a key the author wrote (an outcome, a slot, a
@@ -89,7 +131,7 @@ export function ownEntry<T>(
 
 export type InputRole = RoleWord;
 
-/** How much room an input takes on the chart, from its role. */
+/** How much room an input takes on the chart, from its role: presentation, this model's own. */
 export type InputWeight = "primary" | "secondary" | "background";
 
 const WEIGHT_OF_ROLE: Record<InputRole, InputWeight> = {
@@ -115,16 +157,24 @@ export interface VerdictMeaning {
   options: ChoiceOptionWords[];
 }
 
-export interface StepMeaning {
+/** A step's four readings, one per pipe hint key (MTHDS, "The Readings of a Step"). */
+export interface StepKeys {
+  stage: Sourced<PipeStage | null>;
+  task: Sourced<PipeTask | null>;
+  focus: Sourced<PipeFocus>;
+  stakes: Sourced<PipeStakes | null>;
+}
+
+export interface StepMeaning extends StepKeys {
   nodeId: string;
   pipeType: NodePipeType;
   /** The registry entry, when the spec carries one. */
   pipe: PipeBlueprintUnion | null;
   isGroup: boolean;
-  stage: Sourced<PipeStage | null>;
-  task: Sourced<PipeTask | null>;
-  focus: Sourced<PipeFocus>;
-  stakes: Sourced<PipeStakes | null>;
+  /** Whether the spec's readings name the step: false when it carries none, or the step stands at no site. */
+  read: boolean;
+  /** For a batch: the batch read as one step (MTHDS, "A Batch Read as One Step"); null otherwise or unread. */
+  asOneStep: StepKeys | null;
   title: { text: string; source: TitleSource };
   /** Whether the step calls an AI model, from its pipe type. */
   callsModel: boolean;
@@ -179,8 +229,10 @@ export interface InputMeaning {
   name: string;
   digest: string;
   concept: ConceptInfo | null;
-  role: Sourced<InputRole>;
-  weight: InputWeight;
+  /** Its role, as the method's readings give it; null when the spec carries none. */
+  role: Sourced<InputRole> | null;
+  /** How much room it takes, from its role; null when it has none. */
+  weight: InputWeight | null;
   intent: string | null;
   fileFormats: FileFormat[] | null;
 }
@@ -191,7 +243,8 @@ export interface ValueMeaning {
   intent: string | null;
   fileFormats: FileFormat[] | null;
   isFile: boolean;
-  standing: Sourced<ValueStanding>;
+  /** Its standing, as the method's readings give it; null when they give none. */
+  standing: Sourced<ValueStanding> | null;
   onThread: boolean;
 }
 
@@ -435,33 +488,10 @@ function fieldsWithPart(concept: ConceptInfo | null, ...parts: string[]): string
   return fieldsWithHint(concept, "part", parts);
 }
 
-function fieldsWithIntent(concept: ConceptInfo | null, ...intents: string[]): string[] {
-  return fieldsWithHint(concept, "intent", intents);
-}
-
 /** A choice field's options, in declaration order; none when it declares no choices. */
 function fieldChoices(concept: ConceptInfo | null, field: string): ChoiceOptionWords[] {
   return fieldFacts(concept, field)?.choices ?? [];
 }
-
-function isNative(concept: ConceptInfo | null, ...codes: string[]): boolean {
-  return concept?.domain_code === "native" && codes.includes(concept.code);
-}
-
-/** The natives that hold a document, or the pages read off one. */
-const DOCUMENT_NATIVES = ["Document", "PDF", "Page", "TextAndImages"];
-
-/** A concept of the method's own with fields: what an extraction fills in. */
-function isStructure(concept: ConceptInfo | null): boolean {
-  if (!concept || concept.domain_code === "native") return false;
-  const properties = concept.json_schema?.properties;
-  return (
-    typeof properties === "object" && properties !== null && Object.keys(properties).length > 0
-  );
-}
-
-/** Working-material natives: what a step reads off a file on the way to the content. */
-const WORKING_NATIVES = ["Page", "TextAndImages", "SearchResult", "Html", "JSON"];
 
 // ─── Titles ──────────────────────────────────────────────────────────────────
 
@@ -563,88 +593,6 @@ export function stepTitle(
   return { text: sentenceCase(humanizeIdentifier(node.pipe_code ?? node.id)), source: "code" };
 }
 
-// ─── Guesses ─────────────────────────────────────────────────────────────────
-
-interface StepFacts {
-  node: GraphSpecNode;
-  pipe: PipeBlueprintUnion | null;
-  output: ConceptInfo | null;
-  readsReference: boolean;
-  readsImage: boolean;
-  /** Whether it reads a document: a file, a PDF, or the pages read off one. */
-  readsDocument: boolean;
-  verdictField: string | null;
-  isMainOutput: boolean;
-  /** Whether its output reaches a deliverable: a PipeDocGen step, or the main output. */
-  feedsDelivery: boolean;
-  routesOnVerdict: string | null;
-}
-
-function guessStage(facts: StepFacts): Sourced<PipeStage | null> {
-  const type = facts.node.pipe_type;
-  if (type === BINDING_STEP_TYPE) return guessed("support", "a binding step");
-  if (type === "PipeCompose") return guessed("support", "a PipeCompose step");
-  if (type === "PipeCondition") {
-    return facts.routesOnVerdict
-      ? guessed("judgment", "a condition routing on a verdict")
-      : guessed(null, "a condition routing on no verdict");
-  }
-  if (CONTROLLER_TYPES.has(type)) return guessed(null, "a group");
-  if (facts.verdictField) return guessed("judgment", "its output holds a verdict field");
-  if (type === "PipeDocGen") return guessed("delivery", "a PipeDocGen step");
-  if (type === "PipeSpeechGen") return guessed("delivery", "a PipeSpeechGen step");
-  if (type === "PipeSearch") return guessed("research", "a PipeSearch step");
-  if (type === "PipeJudge") return guessed("judgment", "a PipeJudge step");
-  if (type === "PipeExtract" || type === "PipeTranscribe") {
-    return facts.readsReference
-      ? guessed("support", "it reads a reference input")
-      : guessed("intake", `a ${type} step`);
-  }
-  if (type === "PipeLLM" || type === "PipeImgGen" || type === "PipeStructure") {
-    const prose =
-      fieldsWithPart(facts.output, "body").length > 0 ||
-      fieldsWithIntent(facts.output, "prose").length > 0;
-    if (facts.isMainOutput) return guessed("drafting", "it writes the main output");
-    if (prose && facts.feedsDelivery) {
-      return guessed("drafting", "it writes prose on the way to a deliverable");
-    }
-    return guessed("analysis", "an AI step with no verdict or deliverable in its output");
-  }
-  return guessed("analysis", `a ${type} step`);
-}
-
-function guessTask(facts: StepFacts): Sourced<PipeTask | null> {
-  const type = facts.node.pipe_type;
-  if (type !== "PipeLLM" && type !== "PipeStructure") {
-    return guessed(null, "the pipe type says what it does");
-  }
-  const output = facts.output;
-  if (facts.verdictField) return guessed("decision", "its output holds a verdict");
-  if (isNative(output, "Choice", "YesNo"))
-    return guessed("classification", "a Choice or YesNo out");
-  if (facts.readsImage) return guessed("inspection", "it reads an image");
-  if (fieldsWithPart(output, "body").length > 0 || fieldsWithIntent(output, "prose").length > 0) {
-    return guessed("writing", "its output holds a body or prose field");
-  }
-  if (isNative(output, "Rating") || fieldsWithIntent(output, "rating").length > 0) {
-    return guessed("scoring", "its output holds a rating");
-  }
-  if (fieldsWithPart(output, "summary").length > 0) {
-    return guessed("summarization", "its output holds a summary field");
-  }
-  if (isNative(output, "Text", "Markdown")) return guessed("writing", "it writes a text");
-  if (facts.readsDocument && isStructure(output)) {
-    return guessed("extraction", "it turns a document into a structure");
-  }
-  return guessed(null, "nothing in the semantics says which");
-}
-
-function guessFocus(stage: PipeStage | null): Sourced<PipeFocus> {
-  if (stage === "support") return guessed("minor", "a support step");
-  if (stage === "judgment") return guessed("key", "a judgment step");
-  return guessed("standard", "the default");
-}
-
 // ─── Merged boxes ────────────────────────────────────────────────────────────
 
 /** How strongly a focus asks for the eye, for choosing among the words several steps state. */
@@ -673,33 +621,6 @@ export function statedEmphasis(
     .reduce((best, next) => (stronger(best, next) ? next : best));
   const stakes = all.map((step) => step.stakes).find((sourced) => sourced.value === "high");
   return { focus, stakes: stakes ?? box.stakes };
-}
-
-/**
- * The step a batch is drawn as, one card standing for the whole batch: the
- * branch's meaning, with each step key the batch's own hint states put in its
- * place, so the batch's stated words lead and the branch's fill in where it
- * states none (`speakingStep`). When the batch states the
- * stage and neither the batch nor the branch states a focus, the focus is
- * guessed again from that stage, as it is for any step, so a batch stated
- * `support` over a step guessed `key` is minor.
- */
-export function withBatchHints(branch: StepMeaning, batch: StepMeaning): StepMeaning {
-  const stated = <T>(own: Sourced<T>, fallback: Sourced<T>): Sourced<T> =>
-    own.source.from === "hint" ? own : fallback;
-  const stage = stated(batch.stage, branch.stage);
-  const focusStated = batch.focus.source.from === "hint" || branch.focus.source.from === "hint";
-  const focus =
-    !focusStated && batch.stage.source.from === "hint"
-      ? guessFocus(stage.value)
-      : stated(batch.focus, branch.focus);
-  return {
-    ...branch,
-    stage,
-    task: stated(batch.task, branch.task),
-    focus,
-    stakes: stated(batch.stakes, branch.stakes),
-  };
 }
 
 /**
@@ -750,28 +671,25 @@ export function containsIndexOf(spec: GraphSpec): ContainsIndex {
 }
 
 /**
- * The step a batch's branch is read as, with the batch's hints laid over it:
- * the branch's step, or for a batch of a batch the innermost step, each
- * enclosing batch overriding, from the inside out, only the keys its own hints
- * state. Null when the branch is a group other than a batch, which is read as
- * its own steps.
+ * The innermost step a batch's branch is read as: the branch's step, or for a
+ * batch of a batch the innermost one's. Null when the branch is a group other
+ * than a batch, which is read as its own steps.
  */
-function batchBranchStep(
+function batchLeafStep(
   meaning: MethodMeaning,
   index: ContainsIndex,
   id: string,
 ): StepMeaning | null {
-  const batch = meaning.steps[id];
   const branch = index.firstChildOf.get(id);
   const inner = branch ? meaning.steps[branch] : undefined;
-  if (!batch || !branch || !inner) return null;
-  const leaf =
-    inner.pipeType === PIPE_BATCH_TYPE
-      ? batchBranchStep(meaning, index, branch)
-      : inner.isGroup
-        ? null
-        : inner;
-  return leaf ? withBatchHints(leaf, batch) : null;
+  if (!branch || !inner) return null;
+  if (inner.pipeType === PIPE_BATCH_TYPE) return batchLeafStep(meaning, index, branch);
+  return inner.isGroup ? null : inner;
+}
+
+/** A step's meaning with a batch read as one step laid over its four keys, when the batch has that reading. */
+function readAsBatch(step: StepMeaning, batch: StepMeaning): StepMeaning {
+  return batch.asOneStep ? { ...step, ...batch.asOneStep } : step;
 }
 
 /**
@@ -779,10 +697,11 @@ function batchBranchStep(
  * one step, as the flowchart draws it folded and the run timeline draws it as
  * one line, is worded by the batch's own `action` or `activity` when the author
  * wrote one, which words the whole batch, and otherwise by the inner step's
- * words; its stage, task, focus and stakes are the batch's where the batch's
- * hints state them and the inner step's elsewhere (`withBatchHints`), and its
- * other answers the inner step's. The one step of a batch's branch speaks the
- * same way, since it stands for the batch. Any other node speaks as itself.
+ * words; its stage, task, focus and stakes are the batch read as one step, as
+ * the standard reads it (`asOneStep`: the batch's stated keys over the batched
+ * pipe's readings, inside out for a batch of a batch), and its other answers
+ * the inner step's. The one step of a batch's branch speaks the same way,
+ * since it stands for the batch. Any other node speaks as itself.
  */
 export function speakingStep(
   meaning: MethodMeaning,
@@ -794,20 +713,20 @@ export function speakingStep(
   let speaking = step;
   if (step.pipeType === PIPE_BATCH_TYPE) {
     // A folded batch is drawn as its branch's one step: that step's meaning,
-    // with the batch's own words and hints. A batch with no words of its own
-    // already carries its branch's title (`buildMethodMeaning`).
-    const inner = batchBranchStep(meaning, index, id);
-    if (inner) speaking = { ...inner, nodeId: id, title: step.title };
+    // with the batch's own words and readings. A batch with no words of its
+    // own already carries its branch's title (`buildMethodMeaning`).
+    const leaf = batchLeafStep(meaning, index, id);
+    if (leaf) speaking = readAsBatch({ ...leaf, nodeId: id, title: step.title }, step);
   }
   // The one step of a batch's branch, a folded inner batch included, stands
-  // for that batch: the batch's words and hints lead.
+  // for that batch: the batch's words and readings lead.
   const parent = index.parentOf.get(id);
   const batch = parent ? meaning.steps[parent] : undefined;
   if (batch?.pipeType !== PIPE_BATCH_TYPE) return speaking;
-  const hinted = withBatchHints(speaking, batch);
+  const read = readAsBatch(speaking, batch);
   return batch.title.source === "action" || batch.title.source === "activity"
-    ? { ...hinted, title: batch.title }
-    : hinted;
+    ? { ...read, title: batch.title }
+    : read;
 }
 
 // ─── The model ───────────────────────────────────────────────────────────────
@@ -834,143 +753,28 @@ function drawnFormats(formats: readonly string[] | null | undefined): FileFormat
 }
 
 /**
- * A pipe's own hint for one of the step keys, when it is a word of the key's
- * vocabulary; otherwise the guess. An unknown word reads as no hint, so the
- * guess stands (MTHDS, "Intent Hints": a consumer ignores a word it does not know).
+ * The weight of each input, from its role: the subject large, context and
+ * guidance at a middle weight, a reference or a setting small. One subject
+ * leads: when several inputs are subjects, the first the method lists is drawn
+ * large and the others at a context's weight, so the eye has one place to
+ * start, unless an input takes its role by being read alike with the leader
+ * (`role.read-alike`), which is drawn as the leader is. They stay on the
+ * thread either way.
  */
-function hintOr<T extends string, U extends T | null>(
-  words: readonly T[],
-  word: string | undefined,
-  guess: Sourced<U>,
-): Sourced<U> {
-  return inVocabulary(words, word) ? hinted(word as U) : guess;
-}
-
-/** The role a slot's hint gives, when it is a word of the vocabulary. */
-function hintedRole(slot: StuffSpecInfo | undefined): InputRole | null {
-  const role = slot?.hints?.role;
-  return inVocabulary(ROLE_WORDS, role) ? role : null;
-}
-
-/** A template's `{{ … }}` and `{% … %}` blocks, the only text in it that reads a value. */
-const TEMPLATE_BLOCK = /\{\{([\s\S]*?)\}\}|\{%([\s\S]*?)%\}/g;
-/** A quoted string, which reads nothing. */
-const STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g;
-/** A name at the root of a path: `tier`, `assessment` in `assessment.decision`, never `decision`. */
-const ROOT_NAME = /(?<![.\w])[A-Za-z_][A-Za-z0-9_]*/g;
-
-/**
- * The names a condition's expression reads at their root: `tier` in `tier`,
- * `{{ tier }}` or `tier == "gold"`, `assessment` in `assessment.decision`. A
- * template, and a run's expression wrapped in `{{ … }}`, reads only inside its
- * blocks; a quoted string reads nothing. Keywords and filters come out too,
- * which is harmless: a caller keeps only the condition's own inputs.
- */
-function namesRoutedOn(
-  pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
-): Set<string> {
-  const text = pipe.expression;
-  const isTemplate = pipe.expression_field === "expression_template" || /\{\{|\{%/.test(text);
-  const read = isTemplate
-    ? [...text.matchAll(TEMPLATE_BLOCK)].map((block) => block[1] ?? block[2] ?? "").join(" ")
-    : text;
-  return new Set(read.replace(STRING_LITERAL, " ").match(ROOT_NAME) ?? []);
-}
-
-/**
- * The digest each value is read under, keyed by the digest a step reads: a
- * batch's item is read as the list it is taken from, through the `batch_item`
- * edge that links them, so a step run item by item over a list reads the list.
- * A batch over a batch's item resolves to the outer list.
- */
-function readAsOf(spec: GraphSpec): (digest: string) => string {
-  const listOfItem = new Map<string, string>();
-  for (const edge of spec.edges) {
-    if (edge.kind === "batch_item" && edge.source_stuff_digest && edge.target_stuff_digest) {
-      listOfItem.set(edge.target_stuff_digest, edge.source_stuff_digest);
-    }
-  }
-  return (digest) => {
-    const seen = new Set([digest]);
-    let current = digest;
-    for (;;) {
-      const list = listOfItem.get(current);
-      if (list === undefined || seen.has(list)) return current;
-      seen.add(list);
-      current = list;
-    }
-  };
-}
-
-/**
- * The steps that read each digest, as one signature per digest: every step
- * that names it among its inputs, or names an item taken from it by a batch,
- * and every condition whose expression routes on it. A group that only passes
- * a value on reads nothing; a condition reads only what it routes on.
- */
-function readerSignatures(ctx: Ctx): Map<string, string> {
-  const readAs = readAsOf(ctx.spec);
-  const readers = new Map<string, Set<string>>();
-  const addReader = (digest: string | undefined, nodeId: string): void => {
-    if (digest === undefined) return;
-    const read = readAs(digest);
-    readers.set(read, (readers.get(read) ?? new Set()).add(nodeId));
-  };
-  for (const node of ctx.spec.nodes) {
-    if (node.pipe_type === "PipeCondition") {
-      const pipe = blueprintOf(ctx.spec, node);
-      if (pipe?.type !== "PipeCondition") continue;
-      const routedOn = namesRoutedOn(pipe);
-      for (const item of node.io.inputs) {
-        if (routedOn.has(item.name)) addReader(item.digest, node.id);
-      }
-      continue;
-    }
-    if (node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) continue;
-    for (const item of node.io.inputs) addReader(item.digest, node.id);
-  }
-  return new Map([...readers].map(([digest, ids]) => [digest, [...ids].sort().join("\u0000")]));
-}
-
-/**
- * Inputs of one concept, one multiplicity and the same readers, none stating
- * a role, are twins: nothing the method says tells them apart, so each takes
- * the role and the weight of the first twin the method lists. Two `Image[]`
- * inputs read by the same steps are drawn alike rather than one as the
- * subject and the other as a dashed reference, as the guess by position
- * would. The readers are those of `readerSignatures`: a step run item by item
- * over one of them, or a condition routing on one, tells them apart. An input
- * that states a role is no twin.
- */
-function weighTwinsAlike(
-  ctx: Ctx,
-  inputs: InputMeaning[],
-  rootInputs: readonly GraphSpecNodeIoItem[],
-  rootPipe: PipeBlueprintUnion | null,
-): void {
-  const signatures = readerSignatures(ctx);
-  const readersOf = (digest: string | undefined): string =>
-    digest === undefined ? "" : (signatures.get(digest) ?? "");
-  const twins = new Map<string, InputMeaning[]>();
-  for (const [index, item] of rootInputs.entries()) {
-    const input = inputs[index];
-    const slot: StuffSpecInfo | undefined = ownEntry(rootPipe?.inputs, item.name);
-    const readers = readersOf(item.digest);
-    if (!slot || readers === "" || input.role.source.from === "hint") continue;
-    const key = [
-      `${slot.concept.domain_code}.${slot.concept.code}`,
-      String(slot.multiplicity ?? ""),
-      readers,
-    ].join("\u0001");
-    twins.set(key, [...(twins.get(key) ?? []), input]);
-  }
-  for (const group of twins.values()) {
-    if (group.length < 2) continue;
-    const [leader, ...others] = group;
-    for (const input of others) {
-      input.role = guessed(leader.role.value, `read alike with ${leader.name}`);
-      input.weight = leader.weight;
-    }
+function weighInputs(inputs: InputMeaning[], join: ReadingsJoin | null): void {
+  const leader = inputs.find((input) => input.role?.value === "subject");
+  const readAlikeWith = new Map(
+    (join?.readings.inputs ?? []).flatMap((input) =>
+      input.role.source.from === "derived" && input.role.source.rule === "role.read-alike"
+        ? [[input.name, input.role.source.input] as const]
+        : [],
+    ),
+  );
+  for (const input of inputs) {
+    if (!input.role) continue;
+    input.weight = WEIGHT_OF_ROLE[input.role.value];
+    if (input.role.value !== "subject" || !leader || input === leader) continue;
+    if (readAlikeWith.get(input.name) !== leader.name) input.weight = "secondary";
   }
 }
 
@@ -990,88 +794,30 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   }
   const root = spec.nodes.find((node) => !ctx.parent.has(node.id)) ?? null;
   const rootPipe = root ? blueprintOf(spec, root) : null;
+  const join = readingsJoin(spec);
 
-  // ── The method's inputs and their roles ──
+  // ── The method's inputs: their roles are the readings', their weights ours ──
   const inputs: InputMeaning[] = [];
   const rootInputs = root?.io.inputs ?? [];
-  const fileInputNames = rootInputs
-    .filter(
-      (item) =>
-        isFileValuedOutput(ownEntry(rootPipe?.inputs, item.name) ?? null, ctx.lookup) === true,
-    )
-    .map((item) => item.name);
-  for (const [index, item] of rootInputs.entries()) {
+  const roleOfInput = new Map((join?.readings.inputs ?? []).map((input) => [input.name, input]));
+  for (const item of rootInputs) {
     const slot: StuffSpecInfo | undefined = ownEntry(rootPipe?.inputs, item.name);
     const concept = fullConcept(ctx, slot?.concept);
-    const slotRole = hintedRole(slot);
-    const role: Sourced<InputRole> = slotRole
-      ? hinted(slotRole)
-      : fileInputNames.length > 0
-        ? item.name === fileInputNames[0]
-          ? guessed("subject", "the method's first file input")
-          : guessed(
-              fileInputNames.includes(item.name) ? "reference" : "context",
-              "not the first file input",
-            )
-        : index === 0
-          ? guessed("subject", "the method's first input")
-          : guessed("context", "not the first input");
+    const read = roleOfInput.get(item.name);
     inputs.push({
       name: item.name,
       digest: item.digest ?? `input:${item.name}`,
       concept,
-      role,
-      weight: WEIGHT_OF_ROLE[role.value],
+      role: read ? fromDefault<InputRole>(read.role) : null,
+      weight: null,
       intent: slot?.hints?.intent ?? conceptIntent(ctx, concept),
       // The slot's effective list, else its concept's as the registry resolves it.
       fileFormats: drawnFormats(slot?.file_formats ?? concept?.file_formats),
     });
   }
-  // One subject leads: when several inputs are subjects, the first the method
-  // lists is drawn as the subject and the others at a context's weight, so
-  // the eye has one place to start. They stay on the thread.
-  const leadSubject = inputs.find((input) => input.role.value === "subject");
-  for (const input of inputs) {
-    if (input.role.value === "subject" && input !== leadSubject) input.weight = "secondary";
-  }
-  weighTwinsAlike(ctx, inputs, rootInputs, rootPipe);
-  const roleOfDigest = new Map(inputs.map((input) => [input.digest, input.role.value]));
-
-  // ── The subject's thread: every value derived from a subject input ──
-  const thread = new Set(
-    inputs.filter((input) => input.role.value === "subject").map((input) => input.digest),
-  );
-  for (let changed = true; changed; ) {
-    changed = false;
-    for (const node of spec.nodes) {
-      // Only a step that does the work derives its outputs from its inputs: a
-      // controller's inputs and outputs summarise its steps', so reading the
-      // subject says nothing of what each of its results was made from. Its
-      // results reach the thread through the step that produced them, or the
-      // combine and batch edges below.
-      if (node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) continue;
-      if (!node.io.inputs.some((item) => item.digest && thread.has(item.digest))) continue;
-      for (const item of node.io.outputs) {
-        if (item.digest && !thread.has(item.digest)) {
-          thread.add(item.digest);
-          changed = true;
-        }
-      }
-    }
-    for (const edge of spec.edges) {
-      const from = edge.source_stuff_digest;
-      const to = edge.target_stuff_digest;
-      if (from && to && thread.has(from) && !thread.has(to)) {
-        thread.add(to);
-        changed = true;
-      }
-    }
-  }
+  weighInputs(inputs, join);
 
   // ── The values ──
-  const mainOutputDigests = new Set(
-    (root?.io.outputs ?? []).flatMap((item) => (item.digest ? [item.digest] : [])),
-  );
   const values: Record<string, ValueMeaning> = {};
   const outputSpecOf = new Map<string, StuffSpecInfo | null>();
   // The file a layout step prints is in its format.
@@ -1108,31 +854,25 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     const format = layoutFormat(sole);
     if (format) printedFormat.set(digest, format);
   }
+  const readingOf = (digest: string) => join?.valueOf(digest) ?? null;
   for (const input of inputs) {
+    const read = readingOf(input.digest);
     values[input.digest] = {
       digest: input.digest,
       concept: input.concept,
       intent: input.intent,
       fileFormats: input.fileFormats,
-      isFile: fileInputNames.includes(input.name),
-      standing: guessed("working", "a method input"),
-      onThread: thread.has(input.digest),
+      isFile:
+        isFileValuedOutput(ownEntry(rootPipe?.inputs, input.name) ?? null, ctx.lookup) === true,
+      standing: read ? fromDefault<ValueStanding>(read.standing) : null,
+      onThread: read?.onThread ?? false,
     };
   }
   for (const [digest, outputSpec] of outputSpecOf) {
     if (values[digest]) continue;
     const concept = fullConcept(ctx, outputSpec?.concept);
-    const isFile = isFileValuedOutput(outputSpec, ctx.lookup) === true;
     const printed = printedFormat.get(digest);
-    const standing: Sourced<ValueStanding> = mainOutputDigests.has(digest)
-      ? guessed("deliverable", "the method's main output")
-      : isNative(concept, ...WORKING_NATIVES)
-        ? guessed("working", "a working-material native")
-        : fieldsWithPart(concept, "verdict", "metric", "evidence", "summary").length > 0
-          ? guessed("finding", "it holds a verdict, metric, evidence or summary field")
-          : isFile
-            ? guessed("deliverable", "a file the method produces")
-            : guessed("working", "the default");
+    const read = readingOf(digest);
     values[digest] = {
       digest,
       concept,
@@ -1142,40 +882,22 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
       fileFormats: printed
         ? [printed]
         : drawnFormats(outputSpec?.file_formats ?? concept?.file_formats),
-      isFile,
-      standing,
-      onThread: thread.has(digest),
+      isFile: isFileValuedOutput(outputSpec, ctx.lookup) === true,
+      standing: read ? fromDefault<ValueStanding>(read.standing) : null,
+      onThread: read?.onThread ?? false,
     };
   }
-
-  // ── The values that reach a deliverable, walked back from the delivery steps ──
-  const toDelivery = new Set(mainOutputDigests);
+  // ── The subject's thread: every value the readings put on it, by digest ──
+  // A digest no step makes, such as a batch's item, counts too.
+  const thread = new Set<string>();
+  const digests = new Set<string>();
   for (const node of spec.nodes) {
-    if (node.pipe_type !== "PipeDocGen") continue;
-    for (const item of node.io.inputs) if (item.digest) toDelivery.add(item.digest);
-  }
-  // Back along the remapping edges (a batch's items, a parallel's combined
-  // result) and back through every step that does the work: what it read went
-  // into what it made.
-  for (let changed = true; changed; ) {
-    changed = false;
-    const reach = (digest: string | undefined) => {
-      if (digest && !toDelivery.has(digest)) {
-        toDelivery.add(digest);
-        changed = true;
-      }
-    };
-    for (const edge of spec.edges) {
-      const from = edge.source_stuff_digest;
-      const to = edge.target_stuff_digest;
-      if (from && to && toDelivery.has(to)) reach(from);
-    }
-    for (const node of spec.nodes) {
-      if (node.pipe_type && CONTROLLER_TYPES.has(node.pipe_type)) continue;
-      if (!node.io.outputs.some((item) => item.digest && toDelivery.has(item.digest))) continue;
-      for (const item of node.io.inputs) reach(item.digest);
+    for (const item of [...node.io.inputs, ...node.io.outputs]) {
+      if (item.digest) digests.add(item.digest);
     }
   }
+  for (const digest of digests) if (readingOf(digest)?.onThread) thread.add(digest);
+  for (const input of inputs) if (values[input.digest]?.onThread) thread.add(input.digest);
 
   // ── The steps ──
   const steps: Record<string, StepMeaning> = {};
@@ -1184,60 +906,21 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
     const pipe = blueprintOf(spec, node);
     const output = fullConcept(ctx, pipe?.output?.concept);
     const verdictField = fieldsWithPart(output, "verdict")[0] ?? null;
-    const readsReference = node.io.inputs.some((item) => {
-      const role = item.digest ? roleOfDigest.get(item.digest) : undefined;
-      return role === "reference" || role === "setting";
-    });
-    const readsImage = Object.values(pipe?.inputs ?? {}).some((slot) =>
-      refinementChain(ctx, fullConcept(ctx, slot.concept)).some((link) => isNative(link, "Image")),
-    );
-    const readsDocument = Object.values(pipe?.inputs ?? {}).some((slot) =>
-      refinementChain(ctx, fullConcept(ctx, slot.concept)).some((link) =>
-        isNative(link, ...DOCUMENT_NATIVES),
-      ),
-    );
     const routed = pipe?.type === "PipeCondition" ? routedVerdict(ctx, pipe) : null;
     const routesOnVerdict = routed?.field ?? null;
-    const facts: StepFacts = {
-      node,
-      pipe,
-      output,
-      readsReference,
-      readsImage,
-      readsDocument,
-      verdictField,
-      isMainOutput: node.io.outputs.some(
-        (item) => item.digest !== undefined && mainOutputDigests.has(item.digest),
-      ),
-      feedsDelivery: node.io.outputs.some(
-        (item) => item.digest !== undefined && toDelivery.has(item.digest),
-      ),
-      routesOnVerdict,
-    };
-    // A step's stage, task, focus and stakes are guessed, and the pipe's own
-    // hints correct the guesses (MTHDS 11.2.0); the focus is guessed from the
-    // stage the step ends up with.
-    const hints = pipe?.hints;
-    const stage = hintOr(PIPE_STAGES, hints?.stage, guessStage(facts));
-    const task = hintOr(PIPE_TASKS, hints?.task, guessTask(facts));
-    const focus = hintOr(PIPE_FOCUSES, hints?.focus, guessFocus(stage.value));
-    const stakes = hintOr(
-      PIPE_STAKES,
-      hints?.stakes,
-      guessed<PipeStakes | null>(null, "nothing reliable: the author has to say it"),
-    );
+    const shared = join?.stepOf(node.id) ?? null;
+    const asOne = join?.asOneStepOf(node.id) ?? null;
     steps[node.id] = {
       nodeId: node.id,
       pipeType: node.pipe_type,
       pipe,
       isGroup: CONTROLLER_TYPES.has(node.pipe_type),
-      stage,
-      task,
-      focus,
-      stakes,
+      read: shared !== null,
+      ...stepKeysOf(shared),
+      asOneStep: asOne ? stepKeysOf(asOne) : null,
       title: stepTitle(node, pipe),
       callsModel: MODEL_TYPES.has(node.pipe_type),
-      onThread: node.io.inputs.some((item) => item.digest !== undefined && thread.has(item.digest)),
+      onThread: join?.onThreadOf(node.id) ?? false,
       verdict: verdictField
         ? { field: verdictField, options: fieldChoices(output, verdictField) }
         : null,
@@ -1288,6 +971,9 @@ export function buildMethodMeaning(spec: GraphSpec): MethodMeaning {
   }
 
   // ── A layout step that only lays out what one step wrote is drawn as part of it ──
+  const mainOutputDigests = new Set(
+    (root?.io.outputs ?? []).flatMap((item) => (item.digest ? [item.digest] : [])),
+  );
   pairWritingWithLayout(ctx, steps, mainOutputDigests);
 
   // ── A batch with no words of its own is titled by the step it runs for each item ──
@@ -1416,53 +1102,33 @@ interface RoutedVerdict {
   options: ChoiceOptionWords[];
 }
 
-const IDENTIFIER = "[A-Za-z_][A-Za-z0-9_]*";
-/** A bare path, as an `expression` is written: `assessment.decision`. */
-const BARE_PATH = new RegExp(`^\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*$`);
-/**
- * The same path as a template, `{{ assessment.decision }}`, with the text
- * around it captured: the whitespace before (1), the whitespace-control
- * markers (2, 5) and the whitespace after (6).
- */
-const TEMPLATED_PATH = new RegExp(
-  `^(\\s*)\\{\\{(-?)\\s*(${IDENTIFIER})\\.(${IDENTIFIER})\\s*(-?)\\}\\}(\\s*)$`,
-);
+/** A run's `expression`, which the runner wrapped in `{{ … }}`: the path inside, whitespace and markers aside. */
+const RUN_WRAPPED_EXPRESSION = /^\s*\{\{-?\s*([\s\S]*?)\s*-?\}\}\s*$/;
 
 /**
  * The input and field a condition's expression reads, when it reads nothing
- * else (`assessment.decision`), or null. The path is read bare, as the static
- * builder holds an `expression`, or wrapped in `{{ … }}`, as a run holds it and
- * as an `expression_template` may write it; a bare path in an
- * `expression_template` is literal text, which reads no field.
- *
- * An `expression_template` is rendered as written, and its outcome looked up
- * verbatim, so whitespace around its `{{ … }}` is part of the verdict
- * (`" approve"`) and the template routes on no option: it is read only where
- * Jinja drops that whitespace, a `{{-` before and a `-}}` after, or the single
- * trailing newline Jinja drops by default. An `expression` is wrapped in
- * `{{ … }}` by the runner, which reads its path alone, so it is trimmed.
- *
+ * else (`assessment.decision`), or null: the standard's rule (`routedPath` of
+ * `mthds/readings`, MTHDS "Terms the Rules Use"), read off the shapes a graph
+ * holds a condition in. An `expression_template` is read as written. An
+ * `expression` is read as the path it holds; a run's graph holds it wrapped
+ * in `{{ … }}` by the runner, which reads the path alone, so it is unwrapped.
  * A condition with no `expression_field` is either the static builder's, which
  * holds a bare path, or a run's stored by an older pipelex, which holds the
- * template it rendered: a text wrapped in `{{ … }}` with no field is read by
- * the template's whitespace rules, and a bare path with no field as a path.
+ * template it rendered: a text with `{{` in it is read as a template, any
+ * other as a path.
  */
 export function routedPath(
   pipe: Pick<PipeConditionBlueprint, "expression" | "expression_field">,
 ): { inputName: string; field: string } | null {
-  const isTemplate = pipe.expression_field === "expression_template";
-  const templated = TEMPLATED_PATH.exec(pipe.expression);
-  if (templated) {
-    const [, before, stripBefore, inputName, field, stripAfter, after] = templated;
-    if (pipe.expression_field !== "expression") {
-      if (before !== "" && stripBefore !== "-") return null;
-      if (stripAfter !== "-" && !/^(?:\r?\n|\r)?$/.test(after)) return null;
-    }
-    return { inputName, field };
+  const text = pipe.expression;
+  if (pipe.expression_field === "expression") {
+    const wrapped = RUN_WRAPPED_EXPRESSION.exec(text);
+    return standardRoutedPath(wrapped ? wrapped[1] : text, "expression");
   }
-  if (isTemplate) return null;
-  const bare = BARE_PATH.exec(pipe.expression);
-  return bare ? { inputName: bare[1], field: bare[2] } : null;
+  if (pipe.expression_field === "expression_template" || text.includes("{{")) {
+    return standardRoutedPath(text, "expression_template");
+  }
+  return standardRoutedPath(text, "expression");
 }
 
 /** The verdict field a condition's expression routes on (`assessment.decision`), or null. */

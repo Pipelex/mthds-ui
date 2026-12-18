@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_06/bundle.mthds?raw";
 
-export const DRY_THREE_WAY_PARALLEL = {
+const RUN_GRAPH_SPEC = {
   graph_id: "ec2619cb-11f5-4fac-b1f4-9b2708288a29",
   created_at: "2026-12-09T21:13:00.764171Z",
   pipeline_ref: { domain: "report_generation", main_pipe: "multi_format_report", entrypoint: null },
@@ -1632,3 +1634,5 @@ export const DRY_THREE_WAY_PARALLEL = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_THREE_WAY_PARALLEL = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

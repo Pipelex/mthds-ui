@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_19/bundle.mthds?raw";
 
-export const DRY_CONTENT_MODERATION = {
+const RUN_GRAPH_SPEC = {
   graph_id: "2d902ae9-2de9-4966-965d-4213c22e685e",
   created_at: "2026-12-09T21:14:08.685451Z",
   pipeline_ref: {
@@ -1502,3 +1504,5 @@ export const DRY_CONTENT_MODERATION = {
     WVupH: { text: "REJECTED: KIoTJtTRLxEfHRanbREd" },
   },
 } as unknown as GraphSpec;
+
+export const DRY_CONTENT_MODERATION = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

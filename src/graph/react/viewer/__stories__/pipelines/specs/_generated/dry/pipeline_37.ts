@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_37/bundle.mthds?raw";
 
-export const DRY_CANDIDATE_SHORTLIST = {
+const RUN_GRAPH_SPEC = {
   graph_id: "29322b3b-a99a-4fa7-8fe0-db168d02a86f",
   created_at: "2026-12-10T04:56:57.837984Z",
   pipeline_ref: {
@@ -3288,3 +3290,5 @@ export const DRY_CANDIDATE_SHORTLIST = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_CANDIDATE_SHORTLIST = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

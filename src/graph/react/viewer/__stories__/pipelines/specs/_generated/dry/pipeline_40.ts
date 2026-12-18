@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_40/bundle.mthds?raw";
 
-export const DRY_BUG_REPORT_TRIAGE = {
+const RUN_GRAPH_SPEC = {
   graph_id: "903a757c-460a-4cef-b8a1-48753a4e3023",
   created_at: "2026-12-10T04:57:14.475233Z",
   pipeline_ref: { domain: "bug_report_triage", main_pipe: "triage_bug_report", entrypoint: null },
@@ -4300,3 +4302,5 @@ export const DRY_BUG_REPORT_TRIAGE = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_BUG_REPORT_TRIAGE = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_12/bundle.mthds?raw";
 
-export const DRY_BATCH_WITH_INNER_SEQ = {
+const RUN_GRAPH_SPEC = {
   graph_id: "0e001319-444b-44de-8b5a-96969ef93587",
   created_at: "2026-12-09T21:13:32.607165Z",
   pipeline_ref: { domain: "data_enrichment", main_pipe: "batch_enrich", entrypoint: null },
@@ -2133,3 +2135,5 @@ export const DRY_BATCH_WITH_INNER_SEQ = {
     },
   },
 } as unknown as GraphSpec;
+
+export const DRY_BATCH_WITH_INNER_SEQ = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

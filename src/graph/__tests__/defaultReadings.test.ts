@@ -1,0 +1,259 @@
+import { describe, expect, it } from "vitest";
+import type { GraphSpec, PipeSequenceBlueprint } from "@graph/types";
+import {
+  contractStepNumbers,
+  readingsJoin,
+  sharedReading,
+  siteOfRunPath,
+  specMainPipe,
+  withDefaultReadings,
+  type DefaultReading,
+} from "@graph/defaultReadings";
+import {
+  buildStaticGraphSpec,
+  buildStaticGraphSpecFromToml,
+} from "@static-graph/buildStaticGraphSpec";
+import { parseMthdsBundle } from "@static-graph/parseMthdsBundle";
+import { mergeBundles } from "@static-graph/mergeBundles";
+import { DRY_SIMPLE_BATCH } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/dry/pipeline_08";
+
+// How a spec carries the method's default readings (MTHDS, "Default Readings")
+// and how they meet its nodes and values: the readings themselves are the
+// `mthds` package's, tested there; this tests the join.
+
+/** A sequence that summarizes a text, then batches a check over a list, then routes. */
+const METHOD = `
+domain      = "notes"
+description = "Review notes"
+main_pipe   = "review"
+
+[concept]
+Note = "A note"
+
+[pipe.review]
+type        = "PipeSequence"
+description = "Review the notes"
+inputs      = { text = "Text", notes = "Note[]", level = "Text" }
+output      = "Text"
+steps = [
+  { pipe = "summarize", result = "summary" },
+  { pipe = "check_note", batch_over = "notes", batch_as = "note", result = "checks" },
+  { pipe = "route", result = "answer" },
+]
+
+[pipe.summarize]
+type        = "PipeLLM"
+description = "Summarize the text"
+hints       = { stakes = "high" }
+inputs      = { text = "Text" }
+output      = "Text"
+prompt      = "@text"
+
+[pipe.check_note]
+type        = "PipeLLM"
+description = "Check one note"
+inputs      = { note = "Note" }
+output      = "Text"
+prompt      = "@note"
+
+[pipe.route]
+type            = "PipeCondition"
+description     = "Route on the level"
+inputs          = { level = "Text", summary = "Text" }
+output          = "Text"
+expression      = "level"
+outcomes        = { "high risk" = "escalate", "9" = "answer", "1" = "answer" }
+default_outcome = "fail"
+
+[pipe.escalate]
+type        = "PipeLLM"
+description = "Escalate"
+inputs      = { summary = "Text" }
+output      = "Text"
+prompt      = "@summary"
+
+[pipe.answer]
+type        = "PipeLLM"
+description = "Answer"
+inputs      = { summary = "Text" }
+output      = "Text"
+prompt      = "@summary"
+`;
+
+function staticSpec(toml: string): GraphSpec {
+  return buildStaticGraphSpecFromToml(toml).spec;
+}
+
+function nodeId(spec: GraphSpec, pipeCode: string): string {
+  const node = spec.nodes.find((candidate) => candidate.pipe_code === pipeCode);
+  if (!node) throw new Error(`no node for ${pipeCode}`);
+  return node.id;
+}
+
+describe("withDefaultReadings", () => {
+  it("reads the method's readings onto the spec, from the pipe it runs", () => {
+    const built = buildStaticGraphSpec(mergeBundles([parseMthdsBundle(METHOD).bundle])).spec;
+    expect(built.readings).toBeUndefined();
+    const spec = withDefaultReadings(built, [METHOD]);
+    expect(spec.readings?.mainPipe).toBe("notes.review");
+    expect(Object.keys(spec.readings?.sites ?? {})).toContain("notes.review/step_2/item");
+    // The spec is otherwise the one given.
+    expect(spec.nodes).toBe(built.nodes);
+  });
+
+  it("is what the static builder does from texts", () => {
+    expect(staticSpec(METHOD).readings).toEqual(
+      withDefaultReadings(staticSpec(METHOD), [METHOD]).readings,
+    );
+  });
+
+  it("reads from another pipe when told to", () => {
+    const spec = withDefaultReadings(staticSpec(METHOD), [METHOD], "notes.summarize");
+    expect(spec.readings?.mainPipe).toBe("notes.summarize");
+  });
+});
+
+describe("specMainPipe", () => {
+  it("names the root node's pipe", () => {
+    expect(specMainPipe(staticSpec(METHOD))).toBe("notes.review");
+  });
+
+  it("falls back to the pipeline_ref, qualified by its domain", () => {
+    const spec: GraphSpec = {
+      nodes: [],
+      edges: [],
+      pipeline_ref: { domain: "notes", main_pipe: "review" },
+    };
+    expect(specMainPipe(spec)).toBe("notes.review");
+    expect(specMainPipe({ nodes: [], edges: [] })).toBeUndefined();
+  });
+});
+
+describe("contractStepNumbers", () => {
+  it("numbers every step its author wrote and skips the binding a dotted batch_over makes", () => {
+    const sequence = {
+      sequential_sub_pipes: [
+        { pipe_code: "a" },
+        { kind: "binding", from_path: "x.y", result: "y", is_dotted_batch_over: true },
+        { pipe_code: "b" },
+        { kind: "binding", from_path: "z.w", result: "w" },
+      ],
+    } as unknown as PipeSequenceBlueprint;
+    expect(contractStepNumbers(sequence)).toEqual([1, null, 2, 3]);
+  });
+});
+
+describe("siteOfRunPath", () => {
+  it("writes every item as `item` and re-encodes an outcome key as a site path does", () => {
+    expect(siteOfRunPath("a.b/step_2/item_7/step_1")).toBe("a.b/step_2/item/step_1");
+    expect(siteOfRunPath("a.b/outcome_high risk")).toBe("a.b/outcome_high%20risk");
+    expect(siteOfRunPath("a.b/outcome_high%20risk")).toBe("a.b/outcome_high%20risk");
+    expect(siteOfRunPath("a.b/outcome_100%")).toBe("a.b/outcome_100%25");
+  });
+});
+
+describe("sharedReading", () => {
+  const derived = (value: string, rule: string): DefaultReading<string> =>
+    ({ value, source: { from: "derived", rule } }) as DefaultReading<string>;
+
+  it("gives the reading every one gives, value and source alike", () => {
+    const one = derived("analysis", "stage.ai-analysis");
+    expect(sharedReading([one, derived("analysis", "stage.ai-analysis")])).toBe(one);
+  });
+
+  it("gives none where they differ in value or source, or where there are none", () => {
+    expect(
+      sharedReading([derived("analysis", "stage.ai-analysis"), derived("drafting", "x")]),
+    ).toBeNull();
+    expect(
+      sharedReading([
+        derived("review", "stage.other"),
+        { value: "review", source: { from: "stated", pipe: "a.b" } },
+      ]),
+    ).toBeNull();
+    expect(sharedReading([])).toBeNull();
+  });
+});
+
+describe("readingsJoin on a static graph", () => {
+  const spec = staticSpec(METHOD);
+  const join = readingsJoin(spec);
+  if (!join) throw new Error("the static spec carries no readings");
+
+  it("gives nothing for a spec that carries no readings", () => {
+    expect(readingsJoin({ ...spec, readings: undefined })).toBeNull();
+  });
+
+  it("stands each node at its site, a batch's branch at `item`", () => {
+    expect(join.sitesOf(nodeId(spec, "review"))).toEqual(["notes.review"]);
+    expect(join.sitesOf(nodeId(spec, "summarize"))).toEqual(["notes.review/step_1"]);
+    expect(join.sitesOf(nodeId(spec, "check_note"))).toEqual(["notes.review/step_2/item"]);
+    expect(join.sitesOf("no such node")).toEqual([]);
+  });
+
+  it("stands an outcome group at the site its first declared key names, encoded", () => {
+    expect(join.sitesOf(nodeId(spec, "escalate"))).toEqual([
+      "notes.review/step_3/outcome_high%20risk",
+    ]);
+    // JavaScript lists "1" before "9"; the method declares "9" first.
+    expect(join.sitesOf(nodeId(spec, "answer"))).toEqual(["notes.review/step_3/outcome_9"]);
+  });
+
+  it("reads a step's keys, stated and derived", () => {
+    const step = join.stepOf(nodeId(spec, "summarize"));
+    expect(step?.stakes).toEqual({
+      value: "high",
+      source: { from: "stated", pipe: "notes.summarize" },
+    });
+    expect(step?.stage?.source).toMatchObject({ from: "derived" });
+    expect(join.stepOf("no such node")).toBeNull();
+    expect(join.onThreadOf("no such node")).toBeNull();
+  });
+
+  it("finds each value's address, a method input and a batch item included", () => {
+    const review = spec.nodes.find((node) => node.pipe_code === "review");
+    const text = review?.io.inputs.find((input) => input.name === "text")?.digest ?? "";
+    expect(join.valueOf(text)?.address).toBe("input:text");
+    const check = spec.nodes.find((node) => node.pipe_code === "check_note");
+    const item = check?.io.inputs.find((input) => input.name === "note")?.digest ?? "";
+    expect(join.valueOf(item)?.address).toBe("notes.review/step_2:item:note");
+    expect(join.valueOf("no such digest")).toBeNull();
+  });
+});
+
+describe("readingsJoin on a run's graph", () => {
+  it("joins every node that records its invocation path to that site", () => {
+    // The fixture carries the readings a host attaches (`withDefaultReadings`).
+    expect(DRY_SIMPLE_BATCH.readings).toBeDefined();
+    const join = readingsJoin(DRY_SIMPLE_BATCH);
+    if (!join) throw new Error("the run spec carries no readings");
+    for (const node of DRY_SIMPLE_BATCH.nodes) {
+      if (typeof node.path !== "string") continue;
+      expect(join.sitesOf(node.id)).toEqual([siteOfRunPath(node.path)]);
+    }
+  });
+
+  it("joins a node recorded without a path through every site its pipe runs at", () => {
+    const pathless: GraphSpec = {
+      ...DRY_SIMPLE_BATCH,
+      nodes: DRY_SIMPLE_BATCH.nodes.map(({ path: _path, ...node }) => node),
+    };
+    const join = readingsJoin(pathless);
+    if (!join) throw new Error("the run spec carries no readings");
+    const root = pathless.nodes[0];
+    expect(join.sitesOf(root.id)).toEqual([join.readings.mainPipe]);
+    // Every node with a pipe the readings know stands somewhere, a batch the
+    // run names after a pipe of its own included.
+    for (const node of pathless.nodes) expect(join.sitesOf(node.id).length).toBeGreaterThan(0);
+  });
+
+  it("finds every value the run's nodes read and write", () => {
+    const join = readingsJoin(DRY_SIMPLE_BATCH);
+    if (!join) throw new Error("the run spec carries no readings");
+    for (const node of DRY_SIMPLE_BATCH.nodes) {
+      for (const item of [...node.io.inputs, ...node.io.outputs]) {
+        if (item.digest) expect(join.valueOf(item.digest), item.name).not.toBeNull();
+      }
+    }
+  });
+});

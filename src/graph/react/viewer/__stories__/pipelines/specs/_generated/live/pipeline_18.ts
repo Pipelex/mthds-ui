@@ -3,8 +3,10 @@
  * DO NOT EDIT — regenerate with `make fixtures-live`.
  */
 import type { GraphSpec } from "@graph/types";
+import { withDefaultReadings } from "@graph/defaultReadings";
+import bundle from "../../../../../../../../../data/pipelines/pipeline_18/bundle.mthds?raw";
 
-export const LIVE_CODE_REVIEW = {
+const RUN_GRAPH_SPEC = {
   graph_id: "28e58795-21c6-4f6f-8f72-1ba82e09af40",
   created_at: "2026-08-14T10:35:57.290296Z",
   pipeline_ref: { domain: "code_review", main_pipe: "review_pipeline", entrypoint: null },
@@ -1801,3 +1803,5 @@ export const LIVE_CODE_REVIEW = {
     },
   },
 } as unknown as GraphSpec;
+
+export const LIVE_CODE_REVIEW = withDefaultReadings(RUN_GRAPH_SPEC, [bundle]);

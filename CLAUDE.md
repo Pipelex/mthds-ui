@@ -29,6 +29,7 @@ src/
     graphControllers.ts           # Controller group node generation + collapse
     graphConfig.ts                # Default visual configuration + palette
     stuffLookup.ts                # Digest → data item + the pipe that produced it
+    defaultReadings.ts            # The method's default readings (mthds/readings) on a spec, joined to its nodes and values
     audioSteps.ts                 # What matters about an audio step (voice, speakers, language), for its card and panel
     edgeRoutes.ts                 # Drawing an edge along the route ELK computed for it
     index.ts                      # Barrel export for pure-TS graph logic
@@ -38,7 +39,7 @@ src/
       simpleStyle.ts              #   The simple style's projection: steps, decisions, inputs, outputs
       flowLength.ts               #   maxFlowLength: folds and merges steps until a still picture is short enough
       simple/                     #   The simple style's meaning (docs/graph-styles.md, "The meaning the simple style draws"):
-        meaning.ts                #     buildMethodMeaning: what each step, input, value and group is, each answer hinted or guessed
+        meaning.ts                #     buildMethodMeaning: what each step, input, value and group is, from the spec's default readings
         simpleMarks.ts            #     applySimpleMarks: the meaning laid onto the projected nodes as data.marks
         vocabularies.ts           #     The words the model answers in; the standard's are tested against the schema and mthds/protocol
         junctions.ts              #     Arrows of values that travel together meet at a junction node
