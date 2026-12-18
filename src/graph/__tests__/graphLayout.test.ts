@@ -240,41 +240,7 @@ describe("getLayoutedElements — adaptive sizing", () => {
       }),
     ];
     const result = await getLayoutedElements(nodes, [], "TB");
-    // Height should be > base (44) and <= 320 cap
     expect(result.nodes[0].data._estimatedHeight).toBeGreaterThan(44);
-    expect(result.nodes[0].data._estimatedHeight).toBeLessThanOrEqual(320);
-  });
-
-  it("pipe card height is capped at 320px", async () => {
-    // Create a pipe card with many IO entries
-    const manyInputs = Array.from({ length: 20 }, (_, i) => ({
-      name: `in_${i}`,
-      concept: "Text",
-    }));
-    const manyOutputs = Array.from({ length: 20 }, (_, i) => ({
-      name: `out_${i}`,
-      concept: "Text",
-    }));
-    const nodes: GraphNode[] = [
-      makeNode("p1", {
-        type: "pipeCard",
-        data: {
-          isPipe: true,
-          isStuff: false,
-          labelText: "big",
-          pipeCardData: {
-            pipeCode: "big",
-            pipeType: "PipeFunc",
-            description: "lots of IO",
-            status: "scheduled",
-            inputs: manyInputs,
-            outputs: manyOutputs,
-          },
-        },
-      }),
-    ];
-    const result = await getLayoutedElements(nodes, [], "TB");
-    expect(result.nodes[0].data._estimatedHeight).toBeLessThanOrEqual(320);
   });
 
   describe("left-to-right pipe card", () => {
@@ -325,6 +291,15 @@ describe("getLayoutedElements — adaptive sizing", () => {
       const inputs = Array.from({ length: 5 }, (_, i) => ({ name: `in_${i}`, concept: "Text" }));
       const listed = await cardHeight({ inputs: inputs.slice(0, 4) });
       expect((await cardHeight({ inputs })) - listed).toBeGreaterThanOrEqual(20);
+    });
+
+    it("has room for everything at once: chips, a long description, inputs and outputs", async () => {
+      const pills = Array.from({ length: 5 }, (_, i) => ({ name: `io_${i}`, concept: "Text" }));
+      const long = "Read the report and say what broke, for whom, since when, and how to repeat it";
+      const bare = { graphMode: "static" as const, inputs: pills, outputs: pills };
+      const without = await cardHeight(bare);
+      const withBoth = await cardHeight({ ...bare, description: long, tags: { outcome: "crash" } });
+      expect(withBoth - without).toBeGreaterThanOrEqual(26 + 2 * 16);
     });
   });
 

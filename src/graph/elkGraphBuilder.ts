@@ -99,8 +99,6 @@ interface NodeDimensions {
 
 // ─── Pipe card layout constants (keep in sync with graph-core.css) ──────────
 // If you change these, update the matching rules in graph-core.css.
-const PIPE_CARD_HEIGHT_CAP = 320;
-
 const PIPE_CARD_CHROME_X = 32; // padding-left + padding-right (14 + 14) + the accent border-left (4)
 const PIPE_CARD_PADDING_Y = 24; // padding-top + padding-bottom (12 + 12)
 const PIPE_CARD_GAP = 8; // gap between flex children (header / description / io sections)
@@ -311,7 +309,9 @@ export function estimateNodeDimensions(node: GraphNode, isHorizontal: boolean): 
       total += PIPE_CARD_GAP + PIPE_CARD_CHIP_ROW_HEIGHT;
     }
 
-    height = Math.min(PIPE_CARD_HEIGHT_CAP, Math.ceil(total));
+    // No ceiling: what the card lists is bounded but for its outputs, which it
+    // shows in full, and a card lower than its content cuts its description first.
+    height = Math.ceil(total);
   } else {
     height = isPipeCard ? 120 : 70;
   }
