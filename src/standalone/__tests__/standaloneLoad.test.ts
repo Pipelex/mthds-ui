@@ -12,7 +12,12 @@ import { isBlankScriptText, parseJsonScriptText } from "../readJsonScript";
 import { loadStandaloneEmbeds } from "../loadEmbeds";
 
 function loadStandalone(configText: string, graphspecText: string): StandaloneViewerProps {
-  return loadStandaloneEmbeds({ config: configText, graphspec: graphspecText, mthdsSources: null });
+  return loadStandaloneEmbeds({
+    config: configText,
+    graphspec: graphspecText,
+    mthdsSources: null,
+    pipeIoArtifacts: null,
+  });
 }
 
 const VALID_GRAPHSPEC = JSON.stringify(makeMinimalSpec(1));

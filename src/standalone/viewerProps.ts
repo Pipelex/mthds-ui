@@ -22,9 +22,12 @@ import {
   TOOLBAR_POSITION,
 } from "@graph/types";
 import { GRAPH_STYLE_IDS, isGraphStyleId } from "@graph/styles/graphStyles";
+import type { PipeIoArtifacts } from "@static-graph/pipeIoArtifactsEmbed";
 
 export interface StandaloneViewerProps {
   graphspec: GraphSpec | null;
+  /** What describes the data of `graphspec`'s pipes, when the page embeds it. */
+  pipeIoArtifacts?: PipeIoArtifacts;
   config: GraphConfig;
   initialDirection: GraphDirectionChoice;
   initialShowControllers: boolean;
@@ -35,7 +38,7 @@ export interface StandaloneViewerProps {
    * every style, a list offers those styles, and an absent key offers none.
    */
   styleMenu?: boolean | readonly GraphStyleId[];
-  /** Set only when the page built its graph from `mthds-sources` and the builder left notes. */
+  /** Set only when reading the page's embeds left notes, such as the static builder's. */
   validationState?: ValidationState;
   validationIssues?: ValidationIssue[];
 }

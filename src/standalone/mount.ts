@@ -19,7 +19,9 @@
  */
 import React from "react";
 import type { GraphTheme, GraphThemeMode } from "@graph/types";
+import { GRAPH_THEME } from "@graph/types";
 import { GraphViewer, resolveActiveTheme } from "@graph/react/viewer/GraphViewer";
+import { graphArtifactsFrom } from "@graph/react/viewer/graphArtifacts";
 import { getPaletteForTheme } from "@graph/graphConfig";
 import { detectSystemTheme } from "@graph/react/viewer/useSystemTheme";
 import type { StandaloneViewerProps } from "./viewerProps";
@@ -35,6 +37,7 @@ export interface StandaloneDocument {
   getElementById(id: string): { textContent: string | null } | null;
   body: {
     setAttribute(name: string, value: string): void;
+    classList: { toggle(token: string, force: boolean): unknown };
     style: { setProperty(property: string, value: string): void };
   };
 }
@@ -45,15 +48,15 @@ interface StandaloneViewerElementProps {
 }
 
 /**
- * The viewer the page draws. The standalone page embeds a spec and no
- * descriptors, so its bundle is the spec alone and the detail panel shows
- * structure tables.
+ * The viewer the page draws: its graph, with the artifacts describing the
+ * graph's data when the page embeds them. Without them the detail panel shows
+ * a data node's structure and no value.
  */
 export function StandaloneViewer({ viewerProps, onThemeChange }: StandaloneViewerElementProps) {
-  const { graphspec, ...rest } = viewerProps;
+  const { graphspec, pipeIoArtifacts, ...rest } = viewerProps;
   return React.createElement(GraphViewer, {
     ...rest,
-    graph: graphspec ? { graphSpec: graphspec } : null,
+    graph: graphArtifactsFrom({ graph_spec: graphspec, ...pipeIoArtifacts }),
     onThemeChange,
   });
 }
@@ -102,7 +105,8 @@ function applyBodyPalette(
  * Page chrome mirrors a (mode, resolvedTheme): `body[data-theme]` carries the
  * *mode* so the standalone CSS chrome/logo rules (including the `system`
  * `prefers-color-scheme` media queries) react, and the body palette is set from
- * the *resolved* theme. It is painted here, before the render, and again on
+ * the *resolved* theme, as is the `dark` class the form kernel's colours follow.
+ * It is painted here, before the render, and again on
  * every `onThemeChange` from the GraphViewer (toolbar clicks and `system`
  * re-resolving on a system change), keeping body chrome in sync with the chart
  * in all three states.
@@ -117,10 +121,15 @@ export function mountStandalone(root: StandaloneRoot, doc: StandaloneDocument): 
       config: readEmbedText(EMBED_ID.CONFIG),
       graphspec: readEmbedText(EMBED_ID.GRAPHSPEC),
       mthdsSources: readEmbedText(EMBED_ID.MTHDS_SOURCES),
+      pipeIoArtifacts: readEmbedText(EMBED_ID.PIPE_IO_ARTIFACTS),
     });
     viewerProps = loaded;
     applyPageChrome = (mode, resolvedTheme) => {
       doc.body.setAttribute("data-theme", mode);
+      // The form kernel's colours, which the detail panel's values are drawn in,
+      // turn dark under this class. On `<body>`, since the kernel's picture
+      // viewer opens outside the graph.
+      doc.body.classList.toggle("dark", resolvedTheme === GRAPH_THEME.DARK);
       applyBodyPalette(doc.body, resolvedTheme, loaded.config.paletteColors);
     };
 

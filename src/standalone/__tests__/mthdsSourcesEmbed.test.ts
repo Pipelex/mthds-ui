@@ -28,6 +28,7 @@ function loadSources(sources: readonly MthdsSource[], configText: string | null 
     config: configText,
     graphspec: null,
     mthdsSources: serializeMthdsSourcesEmbed(sources),
+    pipeIoArtifacts: null,
   });
 }
 
@@ -184,6 +185,7 @@ steps = [{ pipe = "missing_step", result = "out" }]
         config: null,
         graphspec: JSON.stringify(graphspec),
         mthdsSources: serializeMthdsSourcesEmbed(sources),
+        pipeIoArtifacts: null,
       });
 
     it("draws the embedded graph, a run's, with the readings of the method's files", () => {
@@ -191,6 +193,7 @@ steps = [{ pipe = "missing_step", result = "out" }]
         config: null,
         graphspec: JSON.stringify(RUN_GRAPH),
         mthdsSources: null,
+        pipeIoArtifacts: null,
       });
       expect(alone.graphspec?.readings).toBeUndefined();
 
@@ -243,33 +246,54 @@ steps = [{ pipe = "missing_step", result = "out" }]
 
     it("still refuses a malformed sources element or GraphSpec", () => {
       const graphspec = JSON.stringify(RUN_GRAPH);
-      expect(() => loadStandaloneEmbeds({ config: null, graphspec, mthdsSources: "null" })).toThrow(
-        /mthds-sources/,
-      );
+      expect(() =>
+        loadStandaloneEmbeds({
+          config: null,
+          graphspec,
+          mthdsSources: "null",
+          pipeIoArtifacts: null,
+        }),
+      ).toThrow(/mthds-sources/);
       expect(() =>
         loadStandaloneEmbeds({
           config: null,
           graphspec: "{}",
           mthdsSources: serializeMthdsSourcesEmbed([{ name: "bundle.mthds", content: METHOD }]),
+          pipeIoArtifacts: null,
         }),
       ).toThrow();
     });
   });
 
   it("treats an empty sources element like an absent one", () => {
-    const props = loadStandaloneEmbeds({ config: "{}", graphspec: null, mthdsSources: "\n  \n" });
+    const props = loadStandaloneEmbeds({
+      config: "{}",
+      graphspec: null,
+      mthdsSources: "\n  \n",
+      pipeIoArtifacts: null,
+    });
     expect(props.graphspec).toBeNull();
   });
 
   it("names the embed when its JSON does not parse", () => {
     expect(() =>
-      loadStandaloneEmbeds({ config: null, graphspec: null, mthdsSources: "[{" }),
+      loadStandaloneEmbeds({
+        config: null,
+        graphspec: null,
+        mthdsSources: "[{",
+        pipeIoArtifacts: null,
+      }),
     ).toThrow(/mthds-sources/);
   });
 
   it("refuses a sources element holding JSON null instead of treating it as absent", () => {
     expect(() =>
-      loadStandaloneEmbeds({ config: null, graphspec: null, mthdsSources: "null" }),
+      loadStandaloneEmbeds({
+        config: null,
+        graphspec: null,
+        mthdsSources: "null",
+        pipeIoArtifacts: null,
+      }),
     ).toThrow(/JSON array/);
   });
 });

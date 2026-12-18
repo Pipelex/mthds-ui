@@ -146,6 +146,37 @@ export const OpenedLight: Story = {
   },
 };
 
+/**
+ * On a tablet each button is a 44×44 target, and with a mouse on the same width
+ * it keeps its compact size. The touch screen is the test runner's, through the
+ * DevTools protocol, so the story stays out of Storybook's sidebar.
+ */
+export const TouchScreen: Story = {
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
+    const group = await within(canvasElement).findByRole("group", { name: SWITCH });
+    const sizes = () =>
+      within(group)
+        .getAllByRole("button")
+        .map((button) => button.getBoundingClientRect())
+        .map(({ width, height }) => `${width}x${height}`);
+    // Wider than a phone, or the phone's rule would answer for the touch screen's.
+    expect(window.innerWidth).toBeGreaterThan(640);
+    expect(sizes()).toEqual(["30x28", "30x28", "30x28"]);
+
+    const { cdp } = await import("vitest/browser");
+    const session = cdp();
+    await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+    try {
+      await waitFor(() => expect(window.matchMedia("(pointer: coarse)").matches).toBe(true));
+      expect(sizes()).toEqual(["44x44", "44x44", "44x44"]);
+    } finally {
+      // The emulation belongs to the browser page, which the next story reuses.
+      await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+    }
+  },
+};
+
 /** No `styleMenu`, no switch; and a list naming one style offers nothing to choose between. */
 export const NoMenu: Story = {
   args: { styleMenu: undefined },

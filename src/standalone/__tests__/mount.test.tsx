@@ -13,8 +13,17 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FOLD_MODE, GRAPH_DIRECTION } from "@graph/types";
-import { GraphViewer } from "@graph/react/viewer/GraphViewer";
+import { GraphViewer, type GraphViewerProps } from "@graph/react/viewer/GraphViewer";
+import { graphArtifactsFrom } from "@graph/react/viewer/graphArtifacts";
+import { LIVE_CV_SCREENING } from "@graph/react/viewer/__stories__/pipelines/specs/_generated/live/pipeline_09";
+import { validateGraphSpec } from "@graph/validateGraphSpec";
 import { makeMinimalSpec } from "@graph/__tests__/testUtils";
+import {
+  CONTRACTS_CV_SCREENING,
+  INPUT_FORM_CV_SCREENING,
+  OUTPUT_FORM_CV_SCREENING,
+} from "@form/react/__stories__/contracts/_generated/pipeline_09";
+import { serializePipeIoArtifactsEmbed } from "@static-graph/pipeIoArtifactsEmbed";
 import {
   StandaloneErrorScreen,
   mountStandalone,
@@ -57,7 +66,11 @@ function fakePage(embeds: Record<string, string>): StandaloneDocument & {
     addEventListener: () => undefined,
     getElementById: (id: string) =>
       id === "root" ? { textContent: null } : id in embeds ? { textContent: embeds[id] } : null,
-    body: { setAttribute: vi.fn(), style: { setProperty: vi.fn() } },
+    body: {
+      setAttribute: vi.fn(),
+      classList: { toggle: vi.fn() },
+      style: { setProperty: vi.fn() },
+    },
   };
 }
 
@@ -110,7 +123,12 @@ describe("the standalone adapter", () => {
     expect(viewer.props.initialShowControllers).toBe(true);
     expect(viewer.props.initialFoldMode).toBe(FOLD_MODE.FOLDED);
     expect(viewer.props.styleMenu).toBe(true);
-    expect(viewer.props.graph).toEqual({ graphSpec: GRAPHSPEC });
+    expect(viewer.props.graph).toEqual({
+      graphSpec: GRAPHSPEC,
+      pipeIoContracts: null,
+      outputForm: null,
+      inputForm: null,
+    });
     expect(root.renders).toHaveLength(1);
   });
 });
@@ -123,7 +141,7 @@ describe("mountStandalone", () => {
     });
     const page: StandaloneDocument = {
       ...fakePage({ "pipelex-config": JSON.stringify({ theme: "light" }) }),
-      body: { setAttribute, style: { setProperty: vi.fn() } },
+      body: { setAttribute, classList: { toggle: vi.fn() }, style: { setProperty: vi.fn() } },
     };
     const root: StandaloneRoot = {
       render: () => {
@@ -135,6 +153,25 @@ describe("mountStandalone", () => {
 
     expect(setAttribute).toHaveBeenCalledWith("data-theme", "light");
     expect(order).toEqual(["chrome", "render"]);
+  });
+
+  it.each([
+    ["dark", true],
+    ["light", false],
+  ])("gives the values' controls the page's %s theme, and follows a switch", (theme, isDark) => {
+    const toggle = vi.fn();
+    const page: StandaloneDocument = {
+      ...fakePage({ "pipelex-config": JSON.stringify({ theme }) }),
+      body: { setAttribute: vi.fn(), classList: { toggle }, style: { setProperty: vi.fn() } },
+    };
+    const root = recordingRoot();
+    mountStandalone(root, page);
+    expect(toggle).toHaveBeenLastCalledWith("dark", isDark);
+
+    const onThemeChange = graphViewerElementOf(root.renders[0]).props
+      .onThemeChange as GraphViewerProps["onThemeChange"];
+    onThemeChange?.(isDark ? "light" : "dark", isDark ? "light" : "dark");
+    expect(toggle).toHaveBeenLastCalledWith("dark", !isDark);
   });
 
   it("renders the error screen, and never a viewer, when the config is malformed", () => {
@@ -154,6 +191,39 @@ describe("mountStandalone", () => {
     const viewer = graphViewerElementOf(root.renders[0]);
     expect(viewer.props.initialDirection).toBe(GRAPH_DIRECTION.BT);
     expect(viewer.props.graph).toBeNull();
+  });
+});
+
+describe("the standalone page's recorded values", () => {
+  const RUN_ARTIFACTS = {
+    pipe_io_contracts: CONTRACTS_CV_SCREENING,
+    output_form: OUTPUT_FORM_CV_SCREENING,
+    input_form: INPUT_FORM_CV_SCREENING,
+  };
+
+  function viewerGraph(artifactsText: string): unknown {
+    const root = recordingRoot();
+    mountStandalone(
+      root,
+      fakePage({
+        "pipelex-graphspec": JSON.stringify(LIVE_CV_SCREENING),
+        "mthds-pipe-io-artifacts": artifactsText,
+      }),
+    );
+    expect(root.renders).toHaveLength(1);
+    return graphViewerElementOf(root.renders[0]).props.graph;
+  }
+
+  it("reach the viewer with the artifacts the page embeds beside the graph", () => {
+    expect(viewerGraph(serializePipeIoArtifactsEmbed(RUN_ARTIFACTS))).toEqual(
+      graphArtifactsFrom({ graph_spec: validateGraphSpec(LIVE_CV_SCREENING), ...RUN_ARTIFACTS }),
+    );
+  });
+
+  it("leave the graph drawn without them when their element is malformed", () => {
+    expect(viewerGraph("{not json")).toEqual(
+      graphArtifactsFrom({ graph_spec: validateGraphSpec(LIVE_CV_SCREENING) }),
+    );
   });
 });
 
