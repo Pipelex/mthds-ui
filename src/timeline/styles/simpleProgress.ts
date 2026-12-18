@@ -37,6 +37,7 @@ import { PATH_SEGMENT_KIND, invocationPathDepth } from "../invocationPath";
 import {
   buildInvocationTree,
   compareSiblings,
+  isBatchNode,
   isItemNode,
   isOutcomeNode,
   type InvocationTreeNode,
@@ -227,6 +228,12 @@ export interface SimpleProgressLine {
   /** On a finished line, how many branches it folds. */
   foldedCount: number | null;
   health: SimpleLineHealth | null;
+  /**
+   * The `pipe_ref` of the pipe it runs, reached or not: the batch's own on a
+   * for-each line; `null` on a finished line, and on a batching step the run
+   * has not reached, whose batch the method's registry does not name.
+   */
+  pipeRef: string | null;
   /** The invocation it stands for; `null` on an upcoming, branch-step or finished line. */
   invocation: ProgressInvocation | null;
   /**
@@ -255,6 +262,8 @@ export interface SimpleRunNote {
 export interface SimpleRunFailure {
   /** The top-level line holding the deepest failure, `null` when the entry pipe itself failed with nothing beneath it failing. */
   lineKey: string | null;
+  /** The invocation path of the deepest failure, `null` when the snapshot names no failed invocation. */
+  path: string | null;
   /** The problem that ended the deepest failed invocation carrying one. */
   problem: Problem | null;
   /** True when a drawn line shows that problem, so the headline need not. */
@@ -299,6 +308,13 @@ export interface SimpleProgressOptions {
   entryPipeRef?: string;
   /** The lines the reader opened (`true`) or closed (`false`), by key. A line absent from it takes its default. */
   expanded?: Readonly<Record<string, boolean>>;
+  /**
+   * Whether a line the reader neither opened nor closed is open: `null` leaves
+   * it to the default, open while its work is going on or has failed, and
+   * closed for a batch. A style built on this projection decides here what
+   * else stays open; without it every line takes the default.
+   */
+  opensByDefault?: (line: Pick<SimpleProgressLine, "kind" | "state" | "reading">) => boolean | null;
   /** A parallel with more branches than this folds its finished ones. Defaults to `DEFAULT_WIDE_PARALLEL_THRESHOLD`. */
   wideParallelThreshold?: number;
   /**
@@ -324,7 +340,7 @@ const STATE_OF_STATUS: Record<InvocationStatus, SimpleLineState> = {
  * know is read from the invocation's moments rather than refused: ended, going
  * on, or not started.
  */
-function stateOf(invocation: ProgressInvocation): SimpleLineState {
+export function lineStateOf(invocation: ProgressInvocation): SimpleLineState {
   if (Object.hasOwn(STATE_OF_STATUS, invocation.status)) {
     return STATE_OF_STATUS[invocation.status];
   }
@@ -335,14 +351,6 @@ function stateOf(invocation: ProgressInvocation): SimpleLineState {
 /** Whether a line's work is going on or in trouble, which keeps its children drawn. */
 function isActiveState(state: SimpleLineState): boolean {
   return state === SIMPLE_LINE_STATE.RUNNING || state === SIMPLE_LINE_STATE.FAILED;
-}
-
-function isBatchNode(node: InvocationTreeNode): boolean {
-  return (
-    node.invocation.pipe_type === "PipeBatch" ||
-    node.invocation.batch !== undefined ||
-    node.children.some(isItemNode)
-  );
 }
 
 function kindOfNode(ctx: Context, node: InvocationTreeNode): SimpleLineKind {
@@ -483,6 +491,7 @@ interface Context {
   registry: TimelinePipeRegistry | undefined;
   readings: MethodReadings | undefined;
   expanded: Readonly<Record<string, boolean>>;
+  opensByDefault: SimpleProgressOptions["opensByDefault"];
   wideParallelThreshold: number;
   showPlumbing: boolean;
 }
@@ -594,12 +603,21 @@ function blankLine(
     tally: null,
     foldedCount: null,
     health: null,
+    pipeRef: null,
     invocation: null,
     reading: null,
     expandable: false,
     expanded: false,
     children: [],
   };
+}
+
+/**
+ * Whether a line is open: as the reader left it, else as the style asks
+ * (`opensByDefault`), else by the simple style's own default.
+ */
+function isOpen(ctx: Context, line: SimpleProgressLine, byDefault: boolean): boolean {
+  return ctx.expanded[line.key] ?? ctx.opensByDefault?.(line) ?? byDefault;
 }
 
 /** The line for a step of a running sequence that the run has not reached yet. */
@@ -614,13 +632,14 @@ function upcomingLine(ctx: Context, sequencePath: string, step: NumberedStep): S
   );
   const itemName = step.spec.batch_params?.input_item_stuff_name;
   if (batching && itemName) line.forEachItem = humanizeInSentence(itemName);
+  line.pipeRef = batching ? null : step.pipeRef;
   // A batching step runs the batch the runtime makes for it, which reads as the
   // batch, its own hints winning over its branch's. The step names only the
   // pipe it batches, and a batch's reading is not its branch's, so it reads at
   // its site alone: never the branch pipe's reading, which lacks the batch's.
   line.reading = readingAt(ctx.readings, {
     path: line.key,
-    pipe_ref: batching ? null : step.pipeRef,
+    pipe_ref: line.pipeRef,
     pipe_type: batching ? "PipeBatch" : (pipe?.type ?? ""),
   });
   return line;
@@ -661,7 +680,7 @@ function deepestBeneath(
   let foundDepth = -1;
   const visit = (current: InvocationTreeNode) => {
     for (const child of current.children) {
-      if (stateOf(child.invocation) === state && !hidesAsPlumbing(ctx, child, current)) {
+      if (lineStateOf(child.invocation) === state && !hidesAsPlumbing(ctx, child, current)) {
         const depth = invocationPathDepth(child.invocation.path);
         if (depth > foundDepth) {
           found = child;
@@ -686,19 +705,20 @@ function nowLine(
   // Under a failed group, work still going on beside the failure is about to
   // be canceled, so the failure is what the line names.
   const [first, second] =
-    stateOf(node.invocation) === SIMPLE_LINE_STATE.FAILED
+    lineStateOf(node.invocation) === SIMPLE_LINE_STATE.FAILED
       ? [SIMPLE_LINE_STATE.FAILED, SIMPLE_LINE_STATE.RUNNING]
       : [SIMPLE_LINE_STATE.RUNNING, SIMPLE_LINE_STATE.FAILED];
   const target = deepestBeneath(ctx, node, first) ?? deepestBeneath(ctx, node, second);
   if (!target) return null;
   const invocation = target.invocation;
-  const state = stateOf(invocation);
+  const state = lineStateOf(invocation);
   const line = blankLine(
     `${node.invocation.path}#now`,
     SIMPLE_LINE_KIND.NOW,
     state,
     titleOf(ctx.registry, invocation.pipe_ref, invocation.pipe_code),
   );
+  line.pipeRef = invocation.pipe_ref;
   line.invocation = invocation;
   line.reading = readingAt(ctx.readings, invocation);
   line.health = healthOf(state, invocation, gatherBeneath(target), true);
@@ -752,7 +772,7 @@ function branchStepLines(
   // earlier step, never will, so a step is done once every other item passed it.
   const unseen = Math.max(0, (batchNode.invocation.batch?.total ?? 0) - items.length);
   const pending = items.filter((item) => {
-    const itemState = stateOf(item.invocation);
+    const itemState = lineStateOf(item.invocation);
     return itemState === SIMPLE_LINE_STATE.RUNNING || itemState === SIMPLE_LINE_STATE.UPCOMING;
   });
   // An item that runs a batch directly holds that batch's own items rather than
@@ -787,7 +807,7 @@ function branchStepLines(
     let stuck = 0;
     let skippedItems = 0;
     for (const node of group) {
-      addToTally(tally, stateOf(node.invocation));
+      addToTally(tally, lineStateOf(node.invocation));
       gather(hidden, node.invocation);
       gatherBeneath(node, null, hidden);
       const trouble = troubleWithin(node);
@@ -820,6 +840,7 @@ function branchStepLines(
       state,
       titleOf(ctx.registry, first.pipe_ref, first.pipe_code),
     );
+    line.pipeRef = first.pipe_ref;
     line.tally = tally;
     line.reading = readingAt(ctx.readings, first);
     line.counts = sumCounts(group.map((node) => node.invocation));
@@ -881,7 +902,7 @@ function troubleWithin(
 /** How many of a batch node's items were skipped whole. */
 function skippedItemsOf(node: InvocationTreeNode): number {
   return node.children.filter(
-    (child) => isItemNode(child) && stateOf(child.invocation) === SIMPLE_LINE_STATE.SKIPPED,
+    (child) => isItemNode(child) && lineStateOf(child.invocation) === SIMPLE_LINE_STATE.SKIPPED,
   ).length;
 }
 
@@ -893,9 +914,10 @@ function forEachLine(
   parentSequence: PipeSequenceBlueprint | null,
 ): SimpleProgressLine {
   const invocation = node.invocation;
-  const state = stateOf(invocation);
+  const state = lineStateOf(invocation);
   const joined = joinBatch(ctx.registry, node, parentSequence);
   const line = blankLine(invocation.path, SIMPLE_LINE_KIND.FOR_EACH, state, joined.title);
+  line.pipeRef = invocation.pipe_ref;
   line.invocation = invocation;
   line.reading = readingAt(ctx.readings, invocation);
   line.forEachItem = joined.itemName;
@@ -907,7 +929,7 @@ function forEachLine(
   // ended without any, a batch has no step to show.
   const steps = depth < SIMPLE_MAX_DEPTH ? branchStepLines(ctx, node, joined.branchRef, state) : [];
   line.expandable = steps.length > 0;
-  line.expanded = line.expandable && (ctx.expanded[line.key] ?? false);
+  line.expanded = line.expandable && isOpen(ctx, line, false);
   if (line.expanded) line.children = steps;
 
   // Opened, the branch steps show what goes on inside the items, so the line
@@ -977,7 +999,7 @@ function childLines(
     node.invocation.pipe_type === "PipeParallel" &&
     shownBranchCount(ctx, node) > ctx.wideParallelThreshold
   ) {
-    lines = foldFinished(node, lines);
+    lines = foldFinished(ctx, node, lines);
   }
   return lines;
 }
@@ -1013,8 +1035,17 @@ function shownBranchCount(ctx: Context, node: InvocationTreeNode): number {
  * first of them stood. A finished branch the reader opened stays its own line,
  * open, so what they opened does not vanish when it ends.
  */
-function foldFinished(node: InvocationTreeNode, lines: SimpleProgressLine[]): SimpleProgressLine[] {
-  const finished = lines.filter((line) => line.state === SIMPLE_LINE_STATE.DONE && !line.expanded);
+function foldFinished(
+  ctx: Context,
+  node: InvocationTreeNode,
+  lines: SimpleProgressLine[],
+): SimpleProgressLine[] {
+  // A branch only the style keeps open folds: the parallel is wide whatever its branches hold.
+  const openedByReader = (line: SimpleProgressLine) =>
+    line.expanded && ctx.expanded[line.key] === true;
+  const finished = lines.filter(
+    (line) => line.state === SIMPLE_LINE_STATE.DONE && !openedByReader(line),
+  );
   if (finished.length < 2) return lines;
   const folded = blankLine(
     `${node.invocation.path}#finished`,
@@ -1047,13 +1078,14 @@ function lineOf(
     return line;
   }
   const invocation = node.invocation;
-  const state = stateOf(invocation);
+  const state = lineStateOf(invocation);
   const line = blankLine(
     invocation.path,
     kind,
     state,
     titleOf(ctx.registry, invocation.pipe_ref, invocation.pipe_code),
   );
+  line.pipeRef = invocation.pipe_ref;
   line.invocation = invocation;
   line.reading = readingAt(ctx.readings, invocation);
   line.outcome =
@@ -1087,7 +1119,7 @@ function lineOf(
   // know only that it has some.
   const unreached = unreachedSteps(ctx, node, state);
   line.expandable = shownChildren(ctx, node).length > 0 || unreached.steps.length > 0;
-  line.expanded = line.expandable && (ctx.expanded[line.key] ?? isActiveState(state));
+  line.expanded = line.expandable && isOpen(ctx, line, isActiveState(state));
   if (line.expanded) {
     const children = childLines(ctx, node, depth + 1, state, unreached);
     line.children = children;
@@ -1114,6 +1146,7 @@ function previewLines(ctx: Context, entryPipeRef: string): SimpleProgressLine[] 
     SIMPLE_LINE_STATE.UPCOMING,
     titleOf(ctx.registry, entryPipeRef),
   );
+  line.pipeRef = entryPipeRef;
   line.reading = readingAt(ctx.readings, {
     path: entryPipeRef,
     pipe_ref: entryPipeRef,
@@ -1171,7 +1204,7 @@ function failureOf(
   walkLines(lines, (line) => {
     if (problem && line.health?.problem === problem) shownOnLine = true;
   });
-  return { lineKey: top?.key ?? null, problem, shownOnLine };
+  return { lineKey: top?.key ?? null, path, problem, shownOnLine };
 }
 
 /** The run's own degradation, when the run reads degraded and no line carries the assessment. */
@@ -1199,7 +1232,7 @@ function runNoteOf(snapshot: ProgressSnapshot, lines: SimpleProgressLine[]): Sim
  * declares that the run has not reached. Any other entry pipe is a top-level
  * line itself. A batch is one line, never a line per item. A group's children
  * are drawn while its work is going on or has failed, and folded once it has
- * ended, unless `expanded` says otherwise; past `SIMPLE_MAX_DEPTH` the work
+ * ended, unless `expanded` or `opensByDefault` says otherwise; past `SIMPLE_MAX_DEPTH` the work
  * beneath a group is one "now" line. A wide parallel folds its finished
  * branches into one line. Annotations of work no line shows are shown on the
  * nearest drawn line.
@@ -1222,6 +1255,7 @@ export function buildSimpleProgress(
     registry: options.pipeRegistry,
     readings: options.readings,
     expanded: options.expanded ?? {},
+    opensByDefault: options.opensByDefault,
     wideParallelThreshold: options.wideParallelThreshold ?? DEFAULT_WIDE_PARALLEL_THRESHOLD,
     showPlumbing: options.showPlumbing ?? false,
   };
@@ -1235,7 +1269,7 @@ export function buildSimpleProgress(
         : [];
   } else if (roots.length === 1 && roots[0].invocation.pipe_type === "PipeSequence") {
     const root = roots[0].invocation;
-    lines = childLines(ctx, roots[0], 0, stateOf(root));
+    lines = childLines(ctx, roots[0], 0, lineStateOf(root));
     if (isRetrying(root)) retryAttempt = root.attempts ?? null;
   } else {
     lines = roots.map((root) => lineOf(ctx, root, null, 0, null));

@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **The `guided` timeline style draws the method's readings on each line**: the flowchart's task icon and AI sparkle, a flag on a high-stakes step, the badge of the file a step produces and "PDF ready" once it is, the outcomes a decision may still take in their tones, and a last line naming the method's result. Its headline names what the run is about ("Reviewing your NDA" in place of "Working on it", or the entry pipe's own `activity`) and the high-stakes step under way or failed at, which the live region announces too. The arc says how long each stage took, over a bar of their shares. With no readings only the entry pipe's activity and the outcomes ahead are added, which the pipe registry gives. See [docs/timeline-styles.md](docs/timeline-styles.md#the-guided-style).
+- **`GuidedProgress.highStakes`, `.about` and `.result`, `foreseenOutcomes`, `chapterTimeMs` and `staysOpen`** from `./timeline`, the data those marks are drawn from, with the `opensByDefault` option of `buildSimpleProgress`, `pipeRef` on its lines and `path` on its `failure`, the invocation the run failed at.
+
+### Changed
+
+- **The `guided` style keeps a finished group open** when the flowchart's interest score would, as one that reached a verdict or holds a key step, where it folded every group that ended well. The `simple` and `detailed` styles are unchanged.
+- **`MethodReadings` carries the method's `output`, `StepReading` its `category` and `answers`, and `InputReading` its `words` and `isFile` (Breaking)** for a host that builds readings of its own: all of them are required.
+
 ## [v0.79.0] - 2026-12-18
 
 ### Added

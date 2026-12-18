@@ -112,7 +112,7 @@ src/
       registryJoin.ts             #     The join between a snapshot and the method's pipe registry
       methodReadings.ts           #     How the method reads (the flowchart's meaning model), joined to each invocation by path
       simpleProgress.ts           #     The simple style's projection: snapshot → checklist lines
-      guidedProgress.ts           #     The guided style's projection: those lines as chapters, one per stage of the method's arc
+      guidedProgress.ts           #     The guided style's projection: those lines as chapters by stage, and what the readings add to them
     react/
       RunTimeline.tsx             #   The component (./timeline/react), its stylesheet imported by the entry
       readingClock.ts             #   The held snapshot and the reading clock every style shares

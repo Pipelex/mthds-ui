@@ -304,6 +304,13 @@ describe("a run not started yet", () => {
   });
 });
 
+/** The path of the one invocation that failed with a problem, beneath which nothing failed. */
+function pathFailingWith(snapshot: ProgressSnapshot, problem: unknown): string {
+  const failing = snapshot.invocations.filter((each) => each.last_failure?.problem === problem);
+  expect(failing).toHaveLength(1);
+  return failing[0].path;
+}
+
 describe("a run that ended", () => {
   it("names where a failed run failed, with its problem on the line that shows it", () => {
     const progress = buildSimpleProgress(LAST_WIDE, filings);
@@ -314,6 +321,7 @@ describe("a run that ended", () => {
     ]);
     expect(progress.failure).toEqual({
       lineKey: BATCH,
+      path: pathFailingWith(LAST_WIDE, CONDENSE_FAILED_PROBLEM),
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: true,
     });
@@ -328,6 +336,7 @@ describe("a run that ended", () => {
     expect(lineAt(progress.lines, BATCH).health?.problem ?? null).toBeNull();
     expect(progress.failure).toEqual({
       lineKey: BATCH,
+      path: pathFailingWith(LAST_WIDE, CONDENSE_FAILED_PROBLEM),
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: true,
     });
@@ -349,7 +358,12 @@ describe("a run that ended", () => {
     const empty = { ...REVIEW_FILINGS_SNAPSHOTS[0], status: "failed" as const };
     const progress = buildSimpleProgress(empty, { ...filings, entryPipeRef: ROOT });
     expect(progress.lines).toEqual([]);
-    expect(progress.failure).toEqual({ lineKey: null, problem: null, shownOnLine: false });
+    expect(progress.failure).toEqual({
+      lineKey: null,
+      path: null,
+      problem: null,
+      shownOnLine: false,
+    });
   });
 
   it("names no line when only the entry pipe failed, and says the problem is shown on none", () => {
@@ -365,6 +379,7 @@ describe("a run that ended", () => {
     const progress = buildSimpleProgress(snapshot, filings);
     expect(progress.failure).toEqual({
       lineKey: null,
+      path: ROOT,
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: false,
     });
@@ -537,6 +552,7 @@ describe("a nesting deeper than the indentation cap", () => {
     expect(capped.health).toBeNull();
     expect(progress.failure).toEqual({
       lineKey: `${VET_ROOT}/step_5`,
+      path: pathFailingWith(failing, CONDENSE_FAILED_PROBLEM),
       problem: CONDENSE_FAILED_PROBLEM,
       shownOnLine: true,
     });
@@ -1010,6 +1026,13 @@ describe("a finished branch of a wide parallel the reader opened", () => {
     expect(kept.map((line) => line.key)).toContain(opened);
     expect(lineAt(progress.lines, opened)).toMatchObject({ expanded: true, state: "done" });
     expect(lineAt(progress.lines, `${wide}#finished`).foldedCount).toBe(2);
+    // A branch only the style keeps open folds with the others: the reader opened one alone.
+    const styled = buildSimpleProgress(snapshot, {
+      expanded: { [opened]: true },
+      opensByDefault: () => true,
+    });
+    expect(lineAt(styled.lines, `${wide}#finished`).foldedCount).toBe(2);
+    expect(lineAt(styled.lines, opened).expanded).toBe(true);
   });
 });
 

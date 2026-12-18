@@ -75,6 +75,15 @@ export function isItemNode(node: InvocationTreeNode): boolean {
   return node.segment?.kind === PATH_SEGMENT_KIND.ITEM;
 }
 
+/** Whether a node is a batch: by its type, by the counts it carries, or by its items. */
+export function isBatchNode(node: InvocationTreeNode): boolean {
+  return (
+    node.invocation.pipe_type === "PipeBatch" ||
+    node.invocation.batch !== undefined ||
+    node.children.some(isItemNode)
+  );
+}
+
 /** Whether a node is a condition's outcome group: its path ends in `outcome_<key>` or `default`. */
 export function isOutcomeNode(node: InvocationTreeNode): boolean {
   return (
