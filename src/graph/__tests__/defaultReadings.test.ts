@@ -241,6 +241,84 @@ describe("readingsJoin on a static graph", () => {
   });
 });
 
+describe("readingsJoin past an entry the lenient builder skipped", () => {
+  const PIPES = `
+[pipe.search]
+type = "PipeSearch"
+description = "Search the web"
+inputs = { topic = "Text" }
+output = "Text"
+prompt = "Search $topic"
+[pipe.write]
+type = "PipeLLM"
+description = "Write the report"
+inputs = { topic = "Text" }
+output = "Text"
+prompt = "Write @topic"
+`;
+  const sitesByPipe = (spec: GraphSpec) => {
+    const join = readingsJoin(spec);
+    return Object.fromEntries(
+      spec.nodes.map((node) => [node.pipe_code, join?.sitesOf(node.id) ?? []]),
+    );
+  };
+
+  it("numbers a sequence's later steps by the position the author wrote them at", () => {
+    const spec = staticSpec(`
+domain = "res"
+main_pipe = "main"
+[pipe.main]
+type = "PipeSequence"
+description = "Search then write"
+inputs = { topic = "Text" }
+output = "Text"
+steps = [
+  { result = "nothing" },
+  { pipe = "search", result = "found" },
+  { pipe = "write", result = "report" },
+]
+${PIPES}`);
+    expect(sitesByPipe(spec)).toMatchObject({
+      search: ["res.main/step_2"],
+      write: ["res.main/step_3"],
+    });
+    const write = spec.nodes.find((node) => node.pipe_code === "write");
+    expect(readingsJoin(spec)?.stepOf(write?.id ?? "")?.stage?.value).toBe("drafting");
+  });
+
+  it("numbers a parallel's later branches by the position the author wrote them at", () => {
+    const spec = staticSpec(`
+domain = "par"
+main_pipe = "fan"
+[pipe.fan]
+type = "PipeParallel"
+description = "Fan"
+inputs = { topic = "Text" }
+output = "Text"
+combined_output = "both"
+branches = [
+  { result = "nothing" },
+  { pipe = "search", result = "found" },
+  { pipe = "write", result = "report" },
+]
+${PIPES}`);
+    expect(sitesByPipe(spec)).toMatchObject({
+      search: ["par.fan/branch_2"],
+      write: ["par.fan/branch_3"],
+    });
+  });
+
+  it("attaches no site whose pipe is not the node's", () => {
+    const spec = staticSpec(METHOD);
+    const other = staticSpec(METHOD.replace('pipe = "summarize"', 'pipe = "check_note"'));
+    // The first step's site runs check_note in the other text's readings.
+    const crossed = { ...spec, readings: other.readings };
+    const join = readingsJoin(crossed);
+    expect(join?.sitesOf(nodeId(spec, "summarize"))).toEqual([]);
+    expect(join?.stepOf(nodeId(spec, "summarize"))).toBeNull();
+  });
+});
+
 describe("readingsJoin through what a controller's sites write", () => {
   /** The readings join's address for a node's output, by pipe code and output name. */
   const addressOf = (spec: GraphSpec, pipeCode: string) => {

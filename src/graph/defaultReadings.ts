@@ -117,14 +117,16 @@ export function takesStepNumber(spec: SequenceStepSpec): boolean {
  * The step number each entry of a sequence's `sequential_sub_pipes` takes, by
  * index: counted from 1 over every step its author wrote, a binding step
  * included, and `null` for the binding the runtime writes for a dotted
- * `batch_over`. A site path and a run's invocation path number steps this way;
- * a static graph's node ids number every entry, and map onto them through it.
+ * `batch_over`. An entry the static builder kept after skipping an invalid one
+ * records its authored position (`authored_index`) and is numbered by it. A
+ * site path and a run's invocation path number steps this way; a static
+ * graph's node ids number every entry kept, and map onto them through it.
  */
 export function contractStepNumbers(sequence: PipeSequenceBlueprint): (number | null)[] {
   let number = 0;
   return sequence.sequential_sub_pipes.map((spec) => {
     if (!takesStepNumber(spec)) return null;
-    number += 1;
+    number = typeof spec.authored_index === "number" ? spec.authored_index + 1 : number + 1;
     return number;
   });
 }
@@ -137,6 +139,7 @@ const STATIC_BATCH_BRANCH_SEGMENT = "batch_branch";
 const SITE_ITEM_SEGMENT = "item";
 const OUTCOME_PREFIX = "outcome_";
 const STATIC_STEP_SEGMENT = /^step_([1-9][0-9]*)$/;
+const STATIC_BRANCH_SEGMENT = /^branch_([1-9][0-9]*)$/;
 
 /** Where one child of a static graph stands under its parent, as site-path segments. */
 interface ChildSegments {
@@ -178,6 +181,11 @@ function childSegments(
     if (number !== null) return { at: [`step_${number}`] };
     const batching = numbers[index + 1];
     return { at: [], valuesAt: typeof batching === "number" ? [`step_${batching}`] : [] };
+  }
+  const branch = STATIC_BRANCH_SEGMENT.exec(raw);
+  if (branch && pipe?.type === "PipeParallel" && Array.isArray(pipe.parallel_sub_pipes)) {
+    const authored = pipe.parallel_sub_pipes[Number.parseInt(branch[1], 10) - 1]?.authored_index;
+    return { at: [typeof authored === "number" ? `branch_${authored + 1}` : raw] };
   }
   if (raw.startsWith(OUTCOME_PREFIX)) {
     const key = raw.slice(OUTCOME_PREFIX.length);
@@ -367,13 +375,27 @@ export function readingsJoin(spec: GraphSpec): ReadingsJoin | null {
     }
     return [...batched].filter((site) => Object.hasOwn(readings.sites, site));
   };
-  const runSitesById = new Map<string, string[]>();
+  // A site stands for a node only where it runs the node's pipe: its pipe type
+  // is the node's, and its pipe the node's pipe ref, or none where the method
+  // names no pipe (a binding step, a batch written on a step). Readings read
+  // off other texts, or a site path a lenient walk numbered otherwise, then
+  // give no reading rather than another step's.
+  const runsNode = (nodeId: string, site: string): boolean => {
+    const node = nodes.get(nodeId);
+    const reading = readings.sites[site];
+    return (
+      node !== undefined &&
+      reading.pipeType === node.pipe_type &&
+      (reading.pipe === null || reading.pipe === pipeRefOf(node))
+    );
+  };
+  const sitesById = new Map<string, string[]>();
   const sitesOf = (nodeId: string): readonly string[] => {
-    if (staticSites) return staticSites.get(nodeId) ?? [];
-    const known = runSitesById.get(nodeId);
+    const known = sitesById.get(nodeId);
     if (known) return known;
-    const found = runSites(nodeId);
-    runSitesById.set(nodeId, found);
+    const candidates = staticSites ? (staticSites.get(nodeId) ?? []) : runSites(nodeId);
+    const found = candidates.filter((site) => runsNode(nodeId, site));
+    sitesById.set(nodeId, found);
     return found;
   };
   const siteReadings = (nodeId: string) => sitesOf(nodeId).map((site) => readings.sites[site]);
