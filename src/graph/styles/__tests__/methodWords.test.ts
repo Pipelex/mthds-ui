@@ -583,9 +583,9 @@ describe("a decision whose outcomes share words", () => {
   });
 
   it("labels each arrow by the branch its own pipe is, however the method spells it", () => {
-    // The same pipe written bare and qualified: two cards, each its own outcome.
+    // The same pipe written bare and qualified: one card, both outcomes' own.
     const spelled = decisionOf(routeMethod(`a = "x"\nb = "d.x"`));
-    expect(spelled.arrows.map((e) => e.label).sort()).toEqual(["A", "B", "Otherwise"]);
+    expect(spelled.arrows.map((e) => e.label).sort()).toEqual(["A or b", "Otherwise"]);
     // Two dependencies' pipes of one code, and a dependency's bare pipe.
     const external = decisionOf(
       routeMethod(`a = "one->x.run"\nb = "two->y.run"\nc = "three->check"`),

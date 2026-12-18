@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProgressInvocation, ProgressSnapshot } from "@timeline/progressSnapshot";
+import { siteOfLine } from "@timeline/styles/lineSites";
 import type { PipeBatchBlueprint, PipeConditionBlueprint } from "@graph/types";
 import {
   CANCELED_RUN_SNAPSHOT,
@@ -731,6 +732,22 @@ describe("a batch whose branch is a condition", () => {
 });
 
 describe("a batch inside a batch's branch", () => {
+  it("keys a batch run directly by the items at the items' own place", () => {
+    const outer = "x.outer";
+    const snapshot = snapshotOf([
+      invocation(outer, "x.outer_batch", "PipeBatch", "running", {
+        batch: { total: 1, done: 0, running: 1, failed: 0 },
+      }),
+      invocation(`${outer}/item_1`, "x.page_batch", "PipeBatch", "running", {
+        batch: { total: 1, done: 0, running: 1, failed: 0 },
+      }),
+      invocation(`${outer}/item_1/item_1`, "x.read", "PipeLLM", "running"),
+    ]);
+    const progress = buildSimpleProgress(snapshot, { expanded: { [outer]: true } });
+    const inner = lineAt(progress.lines, `${outer}/*`);
+    expect(siteOfLine(inner)).toBe(`${outer}/item`);
+  });
+
   it("sums the inner batches' counts across the outer items", () => {
     const outer = "x.outer";
     const snapshot = snapshotOf([

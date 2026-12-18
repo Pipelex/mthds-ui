@@ -198,7 +198,8 @@ export interface SimpleProgressLine {
    * Stable across snapshots: the invocation's path, or for an upcoming line the
    * path its step will have, so a line keeps its place when its step starts.
    * A branch step's key is the batch's path, then a `*` segment standing for
-   * every item, then the step's segment; a folded line's is the path it folds
+   * every item, then the step's segment, or nothing more for the inner batch of
+   * a batch that runs one directly; a folded line's is the path it folds
    * beneath followed by `#finished` or `#now`.
    */
   key: string;
@@ -833,9 +834,10 @@ function branchStepLines(
     else if (tally.done + tally.skipped >= groupExpected) state = SIMPLE_LINE_STATE.DONE;
     else if (batchState === SIMPLE_LINE_STATE.RUNNING) state = SIMPLE_LINE_STATE.RUNNING;
     else state = SIMPLE_LINE_STATE.STOPPED;
-    const segment = nested ? first.pipe_code : (group[0].segment?.raw ?? first.pipe_code);
+    // The inner batch of a nested one runs as the items themselves, so it stands at their place.
+    const everyItem = `${batchNode.invocation.path}/*`;
     const line = blankLine(
-      `${batchNode.invocation.path}/*/${segment}`,
+      nested ? everyItem : `${everyItem}/${group[0].segment?.raw ?? first.pipe_code}`,
       SIMPLE_LINE_KIND.BRANCH_STEP,
       state,
       titleOf(ctx.registry, first.pipe_ref, first.pipe_code),

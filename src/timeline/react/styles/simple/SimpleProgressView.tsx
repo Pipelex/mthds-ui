@@ -23,6 +23,8 @@ import {
 import type { TimelinePipeRegistry } from "@timeline/styles/registryJoin";
 import type { MethodReadings } from "@timeline/styles/methodReadings";
 import { invocationTimes, type SnapshotTimes } from "@timeline/timelineTime";
+import { drawnLineSites, siteOfLine } from "@timeline/styles/lineSites";
+import { HoveredSitesContext, useTimelineStepHover } from "@timeline/react/timelineStepHover";
 import { TimelineHead, runHeadline } from "@timeline/react/TimelineHead";
 import {
   DEFAULT_SIMPLE_PROGRESS_STRINGS,
@@ -356,10 +358,13 @@ const LineView = React.memo(function LineView({
   marks,
 }: LineViewProps) {
   const time = timeText(line, line.state === SIMPLE_LINE_STATE.RUNNING ? nowMs : null, strings);
+  const site = siteOfLine(line);
+  const isHovered = React.useContext(HoveredSitesContext).has(site ?? "");
   const classes = [
     "mthds-simple-progress-line",
     `mthds-simple-progress-line--${line.state}`,
     `mthds-simple-progress-line--${line.kind}`,
+    isHovered && "mthds-simple-progress-line--step-hovered",
     marks?.className?.(line),
   ]
     .filter(Boolean)
@@ -369,7 +374,12 @@ const LineView = React.memo(function LineView({
       ? strings.finishedBranches(line.foldedCount ?? 0)
       : line.title;
   return (
-    <li className={classes} data-key={line.key} data-state={line.state}>
+    <li
+      className={classes}
+      data-key={line.key}
+      data-state={line.state}
+      data-step-site={site ?? undefined}
+    >
       <div className="mthds-simple-progress-row">
         <StateMark state={line.state} />
         {marks?.before?.(line)}
@@ -637,6 +647,8 @@ export function ProgressFrame<P extends SimpleProgress>({
   );
   const failure = progress.failure;
   const announcement = useAnnouncement(progress, stream, headline, strings, phrasesOfChange);
+  const drawnSites = React.useMemo(() => drawnLineSites(progress.lines), [progress.lines]);
+  const stepHover = useTimelineStepHover(drawnSites);
 
   const classes = [
     containerClassName,
@@ -654,6 +666,7 @@ export function ProgressFrame<P extends SimpleProgress>({
       aria-label="Run progress"
       data-run-status={held.status}
       data-version={held.version}
+      {...stepHover.handlers}
     >
       <TimelineHead
         held={held}
@@ -679,7 +692,9 @@ export function ProgressFrame<P extends SimpleProgress>({
           <ProblemDetails problem={failure.problem} strings={strings} />
         </Note>
       )}
-      {children}
+      <HoveredSitesContext.Provider value={stepHover.hovered}>
+        {children}
+      </HoveredSitesContext.Provider>
     </section>
   );
 }

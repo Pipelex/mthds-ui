@@ -28,6 +28,7 @@ import { readFileSync } from "node:fs";
 
 import type { PipeSequenceBlueprint } from "@graph/types";
 import { isBindingNode, isBindingStepSpec } from "@graph/types";
+import { readingsJoin } from "@graph/defaultReadings";
 import { validateGraphSpec } from "@graph/validateGraphSpec";
 import { describe, expect, it } from "vitest";
 
@@ -51,6 +52,19 @@ describe("buildStaticGraphSpecFromToml on fixture bundles", () => {
     // Deterministic identity: building twice yields the identical spec.
     const again = buildStaticGraphSpecFromToml(tomls).spec;
     expect(again).toEqual(spec);
+  });
+
+  it.each(bundleCases)("names every node of %s by its site path", (_name, bundlePaths) => {
+    const tomls = bundlePaths.map((bundlePath) => readFileSync(bundlePath, "utf8"));
+    const { spec } = buildStaticGraphSpecFromToml(tomls);
+    const readings = spec.readings;
+    if (!readings) throw new Error("the static spec carries no readings");
+    // The binding a dotted `batch_over` makes is no step of the author's.
+    const isDotted = (id: string) => id.endsWith("_batch_over");
+    const ids = spec.nodes.map((node) => node.id);
+    expect(ids.filter((id) => !isDotted(id)).sort()).toEqual(Object.keys(readings.sites).sort());
+    const join = readingsJoin(spec);
+    for (const id of ids) expect(join?.sitesOf(id), id).toEqual(isDotted(id) ? [] : [id]);
   });
 });
 

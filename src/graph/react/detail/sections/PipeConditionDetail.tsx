@@ -1,5 +1,5 @@
 import React from "react";
-import type { PipeBlueprintUnion } from "@graph/types";
+import { declaredOutcomeKeys, type PipeBlueprintUnion } from "@graph/types";
 import {
   outcomeTone,
   outcomeWordsOf,
@@ -89,7 +89,8 @@ export function PipeConditionSection({
       )}
       <div>
         <div className="detail-section-label">Outcomes</div>
-        {Object.entries(blueprint.outcome_map).map(([outcome, pipeCode]) => {
+        {declaredOutcomeKeys(blueprint).map((outcome) => {
+          const pipeCode = blueprint.outcome_map[outcome];
           const words = outcomeWordsOf(blueprint, outcome);
           const taken = takenKey === outcome;
           return (
