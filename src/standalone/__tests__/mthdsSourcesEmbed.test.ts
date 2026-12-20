@@ -58,10 +58,13 @@ prompt = "Translate: @text"
 
 describe("mthds-sources embed", () => {
   it("builds the static graph of a single-file method", () => {
-    const props = loadSources([{ name: "bundle.mthds", content: summarizer("Summarize it") }]);
+    const description = 'Ends at </script><script>alert("x")</script> and opens <!-- a comment';
+    const props = loadSources([{ name: "bundle.mthds", content: summarizer(description) }]);
     expect(props.graphspec?.meta?.mode).toBe("static");
     expect(props.graphspec?.pipeline_ref).toEqual({ domain: "demo", main_pipe: "summarize" });
     expect(props.graphspec?.nodes.map((node) => node.id)).toEqual(["demo.summarize"]);
+    // Text that looks like HTML reaches the drawn method as the file wrote it.
+    expect(props.graphspec?.pipe_registry?.["demo.summarize"]?.description).toBe(description);
     // The builder noted nothing, so no validation widget shows.
     expect(props.validationState).toBeUndefined();
   });
