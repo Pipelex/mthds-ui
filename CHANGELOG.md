@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **The MTHDS Test Corpus copy follows pipelex v0.143.0**: `data/mthds-corpus` gains the valid entries `controller_condition_contract_pages`, `controller_condition_delivery_stops` and `controller_sequence_single_recipe`, in which a condition or a sequence declaring a list ends on a single item, which becomes a list of one. The static sweeps build a graph from each of them.
+
 ## [v0.81.0] - 2026-12-18
 
 ### Added
