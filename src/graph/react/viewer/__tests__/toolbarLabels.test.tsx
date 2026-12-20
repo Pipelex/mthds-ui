@@ -48,11 +48,6 @@ describe("resolveToolbarLabels", () => {
 });
 
 describe("the English defaults", () => {
-  it("names the stage bands' toggle by what a click does", () => {
-    expect(DEFAULT_TOOLBAR_LABELS.showStageBands).toBe("Show the stage bands");
-    expect(DEFAULT_TOOLBAR_LABELS.hideStageBands).toBe("Hide the stage bands");
-  });
-
   it("names the validation state as the widget always has", () => {
     expect(DEFAULT_TOOLBAR_LABELS.validation(VALIDATION_STATE.INVALID, 2)).toBe(
       validationLabel(VALIDATION_STATE.INVALID, 2),

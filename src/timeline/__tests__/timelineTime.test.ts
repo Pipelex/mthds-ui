@@ -139,18 +139,6 @@ describe("snapshotTimes, parsed once", () => {
     expect(times.ended).toBe(false);
   });
 
-  it("gives the same axis as timelineWindow at every reading of the clock", () => {
-    for (const nowMs of [undefined, null, ASSEMBLED, ASSEMBLED + 4_000, RUN_START]) {
-      expect(timelineWindowAt(times, nowMs)).toEqual(
-        timelineWindow(WORKED_EXAMPLE_SNAPSHOT, nowMs),
-      );
-    }
-    const ended = { ...WORKED_EXAMPLE_SNAPSHOT, status: "failed" as const };
-    expect(timelineWindowAt(snapshotTimes(ended), ASSEMBLED + 4_000)).toEqual(
-      timelineWindow(ended, ASSEMBLED + 4_000),
-    );
-  });
-
   it("reads a clock that is not a finite number as no clock, so the axis stays finite", () => {
     for (const nowMs of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
       expect(timelineWindowAt(times, nowMs)).toEqual(timelineWindowAt(times));

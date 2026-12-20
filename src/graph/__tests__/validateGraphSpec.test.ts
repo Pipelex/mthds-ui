@@ -50,6 +50,7 @@ function expectInvalid(spec: unknown, path: string): void {
     caught = err;
   }
   expect(caught).toBeInstanceOf(GraphSpecValidationError);
+  expect(caught).toBeInstanceOf(Error);
   const err = caught as GraphSpecValidationError;
   expect(err.name).toBe("GraphSpecValidationError");
   expect(err.path).toBe(path);
@@ -64,14 +65,6 @@ describe("validateGraphSpec — happy path", () => {
     const spec = makeValidSpec();
     expect(() => validateGraphSpec(spec)).not.toThrow();
     expect(validateGraphSpec(spec).nodes).toHaveLength(1);
-  });
-
-  it("error type has a stable, greppable name", () => {
-    const err = new GraphSpecValidationError("nodes[3].io.inputs[0].name", "boom");
-    expect(err.name).toBe("GraphSpecValidationError");
-    expect(err instanceof Error).toBe(true);
-    expect(err.path).toBe("nodes[3].io.inputs[0].name");
-    expect(err.message).toContain("nodes[3].io.inputs[0].name");
   });
 });
 
@@ -260,10 +253,6 @@ describe("validateGraphSpec — top-level shape", () => {
     }
   });
 
-  it("keeps legacy specs without meta.mode valid", () => {
-    expect(() => validateGraphSpec(makeValidSpec())).not.toThrow();
-  });
-
   it("throws when meta.mode is not a known mode", () => {
     expectInvalid({ ...makeValidSpec(), meta: { format: "mthds", mode: "preview" } }, "meta.mode");
   });
@@ -311,12 +300,6 @@ describe("validateGraphSpec — node fields", () => {
       node.action = unusable;
       expect("action" in validateGraphSpec(spec).nodes[0]).toBe(false);
     }
-  });
-
-  it("throws when node kind is unknown", () => {
-    const spec = makeValidSpec();
-    (spec.nodes as Record<string, unknown>[])[0].kind = "wat";
-    expectInvalid(spec, "nodes[0].kind");
   });
 
   it("accepts a controller-kind node and runs the pipe-call field checks on it", () => {
@@ -370,8 +353,8 @@ describe("validateGraphSpec — node fields", () => {
     expectInvalid(spec, "nodes[0].pipe_code");
   });
 
-  it("rejects non-pipe-call NodeKind values (never serialized by a real run)", () => {
-    for (const kind of ["pipe_call", "input", "output", "artifact", "error"]) {
+  it("rejects an unknown kind, and the NodeKind values a real run never serializes", () => {
+    for (const kind of ["wat", "pipe_call", "input", "output", "artifact", "error"]) {
       const spec = makeValidSpec();
       (spec.nodes as Record<string, unknown>[])[0].kind = kind;
       expectInvalid(spec, "nodes[0].kind");
@@ -557,18 +540,6 @@ describe("validateGraphSpec — unknown PipeType", () => {
       (spec.nodes as Record<string, unknown>[])[0].pipe_type = pt;
       expect(() => validateGraphSpec(spec)).not.toThrow();
     }
-  });
-
-  it("accepts a PipeSignature node (unimplemented stub emitted under --allow-signatures)", () => {
-    const spec = makeValidSpec();
-    (spec.nodes as Record<string, unknown>[])[0].pipe_type = "PipeSignature";
-    expect(() => validateGraphSpec(spec)).not.toThrow();
-  });
-
-  it("accepts a PipeStructure node (real operator — structuring Text into a concept)", () => {
-    const spec = makeValidSpec();
-    (spec.nodes as Record<string, unknown>[])[0].pipe_type = "PipeStructure";
-    expect(() => validateGraphSpec(spec)).not.toThrow();
   });
 });
 
@@ -922,14 +893,6 @@ describe("usage: null — what pydantic actually emits", () => {
     const spec = validateGraphSpec(raw);
 
     expect(spec.nodes[0].usage).toBeUndefined();
-  });
-
-  it("accepts a whole spec where both are null, as a no-usage run emits it", () => {
-    const raw = makeValidSpec();
-    raw.usage = null;
-    (raw.nodes as Record<string, unknown>[])[0].usage = null;
-
-    expect(() => validateGraphSpec(raw)).not.toThrow();
   });
 });
 

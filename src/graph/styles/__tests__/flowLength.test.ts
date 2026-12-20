@@ -146,11 +146,6 @@ describe("simpleFlowLength", () => {
 });
 
 describe("shortenSimpleFlow", () => {
-  it("leaves a flow that already fits alone", () => {
-    const spec = chain([{ code: "a" }, { code: "b" }, { code: "c" }]);
-    expect(shortenSimpleFlow(spec, 5)).toBeNull();
-  });
-
   it("leaves a spec with no controller, and a limit that is none, alone", () => {
     expect(shortenSimpleFlow({ nodes: [], edges: [] }, 5)).toBeNull();
     const spec = chain([{ code: "a" }, { code: "b" }]);

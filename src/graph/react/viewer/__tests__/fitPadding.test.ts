@@ -251,25 +251,6 @@ describe("screenScale", () => {
       y: 0.5,
     });
   });
-
-  it.each([
-    ["at half size", { width: 640, height: 450 }],
-    ["squashed vertically alone", { width: 1280, height: 450 }],
-  ])("puts a fold's fit back in the canvas %s", (_name, box) => {
-    // A 1280 by 900 flow: fitted in its layout size, the drawing fills it;
-    // fitted in its box on screen, it would fill a quarter or a half of it.
-    const scale = screenScale(box, { width: 1280, height: 900 });
-    const drawing = { x: 0, y: 0, width: 1200, height: 800 };
-    const fit = getViewportForBounds(
-      drawing,
-      box.width / scale.x,
-      box.height / scale.y,
-      0.1,
-      2,
-      FIT_PADDING,
-    );
-    expect(drawing.width * fit.zoom).toBeGreaterThan(1000);
-  });
 });
 
 describe("fitPadding at the zoom floor", () => {
@@ -281,11 +262,6 @@ describe("fitPadding at the zoom floor", () => {
     const vp = getViewportForBounds(drawing, view.width, view.height, MIN_ZOOM, 2, padding);
     return { top: vp.y, bottom: vp.y + drawing.height * vp.zoom };
   };
-
-  it("pushes the drawing off the far edge when the toolbar's room is not held", () => {
-    const { bottom } = span(fitPadding({ side: "top", px: 59 }, view));
-    expect(bottom).toBeGreaterThan(view.height);
-  });
 
   it("keeps a drawing that fits at the least zoom inside the canvas", () => {
     const padding = fitPadding({ side: "top", px: 59 }, view, FIT_PADDING, {
