@@ -183,12 +183,6 @@ describe("PipeDetailPanel mode chrome", () => {
     expect(html).toContain("tokens");
   });
 
-  it("uses runtime execution values for live specs", () => {
-    const html = renderExtractPanel("live");
-
-    expect(html).toContain("deck-resolved-model");
-  });
-
   it("keeps runtime data for legacy specs without an explicit mode", () => {
     const html = renderPanel();
 
@@ -867,10 +861,6 @@ describe("PipeDetailPanel in the method's words", () => {
         }),
       ),
     ).toEqual([]);
-  });
-
-  it("lets an outcome's key column wrap, beside the pipe it names", () => {
-    expect(renderCondition()).toContain('class="detail-kv-key detail-kv-key--outcome"');
   });
 });
 

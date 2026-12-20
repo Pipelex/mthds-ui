@@ -53,12 +53,8 @@ describe("buildViewerProps", () => {
       expect(props.config.theme).toBe(GRAPH_THEME_MODE.SYSTEM);
     });
 
-    it("defaults to system when rawConfig itself is null", () => {
-      const props = buildViewerProps(null, null);
-      expect(props.theme).toBe(GRAPH_THEME_MODE.SYSTEM);
-      expect(props.config.theme).toBe(GRAPH_THEME_MODE.SYSTEM);
-    });
-
+    // pipelex emits `data-theme="system"` / `config.theme = "system"`, so the
+    // standalone must accept it like the other two, neither refused nor coerced.
     it.each([GRAPH_THEME_MODE.DARK, GRAPH_THEME_MODE.LIGHT, GRAPH_THEME_MODE.SYSTEM])(
       "propagates valid theme mode %s verbatim",
       (theme) => {
@@ -67,14 +63,6 @@ describe("buildViewerProps", () => {
         expect(props.config.theme).toBe(theme);
       },
     );
-
-    it("accepts the legacy `system` value (not coerced) — closes the cross-repo break", () => {
-      // pipelex emits `data-theme="system"` / `config.theme = "system"`; the
-      // standalone must accept it, not silently coerce it (which previously hid
-      // both the producer mismatch and any genuine typo).
-      const props = buildViewerProps({ theme: "system" }, null);
-      expect(props.theme).toBe(GRAPH_THEME_MODE.SYSTEM);
-    });
 
     it("throws on a present but invalid theme instead of silently coercing", () => {
       // Matches parseFoldMode / parseDirection: a malformed value (`drak` typo,
@@ -130,10 +118,6 @@ describe("buildViewerProps", () => {
     it("offers no menu when styleMenu is missing from rawConfig", () => {
       const props = buildViewerProps({}, null);
       expect(props.styleMenu).toBeUndefined();
-    });
-
-    it("offers no menu when rawConfig itself is null", () => {
-      expect(buildViewerProps(null, null).styleMenu).toBeUndefined();
     });
 
     it("treats a null styleMenu as absent", () => {

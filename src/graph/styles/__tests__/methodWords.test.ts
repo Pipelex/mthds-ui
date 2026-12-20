@@ -431,7 +431,15 @@ describe("plumbing", () => {
   it("shows a PipeFunc it cannot judge, and every step that does work", () => {
     expect(isPlumbingStep("PipeFunc")).toBe(false);
     expect(isPlumbingStep("PipeFunc", func(output("Signed", "legal", "legal.Report")))).toBe(false);
-    for (const type of ["PipeLLM", "PipeExtract", "PipeDocGen", "PipeSequence", "PipeCondition"]) {
+    for (const type of [
+      "PipeLLM",
+      "PipeExtract",
+      "PipeDocGen",
+      "PipeTranscribe",
+      "PipeSpeechGen",
+      "PipeSequence",
+      "PipeCondition",
+    ]) {
       expect(isPlumbingStep(type)).toBe(false);
     }
     // A pipe type this package does not know, or an inherited property name, is shown.

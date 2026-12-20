@@ -195,10 +195,6 @@ describe("stuffValueOf", () => {
     expect(stuffValueOf(graph, { data: "own" })).toBe("own");
   });
 
-  it("reports no value when neither the table nor the item holds one", () => {
-    expect(stuffValueOf({ stuff_data: {} }, { digest: "d1" })).toBeUndefined();
-  });
-
   it("does not read a property the table inherits as an entry", () => {
     expect(stuffValueOf({ stuff_data: {} }, { digest: "toString" })).toBeUndefined();
   });

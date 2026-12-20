@@ -241,15 +241,17 @@ describe("the standalone toolbar", () => {
     return renderToStaticMarkup(root.renders[0]);
   }
 
-  it("offers the style menu when the config sets styleMenu: true", () => {
-    expect(toolbarMarkup({ styleMenu: true })).toMatch(/aria-label="Graph style: Detailed/);
-  });
-
-  it("offers the style menu on the configured style when the page fixes one", () => {
-    expect(toolbarMarkup({ styleMenu: true, graphStyle: "simple" })).toMatch(
-      /aria-label="Graph style: Simple/,
-    );
-  });
+  it.each([
+    ["the default style", {}, "Detailed"],
+    ["the style the page fixes", { graphStyle: "simple" }, "Simple"],
+  ])(
+    "offers the style menu on %s when the config sets styleMenu: true",
+    (_style, config, styleName) => {
+      expect(toolbarMarkup({ styleMenu: true, ...config })).toContain(
+        `aria-label="Graph style: ${styleName}`,
+      );
+    },
+  );
 
   it("offers no style menu when the config leaves styleMenu out", () => {
     expect(toolbarMarkup({})).not.toMatch(/Graph style:/);
