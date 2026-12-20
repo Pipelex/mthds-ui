@@ -23,22 +23,14 @@ describe("buildViewerProps", () => {
       expect(props.config.foldMode).toBe(FOLD_MODE.EXPANDED);
     });
 
-    it('propagates "folded" to GraphViewer when set in rawConfig', () => {
-      const props = buildViewerProps({ foldMode: "folded" }, null);
-      expect(props.initialFoldMode).toBe(FOLD_MODE.FOLDED);
-      expect(props.config.foldMode).toBe(FOLD_MODE.FOLDED);
-    });
-
-    it('propagates "expanded" verbatim when set in rawConfig', () => {
-      const props = buildViewerProps({ foldMode: "expanded" }, null);
-      expect(props.initialFoldMode).toBe(FOLD_MODE.EXPANDED);
-      expect(props.config.foldMode).toBe(FOLD_MODE.EXPANDED);
-    });
-
-    it('propagates "auto" verbatim when set in rawConfig', () => {
-      const props = buildViewerProps({ foldMode: "auto" }, null);
-      expect(props.initialFoldMode).toBe(FOLD_MODE.AUTO);
-      expect(props.config.foldMode).toBe(FOLD_MODE.AUTO);
+    it.each([
+      ["folded", FOLD_MODE.FOLDED],
+      ["expanded", FOLD_MODE.EXPANDED],
+      ["auto", FOLD_MODE.AUTO],
+    ])('propagates "%s" to GraphViewer verbatim when set in rawConfig', (foldMode, expected) => {
+      const props = buildViewerProps({ foldMode }, null);
+      expect(props.initialFoldMode).toBe(expected);
+      expect(props.config.foldMode).toBe(expected);
     });
 
     it("throws on a present but invalid foldMode instead of silently coercing", () => {
@@ -145,13 +137,9 @@ describe("buildViewerProps", () => {
       expect(config).not.toHaveProperty("styleMenu");
     });
 
-    it("throws on a list naming a style this version does not know", () => {
-      expect(() => buildViewerProps({ styleMenu: ["simple", "fancy"] }, null)).toThrow(
-        /Invalid styleMenu/,
-      );
-    });
-
-    it.each(["simple", "true", 1, {}, [1]])(
+    // Each value in a list of its own, so a list reaches the test whole. The last
+    // one names a known style beside one this version does not know.
+    it.each([["simple"], ["true"], [1], [{}], [[1]], [["simple", "fancy"]]])(
       "throws on a present but invalid styleMenu %j instead of silently dropping the menu",
       (styleMenu) => {
         expect(() => buildViewerProps({ styleMenu }, null)).toThrow(/Invalid styleMenu/);

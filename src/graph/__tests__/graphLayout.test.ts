@@ -162,8 +162,12 @@ describe("getLayoutedElements — adaptive sizing", () => {
         },
       }),
     ];
-    const result = await getLayoutedElements(nodes, [], "TB");
-    expect(result.nodes[0].data._estimatedHeight).toBeGreaterThan(44);
+    const bare = structuredClone(nodes);
+    Object.assign(bare[0].data.pipeCardData!, { inputs: [], outputs: [] });
+    const heightOf = async (cards: GraphNode[]) =>
+      (await getLayoutedElements(cards, [], "TB")).nodes[0].data._estimatedHeight as number;
+    // A row of inputs and a row of outputs, 30 pixels or more each: one alone falls short.
+    expect((await heightOf(nodes)) - (await heightOf(bare))).toBeGreaterThanOrEqual(60);
   });
 
   describe("left-to-right pipe card", () => {
@@ -226,7 +230,7 @@ describe("getLayoutedElements — adaptive sizing", () => {
     });
   });
 
-  it("LR pipe card width uses smaller range than TB", async () => {
+  it("draws an LR pipe card narrower than a TB one", async () => {
     const pipeNode = makeNode("p1", {
       type: "pipeCard",
       data: {
@@ -245,8 +249,7 @@ describe("getLayoutedElements — adaptive sizing", () => {
     const lrResult = await getLayoutedElements([{ ...pipeNode }], [], "LR");
     const tbResult = await getLayoutedElements([{ ...pipeNode }], [], "TB");
 
-    // LR max width (240) < TB max width (400)
-    expect(lrResult.nodes[0].data._estimatedWidth).toBeLessThanOrEqual(240);
-    expect(tbResult.nodes[0].data._estimatedWidth).toBeLessThanOrEqual(400);
+    expect(lrResult.nodes[0].data._estimatedWidth).toBe(240);
+    expect(tbResult.nodes[0].data._estimatedWidth).toBe(400);
   });
 });
