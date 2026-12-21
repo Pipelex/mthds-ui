@@ -104,7 +104,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pipelex/mthds-form": "^0.56.0",
+    "@pipelex/mthds-form": "^0.57.0",
     "@xyflow/react": "^12.5.0",
     "elkjs": "^0.11.1",
     "modern-screenshot": "^4.7.0",

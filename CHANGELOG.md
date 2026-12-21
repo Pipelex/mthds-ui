@@ -4,7 +4,12 @@
 
 ### Changed
 
+- **`@pipelex/mthds-form` ^0.57.0 (Breaking)**: the form kernel's range moves from `^0.56.0` to `^0.57.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.57` with this release, or it ends up with a second copy. The kernel now asks for `mthds` `^0.48.1`, the range this package already takes, so a host resolves one copy of `mthds` where it carried two.
 - **The MTHDS Test Corpus copy follows pipelex v0.143.0**: `data/mthds-corpus` gains the valid entries `controller_condition_contract_pages`, `controller_condition_delivery_stops` and `controller_sequence_single_recipe`, in which a condition or a sequence declaring a list ends on a single item, which becomes a list of one. The static sweeps build a graph from each of them.
+
+### Fixed
+
+- **A blank row of a plural text input no longer fails the run**: leaving a row of a `Text[]` list empty in `RunPanel` sent `{}`, which the runtime refuses, and the same held for a list of `Markdown`, `Html` or `JSON` and of any concept refining one. With the new kernel, a wholly blank row of a variable list is dropped from the payload `onRun` receives, at any depth, and from the kernel's `MethodForm` `inputs`, so a method receives only the rows a person filled. A half-filled row is kept and still refused, a list that states a count (`Concept[N]`) keeps its rows so a blank one still holds Run, and a schema error the gate reports for a list indexes the rows that remain. See [docs/run-form-panel.md](docs/run-form-panel.md).
 
 ## [v0.81.0] - 2026-12-18
 
