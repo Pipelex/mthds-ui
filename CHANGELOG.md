@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **`@pipelex/mthds-form` ^0.57.0 (Breaking)**: the form kernel's range moves from `^0.56.0` to `^0.57.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.57` with this release, or it ends up with a second copy. The kernel now asks for `mthds` `^0.48.1`, the range this package already takes, so a host resolves one copy of `mthds` where it carried two.
+- **`@pipelex/mthds-form` ^0.57.0 and `mthds` ^0.48.1 (Breaking)**: the form kernel's range moves from `^0.56.0` to `^0.57.0` and the `mthds` client's from `^0.48.0` to `^0.48.1`, the range the new kernel asks for, so a host carries a single copy of `mthds` where it carried two. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.57` with this release, or it ends up with a second copy.
 - **The MTHDS Test Corpus copy follows pipelex v0.143.0**: `data/mthds-corpus` gains the valid entries `controller_condition_contract_pages`, `controller_condition_delivery_stops` and `controller_sequence_single_recipe`, in which a condition or a sequence declaring a list ends on a single item, which becomes a list of one. The static sweeps build a graph from each of them.
 
 ### Fixed
