@@ -683,14 +683,7 @@ describe("usage validation — the boundary gate for money", () => {
   it("rejects a cost of the wrong type", () => {
     const raw = makeValidSpec();
     (raw.nodes as Record<string, unknown>[])[0].usage = { ...wellFormedUsage, cost: "0.0043" };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.cost");
+    expectInvalid(raw, "nodes[0].usage.cost");
   });
 
   it("rejects an absent count rather than treating it as zero", () => {
@@ -698,27 +691,13 @@ describe("usage validation — the boundary gate for money", () => {
     const usage: Record<string, unknown> = { ...wellFormedUsage };
     delete usage.total_tokens;
     (raw.nodes as Record<string, unknown>[])[0].usage = usage;
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.total_tokens");
+    expectInvalid(raw, "nodes[0].usage.total_tokens");
   });
 
   it("rejects a graph usage missing one of its two halves", () => {
     const raw = makeValidSpec();
     raw.usage = { total: wellFormedUsage };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("usage.unattributed");
+    expectInvalid(raw, "usage.unattributed");
   });
 });
 
@@ -784,16 +763,7 @@ describe("by_model — the record of what actually ran", () => {
         },
       ],
     };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe(
-      "nodes[0].usage.by_model[0].inference_model_name",
-    );
+    expectInvalid(raw, "nodes[0].usage.by_model[0].inference_model_name");
   });
 
   it("rejects a by_model that is not an array", () => {
@@ -802,14 +772,7 @@ describe("by_model — the record of what actually ran", () => {
       ...usageWithoutModels,
       by_model: { "claude-4.6-sonnet": 2 },
     };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.by_model");
+    expectInvalid(raw, "nodes[0].usage.by_model");
   });
 });
 
@@ -861,14 +824,7 @@ describe("fields added after specs were already produced", () => {
   it("still rejects a wrong-typed cost component", () => {
     const raw = makeValidSpec();
     (raw.nodes as Record<string, unknown>[])[0].usage = { ...legacyUsage, cost_input: "0.001" };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.cost_input");
+    expectInvalid(raw, "nodes[0].usage.cost_input");
   });
 });
 

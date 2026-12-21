@@ -188,9 +188,9 @@ export type GuidedProgressOptions = Omit<SimpleProgressOptions, "opensByDefault"
  * The stage a group stands for: the stage most of the steps inside it are in,
  * by their sites under the group's, a step on the subject's thread counting
  * double and support counting for none, ties going to the earlier stage of the
- * arc. Each step counts once however many sites it stands at: an outcome
- * several keys route to, or a batch read as one step and its branch's step.
- * `null` when no step inside it has a stage, or the readings name no site.
+ * arc. Each step counts once however many sites it stands at, as a batch read
+ * as one step and its branch's step do. `null` when no step inside it has a
+ * stage, or the readings name no site.
  */
 function groupStage(site: string, readings: MethodReadings): PipeStage | null {
   const prefix = `${site}/`;

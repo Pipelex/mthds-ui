@@ -15,20 +15,23 @@ const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 2;
 
 describe("chooseAutoDirection", () => {
-  it("keeps top-down when its fit draws the nodes larger", () => {
-    expect(chooseAutoDirection(0.5, 0.8)).toBe(GRAPH_DIRECTION.TB);
-  });
-
-  it("keeps left-right when its fit draws the nodes larger", () => {
-    expect(chooseAutoDirection(0.9, 0.4)).toBe(GRAPH_DIRECTION.LR);
-  });
-
-  it("keeps left-right on an exact tie", () => {
-    expect(chooseAutoDirection(0.7, 0.7)).toBe(GRAPH_DIRECTION.LR);
+  it.each([
+    ["top-down when its fit draws the nodes larger", 0.5, 0.8, GRAPH_DIRECTION.TB],
+    ["left-right when its fit draws the nodes larger", 0.9, 0.4, GRAPH_DIRECTION.LR],
+    ["left-right on an exact tie", 0.7, 0.7, GRAPH_DIRECTION.LR],
+  ])("keeps %s", (_case, leftRight, topDown, direction) => {
+    expect(chooseAutoDirection(leftRight, topDown)).toBe(direction);
   });
 
   it("keeps left-right when both fits reach the zoom ceiling", () => {
-    expect(chooseAutoDirection(MAX_ZOOM, MAX_ZOOM)).toBe(GRAPH_DIRECTION.LR);
+    // A tall canvas, where the top-down drawing would be drawn larger were it not for the ceiling.
+    const canvas = { width: 800, height: 1800 };
+    const zoomOf = (width: number, height: number) =>
+      fittedZoom({ x: 0, y: 0, width, height }, canvas, 0.1, MIN_ZOOM, MAX_ZOOM);
+    const leftRight = zoomOf(200, 40);
+    const topDown = zoomOf(40, 200);
+    expect([leftRight, topDown]).toEqual([MAX_ZOOM, MAX_ZOOM]);
+    expect(chooseAutoDirection(leftRight, topDown)).toBe(GRAPH_DIRECTION.LR);
   });
 
   it("reads two fits within the tolerance as a tie", () => {

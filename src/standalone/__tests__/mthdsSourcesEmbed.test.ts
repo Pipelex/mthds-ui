@@ -257,25 +257,17 @@ steps = [{ pipe = "missing_step", result = "out" }]
     expect(props.graphspec).toBeNull();
   });
 
-  it("names the embed when its JSON does not parse", () => {
+  it.each([
+    ["whose JSON does not parse, naming the embed", "[{", /mthds-sources/],
+    ["holding JSON null instead of treating it as absent", "null", /JSON array/],
+  ])("refuses a sources element %s", (_element, mthdsSources, message) => {
     expect(() =>
       loadStandaloneEmbeds({
         config: null,
         graphspec: null,
-        mthdsSources: "[{",
+        mthdsSources,
         pipeIoArtifacts: null,
       }),
-    ).toThrow(/mthds-sources/);
-  });
-
-  it("refuses a sources element holding JSON null instead of treating it as absent", () => {
-    expect(() =>
-      loadStandaloneEmbeds({
-        config: null,
-        graphspec: null,
-        mthdsSources: "null",
-        pipeIoArtifacts: null,
-      }),
-    ).toThrow(/JSON array/);
+    ).toThrow(message);
   });
 });

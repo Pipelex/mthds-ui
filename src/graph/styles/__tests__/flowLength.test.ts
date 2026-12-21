@@ -3,7 +3,6 @@ import type { GraphSpec, GraphSpecNode, PipeStatus } from "@graph/types";
 import { NODE_TYPE_SIMPLE_DECISION } from "@graph/types";
 import { validateGraphSpec } from "@graph/validateGraphSpec";
 import { withDefaultReadings } from "@graph/defaultReadings";
-import { makeMinimalSpec } from "@graph/__tests__/testUtils";
 import { DRY_RUN_CATALOG } from "@graph/react/viewer/__stories__/mockGraphSpec";
 import { LIVE_RUN_CATALOG } from "@graph/react/viewer/__stories__/liveGraphSpec";
 import { STATIC_RUN_CATALOG } from "@graph/react/viewer/__stories__/staticGraphSpec";
@@ -228,9 +227,10 @@ describe("shortenSimpleFlow", () => {
   });
 
   it("does not change the spec it is given", () => {
-    const spec = makeMinimalSpec(8);
+    const spec = chain(["a", "b", "c", "d", "e", "f", "g", "h"].map((code) => ({ code })));
     const copy = structuredClone(spec);
-    shortenSimpleFlow(spec, 3);
+    // A flow too long for the limit, so that the planner does its work.
+    planned(spec, 5);
     expect(spec).toEqual(copy);
   });
 
