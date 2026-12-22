@@ -212,6 +212,33 @@ function descriptionOnlyContract(conceptRef: string, description: string): PipeI
   };
 }
 
+/**
+ * A variable list of texts as the runtime states it: each row's `text` is
+ * optional beside the stored reference that may replace it, so an untouched
+ * row prunes to `{}`, which the runtime refuses ("holds neither").
+ */
+const PLURAL_TEXT_SLOT: TestSlot = {
+  contract: {
+    concept_ref: "native.Text",
+    presence: "plain",
+    multiplicity: "variable",
+    item_count: null,
+    json_schema: {
+      type: "array",
+      items: descriptionOnlyContract("native.Text", "A text").json_schema,
+    },
+  },
+  field: (name) => ({
+    kind: "list",
+    name,
+    concept_ref: "native.Text",
+    required: true,
+    presence: "plain",
+    gating: false,
+    item: { kind: "prose", concept_ref: "native.Text", refines: ["native.Text"], required: true },
+  }),
+};
+
 /** The concept itself, which the descriptor states as `prose`. */
 const TOPIC_SLOT: TestSlot = {
   contract: descriptionOnlyContract("prose_topic.Topic", "A subject to write about"),
@@ -289,6 +316,21 @@ describe("runSubmitGate", () => {
     if (!outcome.ok) return;
     expect(outcome.apiInputs).not.toHaveProperty("comments");
     expect(outcome.apiInputs.illustrations).toEqual([]);
+  });
+
+  /**
+   * The wire's third exception, since kernel `0.57.0`: a row of a variable list
+   * left wholly blank is dropped rather than sent. Before it, a blank row of a
+   * list of texts went out as `{}`, and the runtime refused the whole run.
+   */
+  it("drops a wholly blank row of a variable list from the payload", () => {
+    const pipe = pipeOf({ must_include: PLURAL_TEXT_SLOT });
+    const outcome = gate(pipe, { must_include: ["Apple", ""] });
+
+    expect(outcome).toEqual({
+      ok: true,
+      apiInputs: { must_include: { concept: "native.Text", content: [{ text: "Apple" }] } },
+    });
   });
 
   /**

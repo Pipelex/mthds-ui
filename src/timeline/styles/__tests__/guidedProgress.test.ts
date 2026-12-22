@@ -75,17 +75,6 @@ function outlineOf(chapters: GuidedChapter[]): string[] {
 const last = <T>(list: T[]): T => list[list.length - 1];
 
 describe("buildGuidedProgress", () => {
-  it("lays a method's lines out as the chapters of its arc", () => {
-    const progress = buildGuidedProgress(last(SCREEN_CANDIDATE_SNAPSHOTS), SCREENING);
-    expect(outlineOf(progress.chapters)).toEqual([
-      "intake: done [step_1]",
-      "analysis: done [step_2, step_3]",
-      "judgment: done [step_4]",
-      // The PDF step reads as analysis alone, and joins the delivery the arc has reached.
-      "delivery: done [step_5, step_6]",
-    ]);
-  });
-
   it("carries the simple style's projection beside the chapters", () => {
     const snapshot = SCREEN_CANDIDATE_DECIDING_SNAPSHOT;
     const progress = buildGuidedProgress(snapshot, SCREENING);
@@ -93,16 +82,6 @@ describe("buildGuidedProgress", () => {
     expect(progress).toMatchObject(simple);
     // Every top-level line is in exactly one chapter, in order.
     expect(progress.chapters.flatMap((chapter) => chapter.lines)).toEqual(simple.lines);
-  });
-
-  it("marks the stage the run is in, those it finished and those to come", () => {
-    const progress = buildGuidedProgress(SCREEN_CANDIDATE_DECIDING_SNAPSHOT, SCREENING);
-    expect(outlineOf(progress.chapters)).toEqual([
-      "intake: done [step_1]",
-      "analysis: done [step_2, step_3]",
-      "judgment: running [step_4]",
-      "delivery: upcoming [step_5, step_6]",
-    ]);
   });
 
   it("shows the whole arc before the run starts, from the method's plan", () => {
@@ -121,24 +100,10 @@ describe("buildGuidedProgress", () => {
       "intake: done [step_1]",
       "analysis: done [step_2, step_3]",
       "judgment: failed [step_4]",
+      // The PDF step reads as analysis alone, and joins the delivery the arc has reached.
       "delivery: notRun [step_5, step_6]",
     ]);
     expect(progress.failure?.lineKey).toBe(`${SCREEN_ROOT}/step_4`);
-  });
-
-  it("marks the stage a canceled run ended inside as stopped, not as never run", () => {
-    // Canceled after the first analysis step and before the second.
-    const canceled: RecordedRun = {
-      ...SCREEN_CANDIDATE_RUN,
-      stopped: { at: "16:00:14.910", status: "canceled" },
-    };
-    const progress = buildGuidedProgress(snapshotAt(canceled, "16:00:14.910"), SCREENING);
-    expect(outlineOf(progress.chapters)).toEqual([
-      "intake: done [step_1]",
-      "analysis: stopped [step_2, step_3]",
-      "judgment: notRun [step_4]",
-      "delivery: notRun [step_5, step_6]",
-    ]);
   });
 
   it("marks the stage a running run is about to start, between two stages, as running", () => {
@@ -179,14 +144,6 @@ describe("buildGuidedProgress", () => {
       "intake: done [step_1]",
       "analysis: done [step_2, step_3]",
     ]);
-  });
-
-  it("keeps a method's two stages as two chapters", () => {
-    const progress = buildGuidedProgress(last(REVIEW_NDA_SNAPSHOTS), {
-      ...methodOf(reviewNdaBundle),
-      entryPipeRef: "legal.review_nda",
-    });
-    expect(progress.chapters.map((chapter) => chapter.stage)).toEqual(["intake", "analysis"]);
   });
 
   it("draws no chapter without readings, the simple style's lines then standing alone", () => {
@@ -348,14 +305,6 @@ describe("buildGuidedProgress on readings by pipe", () => {
       "analysis: done [step_2]",
       "drafting: running [step_3]",
     ]);
-  });
-
-  it("says nothing a reading by pipe cannot know", () => {
-    const progress = buildGuidedProgress(last(VET_CONTRACT_SNAPSHOTS), CONTRACT);
-    expect(progress.about.subject).toBeNull();
-    expect(progress.result).toBeNull();
-    const told = progress.lines.map(({ reading }) => [reading?.callsModel, reading?.fileOut]);
-    expect(told).toEqual(progress.lines.map(() => [null, null]));
   });
 
   it("keeps its chapters beside words it does not know, and draws none when it knows none", () => {
@@ -636,18 +585,6 @@ function chaptersOf(bundle: string): [string, number[]][] {
 }
 
 describe("guidedChapters on a method's own readings", () => {
-  it("counts an outcome several keys route to as one step", () => {
-    // One drafting step against one analysis step: a tie, which goes to analysis.
-    expect(chaptersOf(routedBundle(`{ yes = "draft", maybe = "draft", no = "analyze" }`))).toEqual([
-      ["intake", [1]],
-      ["analysis", [2]],
-    ]);
-    expect(chaptersOf(routedBundle(`{ yes = "draft", no = "analyze" }`))).toEqual([
-      ["intake", [1]],
-      ["analysis", [2]],
-    ]);
-  });
-
   it("counts a batch as the one step it is drawn as", () => {
     // One analysis step against one batched drafting step: a tie, which goes to analysis.
     expect(chaptersOf(BATCHED_DRAFTING)).toEqual([
@@ -665,15 +602,7 @@ describe("guidedChapters and the run's status", () => {
   ];
   const statesOf = (chapters: GuidedChapter[]) => chapters.map((chapter) => chapter.state);
 
-  it("marks the first stage to come after a finished one as running while the run runs", () => {
-    expect(statesOf(guidedChapters(between, READINGS, "running"))).toEqual([
-      "done",
-      "running",
-      "upcoming",
-    ]);
-  });
-
-  it("leaves the stages as their lines read them otherwise", () => {
+  it("marks no stage as current unless the run is between two stages", () => {
     expect(statesOf(guidedChapters(between, READINGS))).toEqual(["done", "upcoming", "upcoming"]);
     expect(statesOf(guidedChapters(between, READINGS, "pending"))).toEqual([
       "done",

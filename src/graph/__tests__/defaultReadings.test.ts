@@ -222,7 +222,7 @@ describe("contractStepNumbers", () => {
 
 describe("siteOfRunPath", () => {
   it("writes every item as `item` and re-encodes an outcome key as a site path does", () => {
-    expect(siteOfRunPath("a.b/step_2/item_7/step_1")).toBe("a.b/step_2/item/step_1");
+    expect(siteOfRunPath("a.b/step_2/item_12/step_1")).toBe("a.b/step_2/item/step_1");
     expect(siteOfRunPath("a.b/outcome_high risk")).toBe("a.b/outcome_high%20risk");
     expect(siteOfRunPath("a.b/outcome_high%20risk")).toBe("a.b/outcome_high%20risk");
     expect(siteOfRunPath("a.b/outcome_100%")).toBe("a.b/outcome_100%25");

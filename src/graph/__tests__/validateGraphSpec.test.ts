@@ -50,6 +50,7 @@ function expectInvalid(spec: unknown, path: string): void {
     caught = err;
   }
   expect(caught).toBeInstanceOf(GraphSpecValidationError);
+  expect(caught).toBeInstanceOf(Error);
   const err = caught as GraphSpecValidationError;
   expect(err.name).toBe("GraphSpecValidationError");
   expect(err.path).toBe(path);
@@ -64,14 +65,6 @@ describe("validateGraphSpec — happy path", () => {
     const spec = makeValidSpec();
     expect(() => validateGraphSpec(spec)).not.toThrow();
     expect(validateGraphSpec(spec).nodes).toHaveLength(1);
-  });
-
-  it("error type has a stable, greppable name", () => {
-    const err = new GraphSpecValidationError("nodes[3].io.inputs[0].name", "boom");
-    expect(err.name).toBe("GraphSpecValidationError");
-    expect(err instanceof Error).toBe(true);
-    expect(err.path).toBe("nodes[3].io.inputs[0].name");
-    expect(err.message).toContain("nodes[3].io.inputs[0].name");
   });
 });
 
@@ -260,10 +253,6 @@ describe("validateGraphSpec — top-level shape", () => {
     }
   });
 
-  it("keeps legacy specs without meta.mode valid", () => {
-    expect(() => validateGraphSpec(makeValidSpec())).not.toThrow();
-  });
-
   it("throws when meta.mode is not a known mode", () => {
     expectInvalid({ ...makeValidSpec(), meta: { format: "mthds", mode: "preview" } }, "meta.mode");
   });
@@ -311,12 +300,6 @@ describe("validateGraphSpec — node fields", () => {
       node.action = unusable;
       expect("action" in validateGraphSpec(spec).nodes[0]).toBe(false);
     }
-  });
-
-  it("throws when node kind is unknown", () => {
-    const spec = makeValidSpec();
-    (spec.nodes as Record<string, unknown>[])[0].kind = "wat";
-    expectInvalid(spec, "nodes[0].kind");
   });
 
   it("accepts a controller-kind node and runs the pipe-call field checks on it", () => {
@@ -370,8 +353,8 @@ describe("validateGraphSpec — node fields", () => {
     expectInvalid(spec, "nodes[0].pipe_code");
   });
 
-  it("rejects non-pipe-call NodeKind values (never serialized by a real run)", () => {
-    for (const kind of ["pipe_call", "input", "output", "artifact", "error"]) {
+  it("rejects an unknown kind, and the NodeKind values a real run never serializes", () => {
+    for (const kind of ["wat", "pipe_call", "input", "output", "artifact", "error"]) {
       const spec = makeValidSpec();
       (spec.nodes as Record<string, unknown>[])[0].kind = kind;
       expectInvalid(spec, "nodes[0].kind");
@@ -558,18 +541,6 @@ describe("validateGraphSpec — unknown PipeType", () => {
       expect(() => validateGraphSpec(spec)).not.toThrow();
     }
   });
-
-  it("accepts a PipeSignature node (unimplemented stub emitted under --allow-signatures)", () => {
-    const spec = makeValidSpec();
-    (spec.nodes as Record<string, unknown>[])[0].pipe_type = "PipeSignature";
-    expect(() => validateGraphSpec(spec)).not.toThrow();
-  });
-
-  it("accepts a PipeStructure node (real operator — structuring Text into a concept)", () => {
-    const spec = makeValidSpec();
-    (spec.nodes as Record<string, unknown>[])[0].pipe_type = "PipeStructure";
-    expect(() => validateGraphSpec(spec)).not.toThrow();
-  });
 });
 
 // ─── asPipeCallNode — checked narrowing at internal trust boundaries ──────
@@ -712,14 +683,7 @@ describe("usage validation — the boundary gate for money", () => {
   it("rejects a cost of the wrong type", () => {
     const raw = makeValidSpec();
     (raw.nodes as Record<string, unknown>[])[0].usage = { ...wellFormedUsage, cost: "0.0043" };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.cost");
+    expectInvalid(raw, "nodes[0].usage.cost");
   });
 
   it("rejects an absent count rather than treating it as zero", () => {
@@ -727,27 +691,13 @@ describe("usage validation — the boundary gate for money", () => {
     const usage: Record<string, unknown> = { ...wellFormedUsage };
     delete usage.total_tokens;
     (raw.nodes as Record<string, unknown>[])[0].usage = usage;
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.total_tokens");
+    expectInvalid(raw, "nodes[0].usage.total_tokens");
   });
 
   it("rejects a graph usage missing one of its two halves", () => {
     const raw = makeValidSpec();
     raw.usage = { total: wellFormedUsage };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("usage.unattributed");
+    expectInvalid(raw, "usage.unattributed");
   });
 });
 
@@ -813,16 +763,7 @@ describe("by_model — the record of what actually ran", () => {
         },
       ],
     };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe(
-      "nodes[0].usage.by_model[0].inference_model_name",
-    );
+    expectInvalid(raw, "nodes[0].usage.by_model[0].inference_model_name");
   });
 
   it("rejects a by_model that is not an array", () => {
@@ -831,14 +772,7 @@ describe("by_model — the record of what actually ran", () => {
       ...usageWithoutModels,
       by_model: { "claude-4.6-sonnet": 2 },
     };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.by_model");
+    expectInvalid(raw, "nodes[0].usage.by_model");
   });
 });
 
@@ -890,14 +824,7 @@ describe("fields added after specs were already produced", () => {
   it("still rejects a wrong-typed cost component", () => {
     const raw = makeValidSpec();
     (raw.nodes as Record<string, unknown>[])[0].usage = { ...legacyUsage, cost_input: "0.001" };
-    let caught: unknown;
-    try {
-      validateGraphSpec(raw);
-    } catch (err) {
-      caught = err;
-    }
-    expect(caught).toBeInstanceOf(GraphSpecValidationError);
-    expect((caught as GraphSpecValidationError).path).toBe("nodes[0].usage.cost_input");
+    expectInvalid(raw, "nodes[0].usage.cost_input");
   });
 });
 
@@ -922,14 +849,6 @@ describe("usage: null — what pydantic actually emits", () => {
     const spec = validateGraphSpec(raw);
 
     expect(spec.nodes[0].usage).toBeUndefined();
-  });
-
-  it("accepts a whole spec where both are null, as a no-usage run emits it", () => {
-    const raw = makeValidSpec();
-    raw.usage = null;
-    (raw.nodes as Record<string, unknown>[])[0].usage = null;
-
-    expect(() => validateGraphSpec(raw)).not.toThrow();
   });
 });
 

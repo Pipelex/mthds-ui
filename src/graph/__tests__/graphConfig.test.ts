@@ -84,13 +84,7 @@ describe("theme palettes", () => {
 
 describe("getPaletteColors", () => {
   it("returns the dark palette by default", () => {
-    const colors = getPaletteColors();
-    expect(colors["--color-pipe"]).toBe(DARK_PALETTE_COLORS["--color-pipe"]);
-  });
-
-  it("returns an object with all palette keys", () => {
-    const colors = getPaletteColors();
-    expect(Object.keys(colors).length).toBeGreaterThan(10);
+    expect(getPaletteColors()).toBe(DARK_PALETTE_COLORS);
   });
 });
 

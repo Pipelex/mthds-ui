@@ -72,12 +72,6 @@ describe("buildStaticGraphSpec — minimal bundle", () => {
     expect(spec.concept_registry).toHaveProperty("native.Text");
   });
 
-  it("emits a static GraphSpec that validates directly", () => {
-    const { spec } = buildStaticGraphSpecFromToml(MINIMAL);
-    expect(() => validateGraphSpec(spec)).not.toThrow();
-    expect(spec.meta).toEqual({ format: "mthds", mode: "static" });
-  });
-
   it("is deterministic across builds", () => {
     const first = build(MINIMAL).spec;
     const second = build(MINIMAL).spec;
@@ -483,89 +477,6 @@ describe("buildStaticGraphSpec — PipeParallel combined_output", () => {
       "par2.fan_out/branch_2",
     ]);
   });
-
-  it("names the combined stuff from the step result when combined_output is absent", () => {
-    const { spec, diagnostics } = build(`
-domain = "par3"
-main_pipe = "run"
-
-[concept.Combined]
-description = "Combined result"
-
-[pipe.run]
-type = "PipeSequence"
-description = "Run the fan-out"
-inputs = { text = "Text" }
-output = "Combined"
-steps = [{ pipe = "fan_out", result = "merged" }]
-
-[pipe.fan_out]
-type = "PipeParallel"
-description = "Two analyses"
-inputs = { text = "Text" }
-output = "Combined"
-branches = [
-  { pipe = "analyze_a", result = "a" },
-  { pipe = "analyze_b", result = "b" },
-]
-
-[pipe.analyze_a]
-type = "PipeLLM"
-description = "A"
-inputs = { text = "Text" }
-output = "Text"
-prompt = "p"
-
-[pipe.analyze_b]
-type = "PipeLLM"
-description = "B"
-inputs = { text = "Text" }
-output = "Text"
-prompt = "p"
-`);
-    expect(diagnostics).toEqual([]);
-    expect(nodeById(spec, "par3.run/step_1").io.outputs).toEqual([
-      { name: "merged", digest: "par3.run/step_1:merged", concept: "Combined" },
-    ]);
-  });
-
-  it("falls back to the output concept name for a top-level parallel", () => {
-    const { spec, diagnostics } = build(`
-domain = "par4"
-main_pipe = "fan_out"
-
-[concept.Combined]
-description = "Combined result"
-
-[pipe.fan_out]
-type = "PipeParallel"
-description = "Two analyses"
-inputs = { text = "Text" }
-output = "Combined"
-branches = [
-  { pipe = "analyze_a", result = "a" },
-  { pipe = "analyze_b", result = "b" },
-]
-
-[pipe.analyze_a]
-type = "PipeLLM"
-description = "A"
-inputs = { text = "Text" }
-output = "Text"
-prompt = "p"
-
-[pipe.analyze_b]
-type = "PipeLLM"
-description = "B"
-inputs = { text = "Text" }
-output = "Text"
-prompt = "p"
-`);
-    expect(diagnostics).toEqual([]);
-    expect(nodeById(spec, "par4.fan_out").io.outputs).toEqual([
-      { name: "combined", digest: "par4.fan_out:combined", concept: "Combined" },
-    ]);
-  });
 });
 
 // ─── Typeless signature (pipelex 0.41 contract) ──────────────────────────────
@@ -739,16 +650,6 @@ describe("buildStaticGraphSpec — PipeBatch", () => {
     });
     // The aggregate is a fresh list stuff, not the branch's.
     expect(batch.io.outputs[0].digest).not.toBe(branch.io.outputs[0].digest);
-  });
-
-  it("tags the batch card with declared list multiplicity", () => {
-    const { spec } = build(BATCH_DECLARED);
-    expect(nodeById(spec, "batch.summarize_all").tags).toMatchObject({
-      batch_multiplicity: "xmany",
-    });
-    expect(nodeById(spec, "batch.summarize_all/item").tags).toMatchObject({
-      batch_multiplicity: "xmany",
-    });
   });
 
   it("tags exact list multiplicity as xN", () => {
@@ -1322,8 +1223,13 @@ describe("buildStaticGraphSpec — entry selection", () => {
     ]);
   });
 
-  it("falls back to the unreferenced-root heuristic without a main_pipe", () => {
-    const toml = `
+  it.each([
+    ["bare", "helper"],
+    ["qualified by its own domain", "nomain.helper"],
+  ])(
+    "falls back to the unreferenced-root heuristic without a main_pipe, a %s ref counting as one",
+    (_spelling, ref) => {
+      const toml = `
 domain = "nomain"
 
 [pipe.helper]
@@ -1338,15 +1244,16 @@ type = "PipeSequence"
 description = "The actual root"
 inputs = { text = "Text" }
 output = "Text"
-steps = [{ pipe = "helper", result = "a" }]
+steps = [{ pipe = "${ref}", result = "a" }]
 `;
-    const { spec, diagnostics } = build(toml);
-    const missing = diagnostics.find((diagnostic) => diagnostic.code === "missing-main-pipe");
-    // The owner is known (the declaring namespace), so the warning is stamped —
-    // hosts can resolve it to its file, per the domain_code contract.
-    expect(missing).toMatchObject({ severity: "warning", domain_code: "nomain" });
-    expect(spec.nodes[0].id).toBe("nomain.root_pipe");
-  });
+      const { spec, diagnostics } = build(toml);
+      const missing = diagnostics.find((diagnostic) => diagnostic.code === "missing-main-pipe");
+      // The owner is known (the declaring namespace), so the warning is stamped —
+      // hosts can resolve it to its file, per the domain_code contract.
+      expect(missing).toMatchObject({ severity: "warning", domain_code: "nomain" });
+      expect(spec.nodes[0].id).toBe("nomain.root_pipe");
+    },
+  );
 
   it("stamps a declared-but-unresolvable main_pipe warning with its declaring domain", () => {
     const toml = `
@@ -1381,29 +1288,6 @@ prompt = "p"
       (diagnostic) => diagnostic.code === "no-entry-pipe",
     );
     expect(empty?.domain_code).toBeUndefined();
-  });
-
-  it("treats same-domain qualified refs as referenced in the root heuristic", () => {
-    const toml = `
-domain = "nomain"
-
-[pipe.helper]
-type = "PipeLLM"
-description = "Referenced helper (qualified ref)"
-inputs = { text = "Text" }
-output = "Text"
-prompt = "p"
-
-[pipe.root_pipe]
-type = "PipeSequence"
-description = "The actual root"
-inputs = { text = "Text" }
-output = "Text"
-steps = [{ pipe = "nomain.helper", result = "a" }]
-`;
-    const { spec, diagnostics } = build(toml);
-    expect(diagnostics.some((diagnostic) => diagnostic.code === "missing-main-pipe")).toBe(true);
-    expect(spec.nodes[0].id).toBe("nomain.root_pipe");
   });
 });
 

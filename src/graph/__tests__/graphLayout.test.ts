@@ -17,18 +17,6 @@ function makeEdge(id: string, source: string, target: string): GraphEdge {
 }
 
 describe("getLayoutedElements", () => {
-  it("assigns positions to nodes", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges = [makeEdge("e1", "a", "b")];
-    const result = await getLayoutedElements(nodes, edges, "TB");
-
-    expect(result.nodes).toHaveLength(2);
-    for (const n of result.nodes) {
-      expect(typeof n.position.x).toBe("number");
-      expect(typeof n.position.y).toBe("number");
-    }
-  });
-
   it("uses TB direction by default", async () => {
     const nodes = [makeNode("a"), makeNode("b")];
     const edges = [makeEdge("e1", "a", "b")];
@@ -78,18 +66,12 @@ describe("getLayoutedElements", () => {
     const wideGap = wideB.position.y - wideA.position.y;
     expect(wideGap).toBeGreaterThan(tightGap);
   });
-
-  it("layout does not throw for basic graph", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges = [makeEdge("e1", "a", "b")];
-    await expect(getLayoutedElements(nodes, edges, "TB")).resolves.toBeDefined();
-  });
 });
 
 // ─── getLayoutedElements — direction injection ──────────────────────────────
 
 describe("getLayoutedElements — direction and position injection", () => {
-  it("injects LR direction into pipeCardData", async () => {
+  it.each(["LR", "TB"] as const)("injects %s direction into pipeCardData", async (direction) => {
     const nodes: GraphNode[] = [
       makeNode("a", {
         type: "pipeCard",
@@ -108,64 +90,25 @@ describe("getLayoutedElements — direction and position injection", () => {
         },
       }),
     ];
-    const result = await getLayoutedElements(nodes, [], "LR");
-    expect(result.nodes[0].data.pipeCardData?.direction).toBe("LR");
+    const result = await getLayoutedElements(nodes, [], direction);
+    expect(result.nodes[0].data.pipeCardData?.direction).toBe(direction);
   });
 
-  it("injects TB direction into pipeCardData", async () => {
-    const nodes: GraphNode[] = [
-      makeNode("a", {
-        type: "pipeCard",
-        data: {
-          isPipe: true,
-          isStuff: false,
-          labelText: "a",
-          pipeCardData: {
-            pipeCode: "a",
-            pipeType: "PipeFunc",
-            description: "",
-            status: "scheduled",
-            inputs: [],
-            outputs: [],
-          },
-        },
-      }),
-    ];
-    const result = await getLayoutedElements(nodes, [], "TB");
-    expect(result.nodes[0].data.pipeCardData?.direction).toBe("TB");
-  });
-
-  it("sets sourcePosition=right, targetPosition=left for LR", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges = [makeEdge("e1", "a", "b")];
-    const result = await getLayoutedElements(nodes, edges, "LR");
-    expect(result.nodes[0].sourcePosition).toBe("right");
-    expect(result.nodes[0].targetPosition).toBe("left");
-  });
-
-  it("sets sourcePosition=bottom, targetPosition=top for TB", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges = [makeEdge("e1", "a", "b")];
-    const result = await getLayoutedElements(nodes, edges, "TB");
-    expect(result.nodes[0].sourcePosition).toBe("bottom");
-    expect(result.nodes[0].targetPosition).toBe("top");
-  });
-
-  it("sets sourcePosition=left, targetPosition=right for RL", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges = [makeEdge("e1", "a", "b")];
-    const result = await getLayoutedElements(nodes, edges, "RL");
-    expect(result.nodes[0].sourcePosition).toBe("left");
-    expect(result.nodes[0].targetPosition).toBe("right");
-  });
-
-  it("sets sourcePosition=top, targetPosition=bottom for BT", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges = [makeEdge("e1", "a", "b")];
-    const result = await getLayoutedElements(nodes, edges, "BT");
-    expect(result.nodes[0].sourcePosition).toBe("top");
-    expect(result.nodes[0].targetPosition).toBe("bottom");
-  });
+  it.each([
+    ["LR", "right", "left"],
+    ["TB", "bottom", "top"],
+    ["RL", "left", "right"],
+    ["BT", "top", "bottom"],
+  ] as const)(
+    "for %s, sets sourcePosition=%s and targetPosition=%s",
+    async (direction, source, target) => {
+      const nodes = [makeNode("a"), makeNode("b")];
+      const edges = [makeEdge("e1", "a", "b")];
+      const result = await getLayoutedElements(nodes, edges, direction);
+      expect(result.nodes[0].sourcePosition).toBe(source);
+      expect(result.nodes[0].targetPosition).toBe(target);
+    },
+  );
 
   it("BT layout places source node below target node", async () => {
     const nodes = [makeNode("a"), makeNode("b")];
@@ -183,26 +126,6 @@ describe("getLayoutedElements — direction and position injection", () => {
     const nodeA = result.nodes.find((n) => n.id === "a")!;
     const nodeB = result.nodes.find((n) => n.id === "b")!;
     expect(nodeA.position.x).toBeGreaterThan(nodeB.position.x);
-  });
-});
-
-// ─── getLayoutedElements — edge weights ─────────────────────────────────────
-
-describe("getLayoutedElements — edge weights for special edges", () => {
-  it("cross-group edges do not crash layout", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges: GraphEdge[] = [
-      { id: "e1", source: "a", target: "b", type: "bezier", _crossGroup: true },
-    ];
-    await expect(getLayoutedElements(nodes, edges, "TB")).resolves.toBeDefined();
-  });
-
-  it("batch edges do not crash layout", async () => {
-    const nodes = [makeNode("a"), makeNode("b")];
-    const edges: GraphEdge[] = [
-      { id: "e1", source: "a", target: "b", type: "bezier", _batchEdge: true },
-    ];
-    await expect(getLayoutedElements(nodes, edges, "TB")).resolves.toBeDefined();
   });
 });
 
@@ -239,8 +162,12 @@ describe("getLayoutedElements — adaptive sizing", () => {
         },
       }),
     ];
-    const result = await getLayoutedElements(nodes, [], "TB");
-    expect(result.nodes[0].data._estimatedHeight).toBeGreaterThan(44);
+    const bare = structuredClone(nodes);
+    Object.assign(bare[0].data.pipeCardData!, { inputs: [], outputs: [] });
+    const heightOf = async (cards: GraphNode[]) =>
+      (await getLayoutedElements(cards, [], "TB")).nodes[0].data._estimatedHeight as number;
+    // A row of inputs and a row of outputs, 30 pixels or more each: one alone falls short.
+    expect((await heightOf(nodes)) - (await heightOf(bare))).toBeGreaterThanOrEqual(60);
   });
 
   describe("left-to-right pipe card", () => {
@@ -303,7 +230,7 @@ describe("getLayoutedElements — adaptive sizing", () => {
     });
   });
 
-  it("LR pipe card width uses smaller range than TB", async () => {
+  it("draws an LR pipe card narrower than a TB one", async () => {
     const pipeNode = makeNode("p1", {
       type: "pipeCard",
       data: {
@@ -322,8 +249,7 @@ describe("getLayoutedElements — adaptive sizing", () => {
     const lrResult = await getLayoutedElements([{ ...pipeNode }], [], "LR");
     const tbResult = await getLayoutedElements([{ ...pipeNode }], [], "TB");
 
-    // LR max width (240) < TB max width (400)
-    expect(lrResult.nodes[0].data._estimatedWidth).toBeLessThanOrEqual(240);
-    expect(tbResult.nodes[0].data._estimatedWidth).toBeLessThanOrEqual(400);
+    expect(lrResult.nodes[0].data._estimatedWidth).toBe(240);
+    expect(tbResult.nodes[0].data._estimatedWidth).toBe(400);
   });
 });

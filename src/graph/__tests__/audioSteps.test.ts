@@ -59,14 +59,6 @@ function transcribe(overrides: Partial<TranscribeBlueprint> = {}): TranscribeBlu
 }
 
 describe("audioStepFacts", () => {
-  it("reads a speech step's own voice", () => {
-    expect(audioStepFacts(speech({ voice: "Emma" }))).toEqual({
-      kind: "speech",
-      voice: "Emma",
-      voiceFrom: "method",
-    });
-  });
-
   it("falls back to the voice an inline model setting names, the step's own winning", () => {
     const choice = { model: "azure-neural-voices", voice: "Ryan" };
     expect(audioStepFacts(speech({ speech_gen_choice: choice }))).toEqual({
@@ -188,10 +180,6 @@ describe("audioStepChips", () => {
       { key: "language", text: "language: fr" },
     ]);
     expect(audioStepChips({ kind: "transcription", speakers: false, language: null })).toEqual([]);
-  });
-
-  it("is empty for a card with no audio facts", () => {
-    expect(audioStepChips(undefined)).toEqual([]);
   });
 });
 

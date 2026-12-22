@@ -58,16 +58,15 @@ prompt = "Translate: @text"
 
 describe("mthds-sources embed", () => {
   it("builds the static graph of a single-file method", () => {
-    const props = loadSources([{ name: "bundle.mthds", content: summarizer("Summarize it") }]);
+    const description = 'Ends at </script><script>alert("x")</script> and opens <!-- a comment';
+    const props = loadSources([{ name: "bundle.mthds", content: summarizer(description) }]);
     expect(props.graphspec?.meta?.mode).toBe("static");
     expect(props.graphspec?.pipeline_ref).toEqual({ domain: "demo", main_pipe: "summarize" });
     expect(props.graphspec?.nodes.map((node) => node.id)).toEqual(["demo.summarize"]);
-  });
-
-  it("shows no validation widget for a method the builder read without a note", () => {
-    const props = loadSources([{ name: "bundle.mthds", content: summarizer("Summarize it") }]);
+    // Text that looks like HTML reaches the drawn method as the file wrote it.
+    expect(props.graphspec?.pipe_registry?.["demo.summarize"]?.description).toBe(description);
+    // The builder noted nothing, so no validation widget shows.
     expect(props.validationState).toBeUndefined();
-    expect(props.validationIssues).toBeUndefined();
   });
 
   it("applies the config embed beside it", () => {
@@ -80,14 +79,6 @@ describe("mthds-sources embed", () => {
   });
 
   describe("file order", () => {
-    it("leads with bundle.mthds when several files declare main_pipe", () => {
-      const props = loadSources([
-        { name: "translate.mthds", content: TRANSLATOR },
-        { name: "bundle.mthds", content: summarizer("Summarize it") },
-      ]);
-      expect(props.graphspec?.pipeline_ref?.main_pipe).toBe("summarize");
-    });
-
     it("leads with the file declaring main_pipe, so its declaration wins a clash", () => {
       // Both files define `summarize`; the merge keeps the first declaration, so
       // the entry point must lead even when the page lists a helper first.
@@ -124,15 +115,6 @@ describe("mthds-sources embed", () => {
       expect(props.validationState).toBeUndefined();
       // More than the signature stub the root file alone would draw.
       expect(props.graphspec?.nodes.length).toBeGreaterThan(1);
-    });
-  });
-
-  describe("text that looks like HTML", () => {
-    const HOSTILE = 'Ends at </script><script>alert("x")</script> and opens <!-- a comment';
-
-    it("round-trips a TOML containing </script> into the drawn method", () => {
-      const props = loadSources([{ name: "bundle.mthds", content: summarizer(HOSTILE) }]);
-      expect(props.graphspec?.pipe_registry?.["demo.summarize"]?.description).toBe(HOSTILE);
     });
   });
 
@@ -275,25 +257,17 @@ steps = [{ pipe = "missing_step", result = "out" }]
     expect(props.graphspec).toBeNull();
   });
 
-  it("names the embed when its JSON does not parse", () => {
+  it.each([
+    ["whose JSON does not parse, naming the embed", "[{", /mthds-sources/],
+    ["holding JSON null instead of treating it as absent", "null", /JSON array/],
+  ])("refuses a sources element %s", (_element, mthdsSources, message) => {
     expect(() =>
       loadStandaloneEmbeds({
         config: null,
         graphspec: null,
-        mthdsSources: "[{",
+        mthdsSources,
         pipeIoArtifacts: null,
       }),
-    ).toThrow(/mthds-sources/);
-  });
-
-  it("refuses a sources element holding JSON null instead of treating it as absent", () => {
-    expect(() =>
-      loadStandaloneEmbeds({
-        config: null,
-        graphspec: null,
-        mthdsSources: "null",
-        pipeIoArtifacts: null,
-      }),
-    ).toThrow(/JSON array/);
+    ).toThrow(message);
   });
 });

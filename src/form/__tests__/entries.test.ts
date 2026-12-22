@@ -76,20 +76,107 @@ import type {
   UploadedFile,
   UseMethodFormOptions,
 } from "@form/react/index";
+import * as kernel from "@pipelex/mthds-form";
 import * as kernelReact from "@pipelex/mthds-form/react";
 import type { UploadedFile as KernelUploadedFile } from "@pipelex/mthds-form/react";
 
+/**
+ * The strings a host supplying a complete `FieldStrings`, rather than a partial
+ * override, adds for each group of controls, by the kernel that brought them.
+ */
+const STRING_GROUPS: [string, readonly (keyof FieldStrings)[]][] = [
+  [
+    "a PDF the browser cannot show and the picture viewer (kernel 0.26.0)",
+    [
+      "pdfViewerUnavailable",
+      "openInNewTab",
+      "viewImage",
+      "imagePosition",
+      "previousImage",
+      "nextImage",
+      "openOriginal",
+    ],
+  ],
+  [
+    "the camera (kernel 0.38.0)",
+    [
+      "takePhoto",
+      "takePhotoAria",
+      "addPage",
+      "photoPage",
+      "photoImage",
+      "photoDocument",
+      "retakePhoto",
+      "removePhoto",
+      "readingPhoto",
+      "photoUndecodable",
+      "photoNotKept",
+      "photoPagesChip",
+      "photoChip",
+    ],
+  ],
+  [
+    "the controls drawn from a method's meaning (kernel 0.44.0)",
+    [
+      "numberLocale",
+      "problemBelowMinimum",
+      "problemAboveMaximum",
+      "problemNotAbove",
+      "problemNotBelow",
+      "problemNotInteger",
+      "problemNotFinite",
+      "problemTooShort",
+      "problemTooLong",
+      "problemPattern",
+      "problemFormat",
+      "problemNonexistentTime",
+      "problemInItem",
+      "lengthCounter",
+      "lengthCounterAria",
+      "examplesLabel",
+      "useExampleAria",
+      "formatPlaceholder",
+      "questionPlaceholder",
+      "scaleStepAria",
+      "foldedGroupShow",
+      "foldedGroupHide",
+      "pasteScreenshot",
+      "pasteNoImage",
+      "pasteUnavailable",
+      "scanPages",
+      "scanPagesAria",
+      "aggregateSum",
+      "aggregateAverage",
+      "verdictCountsAria",
+      "recordDetails",
+      "meterValueText",
+      "sliderUnset",
+      "runWaitsToFix",
+    ],
+  ],
+];
+
 describe("the ./form entry", () => {
-  it("carries the rules that write a chosen file into a value", () => {
-    expect(form.sourceFileValue).toBeTypeOf("function");
-    expect(form.addChosenFiles).toBeTypeOf("function");
-    expect(form.chosenFilesAdded).toBeTypeOf("function");
-    expect(form.roomForChosenFiles).toBeTypeOf("function");
+  it("re-exports the kernel's core entry wholesale", () => {
+    expect(Object.keys(form).sort()).toEqual(Object.keys(kernel).sort());
   });
 
-  it("carries the helpers that read an example back and compare two forms", () => {
-    expect(form.runValuesFromInputs).toBeTypeOf("function");
-    expect(form.sameRunValues).toBeTypeOf("function");
+  // By name, since the comparison above stays green when the kernel itself drops one.
+  it("carries the rules of the sources and the camera, and the helpers that compare two forms", () => {
+    const helpers = [
+      // What writes a chosen file into a value.
+      "sourceFileValue",
+      "addChosenFiles",
+      "chosenFilesAdded",
+      "roomForChosenFiles",
+      // What reads an example back and compares two forms.
+      "runValuesFromInputs",
+      "sameRunValues",
+      // Kernel 0.38.0: a document input accepting PDF and an image input
+      // accepting JPEG are offered the camera on a touch screen.
+      "takesPhotos",
+    ] as const;
+    for (const helper of helpers) expect(form[helper], helper).toBeTypeOf("function");
   });
 
   it("carries the sources' shapes, the same ones the react entry carries", () => {
@@ -119,12 +206,6 @@ describe("the ./form entry", () => {
     expect(form.loadedRunValue).toBeTypeOf("function");
     expectTypeOf<CoreLoadText>().toEqualTypeOf<(url: string) => Promise<string>>();
     expectTypeOf<CoreLoadText>().toEqualTypeOf<LoadText>();
-  });
-
-  it("carries the rule that says which file inputs the camera fills", () => {
-    // Kernel 0.38.0: a document input accepting PDF and an image input
-    // accepting JPEG are offered the camera on a touch screen.
-    expect(form.takesPhotos).toBeTypeOf("function");
   });
 
   it("carries the readers of a transcript, for a host drawing or saving one its own way", () => {
@@ -241,6 +322,18 @@ describe("the ./form entry", () => {
 });
 
 describe("the ./form/react entry", () => {
+  it("re-exports the kernel's react entry wholesale, beside the panel and its submit path", () => {
+    expect(Object.keys(formReact).sort()).toEqual(
+      [
+        ...Object.keys(kernelReact),
+        "RunPanel",
+        "defaultValidationTranslate",
+        "runSubmitGate",
+        "summarizeVerdict",
+      ].sort(),
+    );
+  });
+
   it("carries the sources' controls, for a host rendering its own form", () => {
     expect(formReact.FillWithExample).toBeTypeOf("function");
     expect(formReact.FilePicker).toBeTypeOf("function");
@@ -523,22 +616,6 @@ describe("the ./form/react entry", () => {
     }
   });
 
-  it("carries the strings of a PDF the browser cannot show and of the picture viewer", () => {
-    // Kernel 0.26.0. A host supplying a complete `FieldStrings` adds these.
-    const keys = [
-      "pdfViewerUnavailable",
-      "openInNewTab",
-      "viewImage",
-      "imagePosition",
-      "previousImage",
-      "nextImage",
-      "openOriginal",
-    ] as const satisfies readonly (keyof FieldStrings)[];
-    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
-      for (const key of keys) expect(strings[key], key).toBeDefined();
-    }
-  });
-
   it("carries the heading of a search result's sources, and where a citation leads", () => {
     // Kernel 0.27.0. A host supplying a complete `FieldStrings` adds
     // `searchSources`; a host typesetting its own text links citations through
@@ -689,29 +766,6 @@ describe("the ./form/react entry", () => {
     >();
   });
 
-  it("carries the camera's strings, in every supplied language", () => {
-    // Kernel 0.38.0. A host supplying a complete `FieldStrings` adds them.
-    const keys = [
-      "takePhoto",
-      "takePhotoAria",
-      "addPage",
-      "photoPage",
-      "photoImage",
-      "photoDocument",
-      "retakePhoto",
-      "removePhoto",
-      "readingPhoto",
-      "photoUndecodable",
-      "photoNotKept",
-      "photoPagesChip",
-      "photoChip",
-    ] as const satisfies readonly (keyof FieldStrings)[];
-    for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
-      for (const key of keys) expect(strings[key], key).toBeDefined();
-      expect(strings.photoPagesChip("Invoice", 2)).toBeTypeOf("string");
-    }
-  });
-
   it("carries the line a composer's action row says it waits for", () => {
     // Kernel 0.34.0. A host supplying a complete `FieldStrings` adds it.
     expectTypeOf<FieldStrings["runWaitsFor"]>().toEqualTypeOf<
@@ -722,45 +776,16 @@ describe("the ./form/react entry", () => {
     }
   });
 
-  it("carries the strings of the controls drawn from a method's meaning (kernel 0.44.0)", () => {
-    // A host supplying a complete `FieldStrings` rather than a partial
-    // override adds every one of them.
-    const keys = [
-      "numberLocale",
-      "problemBelowMinimum",
-      "problemAboveMaximum",
-      "problemNotAbove",
-      "problemNotBelow",
-      "problemNotInteger",
-      "problemNotFinite",
-      "problemTooShort",
-      "problemTooLong",
-      "problemPattern",
-      "problemFormat",
-      "problemNonexistentTime",
-      "problemInItem",
-      "lengthCounter",
-      "lengthCounterAria",
-      "examplesLabel",
-      "useExampleAria",
-      "formatPlaceholder",
-      "questionPlaceholder",
-      "scaleStepAria",
-      "foldedGroupShow",
-      "foldedGroupHide",
-      "pasteScreenshot",
-      "pasteNoImage",
-      "pasteUnavailable",
-      "scanPages",
-      "scanPagesAria",
-      "aggregateSum",
-      "aggregateAverage",
-      "verdictCountsAria",
-      "recordDetails",
-      "meterValueText",
-      "sliderUnset",
-      "runWaitsToFix",
-    ] as const satisfies readonly (keyof FieldStrings)[];
+  it.each(STRING_GROUPS)(
+    "carries the strings of %s, in every supplied language",
+    (_group, keys) => {
+      for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
+        for (const key of keys) expect(strings[key], key).toBeDefined();
+      }
+    },
+  );
+
+  it("carries the strings that word a value, in every supplied language", () => {
     expectTypeOf<FieldStrings["lengthCounterAria"]>().toEqualTypeOf<
       (count: number, max: number) => string
     >();
@@ -770,7 +795,7 @@ describe("the ./form/react entry", () => {
       (name: string, problem: string, more: number) => string
     >();
     for (const strings of [formReact.EN_FIELD_STRINGS, formReact.FR_FIELD_STRINGS]) {
-      for (const key of keys) expect(strings[key], key).toBeDefined();
+      expect(strings.photoPagesChip("Invoice", 2)).toBeTypeOf("string");
       expect(strings.lengthCounterAria(12, 10)).toBeTypeOf("string");
       expect(strings.useExampleAria("Paris")).toBeTypeOf("string");
       expect(strings.runWaitsToFix("Email", strings.problemFormat("email"), 2)).toBeTypeOf(

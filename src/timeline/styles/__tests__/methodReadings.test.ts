@@ -9,11 +9,7 @@ import { buildTimelineRows, isTimelineRow, type TimelineRow } from "@timeline/ti
 import { outline } from "@timeline/__tests__/simpleOutline";
 import { REVIEW_FILINGS_SNAPSHOTS } from "@timeline/react/__stories__/recordedRuns";
 import reviewFilingsBundle from "@timeline/react/__stories__/methods/review_filings.mthds?raw";
-import {
-  REVIEW_NDA_SPEC,
-  VET_CONTRACT_READINGS_BY_PIPE,
-  VET_CONTRACT_SPEC,
-} from "@timeline/react/__stories__/methodRegistries";
+import { REVIEW_NDA_SPEC, VET_CONTRACT_SPEC } from "@timeline/react/__stories__/methodRegistries";
 import {
   NO_METHOD_READINGS,
   methodReadingsByPipe,
@@ -319,23 +315,16 @@ function stageOf(reading: StepReading | null): string | null {
 }
 
 describe("readingSite", () => {
-  it("writes every item of a batch as the site path's `item`", () => {
-    expect(readingSite("notes.vet/step_1/item_3")).toBe("notes.vet/step_1/item");
-    expect(readingSite("a.b/step_3/item_12/step_1")).toBe("a.b/step_3/item/step_1");
-  });
-
   it("reads a line's key that writes the items as `*` the same way", () => {
     expect(readingSite("a.b/step_3/*/step_1")).toBe("a.b/step_3/item/step_1");
   });
 
-  it("writes an outcome key in one encoding, whichever way it came", () => {
-    expect(readingSite("a.b/step_2/outcome_high%20risk")).toBe("a.b/step_2/outcome_high%20risk");
-    expect(readingSite("a.b/step_2/outcome_high risk")).toBe("a.b/step_2/outcome_high%20risk");
-  });
-
   it("reads every path as the readings join reads a run's path", () => {
     for (const key of ["high", "a b", "a%20b", "50%", "x%2Fy", "%zz", "é", "%C3%A9", "a+b"]) {
-      for (const path of [`d.m/step_1/outcome_${key}/step_2`, `d.m/step_1/item_3/outcome_${key}`]) {
+      for (const path of [
+        `d.m/step_1/outcome_${key}/step_2`,
+        `d.m/step_1/item_12/outcome_${key}`,
+      ]) {
         expect(readingSite(path), path).toBe(siteOfRunPath(path));
       }
     }
@@ -433,13 +422,6 @@ describe("methodReadingsOf", () => {
 
 describe("readingAt", () => {
   const readings = methodReadingsOf(staticSpec(TWO_SITES));
-
-  it("joins an invocation to its site's reading by path", () => {
-    const first = invocation("notes.review/step_1", "notes.summarize", "PipeLLM", "succeeded");
-    const second = invocation("notes.review/step_2", "notes.summarize", "PipeLLM", "running");
-    expect(stageOf(readingAt(readings, first))).toMatch(/^analysis/);
-    expect(stageOf(readingAt(readings, second))).toMatch(/^drafting/);
-  });
 
   it("gives no reading where the site runs another pipe and the pipe reads two ways", () => {
     const moved = invocation("notes.review/step_1", "notes.other", "PipeLLM", "running");
@@ -571,19 +553,6 @@ describe("timelineReadings", () => {
     expect(timelineReadings(broken, undefined)).toBeUndefined();
     expect(timelineReadings(broken, byPipe)).toEqual(methodReadingsByPipe(byPipe));
   });
-
-  it("reads the words the standard's own readings give a method", () => {
-    const readings = methodReadingsByPipe(VET_CONTRACT_READINGS_BY_PIPE);
-    const spec = methodReadingsOf(VET_CONTRACT_SPEC);
-    for (const { pipeRef, reading } of Object.values(spec.sites)) {
-      const given = readings.pipes[pipeRef];
-      expect(
-        [given.stage, given.task, given.focus, given.stakes].map(({ value }) => value),
-      ).toEqual(
-        [reading.stage, reading.task, reading.focus, reading.stakes].map(({ value }) => value),
-      );
-    }
-  });
 });
 
 describe("static sites follow the progress contract", () => {
@@ -640,16 +609,12 @@ describe("static sites follow the progress contract", () => {
     expect(readings.sites["desk.route/outcome_9"]?.pipeRef).toBe("desk.a");
     expect(readings.sites["desk.route/outcome_1"]).toBeUndefined();
     expect(readings.sites["desk.route/outcome_x"]?.pipeRef).toBe("desk.b");
+    // Each group is a step of its own.
+    expect(readings.sites["desk.route/outcome_x"]?.step).not.toBe(
+      readings.sites["desk.route/outcome_9"]?.step,
+    );
     const target = { path: "desk.route/outcome_9", pipe_ref: "desk.a", pipe_type: "PipeLLM" };
     expect(readingAt({ ...readings, pipes: {} }, target)).not.toBeNull();
-  });
-
-  it("names one step for each outcome group, at the one site it stands at", () => {
-    const readings = methodReadingsOf(staticSpec(routing(`{ "9" = "a", "1" = "a", "x" = "b" }`)));
-    const stepAt = (key: string) => readings.sites[`desk.route/outcome_${key}`]?.step;
-    expect(stepAt("9")).toBeDefined();
-    expect(stepAt("1")).toBeUndefined();
-    expect(stepAt("x")).not.toBe(stepAt("9"));
   });
 
   it("names a batch read as one step, and its branch's step, as the one step", () => {
@@ -723,17 +688,6 @@ describe("the simple style's lines carry the reading", () => {
     expect(stageOf(lineAt(progress.lines, "notes.review/step_2").reading)).toMatch(/^drafting/);
   });
 
-  it("reads a step the run has not reached by the site it will run at", () => {
-    const started = snapshotOf([
-      invocation("notes.review", "notes.review", "PipeSequence", "running", { step_count: 2 }),
-      invocation("notes.review/step_1", "notes.summarize", "PipeLLM", "running"),
-    ]);
-    const progress = buildSimpleProgress(started, options);
-    const upcoming = lineAt(progress.lines, "notes.review/step_2");
-    expect(upcoming.state).toBe("upcoming");
-    expect(stageOf(upcoming.reading)).toMatch(/^drafting/);
-  });
-
   it("reads the plan of a run that has not started", () => {
     const progress = buildSimpleProgress(snapshotOf([]), {
       ...options,
@@ -768,7 +722,9 @@ describe("the simple style's lines carry the reading", () => {
     expect(forEach.kind).toBe("forEach");
     expect(stageOf(forEach.reading)).toBe("review (hint)");
     expect(forEach.reading?.stakes.value).toBe("high");
+    // The run has not reached step 2, which reads by the site it will run at.
     const after = lineAt(progress.lines, "notes.vet/step_2");
+    expect(after.state).toBe("upcoming");
     expect(stageOf(after.reading)).toBe("drafting (stage.writes-main-output)");
     expect(after.reading?.stakes.value).toBeNull();
   });

@@ -932,27 +932,23 @@ describe("conditions ask a question (drawing v02)", () => {
     expect(questionOf(description)).toBeNull();
   });
 
-  it("claim_triage: the condition asks its verdict's question, each outcome answered by an option", () => {
-    const meaning = methodMeaning("claim_triage");
-    const condition = step(meaning, "answer_claim");
-    expect(condition.question).toBe("What to do with the claim?");
-    expect(
-      Object.fromEntries(Object.entries(condition.answers).map(([key, o]) => [key, o.label])),
-    ).toEqual({ approve: "Approve", investigate: "Investigate", deny: "Deny" });
-    expect(step(meaning, "assess_coverage").verdictRouted).toBe(true);
-  });
-
-  it("claim_triage's run graph: a templated expression asks the same question as the static one", () => {
+  it.each([
+    ["its static graph", () => methodMeaning("claim_triage")],
     // pipelex holds a run's `expression` as the template it renders, `{{ assessment.decision }}`.
-    const meaning = buildMethodMeaning(DRY_CLAIM_TRIAGE);
-    const condition = step(meaning, "answer_claim");
-    expect(condition.routesOnVerdict).toBe("decision");
-    expect(condition.question).toBe("What to do with the claim?");
-    expect(
-      Object.fromEntries(Object.entries(condition.answers).map(([key, o]) => [key, o.label])),
-    ).toEqual({ approve: "Approve", investigate: "Investigate", deny: "Deny" });
-    expect(step(meaning, "assess_coverage").verdictRouted).toBe(true);
-  });
+    ["its run graph, a templated expression", () => buildMethodMeaning(DRY_CLAIM_TRIAGE)],
+  ])(
+    "claim_triage, %s: the condition asks its verdict's question, each outcome answered by an option",
+    (_graph, read) => {
+      const meaning = read();
+      const condition = step(meaning, "answer_claim");
+      expect(condition.routesOnVerdict).toBe("decision");
+      expect(condition.question).toBe("What to do with the claim?");
+      expect(
+        Object.fromEntries(Object.entries(condition.answers).map(([key, o]) => [key, o.label])),
+      ).toEqual({ approve: "Approve", investigate: "Investigate", deny: "Deny" });
+      expect(step(meaning, "assess_coverage").verdictRouted).toBe(true);
+    },
+  );
 
   it.each([
     [{ expression: "assessment.decision" }, "assessment", "decision"],
@@ -1567,28 +1563,6 @@ prompt = "a cat"
     expect(pngFirst?.isFile).toBe(true);
     // The digest is named after the first branch's output; the meaning is not.
     expect({ ...webpFirst, digest: null }).toEqual({ ...pngFirst, digest: null });
-  });
-});
-
-describe("the consolidation task", () => {
-  it("reads a step's stated consolidation task as a hint", () => {
-    const meaning = buildMethodMeaning(
-      specOf(`
-domain = "t"
-main_pipe = "merge_notes"
-[pipe.merge_notes]
-type = "PipeLLM"
-description = "Merges the partial notes"
-hints = { task = "consolidation" }
-inputs = { notes = "Text[]" }
-output = "Text"
-prompt = "@notes"
-`),
-    );
-    expect(step(meaning, "merge_notes").task).toMatchObject({
-      value: "consolidation",
-      source: { from: "hint" },
-    });
   });
 });
 

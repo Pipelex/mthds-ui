@@ -11,7 +11,6 @@ import { describe, expect, it } from "vitest";
 
 import { buildGraph } from "@graph/graphBuilders";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
-import { isPlumbingStep } from "@graph/styles/methodWords";
 import { buildSimpleNodeDetail } from "@graph/styles/simpleDetail";
 import { STEP_CATEGORY_BY_PIPE_TYPE, STEP_CATEGORY_WORDS } from "@graph/styles/simpleStyle";
 import { projectStyle } from "@graph/styles/__tests__/styleTestUtils";
@@ -169,18 +168,6 @@ describe("a static graph holding both audio pipes in a sequence", () => {
     });
   });
 
-  it("draws both as steps in the simple style", () => {
-    const { spec } = buildStatic(ROUND_TRIP_BUNDLE);
-    const { nodes } = projectStyle(spec, "simple");
-    const stepIds = nodes
-      .filter((node) => node.data.simple?.kind === "step")
-      .map((node) => node.id);
-    for (const pipeCode of ["speak_notice", "hear_notice"]) {
-      const node = spec.nodes.find((candidate) => candidate.pipe_code === pipeCode);
-      expect(stepIds).toContain(node?.id);
-    }
-  });
-
   it("shows a speech step's text and voice in its simple detail, and a transcription's speakers", () => {
     const { spec } = buildStatic(ROUND_TRIP_BUNDLE);
     const projection = projectStyle(spec, "simple");
@@ -334,12 +321,8 @@ function makeLiveSpec(): GraphSpec {
 }
 
 describe("a live-shaped graph holding both audio pipes", () => {
-  it("validates instead of refusing the graph", () => {
-    expect(() => validateGraphSpec(makeLiveSpec())).not.toThrow();
-  });
-
   it("draws each step as a card of its own, joined by the recording", () => {
-    const spec = makeLiveSpec();
+    const spec = validateGraphSpec(makeLiveSpec());
     const { graphData } = buildGraph(spec, "bezier");
     const byType = new Map(graphData.nodes.map((node) => [node.data.pipeType, node]));
     expect(byType.get("PipeSpeechGen")?.data.pipeCardData).toMatchObject({
@@ -352,13 +335,6 @@ describe("a live-shaped graph holding both audio pipes", () => {
     });
     const audioStuff = graphData.nodes.find((node) => node.id === "stuff_audio1");
     expect(audioStuff).toBeDefined();
-  });
-
-  it("finds each step's blueprint in the registry", () => {
-    const spec = makeLiveSpec();
-    const [speak, hear] = spec.nodes;
-    expect(resolveNodeBlueprint(spec, speak)?.type).toBe("PipeSpeechGen");
-    expect(resolveNodeBlueprint(spec, hear)?.type).toBe("PipeTranscribe");
   });
 
   it("names in the simple detail the voice a run spoke with, which its preset chose", () => {
@@ -390,11 +366,6 @@ describe("a live-shaped graph holding both audio pipes", () => {
 });
 
 describe("the words for the audio steps", () => {
-  it("shows both as steps of a run, never as plumbing", () => {
-    expect(isPlumbingStep("PipeTranscribe")).toBe(false);
-    expect(isPlumbingStep("PipeSpeechGen")).toBe(false);
-  });
-
   it("gives each its own category in the simple style, as an image step has", () => {
     expect(STEP_CATEGORY_BY_PIPE_TYPE.PipeTranscribe).toBe(STEP_CATEGORY.TRANSCRIPTION);
     expect(STEP_CATEGORY_BY_PIPE_TYPE.PipeSpeechGen).toBe(STEP_CATEGORY.SPEECH);

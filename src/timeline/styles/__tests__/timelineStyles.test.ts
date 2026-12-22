@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_TIMELINE_STYLE,
-  TIMELINE_STYLE,
   TIMELINE_STYLE_IDS,
   TIMELINE_STYLES,
   isTimelineStyleId,
@@ -19,10 +18,6 @@ describe("the timeline style registry", () => {
     }
   });
 
-  it("keeps the detailed style as the default", () => {
-    expect(DEFAULT_TIMELINE_STYLE).toBe(TIMELINE_STYLE.DETAILED);
-  });
-
   it("knows its own ids and nothing else", () => {
     expect(isTimelineStyleId("simple")).toBe(true);
     expect(isTimelineStyleId("guided")).toBe(true);
@@ -35,7 +30,8 @@ describe("the timeline style registry", () => {
 });
 
 describe("resolveTimelineStyle", () => {
-  it("reads an unset style as the default", () => {
+  it("reads an unset style as the default, the detailed one", () => {
+    expect(DEFAULT_TIMELINE_STYLE).toBe("detailed");
     expect(resolveTimelineStyle(undefined)).toBe("detailed");
   });
 
