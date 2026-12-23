@@ -154,6 +154,19 @@ const STRING_GROUPS: [string, readonly (keyof FieldStrings)[]][] = [
       "runWaitsToFix",
     ],
   ],
+  [
+    "the app drop zone's headline and the link row beside an upload (kernel 0.58.0)",
+    [
+      "dropZoneLine",
+      "orPasteALink",
+      "givenLinkPlaceholder",
+      "linkRefused",
+      "cancelLink",
+      "pasteALink",
+      "linkFetchedAtRun",
+      "linkReadFromStorage",
+    ],
+  ],
 ];
 
 describe("the ./form entry", () => {

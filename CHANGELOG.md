@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.83.0] - 2026-12-23
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.58.0 (Breaking)**: the form kernel's range moves from `^0.57.0` to `^0.58.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.58` with this release, or it ends up with a second copy. What a host rendering `RunPanel`, or the kernel's fields in the `app` presentation, now sees: a `native.Date` input is one date picker; a list of images, documents or recordings is one file input with no Form / Paste JSON switch; an empty drop zone reads "Drop … or browse", with "or paste a link" inside it where the host takes links; a file given as a link is written on Add, only as an `https://` or `pipelex-storage://` address, and shows as the file's line with its host; every number is a stepper, a yes or no a switch, and a choice code that opens with a count reads in words. In every presentation, the English default of `chooseFromSource` is now "Pick from your team's files" where it was "Choose from your team's files", so a host whose test finds the team's files by that name updates it. The `studio` presentation, which `RunPanel` uses by default, keeps its controls. A host that builds a whole `FieldStrings` without spreading one of the kernel's packs adds `dropZoneLine`, `orPasteALink`, `givenLinkPlaceholder`, `linkRefused`, `cancelLink`, `pasteALink`, `linkFetchedAtRun` and `linkReadFromStorage`, and the kernel's optional `--file-pdf`, `--file-word` and `--file-excel` tokens colour a given file's badge, each falling back to its own value.
+
 ## [v0.82.0] - 2026-12-22
 
 ### Changed
