@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.84.0] - 2026-12-23
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.59.0 (Breaking)**: the form kernel's range moves from `^0.58.0` to `^0.59.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.59` with this release, or it ends up with a second copy. What a host rendering the kernel's fields in the `app` presentation now sees: a list of files beside small inputs takes half the row; a description saying "A document" under a document input is shown; the optional inputs' toggle is 14px with the canvas's spacing; a held PDF says how many pages it has before its size, "24 pages · 1.3 MB", where the host gives `pdfWorker`; a held recording says the size its value carries; "or paste a link" stands 8px under the formats; and an app drop zone outlines its edge only while its file input has the keyboard's focus. The `studio` presentation, which `RunPanel` uses by default, is unchanged. A host that builds a whole `FieldStrings` without spreading one of the kernel's packs adds `pageCount(count)`.
+
 ## [v0.83.0] - 2026-12-23
 
 ### Changed

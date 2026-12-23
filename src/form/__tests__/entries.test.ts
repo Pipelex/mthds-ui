@@ -167,6 +167,7 @@ const STRING_GROUPS: [string, readonly (keyof FieldStrings)[]][] = [
       "linkReadFromStorage",
     ],
   ],
+  ["a held PDF's page count in the app presentation (kernel 0.59.0)", ["pageCount"]],
 ];
 
 describe("the ./form entry", () => {
