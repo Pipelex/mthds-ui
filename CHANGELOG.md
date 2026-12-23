@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.85.1] - 2026-12-23
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.60.1**: the form kernel's range moves from `^0.60.0` to `^0.60.1`, a patch the caret already admits, raised so every install resolves it. A result's view toggles are now square icons with no word: `{}` shows a picture's or the pages' JSON and an icon comes back from it, and `</>` shows a formatted text's source, drawn pressed in with `aria-pressed` true while the source shows, its accessible name still "Show source". The full name of what a press shows is the toggle's tooltip, and the accessible name of `{}` and its way back, so a host's tests that find a toggle by role and name keep finding it. A result a generative layout's `MthdsResult` binds keeps its own toggle, an empty list of pages or formatted texts offers none, an empty page reads as one dash, an HTML text opening on its own heading draws no label over it, and a picture's button keeps a 44px hit area on a phone while its picture loads. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md).
+
 ## [v0.85.0] - 2026-12-23
 
 ### Changed
