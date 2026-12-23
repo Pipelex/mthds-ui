@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.60.0 (Breaking)**: the form kernel's range moves from `^0.59.0` to `^0.60.0`. A caret below 1.0 does not bridge a minor, so a host that also names the kernel itself moves it to `0.60` with this release, or it ends up with a second copy. What a host rendering the kernel's results, in the graph's data panel or its own result view, now sees: a picture result is sized to its column with its format and size under it and a "Show JSON" toggle; a text holding HTML is drawn formatted from an allow-list, its source one toggle away; a page of an extracted document shows its picture beside its text and images; an empty list reads a dash and "0 items"; a structure's label column is sized to its labels; and a list of records inside a structure is a table that scrolls sideways. In the `app` presentation, a recording given as a link shows as the link's line with no player and is no longer measured before the run. A host that builds a whole `FieldStrings` without spreading one of the kernel's packs adds `showJson`, `showPicture`, `showSource`, `showFormatted`, `showPages`, `textNumber(position)`, `htmlFigure(caption)`, `pageView`, `textAndImages`, `pageImages` and `imageNotShown`.
+
 ## [v0.84.0] - 2026-12-23
 
 ### Changed
