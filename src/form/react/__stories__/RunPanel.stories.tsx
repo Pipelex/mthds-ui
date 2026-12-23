@@ -341,7 +341,7 @@ export const FileInput: Story = {
     const canvas = within(canvasElement);
     await expect(canvasElement.querySelector('input[type="file"]')).not.toBeNull();
     await expect(
-      canvas.queryByRole("button", { name: /choose from your team's files/i }),
+      canvas.queryByRole("button", { name: /pick from your team's files/i }),
     ).not.toBeInTheDocument();
     await expect(
       canvas.queryByRole("button", { name: /fill with an example/i }),
@@ -2038,7 +2038,7 @@ const pickerRequestSpy = fn((_request: FilePickerRequest) => undefined);
 /**
  * A file source given to the panel reaches the file field.
  *
- * The field offers "Choose from your team's files", the kernel opens the host's
+ * The field offers "Pick from your team's files", the kernel opens the host's
  * picker with the field's own formats, and the file chosen is written as an
  * upload's result is: the field shows it, readiness counts it, and the payload
  * carries it. All of that is the kernel's; the panel's part is that the source
@@ -2059,7 +2059,7 @@ export const FileSourceChoosesATeamFile: Story = {
     pickerRequestSpy.mockClear();
     await expect(canvas.getByRole("button", { name: "Run" })).toBeDisabled();
 
-    await userEvent.click(canvas.getByRole("button", { name: /choose from your team's files/i }));
+    await userEvent.click(canvas.getByRole("button", { name: /pick from your team's files/i }));
     const picker = await within(canvasElement).findByRole("dialog", { name: "Your team's files" });
 
     await waitFor(() => expect(pickerRequestSpy).toHaveBeenCalled());
@@ -2094,7 +2094,7 @@ export const HostEnvFileSourceWins: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /choose from your team's files/i }));
+    await userEvent.click(canvas.getByRole("button", { name: /pick from your team's files/i }));
     const picker = await within(canvasElement).findByRole("dialog", { name: "The env's files" });
 
     await expect(within(picker).getByRole("button", { name: "Use INV-2291.pdf" })).toBeVisible();
