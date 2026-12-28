@@ -214,6 +214,13 @@ describe("a registry entry the validator let through incomplete", () => {
     validateGraphSpec(spec);
     expect(values(spec)).toContain("labels: Text[]");
   });
+
+  it("draws the graph when a batch names its branch by something else than a ref", () => {
+    const spec = recordedRun();
+    (spec.pipe_registry![BATCH] as unknown as Record<string, unknown>).branch_pipe_code = 42;
+    validateGraphSpec(spec);
+    expect(values(spec)).toContain("labels: Text[]");
+  });
 });
 
 describe("the markers of a value no pipe declares alone", () => {

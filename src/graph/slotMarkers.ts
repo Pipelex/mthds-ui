@@ -86,7 +86,7 @@ function declaredMarkers(
  * node that failed gave nothing of its own, and may still list those.
  */
 function ownOutput(node: GraphSpecNode): GraphSpecNodeIoItem | undefined {
-  return node.status === "failed" ? undefined : node.io.outputs.at(-1);
+  return node.status === "failed" ? undefined : node.io?.outputs?.at(-1);
 }
 
 /** Reads the markers of a graph's slots and values off its pipe registry. */
@@ -104,7 +104,8 @@ export function readSlotMarkers(spec: GraphSpec): SlotMarkerReader {
     if (output?.digest && !givenBy.has(output.digest)) {
       givenBy.set(output.digest, { node, item: output });
     }
-    for (const item of node.io.inputs) {
+    // Read as the panels read it: a host may hand one a spec it did not validate.
+    for (const item of node.io?.inputs ?? []) {
       if (item.digest && !readBy.has(item.digest)) readBy.set(item.digest, { node, item });
     }
   }
@@ -149,8 +150,8 @@ export function readSlotMarkers(spec: GraphSpec): SlotMarkerReader {
    */
   function batchMarkers(node: GraphSpecNode, batch: PipeBlueprintUnion): SlotMarkers {
     if (batch.type !== "PipeBatch") return NO_MARKERS;
-    const branchRef: string | null | undefined = batch.branch_pipe_code;
-    const ref = branchRef ? parsePipeRef(branchRef) : null;
+    const branchRef: unknown = batch.branch_pipe_code;
+    const ref = typeof branchRef === "string" ? parsePipeRef(branchRef) : null;
     const domain = ref?.domainPath ?? node.domain_code;
     const branch =
       ref && domain ? spec.pipe_registry?.[makePipeRef(domain, ref.pipeCode)] : undefined;

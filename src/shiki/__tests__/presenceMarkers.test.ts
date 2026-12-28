@@ -73,6 +73,18 @@ describe("the presence markers of a concept reference", () => {
   });
 });
 
+describe("a pipe called hints", () => {
+  it("is coloured as any pipe, its table being no hints table", () => {
+    const code = '[pipe.hints]\ntype = "PipeLLM"\noutput = "Text"';
+    expect(scoped(code, "entity.name.tag.pipe.mthds")).toContain("hints");
+    expect(scoped(code, CONCEPT)).toEqual(["Text"]);
+  });
+
+  it("still has a hints table of its own", () => {
+    expect(scoped('[pipe.hints.hints]\nstage = "Review"', CONCEPT)).toEqual([]);
+  });
+});
+
 describe("a value named in a prompt", () => {
   it.each([
     ['prompt = "Read @note"', "@", "note"],
