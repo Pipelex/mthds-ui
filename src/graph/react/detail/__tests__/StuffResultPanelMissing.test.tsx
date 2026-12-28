@@ -139,6 +139,11 @@ describe("a reason the host keeps from this reader", () => {
   it.each([
     { place: "a list", location: LABELS, told: FAILED },
     { place: "a list no artifact describes", location: { item: LABELS.item }, told: FAILED },
+    {
+      place: "a list inside a value no artifact describes",
+      location: holding({ item: LABELS.item }, { labels: { items: itemsOf(LABELS) } }),
+      told: FAILED,
+    },
     { place: "a missing output", location: holding(LABELS, GAP), told: words.outputMissing },
   ])("is left out of $place, where the words stay", ({ location, told }) => {
     const text = shown(STALLS, location, () => undefined);

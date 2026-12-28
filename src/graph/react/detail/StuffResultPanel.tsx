@@ -7,6 +7,7 @@ import {
   getPipeIOContract,
   getPipeOutputForm,
   isAbsence,
+  NATIVE_COMPOSITE_CONCEPT_REF,
   type InputForm,
   type LoadText,
   type OutputForm,
@@ -451,9 +452,9 @@ function LoadedStuffViewer({
 
 /**
  * A value nothing describes: said so, then shown as data. A missing one is not
- * a value to describe, so it reads as any missing output does, and the gaps of
- * a list each stay on one line, in the kernel's words and with its reader's say
- * on the reason.
+ * a value to describe, so it reads as any missing output does, and each gap in
+ * it stays on one line, in the kernel's words and with its reader's say on the
+ * reason.
  */
 function UndescribedValue({ value, name }: { value: unknown; name: string }) {
   const s = useFieldStrings();
@@ -462,16 +463,9 @@ function UndescribedValue({ value, name }: { value: unknown; name: string }) {
   return (
     <div className="space-y-2">
       <p className="text-[12px] text-muted-foreground">{s.resultUndescribed}</p>
-      <JsonView
-        value={value}
-        field={{
-          ...unknown,
-          kind: "list",
-          item: unknown,
-          contentKey: "items",
-          optionalItems: true,
-        }}
-      />
+      {/* A composite's members are what the kernel reads without a descriptor,
+          at any depth, so its concept is what has every gap found here. */}
+      <JsonView value={value} field={{ ...unknown, conceptRef: NATIVE_COMPOSITE_CONCEPT_REF }} />
     </div>
   );
 }
