@@ -28,6 +28,18 @@ export function parsePipeRef(raw: string): ParsedPipeRef | null {
   return { domainPath: raw.slice(0, dot), pipeCode: raw.slice(dot + 1) };
 }
 
+/**
+ * The full ref a pipe names another by, from what it writes: itself when it is
+ * qualified, else the code in the pipe's own domain. Takes `unknown`, and
+ * answers nothing for what is no ref, because the validator does not check the
+ * shape of a registry entry it is read from.
+ */
+export function qualifyPipeRef(written: unknown, domainCode: string | undefined): string | null {
+  const ref = typeof written === "string" ? parsePipeRef(written) : null;
+  const domain = ref?.domainPath ?? domainCode;
+  return ref && domain ? makePipeRef(domain, ref.pipeCode) : null;
+}
+
 /** Render a fully-qualified pipe ref (`QualifiedRef.full_ref`): `domain_code.pipe_code`. */
 export function makePipeRef(domainCode: string, pipeCode: string): string {
   return `${domainCode}.${pipeCode}`;

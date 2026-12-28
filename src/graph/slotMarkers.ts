@@ -1,4 +1,4 @@
-import { parsePipeRef, makePipeRef } from "./pipeRefs";
+import { qualifyPipeRef } from "./pipeRefs";
 import { resolveNodeBlueprint } from "./graphAnalysis";
 import type {
   GraphSpec,
@@ -158,11 +158,8 @@ export function readSlotMarkers(spec: GraphSpec): SlotMarkerReader {
    */
   function batchMarkers(node: GraphSpecNode, batch: PipeBlueprintUnion): SlotMarkers | undefined {
     if (batch.type !== "PipeBatch") return undefined;
-    const branchRef: unknown = batch.branch_pipe_code;
-    const ref = typeof branchRef === "string" ? parsePipeRef(branchRef) : null;
-    const domain = ref?.domainPath ?? node.domain_code;
-    const branch =
-      ref && domain ? spec.pipe_registry?.[makePipeRef(domain, ref.pipeCode)] : undefined;
+    const branchRef = qualifyPipeRef(batch.branch_pipe_code, node.domain_code);
+    const branch = branchRef ? spec.pipe_registry?.[branchRef] : undefined;
     const output: StuffSpecInfo | null | undefined = branch?.output;
     const params: PipeBatchBlueprint["batch_params"] | null | undefined = batch.batch_params;
     if (!output || !params) return undefined;

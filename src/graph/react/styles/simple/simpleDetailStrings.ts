@@ -80,7 +80,7 @@ export const SIMPLE_DETAIL_STRINGS = {
   outcomes: "Possible outcomes",
   /** What an outcome leading to no step does, in place of the step's name. */
   outcomeEnds: {
-    fail: "The method stops with a failure",
+    fail: "This step fails",
     continue: "Carries on without a step",
   } satisfies Record<SimpleOutcomeEnd, string>,
   taken: (taken: number, runs: number) => {

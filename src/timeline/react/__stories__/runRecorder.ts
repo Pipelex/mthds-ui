@@ -39,6 +39,7 @@ import {
   parsePathSegment,
   splitInvocationPath,
 } from "@timeline/invocationPath";
+import { buildInvocationTree, failureTrailFrom } from "@timeline/invocationTree";
 
 /** A clock time of the recording's day, `HH:MM:SS.mmm`, in UTC. */
 export type RecordedClock = string;
@@ -163,13 +164,13 @@ function labelOf(invocation: ProgressInvocation, byPath: Map<string, ProgressInv
   return `${invocation.pipe_code} (${phrases.join(", ")})`;
 }
 
-/** Of several invocations, the first in snapshot order at the least, or the greatest, depth. */
-function firstAtDepth(invocations: ProgressInvocation[], which: "least" | "greatest") {
+/** Of several invocations, the first in snapshot order at the least depth. */
+function firstOfLeastDepth(invocations: ProgressInvocation[]) {
   let found: ProgressInvocation | undefined;
   for (const invocation of invocations) {
-    const depth = invocationPathDepth(invocation.path);
-    const foundDepth = found ? invocationPathDepth(found.path) : 0;
-    if (!found || (which === "least" ? depth < foundDepth : depth > foundDepth)) found = invocation;
+    if (!found || invocationPathDepth(invocation.path) < invocationPathDepth(found.path)) {
+      found = invocation;
+    }
   }
   return found;
 }
@@ -177,7 +178,7 @@ function firstAtDepth(invocations: ProgressInvocation[], which: "least" | "great
 function runningSentence(snapshot: ProgressSnapshot, byPath: Map<string, ProgressInvocation>) {
   const running = snapshot.invocations.filter((i) => i.status === INVOCATION_STATUS.RUNNING);
   if (running.length === 0) return snapshot.invocations.length === 0 ? "Starting" : "Finishing";
-  let reached = firstAtDepth(running, "least") as ProgressInvocation;
+  let reached = firstOfLeastDepth(running) as ProgressInvocation;
   let children = running.filter((i) => parentInvocationPath(i.path) === reached.path);
   while (children.length === 1) {
     reached = children[0];
@@ -221,9 +222,9 @@ export function summarize(snapshot: ProgressSnapshot): string {
     case RUN_PROGRESS_STATUS.CANCELED:
       return "Canceled";
     case RUN_PROGRESS_STATUS.FAILED: {
-      const failed = snapshot.invocations.filter((i) => i.status === INVOCATION_STATUS.FAILED);
-      const deepest = firstAtDepth(failed, "greatest");
-      return deepest ? `Failed at ${labelOf(deepest, byPath)}` : "Failed";
+      const [first] = buildInvocationTree(snapshot);
+      const failure = first && failureTrailFrom(first)?.at(-1)?.invocation;
+      return failure ? `Failed at ${labelOf(failure, byPath)}` : "Failed";
     }
     default: {
       const sentence = runningSentence(snapshot, byPath);

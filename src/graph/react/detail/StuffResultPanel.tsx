@@ -6,6 +6,8 @@ import {
   getPipeInputForm,
   getPipeIOContract,
   getPipeOutputForm,
+  isAbsence,
+  NATIVE_COMPOSITE_CONCEPT_REF,
   type InputForm,
   type LoadText,
   type OutputForm,
@@ -23,11 +25,13 @@ import {
   type LoadBytes,
   type OpenExternal,
   type PdfWorkerConfig,
+  type ReadAbsenceReason,
   type ResolveDocumentPdf,
   type ResolveRendition,
   type ResolveShareUrl,
   type ResolveUrl,
 } from "@pipelex/mthds-form/react";
+import type { InputFormField } from "mthds/protocol";
 import { parsePipeRef } from "@graph/pipeRefs";
 import { useNestedStoredTexts } from "@graph/react/detail/nestedStoredTexts";
 import type { ConceptInfo, GraphSpecNodeIoItem, GraphTheme } from "@graph/types";
@@ -75,15 +79,27 @@ import type { ConceptInfo, GraphSpecNodeIoItem, GraphTheme } from "@graph/types"
  * an optional third artifact, and when it is supplied the panel falls back to
  * it.
  *
- * **Only on the `single` arm, and that is a correctness boundary rather than a
- * conservative default.** An input's `json_schema` describes what a CALLER
- * SENDS, so a plural slot's is a bare array; a stuff's payload is what the
- * runtime HOLDS, which for a plural value is a `ListContent {items}` envelope.
- * The two disagree exactly where the standard says they do, and rendering a
- * plural input against its caller-side schema would unwrap by a property that
- * is not there. On the single arm the two are byte-identical by construction —
- * both are `render_stuff_spec`'s output — so the fallback is exact there and
- * declines everywhere else.
+ * An input's `json_schema` describes what a CALLER SENDS, so a plural slot's is
+ * a bare array, while a stuff's payload is what the runtime HOLDS, which for a
+ * plural value is a `ListContent {items}` envelope. The panel puts the array
+ * back under `items` before it reads the slot (`listSchema`). On a single slot
+ * the two are byte-identical by construction: both are `render_stuff_spec`'s
+ * output.
+ *
+ * ## The list a batch gives
+ *
+ * A step's `batch_over` runs as a batch the runtime makes, which is no pipe of
+ * the method, so no artifact is keyed by its ref. The pipe it ran on each item
+ * describes what the list holds, and `itemPipeRef` names it.
+ *
+ * ## What is missing
+ *
+ * A list may hold a gap where an item could not be made, and an output may be
+ * missing whole. The kernel words both, with the reason, and the panel adds no
+ * words of its own. A graph keeps a list's gaps even where the pipe that gives
+ * or reads it declares `X[]`, since the one value it records per stuff is the
+ * list with them (`holdsGap`). `readAbsenceReason` is the host's say on which
+ * reasons this reader is shown.
  *
  * ## Stored files
  *
@@ -168,6 +184,11 @@ export interface StuffResultPanelProps extends StuffResultRendererOptions {
    * are keyed by. Absent for a method's own inputs, which no pipe produced.
    */
   producerPipeRef?: string;
+  /**
+   * `domain.code` of the pipe a batch ran on each item, when a batch gave the
+   * value: `StuffLocation.itemPipeRef`.
+   */
+  itemPipeRef?: string;
   /**
    * The first pipe that CONSUMES it, and the slot it arrives in — the fallback
    * identity for those method inputs.
@@ -261,6 +282,12 @@ export interface StuffResultPanelProps extends StuffResultRendererOptions {
    * file's own button, set independently. Both are drawn by default.
    */
   downloads?: DownloadDisplay;
+  /**
+   * Answers what this reader may read of the reason a value is missing: the
+   * reason, a part of it, or `undefined` to show the words alone. Without one,
+   * every reason is shown. What is copied or saved is never changed.
+   */
+  readAbsenceReason?: ReadAbsenceReason;
 }
 
 export function StuffResultPanel({
@@ -269,6 +296,7 @@ export function StuffResultPanel({
   inputForm,
   stuff,
   producerPipeRef,
+  itemPipeRef,
   consumer,
   resolveUrl,
   loadText,
@@ -280,24 +308,38 @@ export function StuffResultPanel({
   resolveShareUrl,
   saveFiles,
   downloads,
+  readAbsenceReason,
 }: StuffResultPanelProps) {
   // Keyed on the consumer's two strings rather than its object, so a host that
   // rebuilds the object on each render does not rebuild the field, and with it
   // start another load of the value's stored texts.
   const consumerPipeRef = consumer?.pipeRef;
   const consumerSlot = consumer?.slotName;
-  const field = React.useMemo(
-    () =>
+  const gapped = holdsGap(stuff.data);
+  const field = React.useMemo(() => {
+    const described =
       fromProducer(pipeIoContracts, outputForm, producerPipeRef) ??
+      fromBatch(pipeIoContracts, outputForm, itemPipeRef) ??
       fromConsumer(
         pipeIoContracts,
         inputForm,
         consumerPipeRef !== undefined && consumerSlot !== undefined
           ? { pipeRef: consumerPipeRef, slotName: consumerSlot }
           : undefined,
-      ),
-    [pipeIoContracts, outputForm, inputForm, producerPipeRef, consumerPipeRef, consumerSlot],
-  );
+      );
+    return described?.kind === "list" && gapped
+      ? { ...described, optionalItems: true as const }
+      : described;
+  }, [
+    pipeIoContracts,
+    outputForm,
+    inputForm,
+    producerPipeRef,
+    itemPipeRef,
+    consumerPipeRef,
+    consumerSlot,
+    gapped,
+  ]);
   // The node the value belongs to, so a value loaded for one node is never
   // shown on another, while a host re-creating the same node's value keeps
   // the texts already read.
@@ -309,53 +351,8 @@ export function StuffResultPanel({
     consumerSlot ?? "",
   ].join("\u0000");
 
-  if (field) {
-    // The STUFF's name, not the descriptor's. `build_output_form` names every
-    // pipe's root node `output` - correct in the artifact, where the descriptor
-    // describes an output SLOT with no name of its own, and wrong on screen,
-    // where the reader has just clicked a node called `report_pages` and every
-    // other surface calls it that. The graph is the one that knows, so the
-    // graph is the one that says. It is also what heads the panel in a host
-    // that sets the `app` presentation: there the kernel draws a title only
-    // when it is given a name, and nothing else here says which value is open.
-    // An HTML page (`native.Html`) is the one result it leaves untitled in
-    // `app` even when named, by design: the page heads itself.
-    const panel = (
-      <LoadedStuffViewer field={field} nodeKey={nodeKey} value={stuff.data} name={stuff.name} />
-    );
-    // Installed only when the host said something, so a host that wraps the
-    // whole graph in its own provider still reaches a panel given nothing.
-    return resolveUrl ||
-      loadText ||
-      resolveRendition ||
-      resolveDocumentPdf ||
-      loadBytes ||
-      pdfWorker ||
-      openExternal ||
-      resolveShareUrl ||
-      saveFiles ||
-      downloads ? (
-      <ResultEnvProvider
-        resolveUrl={resolveUrl}
-        loadText={loadText}
-        resolveRendition={resolveRendition}
-        resolveDocumentPdf={resolveDocumentPdf}
-        loadBytes={loadBytes}
-        pdfWorker={pdfWorker}
-        openExternal={openExternal}
-        resolveShareUrl={resolveShareUrl}
-        saveFiles={saveFiles}
-        downloads={downloads}
-      >
-        {panel}
-      </ResultEnvProvider>
-    ) : (
-      panel
-    );
-  }
-
-  // No descriptor, but there IS a value. Show it, and say why it is not laid
-  // out.
+  // Without a field there may still BE a value. Show it, and say why it is not
+  // laid out.
   //
   // Returning null here was the first behaviour and it was wrong in the way
   // that matters: a reader looking at a finished run saw a schema table, no
@@ -368,8 +365,52 @@ export function StuffResultPanel({
   // CHOICE because it could not tell what the value was; this is one labelled
   // fallback that names its own cause and disappears the moment the descriptor
   // arrives.
-  return stuff.data === undefined || stuff.data === null ? null : (
-    <UndescribedValue value={stuff.data} />
+  if (!field && (stuff.data === undefined || stuff.data === null)) return null;
+  // The STUFF's name, not the descriptor's. `build_output_form` names every
+  // pipe's root node `output` - correct in the artifact, where the descriptor
+  // describes an output SLOT with no name of its own, and wrong on screen,
+  // where the reader has just clicked a node called `report_pages` and every
+  // other surface calls it that. The graph is the one that knows, so the
+  // graph is the one that says. It is also what heads the panel in a host
+  // that sets the `app` presentation: there the kernel draws a title only
+  // when it is given a name, and nothing else here says which value is open.
+  // An HTML page (`native.Html`) is the one result it leaves untitled in
+  // `app` even when named, by design: the page heads itself.
+  const panel = field ? (
+    <LoadedStuffViewer field={field} nodeKey={nodeKey} value={stuff.data} name={stuff.name} />
+  ) : (
+    <UndescribedValue value={stuff.data} name={stuff.name} />
+  );
+  // Installed only when the host said something, so a host that wraps the
+  // whole graph in its own provider still reaches a panel given nothing.
+  return resolveUrl ||
+    loadText ||
+    resolveRendition ||
+    resolveDocumentPdf ||
+    loadBytes ||
+    pdfWorker ||
+    openExternal ||
+    resolveShareUrl ||
+    saveFiles ||
+    downloads ||
+    readAbsenceReason ? (
+    <ResultEnvProvider
+      resolveUrl={resolveUrl}
+      loadText={loadText}
+      resolveRendition={resolveRendition}
+      resolveDocumentPdf={resolveDocumentPdf}
+      loadBytes={loadBytes}
+      pdfWorker={pdfWorker}
+      openExternal={openExternal}
+      resolveShareUrl={resolveShareUrl}
+      saveFiles={saveFiles}
+      downloads={downloads}
+      readAbsenceReason={readAbsenceReason}
+    >
+      {panel}
+    </ResultEnvProvider>
+  ) : (
+    panel
   );
 }
 
@@ -413,14 +454,65 @@ function LoadedStuffViewer({
   );
 }
 
-function UndescribedValue({ value }: { value: unknown }) {
+/**
+ * A value nothing describes: said so, then shown as data. A missing one is not
+ * a value to describe, so it reads as any missing output does, and each gap in
+ * it stays on one line, in the kernel's words and with its reader's say on the
+ * reason.
+ */
+function UndescribedValue({ value, name }: { value: unknown; name: string }) {
   const s = useFieldStrings();
+  const unknown: RunField = { kind: "unknown", name, required: false };
+  // The kernel also reads an older form with no marker, which no graph holds and
+  // which, with no descriptor to tell, a method's own record may look like.
+  if (isMarkedAbsence(value)) {
+    return <StuffViewer field={unknown} value={value} name={name} />;
+  }
   return (
     <div className="space-y-2">
       <p className="text-[12px] text-muted-foreground">{s.resultUndescribed}</p>
-      <JsonView value={value} />
+      {/* A composite's members are what the kernel reads without a descriptor,
+          at any depth, so its concept is what has every gap found here. */}
+      <JsonView value={value} field={{ ...unknown, conceptRef: NATIVE_COMPOSITE_CONCEPT_REF }} />
     </div>
   );
+}
+
+/** Whether the runtime left this in the place of a value it could not give. */
+function isMarkedAbsence(value: unknown): value is Record<string, unknown> {
+  return isAbsence(value) && value._absent === true;
+}
+
+/**
+ * Whether a value the graph records is a list that holds a gap, which it may be
+ * whatever its pipe declares. See "What is missing" above. Only the runtime's
+ * own marker says so: every other item is the method's own, whatever it looks
+ * like.
+ */
+function holdsGap(value: unknown): boolean {
+  const items = (value as { items?: unknown } | null | undefined)?.items;
+  return Array.isArray(items) && items.some(isMarkedAbsence);
+}
+
+/** What the runtime holds of a plural value, given the schema of its array. */
+function listSchema(array: Record<string, unknown>): Record<string, unknown> {
+  return { type: "object", properties: { items: array } };
+}
+
+/** A pipe's own output: its descriptor, and the schema its value arrives in. */
+function outputOf(
+  contracts: PipeIOContracts,
+  outputForm: OutputForm,
+  pipeRef: string | undefined,
+): { descriptor: { field: InputFormField }; schema: Record<string, unknown> } | null {
+  const parsed = pipeRef ? parsePipeRef(pipeRef) : null;
+  if (!parsed?.domainPath) return null;
+  const descriptor = getPipeOutputForm(outputForm, parsed.domainPath, parsed.pipeCode);
+  const contract = getPipeIOContract(contracts, parsed.domainPath, parsed.pipeCode);
+  // Both or neither, the same rule the input side follows: the descriptor says
+  // what the result IS and the schema says what shape it arrives in, and a
+  // renderer given one of the two would be guessing the other.
+  return descriptor && contract ? { descriptor, schema: contract.output.json_schema } : null;
 }
 
 /** The normal case: the pipe that resolved to this value describes it. */
@@ -429,24 +521,43 @@ function fromProducer(
   outputForm: OutputForm,
   producerPipeRef: string | undefined,
 ): RunField | null {
-  if (!producerPipeRef) return null;
-  const parsed = parsePipeRef(producerPipeRef);
-  if (!parsed?.domainPath) return null;
-  const descriptor = getPipeOutputForm(outputForm, parsed.domainPath, parsed.pipeCode);
-  const contract = getPipeIOContract(contracts, parsed.domainPath, parsed.pipeCode);
-  // Both or neither, the same rule the input side follows: the descriptor says
-  // what the result IS and the schema says what shape it arrives in, and a
-  // renderer given one of the two would be guessing the other.
-  if (!descriptor || !contract) return null;
-  return buildResultField(descriptor, contract.output.json_schema);
+  const output = outputOf(contracts, outputForm, producerPipeRef);
+  return output && buildResultField(output.descriptor, output.schema);
 }
 
 /**
- * The fallback for a method's own input: the pipe that READS it describes it.
- *
- * Single-valued slots only. See the component's note — a plural input's schema
- * is the caller-side bare array, and the payload is a `ListContent` envelope, so
- * the fallback would unwrap by a property that is not there.
+ * The list a batch gives, described by the pipe it ran on each item: a list of
+ * that pipe's outputs, or that pipe's own list when it gives one, since the
+ * batch joins their items into one list.
+ */
+function fromBatch(
+  contracts: PipeIOContracts,
+  outputForm: OutputForm,
+  itemPipeRef: string | undefined,
+): RunField | null {
+  const output = outputOf(contracts, outputForm, itemPipeRef);
+  if (!output) return null;
+  const { field: item } = output.descriptor;
+  if (item.kind === "list") return buildResultField(output.descriptor, output.schema);
+  return buildResultField(
+    {
+      field: {
+        kind: "list",
+        name: item.name,
+        required: true,
+        ...(item.concept_ref ? { concept_ref: item.concept_ref } : {}),
+        ...(item.refines ? { refines: item.refines } : {}),
+        ...(item.description ? { description: item.description } : {}),
+        item,
+      },
+    },
+    listSchema({ type: "array", items: output.schema }),
+  );
+}
+
+/**
+ * The fallback for a value no pipe produced, such as a method's own input: the
+ * pipe that READS it describes it.
  */
 function fromConsumer(
   contracts: PipeIOContracts,
@@ -460,7 +571,7 @@ function fromConsumer(
   const contract = getPipeIOContract(contracts, parsed.domainPath, parsed.pipeCode);
   if (!descriptor || !contract) return null;
   const slot = contract.inputs[consumer.slotName];
-  if (!slot || slot.multiplicity !== "single") return null;
+  if (!slot) return null;
   const node = descriptor.fields.find(
     (candidate: { name: string }) => candidate.name === consumer.slotName,
   );
@@ -471,5 +582,8 @@ function fromConsumer(
   // here it is". The pipe-slot facts the input node also carries (`presence`,
   // `gating`) describe how a caller must fill it and mean nothing to a value
   // that has already arrived, so they are simply not read.
-  return buildResultField({ field: node }, slot.json_schema);
+  return buildResultField(
+    { field: node },
+    node.kind === "list" ? listSchema(slot.json_schema) : slot.json_schema,
+  );
 }

@@ -1,5 +1,24 @@
 # Changelog
 
+## [v0.88.0] - 2026-12-28
+
+### Added
+
+- **A missing result in the graph's panels**: a list with gaps shows each missing item at its position, in words and with its reason, and counts them, where it showed the raw document the runtime wrote. An output that is missing whole says so in one sentence. The view as data shows each gap as one line, and copied and saved data keep the full document. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md#what-is-missing).
+- **`readAbsenceReason`**: `GraphViewer` and `StuffResultPanel` take the host's answer to what its reader may read of a reason, so a host can leave out one that names the method's inner parts. Pass it on the graph, as the panel reads no provider set around it once the graph takes any result setting of its own.
+- **`itemPipeRef` on `StuffLocation` and `StuffResultPanel`**, the pipe a batch ran on each item, which a host mounting the panel itself passes on, and `qualifyPipeRef`, exported from `./graph`.
+- **`failureTrailFrom`** in `./timeline`: the way down a run's invocations to the one a failed run failed at.
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.62.0 (Breaking)**: the form kernel's range moves from `^0.61.0`. `FieldStrings`, re-exported by `./form`, gains `absenceLabel`, `absenceExpected`, `absenceNoReason`, `outputMissing`, `outputNothing`, `absenceInData`, `missingCount`, `resultsCount` and `positionColumn`, in English and French: a host with a whole language pack of its own adds them, and one that overrides single keys changes nothing. A host that also names the kernel itself moves it to `0.62`, or it ends up with a second copy.
+- **A decision's `fail` outcome reads "This step fails"** in the simple style's panel, where it read "The method stops with a failure", since a run may go on without the step.
+
+### Fixed
+
+- **The list a repeated step gives, and a list the method takes, are laid out**: the data panel showed them as raw JSON under a notice that no descriptor describes them.
+- **A failed run names the step that ended it**: the simple and guided timelines named the deepest failure of the run, which could be one the method tolerates (`??`) and went on from. Among several failed branches of a parallel the first is still named, since a snapshot does not say which was tolerated. See [docs/timeline-styles.md](docs/timeline-styles.md#the-simple-style).
+
 ## [v0.87.0] - 2026-12-28
 
 ### Added
