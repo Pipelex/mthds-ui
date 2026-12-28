@@ -91,7 +91,7 @@ A batch written as a pipe of its own has its entry in both artifacts and is read
 
 A list may hold a gap: a step repeated over a list went on although one item failed, or an item had nothing to give. Since kernel 0.62.0 the panel shows each missing item in its place, with its position, a few words ("Could not be made", "Nothing to show") and the reason, and counts them above the list ("2 results · 1 missing"). A list with nothing missing is drawn as before. The view as data shows each gap as one line, and what is copied or saved keeps the whole document the runtime wrote for it. The words are the kernel's, in English and French, and the panel adds none of its own.
 
-**A list may have gaps whatever its pipe declares.** The graph records one value for each stuff, the list with its gaps, even where the pipe that gives or reads it declares `X[]` and so was handed the list without them. The panel therefore reads every list of the graph as one whose items may be missing.
+**A list may have gaps whatever its pipe declares.** The graph records one value for each stuff, the list with its gaps, even where the pipe that gives or reads it declares `X[]` and so was handed the list without them. The panel therefore reads a list that holds a gap as one whose items may be missing. It knows a gap by the marker the runtime writes, `_absent`, so a method's own record is never taken for one.
 
 **An output that is missing whole** says so in one sentence with its reason, and has nothing to copy or save. A value that no artifact describes follows the same rules: a gap in its data stays on one line, and a missing one reads as any missing output.
 

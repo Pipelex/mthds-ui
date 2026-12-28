@@ -115,6 +115,18 @@ describe("a missing item of a list", () => {
     expect(gapped).toContain(`${FAILED} ${GAP.reason}`);
   });
 
+  it("is not read in a record of the method's own", () => {
+    const location = located(LIVE_CV_SCREENING, "pages");
+    const record = { absent: true, variable_name: "renewal_date", reason: "None stated" };
+    const text = shown(
+      graphFor("CV_SCREENING", LIVE_CV_SCREENING),
+      holding(location, { items: [...itemsOf(location), record] }),
+    );
+    expect(text).not.toContain(words.resultUndescribed);
+    expect(text).not.toContain(words.resultsCount(itemsOf(location).length, 1));
+    expect(text).not.toContain(record.reason);
+  });
+
   it("stands on one line in a list no artifact describes", () => {
     const text = shown(STALLS, { item: LABELS.item });
     expect(text).toContain(words.resultUndescribed);

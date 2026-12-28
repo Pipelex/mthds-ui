@@ -98,7 +98,7 @@ import type { ConceptInfo, GraphSpecNodeIoItem, GraphTheme } from "@graph/types"
  * missing whole. The kernel words both, with the reason, and the panel adds no
  * words of its own. A graph keeps a list's gaps even where the pipe that gives
  * or reads it declares `X[]`, since the one value it records per stuff is the
- * list with them (`withGaps`). `readAbsenceReason` is the host's say on which
+ * list with them (`holdsGap`). `readAbsenceReason` is the host's say on which
  * reasons this reader is shown.
  *
  * ## Stored files
@@ -315,6 +315,7 @@ export function StuffResultPanel({
   // start another load of the value's stored texts.
   const consumerPipeRef = consumer?.pipeRef;
   const consumerSlot = consumer?.slotName;
+  const gapped = holdsGap(stuff.data);
   const field = React.useMemo(() => {
     const described =
       fromProducer(pipeIoContracts, outputForm, producerPipeRef) ??
@@ -326,7 +327,9 @@ export function StuffResultPanel({
           ? { pipeRef: consumerPipeRef, slotName: consumerSlot }
           : undefined,
       );
-    return described && withGaps(described);
+    return described?.kind === "list" && gapped
+      ? { ...described, optionalItems: true as const }
+      : described;
   }, [
     pipeIoContracts,
     outputForm,
@@ -335,6 +338,7 @@ export function StuffResultPanel({
     itemPipeRef,
     consumerPipeRef,
     consumerSlot,
+    gapped,
   ]);
   // The node the value belongs to, so a value loaded for one node is never
   // shown on another, while a host re-creating the same node's value keeps
@@ -461,7 +465,7 @@ function UndescribedValue({ value, name }: { value: unknown; name: string }) {
   const unknown: RunField = { kind: "unknown", name, required: false };
   // The kernel also reads an older form with no marker, which no graph holds and
   // which, with no descriptor to tell, a method's own record may look like.
-  if (isAbsence(value) && value._absent === true) {
+  if (isMarkedAbsence(value)) {
     return <StuffViewer field={unknown} value={value} name={name} />;
   }
   return (
@@ -474,13 +478,20 @@ function UndescribedValue({ value, name }: { value: unknown; name: string }) {
   );
 }
 
+/** Whether the runtime left this in the place of a value it could not give. */
+function isMarkedAbsence(value: unknown): value is Record<string, unknown> {
+  return isAbsence(value) && value._absent === true;
+}
+
 /**
- * The field of a value the graph records, a list read as one that may have
- * gaps whatever its pipe declares. See "What is missing" above. With nothing
- * missing it is drawn as before.
+ * Whether a value the graph records is a list that holds a gap, which it may be
+ * whatever its pipe declares. See "What is missing" above. Only the runtime's
+ * own marker says so: every other item is the method's own, whatever it looks
+ * like.
  */
-function withGaps(field: RunField): RunField {
-  return field.kind === "list" ? { ...field, optionalItems: true } : field;
+function holdsGap(value: unknown): boolean {
+  const items = (value as { items?: unknown } | null | undefined)?.items;
+  return Array.isArray(items) && items.some(isMarkedAbsence);
 }
 
 /** What the runtime holds of a plural value, given the schema of its array. */
