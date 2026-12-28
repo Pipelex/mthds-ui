@@ -1,10 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [v0.87.0] - 2026-12-28
 
 ### Added
 
-- **`X??` and `X?[]` in a method's graph**: the static builder reads an output that tolerates its failure and a list whose items may be missing, where it used to drop the input and to type the output `native.Anything`. `PresenceMarker` gains `"tolerant"` and `StuffSpecInfo` gains `optional_items`, so a host that switches over every `PresenceMarker` adds the new case.
+- **`X??` and `X?[]` in a method's graph (Breaking)**: the static builder reads an output that tolerates its failure and a list whose items may be missing, where it used to drop the input and to type the output `native.Anything`. `PresenceMarker` gains `"tolerant"` and `StuffSpecInfo` gains `optional_items`, so a host that switches over every `PresenceMarker` adds the new case.
 - **`readSlotMarkers` and `slotSuffix`**: they read what a method writes after a concept from a graph's pipe registry, and `buildPipeCardPayload` and `ConceptDetailPanel` take the result as an optional `markers`.
 - **`X??`, `X?[]` and `@?name` in highlighted methods**: `highlightMthds` and `getMthdsGrammar` colour an output that tolerates its failure, a list whose items may be missing and an optional value named in a prompt, where they used to read them as plain text.
 
