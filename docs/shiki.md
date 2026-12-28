@@ -2,6 +2,12 @@
 
 `src/shiki/` ships the MTHDS TextMate grammar (`mthds.tmLanguage.json`) plus the two Pipelex themes, consumed by the Pipelex Studio's Monaco editor, the playroom highlight API, and anyone calling `highlightMthds()`.
 
+## The grammar
+
+`mthds.tmLanguage.json` is a copy of the one the MTHDS editor extension generates (`editors/vscode/mthds.tmLanguage.json` in `vscode-pipelex`), so a method reads the same in the editor and on a page. Change a rule there first, then copy the file; the one difference kept here is the offset date-time pattern, `[T ]` where the editor's `[T| ]` also takes a `|`.
+
+A concept reference is coloured with its suffixes or not at all, and only the forms the standard allows where it stands: `X?`, `X??` and `X?[]` on an `output`, `X?`, `X!` and `X?[]` on an input slot, in `inputs = { … }`, in a `[pipe.x.inputs]` section and in a slot's own `concept`, and no marker on `refines`. The marker's scope is `punctuation.definition.presence.mthds`. A form the standard refuses, such as `X[]?` or `X??[]`, is coloured as a plain string. In a prompt, `@?name` is coloured as `@name` is.
+
 ## Themes
 
 Exactly two themes, both hand-authored here (no stock shiki themes are bundled):

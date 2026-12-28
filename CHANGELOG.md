@@ -7,8 +7,11 @@
 - **`X??` and `X?[]` in a method's graph**: the static builder reads an output that tolerates its failure and a list whose items may be missing, where it used to drop the input and to type the output `native.Anything`. `PresenceMarker` gains `"tolerant"` and `StuffSpecInfo` gains `optional_items`, so a host that switches over every `PresenceMarker` adds the new case.
 - **`readSlotMarkers` and `slotSuffix`**: they read what a method writes after a concept from a graph's pipe registry, and `buildPipeCardPayload` and `ConceptDetailPanel` take the result as an optional `markers`.
 
+- **`X??`, `X?[]` and `@?name` in highlighted methods**: `highlightMthds` and `getMthdsGrammar` colour an output that tolerates its failure, a list whose items may be missing and an optional value named in a prompt, where they used to read them as plain text.
+
 ### Changed
 
+- **The MTHDS grammar follows the editor's**: a marker is coloured only where the standard allows it, so `X[]?`, `X!` on an output and prose such as `title = "Ready?"` now read as plain strings; an input slot is coloured as a concept whatever its name, and the values of a `hints` table are plain strings. See [docs/shiki.md](docs/shiki.md#the-grammar).
 - **Markers on the detailed graph**: a value's node, a card's pills and the detail panels show a concept as the method writes it, `Text?`, `Text??`, `Text!` and `Text?[]` included, on a run's graph as on a static one. See [docs/static-graph.md](docs/static-graph.md#the-markers-on-the-graph).
 - **Input names on a static graph**: a pipe's input is named as the pipe declares it, as in a run's graph, instead of by the name its value had where it was made.
 
