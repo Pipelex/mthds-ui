@@ -1,13 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [v0.88.0] - 2026-12-28
 
 ### Added
 
 - **A missing result in the graph's panels**: a list with gaps shows each missing item at its position, in words and with its reason, and counts them, where it showed the raw document the runtime wrote. An output that is missing whole says so in one sentence. The view as data shows each gap as one line, and copied and saved data keep the full document. See [docs/stuff-result-panel.md](docs/stuff-result-panel.md#what-is-missing).
 - **`readAbsenceReason`**: `GraphViewer` and `StuffResultPanel` take the host's answer to what its reader may read of a reason, so a host can leave out one that names the method's inner parts. Pass it on the graph, as the panel reads no provider set around it once the graph takes any result setting of its own.
 - **`itemPipeRef` on `StuffLocation` and `StuffResultPanel`**, the pipe a batch ran on each item, which a host mounting the panel itself passes on, and `qualifyPipeRef`, exported from `./graph`.
-
 - **`failureTrailFrom`** in `./timeline`: the way down a run's invocations to the one a failed run failed at.
 
 ### Changed
