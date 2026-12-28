@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`X??` and `X?[]` in a method's graph**: the static builder reads an output that tolerates its failure and a list whose items may be missing, where it used to drop the input and to type the output `native.Anything`. `PresenceMarker` gains `"tolerant"` and `StuffSpecInfo` gains `optional_items`, so a host that switches over every `PresenceMarker` adds the new case.
+- **`readSlotMarkers` and `slotSuffix`**: they read what a method writes after a concept from a graph's pipe registry, and `buildPipeCardPayload` and `ConceptDetailPanel` take the result as an optional `markers`.
+
+### Changed
+
+- **Markers on the detailed graph**: a value's node, a card's pills and the detail panels show a concept as the method writes it, `Text?`, `Text??`, `Text!` and `Text?[]` included, on a run's graph as on a static one. See [docs/static-graph.md](docs/static-graph.md#the-markers-on-the-graph).
+- **Input names on a static graph**: a pipe's input is named as the pipe declares it, as in a run's graph, instead of by the name its value had where it was made.
+
+### Fixed
+
+- **A failed step that read and gave no value**: the graph now draws it, so a run that went on without it still shows the failure.
+
 ## [v0.86.0] - 2026-12-28
 
 ### Changed

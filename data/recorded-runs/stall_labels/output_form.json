@@ -1,0 +1,65 @@
+{
+  "stall_labels.label_market": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  },
+  "stall_labels.label_stall": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  },
+  "stall_labels.write_label": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  },
+  "stall_labels.design_emblem": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  },
+  "stall_labels.choose_emblem": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  },
+  "stall_labels.write_emblem": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  },
+  "stall_labels.write_board": {
+    "field": {
+      "kind": "prose",
+      "name": "output",
+      "concept_ref": "native.Text",
+      "description": "A text",
+      "required": true
+    }
+  }
+}

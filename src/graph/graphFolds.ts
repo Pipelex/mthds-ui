@@ -17,6 +17,7 @@ import {
 import { buildChildToControllerMap, resolveNodeBlueprint } from "./graphAnalysis";
 import { asPipeCallNode } from "./validateGraphSpec";
 import { buildPipeCardPayload } from "./pipeCardPayload";
+import { readSlotMarkers } from "./slotMarkers";
 
 /**
  * Find every controller that shares the same `pipe_code` as `controllerId` —
@@ -185,6 +186,7 @@ export function applyFolds(
   }
 
   // ─── Emit pipe-card nodes for outermost-folded controllers ──────────────
+  const markers = readSlotMarkers(graphspec);
   for (const folded of foldedSet) {
     // Skip if this folded controller is itself inside another folded ancestor.
     if (outermostFoldedAncestor(folded, childToCtrl, foldedSet)) continue;
@@ -197,6 +199,7 @@ export function applyFolds(
       asPipeCallNode(specNode, folded),
       graphMode,
       resolveNodeBlueprint(graphspec, specNode),
+      markers,
     );
     if (onToggleFold) {
       payload.onExpand = (options?: FoldToggleOptions) => onToggleFold(folded, options);

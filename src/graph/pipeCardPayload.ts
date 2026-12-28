@@ -1,3 +1,5 @@
+import type { SlotMarkerReader } from "./slotMarkers";
+import { slotSuffix } from "./slotMarkers";
 import type {
   CardNode,
   GraphSpecMode,
@@ -5,15 +7,21 @@ import type {
   PipeBlueprintUnion,
   PipeCardPayload,
 } from "./types";
-import { isFailingPipeNode, multiplicitySuffix } from "./types";
+import { isFailingPipeNode } from "./types";
 import { audioStepFacts } from "./audioSteps";
 
-/** An io item as a card pill: its name, and its concept with the multiplicity marker (`Document[]`). */
-function ioPill(item: GraphSpecNodeIoItem): { name: string; concept: string } {
-  return {
+/** A node's io items as card pills: each one's name, and its concept with the markers its pipe declares (`Document[]`, `Image??`). */
+function ioPills(
+  node: CardNode,
+  side: "inputs" | "outputs",
+  markers: SlotMarkerReader | undefined,
+): { name: string; concept: string }[] {
+  return node.io[side].map((item: GraphSpecNodeIoItem) => ({
     name: item.name,
-    concept: item.concept ? item.concept + multiplicitySuffix(item.multiplicity) : "",
-  };
+    concept: item.concept
+      ? item.concept + slotSuffix(item.multiplicity, markers?.ofItem(node, side, item))
+      : "",
+  }));
 }
 
 /**
@@ -28,19 +36,23 @@ function ioPill(item: GraphSpecNodeIoItem): { name: string; concept: string } {
  * the source of what the card says about the step beyond its node: a
  * `PipeDocGen`'s declared format, an audio step's voice, speakers and language.
  * Without one, the card draws the node alone.
+ *
+ * `markers` reads what the method writes after each concept (`readSlotMarkers`).
+ * Without it, a pill says whether its value is a list and nothing more.
  */
 export function buildPipeCardPayload(
   node: CardNode,
   graphMode?: GraphSpecMode,
   blueprint?: PipeBlueprintUnion,
+  markers?: SlotMarkerReader,
 ): PipeCardPayload {
   const payload: PipeCardPayload = {
     pipeCode: node.pipe_code,
     pipeType: node.pipe_type,
     description: node.description,
     status: node.status,
-    inputs: node.io.inputs.map(ioPill),
-    outputs: node.io.outputs.map(ioPill),
+    inputs: ioPills(node, "inputs", markers),
+    outputs: ioPills(node, "outputs", markers),
   };
   if (graphMode !== undefined) payload.graphMode = graphMode;
   if (node.tags !== undefined) payload.tags = node.tags;

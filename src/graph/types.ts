@@ -401,8 +401,9 @@ export function problemFailingPipe(problem: Problem): string | undefined {
 }
 
 /**
- * Whether a node is the pipe its run failed in: it failed, and its own problem's
- * `location` names its own pipe. A controller fails when a pipe beneath it does,
+ * Whether a node is a pipe at fault: it failed, and its own problem's
+ * `location` names its own pipe. The run itself may have failed for it, or gone
+ * on without it, when a pipe above tolerates its failure. A controller fails when a pipe beneath it does,
  * and the problem it carries locates the failure beneath it, so of all the
  * failed nodes of a run only the pipe at fault is marked. The test is per node,
  * so of a batch's runs of one pipe, only the run that failed is.
@@ -524,17 +525,24 @@ export interface ChoiceOptionWords {
 
 /**
  * Presence of a value in a declared slot, mirroring the runtime's
- * `PresenceMarker`: `plain` (always present), `optional` (the `?` suffix — the
- * slot may legitimately hold no value), `force` (the `!` suffix — a use-site
+ * `AuthoredPresence`: `plain` (always present), `optional` (the `?` suffix — the
+ * slot may legitimately hold no value), `tolerant` (the `??` suffix, on an
+ * output — it may hold none, and holds none when the pipe fails with a failure
+ * the method accepts), `force` (the `!` suffix, on an input — a use-site
  * assertion that the value must be present). The runtime defaults the field to
  * `plain`, so an absent `presence` reads as plain.
  */
-export type PresenceMarker = "plain" | "optional" | "force";
+export type PresenceMarker = "plain" | "optional" | "tolerant" | "force";
 
 export interface StuffSpecInfo {
   concept: ConceptInfo;
   multiplicity?: StuffMultiplicity;
   presence?: PresenceMarker;
+  /**
+   * `true` on a slot written `Code?[]`: a list whose items may be missing, each
+   * keeping its place. The runtime writes it only when it is true.
+   */
+  optional_items?: boolean;
   /**
    * Contract field: an input slot's hints table as the method writes it
    * (`{ role = "subject", intent = "scan" }`); absent when the slot has none.

@@ -7,15 +7,10 @@ import type {
   GraphSpec,
   PipeStatus,
 } from "@graph/types";
-import {
-  graphSpecMode,
-  isBindingNode,
-  isFailingPipeNode,
-  multiplicitySuffix,
-  specStatusesAreARun,
-} from "@graph/types";
+import { graphSpecMode, isBindingNode, isFailingPipeNode, specStatusesAreARun } from "@graph/types";
 import { PIPE_STATUS_COLOR } from "@graph/react/statusColors";
 import { resolveNodeBlueprint } from "@graph/graphAnalysis";
+import { readSlotMarkers, slotSuffix } from "@graph/slotMarkers";
 import { actionTitle, activityTitle } from "@graph/styles/methodWords";
 import {
   formatDuration,
@@ -114,6 +109,9 @@ export function PipeDetailPanel({
   // a node runs; a binding node has none.
   const blueprint = React.useMemo(() => resolveNodeBlueprint(spec, node), [spec, node]);
 
+  // The markers the card's pills show, read the same way.
+  const markers = React.useMemo(() => readSlotMarkers(spec), [spec]);
+
   const [usageExpanded, setUsageExpanded] = React.useState(false);
 
   const inputs = node.io?.inputs ?? [];
@@ -201,7 +199,8 @@ export function PipeDetailPanel({
                   <span className="detail-io-name">{input.name}</span>
                   {input.concept && (
                     <span className="detail-io-concept">
-                      {input.concept + multiplicitySuffix(input.multiplicity)}
+                      {input.concept +
+                        slotSuffix(input.multiplicity, markers.ofItem(node, "inputs", input))}
                     </span>
                   )}
                 </div>
@@ -225,7 +224,8 @@ export function PipeDetailPanel({
                   <span className="detail-io-name">{output.name}</span>
                   {output.concept && (
                     <span className="detail-io-concept">
-                      {output.concept + multiplicitySuffix(output.multiplicity)}
+                      {output.concept +
+                        slotSuffix(output.multiplicity, markers.ofItem(node, "outputs", output))}
                     </span>
                   )}
                 </div>

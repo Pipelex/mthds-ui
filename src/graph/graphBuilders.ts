@@ -1,11 +1,17 @@
-import type { GraphSpec, DataflowAnalysis, GraphNode, GraphEdge, GraphData } from "./types";
+import type {
+  GraphSpec,
+  GraphSpecNode,
+  DataflowAnalysis,
+  GraphNode,
+  GraphEdge,
+  GraphData,
+} from "./types";
 import {
   ARROW_CLOSED_MARKER,
   NODE_TYPE_PIPE_CARD,
   NODE_TYPE_STUFF,
   graphSpecMode,
   isBindingNode,
-  multiplicitySuffix,
   stuffNodeId,
 } from "./types";
 import {
@@ -15,6 +21,7 @@ import {
 } from "./graphAnalysis";
 import { asCardNode } from "./validateGraphSpec";
 import { buildPipeCardPayload } from "./pipeCardPayload";
+import { readSlotMarkers, slotSuffix } from "./slotMarkers";
 
 const STUFF_CHAR_WIDTH_PX = 7;
 const STUFF_LABEL_PADDING = 48;
@@ -32,6 +39,7 @@ export function buildDataflowGraph(
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];
   const graphMode = graphSpecMode(graphspec);
+  const markers = readSlotMarkers(graphspec);
   const combinedStuffDigests = new Set<string>();
   for (const edge of graphspec.edges) {
     if (edge.kind === "parallel_combine" && edge.target_stuff_digest) {
@@ -58,8 +66,13 @@ export function buildDataflowGraph(
   // A binding is drawn even with no data flow: one that failed, or was skipped
   // because its root or its single result was absent, closes with empty IO, and
   // it is still a step of its sequence whose status and error the viewer shows.
+  // So is a pipe that failed and reads nothing: it gave no value either, and a
+  // run that went on without it would otherwise show no trace of the failure. A
+  // controller holding steps is a group, drawn by its own rules.
+  const isFailedStep = (node: GraphSpecNode) =>
+    node.status === "failed" && !analysis.controllerNodeIds.has(node.id);
   for (const node of graphspec.nodes) {
-    if (!participatingPipes.has(node.id) && !isBindingNode(node)) continue;
+    if (!participatingPipes.has(node.id) && !isBindingNode(node) && !isFailedStep(node)) continue;
     // A drawn node is always a pipe-call or binding node; this guard turns a
     // malformed spec into a loud, greppable error rather than a bare TypeError.
     const pipeNode = asCardNode(node, `nodes[${node.id}]`);
@@ -70,6 +83,7 @@ export function buildDataflowGraph(
       pipeNode,
       graphMode,
       resolveNodeBlueprint(graphspec, pipeNode),
+      markers,
     );
 
     nodes.push({
@@ -94,9 +108,10 @@ export function buildDataflowGraph(
   for (const [digest, stuffInfo] of Object.entries(analysis.stuffRegistry)) {
     const stuffId = stuffNodeId(digest);
     const label = stuffInfo.name;
-    // The marked ref (`Document[]`), so a list reads as a list on the canvas.
+    // The marked ref (`Document[]`, `Image??`), so a list reads as a list on the
+    // canvas, and a value that may be missing as one.
     const concept = stuffInfo.concept
-      ? stuffInfo.concept + multiplicitySuffix(stuffInfo.multiplicity)
+      ? stuffInfo.concept + slotSuffix(stuffInfo.multiplicity, markers.ofValue(digest))
       : "";
     const textWidth =
       Math.max(label.length, concept.length) * STUFF_CHAR_WIDTH_PX + STUFF_LABEL_PADDING;

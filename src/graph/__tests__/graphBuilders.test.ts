@@ -4,6 +4,53 @@ import { buildDataflowAnalysis } from "../graphAnalysis";
 import type { GraphSpec } from "../types";
 import { makeFailedRunSpec, runFullPipeline } from "./testUtils";
 
+describe("a step that neither read nor gave a value", () => {
+  const specWith = (status: "failed" | "succeeded"): GraphSpec => ({
+    nodes: [
+      {
+        kind: "controller",
+        status: "succeeded",
+        id: "seq",
+        pipe_code: "seq",
+        pipe_type: "PipeSequence",
+        io: { inputs: [], outputs: [{ digest: "d1", name: "result", concept: "Text" }] },
+      },
+      {
+        kind: "operator",
+        status,
+        id: "lonely",
+        pipe_code: "lonely",
+        pipe_type: "PipeFunc",
+        io: { inputs: [], outputs: [] },
+      },
+      {
+        kind: "operator",
+        status: "succeeded",
+        id: "writer",
+        pipe_code: "writer",
+        pipe_type: "PipeFunc",
+        io: { inputs: [], outputs: [{ digest: "d1", name: "result", concept: "Text" }] },
+      },
+    ],
+    edges: [
+      { id: "c1", source: "seq", target: "lonely", kind: "contains" },
+      { id: "c2", source: "seq", target: "writer", kind: "contains" },
+    ],
+  });
+
+  it("is drawn when it failed, so a run that went on still shows the failure", () => {
+    const { nodes } = buildGraph(specWith("failed"), "bezier").graphData;
+    expect(nodes.find((node) => node.id === "lonely")?.data.pipeCardData?.status).toBe("failed");
+    // The controller holding it stays a group, never a card.
+    expect(nodes.some((node) => node.id === "seq")).toBe(false);
+  });
+
+  it("is left out when it did not", () => {
+    const { nodes } = buildGraph(specWith("succeeded"), "bezier").graphData;
+    expect(nodes.some((node) => node.id === "lonely")).toBe(false);
+  });
+});
+
 describe("buildDataflowGraph", () => {
   it("creates pipe and stuff nodes with label descriptors", () => {
     const gs: GraphSpec = {

@@ -457,7 +457,9 @@ function bindInputs(
         });
       }
     }
-    ioInputs.push(ioItem(bound));
+    // Named as the pipe declares it, as a run names it: the value may bear
+    // another name where it was made.
+    ioInputs.push(ioItem(bound, name));
   }
   return ioInputs;
 }

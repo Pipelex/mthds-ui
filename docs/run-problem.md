@@ -29,6 +29,14 @@ A `statusMap` entry that gives the failing pipe another status takes the ring of
 
 The simple style shows a failed step by its status and does not draw the ring yet. On a dry run's graph neither style shows the spec's own statuses, a failed one included (`docs/static-graph.md`): the detailed style still rings the failing pipe, which is located by the problem rather than by a status, while the simple style shows no failure on the canvas, so there the problem is read in the detail panel, which shows it in every mode.
 
+## A failure the run went on without
+
+A run can complete although a step of it failed: a pipe whose output is declared `X??` tolerates its failure, and what it gives is then missing rather than wrong. The graph shows such a step as it shows any failed step, with its status, its ring and its problem in the panel, while the run's main pipe and the steps that went on read as succeeded, because each node shows its own status and nothing is inferred from another's. Several steps can be ringed in one graph, each failing on its own.
+
+A batch over a pipe that tolerates its failure succeeds, and each item that failed is its own ringed card. The list it gives has a gap in that item's place, so the edges into the list skip that item's number. A step that failed is drawn even when it neither read nor gave a value, since the graph would otherwise show no trace of it. A gap in a list shows, in the data panel, as the document the runtime wrote for it, its reason included.
+
+The story `Graph/Tolerated failure` shows one such run, recorded in `data/recorded-runs/stall_labels/`, and the static graph of its method.
+
 ## What the validator refuses
 
 `validateGraphSpec` drops an `error` that is `null`, the way pydantic writes a node that did not fail, and checks a present one before anything reads it. It refuses one that lacks a member the protocol requires, `type`, `title`, `detail`, `code`, `domain`, `retry` and `next_step` with its `kind` and `detail`, as well as an empty `code`, and a `location` that is present but is not an object, with a `pipe` that is not a string or a `path` that is not a list of strings. It follows the rule the standard's client reads a problem by (`isProblem`) for those members, except that it asks only that the `code` be non-empty, where the client also checks the code's pattern. Every other member passes as received. The check is written in `validateGraphSpec.ts` rather than imported, because the client's reader would bring the whole core registry into every entry that validates a spec.
