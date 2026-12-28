@@ -1,0 +1,74 @@
+domain      = "stall_labels"
+description = "Labels the stalls of a market, and goes on without what cannot be made"
+main_pipe   = "label_market"
+
+[concept.Stall]
+description = "A stall of the market"
+
+[concept.Stall.structure]
+name   = { type = "text", description = "The stall's name", required = true }
+status = { type = "text", description = "Whether the stall is open or withdrawn", required = true }
+
+[pipe.label_market]
+type        = "PipeSequence"
+description = "Labels every stall, designs the emblem, then writes the board"
+inputs      = { stalls = "Stall[]", motto = "Text?" }
+output      = "Text"
+steps = [
+  { pipe = "label_stall", batch_over = "stalls", batch_as = "stall", result = "labels" },
+  { pipe = "design_emblem", result = "emblem" },
+  { pipe = "write_board", result = "board" },
+]
+
+[pipe.label_stall]
+type                = "PipeCondition"
+description         = "Labels a stall that is open, and refuses one that is not"
+inputs              = { stall = "Stall" }
+output              = "Text??"
+expression_template = "{{ stall.status }}"
+default_outcome     = "fail"
+
+[pipe.label_stall.outcomes]
+open = "write_label"
+
+[pipe.write_label]
+type        = "PipeCompose"
+description = "Writes the label of a stall"
+inputs      = { stall = "Stall" }
+output      = "Text"
+template    = "Stall: $stall.name"
+
+[pipe.design_emblem]
+type        = "PipeSequence"
+description = "Designs the emblem of the market"
+inputs      = { stalls = "Stall[]" }
+output      = "Text??"
+steps = [{ pipe = "choose_emblem", result = "chosen_emblem" }]
+
+[pipe.choose_emblem]
+type                = "PipeCondition"
+description         = "Chooses an emblem, which only a market of one stall has"
+inputs              = { stalls = "Stall[]" }
+output              = "Text"
+expression_template = "{{ stalls | length }}"
+default_outcome     = "fail"
+
+[pipe.choose_emblem.outcomes]
+1 = "write_emblem"
+
+[pipe.write_emblem]
+type        = "PipeCompose"
+description = "Writes the emblem of a market of one stall"
+inputs      = { stalls = "Stall[]" }
+output      = "Text"
+template    = "The emblem of {% for stall in stalls %}{{ stall.name }}{% endfor %}"
+
+[pipe.write_board]
+type        = "PipeCompose"
+description = "Writes the board, saying which label is missing and why"
+inputs      = { labels = "Text?[]", emblem = "Text?", motto = "Text?" }
+output      = "Text"
+template    = """
+{% for label in labels %}{{ loop.index }}. {% if label %}{{ label }}{% else %}missing: {{ label }}{% endif %}
+{% endfor %}{% if emblem %}{{ emblem }}{% endif %}{% if motto %}{{ motto }}{% endif %}
+"""

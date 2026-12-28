@@ -47,6 +47,16 @@ function renderPanel(mode?: "dry" | "live" | "static", overlaidStatus?: PipeStat
   return renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec, overlaidStatus }));
 }
 
+describe("PipeDetailPanel on a spec no validator read", () => {
+  it("shows its node although another one carries no io", () => {
+    const node = makeNode();
+    const bare = { ...makeNode(), id: "op2", io: undefined } as unknown as GraphSpecNode;
+    const spec: GraphSpec = { meta: { format: "mthds" }, nodes: [node, bare], edges: [] };
+    const html = renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec }));
+    expect(html).toContain("CandidateProfile");
+  });
+});
+
 const DOCUMENT_CONCEPT: ConceptInfo = {
   code: "Document",
   domain_code: "demo",

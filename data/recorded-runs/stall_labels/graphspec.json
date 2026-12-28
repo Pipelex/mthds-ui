@@ -1,0 +1,1366 @@
+{
+  "graph_id": "6ca6052b-7e36-4570-800b-7a7cac09ea65",
+  "created_at": "2026-12-28T07:31:29.277168Z",
+  "pipeline_ref": {
+    "domain": "stall_labels",
+    "main_pipe": "label_market",
+    "entrypoint": null
+  },
+  "nodes": [
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_0",
+      "path": "stall_labels.label_market",
+      "kind": "controller",
+      "pipe_code": "label_market",
+      "pipe_type": "PipeSequence",
+      "description": "Labels every stall, designs the emblem, then writes the board",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.277168Z",
+        "ended_at": "2026-12-28T07:31:29.349800Z",
+        "duration": 0.072632
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stalls",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "board",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "WYXdA",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "step_count": 3
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "path": "stall_labels.label_market/step_1",
+      "kind": "controller",
+      "pipe_code": "label_stall_batch",
+      "pipe_type": "PipeBatch",
+      "description": "Batch processing for stall_labels.label_stall",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.282049Z",
+        "ended_at": "2026-12-28T07:31:29.322286Z",
+        "duration": 0.040237
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stalls",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "labels",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "aQpWX",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "item_count": 3,
+        "branch_pipe_code": "stall_labels.label_stall"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_2",
+      "path": "stall_labels.label_market/step_1/item_1",
+      "kind": "controller",
+      "pipe_code": "label_stall",
+      "pipe_type": "PipeCondition",
+      "description": "Labels a stall that is open, and refuses one that is not",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.285786Z",
+        "ended_at": "2026-12-28T07:31:29.314124Z",
+        "duration": 0.028338
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stall",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc-branch-0",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "GsApu",
+            "data": null,
+            "multiplicity": null,
+            "extra": {
+              "optional": true
+            }
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "evaluated_expression": "open",
+        "selected_outcome": "stall_labels.write_label"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_3",
+      "path": "stall_labels.label_market/step_1/item_2",
+      "kind": "controller",
+      "pipe_code": "label_stall",
+      "pipe_type": "PipeCondition",
+      "description": "Labels a stall that is open, and refuses one that is not",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "failed",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.291168Z",
+        "ended_at": "2026-12-28T07:31:29.296179Z",
+        "duration": 0.005011
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stall",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc-branch-1",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": []
+      },
+      "error": {
+        "type": "https://mthds.ai/errors/pipe.condition_refused",
+        "title": "The method refused these inputs",
+        "detail": "Pipe 'label_stall' chose the outcome 'fail', which the method maps to a refusal of these inputs.",
+        "code": "pipe.condition_refused",
+        "domain": "input",
+        "retry": "no",
+        "next_step": {
+          "kind": "change_input",
+          "detail": "Change the inputs so that the method accepts them, then send the request again."
+        },
+        "params": {
+          "pipe": "label_stall",
+          "outcome": "fail"
+        },
+        "location": {
+          "pipe": "label_stall",
+          "path": [
+            "label_market",
+            "label_stall_batch",
+            "label_stall"
+          ]
+        }
+      },
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "evaluated_expression": "withdrawn",
+        "selected_outcome": "fail"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_4",
+      "path": "stall_labels.label_market/step_1/item_3",
+      "kind": "controller",
+      "pipe_code": "label_stall",
+      "pipe_type": "PipeCondition",
+      "description": "Labels a stall that is open, and refuses one that is not",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.299252Z",
+        "ended_at": "2026-12-28T07:31:29.320295Z",
+        "duration": 0.021043
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stall",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc-branch-2",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "e9WMD",
+            "data": null,
+            "multiplicity": null,
+            "extra": {
+              "optional": true
+            }
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "evaluated_expression": "open",
+        "selected_outcome": "stall_labels.write_label"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_5",
+      "path": "stall_labels.label_market/step_1/item_1/outcome_open",
+      "kind": "operator",
+      "pipe_code": "write_label",
+      "pipe_type": "PipeCompose",
+      "description": "Writes the label of a stall",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.302352Z",
+        "ended_at": "2026-12-28T07:31:29.312744Z",
+        "duration": 0.010392
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stall",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc-branch-0",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "GsApu",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "compose_mode": "template",
+        "rendered_text": "Stall: Cheese"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_6",
+      "path": "stall_labels.label_market/step_1/item_3/outcome_open",
+      "kind": "operator",
+      "pipe_code": "write_label",
+      "pipe_type": "PipeCompose",
+      "description": "Writes the label of a stall",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.314489Z",
+        "ended_at": "2026-12-28T07:31:29.319212Z",
+        "duration": 0.004723
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stall",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc-branch-2",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "e9WMD",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "compose_mode": "template",
+        "rendered_text": "Stall: Bread"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_7",
+      "path": "stall_labels.label_market/step_2",
+      "kind": "controller",
+      "pipe_code": "design_emblem",
+      "pipe_type": "PipeSequence",
+      "description": "Designs the emblem of the market",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "failed",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.322936Z",
+        "ended_at": "2026-12-28T07:31:29.333780Z",
+        "duration": 0.010844
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stalls",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": []
+      },
+      "error": {
+        "type": "https://mthds.ai/errors/pipe.condition_refused",
+        "title": "The method refused these inputs",
+        "detail": "Pipe 'choose_emblem' chose the outcome 'fail', which the method maps to a refusal of these inputs.",
+        "code": "pipe.condition_refused",
+        "domain": "input",
+        "retry": "no",
+        "next_step": {
+          "kind": "change_input",
+          "detail": "Change the inputs so that the method accepts them, then send the request again."
+        },
+        "params": {
+          "pipe": "choose_emblem",
+          "outcome": "fail"
+        },
+        "location": {
+          "pipe": "design_emblem",
+          "path": [
+            "label_market",
+            "design_emblem"
+          ]
+        }
+      },
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "step_count": 1
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_8",
+      "path": "stall_labels.label_market/step_2/step_1",
+      "kind": "controller",
+      "pipe_code": "choose_emblem",
+      "pipe_type": "PipeCondition",
+      "description": "Chooses an emblem, which only a market of one stall has",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "failed",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.325056Z",
+        "ended_at": "2026-12-28T07:31:29.329782Z",
+        "duration": 0.004726
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "stalls",
+            "concept": "Stall",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "LmJmc",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": []
+      },
+      "error": {
+        "type": "https://mthds.ai/errors/pipe.condition_refused",
+        "title": "The method refused these inputs",
+        "detail": "Pipe 'choose_emblem' chose the outcome 'fail', which the method maps to a refusal of these inputs.",
+        "code": "pipe.condition_refused",
+        "domain": "input",
+        "retry": "no",
+        "next_step": {
+          "kind": "change_input",
+          "detail": "Change the inputs so that the method accepts them, then send the request again."
+        },
+        "params": {
+          "pipe": "choose_emblem",
+          "outcome": "fail"
+        },
+        "location": {
+          "pipe": "choose_emblem",
+          "path": [
+            "label_market",
+            "design_emblem",
+            "choose_emblem"
+          ]
+        }
+      },
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "evaluated_expression": "3",
+        "selected_outcome": "fail"
+      }
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_9",
+      "path": "stall_labels.label_market/step_3",
+      "kind": "operator",
+      "pipe_code": "write_board",
+      "pipe_type": "PipeCompose",
+      "description": "Writes the board, saying which label is missing and why",
+      "activity": null,
+      "domain_code": "stall_labels",
+      "status": "succeeded",
+      "skip_reason": null,
+      "timing": {
+        "started_at": "2026-12-28T07:31:29.339257Z",
+        "ended_at": "2026-12-28T07:31:29.348589Z",
+        "duration": 0.009332
+      },
+      "io": {
+        "inputs": [
+          {
+            "name": "labels",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "aQpWX",
+            "data": null,
+            "multiplicity": true,
+            "extra": {}
+          }
+        ],
+        "outputs": [
+          {
+            "name": "board",
+            "concept": "Text",
+            "content_type": null,
+            "preview": null,
+            "size": null,
+            "digest": "WYXdA",
+            "data": null,
+            "multiplicity": null,
+            "extra": {}
+          }
+        ]
+      },
+      "error": null,
+      "error_stack": null,
+      "tags": {},
+      "metrics": {},
+      "usage": null,
+      "execution_data": {
+        "compose_mode": "template",
+        "rendered_text": "1. Stall: Cheese\n2. missing: Pipe 'label_stall' chose the outcome 'fail', which the method maps to a refusal of these inputs.\n3. Stall: Bread\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_0",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_0",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_1",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_2",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_2",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_3",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_3",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_4",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_4",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_2",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_5",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_5",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_4",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_6",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_6",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_0",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_7",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_7",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_7",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_8",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:edge_8",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_0",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_9",
+      "kind": "contains",
+      "optional": false,
+      "label": null,
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_0",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_9",
+      "kind": "data",
+      "optional": false,
+      "label": "labels",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_1",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_2",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[0]",
+      "source_stuff_digest": "LmJmc",
+      "target_stuff_digest": "LmJmc-branch-0",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_2",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_5",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[0]",
+      "source_stuff_digest": "LmJmc",
+      "target_stuff_digest": "LmJmc-branch-0",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_3",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_3",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[1]",
+      "source_stuff_digest": "LmJmc",
+      "target_stuff_digest": "LmJmc-branch-1",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_4",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_4",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[2]",
+      "source_stuff_digest": "LmJmc",
+      "target_stuff_digest": "LmJmc-branch-2",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_5",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_6",
+      "kind": "batch_item",
+      "optional": false,
+      "label": "[2]",
+      "source_stuff_digest": "LmJmc",
+      "target_stuff_digest": "LmJmc-branch-2",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_6",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_2",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "kind": "batch_aggregate",
+      "optional": false,
+      "label": "[0]",
+      "source_stuff_digest": "GsApu",
+      "target_stuff_digest": "aQpWX",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_7",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_4",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_1",
+      "kind": "batch_aggregate",
+      "optional": false,
+      "label": "[2]",
+      "source_stuff_digest": "e9WMD",
+      "target_stuff_digest": "aQpWX",
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_8",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_2",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_5",
+      "kind": "selected_outcome",
+      "optional": false,
+      "label": "open",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    },
+    {
+      "id": "6ca6052b-7e36-4570-800b-7a7cac09ea65:asm_edge_9",
+      "source": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_4",
+      "target": "6ca6052b-7e36-4570-800b-7a7cac09ea65:node_6",
+      "kind": "selected_outcome",
+      "optional": false,
+      "label": "open",
+      "source_stuff_digest": null,
+      "target_stuff_digest": null,
+      "meta": {}
+    }
+  ],
+  "usage": null,
+  "meta": {
+    "format": "mthds",
+    "mode": "live"
+  },
+  "pipe_registry": {
+    "stall_labels.label_market": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "label_market",
+      "domain_code": "stall_labels",
+      "description": "Labels every stall, designs the emblem, then writes the board",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stalls": {
+          "concept": {
+            "code": "Stall",
+            "domain_code": "stall_labels",
+            "description": "A stall of the market",
+            "structure_class_name": "stall_labels__Stall",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "motto": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "optional",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "stall_labels.label_stall",
+          "output_name": "labels",
+          "output_multiplicity": true,
+          "batch_params": {
+            "input_list_stuff_name": "stalls",
+            "input_item_stuff_name": "stall",
+            "batch_over_path": null
+          }
+        },
+        {
+          "pipe_code": "stall_labels.design_emblem",
+          "output_name": "emblem",
+          "output_multiplicity": null,
+          "batch_params": null
+        },
+        {
+          "pipe_code": "stall_labels.write_board",
+          "output_name": "board",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "stall_labels.label_stall_batch": {
+      "pipe_category": "PipeController",
+      "type": "PipeBatch",
+      "code": "label_stall_batch",
+      "domain_code": "stall_labels",
+      "description": "Batch processing for stall_labels.label_stall",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stalls": {
+          "concept": {
+            "code": "Stall",
+            "domain_code": "stall_labels",
+            "description": "A stall of the market",
+            "structure_class_name": "stall_labels__Stall",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "branch_pipe_code": "stall_labels.label_stall",
+      "batch_params": {
+        "input_list_stuff_name": "stalls",
+        "input_item_stuff_name": "stall",
+        "batch_over_path": null
+      }
+    },
+    "stall_labels.label_stall": {
+      "pipe_category": "PipeController",
+      "type": "PipeCondition",
+      "code": "label_stall",
+      "domain_code": "stall_labels",
+      "description": "Labels a stall that is open, and refuses one that is not",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stall": {
+          "concept": {
+            "code": "Stall",
+            "domain_code": "stall_labels",
+            "description": "A stall of the market",
+            "structure_class_name": "stall_labels__Stall",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "tolerant",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "expression": "{{ stall.status }}",
+      "expression_field": "expression_template",
+      "outcome_map": {
+        "open": "stall_labels.write_label"
+      },
+      "default_outcome": "fail",
+      "outcome_words": {},
+      "default_outcome_words": null,
+      "add_alias_from_expression_to": null
+    },
+    "stall_labels.write_label": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeCompose",
+      "code": "write_label",
+      "domain_code": "stall_labels",
+      "description": "Writes the label of a stall",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stall": {
+          "concept": {
+            "code": "Stall",
+            "domain_code": "stall_labels",
+            "description": "A stall of the market",
+            "structure_class_name": "stall_labels__Stall",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "template": "Stall: $stall.name",
+      "template_field": "template",
+      "templating_style": null,
+      "category": "basic",
+      "extra_context": null,
+      "construct_blueprint": null
+    },
+    "stall_labels.design_emblem": {
+      "pipe_category": "PipeController",
+      "type": "PipeSequence",
+      "code": "design_emblem",
+      "domain_code": "stall_labels",
+      "description": "Designs the emblem of the market",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stalls": {
+          "concept": {
+            "code": "Stall",
+            "domain_code": "stall_labels",
+            "description": "A stall of the market",
+            "structure_class_name": "stall_labels__Stall",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "tolerant",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "sequential_sub_pipes": [
+        {
+          "pipe_code": "stall_labels.choose_emblem",
+          "output_name": "chosen_emblem",
+          "output_multiplicity": null,
+          "batch_params": null
+        }
+      ]
+    },
+    "stall_labels.choose_emblem": {
+      "pipe_category": "PipeController",
+      "type": "PipeCondition",
+      "code": "choose_emblem",
+      "domain_code": "stall_labels",
+      "description": "Chooses an emblem, which only a market of one stall has",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "stalls": {
+          "concept": {
+            "code": "Stall",
+            "domain_code": "stall_labels",
+            "description": "A stall of the market",
+            "structure_class_name": "stall_labels__Stall",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "expression": "{{ stalls | length }}",
+      "expression_field": "expression_template",
+      "outcome_map": {
+        "1": "stall_labels.write_emblem"
+      },
+      "default_outcome": "fail",
+      "outcome_words": {},
+      "default_outcome_words": null,
+      "add_alias_from_expression_to": null
+    },
+    "stall_labels.write_board": {
+      "pipe_category": "PipeOperator",
+      "type": "PipeCompose",
+      "code": "write_board",
+      "domain_code": "stall_labels",
+      "description": "Writes the board, saying which label is missing and why",
+      "activity": null,
+      "output_filename": null,
+      "result_line": null,
+      "inputs": {
+        "labels": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": true,
+          "presence": "plain",
+          "optional_items": true,
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "emblem": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "optional",
+          "contract_facts": {},
+          "choice_values": null
+        },
+        "motto": {
+          "concept": {
+            "code": "Text",
+            "domain_code": "native",
+            "description": "A text",
+            "structure_class_name": "TextContent",
+            "refines": null
+          },
+          "multiplicity": null,
+          "presence": "optional",
+          "contract_facts": {},
+          "choice_values": null
+        }
+      },
+      "output": {
+        "concept": {
+          "code": "Text",
+          "domain_code": "native",
+          "description": "A text",
+          "structure_class_name": "TextContent",
+          "refines": null
+        },
+        "multiplicity": null,
+        "presence": "plain",
+        "contract_facts": {},
+        "choice_values": null
+      },
+      "template": "{% for label in labels %}{{ loop.index }}. {% if label %}{{ label }}{% else %}missing: {{ label }}{% endif %}\n{% endfor %}{% if emblem %}{{ emblem }}{% endif %}{% if motto %}{{ motto }}{% endif %}\n",
+      "template_field": "template",
+      "templating_style": null,
+      "category": "basic",
+      "extra_context": null,
+      "construct_blueprint": null
+    }
+  },
+  "concept_registry": {
+    "native.Text": {
+      "code": "Text",
+      "domain_code": "native",
+      "description": "A text",
+      "structure_class_name": "TextContent",
+      "refines": null,
+      "json_schema": {
+        "description": "A text",
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The text",
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The URL of the stored text: a storage URI, an HTTP(S) URL, or a base64 data URL",
+            "title": "Url"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The length of the stored text, in bytes as stored",
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The MIME type of the stored text: text/plain or text/markdown",
+            "title": "Mime Type"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The first few hundred characters of the stored text, always its true start",
+            "title": "Preview"
+          }
+        },
+        "title": "TextContent",
+        "type": "object"
+      }
+    },
+    "stall_labels.Stall": {
+      "code": "Stall",
+      "domain_code": "stall_labels",
+      "description": "A stall of the market",
+      "structure_class_name": "stall_labels__Stall",
+      "refines": null,
+      "json_schema": {
+        "description": "A stall of the market",
+        "properties": {
+          "name": {
+            "description": "The stall's name",
+            "title": "Name",
+            "type": "string"
+          },
+          "status": {
+            "description": "Whether the stall is open or withdrawn",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status"
+        ],
+        "title": "stall_labels__Stall",
+        "type": "object"
+      }
+    }
+  },
+  "stuff_data": {
+    "LmJmc": {
+      "items": [
+        {
+          "name": "Cheese",
+          "status": "open"
+        },
+        {
+          "name": "Flowers",
+          "status": "withdrawn"
+        },
+        {
+          "name": "Bread",
+          "status": "open"
+        }
+      ]
+    },
+    "LmJmc-branch-0": {
+      "name": "Cheese",
+      "status": "open"
+    },
+    "LmJmc-branch-1": {
+      "name": "Flowers",
+      "status": "withdrawn"
+    },
+    "LmJmc-branch-2": {
+      "name": "Bread",
+      "status": "open"
+    },
+    "GsApu": {
+      "text": "Stall: Cheese"
+    },
+    "e9WMD": {
+      "text": "Stall: Bread"
+    },
+    "aQpWX": {
+      "items": [
+        {
+          "text": "Stall: Cheese"
+        },
+        {
+          "_absent": true,
+          "variable_name": "labels",
+          "kind": "failed",
+          "reason": "Pipe 'label_stall' chose the outcome 'fail', which the method maps to a refusal of these inputs.",
+          "producing_pipe": "label_stall",
+          "problem": {
+            "type": "https://mthds.ai/errors/pipe.condition_refused",
+            "title": "The method refused these inputs",
+            "detail": "Pipe 'label_stall' chose the outcome 'fail', which the method maps to a refusal of these inputs.",
+            "code": "pipe.condition_refused",
+            "domain": "input",
+            "retry": "no",
+            "next_step": {
+              "kind": "change_input",
+              "detail": "Change the inputs so that the method accepts them, then send the request again."
+            },
+            "params": {
+              "pipe": "label_stall",
+              "outcome": "fail"
+            },
+            "location": {
+              "pipe": "label_stall",
+              "path": [
+                "label_market",
+                "label_stall_batch",
+                "label_stall"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Stall: Bread"
+        }
+      ]
+    },
+    "WYXdA": {
+      "text": "1. Stall: Cheese\n2. missing: Pipe 'label_stall' chose the outcome 'fail', which the method maps to a refusal of these inputs.\n3. Stall: Bread\n"
+    }
+  }
+}

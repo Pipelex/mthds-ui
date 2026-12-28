@@ -30,8 +30,8 @@ Extract every line item from this invoice.
 
 [pipe.process_invoices]
 type   = "PipeBatch"
-inputs = { invoices = "Document" }
-output = "InvoiceData[]"
+inputs = { invoices = "Document[]", note = "Text?" }
+output = "InvoiceData?[]"
 branch_pipe_code = "parse_invoice_data"
 combined = true
 `;

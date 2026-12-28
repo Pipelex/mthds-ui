@@ -1,9 +1,11 @@
 // ─── Concept reference parsing and resolution ────────────────────────────────
 // A concept ref in MTHDS TOML is `Code` or `domain.Code`, optionally suffixed
 // with a multiplicity marker — `Code[]` (many) or `Code[N]` (exactly N) — and
-// then a presence marker — `Code?` (optional) or `Code!` (force). The suffix
-// order is fixed, multiplicity before presence, mirroring the runtime's
-// `MULTIPLICITY_PATTERN` in `pipelex/core/pipes/variable_multiplicity.py`.
+// then a presence marker — `Code?` (optional), `Code??` (tolerant) or `Code!`
+// (force). The suffix order is fixed, multiplicity before presence, but for the
+// one suffix that stands alone, `Code?[]`, a list whose items may be missing.
+// This mirrors the runtime's `MULTIPLICITY_PATTERN` in
+// `pipelex/core/pipes/variable_multiplicity.py`.
 // Resolution follows the spec's namespace rules: bare refs resolve in the
 // current bundle first, then the native domain; qualified refs name their
 // domain explicitly. Anything unresolved becomes a best-effort stub — this
@@ -206,14 +208,18 @@ export interface ConceptRefParts {
   code: string;
   /** `[]` → true (many), `[N]` → N, no suffix → null (single). */
   multiplicity: number | boolean | null;
-  /** `?` → "optional", `!` → "force", no suffix → "plain". */
+  /** `?` → "optional", `??` → "tolerant", `!` → "force", no suffix → "plain". */
   presence: PresenceMarker;
+  /** Set for `?[]` alone, whose marker speaks of the items and not of the list, which stays "plain". */
+  optionalItems?: true;
 }
 
-const CONCEPT_REF_RE = /^(?:([A-Za-z0-9_][A-Za-z0-9_.]*)\.)?([A-Za-z0-9_]+)(?:\[(\d*)\])?([?!])?$/;
+const CONCEPT_REF_RE =
+  /^(?:([A-Za-z0-9_][A-Za-z0-9_.]*)\.)?([A-Za-z0-9_]+)(?:(\?\[\])|(?:\[(\d*)\])?(\?\??|!)?)$/;
 
 function presenceFromSymbol(symbol: string | undefined): PresenceMarker {
   if (symbol === "?") return "optional";
+  if (symbol === "??") return "tolerant";
   if (symbol === "!") return "force";
   return "plain";
 }
@@ -223,10 +229,13 @@ export function parseConceptRef(raw: unknown): ConceptRefParts | null {
   if (typeof raw !== "string") return null;
   const match = CONCEPT_REF_RE.exec(raw.trim());
   if (!match) return null;
-  const [, domain, code, multiplicity, presence] = match;
+  const [, domain, code, optionalItems, multiplicity, presence] = match;
+  const base = { domain: domain ?? null, code };
+  if (optionalItems !== undefined) {
+    return { ...base, multiplicity: true, presence: "plain", optionalItems: true };
+  }
   return {
-    domain: domain ?? null,
-    code,
+    ...base,
     multiplicity:
       multiplicity === undefined
         ? null
@@ -408,7 +417,7 @@ function stubConceptInfo(code: string, domain: string): ConceptInfo {
  * the bundle's declared concepts keyed by bare code.
  */
 export function resolveConceptInfo(
-  parts: ConceptRefParts,
+  parts: Pick<ConceptRefParts, "domain" | "code">,
   currentDomain: string,
   localConcepts: Record<string, ConceptInfo>,
 ): ConceptInfo {
@@ -444,6 +453,8 @@ function stuffSpecFromParts(
     concept: resolveConceptInfo(parts, currentDomain, localConcepts),
     multiplicity: parts.multiplicity,
     presence: parts.presence,
+    // Written only when true, as the runtime writes it.
+    ...(parts.optionalItems ? { optional_items: true } : {}),
   };
 }
 
