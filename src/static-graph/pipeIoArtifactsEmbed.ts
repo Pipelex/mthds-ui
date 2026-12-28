@@ -7,7 +7,8 @@
 // writer and the reader cannot drift apart. The contract itself is in
 // `docs/static-graph.md`.
 
-import type { InputForm, OutputForm, PipeIOContracts } from "mthds/protocol";
+import type { PipeIOContracts } from "@pipelex/mthds-form";
+import type { InputForm, OutputForm } from "mthds/protocol";
 import { embedJsonText, embedSelector } from "./embedElement";
 
 /** The id of the `<script type="application/json">` element carrying the artifacts. */
@@ -21,7 +22,12 @@ export const PIPE_IO_ARTIFACTS_EMBED_ID = "mthds-pipe-io-artifacts";
  * one of the two alone lays out nothing.
  */
 export interface PipeIoArtifacts {
-  /** The contract of each pipe's inputs and output, by `pipe_ref`. */
+  /**
+   * The contract of each pipe's inputs and output, by `pipe_ref`. The type is
+   * the form kernel's, as the detail panel's is, because the standard's requires
+   * an output to state `presence`, which a runtime older than MTHDS 13.0.0 does
+   * not write.
+   */
   pipe_io_contracts: PipeIOContracts;
   /** The descriptor of each pipe's result, by `pipe_ref`. */
   output_form: OutputForm;
