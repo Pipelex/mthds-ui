@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.86.0] - 2026-12-28
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.61.0 and `mthds` ^0.52.0 (Breaking)**: the form kernel's range moves from `^0.60.1` to `^0.61.0` and the `mthds` client's from `^0.48.1` to `^0.52.0`, the range the new kernel asks for, so a host carries a single copy of each. A caret below 1.0 does not bridge a minor, so a host that also names the kernel or `mthds` itself moves it to `0.61` or `0.52` with this release, or it ends up with a second copy. What a host now sees: the contracts and descriptors of a method that declares a list whose items may be absent, `X?[]`, which carry `optional_items: true` (MTHDS 14.0.0), compile and are read; `RunPanel` fills such an input like `X[]` and never sends a gap. An output contract may state `presence` (MTHDS 13.0.0) or leave it out, as one written by an older runtime does. The default readings read an output declared `X??` as they read `X?`, and a slot declared `X?[]` as they read `X[]`, so a reading of what a step does no longer goes missing over the marker. The graph does not draw these markers or a list's gaps yet, and a graph built from the method's files still notes that it cannot read a slot declared so.
+- **`PipeIoArtifacts` takes the form kernel's contracts**: `serializePipeIoArtifactsEmbed` (`./static-graph`) types `pipe_io_contracts` with the kernel's `PipeIOContracts`, as `GraphViewer` does, so the contracts of a run older than MTHDS 13.0.0 still compile. See [docs/static-graph.md](docs/static-graph.md#showing-a-runs-values).
+
 ## [v0.85.1] - 2026-12-23
 
 ### Changed

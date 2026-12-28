@@ -117,6 +117,50 @@ describe("parsePipeIoArtifactsEmbed", () => {
 });
 
 describe("serializePipeIoArtifactsEmbed", () => {
+  it("takes the contract of a list whose items may be absent, and one that states no presence", () => {
+    const output = {
+      concept_ref: "native.Text",
+      json_schema: {},
+      multiplicity: "variable",
+      item_count: null,
+      optional: false,
+    } as const;
+    // Typed, not cast: `make check` fails here if either contract stops compiling.
+    const artifacts: PipeIoArtifacts = {
+      pipe_io_contracts: {
+        "demo.read_all": {
+          inputs: {
+            pages: {
+              concept_ref: "native.Text",
+              json_schema: {},
+              presence: "plain",
+              multiplicity: "variable",
+              item_count: null,
+              optional_items: true,
+            },
+          },
+          output: { ...output, presence: "plain", optional_items: true },
+        },
+        "demo.read_before_presence": { inputs: {}, output },
+      },
+      output_form: {
+        "demo.read_all": {
+          field: {
+            name: "output",
+            kind: "list",
+            required: true,
+            optional_items: true,
+            item: { kind: "text", required: true },
+          },
+        },
+      },
+    };
+    expect(JSON.parse(serializePipeIoArtifactsEmbed(artifacts))).toEqual({
+      ...artifacts,
+      input_form: null,
+    });
+  });
+
   it("writes the artifacts alone, out of results that carry more", () => {
     const results = { ...CV_SCREENING, graph_spec: {}, main_stuff: "secret" };
     expect(JSON.parse(serializePipeIoArtifactsEmbed(results))).toEqual(CV_SCREENING);
