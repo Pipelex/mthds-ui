@@ -459,7 +459,11 @@ function LoadedStuffViewer({
 function UndescribedValue({ value, name }: { value: unknown; name: string }) {
   const s = useFieldStrings();
   const unknown: RunField = { kind: "unknown", name, required: false };
-  if (isAbsence(value)) return <StuffViewer field={unknown} value={value} name={name} />;
+  // The kernel also reads an older form with no marker, which no graph holds and
+  // which, with no descriptor to tell, a method's own record may look like.
+  if (isAbsence(value) && value._absent === true) {
+    return <StuffViewer field={unknown} value={value} name={name} />;
+  }
   return (
     <div className="space-y-2">
       <p className="text-[12px] text-muted-foreground">{s.resultUndescribed}</p>

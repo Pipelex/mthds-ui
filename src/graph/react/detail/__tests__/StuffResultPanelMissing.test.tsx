@@ -133,6 +133,13 @@ describe("a missing output", () => {
     expect(text).not.toContain(words.resultUndescribed);
     expect(text).not.toContain(words.download);
   });
+
+  it("is not read in a record of the method's own that no artifact describes", () => {
+    const record = { absent: true, variable_name: "renewal_date", reason: "None stated", page: 4 };
+    const text = shown(STALLS, holding({ item: LABELS.item }, record));
+    expect(text).toContain(words.resultUndescribed);
+    expect(text).toContain("renewal_date");
+  });
 });
 
 describe("a reason the host keeps from this reader", () => {
