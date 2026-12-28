@@ -411,9 +411,12 @@ export function problemFailingPipe(problem: Problem): string | undefined {
  * itself, as pipelex does, and both carry the code of the one failure, so the
  * steps the controller holds are what tells it from the pipe at fault. A step
  * that failed of another code is a failure the controller went on without, and
- * says nothing of its own. The test is per node, so of a batch's runs of one
- * pipe, only the run that failed is marked. Without a `spec`, the node is read
- * as holding no step.
+ * says nothing of its own. Nothing else of the two problems is compared, since
+ * pipelex writes each node's own pipe into the parameters and the sentence: a
+ * controller that goes on without a step and then fails itself of that step's
+ * very code is therefore left unmarked. The test is per node, so of a batch's
+ * runs of one pipe, only the run that failed is marked. Without a `spec`, the
+ * node is read as holding no step.
  *
  * A binding node is never the failing pipe, because a binding step is no pipe:
  * its problem locates the sequence holding it. Its `pipe_code` is its `from`

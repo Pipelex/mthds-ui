@@ -43,6 +43,7 @@ function ioPills(
  *
  * `spec` is the graph the node comes from, whose steps tell a controller that
  * failed because of one of them from the pipe at fault (`isFailingPipeNode`).
+ * Only the card of a folded controller needs it: any other holds no step.
  */
 export function buildPipeCardPayload(
   node: CardNode,

@@ -92,7 +92,6 @@ export function buildDataflowGraph(
       graphMode,
       resolveNodeBlueprint(graphspec, pipeNode),
       markers,
-      graphspec,
     );
 
     nodes.push({
