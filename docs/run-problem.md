@@ -33,9 +33,9 @@ The simple style shows a failed step by its status and does not draw the ring ye
 
 A run can complete although a step of it failed: a pipe whose output is declared `X??` tolerates its failure, and what it gives is then missing rather than wrong. The graph shows such a step as it shows any failed step, with its status, its ring and its problem in the panel, while the run's main pipe and the steps that went on read as succeeded, because each node shows its own status and nothing is inferred from another's. Several steps can be ringed in one graph, each failing on its own.
 
-A batch over a pipe that tolerates its failure succeeds, and each item that failed is its own ringed card. The list it gives has a gap in that item's place, so the edges into the list skip that item's number. A step that failed is drawn even when it neither read nor gave a value, since the graph would otherwise show no trace of it. The one exception is a controller that failed after steps that were all skipped: it is a group with nothing to hold, so it is not drawn. A gap in a list shows, in the data panel, as the document the runtime wrote for it, its reason included.
+A batch over a pipe that tolerates its failure succeeds, and each item that failed is its own ringed card. The list it gives has a gap in that item's place, so the edges into the list skip that item's number. A step that failed is drawn even when it neither read nor gave a value, since the graph would otherwise show no trace of it. The one exception is a controller that failed after steps that were all skipped: it is a group with nothing to hold, so it is not drawn. A gap in a list shows in the data panel at its position, in words and with its reason ([stuff-result-panel.md](stuff-result-panel.md#what-is-missing)).
 
-The story `Graph/Tolerated failure` shows one such run, recorded in `data/recorded-runs/stall_labels/`, and the static graph of its method.
+The story `Graph/Tolerated failure` shows one such run, recorded in `data/recorded-runs/stall_labels/`, with its missing item and its refusing outcome opened, and the static graph of its method.
 
 ## What the validator refuses
 

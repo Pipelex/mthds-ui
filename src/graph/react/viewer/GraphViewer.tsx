@@ -63,6 +63,7 @@ import type {
   LoadBytes,
   OpenExternal,
   PdfWorkerConfig,
+  ReadAbsenceReason,
   ResolveDocumentPdf,
   ResolveRendition,
   ResolveShareUrl,
@@ -784,6 +785,20 @@ export interface GraphViewerProps {
    */
   downloads?: DownloadDisplay;
   /**
+   * Answers what the person in front of the graph may read of the reason a
+   * value is missing: the reason, the part of it they may read, or `undefined`
+   * to leave it out and show the words alone ("Could not be made").
+   *
+   * Called with the run's own sentence and its kind. That sentence may name the
+   * method's inner parts, which tell nothing to someone who only runs the
+   * method, so a host shows them the result panel through the rule it reads a
+   * failed run with. Unset, every reason is shown. It goes on the panel's
+   * provider beside `resolveUrl`, which replaces an outer provider rather than
+   * merging with it, so a `readAbsenceReason` set around the graph does not
+   * reach the panel. It changes what is drawn, never what is copied or saved.
+   */
+  readAbsenceReason?: ReadAbsenceReason;
+  /**
    * State of the toolbar's validation widget. The widget renders only when this
    * is set — `undefined` (the default) disables the feature entirely. Reactive:
    * a host typically drives `validating → valid | invalid | error` as its
@@ -1133,6 +1148,7 @@ function GraphViewerCanvas(
     resolveShareUrl,
     saveFiles,
     downloads,
+    readAbsenceReason,
     validationState,
     validationIssues,
     onValidationIssueClick,
@@ -2638,6 +2654,7 @@ function GraphViewerCanvas(
           nodeData,
           stuffData: found?.item,
           producerPipeRef: found?.producerPipeRef,
+          itemPipeRef: found?.itemPipeRef,
           consumer: found?.consumer,
         });
       }
@@ -2842,6 +2859,7 @@ function GraphViewerCanvas(
       resolveShareUrl,
       saveFiles,
       downloads,
+      readAbsenceReason,
     }),
     [
       resolveUrl,
@@ -2854,6 +2872,7 @@ function GraphViewerCanvas(
       resolveShareUrl,
       saveFiles,
       downloads,
+      readAbsenceReason,
     ],
   );
 

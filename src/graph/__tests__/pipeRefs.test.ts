@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { makePipeRef, parsePipeRef } from "@graph/pipeRefs";
+import { makePipeRef, parsePipeRef, qualifyPipeRef } from "@graph/pipeRefs";
 
 describe("parsePipeRef", () => {
   it("parses a bare ref to a null domain path", () => {
@@ -30,6 +30,19 @@ describe("parsePipeRef", () => {
   it("treats cross-package refs as opaque", () => {
     expect(parsePipeRef("helpers->clean")).toBeNull();
     expect(parsePipeRef("helpers->lib.clean")).toBeNull();
+  });
+});
+
+describe("qualifyPipeRef", () => {
+  it.each([
+    { written: "clean", domain: "lib", ref: "lib.clean" },
+    { written: "other.clean", domain: "lib", ref: "other.clean" },
+    { written: "other.clean", domain: undefined, ref: "other.clean" },
+    { written: "clean", domain: undefined, ref: null },
+    { written: "helpers->clean", domain: "lib", ref: null },
+    { written: 42, domain: "lib", ref: null },
+  ])("reads $written written in $domain as $ref", ({ written, domain, ref }) => {
+    expect(qualifyPipeRef(written, domain)).toBe(ref);
   });
 });
 

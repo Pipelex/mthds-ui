@@ -885,6 +885,111 @@ describe("an entry sequence being tried again", () => {
   });
 });
 
+describe("a run that went on from a failure its method tolerates", () => {
+  const root = "x.root";
+  const tolerated = { ...CONDENSE_FAILED_PROBLEM, title: "The tolerated step's problem" };
+  /** A sequence whose first step failed two levels down, and what came after it. */
+  const failedAfter = (...rest: ProgressInvocation[]) =>
+    snapshotOf(
+      [
+        invocation(root, "x.root", "PipeSequence", "failed", {
+          last_failure: { problem: CONDENSE_FAILED_PROBLEM },
+        }),
+        invocation(`${root}/step_1`, "x.read_label", "PipeSequence", "failed"),
+        invocation(`${root}/step_1/step_1`, "x.extract", "PipeLLM", "failed", {
+          last_failure: { problem: tolerated },
+        }),
+        ...rest,
+      ],
+      { status: "failed" },
+    );
+
+  it("names the later step that ended it, each line keeping its own problem", () => {
+    const progress = buildSimpleProgress(
+      failedAfter(
+        invocation(`${root}/step_2`, "x.write_board", "PipeLLM", "failed", {
+          last_failure: { problem: CONDENSE_FAILED_PROBLEM },
+        }),
+      ),
+      { expanded: { [`${root}/step_1`]: false } },
+    );
+    expect(progress.failure).toEqual({
+      lineKey: `${root}/step_2`,
+      path: `${root}/step_2`,
+      problem: CONDENSE_FAILED_PROBLEM,
+      shownOnLine: true,
+    });
+    expect(progress.lines.map((line) => line.health?.problem)).toEqual([
+      tolerated,
+      CONDENSE_FAILED_PROBLEM,
+    ]);
+  });
+
+  it("names no line when the sequence itself failed after it", () => {
+    const progress = buildSimpleProgress(
+      failedAfter(invocation(`${root}/step_2`, "x.write_board", "PipeLLM", "succeeded")),
+    );
+    expect(progress.failure).toEqual({
+      lineKey: null,
+      path: root,
+      problem: CONDENSE_FAILED_PROBLEM,
+      shownOnLine: false,
+    });
+  });
+
+  it.each([
+    { group: "a group", type: "PipeSequence", item: "" },
+    { group: "an opened batch", type: "PipeBatch", item: "/item_1" },
+  ])("shows the problem $group ended on beside the tolerated one", ({ type, item }) => {
+    const group = `${root}/step_1`;
+    const snapshot = snapshotOf(
+      [
+        invocation(root, "x.root", "PipeSequence", "failed"),
+        invocation(group, "x.group", type, "failed", {
+          last_failure: { problem: CONDENSE_FAILED_PROBLEM },
+        }),
+        ...(item ? [invocation(`${group}${item}`, "x.one", "PipeSequence", "failed")] : []),
+        invocation(`${group}${item}/step_1`, "x.extract", "PipeLLM", "failed", {
+          last_failure: { problem: tolerated },
+        }),
+        invocation(`${group}${item}/step_2`, "x.write_board", "PipeLLM", "succeeded"),
+      ],
+      { status: "failed" },
+    );
+    const progress = buildSimpleProgress(snapshot, { expanded: { [group]: true } });
+    const [line] = progress.lines;
+    expect(line.health?.problem).toBe(CONDENSE_FAILED_PROBLEM);
+    expect(line.children[0].health?.problem).toBe(tolerated);
+    expect(progress.failure).toMatchObject({ lineKey: group, shownOnLine: true });
+  });
+
+  it("names it past the indentation cap too, and shows its problem on a folded group", () => {
+    const deep = `${root}/step_1/step_1/step_1`;
+    const snapshot = snapshotOf(
+      [
+        ...[root, `${root}/step_1`, `${root}/step_1/step_1`, deep].map((path) =>
+          invocation(path, "x.nest", "PipeSequence", "failed"),
+        ),
+        invocation(`${deep}/step_1`, "x.read_label", "PipeSequence", "failed"),
+        invocation(`${deep}/step_1/step_1`, "x.extract", "PipeLLM", "failed", {
+          last_failure: { problem: tolerated },
+        }),
+        invocation(`${deep}/step_2`, "x.write_board", "PipeLLM", "failed", {
+          last_failure: { problem: CONDENSE_FAILED_PROBLEM },
+        }),
+      ],
+      { status: "failed" },
+    );
+    const now = lineAt(buildSimpleProgress(snapshot).lines, `${deep}#now`);
+    expect(now.pipeRef).toBe("x.write_board");
+    expect(now.health?.problem).toBe(CONDENSE_FAILED_PROBLEM);
+
+    const folded = buildSimpleProgress(snapshot, { expanded: { [`${root}/step_1`]: false } });
+    expect(folded.lines[0].health?.problem).toBe(CONDENSE_FAILED_PROBLEM);
+    expect(folded.failure).toMatchObject({ path: `${deep}/step_2`, shownOnLine: true });
+  });
+});
+
 describe("two failures as deep as each other", () => {
   it("show one problem, the first in the run's order, wherever the snapshot lists them", () => {
     const outer = "x.outer";

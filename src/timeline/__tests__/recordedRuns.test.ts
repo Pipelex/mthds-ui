@@ -86,7 +86,7 @@ describe("the recorded runs", () => {
     expect(summaries).toContain("Running review_filings");
   });
 
-  it("end the wide batch's run at its deepest failure", () => {
+  it("end the wide batch's run at the step its item failed at", () => {
     const last = WIDE_BATCH_SNAPSHOTS[WIDE_BATCH_SNAPSHOTS.length - 1];
     expect(last.status).toBe("failed");
     expect(last.summary).toBe("Failed at condense_filing (step 3 of 4, item 9 of 24, step 2 of 2)");
