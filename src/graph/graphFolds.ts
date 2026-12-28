@@ -200,6 +200,7 @@ export function applyFolds(
       graphMode,
       resolveNodeBlueprint(graphspec, specNode),
       markers,
+      graphspec,
     );
     if (onToggleFold) {
       payload.onExpand = (options?: FoldToggleOptions) => onToggleFold(folded, options);

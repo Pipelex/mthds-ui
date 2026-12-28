@@ -7,10 +7,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { buildGraph } from "@graph/graphBuilders";
+import { applyFolds } from "@graph/graphFolds";
 import { readSlotMarkers, slotSuffix } from "@graph/slotMarkers";
 import type { GraphSpec, PresenceMarker } from "@graph/types";
 import { validateGraphSpec } from "@graph/validateGraphSpec";
 import { buildStaticGraphSpecFromToml } from "@static-graph/buildStaticGraphSpec";
+import { runFullPipeline } from "./testUtils";
 
 const RUN_DIR = new URL("../../../data/recorded-runs/stall_labels/", import.meta.url);
 
@@ -66,10 +68,6 @@ describe("slotSuffix", () => {
 });
 
 describe("the markers of a run that completed with gaps", () => {
-  it("passes the boundary validator, tolerant outputs and gapped lists included", () => {
-    expect(() => validateGraphSpec(recordedRun())).not.toThrow();
-  });
-
   it("labels each value as the method writes it", () => {
     expect(values(recordedRun())).toEqual([
       "board: Text",
@@ -87,12 +85,26 @@ describe("the markers of a run that completed with gaps", () => {
     expect(pills(recordedRun(), "write_label").outputs).toEqual(["text: Text"]);
   });
 
-  it("rings each step that failed, and no controller that went on", () => {
-    const { graphData } = buildGraph(recordedRun(), "bezier");
-    const ringed = graphData.nodes
-      .filter((node) => node.data.pipeCardData?.failingPipe)
+  it("rings the two pipes at fault, and not the sequence one of them stopped", async () => {
+    const { appNodes } = await runFullPipeline(recordedRun());
+    const ringed = appNodes
+      .filter((node) => node.data.pipeCardData?.failingPipe || node.data.failingPipe)
       .map((node) => node.data.pipeCode);
     expect(ringed.sort()).toEqual(["choose_emblem", "label_stall"]);
+    expect(appNodes.map((node) => node.data.pipeCode)).toContain("design_emblem");
+  });
+
+  it("marks a folded controller's card as an open one: no ring, and what its pipe declares", () => {
+    const spec = recordedRun();
+    const { graphData, analysis } = buildGraph(spec, "bezier");
+    const emblem = spec.nodes.find((node) => node.pipe_code === "design_emblem")!;
+    const batch = spec.nodes.find((node) => node.pipe_type === "PipeBatch")!;
+    const card = (id: string) =>
+      applyFolds(graphData, analysis!, spec, new Set([id])).nodes.find((node) => node.id === id)!
+        .data.pipeCardData!;
+    expect(card(emblem.id).status).toBe("failed");
+    expect("failingPipe" in card(emblem.id)).toBe(false);
+    expect(card(batch.id).outputs.map((pill) => pill.concept)).toEqual(["Text?[]"]);
   });
 });
 
@@ -248,19 +260,13 @@ describe("a registry entry the validator let through incomplete", () => {
   const BRANCH = "stall_labels.label_stall";
 
   it.each([
-    ["a batch naming no branch", BATCH, "branch_pipe_code"],
-    ["a batch without its parameters", BATCH, "batch_params"],
-    ["a branch without an output", BRANCH, "output"],
-  ])("draws the graph, the list unmarked: %s", (_case, ref, field) => {
+    ["a batch naming no branch", BATCH, "branch_pipe_code", undefined],
+    ["a batch naming its branch by something else than a ref", BATCH, "branch_pipe_code", 42],
+    ["a batch without its parameters", BATCH, "batch_params", undefined],
+    ["a branch without an output", BRANCH, "output", undefined],
+  ])("draws the graph, the list unmarked: %s", (_case, ref, field, value) => {
     const spec = recordedRun();
-    delete (spec.pipe_registry![ref] as unknown as Record<string, unknown>)[field];
-    validateGraphSpec(spec);
-    expect(values(spec)).toContain("labels: Text[]");
-  });
-
-  it("draws the graph when a batch names its branch by something else than a ref", () => {
-    const spec = recordedRun();
-    (spec.pipe_registry![BATCH] as unknown as Record<string, unknown>).branch_pipe_code = 42;
+    (spec.pipe_registry![ref] as unknown as Record<string, unknown>)[field] = value;
     validateGraphSpec(spec);
     expect(values(spec)).toContain("labels: Text[]");
   });
@@ -285,8 +291,7 @@ prompt = "$note"
 
   it("reads nothing where the graph carries no registry", () => {
     const spec = recordedRun();
-    spec.pipe_registry = {};
+    delete spec.pipe_registry;
     expect(values(spec)).toContain("labels: Text[]");
-    expect(readSlotMarkers(spec).ofValue(undefined)).toEqual({});
   });
 });

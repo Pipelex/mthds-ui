@@ -318,6 +318,30 @@ describe("PipeDetailPanel on a failed node's problem document", () => {
     return renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec }));
   }
 
+  it("says that a controller is at fault only when no step it holds failed of the same code", () => {
+    // Each node's problem located at the node itself, as pipelex records them.
+    const failedNode = (id: string, kind: "controller" | "operator"): GraphSpecNode => ({
+      ...makeNode(),
+      id,
+      kind,
+      pipe_code: id,
+      pipe_type: kind === "controller" ? "PipeSequence" : "PipeFunc",
+      status: "failed",
+      error: { ...RATE_LIMITED, location: { pipe: id } },
+    });
+    const sequence = failedNode("screen_candidate", "controller");
+    const step = failedNode("score_match", "operator");
+    const spec: GraphSpec = {
+      meta: { format: "mthds", mode: "live" },
+      nodes: [sequence, step],
+      edges: [{ id: "e", source: sequence.id, target: step.id, kind: "contains" }],
+    };
+    const render = (node: GraphSpecNode) =>
+      renderToStaticMarkup(React.createElement(PipeDetailPanel, { node, spec }));
+    expect(render(step)).toContain(kvRow("Failed in", "score_match (this pipe)"));
+    expect(render(sequence)).toContain(kvRow("Failed in", "screen_candidate"));
+  });
+
   it("shows its title, code, detail, the pipe it failed in and its next step", () => {
     const html = renderFailed(RATE_LIMITED);
 

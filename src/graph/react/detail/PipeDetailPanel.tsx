@@ -242,7 +242,9 @@ export function PipeDetailPanel({
 
       {/* Why it failed: the node's problem document, first, since it is what a
           reader opens a failed node for */}
-      {node.error && <ProblemSection problem={node.error} failedHere={isFailingPipeNode(node)} />}
+      {node.error && (
+        <ProblemSection problem={node.error} failedHere={isFailingPipeNode(node, spec)} />
+      )}
 
       {/* What a binding step binds — structural, so shown in every mode */}
       {isBinding && <BindingStepSection node={node} />}

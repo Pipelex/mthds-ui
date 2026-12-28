@@ -61,6 +61,7 @@ describe("the presence markers of a concept reference", () => {
     ]),
     // An input slot called `output` takes the markers of an input.
     'inputs = { output = "Text??" }',
+    '[pipe.x.inputs]\noutput = "Text??"',
     'refines = "Text?"',
     'refines = "Text??"',
     'refines = "Text?[]"',
@@ -73,6 +74,10 @@ describe("the presence markers of a concept reference", () => {
   });
 });
 
+it("scopes the name in a concept's header, and not only the word before it", () => {
+  expect(scoped("[concept.Scorecard]", CONCEPT)).toEqual(["concept", "Scorecard"]);
+});
+
 describe("a pipe called hints", () => {
   it("is coloured as any pipe, its table being no hints table", () => {
     const code = '[pipe.hints]\ntype = "PipeLLM"\noutput = "Text"';
@@ -80,7 +85,7 @@ describe("a pipe called hints", () => {
     expect(scoped(code, CONCEPT)).toEqual(["Text"]);
   });
 
-  it("is still a pipe with its name between quotes", () => {
+  it("is no hints table with its name between quotes either", () => {
     expect(scoped('[pipe."hints"]\noutput = "Text"', CONCEPT)).toEqual(["Text"]);
   });
 
