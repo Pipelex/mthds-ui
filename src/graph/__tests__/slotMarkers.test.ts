@@ -172,6 +172,50 @@ describe("the list a batch step gives", () => {
   });
 });
 
+describe("a batch that ends a sequence", () => {
+  it("shows on its own card what it gives, and on the value what the sequence declares", () => {
+    const spec = staticSpec(`
+domain = "ending"
+main_pipe = "run"
+
+[pipe.run]
+type = "PipeSequence"
+description = "Batch last"
+inputs = { things = "Text[]" }
+output = "Text?[]"
+steps = [{ pipe = "make", batch_over = "things", batch_as = "thing", result = "made" }]
+
+[pipe.make]
+type = "PipeLLM"
+description = "Make"
+inputs = { thing = "Text" }
+output = "Text"
+prompt = "$thing"
+`);
+    const batch = spec.nodes.find((node) => node.pipe_type === "PipeBatch")!;
+    const given = batch.io.outputs[0];
+    const markers = readSlotMarkers(spec);
+    expect(slotSuffix(given.multiplicity, markers.ofItem(batch, "outputs", given))).toBe("[]");
+    expect(slotSuffix(given.multiplicity, markers.ofValue(given.digest))).toBe("?[]");
+  });
+});
+
+describe("a registry entry the validator let through incomplete", () => {
+  const BATCH = "stall_labels.label_stall_batch";
+  const BRANCH = "stall_labels.label_stall";
+
+  it.each([
+    ["a batch naming no branch", BATCH, "branch_pipe_code"],
+    ["a batch without its parameters", BATCH, "batch_params"],
+    ["a branch without an output", BRANCH, "output"],
+  ])("draws the graph, the list unmarked: %s", (_case, ref, field) => {
+    const spec = recordedRun();
+    delete (spec.pipe_registry![ref] as unknown as Record<string, unknown>)[field];
+    validateGraphSpec(spec);
+    expect(values(spec)).toContain("labels: Text[]");
+  });
+});
+
 describe("the markers of a value no pipe declares alone", () => {
   it("drops the `!` of the pipe reading a method input, which is that pipe's own", () => {
     const spec = staticSpec(`

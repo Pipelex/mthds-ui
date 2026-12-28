@@ -4,6 +4,7 @@ import type {
   GraphSpec,
   GraphSpecNode,
   GraphSpecNodeIoItem,
+  PipeBatchBlueprint,
   PipeBlueprintUnion,
   PresenceMarker,
   StuffMultiplicity,
@@ -119,34 +120,50 @@ export function readSlotMarkers(spec: GraphSpec): SlotMarkerReader {
     side: "inputs" | "outputs",
     item: GraphSpecNodeIoItem,
   ): SlotMarkers {
-    const blueprint = resolveNodeBlueprint(spec, node);
-    let declared: StuffSpecInfo | undefined;
-    if (side === "inputs") declared = declaredInput(blueprint, item.name);
-    else if (item === ownOutput(node)) declared = blueprint?.output;
+    if (side === "outputs") {
+      return item === ownOutput(node) ? givenMarkers(node, item) : ofValue(item.digest);
+    }
+    const declared = declaredInput(resolveNodeBlueprint(spec, node), item.name);
     return declaredMarkers(declared, item) ?? ofValue(item.digest);
+  }
+
+  /** The markers a node puts on the value it gives as its own output. */
+  function givenMarkers(node: GraphSpecNode, item: GraphSpecNodeIoItem): SlotMarkers {
+    if (isBindingNode(node)) {
+      // A bare name binds the whole value under another name; a path binds a
+      // part of it, read past the gaps.
+      const isRename = !node.pipe_code?.includes(".");
+      return isRename ? ofValue(node.io.inputs[0]?.digest) : NO_MARKERS;
+    }
+    const blueprint = resolveNodeBlueprint(spec, node);
+    if (!blueprint) return NO_MARKERS;
+    return declaredMarkers(blueprint.output, item) ?? batchMarkers(node, blueprint);
   }
 
   /**
    * Whether the list given by a batch that declares none may hold failed items,
    * by the standard's rule: the pipe it runs tolerates its failure, gives such
-   * lists itself, or skips the items missing from such a list.
+   * lists itself, or skips the items missing from such a list. The validator
+   * does not check a registry entry's shape, so one lacking a part it is read
+   * for marks nothing, rather than keeping the graph from being drawn.
    */
   function batchMarkers(node: GraphSpecNode, batch: PipeBlueprintUnion): SlotMarkers {
     if (batch.type !== "PipeBatch") return NO_MARKERS;
-    const ref = parsePipeRef(batch.branch_pipe_code);
+    const branchRef: string | null | undefined = batch.branch_pipe_code;
+    const ref = branchRef ? parsePipeRef(branchRef) : null;
     const domain = ref?.domainPath ?? node.domain_code;
     const branch =
       ref && domain ? spec.pipe_registry?.[makePipeRef(domain, ref.pipeCode)] : undefined;
-    if (!branch) return NO_MARKERS;
-    if (isPluralMultiplicity(branch.output.multiplicity)) {
-      return { optional_items: branch.output.optional_items };
+    const output: StuffSpecInfo | null | undefined = branch?.output;
+    const params: PipeBatchBlueprint["batch_params"] | null | undefined = batch.batch_params;
+    if (!output || !params) return NO_MARKERS;
+    if (isPluralMultiplicity(output.multiplicity)) {
+      return { optional_items: output.optional_items };
     }
-    if (branch.output.presence === "tolerant") return { optional_items: true };
-    const list = node.io.inputs.find(
-      (item) => item.name === batch.batch_params.input_list_stuff_name,
-    );
-    const slot = declaredInput(branch, batch.batch_params.input_item_stuff_name);
-    const skipsMissingItems = slot !== undefined && (slot.presence ?? "plain") === "plain";
+    if (output.presence === "tolerant") return { optional_items: true };
+    const list = node.io.inputs.find((item) => item.name === params.input_list_stuff_name);
+    const slot = declaredInput(branch, params.input_item_stuff_name);
+    const skipsMissingItems = slot != null && (slot.presence ?? "plain") === "plain";
     return {
       optional_items:
         list !== undefined &&
@@ -157,18 +174,7 @@ export function readSlotMarkers(spec: GraphSpec): SlotMarkerReader {
 
   function valueMarkers(digest: string): SlotMarkers {
     const given = givenBy.get(digest);
-    if (given) {
-      const { node, item } = given;
-      if (isBindingNode(node)) {
-        // A bare name binds the whole value under another name; a path binds a
-        // part of it, read past the gaps.
-        const isRename = !node.pipe_code?.includes(".");
-        return isRename ? ofValue(node.io.inputs[0]?.digest) : NO_MARKERS;
-      }
-      const blueprint = resolveNodeBlueprint(spec, node);
-      if (!blueprint) return NO_MARKERS;
-      return declaredMarkers(blueprint.output, item) ?? batchMarkers(node, blueprint);
-    }
+    if (given) return givenMarkers(given.node, given.item);
     const read = readBy.get(digest);
     if (!read) return NO_MARKERS;
     const { node, item } = read;

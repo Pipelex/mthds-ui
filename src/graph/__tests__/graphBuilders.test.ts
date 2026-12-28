@@ -45,6 +45,14 @@ describe("a step that neither read nor gave a value", () => {
     expect(nodes.some((node) => node.id === "seq")).toBe(false);
   });
 
+  it("is drawn when it failed and nothing else ran", () => {
+    const spec = specWith("failed");
+    spec.nodes = spec.nodes.filter((node) => node.id === "lonely");
+    spec.edges = [];
+    const { nodes } = buildGraph(spec, "bezier").graphData;
+    expect(nodes.map((node) => node.id)).toEqual(["lonely"]);
+  });
+
   it("is left out when it did not", () => {
     const { nodes } = buildGraph(specWith("succeeded"), "bezier").graphData;
     expect(nodes.some((node) => node.id === "lonely")).toBe(false);

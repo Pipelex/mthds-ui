@@ -28,6 +28,18 @@ const STUFF_LABEL_PADDING = 48;
 const MIN_STUFF_WIDTH = 140;
 
 /**
+ * Whether a node is drawn although no value flows through it: a binding, or a
+ * pipe that failed, since a run that went on without it, or that stopped there,
+ * would otherwise show no trace of the failure. A controller holding steps is a
+ * group, drawn by its own rules.
+ */
+function isDrawnWithoutData(node: GraphSpecNode, analysis: DataflowAnalysis): boolean {
+  return (
+    isBindingNode(node) || (node.status === "failed" && !analysis.controllerNodeIds.has(node.id))
+  );
+}
+
+/**
  * Build dataflow graph from GraphSpec. Creates pipe nodes + stuff (data) nodes +
  * producer/consumer edges. Returns label descriptors (not React elements).
  */
@@ -66,13 +78,9 @@ export function buildDataflowGraph(
   // A binding is drawn even with no data flow: one that failed, or was skipped
   // because its root or its single result was absent, closes with empty IO, and
   // it is still a step of its sequence whose status and error the viewer shows.
-  // So is a pipe that failed and reads nothing: it gave no value either, and a
-  // run that went on without it would otherwise show no trace of the failure. A
-  // controller holding steps is a group, drawn by its own rules.
-  const isFailedStep = (node: GraphSpecNode) =>
-    node.status === "failed" && !analysis.controllerNodeIds.has(node.id);
+  // A step that failed is drawn whatever its IO too (`isDrawnWithoutData`).
   for (const node of graphspec.nodes) {
-    if (!participatingPipes.has(node.id) && !isBindingNode(node) && !isFailedStep(node)) continue;
+    if (!participatingPipes.has(node.id) && !isDrawnWithoutData(node, analysis)) continue;
     // A drawn node is always a pipe-call or binding node; this guard turns a
     // malformed spec into a loud, greppable error rather than a bare TypeError.
     const pipeNode = asCardNode(node, `nodes[${node.id}]`);
@@ -310,13 +318,13 @@ export function buildGraph(
 ): { graphData: GraphData; analysis: DataflowAnalysis | null } {
   if (graphspec) {
     const analysis = buildDataflowAnalysis(graphspec);
-    // A graph with no data flow at all is still drawn when it holds a binding
-    // node, which `buildDataflowGraph` draws whatever its IO.
+    // A graph with no data flow at all is still drawn when it holds a node that
+    // `buildDataflowGraph` draws whatever its IO.
     if (
       analysis &&
       (Object.keys(analysis.stuffProducers).length > 0 ||
         Object.keys(analysis.stuffConsumers).length > 0 ||
-        graphspec.nodes.some(isBindingNode))
+        graphspec.nodes.some((node) => isDrawnWithoutData(node, analysis)))
     ) {
       return { graphData: buildDataflowGraph(graphspec, analysis, edgeType), analysis };
     }
