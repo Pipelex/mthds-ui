@@ -1446,8 +1446,8 @@ export interface PipeCardPayload {
    */
   audio?: AudioStepFacts;
   /**
-   * Set when the card's node is the pipe its run failed in (`isFailingPipeNode`):
-   * the card wears the failing-pipe ring. Absent on every other card, a failed
+   * Set when the card's node is a pipe at fault (`isFailingPipeNode`), whether
+   * the run stopped there or went on: the card wears the failing-pipe ring. Absent on every other card, a failed
    * controller above the failing pipe included.
    */
   failingPipe?: true;
