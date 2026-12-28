@@ -52,10 +52,11 @@ describe("slotSuffix", () => {
     expect(slotSuffix(null, { presence: "force" })).toBe("!");
   });
 
-  it("writes a list's gaps, and never a presence of the list as a whole", () => {
+  it("writes a list's gaps, which promise no count, and never a presence of the list as a whole", () => {
     expect(slotSuffix(true)).toBe("[]");
     expect(slotSuffix(true, { optional_items: true })).toBe("?[]");
-    expect(slotSuffix(3, { optional_items: true })).toBe("[3]");
+    expect(slotSuffix(3)).toBe("[3]");
+    expect(slotSuffix(3, { optional_items: true })).toBe("?[]");
     expect(slotSuffix(true, { presence: "optional" })).toBe("[]");
   });
 
@@ -196,6 +197,48 @@ prompt = "$thing"
     const given = batch.io.outputs[0];
     const markers = readSlotMarkers(spec);
     expect(slotSuffix(given.multiplicity, markers.ofItem(batch, "outputs", given))).toBe("[]");
+    expect(slotSuffix(given.multiplicity, markers.ofValue(given.digest))).toBe("?[]");
+  });
+});
+
+describe("a condition that may give anything", () => {
+  it("shows the gaps its outcome declares, on its card and on the value", () => {
+    const spec = staticSpec(`
+domain = "routing"
+main_pipe = "route"
+
+[pipe.route]
+type = "PipeCondition"
+description = "Route"
+inputs = { kind = "Text", things = "Text[]" }
+output = "Anything"
+expression = "kind.text"
+default_outcome = "make_all"
+
+[pipe.route.outcomes]
+all = "make_all"
+
+[pipe.make_all]
+type = "PipeBatch"
+description = "Make each"
+inputs = { things = "Text[]" }
+output = "Text?[]"
+branch_pipe_code = "make"
+input_list_name = "things"
+input_item_name = "thing"
+
+[pipe.make]
+type = "PipeLLM"
+description = "Make"
+inputs = { thing = "Text" }
+output = "Text??"
+prompt = "$thing"
+`);
+    const condition = spec.nodes.find((node) => node.pipe_type === "PipeCondition")!;
+    const given = condition.io.outputs[0];
+    const markers = readSlotMarkers(spec);
+    expect(given.multiplicity).toBe(true);
+    expect(slotSuffix(given.multiplicity, markers.ofItem(condition, "outputs", given))).toBe("?[]");
     expect(slotSuffix(given.multiplicity, markers.ofValue(given.digest))).toBe("?[]");
   });
 });

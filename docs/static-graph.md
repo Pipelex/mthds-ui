@@ -228,7 +228,7 @@ No io item carries a marker, in a static spec or in a run's, so `readSlotMarkers
 - **The list a step's `batch_over` gives** is declared by no one, so it follows the standard's rule: it is a `Text?[]` when the batched pipe is declared `Text??`, or when the list it runs over may have gaps and it reads its item through a plain input, so a missing item is skipped.
 - **A bound value** (`{ from = "note", result = "memo" }`) keeps the markers of what it renames; one bound to a field, by a dotted path, has none.
 
-A declaration that disagrees with the graph on whether the value is a list is not read, as on a step asked for several items with `nb_output`. A spec with no registry shows the list markers alone.
+A declaration that disagrees with the graph on whether the value is a list is not read, as on a step asked for several items with `nb_output`; the next pipe giving or reading the value is asked instead, so a condition declared `Anything` shows the `Text?[]` its outcome declares. A list that may have gaps promises no count, so it reads `Text?[]` even where a step asks for three items. A spec with no registry shows the list markers alone.
 
 ## Input Slot Declarations
 

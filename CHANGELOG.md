@@ -18,6 +18,7 @@
 ### Fixed
 
 - **A failed step that read and gave no value**: the graph now draws it, so a run that went on without it still shows the failure.
+- **The tooltip of a failing pipe**: it says that the failure began in this pipe, and no longer that the run failed, which is untrue of a run that went on.
 
 ## [v0.86.0] - 2026-12-28
 

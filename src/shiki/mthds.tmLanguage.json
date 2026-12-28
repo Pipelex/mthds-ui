@@ -314,7 +314,7 @@
     },
     "hintsSection": {
       "name": "meta.table.hints.mthds",
-      "begin": "^\\s*(\\[)(?!\\s*pipe\\s*\\.\\s*hints\\s*\\])((?:\\s*(?:[A-Za-z0-9_+-]+|\"[^\"]*\"|'[^']*')\\s*\\.)*\\s*(?!(?:structure|\"structure\"|'structure'|inputs|\"inputs\"|'inputs')\\s*\\.)(?:[A-Za-z0-9_+-]+|\"[^\"]*\"|'[^']*')\\s*\\.\\s*(?:hints|\"hints\"|'hints')\\s*)(\\])",
+      "begin": "^\\s*(\\[)(?!\\s*pipe\\s*\\.\\s*(?:hints|\"hints\"|'hints')\\s*\\])((?:\\s*(?:[A-Za-z0-9_+-]+|\"[^\"]*\"|'[^']*')\\s*\\.)*\\s*(?!(?:structure|\"structure\"|'structure'|inputs|\"inputs\"|'inputs')\\s*\\.)(?:[A-Za-z0-9_+-]+|\"[^\"]*\"|'[^']*')\\s*\\.\\s*(?:hints|\"hints\"|'hints')\\s*)(\\])",
       "end": "(?=^\\s*(?:\\[|[+~]{3,}\\s*$))",
       "beginCaptures": {
         "1": {

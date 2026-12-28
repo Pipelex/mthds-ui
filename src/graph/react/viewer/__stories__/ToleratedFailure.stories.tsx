@@ -44,6 +44,12 @@ export const CompletedRun: Story = {
     // a run whose main pipe succeeded.
     await expect(canvasElement).toHaveTextContent("Text?[]");
     await expect(canvasElement.querySelectorAll(".pipe-card--failing-pipe")).toHaveLength(2);
+    // Nothing on a ringed card says that the run failed, since it went on.
+    for (const dot of Array.from(
+      canvasElement.querySelectorAll(".pipe-card--failing-pipe .pipe-card-status"),
+    )) {
+      await expect(dot).toHaveAttribute("title", "Failed here: the failure began in this pipe");
+    }
   },
 };
 

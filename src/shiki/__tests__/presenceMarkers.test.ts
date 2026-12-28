@@ -80,6 +80,10 @@ describe("a pipe called hints", () => {
     expect(scoped(code, CONCEPT)).toEqual(["Text"]);
   });
 
+  it("is still a pipe with its name between quotes", () => {
+    expect(scoped('[pipe."hints"]\noutput = "Text"', CONCEPT)).toEqual(["Text"]);
+  });
+
   it("still has a hints table of its own", () => {
     expect(scoped('[pipe.hints.hints]\nstage = "Review"', CONCEPT)).toEqual([]);
   });
