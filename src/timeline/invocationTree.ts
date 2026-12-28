@@ -1,4 +1,8 @@
-import type { ProgressInvocation, ProgressSnapshot } from "./progressSnapshot";
+import {
+  INVOCATION_STATUS,
+  type ProgressInvocation,
+  type ProgressSnapshot,
+} from "./progressSnapshot";
 import {
   PATH_SEGMENT_KIND,
   isOrdinalSegment,
@@ -68,6 +72,33 @@ export function buildInvocationTree(snapshot: ProgressSnapshot): InvocationTreeN
   for (const node of byPath.values()) node.children.sort(compareSiblings);
   roots.sort((a, b) => a.order - b.order);
   return roots;
+}
+
+/**
+ * The way from a node down to the invocation a failed run failed at, both ends
+ * included, or `null` when nothing there says so. The contract's search ("The
+ * invocation a failed run failed at"): a `failed` invocation does not say that
+ * it ended the run, since a method may tolerate a failure and go on.
+ *
+ * It enters an invocation that is `failed`, or `canceled`, whose end was never
+ * reported; one that ended otherwise went on past what failed below it. Below a
+ * sequence it enters the last step alone, since a sequence starts a step only
+ * once it has gone on past the one before. Below any other controller it takes
+ * the first child that leads to a failure.
+ *
+ * Among the failed branches of a parallel that is the first, which may be one
+ * the method tolerated: no event says that a failure was tolerated.
+ */
+export function failureTrailFrom(node: InvocationTreeNode): InvocationTreeNode[] | null {
+  const { status } = node.invocation;
+  if (status !== INVOCATION_STATUS.FAILED && status !== INVOCATION_STATUS.CANCELED) return null;
+  const last = node.children.at(-1);
+  const entered = last?.segment?.kind === PATH_SEGMENT_KIND.STEP ? [last] : node.children;
+  for (const child of entered) {
+    const trail = failureTrailFrom(child);
+    if (trail) return [node, ...trail];
+  }
+  return status === INVOCATION_STATUS.FAILED ? [node] : null;
 }
 
 /** Whether a node is a batch's item: its path ends in `item_<n>`. */

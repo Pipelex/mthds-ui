@@ -36,6 +36,7 @@ import {
 import { PATH_SEGMENT_KIND, invocationPathDepth } from "../invocationPath";
 import {
   buildInvocationTree,
+  failureTrailFrom,
   compareSiblings,
   isBatchNode,
   isItemNode,
@@ -185,9 +186,9 @@ export interface SimpleLineHealth {
   /** On a line that counts items, how many items hold an invocation there where the run is stuck. */
   stuckItems: number;
   /**
-   * On a failed line no drawn line beneath shows the failure of: the problem
-   * that ended the deepest failed invocation it stands for, when the snapshot
-   * carries one.
+   * On a failed line no drawn line beneath shows the failure of: the problem of
+   * the failure that ended the work it stands for, when the snapshot carries
+   * one. On a running line, that of the deepest failure within the work.
    */
   problem: Problem | null;
 }
@@ -261,11 +262,11 @@ export interface SimpleRunNote {
 
 /** Where a failed run failed. */
 export interface SimpleRunFailure {
-  /** The top-level line holding the deepest failure, `null` when the entry pipe itself failed with nothing beneath it failing. */
+  /** The top-level line holding the failure that ended the run, `null` when the entry pipe itself failed or nothing says where the run failed. */
   lineKey: string | null;
-  /** The invocation path of the deepest failure, `null` when the snapshot names no failed invocation. */
+  /** The path of the invocation the run failed at (`failureTrailFrom`), never a failure the method went on from; `null` when the snapshot names none. */
   path: string | null;
-  /** The problem that ended the deepest failed invocation carrying one. */
+  /** The problem that invocation failed with, or the nearest failed one above it that carries a problem. */
   problem: Problem | null;
   /** True when a drawn line shows that problem, so the headline need not. */
   shownOnLine: boolean;
@@ -397,7 +398,7 @@ function isRetrying(invocation: ProgressInvocation): boolean {
 interface HiddenHealth {
   retryAttempt: number | null;
   degradation: ProgressDegradation | null;
-  /** The deepest failed invocation carrying a problem, with its depth. */
+  /** The deepest failed invocation carrying a problem, with its depth: what a line whose work goes on says of it. */
   failure: { depth: number; problem: Problem } | null;
 }
 
@@ -442,6 +443,15 @@ function hasHealth(health: SimpleLineHealth): boolean {
   );
 }
 
+/** The problem a node failed with: that of the failure that ended it, or of the nearest failed node above that one, no higher than itself. */
+function problemOf(node: InvocationTreeNode): Problem | null {
+  for (const { invocation } of (failureTrailFrom(node) ?? []).reverse()) {
+    const problem = invocation.last_failure?.problem;
+    if (invocation.status === INVOCATION_STATUS.FAILED && problem) return problem;
+  }
+  return null;
+}
+
 /** Whether a drawn line already shows a failure: one that failed, or one carrying a problem. */
 function showsFailure(lines: SimpleProgressLine[]): boolean {
   return lines.some(
@@ -453,14 +463,14 @@ function showsFailure(lines: SimpleProgressLine[]): boolean {
  * A line's health: its own invocation's annotations, then what the hidden work
  * it stands for says. A retry shows only while the line runs. A problem shows on
  * a failed line, and on a running one whose hidden work failed, as a batch's
- * does while its other items go on, and only when `showProblem` says no drawn
- * line beneath shows the failure itself.
+ * does while its other items go on, and only when the line is given the `nodes`
+ * it stands for: none, when a drawn line beneath shows the failure itself.
  */
 function healthOf(
   state: SimpleLineState,
   own: ProgressInvocation | null,
   hidden: HiddenHealth | null,
-  showProblem: boolean,
+  nodes: readonly InvocationTreeNode[],
   items: { retrying: number; stuck: number } = { retrying: 0, stuck: 0 },
 ): SimpleLineHealth | null {
   const running = state === SIMPLE_LINE_STATE.RUNNING;
@@ -470,9 +480,9 @@ function healthOf(
     else if (hidden?.retryAttempt) retryAttempt = hidden.retryAttempt;
   }
   let problem: Problem | null = null;
-  if (showProblem && state === SIMPLE_LINE_STATE.FAILED) {
-    problem = hidden?.failure?.problem ?? own?.last_failure?.problem ?? null;
-  } else if (showProblem && running) {
+  if (state === SIMPLE_LINE_STATE.FAILED) {
+    for (const node of nodes) problem ??= problemOf(node);
+  } else if (nodes.length > 0 && running) {
     // A running line's own `last_failure` is an earlier attempt's, which its retry reads for.
     problem = hidden?.failure?.problem ?? null;
   }
@@ -669,8 +679,7 @@ function branchOutcome(
 
 /**
  * The deepest invocation beneath a node in a state, the first in tree order
- * among the deepest: the order `failureOf` and a line's gathered failure pick
- * in, so the line naming a failure and the run's headline name the same one.
+ * among the deepest.
  */
 function deepestBeneath(
   ctx: Context,
@@ -704,12 +713,12 @@ function nowLine(
   target: InvocationTreeNode;
 } | null {
   // Under a failed group, work still going on beside the failure is about to
-  // be canceled, so the failure is what the line names.
-  const [first, second] =
+  // be canceled, so the failure that ended the group is what the line names.
+  const running = deepestBeneath(ctx, node, SIMPLE_LINE_STATE.RUNNING);
+  const target =
     lineStateOf(node.invocation) === SIMPLE_LINE_STATE.FAILED
-      ? [SIMPLE_LINE_STATE.FAILED, SIMPLE_LINE_STATE.RUNNING]
-      : [SIMPLE_LINE_STATE.RUNNING, SIMPLE_LINE_STATE.FAILED];
-  const target = deepestBeneath(ctx, node, first) ?? deepestBeneath(ctx, node, second);
+      ? (failureTrailFrom(node)?.slice(1).at(-1) ?? running)
+      : (running ?? deepestBeneath(ctx, node, SIMPLE_LINE_STATE.FAILED));
   if (!target) return null;
   const invocation = target.invocation;
   const state = lineStateOf(invocation);
@@ -722,7 +731,7 @@ function nowLine(
   line.pipeRef = invocation.pipe_ref;
   line.invocation = invocation;
   line.reading = readingAt(ctx.readings, invocation);
-  line.health = healthOf(state, invocation, gatherBeneath(target), true);
+  line.health = healthOf(state, invocation, gatherBeneath(target), [target]);
   return { line, target };
 }
 
@@ -848,7 +857,7 @@ function branchStepLines(
     line.counts = sumCounts(group.map((node) => node.invocation));
     line.skippedItems = line.counts ? skippedItems : 0;
     // Counted across the items rather than given an attempt: each item has its own.
-    line.health = healthOf(state, null, { ...hidden, retryAttempt: null }, true, {
+    line.health = healthOf(state, null, { ...hidden, retryAttempt: null }, group, {
       retrying,
       stuck,
     });
@@ -946,7 +955,7 @@ function forEachLine(
   );
   const stuck = trouble.filter((each) => each.stuck);
   const retrying = trouble.filter((each) => each.retrying);
-  line.health = healthOf(state, invocation, hidden, !showsFailure(line.children), {
+  line.health = healthOf(state, invocation, hidden, showsFailure(line.children) ? [] : [node], {
     retrying: retrying.length,
     stuck: stuck.length,
   });
@@ -1096,7 +1105,7 @@ function lineOf(
       : branchOutcome(ctx, node, parent);
 
   if (kind === SIMPLE_LINE_KIND.STEP) {
-    line.health = healthOf(state, invocation, gatherBeneath(node), true);
+    line.health = healthOf(state, invocation, gatherBeneath(node), [node]);
     return line;
   }
 
@@ -1112,7 +1121,7 @@ function lineOf(
       state,
       invocation,
       gatherBeneath(node, shown?.target ?? null),
-      !problemShownBeneath,
+      problemShownBeneath ? [] : [node],
     );
     return line;
   }
@@ -1125,9 +1134,9 @@ function lineOf(
   if (line.expanded) {
     const children = childLines(ctx, node, depth + 1, state, unreached);
     line.children = children;
-    line.health = healthOf(state, invocation, null, !showsFailure(children));
+    line.health = healthOf(state, invocation, null, showsFailure(children) ? [] : [node]);
   } else {
-    line.health = healthOf(state, invocation, gatherBeneath(node), true);
+    line.health = healthOf(state, invocation, gatherBeneath(node), [node]);
   }
   return line;
 }
@@ -1165,10 +1174,9 @@ function walkLines(lines: SimpleProgressLine[], visit: (line: SimpleProgressLine
 }
 
 /**
- * Where a failed run failed: the deepest failed invocation, and the top-level
- * line holding it. Among equally deep failures the first in tree order wins,
- * the order a line gathers the failures beneath it in, so the problem a line
- * shows and the run's are the same one.
+ * Where a failed run failed, searched for from its first invocation down
+ * (`failureTrailFrom`), and the top-level line holding it. A line shows the
+ * problem the same search finds from its own node, so the two agree.
  */
 function failureOf(
   status: RunProgressStatus,
@@ -1176,32 +1184,15 @@ function failureOf(
   lines: SimpleProgressLine[],
 ): SimpleRunFailure | null {
   if (status !== RUN_PROGRESS_STATUS.FAILED) return null;
-  const failed: ProgressInvocation[] = [];
-  const visit = (node: InvocationTreeNode) => {
-    if (node.invocation.status === INVOCATION_STATUS.FAILED) failed.push(node.invocation);
-    for (const child of node.children) visit(child);
-  };
-  for (const root of roots) visit(root);
-  let deepest: ProgressInvocation | null = null;
-  let withProblem: ProgressInvocation | null = null;
-  for (const invocation of failed) {
-    const depth = invocationPathDepth(invocation.path);
-    if (!deepest || depth > invocationPathDepth(deepest.path)) deepest = invocation;
-    if (
-      invocation.last_failure?.problem &&
-      (!withProblem || depth > invocationPathDepth(withProblem.path))
-    ) {
-      withProblem = invocation;
-    }
-  }
-  const path = deepest?.path ?? null;
+  const [first] = roots;
+  const path = (first && failureTrailFrom(first)?.at(-1)?.invocation.path) ?? null;
   const top =
     path === null
       ? undefined
       : lines.find(
           (line) => line.invocation && (path === line.key || path.startsWith(`${line.key}/`)),
         );
-  const problem = withProblem?.last_failure?.problem ?? null;
+  const problem = first ? problemOf(first) : null;
   let shownOnLine = false;
   walkLines(lines, (line) => {
     if (problem && line.health?.problem === problem) shownOnLine = true;

@@ -1011,38 +1011,32 @@ describe("high stakes beneath what the checklist draws", () => {
   });
 
   it("blames a high-stakes step for the failure only when the failure is in it", () => {
-    const failing = (deepest: "weigh" | "other"): RecordedRun => {
+    const failing = (endedIn: "step_1" | "step_2"): RecordedRun => {
       const end = { endedAt: "10:00:03.000", outcome: "failed" as const };
       return recorded([
-        // A shallow high-stakes step failing beside a deeper failure of an ordinary one.
+        // A high-stakes step that failed, and the run ending there or going on to an ordinary one that failed.
         {
           path: "deep.main/step_1",
           pipe: pipe("weigh", "PipeLLM"),
           startedAt: "10:00:00.000",
           ...end,
         },
-        ...(deepest === "other"
+        {
+          path: "deep.main/step_1/step_1",
+          pipe: pipe("read_page", "PipeLLM"),
+          startedAt: "10:00:00.000",
+          ...end,
+        },
+        ...(endedIn === "step_2"
           ? [
               {
-                path: "deep.main/step_1/step_1",
+                path: "deep.main/step_2",
                 pipe: pipe("read_page", "PipeLLM"),
                 startedAt: "10:00:00.000",
                 ...end,
               },
             ]
           : []),
-        {
-          path: "deep.main/step_2",
-          pipe: pipe("middle", "PipeSequence"),
-          startedAt: "10:00:00.000",
-          ...end,
-        },
-        {
-          path: "deep.main/step_2/step_1",
-          pipe: pipe("read_page", "PipeLLM"),
-          startedAt: "10:00:00.000",
-          ...end,
-        },
       ]);
     };
     const at = (run: RecordedRun) => {
@@ -1053,12 +1047,12 @@ describe("high stakes beneath what the checklist draws", () => {
       );
       return buildGuidedProgress(snapshot, options);
     };
-    const progress = at(failing("weigh"));
-    expect(progress.failure?.path).toBe("deep.main/step_2/step_1");
+    const progress = at(failing("step_2"));
+    expect(progress.failure?.path).toBe("deep.main/step_2");
     expect(progress.highStakes.failed).toHaveLength(1);
     expect(progress.highStakes.failedAt).toBeNull();
-    // The deepest failure beneath the high-stakes step is that step's.
-    expect(at(failing("other")).highStakes.failedAt?.key).toBe("deep.main/step_1");
+    // The failure that ended the run lies beneath the high-stakes step.
+    expect(at(failing("step_1")).highStakes.failedAt?.key).toBe("deep.main/step_1");
   });
 });
 
