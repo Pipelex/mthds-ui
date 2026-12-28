@@ -1,6 +1,8 @@
 import React from "react";
 import type { ConceptInfo, GraphSpecNodeIoItem } from "@graph/types";
-import { isPluralMultiplicity, multiplicitySuffix } from "@graph/types";
+import type { SlotMarkers } from "@graph/slotMarkers";
+import { slotSuffix } from "@graph/slotMarkers";
+import { isPluralMultiplicity } from "@graph/types";
 
 // ─── Props ──────────────────────────────────────────────────────────────
 
@@ -8,6 +10,8 @@ export interface ConceptDetailPanelProps {
   concept: ConceptInfo;
   /** The data item for this concept instance, as the `GraphSpec` holds it. */
   ioData?: GraphSpecNodeIoItem;
+  /** What the method writes after the concept of this instance (`readSlotMarkers`), shown after its code. */
+  markers?: SlotMarkers;
   /** Whether this is a dry run (schema only, no real data). */
   isDryRun?: boolean;
   /**
@@ -35,6 +39,7 @@ export interface ConceptDetailPanelProps {
 export function ConceptDetailPanel({
   concept,
   ioData,
+  markers,
   isDryRun,
   renderData,
   instanceKey,
@@ -46,7 +51,7 @@ export function ConceptDetailPanel({
       {/* Header */}
       <div className="detail-header">
         <span className="detail-concept-code">
-          {concept.code + multiplicitySuffix(multiplicity)}
+          {concept.code + slotSuffix(multiplicity, markers)}
         </span>
         <span className="detail-concept-domain">{concept.domain_code}</span>
       </div>

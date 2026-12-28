@@ -13,6 +13,12 @@
       "include": "#comment"
     },
     {
+      "include": "#pipeInputsSection"
+    },
+    {
+      "include": "#hintsSection"
+    },
+    {
       "include": "#table"
     },
     {
@@ -185,6 +191,188 @@
         }
       ]
     },
+    "pipeInputsSection": {
+      "name": "meta.table.pipe-inputs.mthds",
+      "begin": "^\\s*(\\[)(\\s*(?:pipe|\"pipe\"|'pipe')\\s*\\.\\s*(?:[a-z][a-z0-9_]*|\"[a-z][a-z0-9_]*\"|'[a-z][a-z0-9_]*')\\s*\\.\\s*(?:inputs|\"inputs\"|'inputs')\\s*)(\\])",
+      "end": "(?=^\\s*(?:\\[|[+~]{3,}\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.table.mthds"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+')",
+              "name": "support.type.property-name.table.mthds"
+            },
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.dot.mthds"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.table.mthds"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#commentDirective"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "name": "meta.entry.concept-value.mthds",
+          "match": "^\\s*([a-z][a-z0-9_]*)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)((?:\\?(?=\\[\\])|[?!](?!\\[)))?(\\[\\d*\\])?(\")",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.mthds"
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.mthds"
+            },
+            "4": {
+              "name": "punctuation.separator.namespace.mthds"
+            },
+            "5": {
+              "name": "punctuation.separator.dot.mthds"
+            },
+            "6": {
+              "name": "entity.name.type.concept.mthds"
+            },
+            "7": {
+              "name": "punctuation.definition.presence.mthds"
+            },
+            "8": {
+              "name": "punctuation.definition.multiplicity.mthds"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.mthds"
+            }
+          }
+        },
+        {
+          "name": "meta.entry.input-slot.mthds",
+          "begin": "^\\s*([a-z][a-z0-9_]*)\\s*(=)\\s*(\\{)",
+          "end": "(\\})",
+          "beginCaptures": {
+            "1": {
+              "name": "support.type.property-name.mthds"
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            },
+            "3": {
+              "name": "punctuation.definition.table.inline.mthds"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.table.inline.mthds"
+            }
+          },
+          "contentName": "meta.table.inline.mthds",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.table.inline.mthds"
+            },
+            {
+              "include": "#entryBegin"
+            },
+            {
+              "include": "#value"
+            }
+          ]
+        },
+        {
+          "name": "meta.entry.mthds",
+          "match": "\\s*(output)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.mthds"
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            }
+          }
+        },
+        {
+          "include": "#entryBegin"
+        },
+        {
+          "include": "#value"
+        }
+      ]
+    },
+    "hintsSection": {
+      "name": "meta.table.hints.mthds",
+      "begin": "^\\s*(\\[)(?!\\s*pipe\\s*\\.\\s*(?:hints|\"hints\"|'hints')\\s*\\])((?:\\s*(?:[A-Za-z0-9_+-]+|\"[^\"]*\"|'[^']*')\\s*\\.)*\\s*(?!(?:structure|\"structure\"|'structure'|inputs|\"inputs\"|'inputs')\\s*\\.)(?:[A-Za-z0-9_+-]+|\"[^\"]*\"|'[^']*')\\s*\\.\\s*(?:hints|\"hints\"|'hints')\\s*)(\\])",
+      "end": "(?=^\\s*(?:\\[|[+~]{3,}\\s*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.table.mthds"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+')",
+              "name": "support.type.property-name.table.mthds"
+            },
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.dot.mthds"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.table.mthds"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#commentDirective"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.table.inline.mthds"
+        },
+        {
+          "name": "meta.entry.mthds",
+          "match": "\\s*((?:(?:(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+'))\\s*\\.?\\s*)+)\\s*(=)",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+')",
+                  "name": "support.type.property-name.mthds"
+                },
+                {
+                  "match": "\\.",
+                  "name": "punctuation.separator.dot.mthds"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            }
+          }
+        },
+        {
+          "include": "#value"
+        }
+      ]
+    },
     "entryBegin": {
       "patterns": [
         {
@@ -277,7 +465,7 @@
         },
         {
           "name": "meta.entry.output-type.mthds",
-          "match": "\\s*(output)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)(\\[\\d*\\])?([?!])?(\")",
+          "match": "\\s*(output)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)((?:\\?(?=\\[\\])|\\?{1,2}(?!\\[)))?(\\[\\d*\\])?(\")",
           "captures": {
             "1": {
               "name": "support.type.property-name.mthds"
@@ -298,10 +486,10 @@
               "name": "entity.name.type.concept.mthds"
             },
             "7": {
-              "name": "punctuation.definition.multiplicity.mthds"
+              "name": "punctuation.definition.presence.mthds"
             },
             "8": {
-              "name": "punctuation.definition.presence.mthds"
+              "name": "punctuation.definition.multiplicity.mthds"
             },
             "9": {
               "name": "punctuation.definition.string.end.mthds"
@@ -310,7 +498,7 @@
         },
         {
           "name": "meta.entry.refines-type.mthds",
-          "match": "\\s*(refines)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)(\\[\\d*\\])?(\")",
+          "match": "\\s*(refines)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)()(\\[\\d*\\])?(\")",
           "captures": {
             "1": {
               "name": "support.type.property-name.mthds"
@@ -331,9 +519,12 @@
               "name": "entity.name.type.concept.mthds"
             },
             "7": {
-              "name": "punctuation.definition.multiplicity.mthds"
+              "name": "punctuation.definition.presence.mthds"
             },
             "8": {
+              "name": "punctuation.definition.multiplicity.mthds"
+            },
+            "9": {
               "name": "punctuation.definition.string.end.mthds"
             }
           }
@@ -361,7 +552,7 @@
         },
         {
           "name": "meta.entry.model.mthds",
-          "match": "\\s*(model)\\s*(=)\\s*(\")([$@~#])([a-zA-Z][a-zA-Z0-9_-]*)(\")",
+          "match": "\\s*(model)\\s*(=)\\s*(\")([$@~]|preset:|alias:|waterfall:|handle:)([^\"\\s]+)(\")",
           "captures": {
             "1": {
               "name": "support.type.property-name.mthds"
@@ -385,7 +576,7 @@
         },
         {
           "name": "meta.entry.model.mthds",
-          "match": "\\s*(model)\\s*(=)\\s*(\")([a-zA-Z][a-zA-Z0-9_.:-]*)(\")",
+          "match": "\\s*(model)\\s*(=)\\s*(\")([^\"\\s$@~][^\"\\s]*)(\")",
           "captures": {
             "1": {
               "name": "support.type.property-name.mthds"
@@ -555,8 +746,191 @@
           ]
         },
         {
+          "name": "meta.entry.inputs.mthds",
+          "begin": "\\s*(inputs)\\s*(=)\\s*(\\{)",
+          "end": "(\\})",
+          "beginCaptures": {
+            "1": {
+              "name": "support.type.property-name.mthds"
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            },
+            "3": {
+              "name": "punctuation.definition.table.inline.mthds"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.table.inline.mthds"
+            }
+          },
+          "contentName": "meta.table.inline.mthds",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.table.inline.mthds"
+            },
+            {
+              "name": "meta.entry.concept-value.mthds",
+              "match": "\\s*([a-z][a-z0-9_]*)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)((?:\\?(?=\\[\\])|[?!](?!\\[)))?(\\[\\d*\\])?(\")",
+              "captures": {
+                "1": {
+                  "name": "support.type.property-name.mthds"
+                },
+                "2": {
+                  "name": "punctuation.eq.mthds"
+                },
+                "3": {
+                  "name": "punctuation.definition.string.begin.mthds"
+                },
+                "4": {
+                  "name": "punctuation.separator.namespace.mthds"
+                },
+                "5": {
+                  "name": "punctuation.separator.dot.mthds"
+                },
+                "6": {
+                  "name": "entity.name.type.concept.mthds"
+                },
+                "7": {
+                  "name": "punctuation.definition.presence.mthds"
+                },
+                "8": {
+                  "name": "punctuation.definition.multiplicity.mthds"
+                },
+                "9": {
+                  "name": "punctuation.definition.string.end.mthds"
+                }
+              }
+            },
+            {
+              "name": "meta.entry.input-slot.mthds",
+              "begin": "\\s*([a-z][a-z0-9_]*)\\s*(=)\\s*(\\{)",
+              "end": "(\\})",
+              "beginCaptures": {
+                "1": {
+                  "name": "support.type.property-name.mthds"
+                },
+                "2": {
+                  "name": "punctuation.eq.mthds"
+                },
+                "3": {
+                  "name": "punctuation.definition.table.inline.mthds"
+                }
+              },
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.definition.table.inline.mthds"
+                }
+              },
+              "contentName": "meta.table.inline.mthds",
+              "patterns": [
+                {
+                  "include": "#comment"
+                },
+                {
+                  "match": ",",
+                  "name": "punctuation.separator.table.inline.mthds"
+                },
+                {
+                  "include": "#entryBegin"
+                },
+                {
+                  "include": "#value"
+                }
+              ]
+            },
+            {
+              "name": "meta.entry.mthds",
+              "match": "\\s*(output)\\s*(=)",
+              "captures": {
+                "1": {
+                  "name": "support.type.property-name.mthds"
+                },
+                "2": {
+                  "name": "punctuation.eq.mthds"
+                }
+              }
+            },
+            {
+              "include": "#entryBegin"
+            },
+            {
+              "include": "#value"
+            }
+          ]
+        },
+        {
+          "name": "meta.entry.hints.mthds",
+          "begin": "\\s*((?:(?:(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+'))\\s*\\.\\s*)*hints)\\s*(=)\\s*(\\{)",
+          "end": "(\\})",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+')",
+                  "name": "support.type.property-name.mthds"
+                },
+                {
+                  "match": "\\.",
+                  "name": "punctuation.separator.dot.mthds"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            },
+            "3": {
+              "name": "punctuation.definition.table.inline.mthds"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.table.inline.mthds"
+            }
+          },
+          "contentName": "meta.table.inline.mthds",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.table.inline.mthds"
+            },
+            {
+              "name": "meta.entry.mthds",
+              "match": "\\s*((?:(?:(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+'))\\s*\\.?\\s*)+)\\s*(=)",
+              "captures": {
+                "1": {
+                  "patterns": [
+                    {
+                      "match": "(?:(?:[A-Za-z0-9_+-]+))|(?:\"[^\"]+\")|(?:'[^']+')",
+                      "name": "support.type.property-name.mthds"
+                    },
+                    {
+                      "match": "\\.",
+                      "name": "punctuation.separator.dot.mthds"
+                    }
+                  ]
+                },
+                "2": {
+                  "name": "punctuation.eq.mthds"
+                }
+              }
+            },
+            {
+              "include": "#value"
+            }
+          ]
+        },
+        {
           "name": "meta.entry.concept-value.mthds",
-          "match": "\\s*((?!(?:description|prompt|system_prompt|name|model_to_structure)\\b)[a-z][a-z0-9_]*)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)(\\[\\d*\\])?([?!])?(\")",
+          "match": "\\s*(concept)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)((?:\\?(?=\\[\\])|[?!](?!\\[)))?(\\[\\d*\\])?(\")",
           "captures": {
             "1": {
               "name": "support.type.property-name.mthds"
@@ -577,10 +951,43 @@
               "name": "entity.name.type.concept.mthds"
             },
             "7": {
-              "name": "punctuation.definition.multiplicity.mthds"
+              "name": "punctuation.definition.presence.mthds"
             },
             "8": {
+              "name": "punctuation.definition.multiplicity.mthds"
+            },
+            "9": {
+              "name": "punctuation.definition.string.end.mthds"
+            }
+          }
+        },
+        {
+          "name": "meta.entry.concept-value.mthds",
+          "match": "\\s*((?!(?:description|prompt|system_prompt|name|model_to_structure|unit|label|value|activity|action|output_filename|template_role|voice|language|pattern|format)\\b)[a-z][a-z0-9_]*)\\s*(=)\\s*(\")(?:([a-z][a-z0-9_]*)(\\.))?([A-Z][A-Za-z0-9]*)()(\\[\\d*\\])?(\")",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.mthds"
+            },
+            "2": {
+              "name": "punctuation.eq.mthds"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.mthds"
+            },
+            "4": {
+              "name": "punctuation.separator.namespace.mthds"
+            },
+            "5": {
+              "name": "punctuation.separator.dot.mthds"
+            },
+            "6": {
+              "name": "entity.name.type.concept.mthds"
+            },
+            "7": {
               "name": "punctuation.definition.presence.mthds"
+            },
+            "8": {
+              "name": "punctuation.definition.multiplicity.mthds"
             },
             "9": {
               "name": "punctuation.definition.string.end.mthds"
@@ -1019,7 +1426,7 @@
       ]
     },
     "dataInjection": {
-      "match": "(@)([a-z][a-zA-Z0-9_]*(?:\\.[a-z][a-zA-Z0-9_]*)*)",
+      "match": "(@\\??)([a-z][a-zA-Z0-9_]*(?:\\.[a-z][a-zA-Z0-9_]*)*)",
       "captures": {
         "1": {
           "name": "storage.modifier.mthds"

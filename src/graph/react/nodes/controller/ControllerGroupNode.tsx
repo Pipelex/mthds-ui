@@ -12,7 +12,7 @@ interface ControllerGroupData {
   onToggleFold?: (options?: FoldToggleOptions) => void;
   validation?: NodeValidationSummary;
   onValidationBadgeClick?: () => void;
-  /** Set when the controller is itself the pipe its run failed in (`isFailingPipeNode`). */
+  /** Set when the controller is itself the pipe at fault (`isFailingPipeNode`). */
   failingPipe?: true;
 }
 

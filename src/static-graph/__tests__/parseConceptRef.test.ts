@@ -84,6 +84,25 @@ describe("parseConceptRef", () => {
     });
   });
 
+  it("parses the tolerant presence marker", () => {
+    expect(parseConceptRef("Text??")).toEqual({
+      domain: null,
+      code: "Text",
+      multiplicity: null,
+      presence: "tolerant",
+    });
+  });
+
+  it("parses a list whose items may be missing, whose own presence stays plain", () => {
+    expect(parseConceptRef("recruitment.CandidateProfile?[]")).toEqual({
+      domain: "recruitment",
+      code: "CandidateProfile",
+      multiplicity: true,
+      presence: "plain",
+      optionalItems: true,
+    });
+  });
+
   it("parses multiplicity and presence together, in that order", () => {
     expect(parseConceptRef("recruitment.CandidateProfile[]?")).toEqual({
       domain: "recruitment",
@@ -112,10 +131,13 @@ describe("parseConceptRef", () => {
     expect(parseConceptRef("Page[abc]")).toBeNull();
     expect(parseConceptRef(".Leading")).toBeNull();
     expect(parseConceptRef("has space")).toBeNull();
-    // Presence comes after multiplicity, never before it, and never twice.
-    expect(parseConceptRef("Page?[]")).toBeNull();
-    expect(parseConceptRef("Text??")).toBeNull();
+    // Presence comes after multiplicity, but for `?[]`, which takes nothing else.
     expect(parseConceptRef("Text?!")).toBeNull();
+    expect(parseConceptRef("Text???")).toBeNull();
+    expect(parseConceptRef("Page?[3]")).toBeNull();
+    expect(parseConceptRef("Page??[]")).toBeNull();
+    expect(parseConceptRef("Page![]")).toBeNull();
+    expect(parseConceptRef("Page?[]?")).toBeNull();
   });
 });
 

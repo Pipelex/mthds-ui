@@ -949,7 +949,7 @@ export function applyStatusOverrides(
     const payload = simpleWithStatus ?? node.data.pipeCardData;
     const alreadyShown = payload === undefined || showsRunStatus(payload);
     if (nodeRunStatus(node.data) === newStatus && alreadyShown) return node;
-    // The failing-pipe ring says the run failed in this pipe, so a status saying
+    // The failing-pipe ring says a failure began in this pipe, so a status saying
     // otherwise takes it off, a card's and a controller group's alike.
     const keepsMark = newStatus === "failed";
     const { failingPipe, ...data } = node.data;

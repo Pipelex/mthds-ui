@@ -131,7 +131,7 @@ export function PipeCardBase({ data, children, badgeIcon, variant }: PipeCardBas
             className="pipe-card-status"
             style={{ color: statusConfig.color }}
             title={
-              data.failingPipe ? "Failed here: the run failed in this pipe" : statusConfig.label
+              data.failingPipe ? "Failed here: the failure began in this pipe" : statusConfig.label
             }
           >
             <span

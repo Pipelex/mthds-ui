@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import type { SlotMarkers } from "@graph/slotMarkers";
 import type { ConceptInfo } from "@graph/types";
 import { ConceptDetailPanel } from "../ConceptDetailPanel";
 
@@ -38,6 +39,21 @@ const GENERATED_IO_DATA = {
     blurb: "Generated dry-run payload that should not display",
   },
 };
+
+describe("ConceptDetailPanel heading", () => {
+  it("writes the concept as the method does, markers included", () => {
+    const heading = (multiplicity: boolean | undefined, markers: SlotMarkers) =>
+      renderToStaticMarkup(
+        React.createElement(ConceptDetailPanel, {
+          concept: CANDIDATE_CONCEPT,
+          ioData: { digest: "candidate", name: "candidate", concept: "Candidate", multiplicity },
+          markers,
+        }),
+      );
+    expect(heading(true, { optional_items: true })).toContain("Candidate?[]");
+    expect(heading(undefined, { presence: "tolerant" })).toContain("Candidate??");
+  });
+});
 
 describe("ConceptDetailPanel dry mode", () => {
   it("shows structure instead of generated dry-run data", () => {

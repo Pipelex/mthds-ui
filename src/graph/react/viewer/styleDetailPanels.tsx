@@ -22,6 +22,7 @@ import type {
 } from "@graph/types";
 import { GRAPH_SPEC_MODE, GRAPH_STYLE, graphSpecMode } from "@graph/types";
 import { resolveConceptRef } from "@graph/graphAnalysis";
+import { readSlotMarkers } from "@graph/slotMarkers";
 import { buildSimpleNodeDetail } from "@graph/styles/simpleDetail";
 import type { SimpleDetail, SimpleDetailTarget, SimpleValue } from "@graph/styles/simpleDetail";
 import type { SimpleValueFlow } from "@graph/styles/simpleStyle";
@@ -192,6 +193,11 @@ function StuffNodeDetail({
   const conceptInfo =
     stuffData.concept && graphspec ? resolveConceptRef(graphspec, stuffData.concept) : undefined;
   const isDryRun = graphSpecMode(graphspec) === GRAPH_SPEC_MODE.DRY;
+  // What the node on the canvas shows after its concept, read the same way.
+  const markers = React.useMemo(
+    () => (graphspec ? readSlotMarkers(graphspec).ofValue(stuffData.digest) : undefined),
+    [graphspec, stuffData.digest],
+  );
 
   // Built here rather than inside `ConceptDetailPanel` so both branches below
   // render the SAME panel: a stuff with no concept in the spec is still a stuff
@@ -225,6 +231,7 @@ function StuffNodeDetail({
       <ConceptDetailPanel
         concept={conceptInfo}
         ioData={stuffData}
+        markers={markers}
         isDryRun={isDryRun}
         instanceKey={nodeId}
         renderData={renderData}
@@ -396,7 +403,8 @@ function technicalFor(
       const item = detail.value.location?.item;
       const concept = item?.concept ? resolveConceptRef(graphspec, item.concept) : undefined;
       if (!concept) return undefined;
-      return () => <ConceptDetailPanel concept={concept} ioData={item} />;
+      const markers = readSlotMarkers(graphspec).ofValue(item?.digest);
+      return () => <ConceptDetailPanel concept={concept} ioData={item} markers={markers} />;
     }
     case "arrow":
       return undefined;

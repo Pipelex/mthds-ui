@@ -211,11 +211,7 @@ function fieldStep(declared: StructureField): FieldStep {
 /** The `ConceptInfo` a derived ref names: a declared concept, a native, or a best-effort stub. */
 function conceptInfoForRef(set: MergedMethodSet, ref: string): ConceptInfo {
   const { domain, code } = splitRef(ref);
-  return resolveConceptInfo(
-    { domain, code, multiplicity: null, presence: "plain" },
-    domain,
-    set.domains[domain]?.concepts ?? {},
-  );
+  return resolveConceptInfo({ domain, code }, domain, set.domains[domain]?.concepts ?? {});
 }
 
 function conceptRefOf(concept: ConceptInfo): string {

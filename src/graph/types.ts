@@ -401,11 +401,22 @@ export function problemFailingPipe(problem: Problem): string | undefined {
 }
 
 /**
- * Whether a node is the pipe its run failed in: it failed, and its own problem's
- * `location` names its own pipe. A controller fails when a pipe beneath it does,
- * and the problem it carries locates the failure beneath it, so of all the
- * failed nodes of a run only the pipe at fault is marked. The test is per node,
- * so of a batch's runs of one pipe, only the run that failed is.
+ * Whether a node is a pipe at fault: it failed, its own problem's `location`
+ * names its own pipe, and no step it holds in `spec` failed of the same code.
+ * The run itself may have failed for it, or gone on without it, when a pipe
+ * above tolerates its failure.
+ *
+ * A controller fails when a pipe beneath it does. A runtime may locate the
+ * problem it gives the controller at the pipe beneath, or at the controller
+ * itself, as pipelex does, and both carry the code of the one failure, so the
+ * steps the controller holds are what tells it from the pipe at fault. A step
+ * that failed of another code is a failure the controller went on without, and
+ * says nothing of its own. Nothing else of the two problems is compared, since
+ * pipelex writes each node's own pipe into the parameters and the sentence: a
+ * controller that goes on without a step and then fails itself of that step's
+ * very code is therefore left unmarked. The test is per node, so of a batch's
+ * runs of one pipe, only the run that failed is marked. Without a `spec`, the
+ * node is read as holding no step.
  *
  * A binding node is never the failing pipe, because a binding step is no pipe:
  * its problem locates the sequence holding it. Its `pipe_code` is its `from`
@@ -413,11 +424,32 @@ export function problemFailingPipe(problem: Problem): string | undefined {
  * kind rather than trusting the names to differ.
  */
 export function isFailingPipeNode(
-  node: Pick<GraphSpecNode, "kind" | "status" | "pipe_code" | "error">,
+  node: Pick<GraphSpecNode, "id" | "kind" | "status" | "pipe_code" | "error">,
+  spec: Pick<GraphSpec, "nodes" | "edges"> | undefined,
 ): boolean {
   if (isBindingNode(node) || node.status !== "failed" || !node.error) return false;
   const pipe = problemFailingPipe(node.error);
-  return pipe !== undefined && pipe === node.pipe_code;
+  if (pipe === undefined || pipe !== node.pipe_code) return false;
+  return !spec || !holdsFailureOf(spec, node.id, node.error.code);
+}
+
+/** Whether a pipe held by this controller failed of this code. A binding that did is the controller's own failure. */
+function holdsFailureOf(
+  spec: Pick<GraphSpec, "nodes" | "edges">,
+  controllerId: string,
+  code: string,
+): boolean {
+  const heldIds = new Set<string>();
+  for (const edge of spec.edges) {
+    if (edge.kind === "contains" && edge.source === controllerId) heldIds.add(edge.target);
+  }
+  return spec.nodes.some(
+    (held) =>
+      heldIds.has(held.id) &&
+      !isBindingNode(held) &&
+      held.status === "failed" &&
+      held.error?.code === code,
+  );
 }
 
 export type GraphSpecEdgeKind =
@@ -524,17 +556,24 @@ export interface ChoiceOptionWords {
 
 /**
  * Presence of a value in a declared slot, mirroring the runtime's
- * `PresenceMarker`: `plain` (always present), `optional` (the `?` suffix — the
- * slot may legitimately hold no value), `force` (the `!` suffix — a use-site
+ * `AuthoredPresence`: `plain` (always present), `optional` (the `?` suffix — the
+ * slot may legitimately hold no value), `tolerant` (the `??` suffix, on an
+ * output — it may hold none, and holds none when the pipe fails with a failure
+ * the method accepts), `force` (the `!` suffix, on an input — a use-site
  * assertion that the value must be present). The runtime defaults the field to
  * `plain`, so an absent `presence` reads as plain.
  */
-export type PresenceMarker = "plain" | "optional" | "force";
+export type PresenceMarker = "plain" | "optional" | "tolerant" | "force";
 
 export interface StuffSpecInfo {
   concept: ConceptInfo;
   multiplicity?: StuffMultiplicity;
   presence?: PresenceMarker;
+  /**
+   * `true` on a slot written `Code?[]`: a list whose items may be missing, each
+   * keeping its place. The runtime writes it only when it is true.
+   */
+  optional_items?: boolean;
   /**
    * Contract field: an input slot's hints table as the method writes it
    * (`{ role = "subject", intent = "scan" }`); absent when the slot has none.
@@ -1438,9 +1477,10 @@ export interface PipeCardPayload {
    */
   audio?: AudioStepFacts;
   /**
-   * Set when the card's node is the pipe its run failed in (`isFailingPipeNode`):
-   * the card wears the failing-pipe ring. Absent on every other card, a failed
-   * controller above the failing pipe included.
+   * Set when the card's node is a pipe at fault (`isFailingPipeNode`), whether
+   * the run stopped there or went on: the card wears the failing-pipe
+   * ring. Absent on every other card, a failed controller above the failing pipe
+   * included.
    */
   failingPipe?: true;
   /** Layout direction, injected by the layout engine: narrow and tall in LR, wide and short in TB. */
@@ -1598,8 +1638,8 @@ export interface GraphNodeData extends Record<string, unknown> {
   graphMode?: GraphSpecMode;
   pipeCardData?: PipeCardPayload;
   /**
-   * For a controller group: set when the controller is itself the pipe its run
-   * failed in (`isFailingPipeNode`), so the group wears the failing-pipe ring. A
+   * For a controller group: set when the controller is itself the pipe at
+   * fault (`isFailingPipeNode`), so the group wears the failing-pipe ring. A
    * card carries the same fact on its `pipeCardData`.
    */
   failingPipe?: true;

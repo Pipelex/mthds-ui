@@ -198,22 +198,37 @@ invocations can share a `pipe_code`.
 
 ## Concept Refs
 
-An io ref names a concept and then, optionally, two suffixes in a fixed order — multiplicity before presence:
+An io ref names a concept and then, optionally, two suffixes in a fixed order — multiplicity before presence — but for `?[]`, which is one suffix and takes no other:
 
-| Ref       | Multiplicity    | Presence                                             |
-| --------- | --------------- | ---------------------------------------------------- |
-| `Text`    | `null` (single) | `plain`                                              |
-| `Text[]`  | `true` (many)   | `plain`                                              |
-| `Text[3]` | `3`             | `plain`                                              |
-| `Text?`   | `null`          | `optional` — the slot may legitimately hold no value |
-| `Text!`   | `null`          | `force` — a use-site assertion that a value is there |
-| `Text[]?` | `true`          | `optional`                                           |
+| Ref       | Multiplicity    | Presence                                                                                                            |
+| --------- | --------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `Text`    | `null` (single) | `plain`                                                                                                             |
+| `Text[]`  | `true` (many)   | `plain`                                                                                                             |
+| `Text[3]` | `3`             | `plain`                                                                                                             |
+| `Text?`   | `null`          | `optional` — the slot may legitimately hold no value                                                                |
+| `Text??`  | `null`          | `tolerant` — an output that may hold no value, and holds none when the pipe fails with a failure the method accepts |
+| `Text!`   | `null`          | `force` — a use-site assertion that a value is there                                                                |
+| `Text[]?` | `true`          | `optional`                                                                                                          |
+| `Text?[]` | `true`          | `plain`, with `optional_items: true` — a list whose items may be missing, each keeping its place                    |
 
-`parseConceptRef` mirrors the suffix half of the runtime's `MULTIPLICITY_PATTERN` (`pipelex/core/pipes/variable_multiplicity.py`) exactly, so the two agree on every multiplicity/presence combination and reject the same malformed ones — `Text?[]` and `Text??` are not refs. The identifier half is deliberately looser here, as everywhere in this module: the runtime requires each dotted segment to start with a letter or underscore, while this parser accepts a leading digit (`1Text`) and repeated dots (`a..b.C`). A static renderer gains nothing from rejecting a name the runtime would reject anyway, so it renders what it was given. Both suffixes land on `StuffSpecInfo`, as `multiplicity` and `presence`, matching what pipelex serializes into a dry or live spec's `pipe_registry`; an absent `presence` reads as `plain`, the runtime's own default.
+`parseConceptRef` mirrors the suffix half of the runtime's `MULTIPLICITY_PATTERN` (`pipelex/core/pipes/variable_multiplicity.py`) exactly, so the two agree on every multiplicity/presence combination and reject the same malformed ones — `Text?[3]` and `Text??[]` are not refs. The identifier half is deliberately looser here, as everywhere in this module: the runtime requires each dotted segment to start with a letter or underscore, while this parser accepts a leading digit (`1Text`) and repeated dots (`a..b.C`). A static renderer gains nothing from rejecting a name the runtime would reject anyway, so it renders what it was given. Both suffixes land on `StuffSpecInfo`, as `multiplicity` and `presence`, matching what pipelex serializes into a dry or live spec's `pipe_registry`; an absent `presence` reads as `plain`, the runtime's own default, and `optional_items` is written only when it is true, as the runtime writes it.
 
 Both suffixes belong to an **io slot**, never to concept inheritance: `refines` names a concept, so a `refines` carrying either is refused with an `invalid-concept-ref` warning rather than silently stripped down to the bare code.
 
 A ref the grammar does not accept is not fatal, but it is lossy in a way worth knowing: an input whose ref will not parse is **dropped from the pipe entirely** with an `invalid-concept-ref` warning, and an output that will not parse falls back to `native.Anything` with a `missing-pipe-output` warning. That is why the fixture sweep tolerates no warnings at all — a suffix the parser has not learned yet looks exactly like a method that never declared the slot, and a slot form it has not learned yet looks the same (see [Input Slot Declarations](#input-slot-declarations)).
+
+### The markers on the graph
+
+The detailed style writes a concept as the method does, markers included: `Text?`, `Text??`, `Text!`, `Text?[]`, on a value's node, on a card's pills and in both detail panels. A list as a whole is never absent, so `Text[]?` reads `Text[]`. The simple style names no concept ref, so it shows none.
+
+No io item carries a marker, in a static spec or in a run's, so `readSlotMarkers` (`src/graph/slotMarkers.ts`) reads them from the `pipe_registry`, the same way for both:
+
+- **A pill** shows what the card's own pipe declares for that input or output.
+- **A value** shows what the outermost pipe that gives it declares on its output, since that is what the rest of the method sees: a text written by a step declared `Text`, inside a condition declared `Text??`, is a `Text??` on its node and a `Text` on the step's card. A method input, which no pipe gives, takes the marker of the first pipe reading it, without `!`, which says how that pipe reads the value and nothing of the value.
+- **The list a step's `batch_over` gives** is declared by no one, so it follows the standard's rule: it is a `Text?[]` when the batched pipe is declared `Text??`, or when the list it runs over may have gaps and it reads its item through a plain input, so a missing item is skipped.
+- **A bound value** (`{ from = "note", result = "memo" }`) keeps the markers of what it renames; one bound to a field, by a dotted path, has none.
+
+A declaration that disagrees with the graph on whether the value is a list is not read, as on a step asked for several items with `nb_output`; the next pipe giving or reading the value is asked instead, so a condition declared `Anything` shows the `Text?[]` its outcome declares. A list that may have gaps promises no count, so it reads `Text?[]` even where a step asks for three items. A spec with no registry shows the list markers alone.
 
 ## Input Slot Declarations
 
@@ -225,7 +240,7 @@ title = "BookTitle"
 notes = { concept = "Text?", hints = { intent = "prose" } }
 ```
 
-`concept` is required and carries exactly the same grammar as the string form — ref, then multiplicity, then presence — so `{ concept = "Text?" }` resolves optional just as `"Text?"` does. `parseInputSlot` unwraps the table and hands `concept` to `parseConceptRef`, which means the resulting `StuffSpecInfo` is identical whichever form authored the slot, apart from the `hints` the table may carry. That identity is the point: a hinted input is an ordinary edge in the graph, and only a renderer drawing meaning reads its hints.
+`concept` is required and carries exactly the same grammar as the string form — ref, then its markers — so `{ concept = "Text?" }` resolves optional just as `"Text?"` does. `parseInputSlot` unwraps the table and hands `concept` to `parseConceptRef`, which means the resulting `StuffSpecInfo` is identical whichever form authored the slot, apart from the `hints` the table may carry. That identity is the point: a hinted input is an ordinary edge in the graph, and only a renderer drawing meaning reads its hints.
 
 The expanded form is **inputs only**. `output` is always a string, so `output = { concept = "Text" }` does not parse and falls back to `native.Anything` with the usual `missing-pipe-output` warning.
 
