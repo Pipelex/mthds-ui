@@ -241,7 +241,7 @@ describe("the failing pipe of a problem", () => {
   });
 
   it("marks the failed node whose own problem locates it", () => {
-    expect(isFailingPipeNode(failedNode("score_match"))).toBe(true);
+    expect(isFailingPipeNode(failedNode("score_match"), undefined)).toBe(true);
   });
 
   it("leaves a failed controller whose problem locates a pipe beneath it unmarked", () => {
@@ -250,7 +250,7 @@ describe("the failing pipe of a problem", () => {
       kind: "controller",
       pipe_type: "PipeSequence",
     };
-    expect(isFailingPipeNode(controller)).toBe(false);
+    expect(isFailingPipeNode(controller, undefined)).toBe(false);
   });
 
   it("never marks a failed binding, even one whose path spells the sequence its problem locates", () => {
@@ -262,13 +262,51 @@ describe("the failing pipe of a problem", () => {
       pipe_type: "BindingStep",
     };
     expect(problemFailingPipe(BINDING_FAILED_PROBLEM)).toBe(binding.pipe_code);
-    expect(isFailingPipeNode(binding)).toBe(false);
+    expect(isFailingPipeNode(binding, undefined)).toBe(false);
+  });
+
+  describe("for a controller whose problem locates itself, as pipelex records it", () => {
+    const sequence: GraphSpecNode = {
+      ...failedNode("score_match"),
+      id: "seq",
+      kind: "controller",
+      pipe_type: "PipeSequence",
+    };
+    const holding = (step: GraphSpecNode) => ({
+      nodes: [sequence, step],
+      edges: [{ id: "e", source: "seq", target: step.id, kind: "contains" as const }],
+    });
+
+    it("leaves it unmarked when a step it holds failed of the same code", () => {
+      const step = failedNode("run_scorer", located("run_scorer"));
+      expect(isFailingPipeNode(sequence, holding(step))).toBe(false);
+      expect(isFailingPipeNode(step, holding(step))).toBe(true);
+    });
+
+    it("marks it when the step that failed is one it went on without", () => {
+      const step = failedNode("run_scorer", BINDING_FAILED_PROBLEM);
+      expect(step.error!.code).not.toBe(sequence.error!.code);
+      expect(isFailingPipeNode(sequence, holding(step))).toBe(true);
+    });
+
+    it("marks it when a binding of its own failed, which is no pipe", () => {
+      const binding: GraphSpecNode = {
+        ...failedNode("catalog.note", located("score_match")),
+        kind: "binding",
+        pipe_type: "BindingStep",
+      };
+      expect(isFailingPipeNode(sequence, holding(binding))).toBe(true);
+    });
   });
 
   it("marks no node that did not fail, carries no problem, or carries one locating nothing", () => {
-    expect(isFailingPipeNode({ ...failedNode("score_match"), status: "running" })).toBe(false);
-    expect(isFailingPipeNode({ ...failedNode("score_match"), error: undefined })).toBe(false);
-    expect(isFailingPipeNode(failedNode("score_match", located()))).toBe(false);
+    expect(isFailingPipeNode({ ...failedNode("score_match"), status: "running" }, undefined)).toBe(
+      false,
+    );
+    expect(isFailingPipeNode({ ...failedNode("score_match"), error: undefined }, undefined)).toBe(
+      false,
+    );
+    expect(isFailingPipeNode(failedNode("score_match", located()), undefined)).toBe(false);
   });
 });
 

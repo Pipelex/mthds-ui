@@ -36,12 +36,9 @@ describe("highlightMthds", () => {
   // string. `presenceMarkers.test.ts` holds which marker is known where.
   const CONCEPT_TEAL = /color:#4ECDC4/i;
 
-  it.each(['output = "Text"', 'output = "Text[]"', 'output = "Text??"', 'output = "Text?[]"'])(
-    "tokenizes the concept in %s",
-    async (line) => {
-      expect(await highlightMthds(line)).toMatch(CONCEPT_TEAL);
-    },
-  );
+  it.each(['output = "Text"', 'output = "Text[]"'])("tokenizes the concept in %s", async (line) => {
+    expect(await highlightMthds(line)).toMatch(CONCEPT_TEAL);
+  });
 
   it.each([
     'style_hint = "Text"',

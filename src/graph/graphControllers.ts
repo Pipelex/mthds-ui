@@ -191,7 +191,7 @@ export function buildControllerNodes(
         graphMode,
         // A controller can be the pipe at fault itself, a condition whose
         // expression could not be evaluated for one.
-        ...(isFailingPipeNode(info) ? { failingPipe: true as const } : {}),
+        ...(isFailingPipeNode(info, graphspec) ? { failingPipe: true as const } : {}),
       },
       position: { x: groupX, y: groupY },
       style: {

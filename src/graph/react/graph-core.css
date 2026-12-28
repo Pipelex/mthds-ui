@@ -819,8 +819,8 @@
 }
 
 /* ─── The failing pipe ─────────────────────────────────────────────────────
-   The pipe a failed run failed in: the node whose own problem's `location`
-   names its pipe (`isFailingPipeNode`), as against the controllers above it,
+   The pipe at fault, whether its run stopped there or went on
+   (`isFailingPipeNode`), as against the controllers above it,
    which failed because of it. A ring in the error colour, drawn as a box-shadow
    so it composes with the validation ring, an outline, and leaves the node's
    geometry, and so the layout, unchanged. A box-shadow is one property, so

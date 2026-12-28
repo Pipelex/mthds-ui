@@ -10,6 +10,7 @@
 
 ### Changed
 
+- **`isFailingPipeNode` takes the graph (Breaking)**: its second argument is the spec the node comes from, whose steps tell a controller that failed because of one of them from the pipe at fault. `buildPipeCardPayload` takes the same spec as an optional last argument.
 - **The MTHDS grammar follows the editor's**: a marker is coloured only where the standard allows it, so `X[]?`, `X!` on an output and prose such as `title = "Ready?"` now read as plain strings; an input slot is coloured as a concept whatever its name, and the values of a `hints` table are plain strings. In a `model` value, `preset:`, `alias:`, `waterfall:` and `handle:` are coloured as `$`, `@` and `~` are, and `#` no longer is. See [docs/shiki.md](docs/shiki.md#the-grammar).
 - **Markers on the detailed graph**: a value's node, a card's pills and the detail panels show a concept as the method writes it, `Text?`, `Text??`, `Text!` and `Text?[]` included, on a run's graph as on a static one. See [docs/static-graph.md](docs/static-graph.md#the-markers-on-the-graph).
 - **Input names on a static graph**: a pipe's input is named as the pipe declares it, as in a run's graph, instead of by the name its value had where it was made.
@@ -18,6 +19,7 @@
 
 - **A failed step that read and gave no value**: the graph now draws it, so a run that went on without it still shows the failure.
 - **The tooltip of a failing pipe**: it says that the failure began in this pipe, and no longer that the run failed, which is untrue of a run that went on.
+- **The ring of the failing pipe**: only the pipe at fault wears it, and only its panel reads "(this pipe)". Every failed controller above it did too, on a graph recorded by pipelex.
 
 ## [v0.86.0] - 2026-12-28
 

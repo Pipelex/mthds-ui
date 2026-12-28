@@ -3,6 +3,7 @@ import { slotSuffix } from "./slotMarkers";
 import type {
   CardNode,
   GraphSpecMode,
+  GraphSpec,
   GraphSpecNodeIoItem,
   PipeBlueprintUnion,
   PipeCardPayload,
@@ -39,12 +40,16 @@ function ioPills(
  *
  * `markers` reads what the method writes after each concept (`readSlotMarkers`).
  * Without it, a pill says whether its value is a list and nothing more.
+ *
+ * `spec` is the graph the node comes from, whose steps tell a controller that
+ * failed because of one of them from the pipe at fault (`isFailingPipeNode`).
  */
 export function buildPipeCardPayload(
   node: CardNode,
   graphMode?: GraphSpecMode,
   blueprint?: PipeBlueprintUnion,
   markers?: SlotMarkerReader,
+  spec?: GraphSpec,
 ): PipeCardPayload {
   const payload: PipeCardPayload = {
     pipeCode: node.pipe_code,
@@ -64,7 +69,7 @@ export function buildPipeCardPayload(
   }
   const audio = audioStepFacts(blueprint);
   if (audio) payload.audio = audio;
-  if (isFailingPipeNode(node)) payload.failingPipe = true;
+  if (isFailingPipeNode(node, spec)) payload.failingPipe = true;
   return payload;
 }
 
