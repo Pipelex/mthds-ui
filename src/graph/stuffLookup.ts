@@ -1,4 +1,5 @@
-import { makePipeRef } from "./pipeRefs";
+import { resolveNodeBlueprint } from "./graphAnalysis";
+import { makePipeRef, qualifyPipeRef } from "./pipeRefs";
 import type { GraphSpec, GraphSpecNode, GraphSpecNodeIoItem } from "./types";
 import { isBindingNode } from "./types";
 
@@ -30,6 +31,15 @@ export interface StuffLocation {
    */
   producerPipeRef?: string;
   /**
+   * `domain.code` of the pipe that gave each item, when a batch gave the value.
+   *
+   * The batch a runtime makes for a step's `batch_over` is no pipe of the
+   * method, so no artifact is keyed by its ref. What describes its list is the
+   * pipe it ran on each item: the list holds that pipe's outputs, or their
+   * items when each output is a list itself.
+   */
+  itemPipeRef?: string;
+  /**
    * The first pipe that CONSUMES it, and the slot it arrives in.
    *
    * The fallback identity for a method's own inputs, which no pipe produced and
@@ -58,6 +68,13 @@ export interface StuffLocation {
 export function pipeRefOf(node: GraphSpecNode): string | undefined {
   if (isBindingNode(node) || !node.pipe_code || !node.domain_code) return undefined;
   return makePipeRef(node.domain_code, node.pipe_code);
+}
+
+/** The pipe a batch node runs on each item, as its declaration names it; nothing for any other node. */
+function itemPipeRefOf(spec: GraphSpec, node: GraphSpecNode): string | undefined {
+  const blueprint = resolveNodeBlueprint(spec, node);
+  if (blueprint?.type !== "PipeBatch") return undefined;
+  return qualifyPipeRef(blueprint.branch_pipe_code, node.domain_code) ?? undefined;
 }
 
 /**
@@ -111,9 +128,11 @@ export function findStuffByDigest(spec: GraphSpec, digest: string): StuffLocatio
   const produced = findProducer(spec, digest);
   if (produced) {
     const producerPipeRef = pipeRefOf(produced.node);
+    const itemPipeRef = itemPipeRefOf(spec, produced.node);
     return {
       item: withStuffValue(spec, produced.item),
       ...(producerPipeRef ? { producerPipeRef } : {}),
+      ...(itemPipeRef ? { itemPipeRef } : {}),
       ...(consumer ? { consumer } : {}),
     };
   }

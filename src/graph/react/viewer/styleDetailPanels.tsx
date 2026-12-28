@@ -5,6 +5,7 @@ import type {
   LoadBytes,
   OpenExternal,
   PdfWorkerConfig,
+  ReadAbsenceReason,
   ResolveDocumentPdf,
   ResolveRendition,
   ResolveShareUrl,
@@ -51,6 +52,8 @@ export type DetailSelection =
       stuffData?: GraphSpecNodeIoItem;
       /** `domain.code` of the pipe that produced the stuff, when one did. */
       producerPipeRef?: string;
+      /** The pipe a batch ran on each item, when a batch gave the stuff. */
+      itemPipeRef?: string;
       /** The first pipe reading it, for the method inputs no pipe produced. */
       consumer?: { pipeRef: string; slotName: string };
     }
@@ -81,6 +84,7 @@ export interface ValueRenderOptions {
   resolveShareUrl?: ResolveShareUrl;
   saveFiles?: SaveFiles;
   downloads?: DownloadDisplay;
+  readAbsenceReason?: ReadAbsenceReason;
 }
 
 /**
@@ -160,6 +164,7 @@ function DetailedStylePanel({
       nodeId={selection.nodeId}
       stuffData={selection.stuffData}
       producerPipeRef={selection.producerPipeRef}
+      itemPipeRef={selection.itemPipeRef}
       consumer={selection.consumer}
       graphspec={graphspec}
       artifacts={artifacts}
@@ -174,6 +179,7 @@ function StuffNodeDetail({
   nodeId,
   stuffData,
   producerPipeRef,
+  itemPipeRef,
   consumer,
   graphspec,
   artifacts,
@@ -184,6 +190,7 @@ function StuffNodeDetail({
   nodeId: string;
   stuffData: GraphSpecNodeIoItem;
   producerPipeRef?: string;
+  itemPipeRef?: string;
   consumer?: { pipeRef: string; slotName: string };
   graphspec: GraphSpec | null;
   /** The descriptors that came with `graphspec`, in the same `graph` object. */
@@ -219,6 +226,7 @@ function StuffNodeDetail({
             graphspec={graphspec}
             stuff={stuffData}
             producerPipeRef={producerPipeRef}
+            itemPipeRef={itemPipeRef}
             consumer={consumer}
             theme={theme}
             valueOptions={valueOptions}
@@ -250,6 +258,7 @@ function ResultView({
   graphspec,
   stuff,
   producerPipeRef,
+  itemPipeRef,
   consumer,
   theme,
   valueOptions,
@@ -258,6 +267,7 @@ function ResultView({
   graphspec: GraphSpec | null;
   stuff: GraphSpecNodeIoItem;
   producerPipeRef?: string;
+  itemPipeRef?: string;
   consumer?: { pipeRef: string; slotName: string };
   theme: GraphTheme;
   valueOptions: ValueRenderOptions;
@@ -277,6 +287,7 @@ function ResultView({
     resolveShareUrl,
     saveFiles,
     downloads,
+    readAbsenceReason,
   } = valueOptions;
   return (
     <StuffResultPanel
@@ -284,6 +295,7 @@ function ResultView({
       stuff={stuff}
       {...(concept ? { concept } : {})}
       {...(producerPipeRef ? { producerPipeRef } : {})}
+      {...(itemPipeRef ? { itemPipeRef } : {})}
       {...(consumer ? { consumer } : {})}
       {...(resolveUrl ? { resolveUrl } : {})}
       {...(loadText ? { loadText } : {})}
@@ -295,6 +307,7 @@ function ResultView({
       {...(resolveShareUrl ? { resolveShareUrl } : {})}
       {...(saveFiles ? { saveFiles } : {})}
       {...(downloads ? { downloads } : {})}
+      {...(readAbsenceReason ? { readAbsenceReason } : {})}
       theme={theme}
     />
   );
@@ -343,6 +356,7 @@ function SimpleStylePanel(props: StyleDetailPanelProps): React.ReactNode {
         graphspec={graphspec}
         stuff={location.item}
         producerPipeRef={location.producerPipeRef}
+        itemPipeRef={location.itemPipeRef}
         consumer={location.consumer}
         theme={theme}
         valueOptions={valueOptions}
