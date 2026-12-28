@@ -937,6 +937,32 @@ describe("a run that went on from a failure its method tolerates", () => {
     });
   });
 
+  it.each([
+    { group: "a group", type: "PipeSequence", item: "" },
+    { group: "an opened batch", type: "PipeBatch", item: "/item_1" },
+  ])("shows the problem $group ended on beside the tolerated one", ({ type, item }) => {
+    const group = `${root}/step_1`;
+    const snapshot = snapshotOf(
+      [
+        invocation(root, "x.root", "PipeSequence", "failed"),
+        invocation(group, "x.group", type, "failed", {
+          last_failure: { problem: CONDENSE_FAILED_PROBLEM },
+        }),
+        ...(item ? [invocation(`${group}${item}`, "x.one", "PipeSequence", "failed")] : []),
+        invocation(`${group}${item}/step_1`, "x.extract", "PipeLLM", "failed", {
+          last_failure: { problem: tolerated },
+        }),
+        invocation(`${group}${item}/step_2`, "x.write_board", "PipeLLM", "succeeded"),
+      ],
+      { status: "failed" },
+    );
+    const progress = buildSimpleProgress(snapshot, { expanded: { [group]: true } });
+    const [line] = progress.lines;
+    expect(line.health?.problem).toBe(CONDENSE_FAILED_PROBLEM);
+    expect(line.children[0].health?.problem).toBe(tolerated);
+    expect(progress.failure).toMatchObject({ lineKey: group, shownOnLine: true });
+  });
+
   it("names it past the indentation cap too, and shows its problem on a folded group", () => {
     const deep = `${root}/step_1/step_1/step_1`;
     const snapshot = snapshotOf(

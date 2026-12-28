@@ -460,6 +460,28 @@ function showsFailure(lines: SimpleProgressLine[]): boolean {
 }
 
 /**
+ * The nodes a line answers for with a problem: its own, or none when the lines
+ * drawn beneath it say it already. A failed line's problem is said beneath only
+ * by a line showing that very one, since a failure its method went on from may
+ * be drawn there too.
+ */
+function answeringFor(
+  node: InvocationTreeNode,
+  state: SimpleLineState,
+  beneath: SimpleProgressLine[],
+): InvocationTreeNode[] {
+  let said = showsFailure(beneath);
+  if (state === SIMPLE_LINE_STATE.FAILED) {
+    const problem = problemOf(node);
+    said = false;
+    walkLines(beneath, (line) => {
+      said ||= problem !== null && line.health?.problem === problem;
+    });
+  }
+  return said ? [] : [node];
+}
+
+/**
  * A line's health: its own invocation's annotations, then what the hidden work
  * it stands for says. A retry shows only while the line runs. A problem shows on
  * a failed line, and on a running one whose hidden work failed, as a batch's
@@ -955,7 +977,7 @@ function forEachLine(
   );
   const stuck = trouble.filter((each) => each.stuck);
   const retrying = trouble.filter((each) => each.retrying);
-  line.health = healthOf(state, invocation, hidden, showsFailure(line.children) ? [] : [node], {
+  line.health = healthOf(state, invocation, hidden, answeringFor(node, state, line.children), {
     retrying: retrying.length,
     stuck: stuck.length,
   });
@@ -1134,7 +1156,7 @@ function lineOf(
   if (line.expanded) {
     const children = childLines(ctx, node, depth + 1, state, unreached);
     line.children = children;
-    line.health = healthOf(state, invocation, null, showsFailure(children) ? [] : [node]);
+    line.health = healthOf(state, invocation, null, answeringFor(node, state, children));
   } else {
     line.health = healthOf(state, invocation, gatherBeneath(node), [node]);
   }
