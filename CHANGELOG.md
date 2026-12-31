@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **`@pipelex/mthds-form` ^0.63.0 (Breaking)**: the form kernel's range moves from `^0.62.0`. An integer past `Number.MAX_SAFE_INTEGER` typed in a box of JSON reaches `onRun` as a `bigint`, on which `JSON.stringify` throws: write the payload with `stringifyJsonExactly`, which `./form` re-exports with `parseJsonExactly`. `storeInputDataFromRunValues` returns the value of such a box where it returned its text. `FieldStrings` gains `problemNotJson`, `problemJsonType` and `jsonSentAsText`, in English and French, and `ValueProblem` the codes `not_json` and `json_type`: a host with a whole language pack of its own adds them, and one that overrides single keys changes nothing. A host that also names the kernel itself moves it to `0.63`, or it ends up with a second copy. See [docs/run-form-panel.md](docs/run-form-panel.md).
+
+### Fixed
+
+- **A method that takes JSON runs from the form**: a filled `native.JSON` input, a `dict` and an input of any type were refused with "must be object". Text that is not JSON, or is JSON of another type, now holds Run and is named among the inputs "to correct".
+- **An item of a list with no item type reaches the run as what it is**: an object, a number or a yes-or-no was sent as its text.
+- **A structure held only by a wrong value is "to correct"** in the line beside Run, where it was "still needed" though nothing in it was empty.
+
 ## [v0.88.0] - 2026-12-28
 
 ### Added

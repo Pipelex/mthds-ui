@@ -268,6 +268,41 @@ const HEADLINE_SLOT: TestSlot = {
   }),
 };
 
+/** `native.JSON` as the runtime states it: an object, in `json_obj`, which the form draws as one box of JSON. */
+const JSON_SLOT: TestSlot = {
+  contract: {
+    concept_ref: "native.JSON",
+    presence: "plain",
+    multiplicity: "single",
+    item_count: null,
+    json_schema: {
+      title: "native.JSON",
+      description: "A JSON object",
+      type: "object",
+      properties: {
+        json_obj: {
+          anyOf: [{ additionalProperties: true, type: "object" }, { type: "null" }],
+          default: null,
+          title: "Json Obj",
+        },
+        url: nullableMember("string", "Url"),
+        size: nullableMember("integer", "Size"),
+        mime_type: nullableMember("string", "Mime Type"),
+        preview: nullableMember("string", "Preview"),
+      },
+    },
+  },
+  field: (name) => ({
+    kind: "object",
+    name,
+    concept_ref: "native.JSON",
+    required: true,
+    presence: "plain",
+    gating: true,
+    fields: [{ kind: "unknown", name: "json_obj", required: true }],
+  }),
+};
+
 /** A pipe's two artifacts, exactly as the panel receives them. */
 interface PipeArtifacts {
   contract: PipeIOContract;
@@ -420,6 +455,22 @@ describe("runSubmitGate", () => {
    * the bare string and the gate refused every value with `'topic' must be
    * object` — no method taking such an input could be run from the panel.
    */
+  it("hands out the value a box of JSON spells, a large integer digit for digit", () => {
+    const outcome = gate(pipeOf({ extra: JSON_SLOT }), {
+      extra: { json_obj: '{"id": 12345678901234567891, "tags": ["a"]}' },
+    });
+
+    expect(outcome).toEqual({
+      ok: true,
+      apiInputs: {
+        extra: {
+          concept: "native.JSON",
+          content: { json_obj: { id: BigInt("12345678901234567891"), tags: ["a"] } },
+        },
+      },
+    });
+  });
+
   it("wraps a description-only concept's text under `text`, so the gate passes it", () => {
     const pipe = pipeOf({ topic: TOPIC_SLOT, headline: HEADLINE_SLOT });
     const outcome = gate(pipe, { topic: "a dog", headline: "Good dog" });
@@ -556,6 +607,30 @@ describe("readinessLine", () => {
     const values = { email: "not-an-email", count: 11 };
     expect(readinessLine([email, count, city], values, false)).toBe(
       "0 of 3 ready — still needed: city — to correct: email, count",
+    );
+  });
+
+  it("names a box of JSON holding text that is not JSON as one to correct", () => {
+    const { contract, descriptor } = pipeOf({ extra: JSON_SLOT });
+    const fields = fieldsForContract(contract, descriptor);
+    expect(readinessLine(fields, { extra: { json_obj: "{oops" } }, false)).toBe(
+      "0 of 1 ready — to correct: extra",
+    );
+    expect(readinessLine(fields, { extra: { json_obj: '{"a": 1}' } }, false)).toBeNull();
+  });
+
+  it("names a structure as still needed while a member it demands is empty", () => {
+    const party: RunField = {
+      kind: "object",
+      name: "party",
+      required: true,
+      fields: [count, city],
+    };
+    expect(readinessLine([party], { party: { count: 11 } }, false)).toBe(
+      "0 of 1 ready — still needed: party",
+    );
+    expect(readinessLine([party], { party: { count: 11, city: "Paris" } }, false)).toBe(
+      "0 of 1 ready — to correct: party",
     );
   });
 
