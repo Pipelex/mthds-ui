@@ -12,8 +12,8 @@
 import {
   computeReadiness,
   describeValidationError,
+  gateRefusal,
   gateRunInputs,
-  isFilled,
   refusedValue,
   rjsfDataFromRunValues,
   type PipeIOContract,
@@ -159,6 +159,25 @@ export function runSubmitGate(
 }
 
 /**
+ * Whether an input that holds Run does so by a value alone, with nothing in it
+ * left empty. A structure draws no problem of its own, `native.JSON` and its one
+ * box included, so it is judged by the members it refuses. A `pattern` is left
+ * out, as readiness leaves it out.
+ */
+function heldByValue(field: RunField, value: unknown): boolean {
+  if (field.kind !== "object") {
+    return refusedValue(field, value, { patterns: false }) !== undefined;
+  }
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const members = value as Record<string, unknown>;
+  const held = (name: string) => (Object.hasOwn(members, name) ? members[name] : undefined);
+  const refused = field.fields.filter((member) =>
+    gateRefusal(member, held(member.name), member.required, { patterns: false }),
+  );
+  return refused.length > 0 && refused.every((member) => heldByValue(member, held(member.name)));
+}
+
+/**
  * The line beside Run: why it is held, or `null` when nothing holds it here.
  *
  * Since kernel 0.44.0 readiness counts a filled value its contract facts refuse
@@ -177,13 +196,11 @@ export function readinessLine(
   if (readiness.missing.length === 0) {
     return unwritable ? "An entry cannot be used as it is written — correct it to run." : null;
   }
+  // Readiness names an input by its title when it has one.
   const refused = new Set(
     fields
-      .filter((field) => {
-        const value = values[field.name];
-        return isFilled(value) && refusedValue(field, value) !== undefined;
-      })
-      .map((field) => field.name),
+      .filter((field) => heldByValue(field, values[field.name]))
+      .map((field) => field.title ?? field.name),
   );
   const needed = readiness.missing.filter((name) => !refused.has(name));
   const toCorrect = readiness.missing.filter((name) => refused.has(name));
