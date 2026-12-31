@@ -449,12 +449,6 @@ describe("runSubmitGate", () => {
     expect(outcome.missingInputs).toEqual(["quote"]);
   });
 
-  /**
-   * A description-only concept is text-valued, but its descriptor names no
-   * `native.Text`, so until the kernel derived its content key the form sent
-   * the bare string and the gate refused every value with `'topic' must be
-   * object` — no method taking such an input could be run from the panel.
-   */
   it("hands out the value a box of JSON spells, a large integer digit for digit", () => {
     const outcome = gate(pipeOf({ extra: JSON_SLOT }), {
       extra: { json_obj: '{"id": 12345678901234567891, "tags": ["a"]}' },
@@ -471,6 +465,12 @@ describe("runSubmitGate", () => {
     });
   });
 
+  /**
+   * A description-only concept is text-valued, but its descriptor names no
+   * `native.Text`, so until the kernel derived its content key the form sent
+   * the bare string and the gate refused every value with `'topic' must be
+   * object` — no method taking such an input could be run from the panel.
+   */
   it("wraps a description-only concept's text under `text`, so the gate passes it", () => {
     const pipe = pipeOf({ topic: TOPIC_SLOT, headline: HEADLINE_SLOT });
     const outcome = gate(pipe, { topic: "a dog", headline: "Good dog" });
@@ -617,6 +617,13 @@ describe("readinessLine", () => {
       "0 of 1 ready — to correct: extra",
     );
     expect(readinessLine(fields, { extra: { json_obj: '{"a": 1}' } }, false)).toBeNull();
+  });
+
+  it("names a refused input by its title when it has one", () => {
+    const titled: RunField = { ...email, title: "Email address" };
+    expect(readinessLine([titled], { email: "not-an-email" }, false)).toBe(
+      "0 of 1 ready — to correct: Email address",
+    );
   });
 
   it("names a structure as still needed while a member it demands is empty", () => {

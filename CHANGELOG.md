@@ -11,6 +11,7 @@
 - **A method that takes JSON runs from the form**: a filled `native.JSON` input, a `dict` and an input of any type were refused with "must be object". Text that is not JSON, or is JSON of another type, now holds Run and is named among the inputs "to correct".
 - **An item of a list with no item type reaches the run as what it is**: an object, a number or a yes-or-no was sent as its text.
 - **A structure held only by a wrong value is "to correct"** in the line beside Run, where it was "still needed" though nothing in it was empty.
+- **A refused input that has a title is "to correct"** in that line, where it was "still needed".
 
 ## [v0.88.0] - 2026-12-28
 

@@ -196,8 +196,11 @@ export function readinessLine(
   if (readiness.missing.length === 0) {
     return unwritable ? "An entry cannot be used as it is written — correct it to run." : null;
   }
+  // Readiness names an input by its title when it has one.
   const refused = new Set(
-    fields.filter((field) => heldByValue(field, values[field.name])).map((field) => field.name),
+    fields
+      .filter((field) => heldByValue(field, values[field.name]))
+      .map((field) => field.title ?? field.name),
   );
   const needed = readiness.missing.filter((name) => !refused.has(name));
   const toCorrect = readiness.missing.filter((name) => refused.has(name));
